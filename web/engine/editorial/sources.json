@@ -1,0 +1,8 @@
+{
+  "source": "apps/web/src/pages",
+  "reviewed": "2026-12-17",
+  "files": {
+    "developers-copy.ts": "a3660bf7ede55465b1f6170f21251d7a8b2ed2d3caf6b41ca140bb30472007bf",
+    "developers-dual-window.tsx": "d87f2fc633275353dca666180789dfdf05f082c25527f718e1a2a97d9b32e76c"
+  }
+}

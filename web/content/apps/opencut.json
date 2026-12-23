@@ -1,0 +1,434 @@
+{
+  "schema_version": 2,
+  "app_id": "io.github.nimiplatform.opencut",
+  "slug": "opencut",
+  "publisher_id": "nimi-official",
+  "display_name": "OpenCut",
+  "names": {
+    "en": "OpenCut",
+    "zh": "OpenCut"
+  },
+  "taglines": {
+    "en": "Cut video, mix audio and caption speech on one timeline.",
+    "zh": "在同一条时间线上剪视频、混音、制作字幕。"
+  },
+  "summaries": {
+    "en": "Edit video and audio on a multitrack timeline and turn speech into editable captions.",
+    "zh": "在同一条时间线上剪辑视频与音频，并将语音转为可编辑字幕。"
+  },
+  "default_locale": "en",
+  "origin": "open-source-adapted",
+  "upstream": {
+    "name": "OpenCut",
+    "url": "https://github.com/OpenCut-app/OpenCut"
+  },
+  "distribution_modes": [
+    "desktop",
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "0.1.0",
+      "size": 5212115,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "capabilities": [
+    "audio.transcribe"
+  ],
+  "primary_genre": "video-media",
+  "secondary_genres": [
+    "creative-studio"
+  ],
+  "tag_ids": [
+    "video",
+    "audio",
+    "editing",
+    "local-first"
+  ],
+  "accent_color": "#6BB9CF",
+  "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T18:40:40.136Z",
+  "published_at": "2026-12-14T18:40:40.136Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.opencut/2e03a20d7c53d42ed5ed52caacd116d52e7e8a11a7f883be3da4aa65b305c63f.png"
+      },
+      "alt": {
+        "en": "OpenCut mark",
+        "zh": "OpenCut 图标"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1280,
+        "height": 720,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.opencut/2ccbc7a96acd41e53878f62008b87a966c9d8bc336430d6d1340b7ef9fa247d5.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.opencut/2ccbc7a96acd41e53878f62008b87a966c9d8bc336430d6d1340b7ef9fa247d5.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.opencut/2ccbc7a96acd41e53878f62008b87a966c9d8bc336430d6d1340b7ef9fa247d5.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "OpenCut above a segmented timeline",
+        "zh": "OpenCut 标志与分段时间线"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1680,
+        "height": 720,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.opencut/83c49129b798a48234bf0ca83fbc319424c4027f713a262dc3b2fd4feb4e5d10.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.opencut/83c49129b798a48234bf0ca83fbc319424c4027f713a262dc3b2fd4feb4e5d10.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.opencut/83c49129b798a48234bf0ca83fbc319424c4027f713a262dc3b2fd4feb4e5d10.w960.webp"
+        }
+      },
+      "focal_point": {
+        "x": 0.72,
+        "y": 0.5
+      },
+      "alt": {
+        "en": "OpenCut mark above a filmstrip and audio waveform",
+        "zh": "OpenCut 标志下方的影片轨与声音波形"
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/OpenCut",
+  "safety_summary": {
+    "version": "0.1.0",
+    "declared": true
+  },
+  "displayed_version": "0.1.0",
+  "web": {
+    "url": "https://opencut.nimi.xyz/",
+    "version": "0.1.1",
+    "client_id": "io.github.nimiplatform.opencut.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
+  "detail_status": "published",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "io.github.nimiplatform.opencut",
+    "default_locale": "en",
+    "primary_genre": "video-media",
+    "secondary_genres": [
+      "creative-studio"
+    ],
+    "tag_ids": [
+      "video",
+      "audio",
+      "editing",
+      "local-first"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "OpenCut",
+        "summary": "Edit video and audio on a multitrack timeline and turn speech into editable captions.",
+        "introduction_markdown": "# OpenCut\n\nCreate a project, import video, images or audio, then drag your media onto the timeline. Split and trim clips, add titles or effects, and preview the cut. Use **Export** to save the finished video.\n\nIn **Captions**, you can import an SRT or ASS file or generate editable captions from the timeline’s audio. In the web edition, sign in with Nimi and connect to your primary PC. Choose a transcription model using the **Nimi** button at the edge of the window. Generating captions sends your timeline audio to that model. Review the words and timing before export.\n\nEach Nimi account has a separate library for projects, timelines, sounds and imported media. Stay connected to open and save projects. Signing out or disconnecting closes the active editor workspace. Non-sensitive UI preferences such as color theme stay client-local. Export finished videos and retain copies of your original media. Online fonts and stickers require a network connection. For online sound effects, use a personal Freesound API token in the Sounds panel. It stays in memory while that panel is open and is sent only to Freesound.\n\nOpenCut Classic is by OpenCut and released under the MIT license. [Help and issues](https://github.com/nimiplatform/OpenCut/issues)\n",
+        "tagline": "Cut video, mix audio and caption speech on one timeline.",
+        "highlights": [
+          {
+            "id": "timeline",
+            "title": "Edit on the timeline",
+            "description": "Trim and layer your footage, preview each change, and export the finished cut.",
+            "showcase_id": "timeline"
+          },
+          {
+            "id": "captions",
+            "title": "Captions you can edit",
+            "description": "Transcribe speech with your selected Nimi model or import an SRT or ASS file.",
+            "showcase_id": "captions"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "OpenCut",
+        "summary": "在同一条时间线上剪辑视频与音频，并将语音转为可编辑字幕。",
+        "introduction_markdown": "# OpenCut\n\n新建项目，导入视频、图片或音频，再将素材拖到时间线。你可以裁剪、拆分片段，添加文字和效果，边剪边预览。完成后选择 **Export** 保存成片。\n\n在 **Captions** 面板可以导入 SRT 或 ASS 字幕，也可以用 AI 为时间线上的语音生成可编辑字幕。网页版先使用 Nimi 账号登录并连接主电脑。点击窗口边缘的 **Nimi** 按钮选择转写模型。生成字幕时，时间线音频会发往你选择的模型。导出前请核对文字和时间。\n\n每个 Nimi 账号都有独立的项目库，保存工程、时间线、收藏音效和导入的素材。打开和保存工程时请保持连接。退出登录或断开连接会关闭当前编辑器工作区。深浅色主题等非敏感界面偏好保留在客户端本地。请保留原始素材副本并及时导出成片。在线字体和贴纸需要联网。搜索音效时，在 Sounds 面板填写个人 Freesound API 令牌。令牌仅在面板打开期间保存在内存中，只发送给 Freesound。\n\nOpenCut Classic 由 OpenCut 开发，使用 MIT 许可证。[帮助与问题反馈](https://github.com/nimiplatform/OpenCut/issues)\n",
+        "tagline": "在同一条时间线上剪视频、混音、制作字幕。",
+        "highlights": [
+          {
+            "id": "timeline",
+            "title": "在时间线上剪辑",
+            "description": "裁剪和叠放素材，边剪边预览，再导出成片。",
+            "showcase_id": "timeline"
+          },
+          {
+            "id": "captions",
+            "title": "可编辑的字幕",
+            "description": "选用 Nimi 模型识别语音，也可以导入 SRT 或 ASS 字幕。",
+            "showcase_id": "captions"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.opencut/2e03a20d7c53d42ed5ed52caacd116d52e7e8a11a7f883be3da4aa65b305c63f.png"
+        },
+        "alt": {
+          "en": "OpenCut mark",
+          "zh": "OpenCut 图标"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1280,
+          "height": 720,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.opencut/2ccbc7a96acd41e53878f62008b87a966c9d8bc336430d6d1340b7ef9fa247d5.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.opencut/2ccbc7a96acd41e53878f62008b87a966c9d8bc336430d6d1340b7ef9fa247d5.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.opencut/2ccbc7a96acd41e53878f62008b87a966c9d8bc336430d6d1340b7ef9fa247d5.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "OpenCut above a segmented timeline",
+          "zh": "OpenCut 标志与分段时间线"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1680,
+          "height": 720,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.opencut/83c49129b798a48234bf0ca83fbc319424c4027f713a262dc3b2fd4feb4e5d10.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.opencut/83c49129b798a48234bf0ca83fbc319424c4027f713a262dc3b2fd4feb4e5d10.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.opencut/83c49129b798a48234bf0ca83fbc319424c4027f713a262dc3b2fd4feb4e5d10.w960.webp"
+          }
+        },
+        "focal_point": {
+          "x": 0.72,
+          "y": 0.5
+        },
+        "alt": {
+          "en": "OpenCut mark above a filmstrip and audio waveform",
+          "zh": "OpenCut 标志下方的影片轨与声音波形"
+        }
+      },
+      "showcase": [
+        {
+          "id": "captions",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1280,
+            "height": 720,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.opencut/5430900ec28dc6153bea1157ce20337d0d99a889fed0a7e03c349bac6538512e.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.opencut/5430900ec28dc6153bea1157ce20337d0d99a889fed0a7e03c349bac6538512e.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.opencut/5430900ec28dc6153bea1157ce20337d0d99a889fed0a7e03c349bac6538512e.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Edit captions against the picture",
+            "zh": "对照画面校对字幕"
+          },
+          "caption": {
+            "en": "Four timed captions generated from the sample clip's spoken audio in OpenCut.",
+            "zh": "这段示例旁白实际生成了四段定时字幕，可在时间线上逐段编辑。"
+          },
+          "alt": {
+            "en": "The browser editor shows a video preview and four generated captions on the text track.",
+            "zh": "浏览器编辑器显示视频预览和文字轨上的四段生成字幕。"
+          }
+        },
+        {
+          "id": "timeline",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.opencut/b4e61abea6f16329e87b3435e850c479f974750f31280f4e58d2cb3945a02a91.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.opencut/b4e61abea6f16329e87b3435e850c479f974750f31280f4e58d2cb3945a02a91.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.opencut/b4e61abea6f16329e87b3435e850c479f974750f31280f4e58d2cb3945a02a91.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Your cut on the timeline",
+            "zh": "时间线上的剪辑"
+          },
+          "caption": {
+            "en": "A sample project in the OpenCut desktop editor.",
+            "zh": "OpenCut 桌面编辑器中的示例项目。"
+          },
+          "alt": {
+            "en": "OpenCut timeline and preview in a sample project",
+            "zh": "示例工程的时间线与预览区"
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#6BB9CF",
+    "surface_tone": "dark"
+  },
+  "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.opencut",
+    "version": "0.1.0",
+    "display_name": "OpenCut",
+    "summary": "Edit video and audio on a multitrack timeline and turn speech into editable captions.",
+    "readme_markdown": "# OpenCut\n\nCreate a project, import video, images or audio, then drag your media onto the timeline. Split and trim clips, add titles or effects, and preview the cut. Use **Export** to save the finished video.\n\nIn **Captions**, you can import an SRT or ASS file or generate editable captions from the timeline’s audio. In the web edition, sign in with Nimi and connect to your primary PC. Choose a transcription model using the **Nimi** button at the edge of the window. Generating captions sends your timeline audio to that model. Review the words and timing before export.\n\nEach Nimi account has a separate library for projects, timelines, sounds and imported media. Stay connected to open and save projects. Signing out or disconnecting closes the active editor workspace. Non-sensitive UI preferences such as color theme stay client-local. Export finished videos and retain copies of your original media. Online fonts and stickers require a network connection. For online sound effects, use a personal Freesound API token in the Sounds panel. It stays in memory while that panel is open and is sent only to Freesound.\n\nOpenCut Classic is by OpenCut and released under the MIT license. [Help and issues](https://github.com/nimiplatform/OpenCut/issues)\n",
+    "release_notes_markdown": "# OpenCut 0.1.0 for Nimi\n\n- Edit projects in OpenCut Classic and choose a transcription model in Nimi Center.\n- Keep pending changes visible when reconnecting to the same PC workspace.\n- Stream recordings to the Runtime for transcription.\n\nThe Nimi edition uses the OpenCut Classic editor. Its desktop and web entries share the project library, timeline, renderer and caption workflow.\n",
+    "license": {
+      "identifier": "MIT",
+      "text": "Copyright 2026 OpenCut\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\r\n\r\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+    },
+    "author": "OpenCut",
+    "homepage_url": "https://github.com/nimiplatform/OpenCut",
+    "support_url": "https://github.com/nimiplatform/OpenCut/issues",
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "audio.transcribe",
+        "label": "Caption Model",
+        "required": true,
+        "slot_id": "transcribe"
+      }
+    ],
+    "capability_contract_refs": [
+      "audio.transcribe"
+    ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "OpenCut",
+          "introduction_markdown": "# OpenCut\n\nCreate a project, import video, images or audio, then drag your media onto the timeline. Split and trim clips, add titles or effects, and preview the cut. Use **Export** to save the finished video.\n\nIn **Captions**, you can import an SRT or ASS file or generate editable captions from the timeline’s audio. In the web edition, sign in with Nimi and connect to your primary PC. Choose a transcription model using the **Nimi** button at the edge of the window. Generating captions sends your timeline audio to that model. Review the words and timing before export.\n\nEach Nimi account has a separate library for projects, timelines, sounds and imported media. Stay connected to open and save projects. Signing out or disconnecting closes the active editor workspace. Non-sensitive UI preferences such as color theme stay client-local. Export finished videos and retain copies of your original media. Online fonts and stickers require a network connection. For online sound effects, use a personal Freesound API token in the Sounds panel. It stays in memory while that panel is open and is sent only to Freesound.\n\nOpenCut Classic is by OpenCut and released under the MIT license. [Help and issues](https://github.com/nimiplatform/OpenCut/issues)\n",
+          "summary": "Edit video and audio on a multitrack timeline and turn speech into editable captions."
+        },
+        "zh": {
+          "display_name": "OpenCut",
+          "introduction_markdown": "# OpenCut\n\n新建项目，导入视频、图片或音频，再将素材拖到时间线。你可以裁剪、拆分片段，添加文字和效果，边剪边预览。完成后选择 **Export** 保存成片。\n\n在 **Captions** 面板可以导入 SRT 或 ASS 字幕，也可以用 AI 为时间线上的语音生成可编辑字幕。网页版先使用 Nimi 账号登录并连接主电脑。点击窗口边缘的 **Nimi** 按钮选择转写模型。生成字幕时，时间线音频会发往你选择的模型。导出前请核对文字和时间。\n\n每个 Nimi 账号都有独立的项目库，保存工程、时间线、收藏音效和导入的素材。打开和保存工程时请保持连接。退出登录或断开连接会关闭当前编辑器工作区。深浅色主题等非敏感界面偏好保留在客户端本地。请保留原始素材副本并及时导出成片。在线字体和贴纸需要联网。搜索音效时，在 Sounds 面板填写个人 Freesound API 令牌。令牌仅在面板打开期间保存在内存中，只发送给 Freesound。\n\nOpenCut Classic 由 OpenCut 开发，使用 MIT 许可证。[帮助与问题反馈](https://github.com/nimiplatform/OpenCut/issues)\n",
+          "summary": "在同一条时间线上剪辑视频与音频，并将语音转为可编辑字幕。"
+        }
+      }
+    },
+    "pc_target_releases": {
+      "desktop-universal": {
+        "version": "0.1.0",
+        "size": 5212115,
+        "os": "any",
+        "arch": "any",
+        "runtime_kind": "managed-web"
+      }
+    }
+  }
+}

@@ -1,0 +1,407 @@
+// Legacy destinations and complete, public-only journeys. Requires a local preview.
+import { chromium, webkit, firefox } from 'playwright'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { publicRoute } from './public-routing.mjs'
+const host = process.env.BASE_URL || 'http://localhost:4414'
+assert.match(host, /^http:\/\/(localhost|127\.0\.0\.1):\d+$/)
+fs.mkdirSync('output', { recursive: true })
+const engines = { chromium, webkit, firefox }
+const log = [],
+  failed = []
+const get = (p) => JSON.parse(fs.readFileSync(p))
+const published = get('content/revision.json').slugs.map((s) => get('content/apps/' + s + '.json'))
+const listedMacWeb = get('dist/zh/compare.json').apps.filter(
+  (a) => a.platforms.includes('web') && a.platforms.includes('mac'),
+).length
+const legacy = get('docs/public-site-audit/evidence.json').cases
+const expected = [
+  'zh/',
+  'zh/',
+  'en/',
+  'zh/',
+  'zh/worlds/',
+  'en/home/#everyday',
+  'zh/apps/#browse',
+  'zh/apps/',
+  'zh/apps/',
+  'zh/apps/',
+  'en/apps/',
+  'zh/apps/open-notebook/',
+  'zh/examples/zhiyu/',
+  'en/examples/vane/',
+  'zh/examples/polyagent/',
+  'zh/examples/videolingo/',
+  'zh/platform/#lab',
+  'en/platform/#permission',
+  'zh/home/#companion',
+  'zh/developers/#adapt',
+  'en/developers/#readers',
+  'zh/download/#windows',
+  'en/download/',
+  'en/terms/',
+  'zh/privacy/',
+  'zh/terms/',
+  'en/privacy/',
+  'zh/code-signing/#verification',
+  'zh/code-signing/#verification',
+  410,
+  410,
+  'zh/',
+  'en/home/#companion',
+  'zh/apps/',
+]
+assert.equal(legacy.length, expected.length)
+const companion = [
+  ['/#ownership-models', 'zh/home/#desktop'],
+  ['/#ownership-continuity', 'zh/platform/#permission'],
+  ['/home#realm-origin', 'zh/home/#companion'],
+  ['/apps#create-your-own', 'zh/developers/#adapt'],
+  ['/developers#scene-orbit', 'zh/developers/#relay'],
+  ['/developers#surfaces', 'zh/developers/#tools'],
+  ['/developers#proof', 'zh/developers/#proof'],
+  ['/platform#topology', 'zh/platform/#continuity'],
+  ['/platform#trust', 'zh/trust/'],
+  ['/download#download-macos', 'zh/download/#mac'],
+  ['/download#download-linux', 'zh/download/#check'],
+  ['/platform.html?locale=en-US#mind-tab-projection', 'en/examples/avatar/'],
+]
+async function oldLinks(p) {
+  const cases = legacy.map(({ original }, i) => [original, expected[i]]).concat(companion)
+  for (const [from, to] of cases) {
+    try {
+      if (to === 410) {
+        assert.equal((await p.request.get(host + from)).status(), 410)
+        log.push({ from, status: 410 })
+        continue
+      }
+      await p.goto(host + from, { waitUntil: 'domcontentloaded' })
+      await p.waitForURL((u) => u.pathname + u.hash === '/' + to, { waitUntil: 'domcontentloaded' })
+      await p.locator('main h1').first().waitFor()
+      if (to.includes('#')) await p.locator(':target').first().waitFor({ state: 'attached' })
+      if (from.endsWith('#hero-demo') || from.endsWith('#ownership-models'))
+        await p.frameLocator('.preview-dialog iframe').locator('.demo-home-frame').waitFor()
+      if (from.endsWith('#ownership-models'))
+        assert.match(
+          await p.locator('.preview-dialog iframe').getAttribute('src'),
+          /focus=text.generate/,
+        )
+      if (from.includes('from=')) await p.locator('[data-home-return]').waitFor()
+      const count = from.includes('carrier=')
+        ? listedMacWeb
+        : from.includes('origin=')
+          ? published.filter((a) => a.origin === 'open-source-adapted').length
+          : from.includes('tag=')
+            ? published.filter((a) => a.tag_ids.includes('notes')).length
+            : from.includes('q=')
+              ? 1
+              : 0
+      if (count) assert.equal(await p.locator('.app-card:visible').count(), count)
+      log.push({ from, to: p.url().slice(host.length), count: count || undefined })
+    } catch (e) {
+      failed.push([from, p.url(), e.message.slice(0, 270)])
+      console.error(failed.at(-1))
+    }
+  }
+  console.log('Legacy destinations', cases.length, 'failures', failed.length)
+}
+for (const path of [
+  '/account',
+  '/account/apps/open-notebook?lang=en',
+  '/login',
+  '/register',
+  '/api/test',
+  '/.well-known/nimi-apps',
+]) {
+  assert.equal(publicRoute(new URL(host + path), () => true).type, 'service')
+}
+for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
+  const b = await engines[name].launch(
+    name === 'firefox' && process.env.EXE ? { executablePath: process.env.EXE } : {},
+  )
+  try {
+    for (const mobile of name === 'firefox' ? [false] : [false, true]) {
+      const env = name + '-' + (mobile ? 'phone' : 'desktop')
+      const p = await b.newPage({
+        viewport: mobile ? { width: 360, height: 812 } : { width: 1390, height: 900 },
+        ...(mobile ? { isMobile: true, hasTouch: true } : {}),
+        reducedMotion: 'reduce',
+        serviceWorkers: 'block',
+      })
+      p.setDefaultTimeout(7500)
+      const issues = []
+      p.on('pageerror', (error) => issues.push(error.message))
+      await p.route('**/*', (r) => {
+        const url = r.request().url()
+        if (/^https?:/.test(url) && new URL(url).origin !== host) {
+          issues.push('remote ' + url)
+          return r.abort()
+        }
+        return r.continue()
+      })
+      await p.addInitScript(() =>
+        Object.defineProperty(navigator, 'clipboard', {
+          value: { writeText: async (t) => (window.lastCopy = t) },
+        }),
+      )
+      const at = (q) => p.locator(q).first()
+      const click = (q) => at(q)[mobile ? 'tap' : 'click']()
+      const attr = (q, k) => at(q).getAttribute(k)
+      const go = (path) => p.goto(host + '/' + path, { waitUntil: 'load' })
+      const current = () => new URL(p.url())
+      const test = async (task, fn) => {
+        try {
+          await fn()
+          assert.ok(
+            await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+            'Page overflow',
+          )
+          assert.deepEqual(issues, [])
+          log.push({ env, task })
+          console.log('OK', env, task)
+        } catch (e) {
+          failed.push([env, task, p.url(), e.message.slice(0, 450)])
+          console.error(failed.at(-1))
+        }
+        issues.length = 0
+      }
+      if (name === 'chromium' && !mobile) {
+        await test('host contract', async () => {
+          for (const [path, code] of [
+            ['/account', 404],
+            ['/login', 404],
+            ['/register', 404],
+            ['/en/no-such-page/', 404],
+            ['/zh/apps/', 200],
+            ['/window.html', 200],
+          ]) {
+            const res = await p.request.get(host + path)
+            assert.equal(res.status(), code)
+            if (code === 200) {
+              const headers = res.headers()
+              assert.equal(headers['x-frame-options'], path === '/window.html' ? 'SAMEORIGIN' : 'DENY')
+              assert.ok(
+                headers['content-security-policy'].includes(
+                  path === '/window.html' ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
+                ),
+              )
+            }
+          }
+          const sample = get('dist/zh/previews.json')
+          assert.ok(sample.home)
+          const file = host + '/demo/explore/heguan-voice.mp3'
+          assert.equal((await p.request.get(file, { headers: { Range: 'bytes=2-6' } })).status(), 206)
+          assert.equal(
+            (await p.request.get(file, { headers: { Range: 'bytes=90000000-' } })).status(),
+            416,
+          )
+        })
+        await oldLinks(p)
+      }
+      await test('section search', async () => {
+        for (const [lang, q, dest] of [
+          ['zh', '双窗口', 'developers/#readers'],
+          ['en', 'Vercel AI SDK', 'developers/#code'],
+          ['zh', '撤回授权', 'platform/#permission'],
+          ['zh', '极光', 'home/#everyday'],
+        ]) {
+          await go(lang + '/search/?q=' + encodeURIComponent(q))
+          await click('.results a[href$="' + dest + '"]')
+          await p.waitForURL((u) => u.pathname + u.hash === '/' + lang + '/' + dest)
+        }
+      })
+      await test('catalog context and return', async () => {
+        await go('apps?lang=zh&carrier=hosted-web&os=macos&sort=updated')
+        const cards = p.locator('.app-card:visible')
+        assert.equal(await cards.count(), listedMacWeb)
+        const dates = await cards.evaluateAll((a) => a.map((i) => Date.parse(i.dataset.updated)))
+        assert.deepEqual(
+          dates,
+          [...dates].sort((a, b) => b - a),
+        )
+        await click('#app-open-notebook a')
+        await at('.product-header').waitFor()
+        await p.waitForURL(
+          (u) => u.pathname.endsWith('/open-notebook/') && !u.searchParams.has('catalog'),
+        )
+        assert.match(
+          new URL(await attr('[data-language]', 'href')).searchParams.get('catalog'),
+          /platform=web/,
+        )
+        await click('.product-header .back')
+        await p.waitForURL(/#app-open-notebook$/, { waitUntil: 'load' })
+        assert.equal(await cards.count(), listedMacWeb)
+        await click('.catalog-find .reset')
+        await p.waitForFunction(
+          (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
+          published.length,
+        )
+        await go('en/apps/?after=old&limit=4&tag=notes')
+        await at('[data-page-change]').waitFor()
+        assert.equal(await cards.count(), published.filter((a) => a.tag_ids.includes('notes')).length)
+      })
+      await test('explicit return and private intent', async () => {
+        for (const q of ['from=another', 'from=open-notebook&from=other', 'from=https://example.com']) {
+          await go('en/apps/open-notebook/?' + q)
+          assert.equal(await at('[data-home-return]').isVisible(), false)
+        }
+        await go('en/apps/open-notebook/?from=open-notebook')
+        await at('[data-home-return]').waitFor()
+        assert.equal(
+          new URL(await attr('[data-home-return]', 'href')).pathname,
+          '/account/apps/open-notebook',
+        )
+        await click('.product-header [data-copy]')
+        assert.ok(!new URL(await p.evaluate(() => window.lastCopy)).searchParams.has('from'))
+        await go('zh/apps/voicestudio/?from=voicestudio')
+        assert.equal(await p.locator('[data-home-return]').count(), 0)
+      })
+      await test('Home access from product', async () => {
+        await go('zh/apps/open-notebook/#permissions')
+        await click('#permissions [data-surface=apps]')
+        const frame = p.frameLocator('.preview-dialog iframe')
+        await frame.locator('.demo-apps-workspace').waitFor()
+        assert.match(await frame.locator('body').innerText(), /声明的 Nimi Access/)
+        await click('[data-share]')
+        assert.match(
+          await p.evaluate(() => window.lastCopy),
+          /focus=io.github.nimiplatform.open-notebook/,
+        )
+        await click('[data-end]')
+        await p.waitForURL((u) => !u.searchParams.has('focus'))
+        assert.equal(current().pathname, '/zh/apps/open-notebook/')
+        assert.equal(current().hash, '#permissions')
+      })
+      await test('two independent grants', async () => {
+        await go('zh/platform/#permission')
+        const read = () => attr('[data-badge]', 'data-state')
+        await click('[data-deny]')
+        assert.equal(await read(), 'no')
+        await click('[data-grant]')
+        assert.equal(await read(), 'yes')
+        await click('[data-word]')
+        assert.equal(await read(), 'yes')
+        await click('[data-route=cloud]')
+        assert.equal(await read(), 'revoked')
+        assert.ok(await at('.translation').isVisible())
+        assert.match(await at('.permit-board .outcome').textContent(), /费用/)
+        await click('[data-word]')
+        await click('[data-grant]')
+        await click('[data-grant]')
+        assert.equal(await attr('[data-word-status]', 'data-state'), 'yes')
+        await click('[data-reset-flow]')
+        assert.equal(await read(), 'waiting')
+        assert.ok(!(await at('.translation').isVisible()))
+      })
+      await test('model choices and sample configuration', async () => {
+        await go('en/capabilities/#text.embed')
+        const key = '[data-option="text.embed"]'
+        await click(key)
+        await at('#model-drawer input').fill('Nomic')
+        assert.ok((await p.locator('.model-lines [role=listitem]').count()) > 0)
+        await click('[data-list=providers]')
+        assert.equal(await at('#model-drawer input').inputValue(), '')
+        await p.keyboard.press('Escape')
+        await at('#model-drawer').waitFor({ state: 'hidden' })
+        if (!mobile && name === 'chromium')
+          assert.ok(await at(key).evaluate((b) => b === document.activeElement))
+        await click(key)
+        await click('[data-model-home]')
+        const frame = p.frameLocator('.preview-dialog iframe')
+        await frame.locator('.demo-home-frame').waitFor()
+        assert.match(await frame.locator('body').innerText(), /Nomic Embed Text/)
+      })
+      await test('two readers', async () => {
+        await go('zh/developers/#readers')
+        await click('[data-dual-a-summarize]')
+        await click('[data-dual-a-mode=cloud]')
+        await at('[data-pulse-state=idle]').waitFor()
+        await click('[data-dual-a-summarize]')
+        await at('[data-pulse-state=done]').waitFor()
+        if (mobile) await click('[data-reader-pick=b]')
+        await click('[data-decline]')
+        assert.equal(await attr('[data-window=user-b]', 'data-access-mode'), 'guest')
+        await click('[data-dual-b-action]')
+        await at('[data-shelf-kind=connected]').waitFor()
+        assert.equal(await attr('[data-window=user-a]', 'data-route-mode'), 'cloud')
+        await click('[data-dual-b-action]')
+        if (mobile) await click('[data-reader-pick=a]')
+        assert.ok(await at('[data-dw-summary-box]').isVisible())
+      })
+      if (name === 'chromium' && !mobile)
+        await test('cancel an in-flight summary', async () => {
+          await p.emulateMedia({ reducedMotion: 'no-preference' })
+          await go('en/developers/#readers')
+          await click('[data-dual-a-summarize]')
+          await at('[data-pulse-state=running]').waitFor()
+          await click('[data-dual-a-mode=cloud]')
+          await p.waitForTimeout(1150)
+          assert.equal(await attr('[data-window=user-a]', 'data-pulse-state'), 'idle')
+          assert.equal(await p.locator('[data-dw-summary-box]').count(), 0)
+          await p.emulateMedia({ reducedMotion: 'reduce' })
+        })
+      await test('example code and relay', async () => {
+        await go('en/developers/?snippet=vercel#code')
+        await click('[data-clipboard=stream-example]')
+        assert.match(await p.evaluate(() => window.lastCopy), /sdk-adapter-vercel-ai/)
+        await click('[data-step=sdk]')
+        await click('[data-clipboard=sample]')
+        assert.doesNotMatch(await p.evaluate(() => window.lastCopy), /sdk-adapter-vercel-ai/)
+        for (const step of [2, 3, 4, 1]) {
+          await click('.relay [data-step="' + step + '"]')
+          assert.equal(await attr('.relay-view:visible', 'data-step-panel'), String(step))
+        }
+      })
+      await test('public weather and private choices', async () => {
+        await go('zh/home/?habitat=polar-station#everyday')
+        const report = () => at('.life-report').innerText()
+        const before = await report()
+        await click('[data-weather]')
+        assert.notEqual(await report(), before)
+        await click('.life-toggle')
+        assert.match(await at('.life-status').innerText(), /便签/)
+        await click('.life-clock button:last-child')
+        await click('.life-toggle + .life-toggle')
+        assert.match(await at('.life-status').innerText(), /免打扰[\s\S]*各自回屋/)
+        const dest = new URL(await attr('[data-language]', 'href'))
+        assert.equal(dest.searchParams.get('sky'), 'changed')
+        assert.equal(dest.searchParams.size, 2)
+        await p.goto(dest.href)
+        await at('[data-weather][aria-pressed=true]').waitFor()
+        assert.equal(await attr('.life-toggle', 'aria-checked'), 'false')
+        await click('.life-picks button:first-child')
+        assert.notEqual(current().searchParams.get('habitat'), 'polar-station')
+      })
+      await test('world address, keyboard and swipe', async () => {
+        await go('zh/worlds/?frame=2')
+        assert.match(await attr('.world-reel .feature a', 'href'), /whalebone-post/)
+        await click('[data-dir="1"] span')
+        assert.equal(current().searchParams.get('world'), 'cloudvein-oceans')
+        await at('.reel-strip').press('ArrowLeft')
+        assert.equal(current().searchParams.has('frame'), false)
+        assert.equal(current().searchParams.get('world'), 'whalebone-post')
+        assert.match(await attr('[data-language]', 'href'), /world=whalebone-post/)
+        const box = await at('.reel-strip').boundingBox()
+        await p.mouse.move(box.x + box.width * 0.64, box.y + 120)
+        await p.mouse.down()
+        await p.mouse.move(box.x + box.width * 0.28, box.y + 124, { steps: 7 })
+        await p.mouse.up()
+        assert.equal(current().searchParams.get('world'), 'cloudvein-oceans')
+        await click('.world-reel .feature a')
+        await p.waitForURL(/worlds\/cloudvein-oceans\//)
+        await click('.world-title .back')
+        await p.waitForURL(/world=cloudvein-oceans#worlds/)
+        await click('.reel-cast a')
+        await p.waitForURL(/characters\//)
+      })
+      await p.close()
+    }
+  } finally {
+    await b.close()
+  }
+}
+fs.writeFileSync(
+  'output/migration-' + (process.env.ENGINES || 'chromium,webkit') + '.json',
+  JSON.stringify({ log, failed }, null, 2),
+)
+assert.equal(failed.length, 0)

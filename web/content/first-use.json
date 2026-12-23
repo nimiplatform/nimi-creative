@@ -1,0 +1,206 @@
+{
+  "open-notebook": [
+    "新建笔记本，粘贴书中一段获准使用的文字。只选这份资料，问「作者依据哪句话得出结论？」点开引用核对原文，把有用的回答存成笔记。",
+    "Start a notebook and paste a short passage you can share. Select just that source. Ask “Which sentence supports the author’s conclusion?” Follow a citation back to the text, then save a useful answer as a note."
+  ],
+  "bolt-diy": [
+    "用一页空白原型试改一个按钮的文字。对照代码差异和页面预览，再决定是否保留。",
+    "Try a button label change in a throwaway prototype. Check both the diff and the page preview."
+  ],
+  "chatbox": [
+    "贴一条自己的短笔记，请它列出里面尚未回答的一个问题。",
+    "Paste a short note and ask for one question it leaves unanswered."
+  ],
+  "data-formulator": [
+    "用三行虚构的月度数据做一张柱状图，回到表里核对最高的一项。",
+    "Chart three months of sample data and check the tallest bar against the table."
+  ],
+  "deeptutor": [
+    "打开电脑上的学习工作区，用一页材料提出一个问题，逐步核对解答里的引用。",
+    "In the PC learning workspace, ask about one page and check the explanation against its citations."
+  ],
+  "deer-flow": [
+    "从公开研究样例里选一条论断，沿着来源链接核对。自己的项目需要登录。",
+    "Choose a claim in the public research sample and follow its source. Sign in for personal projects."
+  ],
+  "inscape": [
+    "用一个无关隐私的小选择开始圆桌，比较两种看法。此工具面向成年人。",
+    "Bring a small everyday choice to the roundtable. Compare two perspectives. For adults."
+  ],
+  "io-github-nimiplatform-ai-pose-gallery-zh": [
+    "用获准使用的姿态与服装参考做一张拼图，生成前先看构图。",
+    "Combine a pose and an outfit you have permission to use. Inspect the layout before generation."
+  ],
+  "jev-search": [
+    "搜一个熟悉的公共话题，打开两条原始链接，比较它们的发布时间。",
+    "Search for a familiar topic and compare the publication dates of two original sources."
+  ],
+  "jev-ultrafast": [
+    "从一个公开网页开始，查看拟执行的下一步，先试着拒绝一次。",
+    "Start on a public page. Review the proposed next step and try declining it."
+  ],
+  "meetily": [
+    "录一段自己的模拟会议发言，对照录音检查谁负责哪个行动项。",
+    "Use a short mock meeting recording of yourself. Check task assignments against the audio."
+  ],
+  "moneyprinterturbo": [
+    "用两句脚本和自己的素材剪一条短片，检查字幕的时间点。",
+    "Cut a short clip from two lines of script and your own footage. Check the subtitle timing."
+  ],
+  "next-ai-draw-io": [
+    "描述一个三步流程，生成后手动移动一个节点，导出结果。",
+    "Describe a three-step process. Move one node in the resulting diagram and export it."
+  ],
+  "nextchat": [
+    "用同一个问题开始两段短对话，比较回答中给出的依据。",
+    "Ask the same question in two short chats and compare the reasoning."
+  ],
+  "note-gen": [
+    "先写三行文字，再整理成一条带标题的笔记。重新打开它看看。",
+    "Write three lines, turn them into a titled note and reopen it."
+  ],
+  "odd-bureau": [
+    "选一张自己拍的静物照片，看看画面中的哪些细节进入了故事。",
+    "Use your own still life and see which details find their way into the story."
+  ],
+  "opencut": [
+    "导入十秒自己的视频，剪掉开头一秒，再检查字幕起点。",
+    "Import ten seconds of your footage. Trim the first second and check where the subtitles begin."
+  ],
+  "openmontage": [
+    "用三句说明和自己的配图做一段短片，检查第一句旁白和画面是否对应。",
+    "Pair three sentences with your own images. Check whether the opening shot fits the narration."
+  ],
+  "openwhispr": [
+    "读一条自己的待办事项，把转写结果里的名字和时间核对一遍。",
+    "Dictate a reminder and check the names and times in the transcript."
+  ],
+  "overtone": [
+    "为同一段副歌准备两个版本，切换试听，记录哪一处改动更合适。",
+    "Make two versions of a chorus, listen to both and note which change works better."
+  ],
+  "paperless-ai": [
+    "选一份无敏感信息的文档，围绕一个日期提问，回到原文验证。",
+    "Ask about a date in a non-sensitive document. Verify it in the original."
+  ],
+  "parentos": [
+    "用虚构的日常片段试记一条成长记录。先核对资料存储方式。",
+    "Check storage settings, then try a sample journal entry using fictional details."
+  ],
+  "presenton": [
+    "用三个要点生成一份简短演示，改写第一页的标题。",
+    "Turn three points into a short deck. Edit the first slide title."
+  ],
+  "prompt-optimizer": [
+    "写一条提示词草稿，刷新网页检查草稿。要让模型改写时再登录。",
+    "Write a prompt and reload in the same browser to check the draft. Sign in to run a model."
+  ],
+  "realm-persona-studio": [
+    "给一位虚构角色写一句问候，换一种语气再读一次。",
+    "Write a greeting for an original character. Change the tone and read it again."
+  ],
+  "realm-world-studio": [
+    "写一条世界规则，再想一件只有这条规则成立时才会发生的小事。",
+    "Write a world rule and one small event that could happen only under that rule."
+  ],
+  "screenshot-to-code": [
+    "打开内置示例，切换到手机预览，再查看生成页面的 HTML。",
+    "Open the built-in example, switch to the mobile preview and inspect the HTML."
+  ],
+  "shijing": [
+    "先读一份示例盘，找一个不熟悉的术语，再提出一个具体问题。",
+    "Explore a sample chart, pick an unfamiliar term and ask a specific question."
+  ],
+  "sillytavern": [
+    "写一张自己的角色卡，开始一段短对话，检查语气是否合适。",
+    "Write your own character card and try a short exchange to test the tone."
+  ],
+  "storybook": [
+    "读到第一次分岔，选一条路，再为另一条路写一个开头。",
+    "Read to the first fork. Pick a path, then sketch an opening for the other one."
+  ],
+  "toonflow-app": [
+    "把三句脚本排成三格分镜，交换两个镜头看节奏的变化。",
+    "Lay out three lines as storyboards. Swap two shots to hear the change in rhythm."
+  ],
+  "voicestudio": [
+    "用获准的声音朗读一小段自写文字。改一处停顿，试听差别。",
+    "Narrate a paragraph you wrote using a voice you can use. Adjust a pause and listen again."
+  ],
+  "open-pencil": [
+    "打开示例设计，把 Hello. 改成自己的标题。保存为 .fig 副本。在另一个窗口重新打开，找到文字图层，再改一个字。",
+    "Open the demo design. Change “Hello.” to your own title. Save a .fig copy. Open it in another window, find the text layer and change one more word."
+  ],
+  "actual": [
+    "若能加载示例账本，选一个支出类别，核对月度总额和一笔明细。",
+    "If the demo budget loads, check a category total against a transaction."
+  ],
+  "asbplayer": [
+    "用自己的练习字幕定位一句话，调好字号，再下载带时间码的字幕。",
+    "Find a line in a practice subtitle file, adjust the type size and export the timed captions."
+  ],
+  "calino": [
+    "在本地日历记一件虚构的事，切到议程再找到它。",
+    "Add a sample event and find it in the agenda."
+  ],
+  "cboard": [
+    "选一张图卡，再用退格键撤回。试试另一组表达。",
+    "Choose a symbol, use Backspace to remove it, and try a different sequence."
+  ],
+  "circuitjs1": [
+    "打开示例电路，对照波形观察开关变化。",
+    "Inspect a sample circuit and watch the trace as you toggle a switch."
+  ],
+  "drawnix": [
+    "画两个节点，用箭头连起来，再移动其中一个。",
+    "Connect two shapes with an arrow, then move one of them."
+  ],
+  "gdevelop": [
+    "打开一个示例项目，检查场景中对象与事件的关系。",
+    "Explore a sample project and check how objects relate to events in a scene."
+  ],
+  "hydra": [
+    "打开内置补丁库，比较两种图案的参数。",
+    "Open the built-in patch library and compare two patterns."
+  ],
+  "magicmirror": [
+    "先在面板上调整一种时钟显示方式。",
+    "Change the way the clock appears on the dashboard."
+  ],
+  "molstar": [
+    "用内置结构样例试着旋转视角，打开控制面板。",
+    "Explore a built-in structure, rotate the view and open the controls."
+  ],
+  "opendaw": [
+    "用示例工程检查时间线和轨道，试着调整一条轨道的音量。",
+    "Inspect the timeline and tracks of an example project, then adjust a track level."
+  ],
+  "parchment": [
+    "打开内置文字冒险，试着输入一个方向。",
+    "Open the built-in text adventure and try a direction."
+  ],
+  "peri": [
+    "查看年份和月份的切换方式。在记录私人资料前确认设备由谁使用。",
+    "Explore year and month views. Check who can use this device before recording anything private."
+  ],
+  "qwerty-learner": [
+    "选一章练习拼写，再回看错词。",
+    "Pick a chapter, practice typing and review mistakes."
+  ],
+  "stage": [
+    "在舞台和制作页面之间切换，先核对需要的肖像、音频与模型。",
+    "Visit the stage and production views. Check the portrait, audio and model requirements."
+  ],
+  "storyforge": [
+    "从作品总览打开章节，查看一个名字怎样关联人物档案。",
+    "Find a chapter from the project overview and trace a name to a character profile."
+  ],
+  "trek": [
+    "从示例旅行中挑一天，对照当天的地点和行程。",
+    "Choose a day in the sample trip and compare stops with the itinerary."
+  ],
+  "youth-fantasy-engine": [
+    "打开示范作品，对照正文和旁边的人物资料。",
+    "Explore the sample story alongside its character notes."
+  ]
+}

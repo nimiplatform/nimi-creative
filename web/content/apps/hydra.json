@@ -1,0 +1,316 @@
+{
+  "schema_version": 2,
+  "app_id": "io.github.nimiplatform.hydra",
+  "slug": "hydra",
+  "publisher_id": "nimi-official",
+  "display_name": "Hydra Video Synth",
+  "names": {
+    "en": "Hydra Video Synth",
+    "zh": "Hydra 视频合成器"
+  },
+  "taglines": {
+    "en": "Write a few lines and watch the pattern move",
+    "zh": "写几行代码，让图案动起来"
+  },
+  "summaries": {
+    "en": "Code moving visuals over a live WebGL canvas. Combine waves, noise and geometric shapes, then run the sketch again to see what each change does.",
+    "zh": "在 WebGL 画布上用代码制作动态影像。组合波纹、噪声和几何图形，修改参数后重新运行，观察画面的变化。"
+  },
+  "default_locale": "en",
+  "origin": "open-source-adapted",
+  "upstream": {
+    "name": "Hydra Video Synth",
+    "url": "https://github.com/hydra-synth/hydra"
+  },
+  "distribution_modes": [
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [],
+  "pc_target_releases": {},
+  "capabilities": [
+    "text.generate"
+  ],
+  "primary_genre": "video-media",
+  "secondary_genres": [
+    "creative-studio"
+  ],
+  "tag_ids": [
+    "video",
+    "creativity",
+    "editing"
+  ],
+  "accent_color": "#9967EF",
+  "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.hydra/30e063fff9fae13a0bbbd3a5592b614c4222718b6229730583819d63f1e46de3.png"
+      },
+      "alt": {
+        "en": "Hydra Video Synth",
+        "zh": "Hydra 视频合成器"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "Hydra Video Synth beside a luminous spiral of multicolored lines",
+        "zh": "Hydra Video Synth 标志与彩色发光线条组成的螺旋"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "Hydra Video Synth beside a luminous spiral of multicolored lines",
+        "zh": "Hydra Video Synth 标志与彩色发光线条组成的螺旋"
+      },
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/nimiplatform/hydra",
+  "safety_summary": {
+    "version": "1.5.3",
+    "declared": true
+  },
+  "displayed_version": null,
+  "web": {
+    "url": "https://hydra.nimi.xyz/",
+    "version": "1.5.3",
+    "client_id": "io.github.nimiplatform.hydra.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
+  "detail_status": "storefront_only",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "io.github.nimiplatform.hydra",
+    "default_locale": "en",
+    "primary_genre": "video-media",
+    "secondary_genres": [
+      "creative-studio"
+    ],
+    "tag_ids": [
+      "video",
+      "creativity",
+      "editing"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "Hydra Video Synth",
+        "summary": "Code moving visuals over a live WebGL canvas. Combine waves, noise and geometric shapes, then run the sketch again to see what each change does.",
+        "introduction_markdown": "# Hydra Video Synth\n\nCode moving visuals over a live WebGL canvas. Combine waves, noise and geometric shapes, then run the sketch again to see what each change does.\n\n## Try it in your browser without signing in\n\n1. Try the starter sketch or replace it with `osc(16, 0.08, 1.5).out()`. Click **Run all code** or press **Ctrl+Shift+Enter**.\n2. Change the first number, run the sketch again and compare the stripes. Open **Patches** to keep a named local draft, or press **Ctrl+Shift+S** to save the JavaScript file.\n\n## Data and limits\n\nA WebGL-capable browser is required. Each run opens a fresh isolated preview, so run dependent lines together. This web edition has no live microphone or camera input.\n\nGuest drafts stay in this browser. Export your code before clearing site data. Saving to a Nimi PC or sending a sketch to a model requires a separate connection.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/hydra/issues) · [Nimi adaptation](https://github.com/nimiplatform/hydra) · [Upstream project](https://github.com/hydra-synth/hydra)\n",
+        "tagline": "Write a few lines and watch the pattern move",
+        "highlights": [
+          {
+            "id": "kaleidoscope-tip",
+            "title": "Run a whole sketch",
+            "description": "Run related lines together so each part of your patch is available to the fresh preview.",
+            "showcase_id": "kaleidoscope"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "Hydra 视频合成器",
+        "summary": "在 WebGL 画布上用代码制作动态影像。组合波纹、噪声和几何图形，修改参数后重新运行，观察画面的变化。",
+        "introduction_markdown": "# Hydra 视频合成器\n\n在 WebGL 画布上用代码制作动态影像。组合波纹、噪声和几何图形，修改参数后重新运行，观察画面的变化。\n\n## 无需登录，在浏览器中试用\n\n1. 试试初始画面，或把代码改为 `osc(16, 0.08, 1.5).out()`。点击 **Run all code** 或按 **Ctrl+Shift+Enter** 运行。\n2. 改动第一个数字，再次运行并比较条纹。打开 **Patches** 保存具名本地草稿，或按 **Ctrl+Shift+S** 保存 JavaScript 文件。\n\n## 数据与限制\n\n浏览器需要支持 WebGL。每次运行都会新建隔离预览，请把相互依赖的代码一起运行。网页版不提供实时麦克风或摄像头输入。\n\n访客草稿保存在当前浏览器里。清除站点数据前请导出代码。保存到 Nimi 电脑或把代码发送给模型需要另行连接。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/hydra/issues) · [Nimi 适配源码](https://github.com/nimiplatform/hydra) · [上游项目](https://github.com/hydra-synth/hydra)\n",
+        "tagline": "写几行代码，让图案动起来",
+        "highlights": [
+          {
+            "id": "kaleidoscope-tip",
+            "title": "运行整段代码",
+            "description": "把相互依赖的代码一起运行，让每次新建的预览都包含完整效果。",
+            "showcase_id": "kaleidoscope"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.hydra/30e063fff9fae13a0bbbd3a5592b614c4222718b6229730583819d63f1e46de3.png"
+        },
+        "alt": {
+          "en": "Hydra Video Synth",
+          "zh": "Hydra 视频合成器"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "Hydra Video Synth beside a luminous spiral of multicolored lines",
+          "zh": "Hydra Video Synth 标志与彩色发光线条组成的螺旋"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.hydra/38338177f61d43806011b46533c387eaccb6ff026d454a7b885b4b9b13ee865d.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "Hydra Video Synth beside a luminous spiral of multicolored lines",
+          "zh": "Hydra Video Synth 标志与彩色发光线条组成的螺旋"
+        },
+        "focal_point": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "showcase": [
+        {
+          "id": "oscillator",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.hydra/3d3b0384a748472cc21dfd18c7ddd9f00c92d29711932e8e9f0143207e471409.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.hydra/3d3b0384a748472cc21dfd18c7ddd9f00c92d29711932e8e9f0143207e471409.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.hydra/3d3b0384a748472cc21dfd18c7ddd9f00c92d29711932e8e9f0143207e471409.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Bend a wave",
+            "zh": "让波纹弯曲"
+          },
+          "caption": {
+            "en": "Start with an oscillator, rotate the pattern and use noise to bend its stripes. Change the frequency to bring the bands closer together.",
+            "zh": "从振荡器开始，旋转图案，再用噪声扭曲条纹。调整频率，看看色带间距如何变化。"
+          },
+          "alt": {
+            "en": "Original example code above an undulating WebGL pattern in blue and green",
+            "zh": "原创示例代码和在 WebGL 画布上起伏的蓝绿色波纹"
+          }
+        },
+        {
+          "id": "kaleidoscope",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.hydra/a0a7511742b008ec5884a7e77a3c7c5a080d32705dfc18ebafea25660be31093.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.hydra/a0a7511742b008ec5884a7e77a3c7c5a080d32705dfc18ebafea25660be31093.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.hydra/a0a7511742b008ec5884a7e77a3c7c5a080d32705dfc18ebafea25660be31093.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Build a kaleidoscope",
+            "zh": "组合万花筒图案"
+          },
+          "caption": {
+            "en": "Repeat a hexagon and apply kaleidoscope symmetry. Multiply it by a colorful oscillator to light up the edges.",
+            "zh": "重复排列六边形，叠加万花筒对称效果，再与彩色振荡器的输出相乘，让边缘显出颜色。"
+          },
+          "alt": {
+            "en": "Sample live sketch of colorful mirrored hexagons on a black canvas beside the code",
+            "zh": "黑色画布上呈镜像排列的彩色六边形，左侧显示示例代码"
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#9967EF",
+    "surface_tone": "dark"
+  },
+  "technical": null
+}

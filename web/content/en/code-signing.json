@@ -1,0 +1,892 @@
+{
+ "title": "Code signing policy",
+ "tree": [
+  [
+   "div",
+   {},
+   [
+    [
+     "p",
+     {},
+     [
+      "Trust and release integrity"
+     ]
+    ],
+    [
+     "p",
+     {},
+     [
+      "This policy explains how to verify Nimi release artifacts and the scope of the planned Windows Authenticode signing workflow."
+     ]
+    ],
+    [
+     "aside",
+     {},
+     [
+      [
+       "span",
+       {},
+       [
+        "Current status"
+       ]
+      ],
+      [
+       "strong",
+       {},
+       [
+        "Public Beta verification and Windows signing status"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "The current Beta provides signed update manifests for macOS arm64 and Windows x86_64. Windows installers are published without Authenticode signing; they carry no SignPath signature."
+       ]
+      ]
+     ]
+    ],
+    [
+     "p",
+     {},
+     [
+      "Release status updated December 13, 2026"
+     ]
+    ]
+   ]
+  ],
+  [
+   "article",
+   {},
+   [
+    [
+     "section",
+     {
+      "id": "status"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "Status"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "The published Beta installers use channel=beta. Nimi-0.4.0-macos-arm64.pkg requires macOS 26.0 or later. Nimi-0.4.0-windows-amd64.exe requires Windows 10.0.19041 or later. Verify the signed update manifest for each platform."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Nimi publishes the Windows Beta without Windows Authenticode signing. The installer verifies Ed25519 release metadata and the complete inventory of installed files in the protected Program Files directory."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "For macOS arm64, the platform release workflow requires Apple Developer ID signing, notarization, and stapling for admitted PKG installers. On Windows, Authenticode-signed RC and Stable releases remain gated on connecting a formal production Authenticode signer. The beta channel remains independent from Stable, and arbitrary unsigned files never grant protected-local permissions."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Until approval and production workflow integration are complete, Nimi does not claim or imply that SignPath or SignPath Foundation has signed any artifact."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "planned-attribution"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "Planned attribution"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "If the application is approved and the production signing workflow is enabled, Nimi plans to use the following attribution:"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        [
+         "strong",
+         {},
+         [
+          "Free code signing provided by SignPath.io, certificate by SignPath Foundation."
+         ]
+        ]
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "This attribution applies only after formal SignPath approval and production signing workflow integration."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "scope"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "Scope of signed artifacts"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "The current Beta signs product update manifests with the platform Ed25519 key. The previously stated initial SignPath application scope remains the Nimi-owned Windows x86_64 Runtime executable nimi.exe; publishing the Beta does not expand that separate planned signing scope."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "While Windows Authenticode signing is pending, the Windows Beta establishes protected-local trust through verified Ed25519 release metadata, the complete Windows installed inventory, and protected Program Files ownership and locked bytes. Nimi signs only its own reviewed public-source artifacts and never uses its signing identities to sign third-party Apps or upstream binaries."
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
+        [
+         "li",
+         {},
+         [
+          "Platform metadata signing (active in Beta): Ed25519-signed update manifests binding release installers, SHA-256 digests, sizes, cohorts, and the Windows installed inventory."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Planned initial SignPath scope: the Nimi-owned Windows x86_64 Runtime executable nimi.exe."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Third-party Apps, upstream binaries, installers, service helpers, repair helpers, and the Kit .node addon remain outside that initial SignPath request."
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {},
+     [
+      [
+       "h2",
+       {},
+       [
+        "Third-party and upstream binaries"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Nimi does not use its signing identity to sign third-party Apps or upstream binaries. Current Beta releases publish build/update metadata and the Windows installed inventory JSON rather than a standalone SBOM; future Authenticode-signed production releases will disclose included components through their accompanying license and SBOM materials."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {},
+     [
+      [
+       "h2",
+       {},
+       [
+        "Build origin and release process"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "The source repository is https://github.com/nimiplatform/nimi. GitHub Actions is the only production build system. Production signing does not accept arbitrary binaries uploaded from a developer workstation."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Product releases use nimi/v<version>, Desktop uses desktop/v<version>, and Runtime uses runtime/v<version>. Read the prerelease marker and metadata.channel in the signed manifest to identify the release stage. RC and Stable Windows releases require their own reviewed artifacts."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "In the current Public Beta workflow, GitHub Actions builds the macOS arm64 PKG and Windows x86_64 installer, generates the platform build metadata and Windows installed inventory JSON, and signs the update manifests with the platform Ed25519 key. Unsigned Windows binaries are never retroactively signed or promoted into Stable."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Every future SignPath signing request requires explicit human approval. Any production signing workflow and all build scripts live with the source and are reviewed through the repository contribution process."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        [
+         "a",
+         {
+          "href": "https://github.com/nimiplatform/nimi"
+         },
+         [
+          "https://github.com/nimiplatform/nimi"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "team"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "Team roles"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Nimi is currently a single-maintainer open-source project supported by the registered company Nimi Network Limited."
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
+        [
+         "li",
+         {},
+         [
+          "Authors / Committers: @snowzane authors and commits project changes."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Reviewers: @snowzane reviews external contributions before merge."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Signing Approvers: @snowzane is the designated sole signing approver; no production signing request can be made while the provider and protected workflow remain unavailable."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Signing approval is an explicit release action. GitHub commit access alone does not approve a signing request, even while the same sole maintainer currently holds both responsibilities."
+         ]
+        ]
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        [
+         "a",
+         {
+          "href": "https://github.com/snowzane"
+         },
+         [
+          "@snowzane on GitHub"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "access"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "MFA and access control"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "The GitHub organization currently enforces MFA for its members. SignPath access has not been granted; no future SignPath membership or production-signing access may be granted until MFA is enabled and verified for that member."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Signing-approver assignment is distinct from ordinary contribution permission, and every request requires the signing approver to act explicitly. SignPath and GitHub tokens are never committed to the repository. Before production activation, any signing credential must be restricted to the protected workflow."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "The protected SignPath signing environment and its manual approval rule are not yet configured, so Authenticode-signed Windows RC and Stable releases remain blocked until that integration is complete."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "metadata"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "Artifact identity and metadata"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "The Beta’s signed update manifest binds the product version, channel, platform, component cohort, installer digest and size, and compatibility requirements. Build metadata and the Windows installed inventory are separate release assets. Future Authenticode signing additionally requires the declared PE identity, SHA-256 signature, and RFC 3161 timestamp."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "For the current Beta, release admission requires schema-valid, fresh, Ed25519-verified update manifests and exact inventory/hash matching; the release does not publish a separate standalone checksums text file or SBOM. Before a future Authenticode-signed Stable Windows release is admitted, the workflow must also verify every Authenticode signature and publish SHA-256 checksums, an SBOM, and accompanying verification materials; any signer, version, or hash mismatch blocks publication."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Formal SignPath Windows Authenticode signing is not yet integrated. Until that workflow is active, Windows Beta installers remain unsigned for Authenticode and are verified through Ed25519-signed release metadata and the installed file inventory."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "verification"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "Verification instructions"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Before running the Windows installer, compare its SHA-256 digest and byte size with the Ed25519-signed update manifest for the same release. For an Authenticode-signed release, also perform the certificate checks below."
+       ]
+      ],
+      [
+       "h3",
+       {},
+       [
+        "PowerShell"
+       ]
+      ],
+      [
+       "pre",
+       {},
+       [
+        [
+         "code",
+         {},
+         [
+          "Get-AuthenticodeSignature <path> | Format-List"
+         ]
+        ]
+       ]
+      ],
+      [
+       "h3",
+       {},
+       [
+        "Windows SDK"
+       ]
+      ],
+      [
+       "pre",
+       {},
+       [
+        [
+         "code",
+         {},
+         [
+          "signtool verify /pa /all /v <path>"
+         ]
+        ]
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
+        [
+         "li",
+         {},
+         [
+          "Current Beta: Ed25519 signature on the update manifest verifies against the repository's platform public key, with channel=beta."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Future Authenticode-signed releases: Authenticode Status is Valid and Publisher is SignPath Foundation (applicable only after formal SignPath enablement; current Windows Beta installers are unsigned)."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "The asset version, platform, and minimum OS version match the release metadata."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "The installer and metadata files came from https://nimi.ai/download or https://github.com/nimiplatform/nimi/releases."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "The file's SHA-256 digest and byte size match the release-owned build and update metadata JSON files attached to that same release."
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "privacy"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "Privacy and network behavior"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Local-first does not mean never online. Local features and local Runtime execution process eligible work on the device. When a user explicitly selects a cloud provider, the request content and required metadata are sent to that provider under its terms."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Realm and account operations send the information needed for authentication, account management, ecosystem identity, and selected synchronization to Nimi Realm services. Website analytics, cookies, logs, and browser storage are governed by the Privacy Policy."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        [
+         "a",
+         {
+          "href": "/privacy?lang=en"
+         },
+         [
+          "https://nimi.ai/privacy"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "system-changes"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "System changes"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "The Windows x86_64 and macOS arm64 installers install Nimi Home, Runtime and required services in protected locations, including Program Files on Windows. Version 0.3.0 also includes Zhiyu and the original Avatar. The new stand-alone display apps require a compatible Home release."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Windows Beta verification: The Windows Beta establishes protected-local trust using Ed25519-signed release metadata, the complete Windows installed inventory JSON, and protected Program Files permissions. It never installs a development self-signed certificate into LocalMachine Root or TrustedPublisher and never requires disabling OS security controls."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "User data separation: Models, dependencies, environments, app/account data, and scoped caches are stored under the user-selected nimi_data folder, separate from installed program files. Protected Runtime writes standard logs to stdout and best-effort failure events to the OS log (such as Windows Event Log)."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Historical preview/dev builds: Earlier withdrawn portable ZIPs and a retired Windows local-development service prototype used separate paths (%ProgramFiles%\\Nimi\\Runtime, %ProgramData%\\Nimi\\Runtime\\Protected, and a local-dev self-signed certificate). Those paths and certificates apply only to retired development builds and never to public releases."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "uninstallation"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "Uninstallation"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "For uninstalling or recovering a Public Beta installation, use the guidance and official support for that exact release. Historical development-prototype cleanup commands below apply only to those older builds."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "User data (nimi_data): The user-selected nimi_data root is preserved by default and is separate from program files. Delete its models, dependencies, environments, apps, accounts, scoped caches, or configured logs/audit roots only with explicit user intent after backing up needed data; deletion is irreversible."
+       ]
+      ],
+      [
+       "details",
+       {},
+       [
+        [
+         "summary",
+         {},
+         [
+          "Historical development-prototype & withdrawn preview cleanup"
+         ]
+        ],
+        [
+         "p",
+         {},
+         [
+          "Historical Windows development prototype only: If you ran the earlier local-development service prototype, use an elevated PowerShell session to stop and delete the NimiRuntime service, remove %ProgramFiles%\\Nimi\\Runtime, and choose whether to preserve or remove %ProgramData%\\Nimi\\Runtime\\Protected (including memory.db and repair backups/sidecars). If that prototype installed a local-development certificate, remove it from LocalMachine Root and TrustedPublisher by its exact thumbprint (not applicable to Public Beta users)."
+         ]
+        ],
+        [
+         "p",
+         {},
+         [
+          "Historical withdrawn previews: If you downloaded the withdrawn portable Windows Runtime ZIP, close any running nimi.exe process and delete the extracted folder. For the retired source-local npm Kit package, run npm uninstall in that project."
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {},
+     [
+      [
+       "h2",
+       {},
+       [
+        "Historical unsigned releases"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Earlier mixed repository-wide previews were withdrawn. Check the product release tag and signed platform metadata for the scope and signing status of a specific artifact."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Windows Authenticode status is determined per file through Authenticode verification, while release manifest integrity and channel assignment are verified through the release's Ed25519-signed metadata—never inferred from version strings, filenames, or publication dates alone."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {},
+     [
+      [
+       "h2",
+       {},
+       [
+        "Revocation and incident response"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "SignPath Foundation or the project may revoke signing authorization after misuse, policy violation, or credential compromise. On a suspected signing incident, Nimi stops distribution, removes affected artifacts, investigates the release path, and publishes a security advisory before restoring distribution."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Report signing or security concerns privately through GitHub Security Advisories or security@nimi.ai."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        [
+         "a",
+         {
+          "href": "https://github.com/nimiplatform/nimi/security/advisories/new"
+         },
+         [
+          "GitHub Security Advisories"
+         ]
+        ],
+        " · ",
+        [
+         "a",
+         {
+          "href": "mailto:security@nimi.ai"
+         },
+         [
+          "security@nimi.ai"
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {},
+     [
+      [
+       "h2",
+       {},
+       [
+        "License and source boundary"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Nimi-owned Windows artifacts in signing scope are built from the public repository code covered by OSI-approved Apache-2.0 or MIT licenses. The private Realm implementation is not in this public repository and is not included in signed Windows artifacts."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Documentation and specification content uses its own content license and is not represented as the binary software license. Third-party components and their licenses remain separately governed and disclosed through the repository's license materials (and accompanying SBOM materials in future signed production releases)."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {},
+     [
+      [
+       "h2",
+       {},
+       [
+        "Official links"
+       ]
+      ],
+      [
+       "div",
+       {},
+       [
+        [
+         "a",
+         {
+          "href": "https://github.com/nimiplatform/nimi"
+         },
+         [
+          "Source code",
+          [
+           "span",
+           {},
+           [
+            "https://github.com/nimiplatform/nimi"
+           ]
+          ]
+         ]
+        ],
+        [
+         "a",
+         {
+          "href": "https://docs.nimi.ai"
+         },
+         [
+          "Documentation",
+          [
+           "span",
+           {},
+           [
+            "https://docs.nimi.ai"
+           ]
+          ]
+         ]
+        ],
+        [
+         "a",
+         {
+          "href": "https://github.com/nimiplatform/nimi/security/advisories/new"
+         },
+         [
+          "Security",
+          [
+           "span",
+           {},
+           [
+            "Private vulnerability report"
+           ]
+          ]
+         ]
+        ],
+        [
+         "a",
+         {
+          "href": "mailto:security@nimi.ai"
+         },
+         [
+          "security@nimi.ai",
+          [
+           "span",
+           {},
+           [
+            "Private security contact"
+           ]
+          ]
+         ]
+        ],
+        [
+         "a",
+         {
+          "href": "/privacy"
+         },
+         [
+          "Privacy Policy",
+          [
+           "span",
+           {},
+           [
+            "nimi.ai/privacy"
+           ]
+          ]
+         ]
+        ],
+        [
+         "a",
+         {
+          "href": "/code-signing"
+         },
+         [
+          "Code signing policy",
+          [
+           "span",
+           {},
+           [
+            "nimi.ai/code-signing"
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+}

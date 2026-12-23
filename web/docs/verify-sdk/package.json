@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ai-sdk/provider": "4.0.0",
+    "@nimiplatform/app-shell": "0.28.0",
+    "@nimiplatform/sdk": "0.27.1",
+    "@nimiplatform/sdk-adapter-vercel-ai": "0.11.0",
+    "ai": "7.1.4"
+  }
+}

@@ -1,0 +1,563 @@
+[
+  {
+    "slug": "actual",
+    "names": [
+      "Actual 预算记账",
+      "Actual Budget"
+    ],
+    "first": [
+      "若能加载示例账本，选一个支出类别，核对月度总额和一笔明细。",
+      "If the demo budget loads, check a category total against a transaction."
+    ]
+  },
+  {
+    "slug": "asbplayer",
+    "names": [
+      "asbplayer 字幕精听工坊",
+      "asbplayer"
+    ],
+    "first": [
+      "用自己的练习字幕定位一句话，调好字号，再下载带时间码的字幕。",
+      "Find a line in a practice subtitle file, adjust the type size and export the timed captions."
+    ]
+  },
+  {
+    "slug": "bolt-diy",
+    "names": [
+      "bolt.diy",
+      "bolt.diy"
+    ],
+    "first": [
+      "用一页空白原型试改一个按钮的文字。对照代码差异和页面预览，再决定是否保留。",
+      "Try a button label change in a throwaway prototype. Check both the diff and the page preview."
+    ]
+  },
+  {
+    "slug": "calino",
+    "names": [
+      "Calino 日历",
+      "Calino"
+    ],
+    "first": [
+      "在本地日历记一件虚构的事，切到议程再找到它。",
+      "Add a sample event and find it in the agenda."
+    ]
+  },
+  {
+    "slug": "cboard",
+    "names": [
+      "Cboard 沟通板",
+      "Cboard AAC"
+    ],
+    "first": [
+      "选一张图卡，再用退格键撤回。试试另一组表达。",
+      "Choose a symbol, use Backspace to remove it, and try a different sequence."
+    ]
+  },
+  {
+    "slug": "chatbox",
+    "names": [
+      "Chatbox",
+      "Chatbox"
+    ],
+    "first": [
+      "贴一条自己的短笔记，请它列出里面尚未回答的一个问题。",
+      "Paste a short note and ask for one question it leaves unanswered."
+    ]
+  },
+  {
+    "slug": "circuitjs1",
+    "names": [
+      "CircuitJS1 电路仿真器",
+      "CircuitJS1"
+    ],
+    "first": [
+      "打开示例电路，对照波形观察开关变化。",
+      "Inspect a sample circuit and watch the trace as you toggle a switch."
+    ]
+  },
+  {
+    "slug": "data-formulator",
+    "names": [
+      "Data Formulator",
+      "Data Formulator"
+    ],
+    "first": [
+      "用三行虚构的月度数据做一张柱状图，回到表里核对最高的一项。",
+      "Chart three months of sample data and check the tallest bar against the table."
+    ]
+  },
+  {
+    "slug": "deeptutor",
+    "names": [
+      "DeepTutor",
+      "DeepTutor"
+    ],
+    "first": [
+      "打开电脑上的学习工作区，用一页材料提出一个问题，逐步核对解答里的引用。",
+      "In the PC learning workspace, ask about one page and check the explanation against its citations."
+    ]
+  },
+  {
+    "slug": "deer-flow",
+    "names": [
+      "DeerFlow",
+      "DeerFlow"
+    ],
+    "first": [
+      "从公开研究样例里选一条论断，沿着来源链接核对。自己的项目需要登录。",
+      "Choose a claim in the public research sample and follow its source. Sign in for personal projects."
+    ]
+  },
+  {
+    "slug": "drawnix",
+    "names": [
+      "Drawnix 白板",
+      "Drawnix"
+    ],
+    "first": [
+      "画两个节点，用箭头连起来，再移动其中一个。",
+      "Connect two shapes with an arrow, then move one of them."
+    ]
+  },
+  {
+    "slug": "gdevelop",
+    "names": [
+      "GDevelop 游戏引擎",
+      "GDevelop"
+    ],
+    "first": [
+      "打开一个示例项目，检查场景中对象与事件的关系。",
+      "Explore a sample project and check how objects relate to events in a scene."
+    ]
+  },
+  {
+    "slug": "hydra",
+    "names": [
+      "Hydra 视频合成器",
+      "Hydra Video Synth"
+    ],
+    "first": [
+      "打开内置补丁库，比较两种图案的参数。",
+      "Open the built-in patch library and compare two patterns."
+    ]
+  },
+  {
+    "slug": "inscape",
+    "names": [
+      "心相",
+      "Inscape"
+    ],
+    "first": [
+      "用一个无关隐私的小选择开始圆桌，比较两种看法。此工具面向成年人。",
+      "Bring a small everyday choice to the roundtable. Compare two perspectives. For adults."
+    ]
+  },
+  {
+    "slug": "io-github-nimiplatform-ai-pose-gallery-zh",
+    "names": [
+      "AI 角色参考与合成工作台",
+      "Pose & Character Atlas"
+    ],
+    "first": [
+      "用获准使用的姿态与服装参考做一张拼图，生成前先看构图。",
+      "Combine a pose and an outfit you have permission to use. Inspect the layout before generation."
+    ]
+  },
+  {
+    "slug": "jev-search",
+    "names": [
+      "Jev Search",
+      "Jev Search"
+    ],
+    "first": [
+      "搜一个熟悉的公共话题，打开两条原始链接，比较它们的发布时间。",
+      "Search for a familiar topic and compare the publication dates of two original sources."
+    ]
+  },
+  {
+    "slug": "jev-ultrafast",
+    "names": [
+      "Jev Ultrafast",
+      "Jev Ultrafast"
+    ],
+    "first": [
+      "从一个公开网页开始，查看拟执行的下一步，先试着拒绝一次。",
+      "Start on a public page. Review the proposed next step and try declining it."
+    ]
+  },
+  {
+    "slug": "magicmirror",
+    "names": [
+      "MagicMirror² 魔镜",
+      "MagicMirror²"
+    ],
+    "first": [
+      "先在面板上调整一种时钟显示方式。",
+      "Change the way the clock appears on the dashboard."
+    ]
+  },
+  {
+    "slug": "meetily",
+    "names": [
+      "Meetily 会议笔记",
+      "Meetily"
+    ],
+    "first": [
+      "录一段自己的模拟会议发言，对照录音检查谁负责哪个行动项。",
+      "Use a short mock meeting recording of yourself. Check task assignments against the audio."
+    ]
+  },
+  {
+    "slug": "molstar",
+    "names": [
+      "Mol* 3D 分子结构工作台",
+      "Mol* 3D Molecular Workbench"
+    ],
+    "first": [
+      "用内置结构样例试着旋转视角，打开控制面板。",
+      "Explore a built-in structure, rotate the view and open the controls."
+    ]
+  },
+  {
+    "slug": "moneyprinterturbo",
+    "names": [
+      "MoneyPrinterTurbo",
+      "MoneyPrinterTurbo"
+    ],
+    "first": [
+      "用两句脚本和自己的素材剪一条短片，检查字幕的时间点。",
+      "Cut a short clip from two lines of script and your own footage. Check the subtitle timing."
+    ]
+  },
+  {
+    "slug": "next-ai-draw-io",
+    "names": [
+      "Next AI Draw.io",
+      "Next AI Draw.io"
+    ],
+    "first": [
+      "描述一个三步流程，生成后手动移动一个节点，导出结果。",
+      "Describe a three-step process. Move one node in the resulting diagram and export it."
+    ]
+  },
+  {
+    "slug": "nextchat",
+    "names": [
+      "NextChat",
+      "NextChat"
+    ],
+    "first": [
+      "用同一个问题开始两段短对话，比较回答中给出的依据。",
+      "Ask the same question in two short chats and compare the reasoning."
+    ]
+  },
+  {
+    "slug": "note-gen",
+    "names": [
+      "NoteGen",
+      "NoteGen"
+    ],
+    "first": [
+      "先写三行文字，再整理成一条带标题的笔记。重新打开它看看。",
+      "Write three lines, turn them into a titled note and reopen it."
+    ]
+  },
+  {
+    "slug": "odd-bureau",
+    "names": [
+      "奇物局",
+      "Odd Bureau"
+    ],
+    "first": [
+      "选一张自己拍的静物照片，看看画面中的哪些细节进入了故事。",
+      "Use your own still life and see which details find their way into the story."
+    ]
+  },
+  {
+    "slug": "open-notebook",
+    "names": [
+      "Open Notebook",
+      "Open Notebook"
+    ],
+    "first": [
+      "新建笔记本，粘贴书中一段获准使用的文字。只选这份资料，问「作者依据哪句话得出结论？」点开引用核对原文，把有用的回答存成笔记。",
+      "Start a notebook and paste a short passage you can share. Select just that source. Ask “Which sentence supports the author’s conclusion?” Follow a citation back to the text, then save a useful answer as a note."
+    ]
+  },
+  {
+    "slug": "open-pencil",
+    "names": [
+      "OpenPencil",
+      "OpenPencil"
+    ],
+    "first": [
+      "打开示例设计，把 Hello. 改成自己的标题。保存为 .fig 副本。在另一个窗口重新打开，找到文字图层，再改一个字。",
+      "Open the demo design. Change “Hello.” to your own title. Save a .fig copy. Open it in another window, find the text layer and change one more word."
+    ]
+  },
+  {
+    "slug": "opencut",
+    "names": [
+      "OpenCut",
+      "OpenCut"
+    ],
+    "first": [
+      "导入十秒自己的视频，剪掉开头一秒，再检查字幕起点。",
+      "Import ten seconds of your footage. Trim the first second and check where the subtitles begin."
+    ]
+  },
+  {
+    "slug": "opendaw",
+    "names": [
+      "openDAW 音乐工作站",
+      "openDAW Studio"
+    ],
+    "first": [
+      "用示例工程检查时间线和轨道，试着调整一条轨道的音量。",
+      "Inspect the timeline and tracks of an example project, then adjust a track level."
+    ]
+  },
+  {
+    "slug": "openmontage",
+    "names": [
+      "OpenMontage",
+      "OpenMontage"
+    ],
+    "first": [
+      "用三句说明和自己的配图做一段短片，检查第一句旁白和画面是否对应。",
+      "Pair three sentences with your own images. Check whether the opening shot fits the narration."
+    ]
+  },
+  {
+    "slug": "openwhispr",
+    "names": [
+      "OpenWhispr",
+      "OpenWhispr"
+    ],
+    "first": [
+      "读一条自己的待办事项，把转写结果里的名字和时间核对一遍。",
+      "Dictate a reminder and check the names and times in the transcript."
+    ]
+  },
+  {
+    "slug": "overtone",
+    "names": [
+      "Nimi Overtone",
+      "Nimi Overtone"
+    ],
+    "first": [
+      "为同一段副歌准备两个版本，切换试听，记录哪一处改动更合适。",
+      "Make two versions of a chorus, listen to both and note which change works better."
+    ]
+  },
+  {
+    "slug": "paperless-ai",
+    "names": [
+      "Paperless-AI 文档档案库",
+      "Paperless-AI"
+    ],
+    "first": [
+      "选一份无敏感信息的文档，围绕一个日期提问，回到原文验证。",
+      "Ask about a date in a non-sensitive document. Verify it in the original."
+    ]
+  },
+  {
+    "slug": "parchment",
+    "names": [
+      "Parchment 互动小说",
+      "Parchment"
+    ],
+    "first": [
+      "打开内置文字冒险，试着输入一个方向。",
+      "Open the built-in text adventure and try a direction."
+    ]
+  },
+  {
+    "slug": "parentos",
+    "names": [
+      "ParentOS 成长底稿",
+      "ParentOS"
+    ],
+    "first": [
+      "用虚构的日常片段试记一条成长记录。先核对资料存储方式。",
+      "Check storage settings, then try a sample journal entry using fictional details."
+    ]
+  },
+  {
+    "slug": "peri",
+    "names": [
+      "Peri 经期记录",
+      "Peri"
+    ],
+    "first": [
+      "查看年份和月份的切换方式。在记录私人资料前确认设备由谁使用。",
+      "Explore year and month views. Check who can use this device before recording anything private."
+    ]
+  },
+  {
+    "slug": "presenton",
+    "names": [
+      "Presenton",
+      "Presenton"
+    ],
+    "first": [
+      "用三个要点生成一份简短演示，改写第一页的标题。",
+      "Turn three points into a short deck. Edit the first slide title."
+    ]
+  },
+  {
+    "slug": "prompt-optimizer",
+    "names": [
+      "Prompt Optimizer 提示词优化器",
+      "Prompt Optimizer"
+    ],
+    "first": [
+      "写一条提示词草稿，刷新网页检查草稿。要让模型改写时再登录。",
+      "Write a prompt and reload in the same browser to check the draft. Sign in to run a model."
+    ]
+  },
+  {
+    "slug": "qwerty-learner",
+    "names": [
+      "Qwerty Learner",
+      "Qwerty Learner"
+    ],
+    "first": [
+      "选一章练习拼写，再回看错词。",
+      "Pick a chapter, practice typing and review mistakes."
+    ]
+  },
+  {
+    "slug": "realm-persona-studio",
+    "names": [
+      "角色工坊",
+      "Realm Persona Studio"
+    ],
+    "first": [
+      "给一位虚构角色写一句问候，换一种语气再读一次。",
+      "Write a greeting for an original character. Change the tone and read it again."
+    ]
+  },
+  {
+    "slug": "realm-world-studio",
+    "names": [
+      "Realm World Studio",
+      "Realm World Studio"
+    ],
+    "first": [
+      "写一条世界规则，再想一件只有这条规则成立时才会发生的小事。",
+      "Write a world rule and one small event that could happen only under that rule."
+    ]
+  },
+  {
+    "slug": "screenshot-to-code",
+    "names": [
+      "Screenshot to Code 截图转代码",
+      "Screenshot to Code"
+    ],
+    "first": [
+      "打开内置示例，切换到手机预览，再查看生成页面的 HTML。",
+      "Open the built-in example, switch to the mobile preview and inspect the HTML."
+    ]
+  },
+  {
+    "slug": "shijing",
+    "names": [
+      "时镜",
+      "ShiJing"
+    ],
+    "first": [
+      "先读一份示例盘，找一个不熟悉的术语，再提出一个具体问题。",
+      "Explore a sample chart, pick an unfamiliar term and ask a specific question."
+    ]
+  },
+  {
+    "slug": "sillytavern",
+    "names": [
+      "SillyTavern",
+      "SillyTavern"
+    ],
+    "first": [
+      "写一张自己的角色卡，开始一段短对话，检查语气是否合适。",
+      "Write your own character card and try a short exchange to test the tone."
+    ]
+  },
+  {
+    "slug": "stage",
+    "names": [
+      "Stage",
+      "Stage"
+    ],
+    "first": [
+      "在舞台和制作页面之间切换，先核对需要的肖像、音频与模型。",
+      "Visit the stage and production views. Check the portrait, audio and model requirements."
+    ]
+  },
+  {
+    "slug": "storybook",
+    "names": [
+      "Storybook",
+      "Storybook"
+    ],
+    "first": [
+      "读到第一次分岔，选一条路，再为另一条路写一个开头。",
+      "Read to the first fork. Pick a path, then sketch an opening for the other one."
+    ]
+  },
+  {
+    "slug": "storyforge",
+    "names": [
+      "StoryForge 故事熔炉（小说工作台）",
+      "StoryForge Novel"
+    ],
+    "first": [
+      "从作品总览打开章节，查看一个名字怎样关联人物档案。",
+      "Find a chapter from the project overview and trace a name to a character profile."
+    ]
+  },
+  {
+    "slug": "toonflow-app",
+    "names": [
+      "Toonflow",
+      "Toonflow"
+    ],
+    "first": [
+      "把三句脚本排成三格分镜，交换两个镜头看节奏的变化。",
+      "Lay out three lines as storyboards. Swap two shots to hear the change in rhythm."
+    ]
+  },
+  {
+    "slug": "trek",
+    "names": [
+      "TREK",
+      "TREK"
+    ],
+    "first": [
+      "从示例旅行中挑一天，对照当天的地点和行程。",
+      "Choose a day in the sample trip and compare stops with the itinerary."
+    ]
+  },
+  {
+    "slug": "voicestudio",
+    "names": [
+      "VoiceStudio",
+      "VoiceStudio"
+    ],
+    "first": [
+      "用获准的声音朗读一小段自写文字。改一处停顿，试听差别。",
+      "Narrate a paragraph you wrote using a voice you can use. Adjust a pause and listen again."
+    ]
+  },
+  {
+    "slug": "youth-fantasy-engine",
+    "names": [
+      "青春幻想引擎",
+      "Youth Fantasy Engine"
+    ],
+    "first": [
+      "打开示范作品，对照正文和旁边的人物资料。",
+      "Explore the sample story alongside its character notes."
+    ]
+  }
+]

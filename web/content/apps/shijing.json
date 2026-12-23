@@ -1,0 +1,539 @@
+{
+  "schema_version": 2,
+  "app_id": "nimi.shijing",
+  "slug": "shijing",
+  "publisher_id": "nimi-official",
+  "display_name": "ShiJing",
+  "names": {
+    "en": "ShiJing",
+    "zh": "时镜",
+    "zh-CN": "时镜"
+  },
+  "taglines": {
+    "en": "Explore your BaZi and Ziwei charts, then bring a question from everyday life.",
+    "zh": "看四柱、读紫微，再带着一个生活里的问题走进问镜。",
+    "zh-CN": "看四柱、读紫微，再带着一个生活里的问题走进问镜。"
+  },
+  "summaries": {
+    "en": "Deterministic Four Pillars, Ziwei, and 24 Solar Terms chart calculations paired with AI-assisted personal rhythm reflection.",
+    "zh": "结合四柱与节气等确定性排盘，提供个人节律观察与解读。",
+    "zh-CN": "结合四柱与节气等确定性排盘，提供个人节律观察与解读。"
+  },
+  "default_locale": "en",
+  "origin": "nimi-official",
+  "upstream": null,
+  "distribution_modes": [
+    "desktop",
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "0.1.13",
+      "size": 2343646,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "capabilities": [
+    "text.generate"
+  ],
+  "primary_genre": "lifestyle",
+  "secondary_genres": [],
+  "tag_ids": [
+    "self-reflection"
+  ],
+  "accent_color": "#40715D",
+  "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 2,
+  "updated_at": "2026-12-14T18:32:33.495Z",
+  "published_at": "2026-12-14T18:32:33.495Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/nimi.shijing/309eae2011e1b4125a8d02747331a85b07c2267748db1806149c495091122ee7.png"
+      },
+      "alt": {
+        "en": "ShiJing",
+        "zh": "时镜",
+        "zh-CN": "时镜"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.shijing/d7c0dcd6d0842a6d1afa2c36a6d2cbaf4b70a9c9b56ea5921156586b6ee85877.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/nimi.shijing/d7c0dcd6d0842a6d1afa2c36a6d2cbaf4b70a9c9b56ea5921156586b6ee85877.w480.webp",
+          "w960": "https://media.nimi.ai/nimi.shijing/d7c0dcd6d0842a6d1afa2c36a6d2cbaf4b70a9c9b56ea5921156586b6ee85877.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "A reader and a cat watch the sunrise over a mountain valley beneath a ring of moon phases.",
+        "zh": "读者和猫眺望山谷日出，天空中悬着一圈月相。"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.shijing/3f70b9f2647eca5a216e59cb5ee1482742ebb764540020f359239e29f181d839.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/nimi.shijing/3f70b9f2647eca5a216e59cb5ee1482742ebb764540020f359239e29f181d839.w480.webp",
+          "w960": "https://media.nimi.ai/nimi.shijing/3f70b9f2647eca5a216e59cb5ee1482742ebb764540020f359239e29f181d839.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "A full moon and rings of stars hang above a reader, a cat and a valley reflected in moonlit water.",
+        "zh": "满月与星图悬在山谷上方，读者与猫并肩望向映着月光的水面。"
+      },
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/nimiapp-shijing",
+  "safety_summary": {
+    "version": "0.1.13",
+    "declared": true
+  },
+  "displayed_version": "0.1.13",
+  "web": {
+    "url": "https://shijing.nimi.xyz/",
+    "version": "0.1.14",
+    "client_id": "nimi.shijing.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "not-applicable",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [
+          "precise-location",
+          "health",
+          "financial"
+        ],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
+  "detail_status": "published",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "nimi.shijing",
+    "default_locale": "en",
+    "primary_genre": "lifestyle",
+    "secondary_genres": [],
+    "tag_ids": [
+      "self-reflection"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "ShiJing",
+        "summary": "Deterministic Four Pillars, Ziwei, and 24 Solar Terms chart calculations paired with AI-assisted personal rhythm reflection.",
+        "introduction_markdown": "# ShiJing User Guide\n\nEnter birth details to calculate a Four Pillars chart. Explore the solar terms and cycles, then choose whether to request an interpretation. Open AI Models in Nimi Center to choose the text model for readings and replies.\n\n---\n\n## Core Features & Getting Started\n\n### 1. Birth Profile & Chart Calculation\n- Enter your birth date, time, and location. If your exact birth hour is unknown, check **Unknown birth time**.\n- Incomplete profiles can be saved at any time. Opening a complete Natal Mirror reading requires birth time, the gender setting required by the active calculation method, and at least one active focus topic. The app explains any missing inputs and never fabricates a birth hour.\n\n### 2. Explore the Six Mirrors\n- **Daily Mirror (RiJing)**: Log daily reflections and key plans alongside the day's stem-branch climate and traditional calendar cues.\n- **Monthly Mirror (YueJing)**: View the next 30 days of five-element shifts to pace important decisions and windows of effort.\n- **Yearly Mirror (NianJing)**: Observe annual transitions and multi-year turning points across your chosen focus areas.\n- **Natal Mirror (MingJing)**: Read your personal natal chart interpretation covering natural strengths, tendencies, and recurring patterns.\n- **Relationship Mirror (HeJing)**: Choose one person to see an overview and one action to try. Expand an interaction pattern to see its basis, save an experience under Records, or bring the current reading into Consultation Mirror to write your own question.\n- **Inquiry Mirror (WenJing)**: Hold multi-turn AI conversations about real-life questions grounded in your chart context, with explicit notes on uncertainty.\n\n### 3. Navigation & Inquiry Sidebar\n- Use Back and Forward navigation to return to previously visited views without triggering duplicate AI readings.\n- Among the six mirrors, only **Inquiry Mirror** includes a collapsible sidebar; collapsing it preserves your conversation history.\n\n---\n\n## Privacy & Data Handling\n\n- **Stored on Your PC**: Birth details, calculated charts, and private consultation logs are stored in Nimi App private storage on your host PC. Each AI interpretation uses the chart and question context needed for that turn. Local uses the model on your host PC. Cloud sends that context to your chosen provider. External passes it to the configured executor, whose configuration determines where the data goes.\n- **Nimi Account Access**: The desktop app follows your Nimi Home session. Admitted Web and Android preview entries sign in through the official Nimi account page and require first-time source confirmation in Nimi Home on your primary PC. Keep Nimi Home and Runtime online and reachable when using Web or mobile; closing a browser tab does not stop Runtime. The Web edition can be opened from the [Nimi App Storefront](https://nimi.ai/apps/shijing) or [shijing.nimi.xyz](https://shijing.nimi.xyz/).\n- **Saving & Reconnecting**: On the Web, refreshing with a valid session reconnects and reads the archive from your PC. During a brief connection loss, keep the page open to edit your question and send it after reconnection. Refreshing, disconnecting manually, switching accounts or exceeding the recovery window ends the current draft. If the connection dropped during a send, check your question history before submitting again. Edit a given archive from one client at a time, as concurrent edits across surfaces are not automatically merged.\n- **Full Deletion Control**: Every locally saved profile, log, and conversation can be permanently deleted at any time.\n\n---\n\n## Disclaimer\n\nShiJing offers rhythm observation and self-reflection inspired by traditional Chinese temporal systems. It does not constitute medical diagnosis, psychotherapy, legal advice, or guaranteed financial guidance.\n",
+        "tagline": "Explore your BaZi and Ziwei charts, then bring a question from everyday life.",
+        "highlights": [
+          {
+            "id": "mingjing-bazi",
+            "title": "Start with the whole chart",
+            "description": "Explore your Four Pillars and current ten-year cycle. You can read the calculated chart before asking for an AI interpretation.",
+            "showcase_id": "mingjing-bazi"
+          },
+          {
+            "id": "mingjing-ziwei",
+            "title": "Explore the twelve palaces",
+            "description": "Select a palace on the Ziwei chart. Its stars and interpretation appear beside the chart so you can keep your place.",
+            "showcase_id": "mingjing-ziwei"
+          },
+          {
+            "id": "wenjing",
+            "title": "Ask about your own plans",
+            "description": "Bring a question about the month ahead to Consultation Mirror. Follow up as your own plans change.",
+            "showcase_id": "wenjing"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "时镜",
+        "summary": "结合四柱与节气等确定性排盘，提供个人节律观察与解读。",
+        "introduction_markdown": "# 时镜 (ShiJing) 使用指南\n\n填写出生信息，查看四柱排盘、节气和大运。需要解读时再发起生成。打开 Nimi Center 的「AI 模型」，为解读和问答选择文字模型。\n\n---\n\n## 核心功能与使用指南\n\n### 1. 录入生辰与排盘\n- 填写准确的出生年月日与时间。如果不清楚具体出生时辰，可勾选**「时辰不详」**。\n- 可保存不完整资料；首次进入完整命镜仍需要出生时间和当前方法要求的性别信息，以及至少一项关注。页面会说明缺少的条件，不会凭空补造时辰。\n\n### 2. 探索六大透镜\n- **日镜**：每日晨昏记录心情与要事，查看当天的干支气象与传统历法提示。\n- **月镜**：纵览未来 30 天的五行运势波澜，做好重要决策的时间规划。\n- **年镜**：观照岁运交接与长远的人生周期转折点。\n- **命镜**：阅读专属于你的本命解读，理解自己的性格优势与成长挑战。\n- **合镜**：选择一位家人、伴侣或伙伴，先看关系概览与一件可尝试的事，再按情境展开相处模式及推演依据。记录真实经历后可在「相处记录」回看；也可带着当前解读进入问镜，自行填写并发送问题。解读是待核对的观察假设，不给关系打分。\n- **问镜**：就生活中的具体困惑与 AI 展开多轮深度对话，结合排盘依据梳理思路，同时留意推演回答中提示的不确定性。\n\n### 3. 页面导航与问镜侧栏\n- 支持使用后退与前进功能，回到已访问的位置。\n- 六大透镜中仅**问镜**设有可收起的提问侧栏；收起侧栏不会删除对话。\n- 后退、前进或收起侧栏本身不会重新发起 AI 解读。\n\n---\n\n## 隐私与数据安全\n\n- **PC 上的存档**：生辰信息、排盘结果与私密咨询记录通过 Nimi App 私有存储保存在提供服务的 PC 上。生成 AI 解读时，所选模型会收到本次所需的排盘与提问内容。Local 使用 PC 上的模型，Cloud 把这些内容发送给所选服务商。选择 External 时，配置的外部执行器会处理这些内容，数据去向取决于该执行器。\n- **Nimi 账号接入**：桌面版跟随 Home 的账号；已接纳的网页版和 Android 测试版通过 Nimi 官方页面登录，首次来源接入需在 PC Home 确认。PC 必须保持 Home 和 Runtime 运行并能直连；关闭网页或手机应用不会停止主 Runtime。网页版可从 [Nimi 应用介绍页](https://nimi.ai/apps/shijing) 或 [时镜正式站](https://shijing.nimi.xyz/) 打开。Android 目前提供本地测试入口。\n- **保存与重连**：网页版刷新时，会用仍然有效的登录恢复连接，并读取电脑上的存档。正在写问镜时短暂断网，可以留在当前页面继续编辑，连接恢复后再发送。刷新、主动断开、换号或超出恢复时限会关闭当前草稿。发送途中掉线，请先查看提问记录，再决定是否重发。请一次只在一个客户端编辑同一份存档，多个页面的修改不会自动合并。\n- **透明可撤回**：所有本地保存的记录与对话均支持随时永久删除。\n\n---\n\n## 免责声明\n\n时镜提供传统文化视角下的节律观察与心性启发，不构成任何医疗诊断、心理治疗、法律断言或投资保本建议。\n",
+        "tagline": "看四柱、读紫微，再带着一个生活里的问题走进问镜。",
+        "highlights": [
+          {
+            "id": "mingjing-bazi",
+            "title": "先看本命总览",
+            "description": "从四柱和当前大运入手。先看排盘，需要进一步解读时再请 AI 解释。",
+            "showcase_id": "mingjing-bazi"
+          },
+          {
+            "id": "mingjing-ziwei",
+            "title": "逐宫查看星曜",
+            "description": "在紫微命盘中点选一宫，右侧会列出该宫的星曜和说明，对照全盘就能读下去。",
+            "showcase_id": "mingjing-ziwei"
+          },
+          {
+            "id": "wenjing",
+            "title": "把问题问具体",
+            "description": "把接下来一个月最在意的事写进问镜。计划有变化时，可以沿着同一段对话追问。",
+            "showcase_id": "wenjing"
+          }
+        ]
+      },
+      "zh-CN": {
+        "display_name": "时镜",
+        "summary": "结合四柱与节气等确定性排盘，提供个人节律观察与解读。",
+        "introduction_markdown": "# 时镜 (ShiJing) 使用指南\n\n填写出生信息，查看四柱排盘、节气和大运。需要解读时再发起生成。打开 Nimi Center 的「AI 模型」，为解读和问答选择文字模型。\n\n---\n\n## 核心功能与使用指南\n\n### 1. 录入生辰与排盘\n- 填写准确的出生年月日与时间。如果不清楚具体出生时辰，可勾选**「时辰不详」**。\n- 可保存不完整资料；首次进入完整命镜仍需要出生时间和当前方法要求的性别信息，以及至少一项关注。页面会说明缺少的条件，不会凭空补造时辰。\n\n### 2. 探索六大透镜\n- **日镜**：每日晨昏记录心情与要事，查看当天的干支气象与传统历法提示。\n- **月镜**：纵览未来 30 天的五行运势波澜，做好重要决策的时间规划。\n- **年镜**：观照岁运交接与长远的人生周期转折点。\n- **命镜**：阅读专属于你的本命解读，理解自己的性格优势与成长挑战。\n- **合镜**：选择一位家人、伴侣或伙伴，先看关系概览与一件可尝试的事，再按情境展开相处模式及推演依据。记录真实经历后可在「相处记录」回看；也可带着当前解读进入问镜，自行填写并发送问题。解读是待核对的观察假设，不给关系打分。\n- **问镜**：就生活中的具体困惑与 AI 展开多轮深度对话，结合排盘依据梳理思路，同时留意推演回答中提示的不确定性。\n\n### 3. 页面导航与问镜侧栏\n- 支持使用后退与前进功能，回到已访问的位置。\n- 六大透镜中仅**问镜**设有可收起的提问侧栏；收起侧栏不会删除对话。\n- 后退、前进或收起侧栏本身不会重新发起 AI 解读。\n\n---\n\n## 隐私与数据安全\n\n- **PC 上的存档**：生辰信息、排盘结果与私密咨询记录通过 Nimi App 私有存储保存在提供服务的 PC 上。生成 AI 解读时，所选模型会收到本次所需的排盘与提问内容。Local 使用 PC 上的模型，Cloud 把这些内容发送给所选服务商。选择 External 时，配置的外部执行器会处理这些内容，数据去向取决于该执行器。\n- **Nimi 账号接入**：桌面版跟随 Home 的账号；已接纳的网页版和 Android 测试版通过 Nimi 官方页面登录，首次来源接入需在 PC Home 确认。PC 必须保持 Home 和 Runtime 运行并能直连；关闭网页或手机应用不会停止主 Runtime。网页版可从 [Nimi 应用介绍页](https://nimi.ai/apps/shijing) 或 [时镜正式站](https://shijing.nimi.xyz/) 打开。Android 目前提供本地测试入口。\n- **保存与重连**：网页版刷新时，会用仍然有效的登录恢复连接，并读取电脑上的存档。正在写问镜时短暂断网，可以留在当前页面继续编辑，连接恢复后再发送。刷新、主动断开、换号或超出恢复时限会关闭当前草稿。发送途中掉线，请先查看提问记录，再决定是否重发。请一次只在一个客户端编辑同一份存档，多个页面的修改不会自动合并。\n- **透明可撤回**：所有本地保存的记录与对话均支持随时永久删除。\n\n---\n\n## 免责声明\n\n时镜提供传统文化视角下的节律观察与心性启发，不构成任何医疗诊断、心理治疗、法律断言或投资保本建议。\n",
+        "tagline": "看四柱、读紫微，再带着一个生活里的问题走进问镜。",
+        "highlights": [
+          {
+            "id": "mingjing-bazi",
+            "title": "先看本命总览",
+            "description": "从四柱和当前大运入手。先看排盘，需要进一步解读时再请 AI 解释。",
+            "showcase_id": "mingjing-bazi"
+          },
+          {
+            "id": "mingjing-ziwei",
+            "title": "逐宫查看星曜",
+            "description": "在紫微命盘中点选一宫，右侧会列出该宫的星曜和说明，对照全盘就能读下去。",
+            "showcase_id": "mingjing-ziwei"
+          },
+          {
+            "id": "wenjing",
+            "title": "把问题问具体",
+            "description": "把接下来一个月最在意的事写进问镜。计划有变化时，可以沿着同一段对话追问。",
+            "showcase_id": "wenjing"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/nimi.shijing/309eae2011e1b4125a8d02747331a85b07c2267748db1806149c495091122ee7.png"
+        },
+        "alt": {
+          "en": "ShiJing",
+          "zh": "时镜",
+          "zh-CN": "时镜"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.shijing/d7c0dcd6d0842a6d1afa2c36a6d2cbaf4b70a9c9b56ea5921156586b6ee85877.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/nimi.shijing/d7c0dcd6d0842a6d1afa2c36a6d2cbaf4b70a9c9b56ea5921156586b6ee85877.w480.webp",
+            "w960": "https://media.nimi.ai/nimi.shijing/d7c0dcd6d0842a6d1afa2c36a6d2cbaf4b70a9c9b56ea5921156586b6ee85877.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "A reader and a cat watch the sunrise over a mountain valley beneath a ring of moon phases.",
+          "zh": "读者和猫眺望山谷日出，天空中悬着一圈月相。"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.shijing/3f70b9f2647eca5a216e59cb5ee1482742ebb764540020f359239e29f181d839.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/nimi.shijing/3f70b9f2647eca5a216e59cb5ee1482742ebb764540020f359239e29f181d839.w480.webp",
+            "w960": "https://media.nimi.ai/nimi.shijing/3f70b9f2647eca5a216e59cb5ee1482742ebb764540020f359239e29f181d839.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "A full moon and rings of stars hang above a reader, a cat and a valley reflected in moonlit water.",
+          "zh": "满月与星图悬在山谷上方，读者与猫并肩望向映着月光的水面。"
+        },
+        "focal_point": {
+          "x": 0.5,
+          "y": 0.35
+        }
+      },
+      "showcase": [
+        {
+          "id": "mingjing-bazi",
+          "kind": "poster",
+          "target_carrier": "all",
+          "is_fictional_sample": true,
+          "title": {
+            "en": "A BaZi reading at a glance",
+            "zh": "一眼看懂本命总览"
+          },
+          "caption": {
+            "en": "This sample chart places the Ding Fire day master, the five elements and the current ten-year cycle side by side.",
+            "zh": "这份示例命盘把丁火日主、五行和当前大运放在同一张卡里。往下可以继续查看各个阶段。"
+          },
+          "alt": {
+            "en": "A green Destiny Mirror card titled Tending the Flame shows element labels and a ten-year cycle for ages 29 to 38.",
+            "zh": "命镜绿色卡片以「守火养光」为题，右侧列出五行和 29 至 38 岁的大运。"
+          },
+          "default": {
+            "width": 1280,
+            "height": 720,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.shijing/d602ede4426457e26a9fbdb4d62d07b6a5d68ab51e80fa009588b8b1c80b1749.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.shijing/d602ede4426457e26a9fbdb4d62d07b6a5d68ab51e80fa009588b8b1c80b1749.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.shijing/d602ede4426457e26a9fbdb4d62d07b6a5d68ab51e80fa009588b8b1c80b1749.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "width": 1280,
+              "height": 720,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.shijing/c79e2db50b8911e2a13cf2656360afdb1b698d7608c4407ce8951a0124c62981.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.shijing/c79e2db50b8911e2a13cf2656360afdb1b698d7608c4407ce8951a0124c62981.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.shijing/c79e2db50b8911e2a13cf2656360afdb1b698d7608c4407ce8951a0124c62981.w960.webp"
+              }
+            }
+          }
+        },
+        {
+          "id": "mingjing-ziwei",
+          "kind": "poster",
+          "target_carrier": "all",
+          "is_fictional_sample": true,
+          "title": {
+            "en": "Look inside a palace",
+            "zh": "从命宫读起"
+          },
+          "caption": {
+            "en": "The Life Palace is selected here. Choose a different palace to see which stars belong to it.",
+            "zh": "示例中选中了命宫。切换到其他宫位，右侧就会跟着显示对应星曜。"
+          },
+          "alt": {
+            "en": "The Ziwei chart appears on the left with the selected Life Palace and its stars detailed on the right.",
+            "zh": "左侧为紫微十二宫命盘，右侧展开所选命宫的主星和宫位说明。"
+          },
+          "default": {
+            "width": 1280,
+            "height": 720,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.shijing/e01970050f03b37a12d2bc330f5af519bc8d6a3e3637841935f6f649584cf293.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.shijing/e01970050f03b37a12d2bc330f5af519bc8d6a3e3637841935f6f649584cf293.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.shijing/e01970050f03b37a12d2bc330f5af519bc8d6a3e3637841935f6f649584cf293.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "width": 1280,
+              "height": 720,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.shijing/beff0269aabad2add3bb464f35cc55ea343605bbf0905697f21d4c343cf3e8da.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.shijing/beff0269aabad2add3bb464f35cc55ea343605bbf0905697f21d4c343cf3e8da.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.shijing/beff0269aabad2add3bb464f35cc55ea343605bbf0905697f21d4c343cf3e8da.w960.webp"
+              }
+            }
+          }
+        },
+        {
+          "id": "wenjing",
+          "kind": "poster",
+          "target_carrier": "all",
+          "is_fictional_sample": true,
+          "title": {
+            "en": "One question for the next 30 days",
+            "zh": "接下来 30 天，工作和生活怎么安排？"
+          },
+          "caption": {
+            "en": "An example conversation about balancing work and rest offers a starting point for reflecting on the month ahead.",
+            "zh": "这段示例问答从工作和休息的安排聊起。读完后可以对照自己的日程，想想哪些地方需要调整。"
+          },
+          "alt": {
+            "en": "Consultation Mirror shows a question about work and personal rhythm, a reply and a sidebar of earlier questions.",
+            "zh": "问镜左侧是提问记录，右侧显示关于事业与身心节奏的问题和一段回复。"
+          },
+          "default": {
+            "width": 1280,
+            "height": 720,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.shijing/0521dd1ef827a153e8048d72c0b397d5f902efdccd0684d429d56b21d3f9a786.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.shijing/0521dd1ef827a153e8048d72c0b397d5f902efdccd0684d429d56b21d3f9a786.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.shijing/0521dd1ef827a153e8048d72c0b397d5f902efdccd0684d429d56b21d3f9a786.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "width": 1280,
+              "height": 720,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.shijing/1462254395f25f3533354ecf5b82cae45a4b793db7fd8fa65ebbd688c30dc374.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.shijing/1462254395f25f3533354ecf5b82cae45a4b793db7fd8fa65ebbd688c30dc374.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.shijing/1462254395f25f3533354ecf5b82cae45a4b793db7fd8fa65ebbd688c30dc374.w960.webp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rev": 2,
+    "accent_color": "#40715D",
+    "surface_tone": "light"
+  },
+  "technical": {
+    "schema_version": 1,
+    "app_id": "nimi.shijing",
+    "version": "0.1.13",
+    "display_name": "ShiJing",
+    "summary": "Deterministic Four Pillars, Ziwei, and 24 Solar Terms chart calculations paired with AI-assisted personal rhythm reflection.",
+    "readme_markdown": "# ShiJing User Guide\n\nEnter birth details to calculate a Four Pillars chart. Explore the solar terms and cycles, then choose whether to request an interpretation. Open AI Models in Nimi Center to choose the text model for readings and replies.\n\n---\n\n## Core Features & Getting Started\n\n### 1. Birth Profile & Chart Calculation\n- Enter your birth date, time, and location. If your exact birth hour is unknown, check **Unknown birth time**.\n- Incomplete profiles can be saved at any time. Opening a complete Natal Mirror reading requires birth time, the gender setting required by the active calculation method, and at least one active focus topic. The app explains any missing inputs and never fabricates a birth hour.\n\n### 2. Explore the Six Mirrors\n- **Daily Mirror (RiJing)**: Log daily reflections and key plans alongside the day's stem-branch climate and traditional calendar cues.\n- **Monthly Mirror (YueJing)**: View the next 30 days of five-element shifts to pace important decisions and windows of effort.\n- **Yearly Mirror (NianJing)**: Observe annual transitions and multi-year turning points across your chosen focus areas.\n- **Natal Mirror (MingJing)**: Read your personal natal chart interpretation covering natural strengths, tendencies, and recurring patterns.\n- **Relationship Mirror (HeJing)**: Choose one person to see an overview and one action to try. Expand an interaction pattern to see its basis, save an experience under Records, or bring the current reading into Consultation Mirror to write your own question.\n- **Inquiry Mirror (WenJing)**: Hold multi-turn AI conversations about real-life questions grounded in your chart context, with explicit notes on uncertainty.\n\n### 3. Navigation & Inquiry Sidebar\n- Use Back and Forward navigation to return to previously visited views without triggering duplicate AI readings.\n- Among the six mirrors, only **Inquiry Mirror** includes a collapsible sidebar; collapsing it preserves your conversation history.\n\n---\n\n## Privacy & Data Handling\n\n- **Stored on Your PC**: Birth details, calculated charts, and private consultation logs are stored in Nimi App private storage on your host PC. Each AI interpretation uses the chart and question context needed for that turn. Local uses the model on your host PC. Cloud sends that context to your chosen provider. External passes it to the configured executor, whose configuration determines where the data goes.\n- **Nimi Account Access**: The desktop app follows your Nimi Home session. Admitted Web and Android preview entries sign in through the official Nimi account page and require first-time source confirmation in Nimi Home on your primary PC. Keep Nimi Home and Runtime online and reachable when using Web or mobile; closing a browser tab does not stop Runtime. The Web edition can be opened from the [Nimi App Storefront](https://nimi.ai/apps/shijing) or [shijing.nimi.xyz](https://shijing.nimi.xyz/).\n- **Saving & Reconnecting**: On the Web, refreshing with a valid session reconnects and reads the archive from your PC. During a brief connection loss, keep the page open to edit your question and send it after reconnection. Refreshing, disconnecting manually, switching accounts or exceeding the recovery window ends the current draft. If the connection dropped during a send, check your question history before submitting again. Edit a given archive from one client at a time, as concurrent edits across surfaces are not automatically merged.\n- **Full Deletion Control**: Every locally saved profile, log, and conversation can be permanently deleted at any time.\n\n---\n\n## Disclaimer\n\nShiJing offers rhythm observation and self-reflection inspired by traditional Chinese temporal systems. It does not constitute medical diagnosis, psychotherapy, legal advice, or guaranteed financial guidance.\n",
+    "release_notes_markdown": "## 0.1.13\n\n- 在解读页直接打开 Nimi 中心选择模型，返回后继续查看当前排盘。\n- 解读暂时不可用时，页面会说明缺少的条件，并保留已有结果和引用上下文。\n\n## 0.1.12\n\n- 桌面安装包切换至 Nimi 共享受管桌面容器（`desktop-universal`），不再在单个应用包内重复携带 Electron 与 Chromium 二进制，桌面安装包体积降至 10 MB 以内。\n- 保留六镜排盘、本地私有存储、窗口尺寸与标题栏样式配置，Web 端与 Android 端功能不变。\n\n## 0.1.11\n\n- 同步原生端与 Web 端（`0.1.11`）版本基线。\n- 补全 Nimi App Storefront 展示资料：归入「生活与个人」分类，提供中英双语使用说明、核心亮点、标签与六镜界面预览图（年镜、命镜八字子平与紫微斗数、合镜、问镜）。\n- 展示素材与可执行安装包分离分发，不增加本机安装包体积。\n\n## 0.1.10\n\n- 日镜新增应用打开期间的每日定时生成与保存后活动摘要。\n- 接通 AI 生成失败恢复入口，补齐解读不确定性字段校验与本命输入哈希。\n- 完善中英文界面、计划只读档案及农历键盘操作；通用黄历保留为辅助历法参考，不参与个人解读或确定性判断。\n\n## 0.1.9\n\n- 补充受众、应用内 AI 文字输出以及生辰坐标与健康/财务咨询数据的安全声明，供 Nimi 在安装前向用户透明展示。\n- 仍仅提供传统历法视角下的个人节律观察与启发，不提供医疗诊断或投资建议。\n\n## 0.1.8\n\n- 接入 Nimi App v2 发行信息协议：随安装包提供图标、简介、使用说明、版本说明和许可证，并声明所需的 App Access、AI 能力与私有存储方式。\n",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2026 Nimi Network Limited\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "author": "Nimi Team",
+    "homepage_url": "https://github.com/nimiplatform/nimiapp-shijing",
+    "support_url": "https://github.com/nimiplatform/nimiapp-shijing/issues",
+    "carriers": [
+      "managed-web",
+      "web",
+      "mobile"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume",
+      "app.activity"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Used by ShiJing to generate readings and replies.",
+        "label": "Main Reading Model",
+        "required": true,
+        "slot_id": "main"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate"
+    ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "not-applicable",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [
+          "precise-location",
+          "health",
+          "financial"
+        ],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "ShiJing",
+          "introduction_markdown": "# ShiJing User Guide\n\nEnter birth details to calculate a Four Pillars chart. Explore the solar terms and cycles, then choose whether to request an interpretation. Open AI Models in Nimi Center to choose the text model for readings and replies.\n\n---\n\n## Core Features & Getting Started\n\n### 1. Birth Profile & Chart Calculation\n- Enter your birth date, time, and location. If your exact birth hour is unknown, check **Unknown birth time**.\n- Incomplete profiles can be saved at any time. Opening a complete Natal Mirror reading requires birth time, the gender setting required by the active calculation method, and at least one active focus topic. The app explains any missing inputs and never fabricates a birth hour.\n\n### 2. Explore the Six Mirrors\n- **Daily Mirror (RiJing)**: Log daily reflections and key plans alongside the day's stem-branch climate and traditional calendar cues.\n- **Monthly Mirror (YueJing)**: View the next 30 days of five-element shifts to pace important decisions and windows of effort.\n- **Yearly Mirror (NianJing)**: Observe annual transitions and multi-year turning points across your chosen focus areas.\n- **Natal Mirror (MingJing)**: Read your personal natal chart interpretation covering natural strengths, tendencies, and recurring patterns.\n- **Relationship Mirror (HeJing)**: Choose one person to see an overview and one action to try. Expand an interaction pattern to see its basis, save an experience under Records, or bring the current reading into Consultation Mirror to write your own question.\n- **Inquiry Mirror (WenJing)**: Hold multi-turn AI conversations about real-life questions grounded in your chart context, with explicit notes on uncertainty.\n\n### 3. Navigation & Inquiry Sidebar\n- Use Back and Forward navigation to return to previously visited views without triggering duplicate AI readings.\n- Among the six mirrors, only **Inquiry Mirror** includes a collapsible sidebar; collapsing it preserves your conversation history.\n\n---\n\n## Privacy & Data Handling\n\n- **Stored on Your PC**: Birth details, calculated charts, and private consultation logs are stored in Nimi App private storage on your host PC. Each AI interpretation uses the chart and question context needed for that turn. Local uses the model on your host PC. Cloud sends that context to your chosen provider. External passes it to the configured executor, whose configuration determines where the data goes.\n- **Nimi Account Access**: The desktop app follows your Nimi Home session. Admitted Web and Android preview entries sign in through the official Nimi account page and require first-time source confirmation in Nimi Home on your primary PC. Keep Nimi Home and Runtime online and reachable when using Web or mobile; closing a browser tab does not stop Runtime. The Web edition can be opened from the [Nimi App Storefront](https://nimi.ai/apps/shijing) or [shijing.nimi.xyz](https://shijing.nimi.xyz/).\n- **Saving & Reconnecting**: On the Web, refreshing with a valid session reconnects and reads the archive from your PC. During a brief connection loss, keep the page open to edit your question and send it after reconnection. Refreshing, disconnecting manually, switching accounts or exceeding the recovery window ends the current draft. If the connection dropped during a send, check your question history before submitting again. Edit a given archive from one client at a time, as concurrent edits across surfaces are not automatically merged.\n- **Full Deletion Control**: Every locally saved profile, log, and conversation can be permanently deleted at any time.\n\n---\n\n## Disclaimer\n\nShiJing offers rhythm observation and self-reflection inspired by traditional Chinese temporal systems. It does not constitute medical diagnosis, psychotherapy, legal advice, or guaranteed financial guidance.\n",
+          "summary": "Deterministic Four Pillars, Ziwei, and 24 Solar Terms chart calculations paired with AI-assisted personal rhythm reflection."
+        },
+        "zh-CN": {
+          "display_name": "时镜",
+          "introduction_markdown": "# 时镜 (ShiJing) 使用指南\n\n填写出生信息，查看四柱排盘、节气和大运。需要解读时再发起生成。打开 Nimi Center 的「AI 模型」，为解读和问答选择文字模型。\n\n---\n\n## 核心功能与使用指南\n\n### 1. 录入生辰与排盘\n- 填写准确的出生年月日与时间。如果不清楚具体出生时辰，可勾选**「时辰不详」**。\n- 可保存不完整资料；首次进入完整命镜仍需要出生时间和当前方法要求的性别信息，以及至少一项关注。页面会说明缺少的条件，不会凭空补造时辰。\n\n### 2. 探索六大透镜\n- **日镜**：每日晨昏记录心情与要事，查看当天的干支气象与传统历法提示。\n- **月镜**：纵览未来 30 天的五行运势波澜，做好重要决策的时间规划。\n- **年镜**：观照岁运交接与长远的人生周期转折点。\n- **命镜**：阅读专属于你的本命解读，理解自己的性格优势与成长挑战。\n- **合镜**：选择一位家人、伴侣或伙伴，先看关系概览与一件可尝试的事，再按情境展开相处模式及推演依据。记录真实经历后可在「相处记录」回看；也可带着当前解读进入问镜，自行填写并发送问题。解读是待核对的观察假设，不给关系打分。\n- **问镜**：就生活中的具体困惑与 AI 展开多轮深度对话，结合排盘依据梳理思路，同时留意推演回答中提示的不确定性。\n\n### 3. 页面导航与问镜侧栏\n- 支持使用后退与前进功能，回到已访问的位置。\n- 六大透镜中仅**问镜**设有可收起的提问侧栏；收起侧栏不会删除对话。\n- 后退、前进或收起侧栏本身不会重新发起 AI 解读。\n\n---\n\n## 隐私与数据安全\n\n- **PC 上的存档**：生辰信息、排盘结果与私密咨询记录通过 Nimi App 私有存储保存在提供服务的 PC 上。生成 AI 解读时，所选模型会收到本次所需的排盘与提问内容。Local 使用 PC 上的模型，Cloud 把这些内容发送给所选服务商。选择 External 时，配置的外部执行器会处理这些内容，数据去向取决于该执行器。\n- **Nimi 账号接入**：桌面版跟随 Home 的账号；已接纳的网页版和 Android 测试版通过 Nimi 官方页面登录，首次来源接入需在 PC Home 确认。PC 必须保持 Home 和 Runtime 运行并能直连；关闭网页或手机应用不会停止主 Runtime。网页版可从 [Nimi 应用介绍页](https://nimi.ai/apps/shijing) 或 [时镜正式站](https://shijing.nimi.xyz/) 打开。Android 目前提供本地测试入口。\n- **保存与重连**：网页版刷新时，会用仍然有效的登录恢复连接，并读取电脑上的存档。正在写问镜时短暂断网，可以留在当前页面继续编辑，连接恢复后再发送。刷新、主动断开、换号或超出恢复时限会关闭当前草稿。发送途中掉线，请先查看提问记录，再决定是否重发。请一次只在一个客户端编辑同一份存档，多个页面的修改不会自动合并。\n- **透明可撤回**：所有本地保存的记录与对话均支持随时永久删除。\n\n---\n\n## 免责声明\n\n时镜提供传统文化视角下的节律观察与心性启发，不构成任何医疗诊断、心理治疗、法律断言或投资保本建议。\n",
+          "summary": "结合四柱与节气等确定性排盘，提供个人节律观察与解读。"
+        }
+      }
+    },
+    "pc_target_releases": {
+      "desktop-universal": {
+        "version": "0.1.13",
+        "size": 2343646,
+        "os": "any",
+        "arch": "any",
+        "runtime_kind": "managed-web"
+      }
+    }
+  }
+}

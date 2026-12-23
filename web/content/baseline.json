@@ -1,0 +1,33 @@
+{
+  "home": "0.4.0",
+  "channel": "beta",
+  "sourceRevision": "f13a550cffad21ba5a9407235f474bec1ebc8229",
+  "engineering": "2242da90f42b43292dbc4f820b346c86105bcc00",
+  "asOf": "2026-12-23T04:38:42.437Z",
+  "catalog": "aa708c9d143312c15deb703e2465601d4efbb771e980af733818978f1d54d899",
+  "tools": {
+    "app-tools": "0.18.1",
+    "sdk": "0.27.1",
+    "app-shell": "0.28.0",
+    "kit": "0.27.0",
+    "sdk-adapter-vercel-ai": "0.11.0",
+    "nimi-coding": "0.7.1",
+    "peer": "^0.27.0",
+    "home": "0.4.0"
+  },
+  "inputs": {
+    "app-index.json": "d04ff2028a13c537a31068735fd21abac6a969b2130b0d968210d5a0961bf5db",
+    "apps.json": "d1e024d519080a5568a1b901e1c1e5dc5f51fd0a9275da895375f77f61e1b676",
+    "docs.json": "6aa3ea8d39d3640dfe412070a02710919896bf767c94e4d49b0aba5baf3e000f",
+    "home.json": "9aaf0609d7970281997c70b7a778cc367f50c224057fc29827e271ef7c5b2e5e",
+    "media.json": "5adb75ebd458fb68c4bb2fb82f42d32917d521507b4b57d0385d9fea57de7682",
+    "models.json": "cb5e4f2300f39e088f4ae399efb04bab392cf2b36e6384666550d13c8e934182",
+    "navigation.json": "801031d3f41751313e52dba70bb514c42c9898c78bf6a4d3ebc327aff2a595e2",
+    "other-projects.json": "e727b96b0a9601e4d76ce888da5f89f10ab6aa58ef6b3540202abbef838f5db6",
+    "router.json": "43277e537fa7b4e00651db299544f1cc1333381318b209f6ef77a8c226c50e75",
+    "toolchain.json": "2cf747f158d0d9c4d4796e78e359ee28133300e3d5b6ffbc536fe1b674ac8e3c",
+    "website.json": "a72ee85a5e64c9720e513f5cbdb1a3d82caea980fef09e632510bdc5337f6204"
+  },
+  "engineeringCatalog": "8dbb8e0ccddbb9d9f13995cfb83ea15ae6ce0afe16955fefbef9016c078ee662",
+  "webChecked": "2026-12-23T10:04:22.162Z"
+}

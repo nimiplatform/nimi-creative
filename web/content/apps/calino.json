@@ -1,0 +1,313 @@
+{
+  "schema_version": 2,
+  "app_id": "io.github.nimiplatform.calino",
+  "slug": "calino",
+  "publisher_id": "nimi-official",
+  "display_name": "Calino",
+  "names": {
+    "en": "Calino",
+    "zh": "Calino 日历"
+  },
+  "taglines": {
+    "en": "Give a plan a time and a place",
+    "zh": "从一个约定排到整月日程"
+  },
+  "summaries": {
+    "en": "Schedule events on a local calendar and move between a month grid and an agenda. Try planning a week in your browser without an account.",
+    "zh": "在本地日历记录活动，切换月历或议程查看安排。无需账号，就能在浏览器里规划一周。"
+  },
+  "default_locale": "en",
+  "origin": "open-source-adapted",
+  "upstream": {
+    "name": "Calino",
+    "url": "https://github.com/Ivan-Malinovski/calino"
+  },
+  "distribution_modes": [
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [],
+  "pc_target_releases": {},
+  "capabilities": [
+    "text.generate"
+  ],
+  "primary_genre": "lifestyle",
+  "secondary_genres": [],
+  "tag_ids": [
+    "local-first",
+    "notes"
+  ],
+  "accent_color": "#99522F",
+  "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.calino/0e467c01d7e52141f9f62c11143e2a56d18e5e44e0273ebfc5272a5155250168.png"
+      },
+      "alt": {
+        "en": "Calino",
+        "zh": "Calino 日历"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "Calino and a cream calendar page with a date circled in terracotta",
+        "zh": "Calino 标志与一页米色日历，选中日期用陶土色标记"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "Calino and a cream calendar page with a date circled in terracotta",
+        "zh": "Calino 标志与一页米色日历，选中日期用陶土色标记"
+      },
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/calino",
+  "safety_summary": {
+    "version": "0.44.1",
+    "declared": true
+  },
+  "displayed_version": null,
+  "web": {
+    "url": "https://calino.nimi.xyz/",
+    "version": "0.44.1",
+    "client_id": "io.github.nimiplatform.calino.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [
+          "precise-location",
+          "contacts"
+        ],
+        "telemetry": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "private"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
+  "detail_status": "storefront_only",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "io.github.nimiplatform.calino",
+    "default_locale": "en",
+    "primary_genre": "lifestyle",
+    "secondary_genres": [],
+    "tag_ids": [
+      "local-first",
+      "notes"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "Calino",
+        "summary": "Schedule events on a local calendar and move between a month grid and an agenda. Try planning a week in your browser without an account.",
+        "introduction_markdown": "# Calino\n\nSchedule events on a local calendar and move between a month grid and an agenda. Try planning a week in your browser without an account.\n\n## Try it in your browser without signing in\n\n1. Skip the welcome tour to start with a local calendar. Press **C**, enter the event details and choose **Create**.\n2. Review the event in **Month** and switch to **Agenda** for a chronological list. Use an ICS export to take a copy with you.\n\n## Data and limits\n\nGuest events, tasks and journal entries are stored in this browser. Export important calendars before clearing site data. Calendar files can contain names, locations and private notes.\n\nA CalDAV account connects to the server or proxy you configure. It must allow requests from this web app. Nimi scheduling and PC backup options require a separate connection. Keep a backup before closing a temporary restored calendar.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/calino/issues) · [Nimi adaptation](https://github.com/nimiplatform/calino) · [Upstream project](https://github.com/Ivan-Malinovski/calino)\n",
+        "tagline": "Give a plan a time and a place",
+        "highlights": [
+          {
+            "id": "month-tip",
+            "title": "Keep a local calendar",
+            "description": "Start with a calendar in this browser and review saved events when you return.",
+            "showcase_id": "month"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "Calino 日历",
+        "summary": "在本地日历记录活动，切换月历或议程查看安排。无需账号，就能在浏览器里规划一周。",
+        "introduction_markdown": "# Calino 日历\n\n在本地日历记录活动，切换月历或议程查看安排。无需账号，就能在浏览器里规划一周。\n\n## 无需登录，在浏览器中试用\n\n1. 跳过欢迎引导即可从本地日历开始。按 **C** 新建活动，填写详情，再选 **Create** 保存。\n2. 在 **Month** 月历里查看活动，切换到 **Agenda** 按时间浏览。需要带走副本时，可以导出 ICS 文件。\n\n## 数据与限制\n\n访客的活动、任务和日记保存在当前浏览器里。清除站点数据前请导出重要日历。日历文件可能包含姓名、地点和私人备注。\n\n使用 CalDAV 时，浏览器会连接你配置的服务器或代理，对方需允许本网页访问。日程助手和电脑备份需要另行连接 Nimi。关闭临时恢复的日历前，请先备份。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/calino/issues) · [Nimi 适配源码](https://github.com/nimiplatform/calino) · [上游项目](https://github.com/Ivan-Malinovski/calino)\n",
+        "tagline": "从一个约定排到整月日程",
+        "highlights": [
+          {
+            "id": "month-tip",
+            "title": "单独安排本地日程",
+            "description": "用浏览器里的本地日历安排活动，下次打开时就能查看已保存的日程。",
+            "showcase_id": "month"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.calino/0e467c01d7e52141f9f62c11143e2a56d18e5e44e0273ebfc5272a5155250168.png"
+        },
+        "alt": {
+          "en": "Calino",
+          "zh": "Calino 日历"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "Calino and a cream calendar page with a date circled in terracotta",
+          "zh": "Calino 标志与一页米色日历，选中日期用陶土色标记"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.calino/03a4ad0d3b946d054fb5553a7cc842a6f93a16f06219c89168d8445510aae0d8.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "Calino and a cream calendar page with a date circled in terracotta",
+          "zh": "Calino 标志与一页米色日历，选中日期用陶土色标记"
+        },
+        "focal_point": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "showcase": [
+        {
+          "id": "event",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.calino/bf9d8e2994382f74e5fc7d992999e34ab9a66112a79404f7f3b3cb84919b3b1c.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.calino/bf9d8e2994382f74e5fc7d992999e34ab9a66112a79404f7f3b3cb84919b3b1c.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.calino/bf9d8e2994382f74e5fc7d992999e34ab9a66112a79404f7f3b3cb84919b3b1c.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Set the details",
+            "zh": "填好活动信息"
+          },
+          "caption": {
+            "en": "Give an event a title, start and end times, and a location. Choose a local calendar before saving.",
+            "zh": "填写活动标题、开始和结束时间以及地点，再选择保存到哪个日历。"
+          },
+          "alt": {
+            "en": "Sample winter market event at Riverside Hall in the offline calendar editor",
+            "zh": "离线日历中正在编辑的示例活动，冬日市集的地点设为 Riverside Hall"
+          }
+        },
+        {
+          "id": "month",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.calino/643d2e160ad59fa2131f24fa539127c5e2c068464f26c0760e96172b68baa7ab.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.calino/643d2e160ad59fa2131f24fa539127c5e2c068464f26c0760e96172b68baa7ab.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.calino/643d2e160ad59fa2131f24fa539127c5e2c068464f26c0760e96172b68baa7ab.w960.webp"
+            }
+          },
+          "title": {
+            "en": "See the week in context",
+            "zh": "对照整月安排"
+          },
+          "caption": {
+            "en": "Use the month grid to check what comes before and after the event. Switch to Agenda to read the schedule as a list.",
+            "zh": "在月历上查看活动前后的准备和收尾安排，切换到议程就能按时间浏览列表。"
+          },
+          "alt": {
+            "en": "December calendar with sample vendor meetings, deliveries and market events",
+            "zh": "十二月月历中的示例日程，包括摊主会面、送货和市集活动"
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#99522F",
+    "surface_tone": "light"
+  },
+  "technical": null
+}

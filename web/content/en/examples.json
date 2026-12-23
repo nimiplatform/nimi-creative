@@ -1,0 +1,469 @@
+[
+  {
+    "id": "nimi.zhiyu",
+    "title": "Zhiyu",
+    "short": "Meet a companion and pick up your conversation",
+    "art": "/story/app-artwork/nimi.zhiyu/cover.webp",
+    "lead": "Open Zhiyu from Nimi Home to discover characters, visit their worlds and become companions. Come back to the same conversation the next time you meet.",
+    "shots": [
+      {
+        "title": "Her night market",
+        "caption": "Discover Xiaoman in Zhiyu and open her floating night market in Home. The stall is illustrated. The place name is taken from her profile in the bundled app.",
+        "image": "/story/app-artwork/nimi.zhiyu/show-night-market.webp",
+        "alt": "A carp lantern lights an illustrated food stall beside the world name from Xiaoman’s profile"
+      },
+      {
+        "title": "Start with a lantern",
+        "caption": "Ask Xiaoman which carp lantern shines brightest. In this conversation in the bundled app, she described the lantern standing watch over the arched bridge. The image shows the draft before sending.",
+        "image": "/story/app-artwork/nimi.zhiyu/show-first-message.webp",
+        "alt": "A hand rests a paper feather by the river above an example question typed in Zhiyu"
+      }
+    ]
+  },
+  {
+    "id": "nimi.utopia",
+    "title": "NimiUtopia",
+    "short": "Visit your companions on their island",
+    "art": "/story/app-artwork/nimi.utopia/cover.webp"
+  },
+  {
+    "id": "nimi.harness",
+    "title": "Nimi Harness",
+    "short": "Delegate tasks and review each change",
+    "art": "/story/app-artwork/nimi.harness/cover.webp"
+  },
+  {
+    "id": "nimi.stage",
+    "title": "Stage",
+    "short": "Create a portrait, performance and voice",
+    "art": "/story/app-artwork/nimi.stage/cover.webp",
+    "lead": "Create a character portrait, talk to a partner on stage, and produce video and audio.",
+    "shots": [
+      {
+        "title": "Meet the river route repairman",
+        "caption": "Preview the imported portrait and give the character a question to answer. This is the setup screen, before the live session starts.",
+        "image": "/story/app-artwork/nimi.stage/show-portrait-preview.webp",
+        "alt": "The Live performance screen shows a man beside a river and a character prompt about the ferries stopping at dawn."
+      },
+      {
+        "title": "A ferry leaves at dawn",
+        "caption": "Set water against the hull for all five seconds, then bring in the ferry horn at the two-second mark. Review the timings before choosing Create.",
+        "image": "/story/app-artwork/nimi.stage/show-sound-cues.webp",
+        "alt": "The Production form shows overlapping cues for water and a ferry horn in a five-second sound effect."
+      }
+    ]
+  },
+  {
+    "id": "nimi.avatar",
+    "title": "Nimi Avatar",
+    "short": "Bring an animated companion to your desktop",
+    "art": "/story/app-artwork/nimi.avatar/cover.webp"
+  },
+  {
+    "id": "nimi.lab",
+    "title": "Nimi Lab",
+    "short": "Try out a model and inspect the results",
+    "art": "/story/app-artwork/nimi.lab/cover.webp"
+  },
+  {
+    "id": "nimi.polyagent",
+    "title": "PolyAgent",
+    "short": "Test a strategy with virtual funds",
+    "art": "/story/app-artwork/nimi.polyagent/cover.webp",
+    "lead": "Choose an agent, review markets and test a strategy with virtual funds in Paper Trading.",
+    "shots": [
+      {
+        "title": "A market outside the limits",
+        "caption": "The bid and ask are too far apart for this paper strategy. The desk shows the failed check next to the example order book.",
+        "image": "/story/app-artwork/nimi.polyagent/show-01-desk.webp",
+        "alt": "A five-market list in the Chinese trading desk shows a selected electricity market with a failed spread check."
+      },
+      {
+        "title": "Why the Agent paused",
+        "caption": "Compare an entry decision with one left under observation. The example log records the reasoning and cites the relevant settlement rule.",
+        "image": "/story/app-artwork/nimi.polyagent/show-02-decisions.webp",
+        "alt": "The Chinese Agent Decisions view shows two assessments and a timestamped paper trading log."
+      },
+      {
+        "title": "Inside the paper ledger",
+        "caption": "The sample ledger includes a partial fill with the balance canceled. All amounts and fills shown are simulated.",
+        "image": "/story/app-artwork/nimi.polyagent/show-04-orders.webp",
+        "alt": "A Chinese order table lists buy and sell amounts, estimated fees and the status of four simulated orders."
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.airi",
+    "title": "AIRI",
+    "short": "Chat with a character on screen",
+    "art": "/story/app-artwork/io.github.nimiplatform.airi/cover.webp",
+    "lead": "Choose a character, type a message or record your voice. Watch your companion respond on stage and return to the conversation later.",
+    "shots": [
+      {
+        "title": "One character, two renderers",
+        "caption": "A full-body VRM avatar and a Live2D close-up from AIRI’s desktop stage, shown side by side.",
+        "image": "/story/app-artwork/io.github.nimiplatform.airi/show-character-models.webp",
+        "alt": "Two original desktop stage captures of AIRI’s blue-haired character in 3D and as a moving illustration."
+      },
+      {
+        "title": "A word of encouragement from Iru",
+        "caption": "The desktop stage and chat windows show Iru replying in Chinese to a sample request for encouragement about drawing.",
+        "image": "/story/app-artwork/io.github.nimiplatform.airi/show-desktop-chat.webp",
+        "alt": "Iru stands on the left. The desktop chat shows the connected Nimi status, a Chinese question, and Iru’s reply about learning by trying."
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.anything-llm",
+    "title": "AnythingLLM",
+    "short": "Ask about a document and check the source",
+    "art": "/story/app-artwork/io.github.nimiplatform.anything-llm/cover.webp",
+    "lead": "Organize reference material into workspaces on your PC. Ask a question from the desktop or browser, then open the cited passages behind the answer.",
+    "shots": []
+  },
+  {
+    "id": "ai.nimi.dsh",
+    "title": "Nimi DSH",
+    "short": "Continue a task on another device",
+    "art": "/story/app-artwork/ai.nimi.dsh/cover.webp",
+    "lead": "Choose a workspace on your PC, work through a task with a Nimi model, and continue the same conversation from a browser.",
+    "shots": [
+      {
+        "title": "Review a change",
+        "caption": "Inspect a proposed file edit alongside the conversation.",
+        "image": "/story/app-artwork/ai.nimi.dsh/show-workspace-diff.webp",
+        "alt": "Code changes and a task conversation, side by side"
+      },
+      {
+        "title": "Continue from a browser",
+        "caption": "A fictional seed library asks its desktop assistant for a pickup note. The reply counts 18 packets for Saturday.",
+        "image": "/story/app-artwork/ai.nimi.dsh/show-remote-session.webp",
+        "alt": "Browser session showing a pickup note for 18 seed packets"
+      },
+      {
+        "title": "Choose the model",
+        "caption": "Select a local model or a cloud connection for the desktop workspace.",
+        "image": "/story/app-artwork/ai.nimi.dsh/show-model-settings.webp",
+        "alt": "Model configuration with local and cloud routes"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.dyad",
+    "title": "Dyad",
+    "short": "Preview each code change",
+    "art": "/story/app-artwork/io.github.nimiplatform.dyad/cover.webp",
+    "lead": "Build, preview, and revise applications in a local Git workspace.",
+    "shots": [
+      {
+        "title": "Start an app",
+        "caption": "The supervised desktop workspace with the prompt editor and project import action.",
+        "image": "/story/app-artwork/io.github.nimiplatform.dyad/show-workspace.webp",
+        "alt": "Dyad home shows the prompt and Import App button."
+      },
+      {
+        "title": "Try the live preview",
+        "caption": "Clicking Add in Wave Counter updates the preview beside the four changed files.",
+        "image": "/story/app-artwork/io.github.nimiplatform.dyad/show-preview.webp",
+        "alt": "Wave Counter displays one in the desktop preview."
+      }
+    ]
+  },
+  {
+    "id": "langcore-live2d-studio",
+    "title": "LangCore Live2D Studio",
+    "short": "Frame a Live2D character on stage",
+    "art": "/story/app-artwork/langcore-live2d-studio/cover.webp"
+  },
+  {
+    "id": "io.github.nimiplatform.mealie",
+    "title": "Mealie",
+    "short": "Turn a weekly meal plan into a shopping list",
+    "art": "/story/app-artwork/io.github.nimiplatform.mealie/cover.webp",
+    "lead": "Keep recipes in your PC kitchen, plan what to cook and take the ingredients to your shopping list.",
+    "shots": [
+      {
+        "title": "A recipe you can cook from",
+        "caption": "An example chickpea salad in the Desktop kitchen with its servings and written method.",
+        "image": "/story/app-artwork/io.github.nimiplatform.mealie/show-recipe-box.webp",
+        "alt": "Mealie Desktop shows the chickpea salad recipe with ingredients and instructions."
+      },
+      {
+        "title": "From toast to a shopping list",
+        "caption": "Four ingredients for mint cucumber toast on a picnic shopping list in the PC kitchen.",
+        "image": "/story/app-artwork/io.github.nimiplatform.mealie/show-groceries.webp",
+        "alt": "A Mealie shopping list with sourdough bread, cucumber, mint and yogurt."
+      },
+      {
+        "title": "A recipe from the PC kitchen",
+        "caption": "Garden pea toast saved from recipe notes and reopened in the Web companion.",
+        "image": "/story/app-artwork/io.github.nimiplatform.mealie/show-web-kitchen.webp",
+        "alt": "Mealie Web shows a garden pea toast recipe with five ingredients and two steps."
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.open-design",
+    "title": "OpenDesign",
+    "short": "Refine a design through conversation",
+    "art": "/story/app-artwork/io.github.nimiplatform.open-design/cover.webp",
+    "lead": "Create interactive prototypes, slide decks and media, then refine and export them from the same project.",
+    "shots": [
+      {
+        "title": "Review a poster from your browser",
+        "caption": "A brief sent to the PC workspace produced an editable botanical workshop poster. Its HTML preview and conversation are shown together.",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-design/show-companion.webp",
+        "alt": "OpenDesign's browser workspace with a design brief beside a botanical poster preview"
+      },
+      {
+        "title": "Design and preview",
+        "caption": "A Chinese invitation generated in a supervised Windows workspace. The project preview shows the time and venue from the brief.",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-design/show-workspace.webp",
+        "alt": "Conversation and invitation preview side by side"
+      },
+      {
+        "title": "Export a finished page",
+        "caption": "The project export menu offers a standalone HTML copy of the invitation.",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-design/show-export.webp",
+        "alt": "The export menu beside the invitation"
+      },
+      {
+        "title": "Review the deck",
+        "caption": "A three-page presentation generated from the Simple Deck template in the desktop app.",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-design/show-slides.webp",
+        "alt": "Three page thumbnails beside the selected slide in OpenDesign"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.open-pencil",
+    "title": "OpenPencil",
+    "short": "Edit a design and export layers",
+    "art": "/story/app-artwork/io.github.nimiplatform.open-pencil/cover.webp",
+    "lead": "Open a design file, adjust components and typography, then export selected layers as artwork or code.",
+    "shots": [
+      {
+        "title": "Design a field guide cover",
+        "caption": "The assistant created Tidal Atlas as an editable frame with separate text and color layers.",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-pencil/show-web-atlas.webp",
+        "alt": "OpenPencil Web showing the selected teal Tidal Atlas cover and its layer inspector."
+      },
+      {
+        "title": "Create a button with chat",
+        "caption": "The design assistant added a blue button as a new layer.",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-pencil/show-editor.webp",
+        "alt": "A blue rectangle on the canvas beside the completed chat and layer tree"
+      },
+      {
+        "title": "Measure on the canvas",
+        "caption": "Inspect the distance between objects.",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-pencil/show-spacing.webp",
+        "alt": "Objects on the canvas with spacing measurements"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.pdfmathtranslate",
+    "title": "PDFMathTranslate",
+    "short": "Read a paper alongside its translation",
+    "art": "/story/app-artwork/io.github.nimiplatform.pdfmathtranslate/cover.webp",
+    "lead": "Translate selected pages or an entire scientific paper on your PC. Save the translated PDF or compare each original page with its translation in a bilingual edition.",
+    "shots": [
+      {
+        "title": "Translate a paper",
+        "caption": "The browser workspace shows the completed motion note and both PDF export options.",
+        "image": "/story/app-artwork/io.github.nimiplatform.pdfmathtranslate/show-workspace.webp",
+        "alt": "PDFMathTranslate in the browser with the completed example in the document list."
+      },
+      {
+        "title": "Compare source and translation",
+        "caption": "The two exported pages from the example keep the same velocity equation and figure line.",
+        "image": "/story/app-artwork/io.github.nimiplatform.pdfmathtranslate/show-bilingual.webp",
+        "alt": "English and Simplified Chinese pages of a motion note with its velocity formula."
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.reactive-resume",
+    "title": "Reactive Resume",
+    "short": "Build a résumé from your experience",
+    "art": "/story/app-artwork/io.github.nimiplatform.reactive-resume/cover.webp",
+    "lead": "Build a resume in the page editor, organize application materials and ask your chosen Nimi model to suggest edits grounded in your experience.",
+    "shots": [
+      {
+        "title": "A resume in progress",
+        "caption": "The desktop editor displays a saved fictional three-page resume.",
+        "image": "/story/app-artwork/io.github.nimiplatform.reactive-resume/show-editor.webp",
+        "alt": "A section list next to the first page of a game developer resume"
+      },
+      {
+        "title": "Review a suggested summary",
+        "caption": "The assistant used Nimi to propose a Chinese summary for the fictional resume.",
+        "image": "/story/app-artwork/io.github.nimiplatform.reactive-resume/show-assistant.webp",
+        "alt": "A Chinese assistant suggestion alongside the original resume"
+      },
+      {
+        "title": "Review a summary in your browser",
+        "caption": "The browser shows a fictional three-page resume selected on the PC and a model suggestion awaiting review.",
+        "image": "/story/app-artwork/io.github.nimiplatform.reactive-resume/show-browser-editor.webp",
+        "alt": "A job headline and summary on the left, an assistant suggestion below and the resume pages beside them."
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.readest",
+    "title": "Readest",
+    "short": "Keep highlights and notes beside the text",
+    "art": "/story/app-artwork/io.github.nimiplatform.readest/cover.webp",
+    "lead": "Bring your ebooks into a personal library. Read at your own pace, collect passages and follow your notes back to the page.",
+    "shots": [
+      {
+        "title": "Ask about a passage",
+        "caption": "The browser reader compares an answer about the harbor flag with the bookmarked page from the sample book Harbor Signals.",
+        "image": "/story/app-artwork/io.github.nimiplatform.readest/show-book-chat.webp",
+        "alt": "A bookmarked page about the saffron flag beside a reading assistant response quoting the passage"
+      },
+      {
+        "title": "Open a chapter",
+        "caption": "Alice’s Adventures in Wonderland in the Nimi desktop reader with the table of contents open.",
+        "image": "/story/app-artwork/io.github.nimiplatform.readest/show-alice.webp",
+        "alt": "Chapter one of Alice beside the reader’s chapter list"
+      },
+      {
+        "title": "Highlights in context",
+        "caption": "The upstream Readest desktop reader with highlighted passages and the annotations list.",
+        "image": "/story/app-artwork/io.github.nimiplatform.readest/show-annotations.webp",
+        "alt": "A two-column page with yellow highlights and a notes sidebar"
+      },
+      {
+        "title": "Night reading",
+        "caption": "The upstream Readest desktop reader with a dark theme and chapter navigation.",
+        "image": "/story/app-artwork/io.github.nimiplatform.readest/show-night.webp",
+        "alt": "German text in two columns beside a chapter list"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.resume-matcher",
+    "title": "Resume Matcher",
+    "short": "Tailor your résumé to a job description",
+    "art": "/story/app-artwork/io.github.nimiplatform.resume-matcher/cover.webp",
+    "lead": "Import your experience, review edits against a job description, prepare a PDF and keep track of the jobs you applied for.",
+    "shots": [
+      {
+        "title": "Master resume",
+        "caption": "A parsed sample document in the desktop resume viewer.",
+        "image": "/story/app-artwork/io.github.nimiplatform.resume-matcher/show-master.webp",
+        "alt": "Resume viewer showing work experience and education for fictional applicant Lin Lan"
+      },
+      {
+        "title": "Job-specific draft",
+        "caption": "A sample analyst role and the controls for tailoring intensity and length.",
+        "image": "/story/app-artwork/io.github.nimiplatform.resume-matcher/show-tailor.webp",
+        "alt": "Tailoring form filled with a fictional job description"
+      },
+      {
+        "title": "Review the proposed edits",
+        "caption": "Compare changes against the source before saving the tailored copy.",
+        "image": "/story/app-artwork/io.github.nimiplatform.resume-matcher/show-web-review.webp",
+        "alt": "Browser review of two experience edits and an optional keyword for a fictional analyst."
+      },
+      {
+        "title": "Reopen the saved resume",
+        "caption": "The saved copy includes the reviewed summary and reporting experience.",
+        "image": "/story/app-artwork/io.github.nimiplatform.resume-matcher/show-web-result.webp",
+        "alt": "The fictional applicant Robin Vale’s saved Data Quality Analyst resume in the browser."
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.shinsekai",
+    "title": "Shinsekai",
+    "short": "Write a branching script with novel characters",
+    "art": "/story/app-artwork/io.github.nimiplatform.shinsekai/cover.webp",
+    "lead": "Browse chapters and identify characters from your own novel library. Create and edit interactive scripts with multiple endings on the desktop.",
+    "shots": [
+      {
+        "title": "The cast of Rainy Library",
+        "caption": "A two-chapter fictional story reveals Lin Yue the librarian and Chen Zhou the postman.",
+        "image": "/story/app-artwork/io.github.nimiplatform.shinsekai/show-novel-characters.webp",
+        "alt": "The web novel library displays two chapters and the two cast members returned by the model."
+      },
+      {
+        "title": "A story with two endings",
+        "caption": "The desktop editor reopens the nine scenes of The Map of Rainy Library.",
+        "image": "/story/app-artwork/io.github.nimiplatform.shinsekai/show-story-graph.webp",
+        "alt": "A branching graph of scene cards in the desktop editor with two possible endings."
+      }
+    ]
+  },
+  {
+    "id": "nimiplatform.vane",
+    "title": "Vane",
+    "short": "Check answers against cited passages",
+    "art": "/story/app-artwork/nimiplatform.vane/cover.webp",
+    "lead": "Ask questions about your files and inspect the passages behind each answer. Add your PC search service to include external sources.",
+    "shots": [
+      {
+        "title": "Research a field note",
+        "caption": "A question about a reading room leads to an answer with a numbered source.",
+        "image": "/story/app-artwork/nimiplatform.vane/show-cited-answer.webp",
+        "alt": "Vane answers a question about a fictional reading room and cites the Juniper field note."
+      },
+      {
+        "title": "Inspect the original passage",
+        "caption": "Open the citation to see where the copper kite and the 16:15 opening time appear.",
+        "image": "/story/app-artwork/nimiplatform.vane/show-source-passage.webp",
+        "alt": "The source panel displays the fictional note with the original opening time and signal."
+      },
+      {
+        "title": "Reopen a saved study",
+        "caption": "The saved thread keeps the question, attachment and cited answer together.",
+        "image": "/story/app-artwork/nimiplatform.vane/show-saved-library.webp",
+        "alt": "Vane Library in dark mode lists the fictional Juniper question and its uploaded file."
+      }
+    ]
+  },
+  {
+    "id": "ai.nimi.videolingo",
+    "title": "VideoLingo",
+    "short": "Review bilingual subtitles on a timeline",
+    "art": "/story/app-artwork/ai.nimi.videolingo/cover.webp",
+    "lead": "Import a video or recording, check its time-aligned transcript, and proofread bilingual subtitles. Open the same PC project from your browser.",
+    "shots": [
+      {
+        "title": "Review the spoken words",
+        "caption": "A sample recording transcribed on the PC. The browser shows the Chinese transcript and 57 alignment units with a text export.",
+        "image": "/story/app-artwork/ai.nimi.videolingo/show-real-transcription.webp",
+        "alt": "Chinese transcript in the browser workspace with detected language, alignment count and three export controls."
+      },
+      {
+        "title": "Proofread subtitle pairs",
+        "caption": "Open a subtitled project to check the original and translated cues side by side and save edits separately from the model draft.",
+        "image": "/story/app-artwork/ai.nimi.videolingo/show-subtitle-review.webp",
+        "alt": "Desktop proofreading workspace with source subtitles and translated cues side by side."
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.weknora",
+    "title": "WeKnora",
+    "short": "Build a personal knowledge base from files",
+    "art": "/story/app-artwork/io.github.nimiplatform.weknora/cover.webp",
+    "lead": "Bring your documents into a personal knowledge base and get answers you can check against the original passages.",
+    "shots": [
+      {
+        "title": "Ask your field notes",
+        "caption": "Quick Answer compares two observations and cites the original document.",
+        "image": "/story/app-artwork/io.github.nimiplatform.weknora/show-answer.webp",
+        "alt": "A WeKnora conversation answers that three additional pots grew new leaves and cites the green record book."
+      },
+      {
+        "title": "Check the original passage",
+        "caption": "Open the citation to see the dates and counts highlighted beside the answer.",
+        "image": "/story/app-artwork/io.github.nimiplatform.weknora/show-citation.webp",
+        "alt": "The citation panel highlights the original mint observations beside the answer."
+      }
+    ]
+  }
+]

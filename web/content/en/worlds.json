@@ -1,0 +1,758 @@
+[
+  {
+    "name": "South Gate Contractors: Five Centuries After the Journey",
+    "tag": "Comedy · Fantasy",
+    "intro": "Five hundred years after the pilgrimage, heaven runs on contractors and demons are opting out of the rat race.",
+    "story": "The Celestial Court has outsourced its work and Spirit Mountain is offering loans against good deeds. The Monkey King runs classes on escaping the grind, Zhu Bajie delivers peaches nearing their sell-by date, and the celestial hound is on strike for back pay. Eight palaces in the clouds are open for business.",
+    "image": "/demo/explore/discovery/tianting-outsourcing-cover.webp",
+    "people": [
+      {
+        "name": "Zhu Bajie",
+        "tag": "Peach merchant and gossip broker",
+        "story": "The Cleanser of the Altars sells heavenly peaches just before they expire. He grills them on his rake and trades gossip from all three realms.",
+        "image": "/demo/explore/discovery/tianting-outsourcing-zhu-bajie.webp"
+      },
+      {
+        "name": "Golden Toad",
+        "tag": "Incorrigible celestial auditor",
+        "story": "Perched on Spirit Mountain’s abacus, this sharp-tongued frog exposes the fine print in loans secured against good deeds.",
+        "image": "/demo/explore/discovery/tianting-outsourcing-zhaocai-jinchan.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Twelve Wards of Chang’an: Demon Court",
+    "tag": "Fantasy · History · Mystery",
+    "intro": "At dusk the ghost market opens, and the Court of Justice tries demons under Tang law.",
+    "story": "By day, camel bells ring through Chang’an and poets gather on the river. At the evening drum, a ghost market rises beneath Vermilion Bird Avenue. A magistrate who drinks on credit, a coroner afraid of thunder and a sorceress with Persian potions take the night shift.",
+    "image": "/demo/explore/discovery/changan-demon-ward-cover.webp",
+    "people": [
+      {
+        "name": "Zhan Zhusha",
+        "tag": "Soul-stealing painter",
+        "story": "An imperial artist paints on a river barge. Each dab of vermilion traps a living soul and a little of the city’s fortune.",
+        "image": "/demo/explore/discovery/changan-demon-ward-zhan-zhusha.webp"
+      },
+      {
+        "name": "Xin Xiaoyao",
+        "tag": "Thief and informant",
+        "story": "A young informant picks the pockets of powerful demons and shares the proceeds with the penniless court.",
+        "image": "/demo/explore/discovery/changan-demon-ward-xin-xiaoyao.webp"
+      }
+    ]
+  },
+  {
+    "name": "Kowloon Rain: Cybernetic District Nine",
+    "tag": "Future horizons · Mystery",
+    "intro": "Diners offer neural hookups and memories sell by the pound in a city of endless rain.",
+    "story": "In 2079, thirty-three floors of improvised workshops rise over Kowloon. Diner booths hide neural ports, freezers hold secondhand celebrity memories and an old doctor treats cyborgs with silver needles. The district has seventy-two hours before the corporations move in.",
+    "image": "/demo/explore/discovery/neon-kowloon-sector9-cover.webp",
+    "people": [
+      {
+        "name": "Yip Sau-wan",
+        "tag": "Sleepless memory editor",
+        "story": "Behind the clinic curtain, she cuts heartbreak out of wealthy clients’ memories. At night she falls asleep to tapes of strangers crying.",
+        "image": "/demo/explore/discovery/neon-kowloon-sector9-yip-sau-wan.webp"
+      },
+      {
+        "name": "Yau Fung-lin",
+        "tag": "Memory market broker",
+        "story": "Three floors underground, a chrome-faced broker in an embroidered dress sets prices by the rules of an old pawnshop.",
+        "image": "/demo/explore/discovery/neon-kowloon-sector9-yau-fung-lin.webp"
+      }
+    ]
+  },
+  {
+    "name": "Carp Lanterns: Star Ferry Night Market",
+    "tag": "Comedy · Fantasy · Romance",
+    "intro": "A thousand carp lanterns light the canal. A fox pours wine and the gods hide their stalls from inspectors.",
+    "story": "Every summer night, red lanterns drift down the canal at Star Ferry. A fox brews wine on a lotus barge while an off-duty star keeper catches meteors to spin into sugar paintings. In the same crowded alley, a little white dragon sells shaved ice, an otter delivers urgent love letters and the smell of fried tofu sends a celestial inspector running.",
+    "image": "/demo/explore/discovery/z04-cover.webp",
+    "people": [
+      {
+        "name": "Ye Xiaoman",
+        "tag": "Fearless mortal market boss",
+        "story": "The only mortal vendor at Star Ferry has gods and spirits lining up for crispy tofu and iced plum tea. She thinks dragon horns are fancy hair ornaments.",
+        "image": "/demo/explore/discovery/z04-z04-ye-xiaoman.webp"
+      },
+      {
+        "name": "Xiao Shizhou",
+        "tag": "Playwright of the floating stage",
+        "story": "The head of the waterside troupe fishes paper boats full of regrets from the canal, rewrites them as tragicomedies and seats their authors in the front row.",
+        "image": "/demo/explore/discovery/z04-z04-xiao-shizhou.webp"
+      }
+    ]
+  },
+  {
+    "name": "Pawprint Harbor: A Town Run by Animals",
+    "tag": "Comedy · Shared habitats · Everyday life",
+    "intro": "The harbor runs like clockwork, down to the paw print stamped on every official document.",
+    "story": "The port’s furry residents take local government seriously. Meetings do sometimes run long when the afternoon sun hits the table and everyone falls asleep. Bring a few dried-fish coins and follow the smell of hot soup.",
+    "image": "/demo/explore/discovery/pawprint-harbor-town-cover.webp",
+    "people": [
+      {
+        "name": "Fan Zhenzi",
+        "tag": "Fast-talking grocer",
+        "story": "The squirrel shopkeeper balances her books to a tenth of a dried-fish coin. If only she could remember which drawer holds the caramel walnuts.",
+        "image": "/demo/explore/discovery/pawprint-harbor-town-squirrel-grocer-fanzhenzi.webp"
+      },
+      {
+        "name": "Xun Yebai",
+        "tag": "Sleepy maritime bookseller",
+        "story": "The clock tower bookseller can turn a coffee stain on a chart into a cosmic parable, then nap standing on a ladder.",
+        "image": "/demo/explore/discovery/pawprint-harbor-town-snowyowl-bookseller-xunyebai.webp"
+      }
+    ]
+  },
+  {
+    "name": "Shanhai 749: The Underground Night Market",
+    "tag": "Shared habitats · Fantasy · Mystery",
+    "intro": "Ride Line Three past the last stop to a market where ancient beasts work for their supper.",
+    "story": "Thirty meters below the city, the local branch of Bureau 749 has run out of funds. A gluttonous beast livestreams its dinner to repay its debts, a firebird grills skewers and a headless god pounds the lost property counter.",
+    "image": "/demo/explore/discovery/shanhai-749-market-cover.webp",
+    "people": [
+      {
+        "name": "Xu Guiying",
+        "tag": "Neighborhood enforcer",
+        "story": "She runs the registry like a neighborhood committee. Even the oldest beasts put out their cigarettes and queue when they see her red armband.",
+        "image": "/demo/explore/discovery/shanhai-749-market-xu-guiying.webp"
+      },
+      {
+        "name": "Xing Tian",
+        "tag": "Headless god in the queue",
+        "story": "Every day he takes a number at lost property, determined to recover the head he lost three thousand years ago.",
+        "image": "/demo/explore/discovery/shanhai-749-market-xing-tian.webp"
+      }
+    ]
+  },
+  {
+    "name": "Midnight Bay: The Zero Hour League",
+    "tag": "Arena · Everyday life · Future horizons",
+    "intro": "At midnight, the lights go out and the city’s day workers become its racers.",
+    "story": "The milk courier, the mechanic and the traffic analyst all meet on the elevated bay road after midnight. An old wreck takes the lead in a bend, a mysterious patrol car appears in a tunnel and the air smells of gasoline and hot broth.",
+    "image": "/demo/explore/discovery/midnight-apex-circuit-cover.webp",
+    "people": [
+      {
+        "name": "Yui Shinonome",
+        "tag": "Electrical engineering dreamer",
+        "story": "She skips class to turn a scrap van into an electric experiment and fills notebooks with data from the mountain roads.",
+        "image": "/demo/explore/discovery/midnight-apex-circuit-yui-shinonome.webp"
+      },
+      {
+        "name": "Shun Hayami",
+        "tag": "Obsessive chase photographer",
+        "story": "He chases the perfect shot of a car rounding a cliff, complete with the grain and streaks of an old videotape.",
+        "image": "/demo/explore/discovery/midnight-apex-circuit-shun-hayami.webp"
+      }
+    ]
+  },
+  {
+    "name": "Last Spring in Jinling: Secrets of Grand View Garden",
+    "tag": "History · Mystery · Romance",
+    "intro": "Crabapples bloom in the snow while the imperial seals draw closer to the city.",
+    "story": "A hundred banquet tables fill the ducal estate. The order to audit its books is already on the road. By day the household writes poetry and listens to opera. After dark, deeds leave by the side gate and everyone makes a private escape plan.",
+    "image": "/demo/explore/discovery/honglou-brocade-mansion-cover.webp",
+    "people": [
+      {
+        "name": "Yu Qingshuang",
+        "tag": "Pragmatic poet on the run",
+        "story": "A visiting cousin who can reduce a snob to tears in three lines of verse, she sells prints to save for passage out of Quanzhou.",
+        "image": "/demo/explore/discovery/honglou-brocade-mansion-yu-qingshuang.webp"
+      },
+      {
+        "name": "Yan Shouzhuo",
+        "tag": "Smiling steward with divided loyalties",
+        "story": "The old steward carries keys to all seventy-two gates and a secret red ledger that could ruin the household.",
+        "image": "/demo/explore/discovery/honglou-brocade-mansion-yan-shouzhuo.webp"
+      }
+    ]
+  },
+  {
+    "name": "Cloudvein Oceans: Merchants of the Upper Air",
+    "tag": "Shared habitats · Fantasy · Journeys and survival",
+    "intro": "Ten kilometers above the earth, fortunes ride a golden tide of clouds.",
+    "story": "Huge trading airships share the sky with luminous beings made of mist. As a rare warm tide approaches, the White Tower closes the air lanes. A one-eyed captain risks everything on a glider pilot and a tiny stowaway from the depths.",
+    "image": "/demo/explore/discovery/cloudvein-oceans-cover.webp",
+    "people": [
+      {
+        "name": "Zuo Huaibi",
+        "tag": "Silver-tongued antiques dealer",
+        "story": "He can sell a chipped tin frog as a sacred relic. The one thing he will never sell is a plain brass button.",
+        "image": "/demo/explore/discovery/cloudvein-oceans-zuo-huaibi.webp"
+      },
+      {
+        "name": "Zhan Su",
+        "tag": "Uncompromising current mapper",
+        "story": "He charts currents the official maps miss. In a corner of one chart he has written a reminder to bring his apprentice a scarf.",
+        "image": "/demo/explore/discovery/cloudvein-oceans-zhan-su.webp"
+      }
+    ]
+  },
+  {
+    "name": "Hotpot Bunker: Sixty Below",
+    "tag": "Comedy · Future horizons · Journeys and survival",
+    "intro": "Above ground, the cold cracks steel. Below, chili oil bubbles in a copper pot.",
+    "story": "On day 180 of the freeze, a landlord settles down to enjoy a hotpot alone, thirty meters beneath the ice. Thirteen neighbors with unusual talents have other plans. The warmest refuge on the ice field is about to become a communal kitchen.",
+    "image": "/demo/explore/discovery/apocalypse-hotpot-bunker-cover.webp",
+    "people": [
+      {
+        "name": "Yin Weiguo",
+        "tag": "Steadfast lookout",
+        "story": "Enamel mug in hand, this retired guard listens to the snow. Neither prowlers nor neighbors quietly adjusting the power escape his notice.",
+        "image": "/demo/explore/discovery/apocalypse-hotpot-bunker-yin-weiguo.webp"
+      },
+      {
+        "name": "Yan Sasa",
+        "tag": "Blizzard courier",
+        "story": "She drives into whiteouts to bring supplies and shopping orders back to the shelter. Only a hand inspection by the doctor makes her nervous.",
+        "image": "/demo/explore/discovery/apocalypse-hotpot-bunker-yan-sasa.webp"
+      }
+    ]
+  },
+  {
+    "name": "Bronze Gods: The Mortal Rebellion",
+    "tag": "Arena · Fantasy · History",
+    "intro": "The gods demand human sacrifices. The people have decided to challenge fate.",
+    "story": "Bronze giants wade across the Yellow River while immortals divide up the offices of heaven. In the taverns of Chaoge and the mists along the Wei, mortals and renegade spirits are quietly unmaking the destiny written for them.",
+    "image": "/demo/explore/discovery/fengshen-bronze-ruins-cover.webp",
+    "people": [
+      {
+        "name": "Zhen Liejia",
+        "tag": "Oracle who reverses fortunes",
+        "story": "This old diviner reads auspicious signs as disasters and talks people out of danger under the very noses of the heavenly guard.",
+        "image": "/demo/explore/discovery/fengshen-bronze-ruins-zhen-liejia.webp"
+      },
+      {
+        "name": "Yue Canbi",
+        "tag": "Rebel drillmaster",
+        "story": "A former centurion lives with a cursed bronze arm that he refuses to lose because it protects his recruits.",
+        "image": "/demo/explore/discovery/fengshen-bronze-ruins-yue-canbi.webp"
+      }
+    ]
+  },
+  {
+    "name": "Dating Island: Midnight at My Food Stall",
+    "tag": "Comedy · Everyday life · Romance",
+    "intro": "A lavish dating show turns into a scramble for plastic stools and wok-fried seafood.",
+    "story": "A film star, a rock idol and a model are supposed to fall in love at a glass villa. At eleven each night, an amateur cook sets up a wok on the beach. By the third evening everyone has abandoned candlelit dinners for salt-and-pepper shrimp.",
+    "image": "/demo/explore/discovery/love-show-night-stall-cover.webp",
+    "people": [
+      {
+        "name": "Zhuang Miduo",
+        "tag": "Midnight eating champion",
+        "story": "By day she sips sparkling water. By night she puts on a fluorescent pink hoodie and polishes off two plates of clams and half a pot of congee.",
+        "image": "/demo/explore/discovery/love-show-night-stall-zhuang-miduo.webp"
+      },
+      {
+        "name": "Zhen Mingshu",
+        "tag": "Smiling instigator",
+        "story": "A mild-mannered psychologist on camera, she writes the most uncomfortable truth cards in the deck until it’s her turn to play.",
+        "image": "/demo/explore/discovery/love-show-night-stall-zhen-mingshu.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Final Exam: A World on Trial",
+    "tag": "Arena · Future horizons · Mystery",
+    "intro": "The day the mechanical proctors raised their rulers, the candidates handed in a rebellion.",
+    "story": "At noon a red countdown splits the sky. In a maze of white concrete classrooms, every exam has its own unsettling rules. Some students comb the instructions for loopholes while others tear up their papers to reveal the hidden questions.",
+    "image": "/demo/explore/discovery/global-death-exam-cover.webp",
+    "people": [
+      {
+        "name": "Ye Xingzhou",
+        "tag": "Rebellious logician",
+        "story": "Fresh from the scaffold, he dissects every poorly worded rule and intends to give the entire examination system a zero.",
+        "image": "/demo/explore/discovery/global-death-exam-ye-xingzhou.webp"
+      },
+      {
+        "name": "Xu Yanbai",
+        "tag": "Black-market actuary",
+        "story": "The stationery shop owner lends out erasers with a smile. His special pencils sell by the gram, and he never rounds down the bill.",
+        "image": "/demo/explore/discovery/global-death-exam-xu-yanbai.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Paper Shop: Ghost Stories from Huai’an",
+    "tag": "Fantasy · Mystery · Romance",
+    "intro": "Silver buys nothing here. A bowl of hot soup costs a memory you cannot bear to lose.",
+    "story": "On a rainy night you wander into a village erased from the map. A fox steps out of a mural to order lamb soup on credit, and the impoverished city god drafts petitions for ghosts. When the candle flickers, old debts come due.",
+    "image": "/demo/explore/discovery/liaozhai-paper-village-cover.webp",
+    "people": [
+      {
+        "name": "Xie Zhexiao",
+        "tag": "Pawnbroker of obsessions",
+        "story": "At midnight the paper shop opens. Its proprietor weighs the attachments you cannot let go of and refuses to accept silver.",
+        "image": "/demo/explore/discovery/liaozhai-paper-village-xie-zhexiao.webp"
+      },
+      {
+        "name": "Xiang Xiaoling",
+        "tag": "Fearless mountain courier",
+        "story": "A young porter weaves sandals for the dead and delivers fresh meat across the mountains. When his brass bell rings, everyone makes way.",
+        "image": "/demo/explore/discovery/liaozhai-paper-village-xiang-xiaoling.webp"
+      }
+    ]
+  },
+  {
+    "name": "Scrap Throne: Mechanics of the Lower City",
+    "tag": "Arena · Comedy · Future horizons",
+    "intro": "The elite have million-credit machines. Down here, a used excavator will do.",
+    "story": "In Rust Bay a young mechanic gives an old mining machine a glittering makeover. When a disgraced ace who hates dirt has to climb into the smoky passenger seat, the underground arena is in for a surprise.",
+    "image": "/demo/explore/discovery/junkyard-mecha-girl-cover.webp",
+    "people": [
+      {
+        "name": "Zhou Sinian",
+        "tag": "Corporate talent broker",
+        "story": "With a spotless suit and a broad smile, he wades through grease to offer contracts that can quietly end a career.",
+        "image": "/demo/explore/discovery/junkyard-mecha-girl-zhou-sinian.webp"
+      },
+      {
+        "name": "Zhao Tieshou",
+        "tag": "Veteran arena MC",
+        "story": "His prosthetic arm doubles as a subwoofer. His rhymes and uncanny knack for taking things apart have made him an arena legend.",
+        "image": "/demo/explore/discovery/junkyard-mecha-girl-zhao-tieshou.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Sapphire Express, 1928",
+    "tag": "History · Journeys and survival · Mystery",
+    "intro": "Three minutes in the dark. A missing blue diamond. Just enough coal to last until dawn.",
+    "story": "An avalanche strands a luxury train on an Alpine bridge. After a blackout, a bankrupt duke reports a missing diamond and a secret treaty. The thief hasn’t made a move yet, and the medical examiner can smell burning paper.",
+    "image": "/demo/explore/discovery/cwe-b01-u08-cover.webp",
+    "people": [
+      {
+        "name": "Tomáš Kovács",
+        "tag": "Enterprising gossip collector",
+        "story": "He serves ice with his eyes lowered, then slips behind a screen to record half the train’s secrets in a grease-stained notebook.",
+        "image": "/demo/explore/discovery/cwe-b01-u08-b01-u08-tomas-kovacs.webp"
+      },
+      {
+        "name": "Old Josef",
+        "tag": "Short-tempered stoker",
+        "story": "The Hungarian stoker guards the last coal. The passengers in the finest cabins depend on him for another night of warmth.",
+        "image": "/demo/explore/discovery/cwe-b01-u08-b01-u08-old-josef.webp"
+      }
+    ]
+  },
+  {
+    "name": "Midnight on Nine: The Otherworldly Department Store",
+    "tag": "Comedy · Everyday life · Fantasy",
+    "intro": "Pay in incense, trade in a dream or find yourself on the night shift if you’re still here at five.",
+    "story": "At ten every night, the old department store locks its shutters and the lift lights up a red 9 that never appears by day. Upstairs you can buy perfume that erases an ex, six-sleeved suits and pillows tailored to your dreams. Settle up by five, even if it costs you ten years of romance.",
+    "image": "/demo/explore/discovery/yokai-department-9f-cover.webp",
+    "people": [
+      {
+        "name": "Zhen Mingzhu",
+        "tag": "Iron will, vintage radio voice",
+        "story": "In her scarlet uniform, the store manager politely settles arguments in a primetime radio voice while folding troublesome demons into shopping carts.",
+        "image": "/demo/explore/discovery/yokai-department-9f-zhen-mingzhu.webp"
+      },
+      {
+        "name": "You Jiurao",
+        "tag": "Sharp-tongued fox beautician",
+        "story": "The cosmetics counter’s top seller can talk you out of a bad romance in three sentences while giving a zombie a beauty treatment.",
+        "image": "/demo/explore/discovery/yokai-department-9f-you-jiurao.webp"
+      }
+    ]
+  },
+  {
+    "name": "Five Modern Strangers on the Song Frontier",
+    "tag": "Arena · History · Journeys and survival",
+    "intro": "Forty percent battery left, and we’ve already turned a border town into a technology hub.",
+    "story": "A magnetic storm sweeps five travelers in a modified pickup from the Gobi Desert to a windswept fort in the Northern Song dynasty. The garrison is short on medicine and supplies. The newcomers have solar panels, first-aid kits and enough hotpot seasoning to make friends across a thousand years.",
+    "image": "/demo/explore/discovery/song-frontier-squad-cover.webp",
+    "people": [
+      {
+        "name": "Zuo Dachuan",
+        "tag": "Geologist and camp chef",
+        "story": "By day he searches the rocks for minerals. By night his spiced lamb draws soldiers and camel drivers to the same table.",
+        "image": "/demo/explore/discovery/song-frontier-squad-zuo-dachuan.webp"
+      },
+      {
+        "name": "Yin Siniang",
+        "tag": "Resourceful frontier innkeeper",
+        "story": "The innkeeper at the tea and horse trading post spotted a fortune in insulated flasks the moment she saw one.",
+        "image": "/demo/explore/discovery/song-frontier-squad-yin-siniang.webp"
+      }
+    ]
+  },
+  {
+    "name": "Six Flights Up in the Rainy Season",
+    "tag": "Everyday life · Romance",
+    "intro": "Twenty days of rain have worn everyone down. The light at the end of the alley is still on.",
+    "story": "Twelve adults live in a six-story walk-up in the old city. A power cut, a bowl of ginger soup and a rumor about demolition bring them to the all-night stall outside, where they finally talk honestly until three in the morning.",
+    "image": "/demo/explore/discovery/rainy-rental-alley-cover.webp",
+    "people": [
+      {
+        "name": "Ye Cuilan",
+        "tag": "Soft-hearted landlady",
+        "story": "She rattles her brass keys and complains about utility bills, then leaves freshly made chive dumplings on your door handle.",
+        "image": "/demo/explore/discovery/rainy-rental-alley-ye-cuilan.webp"
+      },
+      {
+        "name": "Xu Ye",
+        "tag": "Photographer in debt",
+        "story": "He owes a fortune on his equipment. In his darkroom he keeps six years of neighbors’ smiles that he cannot bring himself to delete.",
+        "image": "/demo/explore/discovery/rainy-rental-alley-xu-ye.webp"
+      }
+    ]
+  },
+  {
+    "name": "Tower Live: Everyone Bet Against My Scrap",
+    "tag": "Arena · Fantasy · Future horizons",
+    "intro": "The viewers give me three minutes. My rusty kitchen knife and I have a hundred floors to climb.",
+    "story": "A billion viewers tune in to the Tower’s awakening ceremony. Rich heirs bond with legendary blades and armor. An underdog draws a rusty kitchen knife at a hundred to one against. The crowd has yet to meet the furious ancient spirit living inside it.",
+    "image": "/demo/explore/discovery/tower-livestream-arena-cover.webp",
+    "people": [
+      {
+        "name": "Zhu Xiaozhen",
+        "tag": "Shy but fiercely loyal coder",
+        "story": "Three seconds of eye contact leave her speechless. Online, she turns a hundred thousand paid insults into pink messages of encouragement.",
+        "image": "/demo/explore/discovery/tower-livestream-arena-zhu-xiaozhen.webp"
+      },
+      {
+        "name": "Yun Wujiu",
+        "tag": "A saint with a secret empire",
+        "story": "A billion fans see a flawless champion. Behind the scenes, he runs the hundred floors of the Tower as a farm for rare spirits.",
+        "image": "/demo/explore/discovery/tower-livestream-arena-yun-wujiu.webp"
+      }
+    ]
+  },
+  {
+    "name": "Morning Court: The Emperor Hears Everything",
+    "tag": "Comedy · History · Mystery",
+    "intro": "The ministers kneel and sing his praises. The emperor hears what they really think.",
+    "story": "Three years into his reign, the young emperor can hear every thought in the throne room. One minister is hiding gold in a pigsty and a stern general is naming a kitten. By day the emperor struggles not to laugh. By night he goes looking for gold.",
+    "image": "/demo/explore/discovery/dayong-court-gossip-cover.webp",
+    "people": [
+      {
+        "name": "Tang Qiuniang",
+        "tag": "Palace gossip expert",
+        "story": "A soup vendor outside the palace gates, she knows what’s happening across the capital half an hour before the official couriers do.",
+        "image": "/demo/explore/discovery/dayong-court-gossip-vendor-tang-qiuniang.webp"
+      },
+      {
+        "name": "Wen Zongbo",
+        "tag": "Fiercely protective old tutor",
+        "story": "He threatens to retire to the monastery whenever he loses his temper. The promise of crab meatballs always buys another day.",
+        "image": "/demo/explore/discovery/dayong-court-gossip-tutor-wen-zong.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Galactic Bar Tab: Outlaw Asteroid Belt",
+    "tag": "Arena · Comedy · Future horizons · Journeys and survival",
+    "intro": "Leave a drink unpaid and tomorrow your warp core will be hanging over the bar.",
+    "story": "An old cruiser engine houses the busiest tavern in the Rust Ring. Smugglers, bounty hunters and a runaway princess trade star charts while a four-armed bartender keeps track of their debts. The owner takes a dim view of anyone who damages the neon bar.",
+    "image": "/demo/explore/discovery/frontier-cantina-belt-cover.webp",
+    "people": [
+      {
+        "name": "Voss Brassplate",
+        "tag": "Space cowboy with face blindness",
+        "story": "A brass-clad bounty hunter with a five-second delay on every joke searches the crowd for a princess he may not recognize.",
+        "image": "/demo/explore/discovery/frontier-cantina-belt-voss-brassplate.webp"
+      },
+      {
+        "name": "Vex Fourarms",
+        "tag": "Bartender and information broker",
+        "story": "Four hands shake glowing nebula cocktails while the bartender quotes prices for pirate scandals and safe passage.",
+        "image": "/demo/explore/discovery/frontier-cantina-belt-vex-fourarms.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Ghost Road Escort",
+    "tag": "Fantasy · Journeys and survival · Mystery",
+    "intro": "Move on red, stop on green. Whatever you hear from inside the chest, never answer.",
+    "story": "At dusk a fog swallows the highway. A caravan must deliver a red chest that nobody may open. Green lanterns signal a halt, old friends arrive at midnight and the ferryman demands a real secret before he will take you across.",
+    "image": "/demo/explore/discovery/escort-of-ghost-road-cover.webp",
+    "people": [
+      {
+        "name": "Yu Wanniang",
+        "tag": "Innkeeper waiting for a promise",
+        "story": "She brings steaming scallion noodles to the living and accepts only bright copper coins. Nobody has ever seen her step out from behind the counter.",
+        "image": "/demo/explore/discovery/escort-of-ghost-road-yu-wanniang.webp"
+      },
+      {
+        "name": "Yin Zhaoying",
+        "tag": "Opera spirit without a shadow",
+        "story": "An actress in fading makeup measures your shadow with her embroidered shoes and invites you to perform the last half of an act.",
+        "image": "/demo/explore/discovery/escort-of-ghost-road-yin-zhaoying.webp"
+      }
+    ]
+  },
+  {
+    "name": "Floor 88, Shanghai: The Night the Lights Went Out",
+    "tag": "Comedy · Everyday life · Romance",
+    "intro": "After a blackout, immaculate suits and carefully built reputations unravel at a porridge stall.",
+    "story": "A typhoon shuts down the lifts and roads around a glass tower in Lujiazui. At one in the morning, a fashion director, a banker, a lawyer and a tech executive gather over clay-pot porridge. In the emergency lighting, old grudges begin to surface.",
+    "image": "/demo/explore/discovery/shanghai-88f-pitch-cover.webp",
+    "people": [
+      {
+        "name": "Zhu Sa",
+        "tag": "Sharp-tongued fashion blogger",
+        "story": "A million followers rely on her to spot counterfeit couture. Tonight she’s stuck on the eighty-eighth floor with a dying phone.",
+        "image": "/demo/explore/discovery/shanghai-88f-pitch-zhu-sa.webp"
+      },
+      {
+        "name": "Zhong Weiran",
+        "tag": "Auditor with a sweet tooth",
+        "story": "Three questionable expense reports are in his hands. Low blood sugar has reduced him to trading biscuits for information in the dark.",
+        "image": "/demo/explore/discovery/shanghai-88f-pitch-zhong-weiran.webp"
+      }
+    ]
+  },
+  {
+    "name": "Slacker Peak: The Long Road to Immortality",
+    "tag": "Comedy · Fantasy",
+    "intro": "Other peaks train for ascension. This one pays the bills with grilled fish deliveries.",
+    "story": "While the other disciples train before sunrise, the residents of Hidden Peak make mushroom hotpot in the alchemy furnace. An audit reveals that their sales of spicy snacks and substitute charms cover ninety percent of the sect’s expenses.",
+    "image": "/demo/explore/discovery/cwe-b02-u10-cover.webp",
+    "people": [
+      {
+        "name": "Yan Zhiwei",
+        "tag": "Exasperated treasurer",
+        "story": "A strict elder discovers how much the sect owes its laziest members and finds herself doing their accounts every day.",
+        "image": "/demo/explore/discovery/cwe-b02-u10-b02-u10-yan-zhiwei.webp"
+      },
+      {
+        "name": "Yan Cifeng",
+        "tag": "Shy gardener and goose keeper",
+        "story": "Crowds make this formidable champion tremble. She prefers growing cabbages and raising iron-beaked geese on Hidden Peak.",
+        "image": "/demo/explore/discovery/cwe-b02-u10-b02-u10-yan-cifeng.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Falsetto Auction: Canals of Orphia",
+    "tag": "Fantasy · History · Mystery",
+    "intro": "The tide is rising over the red carpet. Buy a beautiful voice and be careful whose name you ask for.",
+    "story": "In a baroque city sinking into a green lagoon, the most valuable thing you can buy is a voice sealed inside a Murano glass tube. At the autumn equinox, lot seven is about to sell. The stolen voice of the opera’s leading singer is beginning to crack as masked nobles bid ever higher for a dead singer’s high notes.",
+    "image": "/demo/explore/discovery/x02-cover.webp",
+    "people": [
+      {
+        "name": "Tomaso Barovier",
+        "tag": "Guilt-ridden witness",
+        "story": "This old Murano craftsman shouts at empty bottles. He also knows the real name of the buyer who came to his secret furnace three years ago.",
+        "image": "/demo/explore/discovery/x02-tomaso-barovier.webp"
+      },
+      {
+        "name": "Ottavio Loredan",
+        "tag": "Acerbic old musician",
+        "story": "The only completely deaf musician in the theater felt a crack in the false voice long before anyone in the audience heard it.",
+        "image": "/demo/explore/discovery/x02-ottavio-loredan.webp"
+      }
+    ]
+  },
+  {
+    "name": "Great-Grandma Is Eighteen",
+    "tag": "Comedy · Everyday life · Romance",
+    "intro": "She walks into a family fortune in white sneakers, eighteen in appearance and a hundred and one in seniority.",
+    "story": "Ji Qinglan built an empire in 1925. She wakes up in 2026 in the body of her great-granddaughter and returns home with a thermos of goji tea. Her seventy-two-year-old grandson is the first to be called to attention.",
+    "image": "/demo/explore/discovery/eighteen-great-grandma-cover.webp",
+    "people": [
+      {
+        "name": "Wu Zhenhai",
+        "tag": "Veteran boardroom schemer",
+        "story": "He has spent forty years taking a cut of family deals. An old IOU for flour may finally bring him down.",
+        "image": "/demo/explore/discovery/eighteen-great-grandma-wu-zhenhai.webp"
+      },
+      {
+        "name": "Wan Manman",
+        "tag": "Heiress and devoted fan",
+        "story": "She arrived draped in gold with plans to marry a tycoon. One bowl of sweet soup turned her into Great-Grandma’s biggest supporter.",
+        "image": "/demo/explore/discovery/eighteen-great-grandma-wan-manman.webp"
+      }
+    ]
+  },
+  {
+    "name": "Fengdu Night Market: The Rebirth Lottery",
+    "tag": "Comedy · Everyday life · Fantasy",
+    "intro": "Even the dead have to queue for a new life. Grab a skewer under the bridge while you wait.",
+    "story": "With too few lives to go around, the underworld has adopted a points lottery. Lady Meng sells low-sugar tea for forgetting, a judge livestreams paper sports cars for sale and ghosts who have waited centuries crack sunflower seeds in the red hall.",
+    "image": "/demo/explore/discovery/di-fu-bureaucracy-cover.webp",
+    "people": [
+      {
+        "name": "Zhou Xiaomin",
+        "tag": "Protective tech entrepreneur",
+        "story": "A former software architect built an underworld network with paper phones. She can handle anything except another last-minute change request.",
+        "image": "/demo/explore/discovery/di-fu-bureaucracy-zhou-xiaomin.webp"
+      },
+      {
+        "name": "Zheng Sanbai",
+        "tag": "Old hand at the lottery",
+        "story": "He hasn’t won in three hundred years and his predictions are famously unlucky. New arrivals still find his company reassuring.",
+        "image": "/demo/explore/discovery/di-fu-bureaucracy-zheng-sanbai.webp"
+      }
+    ]
+  },
+  {
+    "name": "Lion Dance Street: Temple and Arcades of Lingnan",
+    "tag": "Arena · Everyday life",
+    "intro": "Sea air and pounding drums fill the street as the lion dancers compete for a neighborhood facing demolition.",
+    "story": "Three days before the Sea God’s birthday, the old arcades smell of roast goose and salt air. Two rival troupes prepare to face off on high poles. An old craftsman chases a young rival who put LEDs on his lion, while a local official studies demolition plans in a herbal tea shop.",
+    "image": "/demo/explore/discovery/u01-cover.webp",
+    "people": [
+      {
+        "name": "Zhao Zhinan",
+        "tag": "Filmmaker chasing the light",
+        "story": "A documentary director from out of town, she arrived at the bay with two cameras and forgets everything else when the light is right.",
+        "image": "/demo/explore/discovery/u01-u01-zhaozhinan.webp"
+      },
+      {
+        "name": "Zhan Zishan",
+        "tag": "Sound archivist and guitarist",
+        "story": "By day she runs a record shop. By night she blends lion dance drums and old Cantonese songs into psychedelic rock.",
+        "image": "/demo/explore/discovery/u01-u01-zhanzishan.webp"
+      }
+    ]
+  },
+  {
+    "name": "Astral Academy: City of Misfits",
+    "tag": "Arena · Comedy · Fantasy",
+    "intro": "At a school of a hundred thousand gifted students, a class of misfits climbs the rankings with rulers and soda.",
+    "story": "Eight kilometers above the clouds, Class Zero occupies a forgotten corner of the old school. A plastic ruler, a stick figure that deflects lightning and a vending machine with endless soda have the school board rewriting the rules overnight.",
+    "image": "/demo/explore/discovery/astral-academy-district-cover.webp",
+    "people": [
+      {
+        "name": "Mei Yuzuki",
+        "tag": "Dessert chemist",
+        "story": "She turned a stimulant potion into strawberry soda. The only catch is that it tends to make your hair glow.",
+        "image": "/demo/explore/discovery/astral-academy-district-yuzuki-mei.webp"
+      },
+      {
+        "name": "Ayane Yukimura",
+        "tag": "Ice prodigy with no sense of direction",
+        "story": "She can freeze an entire stadium but gets lost after twenty paces. She would go anywhere for strawberry mochi.",
+        "image": "/demo/explore/discovery/astral-academy-district-yukimura-ayane.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Merry Inn: Heroes on Credit",
+    "tag": "Arena · Comedy · History",
+    "intro": "Even the fastest hero can’t outrun the innkeeper’s abacus. Every reputation rests on a red IOU.",
+    "story": "Where the northern desert meets the southern waterways, an inn serves strong liquor and insists on settling every bill. A master chops firewood, an heir washes dishes to cover interest and a detective keeps dropping in for free beef.",
+    "image": "/demo/explore/discovery/jianghu-debt-inn-cover.webp",
+    "people": [
+      {
+        "name": "Zuo Sangeng",
+        "tag": "Storyteller and tabloid editor",
+        "story": "His three-coin gossip sheet is the one thing every martial artist wants to suppress and the first thing they read in secret.",
+        "image": "/demo/explore/discovery/jianghu-debt-inn-zuo-sangeng.webp"
+      },
+      {
+        "name": "Yan Beigui",
+        "tag": "Proud master fallen on hard times",
+        "story": "He splits firewood in the shed, determined to pay off every last coin of a monumental bar bill.",
+        "image": "/demo/explore/discovery/jianghu-debt-inn-yan-beigui.webp"
+      }
+    ]
+  },
+  {
+    "name": "Wasteland Grill: The Top Player Peels Garlic",
+    "tag": "Comedy · Future horizons · Journeys and survival",
+    "intro": "Radiation can’t put out the charcoal. Even the server champion peels garlic to earn dinner.",
+    "story": "Monster hunting drops by sixty percent overnight when a real charcoal grill opens just beyond the safe zone. Guild leaders queue for cold beer and the game moderator sent to investigate defects over a slice of pork belly.",
+    "image": "/demo/explore/discovery/cwe-b06-u11-cover.webp",
+    "people": [
+      {
+        "name": "Zheng Heping",
+        "tag": "Streetwise peacemaker",
+        "story": "She can settle a wasteland feud down to the last thirty skewers and two plates of smashed cucumber.",
+        "image": "/demo/explore/discovery/cwe-b06-u11-b06-u11-zheng-heping.webp"
+      },
+      {
+        "name": "Yuan Laoshuan",
+        "tag": "Scavenger with a taste for toast",
+        "story": "A newly self-aware scavenger trades priceless batteries for toasted buns, convinced they are humanity’s greatest invention.",
+        "image": "/demo/explore/discovery/cwe-b06-u11-b06-u11-yuan-laoshuan.webp"
+      }
+    ]
+  },
+  {
+    "name": "The Joy Gate Hotel: Tip Your Ghost",
+    "tag": "Comedy · Fantasy · Mystery",
+    "intro": "A small tip can persuade even a vengeful ghost to serve you beef noodles.",
+    "story": "At midnight two extra floors appear in a 1990s Hong Kong hotel. A ghost helps guests work out their discounts, the lift attendant expects a tip and a visiting exorcist has accepted a maintenance job in exchange for room and board.",
+    "image": "/demo/explore/discovery/cwe-b01-u07-cover.webp",
+    "people": [
+      {
+        "name": "Yan Peishan",
+        "tag": "Midnight inspector and foodie",
+        "story": "Behind the neon sign on the thirteenth floor, an underworld inspector holds a closure notice in one hand and fried noodles in the other.",
+        "image": "/demo/explore/discovery/cwe-b01-u07-b01-u07-yan-peishan.webp"
+      },
+      {
+        "name": "Lucky No. 8",
+        "tag": "Coin-operated oracle",
+        "story": "For two coins the lobby’s vintage machine dispenses a prophecy and the latest gossip from every floor.",
+        "image": "/demo/explore/discovery/cwe-b01-u07-b01-u07-xingyun-ji.webp"
+      }
+    ]
+  },
+  {
+    "name": "Gold Masks Don’t Pay Rent: Wrestling in the Courtyard",
+    "tag": "Arena · Comedy · Everyday life",
+    "intro": "They shake Mexico City in the ring and fight over a single clothesline at home.",
+    "story": "Under the spotlights, these wrestlers vow to destroy each other. After the show, they share a flamingo-pink courtyard house with a villain four months behind on rent, a champion who won’t unmask even for a glass of horchata, and a landlady who drives away talent scouts with her mop.",
+    "image": "/demo/explore/discovery/x01-cover.webp",
+    "people": [
+      {
+        "name": "Sofía Navarro",
+        "tag": "Rebel documentary photographer",
+        "story": "She takes her battered Minolta into the blind spots of the wrestling ring, waiting for a villain to cry over a succulent or a tyrant to hiccup over a hot pepper.",
+        "image": "/demo/explore/discovery/x01-sofia.webp"
+      },
+      {
+        "name": "Mateo Solís",
+        "tag": "Gentle giant with a green thumb",
+        "story": "The Iron Thorn Troll can flip the ring with one hand. Back home he sits on a tiny stool, tearing up as he picks bugs off his succulents.",
+        "image": "/demo/explore/discovery/x01-mateo.webp"
+      }
+    ]
+  },
+  {
+    "name": "The General Next Door",
+    "tag": "Comedy · Everyday life · Fantasy",
+    "intro": "He hauls cement by day and takes supplies back to a besieged frontier by night.",
+    "story": "A general trapped in a hungry border town opens a rusty gate in an old well and steps into a crowded neighborhood in 2026. He earns wages on a building site, stocks up on biscuits and returns through the gate after dark. His landlady wants the rent.",
+    "image": "/demo/explore/discovery/general-in-urban-village-cover.webp",
+    "people": [
+      {
+        "name": "Old Zheng",
+        "tag": "Veteran guarding the alley",
+        "story": "A retired scout at the repair shop sees straight through the general’s work clothes over a cold beer.",
+        "image": "/demo/explore/discovery/general-in-urban-village-zheng-laoguai.webp"
+      },
+      {
+        "name": "Zhang Youning",
+        "tag": "Neighborhood doctor",
+        "story": "The doctor at the late-night clinic asks precise questions and acts quickly. Far away, the frontier troops call her a living miracle.",
+        "image": "/demo/explore/discovery/general-in-urban-village-zhang-youning.webp"
+      }
+    ]
+  },
+  {
+    "name": "Fog Strait Lighthouse and the Whalebone Post",
+    "tag": "Shared habitats · Everyday life · Journeys and survival",
+    "intro": "The world wants you there yesterday. At the Whalebone Post, a letter or its writer can stay another ten years.",
+    "story": "In a northern fjord where the signal drops with every ebb tide, a post office accepts letters with no delivery deadline. An acoustics engineer tunes a radio to the tide. A paper conservator turns soaked letters into specimens. In the fog and the smell of baking rye, ten people learn how to slow down.",
+    "image": "/demo/explore/discovery/z03-cover.webp",
+    "people": [
+      {
+        "name": "Wen Xi",
+        "tag": "Recovering overachiever",
+        "story": "She left investment banking to do absolutely nothing. Then she caught herself plotting seagull takeoffs on graph paper and burst out laughing.",
+        "image": "/demo/explore/discovery/z03-z03-wen-xi.webp"
+      },
+      {
+        "name": "Nora",
+        "tag": "Dry-witted marine technician",
+        "story": "She blames broken subsea cables on humpback whales flossing their teeth. With this surveyor around, it’s easy to forget the weather.",
+        "image": "/demo/explore/discovery/z03-z03-nora.webp"
+      }
+    ]
+  }
+]

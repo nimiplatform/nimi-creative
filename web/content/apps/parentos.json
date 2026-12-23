@@ -1,0 +1,565 @@
+{
+  "schema_version": 2,
+  "app_id": "nimi.parentos",
+  "slug": "parentos",
+  "publisher_id": "nimi-official",
+  "display_name": "ParentOS",
+  "names": {
+    "en": "ParentOS",
+    "zh": "ParentOS 成长底稿"
+  },
+  "taglines": {
+    "en": "Keep the little things that show how a child grows.",
+    "zh": "记下今天的小事，回看孩子怎样长大。"
+  },
+  "summaries": {
+    "en": "Bring everyday observations, stage reminders and measurements into each child’s own record. Desktop stores its records locally. The web edition connects to your online primary PC.",
+    "zh": "把日常观察、阶段提醒和一次次测量整理到孩子自己的档案里。桌面端保存在本机；网页端需要连接在线的主电脑。"
+  },
+  "default_locale": "en",
+  "origin": "nimi-official",
+  "upstream": null,
+  "distribution_modes": [
+    "desktop",
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [
+    "macos-aarch64",
+    "windows-x86_64"
+  ],
+  "pc_target_releases": {
+    "macos-aarch64": {
+      "version": "0.1.13",
+      "size": 146893642,
+      "os": "macos",
+      "arch": "arm64",
+      "runtime_kind": "native"
+    },
+    "windows-x86_64": {
+      "version": "0.1.13",
+      "size": 185131808,
+      "os": "windows",
+      "arch": "x86_64",
+      "runtime_kind": "native"
+    }
+  },
+  "capabilities": [
+    "audio.transcribe",
+    "text.generate"
+  ],
+  "primary_genre": "lifestyle",
+  "secondary_genres": [],
+  "tag_ids": [
+    "family",
+    "notes",
+    "local-first"
+  ],
+  "accent_color": "#466884",
+  "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T18:29:25.266Z",
+  "published_at": "2026-12-14T18:29:25.266Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/nimi.parentos/0b285d40efa31166b37fd84b7254828e520976a585e678d7981a58f110c59af2.png"
+      },
+      "alt": {
+        "en": "ParentOS",
+        "zh": "ParentOS 成长底稿"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.parentos/5d1272be2da33743568897655e8ae3e25ee43191e30ad2f719c793d385a38ad5.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/nimi.parentos/5d1272be2da33743568897655e8ae3e25ee43191e30ad2f719c793d385a38ad5.w480.webp",
+          "w960": "https://media.nimi.ai/nimi.parentos/5d1272be2da33743568897655e8ae3e25ee43191e30ad2f719c793d385a38ad5.w960.webp"
+        }
+      },
+      "alt": {
+        "zh": "大手和小手把蓝纸船放进成长手账",
+        "en": "Two hands place a small blue paper boat in an open family journal"
+      }
+    },
+    "capsule_portrait": {
+      "default": {
+        "width": 960,
+        "height": 1280,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.parentos/39f27b102323f14ce4f6e17e4af2f8a5de1ec7aa63e48c2e6954608aafe28463.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/nimi.parentos/39f27b102323f14ce4f6e17e4af2f8a5de1ec7aa63e48c2e6954608aafe28463.w480.webp"
+        }
+      },
+      "alt": {
+        "zh": "亚麻封面手账上金色银杏叶托着一只蓝纸船",
+        "en": "A gold ginkgo leaf holds a blue paper boat on a linen journal"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1792,
+        "height": 768,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.parentos/677e6ba1cd637222ee05948142a5df26b718f64e470a2e9105d5c2309452f8d2.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/nimi.parentos/677e6ba1cd637222ee05948142a5df26b718f64e470a2e9105d5c2309452f8d2.w480.webp",
+          "w960": "https://media.nimi.ai/nimi.parentos/677e6ba1cd637222ee05948142a5df26b718f64e470a2e9105d5c2309452f8d2.w960.webp"
+        }
+      },
+      "focal_point": {
+        "x": 0.8,
+        "y": 0.57
+      },
+      "alt": {
+        "zh": "午后光线落在亲子手账、压花和纸船上",
+        "en": "Afternoon light falls across pressed flowers and a folded boat in a family album"
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/nimiapp-parentos",
+  "safety_summary": {
+    "version": "0.1.13",
+    "declared": true
+  },
+  "displayed_version": "0.1.13",
+  "web": {
+    "url": "https://parentos.nimi.xyz/",
+    "version": "0.1.14",
+    "client_id": "nimi.parentos.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [
+          "health"
+        ],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "adult"
+    }
+  },
+  "detail_status": "published",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "nimi.parentos",
+    "default_locale": "en",
+    "primary_genre": "lifestyle",
+    "secondary_genres": [],
+    "tag_ids": [
+      "family",
+      "notes",
+      "local-first"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "ParentOS",
+        "summary": "Bring everyday observations, stage reminders and measurements into each child’s own record. Desktop stores its records locally. The web edition connects to your online primary PC.",
+        "introduction_markdown": "# ParentOS User Guide\n\nRecord a measurement, a first word or a moment you want to remember. ParentOS brings those entries together in a timeline for each child, with reference curves, reminders and reports.\n\nParentOS is available in both **Desktop (Windows x64 / macOS arm64)** and **Hosted Web** editions. The Desktop app installs and runs under Nimi Home directly on your computer. The Web edition signs in with your official Nimi account and connects directly to your bound primary PC Runtime so you can view and record entries from a browser without installing Runtime on the secondary device.\n\n---\n\n## Core Features & Getting Started\n\n### 1. Child Profiles & Age-Based Reminders\n- Launch ParentOS from Nimi Home on Desktop (or open the Web edition) and create a child profile with birth date and baseline measurements.\n- Multi-child households can create separate profiles and switch active children anytime from the bottom-left child switcher.\n- The Home timeline highlights recent changes, age-matched quick links, today's and next-7-day stage to-dos, and observation prompts. Adjust reminder depth under **Settings → Nurture mode** (`relaxed`, `balanced`, or `advanced`); essential safety and core schedule reminders remain active in every mode.\n\n### 2. Health Record Console & Growth Reference Curves\n- Track height, weight, head circumference, vision, sleep, weekly outdoor goals, dental, vaccines, allergies, and developmental milestones in one unified profile console.\n- Inspect long-term trends on the **Growth curve** view against supported reference curves (China standard and WHO standard). Reference percentiles indicate statistical position only and are not health grades or clinical diagnoses.\n\n### 3. Growth Journal & Structured Reports\n- Capture everyday moments with notes, photos, voice transcription, keepsake flags, and observation tags.\n- Choose **Voice note** in the journal to record and listen back. Select **Convert to text** to review the transcript. If the microphone captured silence, the app prompts you to record again. You can also save the audio alone, then play, pause or seek from the timeline or while editing. Playback works without AI.\n- When saving a note or a reviewed transcript, choose which suggested tags to keep. The saved tags appear with the entry and can give the Advisor context. You can save the original entry even if no tags match or recognition fails.\n- Review periodic local structured reports under **Reports**; when an AI text model is configured, you can also generate narrative summaries grounded in your recorded facts.\n\n### 4. Growth Advisor & AI Model Routing\n- Ask everyday parenting questions in **Advisor** grounded in your child's recent local records and reviewed reference domains.\n- Choose writing and transcription models with the **Nimi** button at the edge of the window. **Settings → AI features and data use** shows where each request runs. Profiles, charts, reminders and journal entries work without a model.\n- **Non-diagnostic boundary**: AI responses are strictly for everyday parenting reflection and general context. ParentOS never provides clinical diagnoses, mental health evaluations, comparative child rankings, medication guidance, or treatment plans. Always consult a qualified professional when you have questions about your child's health or development.\n\n### 5. Navigation & Unsaved Draft Protection\n- Use Back and Forward navigation to revisit screens without automatically re-triggering AI calls.\n- Leaving the journal or switching children with an unsaved draft prompts you to **Save and leave**, **Discard changes**, or **Keep editing**.\n\n---\n\n## Connecting via Hosted Web\n\n1. Keep Nimi Home and your primary PC Runtime running online with your Nimi account bound and remote access enabled.\n2. Open the web edition, sign in with your Nimi account and connect to your primary PC. [ParentOS web edition](https://parentos.nimi.xyz/)\n3. For a first connection, open **Connections & access** in Nimi Home on that PC. Check the ParentOS website address and requested capabilities, then allow access.\n4. Refreshing restores your account session. Reconnect to the same primary PC to see your saved family records. If the connection drops, you can keep editing your journal draft and save it after reconnecting.\n5. Use the **Nimi** button on the side to see its status, reconnect manually or sign out of ParentOS. Signing out clears the current view and unsaved edits. Saved records remain on the primary PC.\n\n---\n\n## Privacy, Data Handling & Current Limitations\n\n- **Desktop local storage**: Desktop stores child profiles, health records, journals, reports, and advisor conversations in a device-local SQLite database, with photos, audio, and attachments stored in the app's local data directory (no cloud sync or remote backup):\n  - **Windows**: `%APPDATA%/Nimi/ParentOS/`\n  - **macOS**: `~/Library/Application Support/Nimi/ParentOS/`\n  - Files remain on your device after uninstalling Nimi and are managed by ParentOS. Deleting a child under **Child management** cascades across associated records and app-managed media.\n- **Web primary-PC managed storage**: The Web edition has no cloud business database. Structured records and media are stored directly inside your bound primary PC Runtime's managed app storage over an end-to-end connection. Desktop and Web currently use separate local storage roots and do not automatically merge.\n- **User-chosen AI routing**: A **Local** route processes prompts and audio entirely on your primary PC. A **Cloud** route sends only the bounded request input (relevant record summaries, prompt text, or audio clip) through Nimi Runtime to the connector and provider you configured, subject to that provider's terms and pricing.\n- **Current limitations**:\n  - Full `.parentos` local archive backup and restore is available on Desktop only. Exported archives are unencrypted; store them in a trusted offline location before switching devices.\n  - Checkup report and dental photo OCR extraction is not yet available.\n  - Native desktop packages currently target Windows x64 and macOS arm64. Hosted Web requires your primary PC to remain online and reachable.\n  - The app interface supports both Chinese and English; parts of the built-in stage reminder and observation rule catalog are currently authored primarily in Chinese.\n\n---\n\n## Help & Feedback\n\n[Homepage](https://github.com/nimiplatform/nimiapp-parentos) · [Issue Tracker](https://github.com/nimiplatform/nimiapp-parentos/issues) · [Nimi Storefront](https://nimi.ai/apps/parentos)\n",
+        "tagline": "Keep the little things that show how a child grows.",
+        "highlights": [
+          {
+            "id": "keep-a-moment",
+            "title": "Remember a first",
+            "description": "Write what happened in your own words. Give a journal entry a title and save it as a keepsake.",
+            "showcase_id": "paper-boat"
+          },
+          {
+            "id": "follow-growth",
+            "title": "Compare two pencil marks",
+            "description": "Record height and weight by date, then revisit both the chart and the original entries.",
+            "showcase_id": "two-marks"
+          },
+          {
+            "id": "next-up",
+            "title": "A timeline for each child",
+            "description": "Switch profiles to see observations, reminders and upcoming tasks for that child."
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "ParentOS 成长底稿",
+        "summary": "把日常观察、阶段提醒和一次次测量整理到孩子自己的档案里。桌面端保存在本机；网页端需要连接在线的主电脑。",
+        "introduction_markdown": "# ParentOS (成长底稿) 使用指南\n\n记下孩子今天的身高、第一次说出的词，或一件值得回看的小事。成长底稿按孩子整理记录，可以查看生长曲线、阶段提醒和报告。\n\nParentOS 同时提供 **桌面端（Windows x64 / macOS arm64）** 与 **网页端（Web）** 两种使用方式：桌面端在 Nimi Home 中安装并直接运行在你的电脑上；网页端通过 Nimi 官方账号登录并直连你绑定的主 PC Runtime，在浏览器中完成记录、查看与 AI 育儿咨询，无需在消费设备另行安装 Runtime。\n\n---\n\n## 核心功能与上手步骤\n\n### 1. 建立多孩成长档案与阶段提醒\n- 在桌面端（由 Nimi Home 启动）或网页端首次打开应用后，为孩子创建成长档案，填写出生日期与基础体格信息。\n- 支持多孩家庭随时在左下角切换不同孩子的独立档案。\n- 首页「成长时间线」会结合孩子月龄呈现阶段关注重点、今日与未来 7 天待办以及观察提示，你也可以在「设置 → 养育模式」中选择宽松、平衡或进阶模式调节提醒呈现深度（核心安全与刚性节点在所有模式下均保持推送）。\n\n### 2. 分领域健康档案与生长参考曲线\n- 在「档案」控制台集中记录身高、体重、头围、视力、睡眠、每周户外目标、口腔、疫苗、过敏与里程碑数据。\n- 在「生长曲线」中可切换中国标准或 WHO 生长参考曲线查看长期变化趋势与百分位位置。百分位仅代表统计学参考位置，并非健康评分或医疗诊断。\n\n### 3. 成长随记与结构化成长报告\n- 随时用文字、照片和语音转写记录日常观察与珍藏瞬间，按观察维度和标签回看成长足迹。\n- 在「成长随记」选择「语音记事」，录完后可先试听，再选择「转为文字」并核对转写内容。录音没有声音时会提示重新录制。也可以直接保存录音，之后在成长足迹或编辑时回听、暂停或拖动进度。回听无需配置 AI。\n- 保存文字或已核对转写的随记时，可点选要保留的 AI 建议标签。确认后的标签会随记录保存，供回顾和顾问参考。如果没有匹配的标签或识别失败，仍可保存原文。\n- 在「报告」中按周期整理本地结构化成长记录；配置可用 AI 模型后，可辅助生成更易阅读的成长叙事摘要。\n\n### 4. AI 成长顾问与模型配置\n- 在「顾问」中围绕孩子的日常作息、户外安排、亲子沟通等话题提问，获取结合本地记录的温和参考思路。\n- 通过窗口侧边的 **Nimi** 按钮选择文本生成和语音转写模型。「设置 → AI 功能与数据使用」会显示每项请求在哪里处理。无需配置模型即可使用档案、曲线、提醒和随记。\n- **非诊断原则**：AI 仅提供日常养育参考与通识整理，不承担个体医疗诊断、心理评估、横向排名或用药与治疗建议；如对孩子健康或发育存有疑问，请及时咨询专业人士。\n\n### 5. 页面导航与编辑保护\n- 支持使用窗口后退与前进按钮回到已访问页面，且不会自动重复触发 AI 请求。\n- 随记尚未保存时，离开页面或切换孩子档案会先提示选择「保存并离开」、「放弃修改」或「继续编辑」。\n\n---\n\n## 网页端连接说明\n\n1. 保持主电脑上的 Nimi Home 与主 PC Runtime 在线，并完成账号绑定及远程接入设置。\n2. 从 [Nimi 应用页](https://nimi.ai/apps/parentos) 或 [ParentOS 网页端](https://parentos.nimi.xyz/) 打开入口，使用 Nimi 账号登录并连接主 Runtime。\n3. 首次连接时，在主电脑的 Nimi Home 打开「连接与接入」，核对 ParentOS 的网址和申请的能力，再点击「允许接入」。\n4. 刷新页面后会恢复当前账号会话，连回同一台主电脑即可读回已保存的家庭记录。短暂断线时可继续编辑随记草稿；连接恢复后再保存。\n5. 点侧边的 **Nimi** 按钮可查看状态、手动重连或退出此应用。退出会清除当前页面及未保存的内容，保留主电脑上已保存的记录。\n\n---\n\n## 隐私、数据去向与实际限制\n\n- **桌面端本机存储**：桌面端将孩子档案、健康记录、随记、报告与顾问对话保存在本机 SQLite 数据库中，照片、语音与附件保存在本地应用数据目录（不设云同步或远程备份）：\n  - **Windows**：`%APPDATA%/Nimi/ParentOS/`\n  - **macOS**：`~/Library/Application Support/Nimi/ParentOS/`\n  - 卸载 Nimi 后上述目录仍会保留，由 ParentOS 本地管理；在「孩子管理」中删除孩子档案会级联清除应用内关联记录与媒体。\n- **网页端主 PC 受管存储**：网页端不设云端业务数据库，所有结构化记录与媒体文件均通过端到端连接保存在你绑定的主 PC Runtime 应用存储空间中。网页端与桌面端当前使用相互独立的存储目录，不会自动合并。\n- **AI 路由由你选择**：使用 **Local** 路由时，文本与音频仅在你的主 PC 本机处理；使用 **Cloud** 路由时，仅当次请求所需的记录摘要、提问或录音会经由 Nimi Runtime 发送至你选定的服务商（按服务商条款与计费执行）。\n- **已知限制**：\n  - 完整的 `.parentos` 本地归档备份与恢复仅在桌面端提供；导出文件未经加密，更换设备或重装前请妥善离线保存。\n  - 体检单与口腔照片 OCR 自动识别功能当前尚未开放。\n  - 桌面端原生安装包目前提供 Windows x64 与 macOS arm64 目标；网页端使用需主 PC 保持在线并具备直连条件。\n\n---\n\n## 支持与反馈\n\n[项目主页](https://github.com/nimiplatform/nimiapp-parentos) · [问题反馈](https://github.com/nimiplatform/nimiapp-parentos/issues) · [Nimi 应用页](https://nimi.ai/apps/parentos)\n",
+        "tagline": "记下今天的小事，回看孩子怎样长大。",
+        "highlights": [
+          {
+            "id": "keep-a-moment",
+            "title": "留住第一次",
+            "description": "写下当时看到的动作和说过的话，为想再看到的随记加上标题、放进珍藏。",
+            "showcase_id": "paper-boat"
+          },
+          {
+            "id": "follow-growth",
+            "title": "比一比上次的铅笔印",
+            "description": "按日期记录身高与体重，在曲线和历史记录中一起回看。",
+            "showcase_id": "two-marks"
+          },
+          {
+            "id": "next-up",
+            "title": "每个孩子有自己的时间线",
+            "description": "切换孩子档案，查看这个阶段的提醒、近期记录和接下来的待办。"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/nimi.parentos/0b285d40efa31166b37fd84b7254828e520976a585e678d7981a58f110c59af2.png"
+        },
+        "alt": {
+          "en": "ParentOS",
+          "zh": "ParentOS 成长底稿"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.parentos/5d1272be2da33743568897655e8ae3e25ee43191e30ad2f719c793d385a38ad5.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/nimi.parentos/5d1272be2da33743568897655e8ae3e25ee43191e30ad2f719c793d385a38ad5.w480.webp",
+            "w960": "https://media.nimi.ai/nimi.parentos/5d1272be2da33743568897655e8ae3e25ee43191e30ad2f719c793d385a38ad5.w960.webp"
+          }
+        },
+        "alt": {
+          "zh": "大手和小手把蓝纸船放进成长手账",
+          "en": "Two hands place a small blue paper boat in an open family journal"
+        }
+      },
+      "capsule_portrait": {
+        "default": {
+          "width": 960,
+          "height": 1280,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.parentos/39f27b102323f14ce4f6e17e4af2f8a5de1ec7aa63e48c2e6954608aafe28463.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/nimi.parentos/39f27b102323f14ce4f6e17e4af2f8a5de1ec7aa63e48c2e6954608aafe28463.w480.webp"
+          }
+        },
+        "alt": {
+          "zh": "亚麻封面手账上金色银杏叶托着一只蓝纸船",
+          "en": "A gold ginkgo leaf holds a blue paper boat on a linen journal"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1792,
+          "height": 768,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.parentos/677e6ba1cd637222ee05948142a5df26b718f64e470a2e9105d5c2309452f8d2.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/nimi.parentos/677e6ba1cd637222ee05948142a5df26b718f64e470a2e9105d5c2309452f8d2.w480.webp",
+            "w960": "https://media.nimi.ai/nimi.parentos/677e6ba1cd637222ee05948142a5df26b718f64e470a2e9105d5c2309452f8d2.w960.webp"
+          }
+        },
+        "focal_point": {
+          "x": 0.8,
+          "y": 0.57
+        },
+        "alt": {
+          "zh": "午后光线落在亲子手账、压花和纸船上",
+          "en": "Afternoon light falls across pressed flowers and a folded boat in a family album"
+        }
+      },
+      "showcase": [
+        {
+          "id": "paper-boat",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
+          "title": {
+            "zh": "第一只蓝纸船",
+            "en": "The first paper boat"
+          },
+          "caption": {
+            "zh": "在虚构孩子档案中，把小舟折船时换了个角度的小动作写成随记，用「第一只蓝纸船」为题加入珍藏。画面摘录的是实际保存的文字。",
+            "en": "In a fictional profile, a parent records how the child turned the paper and tried again. The saved entry, shown here, became a keepsake called “The first paper boat.”"
+          },
+          "alt": {
+            "zh": "蓝纸船和从桌面版成长随记截取的虚构示例文字",
+            "en": "A blue paper boat beside a fictional observation saved in the desktop journal"
+          },
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.parentos/5ccb0936a991b18b65103bf2eb56faee82b934da132ea5f0b812c11988f72ce6.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.parentos/5ccb0936a991b18b65103bf2eb56faee82b934da132ea5f0b812c11988f72ce6.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.parentos/5ccb0936a991b18b65103bf2eb56faee82b934da132ea5f0b812c11988f72ce6.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "width": 1600,
+              "height": 900,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.parentos/bd21099a4d9fb3c5cac422b9b9b893974fb80410ce3830417d139d00922dede1.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.parentos/bd21099a4d9fb3c5cac422b9b9b893974fb80410ce3830417d139d00922dede1.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.parentos/bd21099a4d9fb3c5cac422b9b9b893974fb80410ce3830417d139d00922dede1.w960.webp"
+              }
+            }
+          }
+        },
+        {
+          "id": "two-marks",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
+          "title": {
+            "zh": "两道铅笔印",
+            "en": "Two pencil marks"
+          },
+          "caption": {
+            "zh": "在同一虚构档案中，分别记下 9 月的 105 cm 和 11 月的 106.1 cm。图中是这两次示例测量在桌面版生成的曲线。",
+            "en": "Two fictional measurements, 105 cm in September and 106.1 cm in November, appear together in the chart from the desktop app."
+          },
+          "alt": {
+            "zh": "门框上的两道铅笔印与实际生成的虚构身高记录曲线",
+            "en": "Two pencil marks on a doorframe accompany the height chart from the fictional profile"
+          },
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.parentos/517055a757a56b2b34be6a76bbd54011d8194813903e7abd4371cf186bf9cd0e.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.parentos/517055a757a56b2b34be6a76bbd54011d8194813903e7abd4371cf186bf9cd0e.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.parentos/517055a757a56b2b34be6a76bbd54011d8194813903e7abd4371cf186bf9cd0e.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "width": 1600,
+              "height": 900,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.parentos/ad40ab324f4e711eef52336222f4cb40d69ac66251b578fdf1378c35df960113.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.parentos/ad40ab324f4e711eef52336222f4cb40d69ac66251b578fdf1378c35df960113.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.parentos/ad40ab324f4e711eef52336222f4cb40d69ac66251b578fdf1378c35df960113.w960.webp"
+              }
+            }
+          }
+        },
+        {
+          "id": "paper-bridge",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "title": {
+            "zh": "纸桥成功的那一刻",
+            "en": "When the paper bridge held"
+          },
+          "caption": {
+            "zh": "在虚构家庭的网页随记里，记下小舟把蓝纸条对折、让小木车过桥的过程。家长确认的 AI 关键词随原文一同保存。",
+            "en": "A fictional family records how folding a paper bridge helped a wooden car cross. The web journal keeps the original observation and the AI keywords the parent confirmed."
+          },
+          "alt": {
+            "zh": "网页版成长随记显示蓝色纸桥观察和已确认的「反复实验」「拆解研究」关键词。",
+            "en": "The web journal shows a saved observation about two paper cups and a bridge, with the confirmed fine-motor and hand-eye coordination tags."
+          },
+          "default": {
+            "width": 1280,
+            "height": 720,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.parentos/bd79303cb6826a4db7fa8fc162c2568dfbaf717d7e74d827a946a337073a9505.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.parentos/bd79303cb6826a4db7fa8fc162c2568dfbaf717d7e74d827a946a337073a9505.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.parentos/bd79303cb6826a4db7fa8fc162c2568dfbaf717d7e74d827a946a337073a9505.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "width": 1280,
+              "height": 720,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.parentos/9b59b973f860799363a8b2f6695b2a0165223a318e15326f5a83153e8aae19ad.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.parentos/9b59b973f860799363a8b2f6695b2a0165223a318e15326f5a83153e8aae19ad.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.parentos/9b59b973f860799363a8b2f6695b2a0165223a318e15326f5a83153e8aae19ad.w960.webp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#466884",
+    "surface_tone": "light"
+  },
+  "technical": {
+    "schema_version": 1,
+    "app_id": "nimi.parentos",
+    "version": "0.1.13",
+    "display_name": "ParentOS",
+    "summary": "Bring everyday observations, stage reminders and measurements into each child’s own record. Desktop stores its records locally. The web edition connects to your online primary PC.",
+    "readme_markdown": "# ParentOS User Guide\n\nRecord a measurement, a first word or a moment you want to remember. ParentOS brings those entries together in a timeline for each child, with reference curves, reminders and reports.\n\nParentOS is available in both **Desktop (Windows x64 / macOS arm64)** and **Hosted Web** editions. The Desktop app installs and runs under Nimi Home directly on your computer. The Web edition signs in with your official Nimi account and connects directly to your bound primary PC Runtime so you can view and record entries from a browser without installing Runtime on the secondary device.\n\n---\n\n## Core Features & Getting Started\n\n### 1. Child Profiles & Age-Based Reminders\n- Launch ParentOS from Nimi Home on Desktop (or open the Web edition) and create a child profile with birth date and baseline measurements.\n- Multi-child households can create separate profiles and switch active children anytime from the bottom-left child switcher.\n- The Home timeline highlights recent changes, age-matched quick links, today's and next-7-day stage to-dos, and observation prompts. Adjust reminder depth under **Settings → Nurture mode** (`relaxed`, `balanced`, or `advanced`); essential safety and core schedule reminders remain active in every mode.\n\n### 2. Health Record Console & Growth Reference Curves\n- Track height, weight, head circumference, vision, sleep, weekly outdoor goals, dental, vaccines, allergies, and developmental milestones in one unified profile console.\n- Inspect long-term trends on the **Growth curve** view against supported reference curves (China standard and WHO standard). Reference percentiles indicate statistical position only and are not health grades or clinical diagnoses.\n\n### 3. Growth Journal & Structured Reports\n- Capture everyday moments with notes, photos, voice transcription, keepsake flags, and observation tags.\n- Choose **Voice note** in the journal to record and listen back. Select **Convert to text** to review the transcript. If the microphone captured silence, the app prompts you to record again. You can also save the audio alone, then play, pause or seek from the timeline or while editing. Playback works without AI.\n- When saving a note or a reviewed transcript, choose which suggested tags to keep. The saved tags appear with the entry and can give the Advisor context. You can save the original entry even if no tags match or recognition fails.\n- Review periodic local structured reports under **Reports**; when an AI text model is configured, you can also generate narrative summaries grounded in your recorded facts.\n\n### 4. Growth Advisor & AI Model Routing\n- Ask everyday parenting questions in **Advisor** grounded in your child's recent local records and reviewed reference domains.\n- Choose writing and transcription models with the **Nimi** button at the edge of the window. **Settings → AI features and data use** shows where each request runs. Profiles, charts, reminders and journal entries work without a model.\n- **Non-diagnostic boundary**: AI responses are strictly for everyday parenting reflection and general context. ParentOS never provides clinical diagnoses, mental health evaluations, comparative child rankings, medication guidance, or treatment plans. Always consult a qualified professional when you have questions about your child's health or development.\n\n### 5. Navigation & Unsaved Draft Protection\n- Use Back and Forward navigation to revisit screens without automatically re-triggering AI calls.\n- Leaving the journal or switching children with an unsaved draft prompts you to **Save and leave**, **Discard changes**, or **Keep editing**.\n\n---\n\n## Connecting via Hosted Web\n\n1. Keep Nimi Home and your primary PC Runtime running online with your Nimi account bound and remote access enabled.\n2. Open the web edition, sign in with your Nimi account and connect to your primary PC. [ParentOS web edition](https://parentos.nimi.xyz/)\n3. For a first connection, open **Connections & access** in Nimi Home on that PC. Check the ParentOS website address and requested capabilities, then allow access.\n4. Refreshing restores your account session. Reconnect to the same primary PC to see your saved family records. If the connection drops, you can keep editing your journal draft and save it after reconnecting.\n5. Use the **Nimi** button on the side to see its status, reconnect manually or sign out of ParentOS. Signing out clears the current view and unsaved edits. Saved records remain on the primary PC.\n\n---\n\n## Privacy, Data Handling & Current Limitations\n\n- **Desktop local storage**: Desktop stores child profiles, health records, journals, reports, and advisor conversations in a device-local SQLite database, with photos, audio, and attachments stored in the app's local data directory (no cloud sync or remote backup):\n  - **Windows**: `%APPDATA%/Nimi/ParentOS/`\n  - **macOS**: `~/Library/Application Support/Nimi/ParentOS/`\n  - Files remain on your device after uninstalling Nimi and are managed by ParentOS. Deleting a child under **Child management** cascades across associated records and app-managed media.\n- **Web primary-PC managed storage**: The Web edition has no cloud business database. Structured records and media are stored directly inside your bound primary PC Runtime's managed app storage over an end-to-end connection. Desktop and Web currently use separate local storage roots and do not automatically merge.\n- **User-chosen AI routing**: A **Local** route processes prompts and audio entirely on your primary PC. A **Cloud** route sends only the bounded request input (relevant record summaries, prompt text, or audio clip) through Nimi Runtime to the connector and provider you configured, subject to that provider's terms and pricing.\n- **Current limitations**:\n  - Full `.parentos` local archive backup and restore is available on Desktop only. Exported archives are unencrypted; store them in a trusted offline location before switching devices.\n  - Checkup report and dental photo OCR extraction is not yet available.\n  - Native desktop packages currently target Windows x64 and macOS arm64. Hosted Web requires your primary PC to remain online and reachable.\n  - The app interface supports both Chinese and English; parts of the built-in stage reminder and observation rule catalog are currently authored primarily in Chinese.\n\n---\n\n## Help & Feedback\n\n[Homepage](https://github.com/nimiplatform/nimiapp-parentos) · [Issue Tracker](https://github.com/nimiplatform/nimiapp-parentos/issues) · [Nimi Storefront](https://nimi.ai/apps/parentos)\n",
+    "release_notes_markdown": "## 0.1.13\n\n- Use the Nimi button beside the journal to set up writing and speech models. Changing a selection keeps the family record you are editing in view.\n- Home’s app library includes a bilingual introduction and examples. The About and Keyboard shortcuts dialogs can now be closed from their headers.\n\n## 0.1.11 · Bilingual Storefront, pure-main bundle & Deflate `.nimiapp` release\n\n- Upgraded to public npm `@nimiplatform/app-tools@0.16.0-rc.14`, `@nimiplatform/sdk@0.24.0-rc.11`, and `@nimiplatform/kit@0.24.0-rc.18` with frozen registry lockfile and updated native release workflow.\n- Switched the Electron main process packaging to a pure single-file bundle without `node_modules` staging (shipping only the target platform's protected-local native binding and the Rust `parentos_host` sidecar) and enabled deterministic bounded Deflate `.nimiapp` compression.\n- Added complete bilingual Nimi App Storefront presentation (`lifestyle` category, Chinese/English user introductions `NIMI_APP.md` and `NIMI_APP.en.md`, tags, highlights, localized 16:9 cover artwork, and 5 localized product screenshots) packaged separately in the release's aggregated storefront media archive without increasing native installer size, with pinned LF line endings for byte-identical cross-platform presentation.\n- Aligns the native desktop release (`windows-x86_64`, `macos-aarch64` Electron + Rust SQLite sidecar) with the admitted hosted Web edition (`https://parentos.nimi.xyz/`).\n\n## 0.1.9 · Recorded published platform dependencies\n\nUses public npm SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.1 and nimi-coding 0.6.5 with frozen registry lockfiles. Local Nimi tarball overrides are removed; Desktop-supervised development and installed Apps use the same published carrier.\n\n# ParentOS 0.1.7\n\n补充面向家长的受众、AI 文字输出及健康数据使用声明，供支持该字段的 Nimi 展示。保留 SDK 0.11 / Kit 0.7 配对；不新增业务能力或运行门禁。发行与 Catalog 准入独立进行，声明不构成安全认证。\n\n# ParentOS 0.1.6\n\n本次候选版本接入 Nimi App v2 发行信息协议：\n\n- 随安装包提供应用图标、简介、使用说明、版本说明和许可证。\n- 携带应用已声明的 App Access、能力需求与存储方式。\n- 提供与包内同字节的信息资产，供 Nimi 在安装前展示应用信息。\n\n此文件是当前源码候选的版本说明；正式发布与 Registry 审核是独立步骤。\n",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2026 Nimi Team\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "author": "Nimi Platform",
+    "homepage_url": "https://github.com/nimiplatform/nimiapp-parentos",
+    "support_url": "https://github.com/nimiplatform/nimiapp-parentos/issues",
+    "carriers": [
+      "native",
+      "web"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume",
+      "app.activity"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Growth Advisor conversations, periodic report summaries, journal tag suggestions, and profile summaries.",
+        "label": "Text generation",
+        "required": false,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "audio.transcribe",
+        "description": "Voice note transcription in Growth Journal.",
+        "label": "Audio transcription",
+        "required": false,
+        "slot_id": "speech"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "audio.transcribe"
+    ],
+    "storage_policy": {
+      "kind": "app-owned-os-storage",
+      "os_storage_disclosure": [
+        {
+          "expected_size_band": "Durable media writes enforce a 2 GiB partition limit; images up to 25 MiB and journal audio up to 64 MiB per object.",
+          "path_pattern": "<Electron appData>/Nimi/ParentOS/{data,cache,tmp}/**",
+          "purpose": "Device-local family SQLite data, media and temporary files under %APPDATA% on Windows or ~/Library/Application Support on macOS. Retained after Nimi uninstall; managed by ParentOS."
+        }
+      ]
+    },
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [
+          "health"
+        ],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "adult"
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "ParentOS",
+          "introduction_markdown": "# ParentOS User Guide\n\nRecord a measurement, a first word or a moment you want to remember. ParentOS brings those entries together in a timeline for each child, with reference curves, reminders and reports.\n\nParentOS is available in both **Desktop (Windows x64 / macOS arm64)** and **Hosted Web** editions. The Desktop app installs and runs under Nimi Home directly on your computer. The Web edition signs in with your official Nimi account and connects directly to your bound primary PC Runtime so you can view and record entries from a browser without installing Runtime on the secondary device.\n\n---\n\n## Core Features & Getting Started\n\n### 1. Child Profiles & Age-Based Reminders\n- Launch ParentOS from Nimi Home on Desktop (or open the Web edition) and create a child profile with birth date and baseline measurements.\n- Multi-child households can create separate profiles and switch active children anytime from the bottom-left child switcher.\n- The Home timeline highlights recent changes, age-matched quick links, today's and next-7-day stage to-dos, and observation prompts. Adjust reminder depth under **Settings → Nurture mode** (`relaxed`, `balanced`, or `advanced`); essential safety and core schedule reminders remain active in every mode.\n\n### 2. Health Record Console & Growth Reference Curves\n- Track height, weight, head circumference, vision, sleep, weekly outdoor goals, dental, vaccines, allergies, and developmental milestones in one unified profile console.\n- Inspect long-term trends on the **Growth curve** view against supported reference curves (China standard and WHO standard). Reference percentiles indicate statistical position only and are not health grades or clinical diagnoses.\n\n### 3. Growth Journal & Structured Reports\n- Capture everyday moments with notes, photos, voice transcription, keepsake flags, and observation tags.\n- Choose **Voice note** in the journal to record and listen back. Select **Convert to text** to review the transcript. If the microphone captured silence, the app prompts you to record again. You can also save the audio alone, then play, pause or seek from the timeline or while editing. Playback works without AI.\n- When saving a note or a reviewed transcript, choose which suggested tags to keep. The saved tags appear with the entry and can give the Advisor context. You can save the original entry even if no tags match or recognition fails.\n- Review periodic local structured reports under **Reports**; when an AI text model is configured, you can also generate narrative summaries grounded in your recorded facts.\n\n### 4. Growth Advisor & AI Model Routing\n- Ask everyday parenting questions in **Advisor** grounded in your child's recent local records and reviewed reference domains.\n- Choose writing and transcription models with the **Nimi** button at the edge of the window. **Settings → AI features and data use** shows where each request runs. Profiles, charts, reminders and journal entries work without a model.\n- **Non-diagnostic boundary**: AI responses are strictly for everyday parenting reflection and general context. ParentOS never provides clinical diagnoses, mental health evaluations, comparative child rankings, medication guidance, or treatment plans. Always consult a qualified professional when you have questions about your child's health or development.\n\n### 5. Navigation & Unsaved Draft Protection\n- Use Back and Forward navigation to revisit screens without automatically re-triggering AI calls.\n- Leaving the journal or switching children with an unsaved draft prompts you to **Save and leave**, **Discard changes**, or **Keep editing**.\n\n---\n\n## Connecting via Hosted Web\n\n1. Keep Nimi Home and your primary PC Runtime running online with your Nimi account bound and remote access enabled.\n2. Open the web edition, sign in with your Nimi account and connect to your primary PC. [ParentOS web edition](https://parentos.nimi.xyz/)\n3. For a first connection, open **Connections & access** in Nimi Home on that PC. Check the ParentOS website address and requested capabilities, then allow access.\n4. Refreshing restores your account session. Reconnect to the same primary PC to see your saved family records. If the connection drops, you can keep editing your journal draft and save it after reconnecting.\n5. Use the **Nimi** button on the side to see its status, reconnect manually or sign out of ParentOS. Signing out clears the current view and unsaved edits. Saved records remain on the primary PC.\n\n---\n\n## Privacy, Data Handling & Current Limitations\n\n- **Desktop local storage**: Desktop stores child profiles, health records, journals, reports, and advisor conversations in a device-local SQLite database, with photos, audio, and attachments stored in the app's local data directory (no cloud sync or remote backup):\n  - **Windows**: `%APPDATA%/Nimi/ParentOS/`\n  - **macOS**: `~/Library/Application Support/Nimi/ParentOS/`\n  - Files remain on your device after uninstalling Nimi and are managed by ParentOS. Deleting a child under **Child management** cascades across associated records and app-managed media.\n- **Web primary-PC managed storage**: The Web edition has no cloud business database. Structured records and media are stored directly inside your bound primary PC Runtime's managed app storage over an end-to-end connection. Desktop and Web currently use separate local storage roots and do not automatically merge.\n- **User-chosen AI routing**: A **Local** route processes prompts and audio entirely on your primary PC. A **Cloud** route sends only the bounded request input (relevant record summaries, prompt text, or audio clip) through Nimi Runtime to the connector and provider you configured, subject to that provider's terms and pricing.\n- **Current limitations**:\n  - Full `.parentos` local archive backup and restore is available on Desktop only. Exported archives are unencrypted; store them in a trusted offline location before switching devices.\n  - Checkup report and dental photo OCR extraction is not yet available.\n  - Native desktop packages currently target Windows x64 and macOS arm64. Hosted Web requires your primary PC to remain online and reachable.\n  - The app interface supports both Chinese and English; parts of the built-in stage reminder and observation rule catalog are currently authored primarily in Chinese.\n\n---\n\n## Help & Feedback\n\n[Homepage](https://github.com/nimiplatform/nimiapp-parentos) · [Issue Tracker](https://github.com/nimiplatform/nimiapp-parentos/issues) · [Nimi Storefront](https://nimi.ai/apps/parentos)\n",
+          "summary": "Bring everyday observations, stage reminders and measurements into each child’s own record. Desktop stores its records locally. The web edition connects to your online primary PC."
+        },
+        "zh": {
+          "display_name": "ParentOS 成长底稿",
+          "introduction_markdown": "# ParentOS (成长底稿) 使用指南\n\n记下孩子今天的身高、第一次说出的词，或一件值得回看的小事。成长底稿按孩子整理记录，可以查看生长曲线、阶段提醒和报告。\n\nParentOS 同时提供 **桌面端（Windows x64 / macOS arm64）** 与 **网页端（Web）** 两种使用方式：桌面端在 Nimi Home 中安装并直接运行在你的电脑上；网页端通过 Nimi 官方账号登录并直连你绑定的主 PC Runtime，在浏览器中完成记录、查看与 AI 育儿咨询，无需在消费设备另行安装 Runtime。\n\n---\n\n## 核心功能与上手步骤\n\n### 1. 建立多孩成长档案与阶段提醒\n- 在桌面端（由 Nimi Home 启动）或网页端首次打开应用后，为孩子创建成长档案，填写出生日期与基础体格信息。\n- 支持多孩家庭随时在左下角切换不同孩子的独立档案。\n- 首页「成长时间线」会结合孩子月龄呈现阶段关注重点、今日与未来 7 天待办以及观察提示，你也可以在「设置 → 养育模式」中选择宽松、平衡或进阶模式调节提醒呈现深度（核心安全与刚性节点在所有模式下均保持推送）。\n\n### 2. 分领域健康档案与生长参考曲线\n- 在「档案」控制台集中记录身高、体重、头围、视力、睡眠、每周户外目标、口腔、疫苗、过敏与里程碑数据。\n- 在「生长曲线」中可切换中国标准或 WHO 生长参考曲线查看长期变化趋势与百分位位置。百分位仅代表统计学参考位置，并非健康评分或医疗诊断。\n\n### 3. 成长随记与结构化成长报告\n- 随时用文字、照片和语音转写记录日常观察与珍藏瞬间，按观察维度和标签回看成长足迹。\n- 在「成长随记」选择「语音记事」，录完后可先试听，再选择「转为文字」并核对转写内容。录音没有声音时会提示重新录制。也可以直接保存录音，之后在成长足迹或编辑时回听、暂停或拖动进度。回听无需配置 AI。\n- 保存文字或已核对转写的随记时，可点选要保留的 AI 建议标签。确认后的标签会随记录保存，供回顾和顾问参考。如果没有匹配的标签或识别失败，仍可保存原文。\n- 在「报告」中按周期整理本地结构化成长记录；配置可用 AI 模型后，可辅助生成更易阅读的成长叙事摘要。\n\n### 4. AI 成长顾问与模型配置\n- 在「顾问」中围绕孩子的日常作息、户外安排、亲子沟通等话题提问，获取结合本地记录的温和参考思路。\n- 通过窗口侧边的 **Nimi** 按钮选择文本生成和语音转写模型。「设置 → AI 功能与数据使用」会显示每项请求在哪里处理。无需配置模型即可使用档案、曲线、提醒和随记。\n- **非诊断原则**：AI 仅提供日常养育参考与通识整理，不承担个体医疗诊断、心理评估、横向排名或用药与治疗建议；如对孩子健康或发育存有疑问，请及时咨询专业人士。\n\n### 5. 页面导航与编辑保护\n- 支持使用窗口后退与前进按钮回到已访问页面，且不会自动重复触发 AI 请求。\n- 随记尚未保存时，离开页面或切换孩子档案会先提示选择「保存并离开」、「放弃修改」或「继续编辑」。\n\n---\n\n## 网页端连接说明\n\n1. 保持主电脑上的 Nimi Home 与主 PC Runtime 在线，并完成账号绑定及远程接入设置。\n2. 从 [Nimi 应用页](https://nimi.ai/apps/parentos) 或 [ParentOS 网页端](https://parentos.nimi.xyz/) 打开入口，使用 Nimi 账号登录并连接主 Runtime。\n3. 首次连接时，在主电脑的 Nimi Home 打开「连接与接入」，核对 ParentOS 的网址和申请的能力，再点击「允许接入」。\n4. 刷新页面后会恢复当前账号会话，连回同一台主电脑即可读回已保存的家庭记录。短暂断线时可继续编辑随记草稿；连接恢复后再保存。\n5. 点侧边的 **Nimi** 按钮可查看状态、手动重连或退出此应用。退出会清除当前页面及未保存的内容，保留主电脑上已保存的记录。\n\n---\n\n## 隐私、数据去向与实际限制\n\n- **桌面端本机存储**：桌面端将孩子档案、健康记录、随记、报告与顾问对话保存在本机 SQLite 数据库中，照片、语音与附件保存在本地应用数据目录（不设云同步或远程备份）：\n  - **Windows**：`%APPDATA%/Nimi/ParentOS/`\n  - **macOS**：`~/Library/Application Support/Nimi/ParentOS/`\n  - 卸载 Nimi 后上述目录仍会保留，由 ParentOS 本地管理；在「孩子管理」中删除孩子档案会级联清除应用内关联记录与媒体。\n- **网页端主 PC 受管存储**：网页端不设云端业务数据库，所有结构化记录与媒体文件均通过端到端连接保存在你绑定的主 PC Runtime 应用存储空间中。网页端与桌面端当前使用相互独立的存储目录，不会自动合并。\n- **AI 路由由你选择**：使用 **Local** 路由时，文本与音频仅在你的主 PC 本机处理；使用 **Cloud** 路由时，仅当次请求所需的记录摘要、提问或录音会经由 Nimi Runtime 发送至你选定的服务商（按服务商条款与计费执行）。\n- **已知限制**：\n  - 完整的 `.parentos` 本地归档备份与恢复仅在桌面端提供；导出文件未经加密，更换设备或重装前请妥善离线保存。\n  - 体检单与口腔照片 OCR 自动识别功能当前尚未开放。\n  - 桌面端原生安装包目前提供 Windows x64 与 macOS arm64 目标；网页端使用需主 PC 保持在线并具备直连条件。\n\n---\n\n## 支持与反馈\n\n[项目主页](https://github.com/nimiplatform/nimiapp-parentos) · [问题反馈](https://github.com/nimiplatform/nimiapp-parentos/issues) · [Nimi 应用页](https://nimi.ai/apps/parentos)\n",
+          "summary": "把日常观察、阶段提醒和一次次测量整理到孩子自己的档案里。桌面端保存在本机；网页端需要连接在线的主电脑。"
+        }
+      }
+    },
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "0.1.13",
+        "size": 146893642,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
+      },
+      "windows-x86_64": {
+        "version": "0.1.13",
+        "size": 185131808,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
+      }
+    }
+  }
+}

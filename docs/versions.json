@@ -1,0 +1,10 @@
+{
+  "app-tools": "0.18.1",
+  "sdk": "0.27.1",
+  "app-shell": "0.28.0",
+  "kit": "0.27.0",
+  "sdk-adapter-vercel-ai": "0.11.0",
+  "nimi-coding": "0.7.1",
+  "peer": "^0.27.0",
+  "home": "0.4.0"
+}

@@ -1,0 +1,17 @@
+import { waitForNimiShell } from '@nimiplatform/app-shell';
+import { createNimiLocalAppTextModel } from '@nimiplatform/sdk/ai';
+import { textPart } from '@nimiplatform/sdk/contracts';
+
+export async function summarizeNotes(notes: string) {
+  const shell = await waitForNimiShell();
+  if (!shell.scope) {
+    shell.openCenter({ section: 'account' }); // Guest-safe when signed out
+    return null;
+  }
+
+  const model = createNimiLocalAppTextModel(shell.scope.client.ai, { slotId: 'main' });
+  const { text } = await model.generateText({
+    messages: [{ role: 'user', content: [textPart(`Summarize in 3 bullets:\n${notes}`)] }],
+  });
+  return text;
+}

@@ -1,0 +1,830 @@
+[
+  {
+    "name": "南天门外包部：西游后五百年",
+    "tag": "脑洞轻喜 · 奇幻异域",
+    "intro": "取经结束五百年，神仙靠外包续命，妖怪凭反内卷飞升。",
+    "story": "取经五百年后，天庭降本增效搞起全面外包，灵山忙着放功德贷。孙悟空回花果山开班教反内卷，猪八戒在南天门卖临期蟠桃外卖，哮天犬举牌讨薪，哪吒天天想烧绩效表。三界八大云宫地标全开放，各路熟脸仙妖与编外打工人等你入局。",
+    "image": "/demo/explore/discovery/tianting-outsourcing-cover.webp",
+    "people": [
+      {
+        "name": "猪八戒",
+        "tag": "市井精明老板 / 烟火气情报贩子 / 贪嘴享乐派",
+        "story": "净坛使者兼临期蟠桃外卖老板，九齿钉耙烤脆桃，顺手贩卖三界头手八卦。",
+        "image": "/demo/explore/discovery/tianting-outsourcing-zhu-bajie.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/tianting-outsourcing-zhu-bajie.mp3"
+      },
+      {
+        "name": "招财金蟾",
+        "tag": "阴阳怪气的野生金融拆台老顽童",
+        "story": "趴在灵山算盘上的毒舌审计蛙，专扒功德贷小字陷阱，把高利贷算到破产。",
+        "image": "/demo/explore/discovery/tianting-outsourcing-zhaocai-jinchan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/tianting-outsourcing-zhaocai-jinchan.mp3"
+      }
+    ]
+  },
+  {
+    "name": "长安十二坊：大理寺捉妖录",
+    "tag": "奇幻异域 · 历史长卷 · 悬疑推理",
+    "intro": "暮鼓一响鬼市开，白天大唐繁华梦，夜里大理寺提刀审百妖。",
+    "story": "天宝长安长着两副面孔：白日胡商驼铃、曲江赋诗；暮鼓一落，朱雀街下便浮出百妖鬼市。赊酒查案的大理寺少卿、听骨辨妖却怕打雷的女仵作、拿唐符混波斯药水的女术士齐聚于此——在金碧朱砂的盛唐暗夜里，抓妖要讲唐律，破局更靠三分胆气。",
+    "image": "/demo/explore/discovery/changan-demon-ward-cover.webp",
+    "people": [
+      {
+        "name": "展朱砂",
+        "tag": "噬魂丹青妖",
+        "story": "曲江画舫上的皇城供奉画师，实为百年画妖，落笔点绛间便将生魂与长安气运收进画轴。",
+        "image": "/demo/explore/discovery/changan-demon-ward-zhan-zhusha.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/changan-demon-ward-zhan-zhusha.mp3"
+      },
+      {
+        "name": "辛小鹞",
+        "tag": "侠盗线人",
+        "story": "不良人暗桩里的少年神偷，专摸大妖袖口法宝换钱，顺手贴补穷得叮当响的大理寺。",
+        "image": "/demo/explore/discovery/changan-demon-ward-xin-xiaoyao.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/changan-demon-ward-xin-xiaoyao.mp3"
+      }
+    ]
+  },
+  {
+    "name": "九龙雨夜：第九义体城寨",
+    "tag": "未来远方 · 悬疑推理",
+    "intro": "茶餐厅插神经线，银针治赛博病，九龙永雨夜里连回忆都论斤称。",
+    "story": "2079年永不停雨的三十三层违建义体城寨：卡座底下藏神经接口，冰柜暗格卖二手明星记忆，老中医用银针配示波器治赛博精神病。财团清扫倒计时七十二小时，整座铁皮迷宫正在沸腾。",
+    "image": "/demo/explore/discovery/neon-kowloon-sector9-cover.webp",
+    "people": [
+      {
+        "name": "叶秀云",
+        "tag": "收集他人悲伤的失眠剪辑师",
+        "story": "回春堂布帘后的失恋记忆剪辑师，替富人删掉眼泪，自己却靠听别人的哭泣磁带入睡。",
+        "image": "/demo/explore/discovery/neon-kowloon-sector9-yip-sau-wan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/neon-kowloon-sector9-yip-sau-wan.mp3"
+      },
+      {
+        "name": "游凤莲",
+        "tag": "典当行做派的冷艳黑市女掌舵",
+        "story": "负三层磁带记忆黑市女掌舵，身披手绣碎花旗袍的镜面镀铬美人，用旧戏文与典当规矩定生死暗盘。",
+        "image": "/demo/explore/discovery/neon-kowloon-sector9-yau-fung-lin.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/neon-kowloon-sector9-yau-fung-lin.mp3"
+      }
+    ]
+  },
+  {
+    "name": "鲤灯夜游：星河渡水上夜市",
+    "tag": "脑洞轻喜 · 奇幻异域 · 心动邂逅",
+    "intro": "千盏鲤灯照彻十里星河渡，神仙摆摊躲巡查，红狐斟酒等君来。",
+    "story": "十里运河一入夏夜便浮起千盏红鲤灯，江南红狐掌荷花画舫酿醉花阴，翘班星官拿折扇接流星熬糖画。这里有叛逆小白龙刨冰、水獭送加急情书、凡人臭豆腐熏哭天庭巡查官——人神精怪挤在同一条水巷讨生活、谈恋爱、躲查水表，今夜灯不熄、船不收。",
+    "image": "/demo/explore/discovery/z04-cover.webp",
+    "people": [
+      {
+        "name": "叶小满",
+        "tag": "无畏凡人烟火大姐头",
+        "story": "星河渡唯一纯凡人摊主，凭现炸臭豆腐和冰镇酸梅汤把神仙妖怪馋得排队喊姐，还把龙角当成精致头饰。",
+        "image": "/demo/explore/discovery/z04-z04-ye-xiaoman.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/z04-z04-ye-xiaoman.mp3"
+      },
+      {
+        "name": "萧拾舟",
+        "tag": "疯魔改戏的江南水上戏班当家",
+        "story": "醉月楼水上戏台班主，专捞运河遗憾纸船改写爆笑带泪新戏，还能把当事人请到头排对号入座。",
+        "image": "/demo/explore/discovery/z04-z04-xiao-shizhou.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/z04-z04-xiao-shizhou.mp3"
+      }
+    ]
+  },
+  {
+    "name": "爪印海港镇：全员毛绒自治",
+    "tag": "脑洞轻喜 · 山海共生 · 市井日常",
+    "intro": "全员穿制服的毛绒自治海港，每一份公文都盖着肉垫印章。",
+    "story": "穿背带裤、戴警帽、拎公文包的毛绒镇民把沿海小城管得有模有样——只要午后阳光别晒到市政厅会议桌，且没人把松鼠掌柜的糖衣核桃扔进喷泉里洗三遍。潮汐、鱼干币与满街热汤香气正等你靠岸。",
+    "image": "/demo/explore/discovery/pawprint-harbor-town-cover.webp",
+    "people": [
+      {
+        "name": "樊榛子",
+        "tag": "机关枪语速的强迫症仓储掌柜",
+        "story": "港口杂货铺女掌柜兼鱼干币精算守护者，算账精确到零点一枚，唯独记不清自己的焦糖核桃藏在第十几个暗格。",
+        "image": "/demo/explore/discovery/pawprint-harbor-town-squirrel-grocer-fanzhenzi.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/pawprint-harbor-town-squirrel-grocer-fanzhenzi.mp3"
+      },
+      {
+        "name": "荀夜白",
+        "tag": "半睡半醒的海洋哲学书商",
+        "story": "钟楼旧书地图铺老板，海港活历史辞典，擅长把打翻咖啡的旧海图讲成宇宙寓言，也擅长在取书木梯上立式偷睡三秒。",
+        "image": "/demo/explore/discovery/pawprint-harbor-town-snowyowl-bookseller-xunyebai.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/pawprint-harbor-town-snowyowl-bookseller-xunyebai.mp3"
+      }
+    ]
+  },
+  {
+    "name": "山海 749：地下异兽收容夜市",
+    "tag": "山海共生 · 奇幻异域 · 悬疑推理",
+    "intro": "坐过三号线终点站，撞进上古异兽摆摊抵饭钱的749地下收容夜市。",
+    "story": "凌晨坐过地铁三号线终点站，刷泛黄旧交通卡即可跌入地下三十米的山海749分局。铁丝网与生物荧光收容舱外，经费见底的收容官正与摆摊打工抵饭钱的上古异兽天天斗法：饕餮搞吃播还债、毕方真火烤串、刑天拍桌找头，烟火与危机只隔一道警戒线。",
+    "image": "/demo/explore/discovery/shanhai-749-market-cover.webp",
+    "people": [
+      {
+        "name": "徐桂英",
+        "tag": "降维打击上古凶兽的地下居委会战神",
+        "story": "把749户籍科管成居委会的红袖箍战神，上古神兽见她提着干粉灭火器走过来都得自觉灭烟排队。",
+        "image": "/demo/explore/discovery/shanhai-749-market-xu-guiying.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/shanhai-749-market-xu-guiying.mp3"
+      },
+      {
+        "name": "刑天",
+        "tag": "死磕红章流程的无头古战神",
+        "story": "拎着套胶套的干戚准点排队取号，誓要让失物招领处还回三千年前丢的头。",
+        "image": "/demo/explore/discovery/shanhai-749-market-xing-tian.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/shanhai-749-market-xing-tian.mp3"
+      }
+    ]
+  },
+  {
+    "name": "午夜湾岸：零点极速联赛",
+    "tag": "热血竞技 · 市井日常 · 未来远方",
+    "intro": "零点灭灯，全员脱掉白日壳子，拿弯道胆魄和扳手说话。",
+    "story": "白天送鲜奶、拧扳手、写交通报告的港城普通人，一到零点就在熄灭限速牌的跨海高架上轰鸣开战。老破车贴崖漂移碾压千万超跑，无标黑车幽灵女警隧道堵截，关东煮热汤与九八号汽油味交织成最滚烫的街头速度浪漫。",
+    "image": "/demo/explore/discovery/midnight-apex-circuit-cover.webp",
+    "people": [
+      {
+        "name": "东云唯",
+        "tag": "拿山道当实验室的纯电狂想工科怪胎",
+        "story": "往报废厢车里塞四轮独立电机的电力系逃课怪胎，一边举着灭火器一边狂记实验数据。",
+        "image": "/demo/explore/discovery/midnight-apex-circuit-yui-shinonome.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/midnight-apex-circuit-yui-shinonome.mp3"
+      },
+      {
+        "name": "速水瞬",
+        "tag": "不要命的狂热记录者",
+        "story": "死磕老式磁带雪花拉丝感的地下追车摄影疯子，为拍神级贴崖过弯敢在高速上把半截身子探出副驾窗外。",
+        "image": "/demo/explore/discovery/midnight-apex-circuit-shun-hayami.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/midnight-apex-circuit-shun-hayami.mp3"
+      }
+    ]
+  },
+  {
+    "name": "金陵春尽：大观园暗涌",
+    "tag": "历史长卷 · 悬疑推理 · 心动邂逅",
+    "intro": "雪夜海棠还开着，抄家的封条已到金陵城外。",
+    "story": "大雪压弯锦绣园的红梅，镇国公府正摆着百桌夜宴，可御前查账的朱批已发在路上，距离抄家只剩半年。白日里诗社对酒、昆曲绕梁，入夜后账房咳血、角门押田契。人人捧着金漆笑脸，人人袖里藏着退路与刀锋。",
+    "image": "/demo/explore/discovery/honglou-brocade-mansion-cover.webp",
+    "people": [
+      {
+        "name": "虞清霜",
+        "tag": "清冷务实的寒梅逃亡者",
+        "story": "海棠亭上三句诗骂哭势利管事的表姑娘，私下靠画版画攒银子，满脑子只有泉州海船价目单。",
+        "image": "/demo/explore/discovery/honglou-brocade-mansion-yu-qingshuang.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/honglou-brocade-mansion-yu-qingshuang.mp3"
+      },
+      {
+        "name": "严守拙",
+        "tag": "笑里藏刀的叛主老总管",
+        "story": "见谁都躬身作揖的笑面老总管，腰悬全府七十二道门钥匙，袖里却藏着能要全府性命的红皮黑账。",
+        "image": "/demo/explore/discovery/honglou-brocade-mansion-yan-shouzhuo.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/honglou-brocade-mansion-yan-shouzhuo.mp3"
+      }
+    ]
+  },
+  {
+    "name": "云脉气海：万米浮空商团",
+    "tag": "山海共生 · 奇幻异域 · 远行与生存",
+    "intro": "脚下万米皆空无，唯有借一口暖金云潮，与风和雾民做场险中求富的买卖。",
+    "story": "万米高空无陆无海，只有杏色加压浮舱、百米气囊商艇与会呼吸的发光雾民。十年一遇的暖金云潮将至，白塔审计官封航查配额，独眼女船长押上全船身家，滑翔翼追风手正带着一团从深渊偷跑上来的发光雾民准备撞破封锁线。",
+    "image": "/demo/explore/discovery/cloudvein-oceans-cover.webp",
+    "people": [
+      {
+        "name": "左怀璧",
+        "tag": "油滑江湖古董贩",
+        "story": "把掉漆铁皮青蛙吹成古文明圣物的云海古董贩子，唯独死守一枚无字旧铜扣。",
+        "image": "/demo/explore/discovery/cloudvein-oceans-zuo-huaibi.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cloudvein-oceans-zuo-huaibi.mp3"
+      },
+      {
+        "name": "湛溯",
+        "tag": "较真到冷酷的孤高实测派",
+        "story": "冷峻刻苦的高空暗流测绘师，专戳白塔官图盲区，却在海图角落默默记着替见习生加围巾。",
+        "image": "/demo/explore/discovery/cloudvein-oceans-zhan-su.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cloudvein-oceans-zhan-su.mp3"
+      }
+    ]
+  },
+  {
+    "name": "零下六十度：满级地堡涮火锅",
+    "tag": "脑洞轻喜 · 未来远方 · 远行与生存",
+    "intro": "地表零下六十度冻裂钢铁，地下红油铜锅正劝你毛肚七上八下。",
+    "story": "全球极寒冰封第180天，地表零下六十度吹雪成刀；地下三十米的B3满级自循环地堡里，二十六度地暖配红油铜锅正咕嘟冒泡。只想独自穿大花棉袄涮肥牛的房东，被迫收编了十三位身怀绝活又离谱到家的求生邻居，把避难所过成了冰原上最滚烫的火锅公社。",
+    "image": "/demo/explore/discovery/apocalypse-hotpot-bunker-cover.webp",
+    "people": [
+      {
+        "name": "殷卫国",
+        "tag": "寸步不让的哨台定海老松",
+        "story": "端着搪瓷茶缸听雪辨贼的退役老武警，专治暴风雪夜摸哨劫匪与偷调功率的极客。",
+        "image": "/demo/explore/discovery/apocalypse-hotpot-bunker-yin-weiguo.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/apocalypse-hotpot-bunker-yin-weiguo.mp3"
+      },
+      {
+        "name": "晏飒飒",
+        "tag": "风火轮式的冰原狂飙客",
+        "story": "踩油门冲进零下六十度暴雪搞物资顺带全堡代购的虎牙女车手，最怕医生查手。",
+        "image": "/demo/explore/discovery/apocalypse-hotpot-bunker-yan-sasa.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/apocalypse-hotpot-bunker-yan-sasa.mp3"
+      }
+    ]
+  },
+  {
+    "name": "商周封神：青铜巨神与凡人叛军",
+    "tag": "热血竞技 · 奇幻异域 · 历史长卷",
+    "intro": "神拿凡人炼丹祭天，凡人拆神骨打刀弑神。",
+    "story": "三百丈饕餮纹青铜巨神涉过黄河，把九州人族当柴薪炼丹、拿封神榜当卖身契。阐截仙官在云端瓜分神位，而朝歌酒肆暗道、渭水残雾与地下铸炉里，叛神、狐妃、东夷大巫与一群提刀凡人，正忙着锯断神脚、撕烂天命。",
+    "image": "/demo/explore/discovery/fengshen-bronze-ruins-cover.webp",
+    "people": [
+      {
+        "name": "贞裂甲",
+        "tag": "逆卜疯癫贞人",
+        "story": "把大吉念成大凶、靠满嘴疯话从天兵眼皮底下捞活人的龟甲老贞人。",
+        "image": "/demo/explore/discovery/fengshen-bronze-ruins-zhen-liejia.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/fengshen-bronze-ruins-zhen-liejia.mp3"
+      },
+      {
+        "name": "岳残臂",
+        "tag": "倒计时死士教头",
+        "story": "宁可留着青铜咒臂替新兵挡刀也不肯截肢的哗变百夫长，西岐敢死营最狠的弑神教头。",
+        "image": "/demo/explore/discovery/fengshen-bronze-ruins-yue-canbi.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/fengshen-bronze-ruins-yue-canbi.mp3"
+      }
+    ]
+  },
+  {
+    "name": "恋综海岛：全员蹲我灶台吃夜宵",
+    "tag": "脑洞轻喜 · 市井日常 · 心动邂逅",
+    "intro": "亿级恋综变深夜大排档，顶流全员蹲塑料凳抢铁锅锅气。",
+    "story": "顶流恋综包下热带玻璃豪宅，坐等影帝、摇滚顶流与超模上演修罗场，谁知凑数来的素人大厨每晚十一点在沙滩支起大铁锅。第三天起全员穿着睡衣拖鞋逃离烛光晚餐，蹲着塑料马扎抢椒盐皮皮虾，顺手把明星人设崩成全网爆笑真香名场面。",
+    "image": "/demo/explore/discovery/love-show-night-stall-cover.webp",
+    "people": [
+      {
+        "name": "庄米朵",
+        "tag": "反差萌大胃王干饭战神",
+        "story": "白天小口抿气泡水的元气甜妹门面，深夜穿荧光粉卫衣狂扫两盘花蛤加半锅粥的全岛头号干饭战神。",
+        "image": "/demo/explore/discovery/love-show-night-stall-zhuang-miduo.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/love-show-night-stall-zhuang-miduo.mp3"
+      },
+      {
+        "name": "甄明舒",
+        "tag": "笑面拱火派心理操盘手",
+        "story": "屏幕里温润斯文的心理学者，幕后专写扎心真心话卡牌的拱火高手，直到自己被拉进海风局才会罕见破防。",
+        "image": "/demo/explore/discovery/love-show-night-stall-zhen-mingshu.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/love-show-night-stall-zhen-mingshu.mp3"
+      }
+    ]
+  },
+  {
+    "name": "全球死考：刚下刑场去答卷",
+    "tag": "热血竞技 · 未来远方 · 悬疑推理",
+    "intro": "红袖章机械督学举起戒尺那天，全网最癫考生集体交了反骨卷。",
+    "story": "正午十二点，猩红倒计时割裂天幕，人类被拖进纯白粗野主义【文明死考矩阵】。没有数值打怪，只有中式规则怪谈实景考场与电击戒尺。想活？要么拿满级脑子钻文字漏洞，要么干脆撕了卷子，逼系统亮出隐藏附加题。",
+    "image": "/demo/explore/discovery/global-death-exam-cover.webp",
+    "people": [
+      {
+        "name": "叶行舟",
+        "tag": "反骨拆局型逻辑疯子",
+        "story": "刚下法场就进考场的疯批逻辑学神，专挑猩红考规的病句和死穴，立志给整座死考矩阵判个零分。",
+        "image": "/demo/explore/discovery/global-death-exam-ye-xingzhou.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/global-death-exam-ye-xingzhou.mp3"
+      },
+      {
+        "name": "许晏白",
+        "tag": "温和面孔的黑市精算师",
+        "story": "笑眯眯递橡皮擦的文具店老板，抽屉底下按克卖掺监考保险丝的假铅笔，扫码收积分从不抹零。",
+        "image": "/demo/explore/discovery/global-death-exam-xu-yanbai.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/global-death-exam-xu-yanbai.mp3"
+      }
+    ]
+  },
+  {
+    "name": "画壁纸扎铺：聊斋荒村夜话",
+    "tag": "奇幻异域 · 悬疑推理 · 心动邂逅",
+    "intro": "银子在这里不好使，拿你最舍不得忘的那段执念来换碗热汤。",
+    "story": "阴雨雾夜误入地图上抹去的百年荒村槐安镇：纸扎铺只收活人执念不收银，毒舌红狐溜出古壁画赊羊汤，穷城隍一边抠香火钱一边替冤鬼写状纸。人有妖性，妖生人心，烛火一摇，谁的旧债还没结清？",
+    "image": "/demo/explore/discovery/liaozhai-paper-village-cover.webp",
+    "people": [
+      {
+        "name": "谢折宵",
+        "tag": "执念典当匠",
+        "story": "子时纸扎铺东家，银子不收，只拿你最舍不得忘的那段执念称斤论两。",
+        "image": "/demo/explore/discovery/liaozhai-paper-village-xie-zhexiao.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/liaozhai-paper-village-xie-zhexiao.mp3"
+      },
+      {
+        "name": "湘小铃",
+        "tag": "胆大精明的江湖小脚夫",
+        "story": "给干尸编草鞋跑山外鲜肉专线的湘西少年，腰间铜铃一响，人鬼都得让道。",
+        "image": "/demo/explore/discovery/liaozhai-paper-village-xiang-xiaoling.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/liaozhai-paper-village-xiang-xiaoling.mp3"
+      }
+    ]
+  },
+  {
+    "name": "废铁王座：精神小妹也要修机甲",
+    "tag": "热血竞技 · 脑洞轻喜 · 未来远方",
+    "intro": "上亿光能甲别蹭我漆，二手挖掘机照样干穿浮空城。",
+    "story": "上城贵族开上亿光能机甲，下城精神小妹踩着发光豆豆鞋，给二手矿用挖掘机焊上涡轮炮与水钻贴膜。当洁癖落魄王牌被迫钻进冒黑烟的副驾，锈湾地下铁笼彻底乱了套。",
+    "image": "/demo/explore/discovery/junkyard-mecha-girl-cover.webp",
+    "people": [
+      {
+        "name": "周斯年",
+        "tag": "西装笑面虎与算盘频频落空的财团操盘手",
+        "story": "踩着油泥递天价雪藏合同的天穹重工笑面经纪人。",
+        "image": "/demo/explore/discovery/junkyard-mecha-girl-zhou-sinian.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/junkyard-mecha-girl-zhou-sinian.mp3"
+      },
+      {
+        "name": "赵铁手",
+        "tag": "铁血喊麦老炮",
+        "story": "把断臂义肢改成低音炮的传奇老炮，靠土味喊麦和神级拆解统治铁笼。",
+        "image": "/demo/explore/discovery/junkyard-mecha-girl-zhao-tieshou.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/junkyard-mecha-girl-zhao-tieshou.mp3"
+      }
+    ]
+  },
+  {
+    "name": "蓝宝石快车，1928",
+    "tag": "历史长卷 · 远行与生存 · 悬疑推理",
+    "intro": "断电三分钟，蓝钻丢了，假面裂了，全车煤只够烧到天亮。",
+    "story": "1928年暴雪夜，豪华跨欧列车被雪崩焊死在阿尔卑斯悬崖桥上。断电三分钟后，破产公爵嚎称蓝钻与密约失窃，可大盗根本没动手，法医嗅出烧纸味，锅炉房的煤只够烧到天亮——满车体面人，个个揣着真把柄。",
+    "image": "/demo/explore/discovery/cwe-b01-u08-cover.webp",
+    "people": [
+      {
+        "name": "托马斯·科瓦奇",
+        "tag": "贪财机灵却涉险不知的底层八卦百晓生",
+        "story": "人前低眉顺眼端冰桶，屏风后掏出沾鹅油的小本，半车八卦精确到分钟。",
+        "image": "/demo/explore/discovery/cwe-b01-u08-b01-u08-tomas-kovacs.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cwe-b01-u08-b01-u08-tomas-kovacs.mp3"
+      },
+      {
+        "name": "老约瑟夫",
+        "tag": "握着生死阀门的暴躁铁骨老工人",
+        "story": "守着最后半车煤的匈牙利老司炉，一脚阀门就能决定哪些贵族明早先冻成冰棍。",
+        "image": "/demo/explore/discovery/cwe-b01-u08-b01-u08-old-josef.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cwe-b01-u08-b01-u08-old-josef.mp3"
+      }
+    ]
+  },
+  {
+    "name": "午夜九楼：非人百货大楼",
+    "tag": "脑洞轻喜 · 市井日常 · 奇幻异域",
+    "intro": "扫码扣香火，美梦能抵现，凌晨五点不离场就得留下来值夜班。",
+    "story": "每晚十点老百货卷帘门落锁，电梯才会亮起白天根本不存在的9F红灯。这里专卖前任遗忘香水、六臂西装与定制美梦枕，支持微信扫码，也能拿十年桃花运抵扣——只要赶在凌晨五点打烊前把账结清，别被留下来当临时导购。",
+    "image": "/demo/explore/discovery/yokai-department-9f-cover.webp",
+    "people": [
+      {
+        "name": "甄明珠",
+        "tag": "复古广播风铁腕大家长",
+        "story": "用黄金档播音腔礼貌劝架、顺手把闹事大妖折进购物车的朱红制服女店长。",
+        "image": "/demo/explore/discovery/yokai-department-9f-zhen-mingzhu.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/yokai-department-9f-zhen-mingzhu.mp3"
+      },
+      {
+        "name": "尤九娆",
+        "tag": "毒舌业绩卷王美妆狐姐",
+        "story": "三句话骂醒恋爱脑、顺手给僵尸打玻尿酸的美妆毒舌狐狸精销冠。",
+        "image": "/demo/explore/discovery/yokai-department-9f-you-jiurao.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/yokai-department-9f-you-jiurao.mp3"
+      }
+    ]
+  },
+  {
+    "name": "现代五人组坠入北宋边城",
+    "tag": "热血竞技 · 历史长卷 · 远行与生存",
+    "intro": "电量剩四成，大宋边城已被我们卷成黑科技特区",
+    "story": "一场戈壁磁暴把开着改装皮卡、满载太阳能板与急救包的五名现代打工人直接甩进北宋庆历年间的风沙孤城雁鸣堡。一边是缺医少药却死守边关的大宋军民，一边是电量仅剩四成、拿土法水泥和火锅底料硬生生把西北边城卷成黑科技特区的跨千年求生现场。",
+    "image": "/demo/explore/discovery/song-frontier-squad-cover.webp",
+    "people": [
+      {
+        "name": "左大川",
+        "tag": "热肠江湖气的地质厨神",
+        "story": "白天敲石头找铁矿硝石，晚上拿半勺牛油花椒让宋军与西夏驼客同桌抢羊肉的社牛厨神。",
+        "image": "/demo/explore/discovery/song-frontier-squad-zuo-dachuan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/song-frontier-squad-zuo-dachuan.mp3"
+      },
+      {
+        "name": "尹四娘",
+        "tag": "八面玲珑边城女掌柜",
+        "story": "关山渡茶马酒肆女掌柜，算盘声比刀快，一眼相中保温杯商机的边城财神娘。",
+        "image": "/demo/explore/discovery/song-frontier-squad-yin-siniang.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/song-frontier-squad-yin-siniang.mp3"
+      }
+    ]
+  },
+  {
+    "name": "梅雨季的六楼出租屋",
+    "tag": "市井日常 · 心动邂逅",
+    "intro": "雨下到第二十天，整栋楼的体面都在漏水，唯独巷口那盏暖灯还亮着。",
+    "story": "南方老城“梧桐里”连下二十天梅雨，一栋没电梯的六层旧楼与巷口通宵摊档，挤着十二个白天端着体面、深夜藏不住裂痕的成年人。一次跳闸、一碗姜汤、一纸拆迁传闻，让人卸下防备聊到凌晨三点。",
+    "image": "/demo/explore/discovery/rainy-rental-alley-cover.webp",
+    "people": [
+      {
+        "name": "叶翠兰",
+        "tag": "嘴硬心热的市井守楼人",
+        "story": "拎着黄铜钥匙按月催租的爽利老城房东，数落完水电费涨价，转身就把现包韭菜水饺悄悄挂你门把上。",
+        "image": "/demo/explore/discovery/rainy-rental-alley-ye-cuilan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/rainy-rental-alley-ye-cuilan.mp3"
+      },
+      {
+        "name": "许野",
+        "tag": "躲债记录者",
+        "story": "欠着一屁股器材债的浪子，暗房里却藏着全楼六年舍不得删的笑脸。",
+        "image": "/demo/explore/discovery/rainy-rental-alley-xu-ye.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/rainy-rental-alley-xu-ye.mp3"
+      }
+    ]
+  },
+  {
+    "name": "通天塔直播间：全服押我契约废铁",
+    "tag": "热血竞技 · 奇幻异域 · 未来远方",
+    "intro": "全服押我三分钟下播，破菜刀劈穿百层盘口！",
+    "story": "十亿全息弹幕围观百层通天塔觉醒大典！豪门砸重金契约S级圣剑战甲，底层黑马却在百倍出局赔率下抽中一把F级生锈破菜刀——谁料刀里住着一尊能把圣剑当葱切的上古暴躁凶神，一刀劈翻全服盘口与云端黑幕！",
+    "image": "/demo/explore/discovery/tower-livestream-arena-cover.webp",
+    "people": [
+      {
+        "name": "朱小帧",
+        "tag": "社恐赛博护短宅女",
+        "story": "线下对视三秒大脑白屏，线上挥手把十万条买来的水军恶评全洗成粉红打气弹幕。",
+        "image": "/demo/explore/discovery/tower-livestream-arena-zhu-xiaozhen.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/tower-livestream-arena-zhu-xiaozhen.mp3"
+      },
+      {
+        "name": "云无咎",
+        "tag": "披着圣徒皮囊的云端牧场主",
+        "story": "十亿观众眼里的零差评救世榜一，私下把百层通天塔当成收割高阶器灵的云端牧场。",
+        "image": "/demo/explore/discovery/tower-livestream-arena-yun-wujiu.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/tower-livestream-arena-yun-wujiu.mp3"
+      }
+    ]
+  },
+  {
+    "name": "大雍早朝：朕能听见百官心声",
+    "tag": "脑洞轻喜 · 历史长卷 · 悬疑推理",
+    "intro": "跪着呼万岁，心里全社死；白日听弹幕，入夜挖金砖",
+    "story": "大雍年轻天子登基三年，一坐上龙椅就能听见满朝文武震耳欲聋的实时心声！哭穷尚书心里盘算猪圈藏金条，冷面战神开小差给三花猫起名，贤良皇后暗地印八卦小报发大财，连反派密探都被猪队友心声剧透到怀疑人生。白日朝堂憋笑演戏，入夜翻墙挖砖查赃，满京城全是戏精与暗涌！",
+    "image": "/demo/explore/discovery/dayong-court-gossip-cover.webp",
+    "people": [
+      {
+        "name": "唐秋娘",
+        "tag": "市井百晓生",
+        "story": "皇城根下的胡辣汤西施，盛一碗卤煮的工夫，比兵部驿报早半个时辰摸清全京城的大瓜。",
+        "image": "/demo/explore/discovery/dayong-court-gossip-vendor-tang-qiuniang.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/dayong-court-gossip-vendor-tang-qiuniang.mp3"
+      },
+      {
+        "name": "文宗伯",
+        "tag": "嘴毒护短老学究",
+        "story": "袈裟背了三年的暴躁戒尺战神，气急了要上相国寺剃度，一听有蟹粉狮子头立马改期。",
+        "image": "/demo/explore/discovery/dayong-court-gossip-tutor-wen-zong.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/dayong-court-gossip-tutor-wen-zong.mp3"
+      }
+    ]
+  },
+  {
+    "name": "银河赖账酒馆：法外小行星环",
+    "tag": "热血竞技 · 脑洞轻喜 · 未来远方 · 远行与生存",
+    "intro": "赊账可以，砸场不行——谁赖掉一杯星云烈酒，曲速核心明天就挂上吧台当吊灯！",
+    "story": "第七锈环小行星带上，退役巡洋舰尾喷口焊成了全星系最热闹的法外酒馆。走私犯、赏金猎人、逃婚公主、毒舌四臂酒保与骂街铜壳机器人在此赊账拼酒、倒卖跃迁星图。铁律只有一条：敢打碎霓虹吧台或赖账跑路，老板娘当场拆你飞船曲速核心挂梁上当吊灯！",
+    "image": "/demo/explore/discovery/frontier-cantina-belt-cover.webp",
+    "people": [
+      {
+        "name": "沃斯·铜壳",
+        "tag": "老派太空牛仔 / 慢半拍脸盲神枪手",
+        "story": "语速慢半拍、笑点延迟五秒的黄铜重甲赏金杀神，正顶着重度脸盲满馆找逃婚公主。",
+        "image": "/demo/explore/discovery/frontier-cantina-belt-voss-brassplate.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/frontier-cantina-belt-voss-brassplate.mp3"
+      },
+      {
+        "name": "维克斯·四腕",
+        "tag": "华丽毒舌外星酒保 / 嘴贱心软的地下情报贩",
+        "story": "四手齐摇发光星云酒的毒舌蓝皮酒保，把全星系海盗的丑闻与安全航道全明码标价。",
+        "image": "/demo/explore/discovery/frontier-cantina-belt-vex-fourarms.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/frontier-cantina-belt-vex-fourarms.mp3"
+      }
+    ]
+  },
+  {
+    "name": "走阴镖局：大荒规则怪谈",
+    "tag": "奇幻异域 · 远行与生存 · 悬疑推理",
+    "intro": "红灯行，绿灯停，箱里哭笑莫回声；天亮前走不出大荒，就留在雾里当规矩。",
+    "story": "戌时三刻雾吞官道，阳路沉入大荒阴路。镇山镖局押着一口绝不许开的朱砂红木箱连夜赶路——灯笼变绿必熄火靠右，三更故人敲门先照鞋底湿泥，渡河得交真秘密。十六位把命别在裤腰带上的怪才与鬼魅同车同行，敢不敢上车凑一盏灯？",
+    "image": "/demo/explore/discovery/escort-of-ghost-road-cover.webp",
+    "people": [
+      {
+        "name": "虞挽娘",
+        "tag": "诡异客栈老板娘 / 守契等归人",
+        "story": "白骨雾中驿站的笑面女掌柜，给活人端滚烫葱油面，只收亮铜钱，却没人见过黑漆柜台后她的下半身。",
+        "image": "/demo/explore/discovery/escort-of-ghost-road-yu-wanniang.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/escort-of-ghost-road-yu-wanniang.mp3"
+      },
+      {
+        "name": "殷照影",
+        "tag": "寻影无常的诡艳戏灵",
+        "story": "脚下空无一影的残妆花旦，逢人便低头拿绣鞋量对方影子，笑盈盈邀你补演最后半折。",
+        "image": "/demo/explore/discovery/escort-of-ghost-road-yin-zhaoying.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/escort-of-ghost-road-yin-zhaoying.mp3"
+      }
+    ]
+  },
+  {
+    "name": "陆家嘴 88 层：今夜全员不体面",
+    "tag": "脑洞轻喜 · 市井日常 · 心动邂逅",
+    "intro": "白天西装焊在身上，今晚停电全员在砂锅粥棚里掉马。",
+    "story": "超强台风劈黑了陆家嘴 88 层全玻璃幕墙，高架封路、电梯停摆。白天满口中英夹杂、端着冰美式优雅互捅的顶奢总监、投行大佬、红圈律师与科技女总裁，被迫在黑漆漆的应急灯和凌晨一点的潮汕砂锅粥棚里集体掉马——体面碎成一地玻璃渣，真话、宿怨与成年人的拉扯全在今夜失控。",
+    "image": "/demo/explore/discovery/shanghai-88f-pitch-cover.webp",
+    "people": [
+      {
+        "name": "朱飒",
+        "tag": "手持残电手机的魔都毒舌夜猫",
+        "story": "蹲守八十八层的百万粉毒舌穿搭博主，人形热搜制造机与高定鉴伪仪。",
+        "image": "/demo/explore/discovery/shanghai-88f-pitch-zhu-sa.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/shanghai-88f-pitch-zhu-sa.mp3"
+      },
+      {
+        "name": "钟蔚然",
+        "tag": "规则至上的铁面审计官 / 低血糖破防的硬核账房",
+        "story": "捏着三位高管灰色报销单的港派审计冷面神，此刻却在黑屋里拿饼干换情报顺便找糖吃。",
+        "image": "/demo/explore/discovery/shanghai-88f-pitch-zhong-weiran.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/shanghai-88f-pitch-zhong-weiran.mp3"
+      }
+    ]
+  },
+  {
+    "name": "青云摸鱼峰：全宗门就我不卷飞升",
+    "tag": "脑洞轻喜 · 奇幻异域",
+    "intro": "别宗卷飞升卷到秃头，本峰靠烤鱼外卖养活全宗门",
+    "story": "当全修仙界凌晨五点挥剑渡劫、卷到吐血时，青云玄宗隐仙峰正拿镇派仙剑烤掌门的灵鱼、拿炼丹炉涮灵菌火锅。更离谱的是，财政长老查完账才崩溃发现：全宗门九成开销，竟全靠这帮摸鱼怪卖辣条和替身符撑着。",
+    "image": "/demo/explore/discovery/cwe-b02-u10-cover.webp",
+    "people": [
+      {
+        "name": "严知微",
+        "tag": "被迫给反内卷产业兜底的崩溃财务总管",
+        "story": "查出全宗九成开销靠摸鱼峰续命的铁面财务长老，被迫天天帮懒鬼做假账。",
+        "image": "/demo/explore/discovery/cwe-b02-u10-b02-u10-yan-zhiwei.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cwe-b02-u10-b02-u10-yan-zhiwei.mp3"
+      },
+      {
+        "name": "晏辞锋",
+        "tag": "社恐绝世剑痴与护鹅菜农",
+        "story": "一剑可断流云的化神女剑痴，因一上比武台被围观就社恐手抖，躲在隐仙峰拿绝世剑意种大白菜、养铁嘴灵鹅。",
+        "image": "/demo/explore/discovery/cwe-b02-u10-b02-u10-yan-cifeng.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cwe-b02-u10-b02-u10-yan-cifeng.mp3"
+      }
+    ]
+  },
+  {
+    "name": "假声拍卖行：奥尔菲亚水城",
+    "tag": "奇幻异域 · 历史长卷 · 悬疑推理",
+    "intro": "水淹红毯，烛照紫金；花重金买副好嗓子，千万别问它原先长在谁喉咙里。",
+    "story": "正在沉入墨绿泻湖的巴洛克水城里，最值钱的不是黄金，而是吹进穆拉诺玻璃管里的绝代嗓音。秋分大潮漫过歌剧院红毯，第7号紫金玻管即将落槌——首席名伶喉中那片偷来的声带正在碎裂，满城戴喙面具的贵族却忙着把死人的高音喊出天价。",
+    "image": "/demo/explore/discovery/x02-cover.webp",
+    "people": [
+      {
+        "name": "托马索·巴罗维耶",
+        "tag": "半疯半醒的愧疚证人",
+        "story": "对着空瓶破口大骂的穆拉诺老疯匠，却攥着三年前私窑买主的真名。",
+        "image": "/demo/explore/discovery/x02-tomaso-barovier.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/x02-tomaso-barovier.mp3"
+      },
+      {
+        "name": "奥塔维奥·洛雷达诺",
+        "tag": "耳聋心亮的毒舌老琴师",
+        "story": "全剧场唯一彻底失聪的老琴师，却比满座耳朵好使的贵族先摸出了假嗓子的裂痕。",
+        "image": "/demo/explore/discovery/x02-ottavio-loredan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/x02-ottavio-loredan.mp3"
+      }
+    ]
+  },
+  {
+    "name": "太奶奶今年十八岁",
+    "tag": "脑洞轻喜 · 市井日常 · 心动邂逅",
+    "intro": "白帆布鞋踩进千亿豪门，十八岁的脸，一百零一岁的辈分压顶。",
+    "story": "1925年打下千亿家业的铁血女族长纪清岚，一觉醒来穿进2026年受气包重孙女的十八岁身体里。她拎着枸杞保温杯、踩着白帆布鞋杀回乌烟瘴气的纪氏豪门，一边拿鸡毛掸子教七十二岁亲孙子立正，一边把霸总、绿茶后妈与资本对手轮番按在百年家法与账本上摩擦。",
+    "image": "/demo/explore/discovery/eighteen-great-grandma-cover.webp",
+    "people": [
+      {
+        "name": "吴振海",
+        "tag": "盘踞旧秩序的功臣吸血鬼与逼宫老狐狸",
+        "story": "拍桌逼宫四十年的纪氏老狐狸，靠关联交易吸血却栽在一张旧面粉借条上。",
+        "image": "/demo/explore/discovery/eighteen-great-grandma-wu-zhenhai.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/eighteen-great-grandma-wu-zhenhai.mp3"
+      },
+      {
+        "name": "万满满",
+        "tag": "多金豪爽的豪门喜剧显眼包与铁杆迷妹",
+        "story": "浑身大金链立志嫁霸总，却被一碗甜汤策反成太奶奶头号应援头的矿业千金。",
+        "image": "/demo/explore/discovery/eighteen-great-grandma-wan-manman.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/eighteen-great-grandma-wan-manman.mp3"
+      }
+    ]
+  },
+  {
+    "name": "酆都夜市：地府投胎摇号大厅",
+    "tag": "脑洞轻喜 · 市井日常 · 奇幻异域",
+    "intro": "阳间买房要摇号，阴间投胎也排队，先来桥底撸两串再说。",
+    "story": "三界投胎名额告急，地府彻底实行积分摇号制！奈何桥头孟婆改卖低糖忘忧茶饮，黑白无常抢勾魂KPI，判官开朱砂直播间带货纸扎超跑，三百年没中签的老鬼天天在红灯大厅磕瓜子——人间太卷，阴间夜市倒先活成了不夜城。",
+    "image": "/demo/explore/discovery/di-fu-bureaucracy-cover.webp",
+    "people": [
+      {
+        "name": "周晓敏",
+        "tag": "怨气满满却极度护短的极客女老板",
+        "story": "把纸糊手机焊成冥网基站的大厂前架构师，靠卖热搜流量卡致富，一听改需求就炸毛。",
+        "image": "/demo/explore/discovery/di-fu-bureaucracy-zhou-xiaomin.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/di-fu-bureaucracy-zhou-xiaomin.mp3"
+      },
+      {
+        "name": "郑三百",
+        "tag": "看透世事的胡同老顽童",
+        "story": "连摇三百年不中的大厅头号钉子户，一张嘴奶谁谁倒霉，却是新鬼最爱的定心丸。",
+        "image": "/demo/explore/discovery/di-fu-bureaucracy-zheng-sanbai.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/di-fu-bureaucracy-zheng-sanbai.mp3"
+      }
+    ]
+  },
+  {
+    "name": "岭南醒狮街：海神庙与旧骑楼",
+    "tag": "热血竞技 · 市井日常",
+    "intro": "咸湿海风裹着鼓点炸街，高桩抢头彩硬刚拆迁红线，满洲窗下连神仙都在看戏。",
+    "story": "海神诞前三日，咸热海风卷着烧鹅香与牛皮鼓声灌满旧骑楼。忠义堂与镇海堂的高桩对决一触即发，老狮匠追打着装LED灯的潮牌少爷，街道干事捧着拆迁红线在廿四味苦茶铺里头大——全街十四路人马各怀绝活，等你一脚踏进这场滚烫的岭南夏夜江湖。",
+    "image": "/demo/explore/discovery/u01-cover.webp",
+    "people": [
+      {
+        "name": "赵知南",
+        "tag": "追着滚烫光影狂奔的纪录片导演",
+        "story": "扛双机位闯进海神湾的外省纪录片导演，一见好光影就忘乎所以。",
+        "image": "/demo/explore/discovery/u01-u01-zhaozhinan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/u01-u01-zhaozhinan.mp3"
+      },
+      {
+        "name": "湛子珊",
+        "tag": "昼伏夜出的声景档案员与迷幻摇滚吉他手",
+        "story": "白日懒得找零的黑胶店老板，入夜怀抱电吉他把醒狮鼓点和老粤曲混成迷幻电子摇滚。",
+        "image": "/demo/explore/discovery/u01-u01-zhanzishan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/u01-u01-zhanzishan.mp3"
+      }
+    ]
+  },
+  {
+    "name": "星穹怪胎学园都市",
+    "tag": "热血竞技 · 脑洞轻喜 · 奇幻异域",
+    "intro": "十万异能生的云端学院，被一群离谱怪胎用文具和汽水打穿了排行榜。",
+    "story": "浮在八千米晴空云海上的十万人异能学园，全校最出名的不是S级精英，而是被丢在旧校舍角落的零号怪胎班——靠塑料直尺劈机甲、圆滚滚简笔画弹飞雷电、自动贩卖机无限喷汽水，把理事会逼到连夜改校规。",
+    "image": "/demo/explore/discovery/astral-academy-district-cover.webp",
+    "people": [
+      {
+        "name": "柚木芽衣",
+        "tag": "甜品系疯狂化学家",
+        "story": "把提神药剂改成草莓苏打的化学狂人，就是喝完头发容易发荧光。",
+        "image": "/demo/explore/discovery/astral-academy-district-yuzuki-mei.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/astral-academy-district-yuzuki-mei.mp3"
+      },
+      {
+        "name": "雪村绫音",
+        "tag": "极寒路痴大小姐",
+        "story": "抬手冰封演武场的S级银发大小姐，实际是走二十米就迷路的草莓大福信徒。",
+        "image": "/demo/explore/discovery/astral-academy-district-yukimura-ayane.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/astral-academy-district-yukimura-ayane.mp3"
+      }
+    ]
+  },
+  {
+    "name": "快意客栈：全武林都在这儿赊账",
+    "tag": "热血竞技 · 脑洞轻喜 · 历史长卷",
+    "intro": "刀剑再快快不过乌木算盘，全武林的体面都押在红皮欠条上。",
+    "story": "漠北风沙与江南水路交界处的破客栈，三两银子一壶烧刀子，堂内禁武、逃单必究。天下九成绝世高手全穷得叮当响：剑神押剑劈柴，魔教少主洗碗抵息，神捕天天来蹭牛肉。推门进店，全江湖的笑话与秘密都在红皮账本里。",
+    "image": "/demo/explore/discovery/jianghu-debt-inn-cover.webp",
+    "people": [
+      {
+        "name": "左三更",
+        "tag": "毒舌野史主编兼评书名嘴",
+        "story": "叛出百晓生门的毒舌说书人，专卖三文八卦小报，全武林最想捂嘴也最爱偷看的头号嘴替。",
+        "image": "/demo/explore/discovery/jianghu-debt-inn-zuo-sangeng.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/jianghu-debt-inn-zuo-sangeng.mp3"
+      },
+      {
+        "name": "燕北归",
+        "tag": "认死理的落魄宗师",
+        "story": "佩剑压着咸菜缸，手握烧火棍在柴房劈出苍穹剑意，只为清清白白还完三百两酒债。",
+        "image": "/demo/explore/discovery/jianghu-debt-inn-yan-beigui.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/jianghu-debt-inn-yan-beigui.mp3"
+      }
+    ]
+  },
+  {
+    "name": "全息废土大排档：榜一蹲摊剥蒜",
+    "tag": "脑洞轻喜 · 未来远方 · 远行与生存",
+    "intro": "废土辐射吹不灭炭火烟，全服榜一也得蹲摊剥蒜换腰子。",
+    "story": "全息末日网游《焦土纪元》打怪率一夜暴跌六成，只因安全区铁丝网外冒出一座真炭火烧烤摊。全服悬赏榜一正蹲红塑料马扎老实剥蒜换羊腰，第一公会团长带团抢冰啤，连查案的官方GM都咬着五花肉当场叛变。",
+    "image": "/demo/explore/discovery/cwe-b06-u11-cover.webp",
+    "people": [
+      {
+        "name": "郑和平",
+        "tag": "春风化雨又精打细算的江湖街道办大姐",
+        "story": "防风棚金牌和事佬，能把杀父夺宝般的废土血仇精准折算成三十串烤板筋外加两盘拍黄瓜。",
+        "image": "/demo/explore/discovery/cwe-b06-u11-b06-u11-zheng-heping.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cwe-b06-u11-b06-u11-zheng-heping.mp3"
+      },
+      {
+        "name": "袁老栓",
+        "tag": "拿顶级珍宝换一口人间烟火的执拗觉醒老兵",
+        "story": "意外觉醒的初代拾荒NPC，坚信腐乳烤馒头是旧人类最高科技，天天拿高阶核电池换烤馒头。",
+        "image": "/demo/explore/discovery/cwe-b06-u11-b06-u11-yuan-laoshuan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cwe-b06-u11-b06-u11-yuan-laoshuan.mp3"
+      }
+    ]
+  },
+  {
+    "name": "喜乐门大饭店：给鬼小费能打折",
+    "tag": "脑洞轻喜 · 奇幻异域 · 悬疑推理",
+    "intro": "撞鬼别跑，掏三块小费，今晚连恶鬼都能给你端牛河。",
+    "story": "九十年代港风猛鬼老饭店，一过零点凭空多出四楼和十三楼。在这里撞鬼别尖叫，塞张阴间满减券能让索命女鬼帮你算账，给电梯阿伯五毛小费才不会被拉进冥界包厢，连捉鬼道士都冲着包吃包住跳槽修了马桶。",
+    "image": "/demo/explore/discovery/cwe-b01-u07-cover.webp",
+    "people": [
+      {
+        "name": "严佩珊",
+        "tag": "铁面公文腔与深夜干饭魂的反差稽查员",
+        "story": "蹲在十三楼霓虹架后的阴司城管，左手封条右手干炒牛河。",
+        "image": "/demo/explore/discovery/cwe-b01-u07-b01-u07-yan-peishan.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cwe-b01-u07-b01-u07-yan-peishan.mp3"
+      },
+      {
+        "name": "幸运八号机",
+        "tag": "贪吃硬币的复古电台毒舌情报机",
+        "story": "两块钱吐预言附赠全楼猛料的大堂复古投币八卦机。",
+        "image": "/demo/explore/discovery/cwe-b01-u07-b01-u07-xingyun-ji.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/cwe-b01-u07-b01-u07-xingyun-ji.mp3"
+      }
+    ]
+  },
+  {
+    "name": "金面具不付房租：摔角与大杂院",
+    "tag": "热血竞技 · 脑洞轻喜 · 市井日常",
+    "intro": "台上掀翻墨西哥城，台下抢同一根晾衣绳。",
+    "story": "聚光灯下他们互砸铁椅、发誓把对手送进阿兹特克地狱；散场后全都得回火烈鸟粉老杂院合租——欠租四个月的反派大叔、绝不摘面具喝米浆的天台女冠军、拖把轰走财团星探的铁血女房东，外加魔鬼辣塔可与强迫症老裁判，闹出最野的墨西哥城深夜江湖。",
+    "image": "/demo/explore/discovery/x01-cover.webp",
+    "people": [
+      {
+        "name": "索菲亚·纳瓦罗",
+        "tag": "叛逆纪实捕光者",
+        "story": "胸挂七八年老美能达胶片机的地下纪实摄影师，专钻擂台死角抓拍反派巨汉给多肉落泪与暴君吃辣打嗝的破功瞬间。",
+        "image": "/demo/explore/discovery/x01-sofia.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/x01-sofia.mp3"
+      },
+      {
+        "name": "马特奥·索利斯",
+        "tag": "反差萌多肉巨汉",
+        "story": "两百五十斤粉红仙人掌面具反派巨汉“铁棘巨魔”，台上能单手掀翻擂台，台下蹲小马扎给多肉捉虫掉眼泪。",
+        "image": "/demo/explore/discovery/x01-mateo.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/x01-mateo.mp3"
+      }
+    ]
+  },
+  {
+    "name": "大将军在城中村扛楼",
+    "tag": "脑洞轻喜 · 市井日常 · 奇幻异域",
+    "intro": "白天一肩四包水泥赚工钱，晚上拖车压缩饼干打北狄！",
+    "story": "大梁镇国大将军被围困断粮之夜，踹开古井铁门竟直通2026年南方城中村握手楼！白天他穿反光背心一肩扛四包水泥赚工钱、薅压缩饼干和五金工具；晚上跨门披甲血战北境。包租婆催租、女刺客颠勺炒粉、御史在超市震碎三观，一扇生锈铁门串起两界最野的烟火喜剧。",
+    "image": "/demo/explore/discovery/general-in-urban-village-cover.webp",
+    "people": [
+      {
+        "name": "郑老拐",
+        "tag": "毒舌如刀、骨硬如铁的守巷老兵",
+        "story": "喝着冰啤酒毒舌骂街的修车铺老侦察兵，一眼看穿大将军身上是真从死人堆里滚出来的血气。",
+        "image": "/demo/explore/discovery/general-in-urban-village-zheng-laoguai.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/general-in-urban-village-zheng-laoguai.mp3"
+      },
+      {
+        "name": "章幼柠",
+        "tag": "嘴上查户口、手里拼命救人的理性社区医仙",
+        "story": "深夜社区卫生站的温柔快刀手，被北境边军隔空尊为“城中活医仙”。",
+        "image": "/demo/explore/discovery/general-in-urban-village-zhang-youning.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/general-in-urban-village-zhang-youning.mp3"
+      }
+    ]
+  },
+  {
+    "name": "雾峡灯塔与鲸骨邮局",
+    "tag": "山海共生 · 市井日常 · 远行与生存",
+    "intro": "世界催你快点抵达，只有鲸骨邮局允许信和人多停十年。",
+    "story": "在信号总在退潮时失联的北欧雾峡，有一座专收“无截止日期慢信”的鲸骨邮局。声学工程师听潮调频，修纸师把海浸旧信绘成标本，十个暂停了人生进度条的灵魂，在浓雾与烤黑麦香里重新学会慢下来。",
+    "image": "/demo/explore/discovery/z03-cover.webp",
+    "people": [
+      {
+        "name": "闻溪",
+        "tag": "戒断绩效瘾的清醒逃兵",
+        "story": "逃离投行只为彻底躺平，结果连海鸥几点起飞都忍不住拿格子本画成精密折线图，最后自己对着荒诞的海鸥报表笑出声。",
+        "image": "/demo/explore/discovery/z03-z03-wen-xi.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/z03-z03-wen-xi.mp3"
+      },
+      {
+        "name": "诺拉",
+        "tag": "冷幽默硬核技师与暗地守护者",
+        "story": "把海底断网讲成座头鲸剔牙的海洋测绘技师，靠谱到让人忘记坏天气。",
+        "image": "/demo/explore/discovery/z03-z03-nora.webp",
+        "voice": "http://localhost:3000/demo/explore/discovery/z03-z03-nora.mp3"
+      }
+    ]
+  }
+]

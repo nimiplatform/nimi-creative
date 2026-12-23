@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2022"
+    ],
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "strict": true,
+    "noEmit": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@nimiplatform/storefront-ui": [
+        "./packages/storefront-ui/src/index.ts"
+      ],
+      "@nimiplatform/storefront-ui/core": [
+        "./packages/storefront-ui/src/core.ts"
+      ],
+      "@nimiplatform/home-shell-ui": [
+        "./packages/home-shell-ui/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "apps/web/src",
+    "packages/*/src",
+    "preview",
+    "vite.config.ts",
+    "editorial",
+    "editions.config.ts"
+  ]
+}

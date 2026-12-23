@@ -1,0 +1,71 @@
+/* Only requested by browsers with JavaScript turned off. */
+.script-note {
+  font-size: 15px;
+  padding: 24px 0;
+  line-height: 1.75;
+}
+.script-note a {
+  text-decoration: underline;
+}
+.front .script-note {
+  padding-top: calc(var(--nav) + 10px);
+}
+button,
+.dial,
+.play-start .toys,
+.workshop,
+.chat-box,
+.filters,
+.layout-switch,
+.lab-band,
+[data-exhibit],
+.permit-board,
+.world-reel .scrub,
+.world-reel .reel-cast,
+.relay-track,
+.model-check,
+.read-actions button,
+.task-picker,
+.lab[data-check],
+.install-desk,
+.sighting input,
+.sighting output,
+.listen input,
+.draft,
+.lab.memory,
+.product-preview .touchpoint,
+.stage-info,
+.tray,
+[data-installer],
+.compare-bar,
+.desk-choice,
+.reels {
+  display: none !important;
+}
+.gallery [data-zoom] {
+  display: block !important;
+  pointer-events: none;
+}
+.gallery button[data-zoom] i {
+  display: none;
+}
+.ambient .art {
+  visibility: visible;
+}
+#expired {
+  display: block !important;
+}
+#expired a {
+  display: inline-flex !important;
+}
+.listen {
+  display: block;
+  border: 0;
+  background: transparent;
+}
+#field .sighting {
+  display: none;
+}
+#field .reed-bed {
+  grid-column: 1/-1;
+}

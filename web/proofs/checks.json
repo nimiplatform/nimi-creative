@@ -1,0 +1,4062 @@
+{
+  "edition": "Nimi Web and Docs · Continuity · Home 0.4.0 Beta",
+  "recorded": "2026-12-23T06:27:59.679Z",
+  "scope": "Public information, local experiences and isolated browser tasks. No private identity, installation, production connection or model invocation.",
+  "counts": {
+    "worlds": 44,
+    "people": 88,
+    "voices": 77,
+    "capabilities": 29,
+    "apps": 33,
+    "web": 29,
+    "guests": 12
+  },
+  "baseline": {
+    "home": "0.4.0",
+    "channel": "beta",
+    "sourceRevision": "f13a550cffad21ba5a9407235f474bec1ebc8229",
+    "engineering": "2242da90f42b43292dbc4f820b346c86105bcc00",
+    "asOf": "2026-12-23T04:38:42.437Z",
+    "catalog": "cd90998c3879b2f6101d48621a3714502bcc71e14b7a03a1256a8395e03679b9",
+    "tools": {
+      "app-tools": "0.18.1",
+      "sdk": "0.27.1",
+      "app-shell": "0.28.0",
+      "kit": "0.27.0",
+      "sdk-adapter-vercel-ai": "0.11.0",
+      "nimi-coding": "0.7.1",
+      "peer": "^0.27.0",
+      "home": "0.4.0"
+    },
+    "inputs": {
+      "app-index.json": "d04ff2028a13c537a31068735fd21abac6a969b2130b0d968210d5a0961bf5db",
+      "apps.json": "d1e024d519080a5568a1b901e1c1e5dc5f51fd0a9275da895375f77f61e1b676",
+      "docs.json": "6aa3ea8d39d3640dfe412070a02710919896bf767c94e4d49b0aba5baf3e000f",
+      "home.json": "9aaf0609d7970281997c70b7a778cc367f50c224057fc29827e271ef7c5b2e5e",
+      "media.json": "5adb75ebd458fb68c4bb2fb82f42d32917d521507b4b57d0385d9fea57de7682",
+      "models.json": "cb5e4f2300f39e088f4ae399efb04bab392cf2b36e6384666550d13c8e934182",
+      "navigation.json": "801031d3f41751313e52dba70bb514c42c9898c78bf6a4d3ebc327aff2a595e2",
+      "other-projects.json": "e727b96b0a9601e4d76ce888da5f89f10ab6aa58ef6b3540202abbef838f5db6",
+      "router.json": "43277e537fa7b4e00651db299544f1cc1333381318b209f6ef77a8c226c50e75",
+      "toolchain.json": "2cf747f158d0d9c4d4796e78e359ee28133300e3d5b6ffbc536fe1b674ac8e3c",
+      "website.json": "a72ee85a5e64c9720e513f5cbdb1a3d82caea980fef09e632510bdc5337f6204"
+    },
+    "engineeringCatalog": "8dbb8e0ccddbb9d9f13995cfb83ea15ae6ce0afe16955fefbef9016c078ee662",
+    "webChecked": "2026-12-23T06:25:24.640Z"
+  },
+  "sources": {
+    "https://bolt-diy.nimi.xyz/": "200",
+    "https://chatbox.nimi.xyz/": "200",
+    "https://data-formulator.nimi.xyz/": "200",
+    "https://deeptutor.nimi.xyz/": "200",
+    "https://deer-flow.nimi.xyz/": "200",
+    "https://discord.gg/BQwHJvPn": "200",
+    "https://docs.chatboxai.app/en/": "200",
+    "https://github.com/ChatGPTNextWeb/NextChat": "200",
+    "https://github.com/DayuanJiang/next-ai-draw-io": "200",
+    "https://github.com/HBAI-Ltd/Toonflow-app": "200",
+    "https://github.com/HKUDS/DeepTutor": "200",
+    "https://github.com/OpenCut-app/OpenCut": "200",
+    "https://github.com/OpenMontageInc/OpenMontage": "200",
+    "https://github.com/OpenWhispr/openwhispr": "200",
+    "https://github.com/SillyTavern/SillyTavern": "200",
+    "https://github.com/Zackriya-Solutions/meetily": "200",
+    "https://github.com/abi/screenshot-to-code": "200",
+    "https://github.com/abi/screenshot-to-code/blob/main/LICENSE": "200",
+    "https://github.com/anhao/ai-pose-gallery-zh": "200",
+    "https://github.com/anhao/ai-pose-gallery-zh#license": "200",
+    "https://github.com/browser-use/jev-ultrafast": "200",
+    "https://github.com/bytedance/deer-flow": "200",
+    "https://github.com/chatboxai/chatbox": "200",
+    "https://github.com/clusterzx/paperless-ai": "200",
+    "https://github.com/clusterzx/paperless-ai/tree/main/docs/guide": "200",
+    "https://github.com/codexu/note-gen": "200",
+    "https://github.com/debpalash/VoiceStudio": "200",
+    "https://github.com/harry0703/MoneyPrinterTurbo": "200",
+    "https://github.com/lfnovo/open-notebook": "200",
+    "https://github.com/linshenkx/prompt-optimizer": "200",
+    "https://github.com/microsoft/data-formulator": "200",
+    "https://github.com/nimiplatform": "200",
+    "https://github.com/nimiplatform/DeepTutor": "200",
+    "https://github.com/nimiplatform/DeepTutor/issues": "200",
+    "https://github.com/nimiplatform/MoneyPrinterTurbo": "200",
+    "https://github.com/nimiplatform/MoneyPrinterTurbo/issues": "200",
+    "https://github.com/nimiplatform/NextChat": "200",
+    "https://github.com/nimiplatform/NextChat/issues": "200",
+    "https://github.com/nimiplatform/OpenCut": "200",
+    "https://github.com/nimiplatform/OpenCut/issues": "200",
+    "https://github.com/nimiplatform/OpenMontage": "200",
+    "https://github.com/nimiplatform/OpenMontage/issues": "200",
+    "https://github.com/nimiplatform/PDFMathTranslate/blob/nimi/src-electron/document-provider.ts": "200",
+    "https://github.com/nimiplatform/SillyTavern": "200",
+    "https://github.com/nimiplatform/SillyTavern/issues": "200",
+    "https://github.com/nimiplatform/Toonflow-app": "200",
+    "https://github.com/nimiplatform/Toonflow-app/issues": "200",
+    "https://github.com/nimiplatform/VoiceStudio": "200",
+    "https://github.com/nimiplatform/VoiceStudio/issues": "200",
+    "https://github.com/nimiplatform/ai-pose-gallery-zh": "200",
+    "https://github.com/nimiplatform/ai-pose-gallery-zh/issues": "200",
+    "https://github.com/nimiplatform/bolt.diy": "200",
+    "https://github.com/nimiplatform/chatbox": "200",
+    "https://github.com/nimiplatform/data-formulator": "200",
+    "https://github.com/nimiplatform/data-formulator/issues": "200",
+    "https://github.com/nimiplatform/deer-flow": "200",
+    "https://github.com/nimiplatform/deer-flow/issues": "200",
+    "https://github.com/nimiplatform/jev-search": "200",
+    "https://github.com/nimiplatform/jev-search/issues": "200",
+    "https://github.com/nimiplatform/jev-ultrafast": "200",
+    "https://github.com/nimiplatform/jev-ultrafast/issues": "200",
+    "https://github.com/nimiplatform/langcore-live2d-studio": "200",
+    "https://github.com/nimiplatform/meetily": "200",
+    "https://github.com/nimiplatform/meetily/issues": "200",
+    "https://github.com/nimiplatform/next-ai-draw-io": "200",
+    "https://github.com/nimiplatform/next-ai-draw-io/issues": "200",
+    "https://github.com/nimiplatform/nimi": "200",
+    "https://github.com/nimiplatform/nimi-app-registry/pull/101": "200",
+    "https://github.com/nimiplatform/nimi-app-registry/pull/103": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/cognition/memory.authority.yaml": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/platform/app-ecosystem.authority.yaml": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/platform/core-protocol.authority.yaml": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/runtime/agent-participation.authority.yaml": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/runtime/integration.authority.yaml": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/README.md": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/README.zh-CN.md": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/app-tools/skills/nimi-app-lifecycle/SKILL.md": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/app-tools/skills/nimi-app-lifecycle/references/acceptance-web.md": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/app-tools/skills/nimi-app-lifecycle/references/adapt.md": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/app-tools/skills/nimi-app-lifecycle/references/audit.md": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/app-tools/skills/nimi-app-lifecycle/references/create.md": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/app-tools/skills/nimi-app-lifecycle/references/release.md": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/apps/harness/src-electron/integration-tools.ts": "200",
+    "https://github.com/nimiplatform/nimi/blob/main/apps/harness/src-electron/session-provider.ts": "200",
+    "https://github.com/nimiplatform/nimi/issues": "200",
+    "https://github.com/nimiplatform/nimi/releases": "200",
+    "https://github.com/nimiplatform/nimi/releases/download/nimi%2Fv0.4.0/Nimi-0.4.0-macos-arm64.pkg": "200",
+    "https://github.com/nimiplatform/nimi/releases/download/nimi%2Fv0.4.0/Nimi-0.4.0-windows-amd64.exe": "200",
+    "https://github.com/nimiplatform/nimi/releases/tag/nimi%2Fv0.4.0": "200",
+    "https://github.com/nimiplatform/nimi/security/advisories/new": "200",
+    "https://github.com/nimiplatform/nimi/tree/2242da90f42b43292dbc4f820b346c86105bcc00/apps/harness/": "200",
+    "https://github.com/nimiplatform/nimi/tree/main/.nimi/spec": "200",
+    "https://github.com/nimiplatform/nimi/tree/main/app-tools": "200",
+    "https://github.com/nimiplatform/nimi/tree/main/apps/harness": "200",
+    "https://github.com/nimiplatform/nimi/tree/main/examples/remote-runtime-web": "200",
+    "https://github.com/nimiplatform/nimi/tree/main/kit": "200",
+    "https://github.com/nimiplatform/nimi/tree/main/packages/app-shell": "200",
+    "https://github.com/nimiplatform/nimi/tree/main/sdks/typescript": "200",
+    "https://github.com/nimiplatform/nimi/tree/main/sdks/typescript/adapters/vercel-ai": "200",
+    "https://github.com/nimiplatform/nimiapp-inscape": "200",
+    "https://github.com/nimiplatform/nimiapp-inscape/issues": "200",
+    "https://github.com/nimiplatform/nimiapp-odd-bureau": "200",
+    "https://github.com/nimiplatform/nimiapp-odd-bureau/issues": "200",
+    "https://github.com/nimiplatform/nimiapp-overtone": "200",
+    "https://github.com/nimiplatform/nimiapp-overtone/issues": "200",
+    "https://github.com/nimiplatform/nimiapp-parentos": "200",
+    "https://github.com/nimiplatform/nimiapp-parentos/issues": "200",
+    "https://github.com/nimiplatform/nimiapp-realm-persona-studio": "200",
+    "https://github.com/nimiplatform/nimiapp-realm-persona-studio/issues": "200",
+    "https://github.com/nimiplatform/nimiapp-realm-world-studio": "200",
+    "https://github.com/nimiplatform/nimiapp-realm-world-studio/issues": "200",
+    "https://github.com/nimiplatform/nimiapp-shijing": "200",
+    "https://github.com/nimiplatform/nimiapp-shijing/issues": "200",
+    "https://github.com/nimiplatform/nimiapp-storybook": "200",
+    "https://github.com/nimiplatform/nimiapp-storybook/issues": "200",
+    "https://github.com/nimiplatform/nimiapp-zhiyu": "200",
+    "https://github.com/nimiplatform/note-gen": "200",
+    "https://github.com/nimiplatform/note-gen/issues": "200",
+    "https://github.com/nimiplatform/open-notebook": "200",
+    "https://github.com/nimiplatform/open-notebook/issues": "200",
+    "https://github.com/nimiplatform/open-pencil": "200",
+    "https://github.com/nimiplatform/open-pencil/issues": "200",
+    "https://github.com/nimiplatform/openwhispr": "200",
+    "https://github.com/nimiplatform/openwhispr/issues": "200",
+    "https://github.com/nimiplatform/paperless-ai": "200",
+    "https://github.com/nimiplatform/paperless-ai/issues": "200",
+    "https://github.com/nimiplatform/presenton": "200",
+    "https://github.com/nimiplatform/presenton/issues": "200",
+    "https://github.com/nimiplatform/presenton/releases/tag/v0.9.11-beta.10": "200",
+    "https://github.com/nimiplatform/presenton/releases/tag/v0.9.11-beta.9": "200",
+    "https://github.com/nimiplatform/prompt-optimizer": "200",
+    "https://github.com/nimiplatform/prompt-optimizer/issues": "200",
+    "https://github.com/nimiplatform/prompt-optimizer/tree/nimi": "200",
+    "https://github.com/nimiplatform/readest/blob/nimi/apps/readest-app/src/services/nimi/library-integration.ts": "200",
+    "https://github.com/nimiplatform/readest/blob/nimi/apps/readest-app/src/services/nimi/library-provider.ts": "200",
+    "https://github.com/nimiplatform/screenshot-to-code": "200",
+    "https://github.com/nimiplatform/screenshot-to-code/issues": "200",
+    "https://github.com/open-pencil/open-pencil": "200",
+    "https://github.com/presenton/presenton": "200",
+    "https://github.com/snowzane": "200",
+    "https://github.com/stackblitz-labs/bolt.diy": "200",
+    "https://github.com/superagents-lab/jev-search": "200",
+    "https://inscape.nimi.xyz/": "200",
+    "https://io-github-nimiplatform-ai-pose-gallery-zh.nimi.xyz/": "200",
+    "https://jev-search.nimi.xyz/": "200",
+    "https://jev-ultrafast.nimi.xyz/": "200",
+    "https://moneyprinterturbo.nimi.xyz/": "200",
+    "https://next-ai-draw-io.nimi.xyz/": "200",
+    "https://nextchat.nimi.xyz/": "200",
+    "https://note-gen.nimi.xyz/": "200",
+    "https://odd-bureau.nimi.xyz/": "200",
+    "https://open-notebook.nimi.xyz/": "200",
+    "https://open-pencil.nimi.xyz/": "200",
+    "https://opencut.nimi.xyz/": "200",
+    "https://openmontage.nimi.xyz/": "200",
+    "https://overtone.nimi.xyz/": "200",
+    "https://paperless-ai.nimi.xyz/": "200",
+    "https://parentos.nimi.xyz/": "200",
+    "https://presenton.nimi.xyz/": "200",
+    "https://prompt-optimizer.nimi.xyz/": "200",
+    "https://realm-persona-studio.nimi.xyz/": "200",
+    "https://realm-world-studio.nimi.xyz/": "200",
+    "https://s1.dev/": "200",
+    "https://screenshot-to-code.nimi.xyz/": "200",
+    "https://shijing.nimi.xyz/": "200",
+    "https://sillytavern.nimi.xyz/": "200",
+    "https://storybook.nimi.xyz/": "200"
+  },
+  "continuity-all": {
+    "passed": [
+      [
+        "chromium-desktop",
+        "interruption and replacement"
+      ],
+      [
+        "chromium-desktop",
+        "two saves in a fresh offline profile"
+      ],
+      [
+        "chromium-desktop",
+        "recover, preserve current work, confirm import and clear"
+      ],
+      [
+        "chromium-desktop",
+        "leave and self-assess"
+      ],
+      [
+        "chromium-desktop",
+        "independent app and exit brief"
+      ],
+      [
+        "chromium-desktop",
+        "storage unavailable"
+      ],
+      [
+        "chromium-touch",
+        "interruption and replacement"
+      ],
+      [
+        "chromium-touch",
+        "two saves in a fresh offline profile"
+      ],
+      [
+        "chromium-touch",
+        "recover, preserve current work, confirm import and clear"
+      ],
+      [
+        "chromium-touch",
+        "leave and self-assess"
+      ],
+      [
+        "chromium-touch",
+        "independent app and exit brief"
+      ],
+      [
+        "webkit-desktop",
+        "interruption and replacement"
+      ],
+      [
+        "webkit-desktop",
+        "two saves in a fresh offline profile"
+      ],
+      [
+        "webkit-desktop",
+        "recover, preserve current work, confirm import and clear"
+      ],
+      [
+        "webkit-desktop",
+        "leave and self-assess"
+      ],
+      [
+        "webkit-desktop",
+        "independent app and exit brief"
+      ],
+      [
+        "webkit-touch",
+        "interruption and replacement"
+      ],
+      [
+        "webkit-touch",
+        "two saves in a fresh offline profile"
+      ],
+      [
+        "webkit-touch",
+        "recover, preserve current work, confirm import and clear"
+      ],
+      [
+        "webkit-touch",
+        "leave and self-assess"
+      ],
+      [
+        "webkit-touch",
+        "independent app and exit brief"
+      ],
+      [
+        "firefox-desktop",
+        "interruption and replacement"
+      ],
+      [
+        "firefox-desktop",
+        "two saves in a fresh offline profile"
+      ],
+      [
+        "firefox-desktop",
+        "recover, preserve current work, confirm import and clear"
+      ],
+      [
+        "firefox-desktop",
+        "leave and self-assess"
+      ],
+      [
+        "firefox-desktop",
+        "independent app and exit brief"
+      ]
+    ],
+    "fail": []
+  },
+  "live": {
+    "version": "0.4.0",
+    "catalog": "cd90998c3879b2f6101d48621a3714502bcc71e14b7a03a1256a8395e03679b9",
+    "checked": "2026-12-23T06:27:27.608Z",
+    "feeds": [
+      "macos-arm64",
+      "windows-amd64"
+    ],
+    "details": 33,
+    "issues": []
+  },
+  "inspect": {
+    "pages": 450,
+    "links": 1630,
+    "resources": 876,
+    "external": 356,
+    "errors": []
+  },
+  "contract": {
+    "pages": 450,
+    "indexed": 448,
+    "redirects": 1350,
+    "searches": {
+      "zh": 323,
+      "en": 323
+    }
+  },
+  "docs-audit": {
+    "pages": 144,
+    "internal": 1433,
+    "webToDocs": 62,
+    "docsToWeb": 42,
+    "axeCases": 36,
+    "errors": [],
+    "axeIssues": []
+  },
+  "pair-all": {
+    "passed": [
+      [
+        "chromium-desktop",
+        "app → installer → downloaded task → book → translated product"
+      ],
+      [
+        "chromium-desktop",
+        "guest access and named workspace"
+      ],
+      [
+        "chromium-desktop",
+        "model choice and account boundaries"
+      ],
+      [
+        "chromium-desktop",
+        "find help in Chinese"
+      ],
+      [
+        "chromium-desktop",
+        "read-only assessment, agent entry and fallback"
+      ],
+      [
+        "chromium-desktop",
+        "upgrade and version checks"
+      ],
+      [
+        "chromium-touch",
+        "app → installer → downloaded task → book → translated product"
+      ],
+      [
+        "chromium-touch",
+        "guest access and named workspace"
+      ],
+      [
+        "chromium-touch",
+        "model choice and account boundaries"
+      ],
+      [
+        "chromium-touch",
+        "find help in Chinese"
+      ],
+      [
+        "chromium-touch",
+        "read-only assessment, agent entry and fallback"
+      ],
+      [
+        "chromium-touch",
+        "upgrade and version checks"
+      ],
+      [
+        "webkit-desktop",
+        "app → installer → downloaded task → book → translated product"
+      ],
+      [
+        "webkit-desktop",
+        "guest access and named workspace"
+      ],
+      [
+        "webkit-desktop",
+        "model choice and account boundaries"
+      ],
+      [
+        "webkit-desktop",
+        "find help in Chinese"
+      ],
+      [
+        "webkit-desktop",
+        "read-only assessment, agent entry and fallback"
+      ],
+      [
+        "webkit-desktop",
+        "upgrade and version checks"
+      ],
+      [
+        "webkit-touch",
+        "app → installer → downloaded task → book → translated product"
+      ],
+      [
+        "webkit-touch",
+        "guest access and named workspace"
+      ],
+      [
+        "webkit-touch",
+        "model choice and account boundaries"
+      ],
+      [
+        "webkit-touch",
+        "find help in Chinese"
+      ],
+      [
+        "webkit-touch",
+        "read-only assessment, agent entry and fallback"
+      ],
+      [
+        "webkit-touch",
+        "upgrade and version checks"
+      ],
+      [
+        "firefox-desktop",
+        "app → installer → downloaded task → book → translated product"
+      ],
+      [
+        "firefox-desktop",
+        "guest access and named workspace"
+      ],
+      [
+        "firefox-desktop",
+        "model choice and account boundaries"
+      ],
+      [
+        "firefox-desktop",
+        "find help in Chinese"
+      ],
+      [
+        "firefox-desktop",
+        "read-only assessment, agent entry and fallback"
+      ],
+      [
+        "firefox-desktop",
+        "upgrade and version checks"
+      ]
+    ],
+    "failures": []
+  },
+  "migration-chromium,webkit,firefox": {
+    "log": [
+      {
+        "env": "chromium-desktop",
+        "task": "host contract"
+      },
+      {
+        "from": "/",
+        "to": "/zh/"
+      },
+      {
+        "from": "/?locale=zh",
+        "to": "/zh/"
+      },
+      {
+        "from": "/index.html?lang=en",
+        "to": "/en/"
+      },
+      {
+        "from": "/index.html?lang=zh",
+        "to": "/zh/"
+      },
+      {
+        "from": "/home?lang=zh#worlds",
+        "to": "/zh/worlds/"
+      },
+      {
+        "from": "/home.html?lang=en#local-agent",
+        "to": "/en/home/#everyday"
+      },
+      {
+        "from": "/apps?lang=zh#apps-catalog",
+        "to": "/zh/apps/#browse"
+      },
+      {
+        "from": "/apps.html?lang=zh",
+        "to": "/zh/apps/"
+      },
+      {
+        "from": "/apps?lang=zh&carrier=hosted-web&os=macos&sort=updated",
+        "to": "/zh/apps/?os=macos&sort=updated&platform=web",
+        "count": 23
+      },
+      {
+        "from": "/apps?lang=zh&origin=open-source-adapted",
+        "to": "/zh/apps/?origin=adapted",
+        "count": 25
+      },
+      {
+        "from": "/apps?lang=en&tag=notes",
+        "to": "/en/apps/?tag=notes",
+        "count": 6
+      },
+      {
+        "from": "/apps/open-notebook?lang=zh&from=open-notebook",
+        "to": "/zh/apps/open-notebook/?from=open-notebook"
+      },
+      {
+        "from": "/apps/zhiyu?lang=zh",
+        "to": "/zh/examples/zhiyu/"
+      },
+      {
+        "from": "/apps/vane?lang=en",
+        "to": "/en/examples/vane/"
+      },
+      {
+        "from": "/apps/polyagent?lang=zh",
+        "to": "/zh/examples/polyagent/"
+      },
+      {
+        "from": "/apps/videolingo?lang=zh",
+        "to": "/zh/examples/videolingo/"
+      },
+      {
+        "from": "/platform?lang=zh#capabilities",
+        "to": "/zh/platform/#lab"
+      },
+      {
+        "from": "/platform?lang=en#integrations",
+        "to": "/en/platform/#permission"
+      },
+      {
+        "from": "/platform.html?lang=zh#domains",
+        "to": "/zh/home/#companion"
+      },
+      {
+        "from": "/developers?lang=zh#start-with-ai",
+        "to": "/zh/developers/#adapt"
+      },
+      {
+        "from": "/developers.html?lang=en#architecture",
+        "to": "/en/developers/#readers"
+      },
+      {
+        "from": "/download?lang=zh#download-windows",
+        "to": "/zh/download/#windows"
+      },
+      {
+        "from": "/download.html?lang=en",
+        "to": "/en/download/"
+      },
+      {
+        "from": "/terms.html?lang=en",
+        "to": "/en/terms/"
+      },
+      {
+        "from": "/privacy.html?lang=zh",
+        "to": "/zh/privacy/"
+      },
+      {
+        "from": "/terms?lang=zh",
+        "to": "/zh/terms/"
+      },
+      {
+        "from": "/privacy?lang=en",
+        "to": "/en/privacy/"
+      },
+      {
+        "from": "/code-signing.html?lang=zh#verification",
+        "to": "/zh/code-signing/#verification"
+      },
+      {
+        "from": "/code-signing?lang=zh#verification",
+        "to": "/zh/code-signing/#verification"
+      },
+      {
+        "from": "/blueyard",
+        "status": 410
+      },
+      {
+        "from": "/blueyard.html",
+        "status": 410
+      },
+      {
+        "from": "/?lang=zh#hero-demo",
+        "to": "/zh/?try=home"
+      },
+      {
+        "from": "/?lang=en#ownership-memory",
+        "to": "/en/home/#companion"
+      },
+      {
+        "from": "/apps?lang=zh&q=Open+Notebook",
+        "to": "/zh/apps/?q=Open+Notebook",
+        "count": 1
+      },
+      {
+        "from": "/#ownership-models",
+        "to": "/zh/home/?try=home&surface=runtime&focus=text.generate#desktop"
+      },
+      {
+        "from": "/#ownership-continuity",
+        "to": "/zh/platform/#permission"
+      },
+      {
+        "from": "/home#realm-origin",
+        "to": "/zh/home/#companion"
+      },
+      {
+        "from": "/apps#create-your-own",
+        "to": "/zh/developers/?tab=task1#adapt"
+      },
+      {
+        "from": "/developers#scene-orbit",
+        "to": "/zh/developers/#relay"
+      },
+      {
+        "from": "/developers#surfaces",
+        "to": "/zh/developers/#tools"
+      },
+      {
+        "from": "/developers#proof",
+        "to": "/zh/developers/#proof"
+      },
+      {
+        "from": "/platform#topology",
+        "to": "/zh/platform/#continuity"
+      },
+      {
+        "from": "/platform#trust",
+        "to": "/zh/trust/"
+      },
+      {
+        "from": "/download#download-macos",
+        "to": "/zh/download/#mac"
+      },
+      {
+        "from": "/download#download-linux",
+        "to": "/zh/download/#check"
+      },
+      {
+        "from": "/platform.html?locale=en-US#mind-tab-projection",
+        "to": "/en/examples/avatar/"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "section search"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "catalog context and return"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "explicit return and private intent"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "Home access from product"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "two independent grants"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "model choices and sample configuration"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "two readers"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "cancel an in-flight summary"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "example code and relay"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "public weather and private choices"
+      },
+      {
+        "env": "chromium-desktop",
+        "task": "world address, keyboard and swipe"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "section search"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "catalog context and return"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "explicit return and private intent"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "Home access from product"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "two independent grants"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "model choices and sample configuration"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "two readers"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "example code and relay"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "public weather and private choices"
+      },
+      {
+        "env": "chromium-phone",
+        "task": "world address, keyboard and swipe"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "section search"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "catalog context and return"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "explicit return and private intent"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "Home access from product"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "two independent grants"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "model choices and sample configuration"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "two readers"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "example code and relay"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "public weather and private choices"
+      },
+      {
+        "env": "webkit-desktop",
+        "task": "world address, keyboard and swipe"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "section search"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "catalog context and return"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "explicit return and private intent"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "Home access from product"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "two independent grants"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "model choices and sample configuration"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "two readers"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "example code and relay"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "public weather and private choices"
+      },
+      {
+        "env": "webkit-phone",
+        "task": "world address, keyboard and swipe"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "section search"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "catalog context and return"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "explicit return and private intent"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "Home access from product"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "two independent grants"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "model choices and sample configuration"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "two readers"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "example code and relay"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "public weather and private choices"
+      },
+      {
+        "env": "firefox-desktop",
+        "task": "world address, keyboard and swipe"
+      }
+    ],
+    "failed": []
+  },
+  "journeys-chromium-webkit": {
+    "records": [
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "navigation"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "find"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "catalog"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "read"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "draft"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "conditions"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "explore"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "home-session"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "observation"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "sample-return"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "character-to-zhiyu"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "lab"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "task-fit"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        false,
+        "creative-roundtrip"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "navigation"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "find"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "catalog"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "read"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "draft"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "conditions"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "explore"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "home-session"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "observation"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "sample-return"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "character-to-zhiyu"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "lab"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "task-fit"
+      ],
+      [
+        "chromium",
+        "143.0.7499.4",
+        true,
+        "creative-roundtrip"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "navigation"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "find"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "catalog"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "read"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "draft"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "conditions"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "explore"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "home-session"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "observation"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "sample-return"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "character-to-zhiyu"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "lab"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "task-fit"
+      ],
+      [
+        "webkit",
+        "26.0",
+        false,
+        "creative-roundtrip"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "navigation"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "find"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "catalog"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "read"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "draft"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "conditions"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "explore"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "home-session"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "observation"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "sample-return"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "character-to-zhiyu"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "lab"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "task-fit"
+      ],
+      [
+        "webkit",
+        "26.0",
+        true,
+        "creative-roundtrip"
+      ]
+    ],
+    "fail": []
+  },
+  "journeys-firefox": {
+    "records": [
+      [
+        "firefox",
+        "159.0",
+        false,
+        "navigation"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "find"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "catalog"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "read"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "draft"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "conditions"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "explore"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "home-session"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "observation"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "sample-return"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "character-to-zhiyu"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "lab"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "task-fit"
+      ],
+      [
+        "firefox",
+        "159.0",
+        false,
+        "creative-roundtrip"
+      ]
+    ],
+    "fail": []
+  },
+  "fidelity": [
+    {
+      "lang": "en",
+      "id": "terms",
+      "characters": 2268,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "terms",
+      "characters": 792,
+      "match": true
+    },
+    {
+      "lang": "en",
+      "id": "privacy",
+      "characters": 3068,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "privacy",
+      "characters": 1027,
+      "match": true
+    },
+    {
+      "lang": "en",
+      "id": "code-signing",
+      "characters": 11238,
+      "match": true
+    },
+    {
+      "lang": "en",
+      "id": "philosophy",
+      "bytes": 48603,
+      "match": true
+    },
+    {
+      "lang": "en",
+      "id": "vision",
+      "bytes": 17526,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "code-signing",
+      "characters": 5345,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "philosophy",
+      "bytes": 45473,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "vision",
+      "bytes": 16539,
+      "match": true
+    }
+  ],
+  "recovery": [
+    "storage-denied",
+    "unavailable-preview",
+    "registry-offline",
+    "failed-interactive-chapter",
+    "clipboard-denied-and-reset",
+    "reject-corrupt-draft"
+  ],
+  "handoff": [
+    "legacy-urls",
+    "support-and-task-queries",
+    "installer-for-one-app",
+    "expired-update-manifest",
+    "search-index-retry",
+    "compare-retry-and-retired-id",
+    "editions-and-section-links",
+    "note-export-private-and-delete",
+    "blocked-storage-preserves-in-page-edit",
+    "developer-task-references"
+  ],
+  "lifecycle": [
+    "published edition without preview",
+    "profile without chat",
+    "portrait order independent of address",
+    "withdraw web version only",
+    "pause a guest action and retain desktop",
+    "suppress expired web observation",
+    "suppress a withdrawn Home release",
+    "reject blocked application",
+    "reject inconsistent translation and retain last build"
+  ],
+  "axe": [],
+  "performance": [
+    {
+      "path": "zh/",
+      "mobile": false,
+      "lcp": 68,
+      "cls": 0,
+      "kb": 1952,
+      "bodyKiB": 1967,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/",
+      "mobile": true,
+      "lcp": 56,
+      "cls": 0,
+      "kb": 1952,
+      "bodyKiB": 1967,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "en/",
+      "mobile": false,
+      "lcp": 60,
+      "cls": 0,
+      "kb": 1616,
+      "bodyKiB": 1632,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "en/",
+      "mobile": true,
+      "lcp": 52,
+      "cls": 0,
+      "kb": 1616,
+      "bodyKiB": 1632,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/worlds/",
+      "mobile": false,
+      "lcp": 64,
+      "cls": 0,
+      "kb": 2680,
+      "bodyKiB": 2763,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/worlds/",
+      "mobile": true,
+      "lcp": 52,
+      "cls": 0,
+      "kb": 1820,
+      "bodyKiB": 1913,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/apps/",
+      "mobile": false,
+      "lcp": 48,
+      "cls": 0,
+      "kb": 1489,
+      "bodyKiB": 1565,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/apps/",
+      "mobile": true,
+      "lcp": 40,
+      "cls": 0,
+      "kb": 1101,
+      "bodyKiB": 1184,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/play/",
+      "mobile": false,
+      "lcp": 48,
+      "cls": 0,
+      "kb": 1910,
+      "bodyKiB": 1960,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/play/",
+      "mobile": true,
+      "lcp": 44,
+      "cls": 0,
+      "kb": 1624,
+      "bodyKiB": 1677,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/collections/fieldnotes/?west=30#field",
+      "mobile": false,
+      "lcp": 36,
+      "cls": 0,
+      "kb": 1281,
+      "bodyKiB": 1288,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/collections/fieldnotes/?west=30#field",
+      "mobile": true,
+      "lcp": 32,
+      "cls": 0,
+      "kb": 1281,
+      "bodyKiB": 1288,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/platform/#lab",
+      "mobile": false,
+      "lcp": 48,
+      "cls": 0.012078029386627658,
+      "kb": 1057,
+      "bodyKiB": 2208,
+      "engineRequests": 15,
+      "exhibitRequests": 0,
+      "previewMs": 383
+    },
+    {
+      "path": "zh/platform/#lab",
+      "mobile": true,
+      "lcp": 40,
+      "cls": 0,
+      "kb": 1057,
+      "bodyKiB": 2208,
+      "engineRequests": 15,
+      "exhibitRequests": 0,
+      "previewMs": 375
+    },
+    {
+      "path": "zh/platform/#permission",
+      "mobile": true,
+      "lcp": 48,
+      "cls": 0,
+      "kb": 1056,
+      "bodyKiB": 1109,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/platform/#permission",
+      "mobile": false,
+      "lcp": 56,
+      "cls": 0,
+      "kb": 1056,
+      "bodyKiB": 1109,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "en/developers/#readers",
+      "mobile": true,
+      "lcp": 28,
+      "cls": 0,
+      "kb": 1226,
+      "bodyKiB": 1268,
+      "engineRequests": 0,
+      "exhibitRequests": 2
+    },
+    {
+      "path": "en/developers/#readers",
+      "mobile": false,
+      "lcp": 40,
+      "cls": 0.010612093199427727,
+      "kb": 1300,
+      "bodyKiB": 1341,
+      "engineRequests": 0,
+      "exhibitRequests": 2
+    },
+    {
+      "path": "zh/home/?habitat=polar-station&sky=changed#everyday",
+      "mobile": true,
+      "lcp": 80,
+      "cls": 0,
+      "kb": 2218,
+      "bodyKiB": 2233,
+      "engineRequests": 0,
+      "exhibitRequests": 2
+    },
+    {
+      "path": "zh/home/?habitat=polar-station&sky=changed#everyday",
+      "mobile": false,
+      "lcp": 84,
+      "cls": 0.005734624331543639,
+      "kb": 2218,
+      "bodyKiB": 2233,
+      "engineRequests": 0,
+      "exhibitRequests": 2
+    },
+    {
+      "path": "zh/create/?tab=story#draft",
+      "mobile": false,
+      "lcp": 68,
+      "cls": 0,
+      "kb": 1870,
+      "bodyKiB": 1886,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/create/?tab=story#draft",
+      "mobile": true,
+      "lcp": 52,
+      "cls": 0,
+      "kb": 1870,
+      "bodyKiB": 1886,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/?try=home",
+      "mobile": true,
+      "lcp": 64,
+      "cls": 0,
+      "kb": 1986,
+      "bodyKiB": 4021,
+      "engineRequests": 36,
+      "exhibitRequests": 0,
+      "previewMs": 399
+    },
+    {
+      "path": "zh/?try=home",
+      "mobile": false,
+      "lcp": 92,
+      "cls": 0,
+      "kb": 1986,
+      "bodyKiB": 4021,
+      "engineRequests": 36,
+      "exhibitRequests": 0,
+      "previewMs": 437
+    },
+    {
+      "path": "zh/characters/wen-xi/",
+      "mobile": true,
+      "lcp": 36,
+      "cls": 0,
+      "kb": 1100,
+      "bodyKiB": 1109,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/characters/wen-xi/",
+      "mobile": false,
+      "lcp": 40,
+      "cls": 0,
+      "kb": 1100,
+      "bodyKiB": 1109,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/apps/open-notebook/",
+      "mobile": true,
+      "lcp": 36,
+      "cls": 0,
+      "kb": 1171,
+      "bodyKiB": 1211,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/apps/open-notebook/",
+      "mobile": false,
+      "lcp": 44,
+      "cls": 0,
+      "kb": 1204,
+      "bodyKiB": 1243,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "en/philosophy/",
+      "mobile": true,
+      "lcp": 32,
+      "cls": 0,
+      "kb": 596,
+      "bodyKiB": 669,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "en/philosophy/",
+      "mobile": false,
+      "lcp": 36,
+      "cls": 0,
+      "kb": 596,
+      "bodyKiB": 669,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/download/",
+      "mobile": false,
+      "lcp": 40,
+      "cls": 0,
+      "kb": 1010,
+      "bodyKiB": 1049,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/download/",
+      "mobile": true,
+      "lcp": 32,
+      "cls": 0,
+      "kb": 1010,
+      "bodyKiB": 1049,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    }
+  ],
+  "snippets": {
+    "sha256": {
+      "sdk": "8e6156307060f898e5eb5a11e122fa9d95596b2cfa1fd024f3e4ee9575ca2ff0",
+      "vercel": "5754fed83352b88c63e01aeb9dfb4bf8785b076137374d96ba63cd37a1fd7267"
+    },
+    "types": {
+      "@ai-sdk/provider": "4.0.0",
+      "@nimiplatform/app-shell": "0.28.0",
+      "@nimiplatform/sdk": "0.27.1",
+      "@nimiplatform/sdk-adapter-vercel-ai": "0.11.0",
+      "ai": "7.1.4"
+    }
+  },
+  "viewport": {
+    "reel": 440,
+    "withoutScript": 16,
+    "issues": []
+  },
+  "demonstrations": {
+    "launches": [
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.chatbox",
+        "path": "apps/chatbox",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.bolt-diy",
+        "path": "apps/bolt-diy",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.data-formulator",
+        "path": "apps/data-formulator",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "org.nimiplatform.deeptutor",
+        "path": "apps/deeptutor",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.deer-flow",
+        "path": "apps/deer-flow",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.inscape",
+        "path": "apps/inscape",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.ai-pose-gallery-zh",
+        "path": "apps/io-github-nimiplatform-ai-pose-gallery-zh",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.jev-search",
+        "path": "apps/jev-search",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.meetily",
+        "path": "apps/meetily",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.jev-ultrafast",
+        "path": "apps/jev-ultrafast",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "moneyprinterturbo.studio",
+        "path": "apps/moneyprinterturbo",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.next-ai-draw-io",
+        "path": "apps/next-ai-draw-io",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.nextchat",
+        "path": "apps/nextchat",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.note-gen",
+        "path": "apps/note-gen",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.odd-bureau",
+        "path": "apps/odd-bureau",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.open-notebook",
+        "path": "apps/open-notebook",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.opencut",
+        "path": "apps/opencut",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "openmontage.studio",
+        "path": "apps/openmontage",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.overtone",
+        "path": "apps/overtone",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "ai.nimi.openwhispr",
+        "path": "apps/openwhispr",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.parentos",
+        "path": "apps/parentos",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.paperless-ai",
+        "path": "apps/paperless-ai",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.prompt-optimizer",
+        "path": "apps/prompt-optimizer",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.presenton",
+        "path": "apps/presenton",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.realm-persona-studio",
+        "path": "apps/realm-persona-studio",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.realm-world-studio",
+        "path": "apps/realm-world-studio",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.screenshot-to-code",
+        "path": "apps/screenshot-to-code",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.shijing",
+        "path": "apps/shijing",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "org.nimiplatform.sillytavern",
+        "path": "apps/sillytavern",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.storybook",
+        "path": "apps/storybook",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.toonflow-app",
+        "path": "apps/toonflow-app",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimiplatform.voicestudio",
+        "path": "apps/voicestudio",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.zhiyu",
+        "path": "examples/zhiyu",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.utopia",
+        "path": "examples/utopia",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.harness",
+        "path": "examples/harness",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.stage",
+        "path": "examples/stage",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.avatar",
+        "path": "examples/avatar",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.lab",
+        "path": "examples/lab",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimi.polyagent",
+        "path": "examples/polyagent",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.airi",
+        "path": "examples/airi",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.anything-llm",
+        "path": "examples/anything-llm",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "ai.nimi.dsh",
+        "path": "examples/dsh",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.dyad",
+        "path": "examples/dyad",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "langcore-live2d-studio",
+        "path": "examples/langcore-live2d-studio",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.mealie",
+        "path": "examples/mealie",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.open-design",
+        "path": "examples/open-design",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.open-pencil",
+        "path": "apps/open-pencil",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.pdfmathtranslate",
+        "path": "examples/pdfmathtranslate",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.reactive-resume",
+        "path": "examples/reactive-resume",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.readest",
+        "path": "examples/readest",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.resume-matcher",
+        "path": "examples/resume-matcher",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.shinsekai",
+        "path": "examples/shinsekai",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "nimiplatform.vane",
+        "path": "examples/vane",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "ai.nimi.videolingo",
+        "path": "examples/videolingo",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "io.github.nimiplatform.weknora",
+        "path": "examples/weknora",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "text.decide",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "text.generate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "text.embed",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "text.annotate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "image.upscale",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "image.generate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "image.face_swap",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "video.generate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "video.face_swap",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "vision.locate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "video.upscale",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "audio.transcribe",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "audio.speaker.embed",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "audio.synthesize",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "voice.create",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "music.generate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "audio.separate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "audio.voice.convert",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "realtime.interact",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "music.transcribe",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhu-bajie",
+        "path": "characters/zhu-bajie",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:golden-toad",
+        "path": "characters/golden-toad",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhan-zhusha",
+        "path": "characters/zhan-zhusha",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yip-sau-wan",
+        "path": "characters/yip-sau-wan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xin-xiaoyao",
+        "path": "characters/xin-xiaoyao",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xiao-shizhou",
+        "path": "characters/xiao-shizhou",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:ye-xiaoman",
+        "path": "characters/ye-xiaoman",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yau-fung-lin",
+        "path": "characters/yau-fung-lin",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xun-yebai",
+        "path": "characters/xun-yebai",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:fan-zhenzi",
+        "path": "characters/fan-zhenzi",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xu-guiying",
+        "path": "characters/xu-guiying",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xing-tian",
+        "path": "characters/xing-tian",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yui-shinonome",
+        "path": "characters/yui-shinonome",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:shun-hayami",
+        "path": "characters/shun-hayami",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yu-qingshuang",
+        "path": "characters/yu-qingshuang",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yan-shouzhuo",
+        "path": "characters/yan-shouzhuo",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zuo-huaibi",
+        "path": "characters/zuo-huaibi",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhan-su",
+        "path": "characters/zhan-su",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yin-weiguo",
+        "path": "characters/yin-weiguo",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yan-sasa",
+        "path": "characters/yan-sasa",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhen-liejia",
+        "path": "characters/zhen-liejia",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yue-canbi",
+        "path": "characters/yue-canbi",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhuang-miduo",
+        "path": "characters/zhuang-miduo",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhen-mingshu",
+        "path": "characters/zhen-mingshu",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:ye-xingzhou",
+        "path": "characters/ye-xingzhou",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xu-yanbai",
+        "path": "characters/xu-yanbai",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xie-zhexiao",
+        "path": "characters/xie-zhexiao",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xiang-xiaoling",
+        "path": "characters/xiang-xiaoling",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhou-sinian",
+        "path": "characters/zhou-sinian",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhao-tieshou",
+        "path": "characters/zhao-tieshou",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:tomas-kovacs",
+        "path": "characters/tomas-kovacs",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:old-josef",
+        "path": "characters/old-josef",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhen-mingzhu",
+        "path": "characters/zhen-mingzhu",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:you-jiurao",
+        "path": "characters/you-jiurao",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zuo-dachuan",
+        "path": "characters/zuo-dachuan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yin-siniang",
+        "path": "characters/yin-siniang",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:ye-cuilan",
+        "path": "characters/ye-cuilan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:xu-ye",
+        "path": "characters/xu-ye",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhu-xiaozhen",
+        "path": "characters/zhu-xiaozhen",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yun-wujiu",
+        "path": "characters/yun-wujiu",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:tang-qiuniang",
+        "path": "characters/tang-qiuniang",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:wen-zongbo",
+        "path": "characters/wen-zongbo",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:voss-brassplate",
+        "path": "characters/voss-brassplate",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:vex-fourarms",
+        "path": "characters/vex-fourarms",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yu-wanniang",
+        "path": "characters/yu-wanniang",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yin-zhaoying",
+        "path": "characters/yin-zhaoying",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhu-sa",
+        "path": "characters/zhu-sa",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhong-weiran",
+        "path": "characters/zhong-weiran",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yan-zhiwei",
+        "path": "characters/yan-zhiwei",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yan-cifeng",
+        "path": "characters/yan-cifeng",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:tomaso-barovier",
+        "path": "characters/tomaso-barovier",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:ottavio-loredan",
+        "path": "characters/ottavio-loredan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:wu-zhenhai",
+        "path": "characters/wu-zhenhai",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:wan-manman",
+        "path": "characters/wan-manman",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhou-xiaomin",
+        "path": "characters/zhou-xiaomin",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zheng-sanbai",
+        "path": "characters/zheng-sanbai",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhao-zhinan",
+        "path": "characters/zhao-zhinan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhan-zishan",
+        "path": "characters/zhan-zishan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:mei-yuzuki",
+        "path": "characters/mei-yuzuki",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:ayane-yukimura",
+        "path": "characters/ayane-yukimura",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zuo-sangeng",
+        "path": "characters/zuo-sangeng",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yan-beigui",
+        "path": "characters/yan-beigui",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zheng-heping",
+        "path": "characters/zheng-heping",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yuan-laoshuan",
+        "path": "characters/yuan-laoshuan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yan-peishan",
+        "path": "characters/yan-peishan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:lucky-no-8",
+        "path": "characters/lucky-no-8",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:sofia-navarro",
+        "path": "characters/sofia-navarro",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:mateo-solis",
+        "path": "characters/mateo-solis",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:old-zheng",
+        "path": "characters/old-zheng",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:zhang-youning",
+        "path": "characters/zhang-youning",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:wen-xi",
+        "path": "characters/wen-xi",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:geng-dingxiang",
+        "path": "characters/geng-dingxiang",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:nora",
+        "path": "characters/nora",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:tang-long",
+        "path": "characters/tang-long",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:liu-wenxing",
+        "path": "characters/liu-wenxing",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:pei-shaoyou",
+        "path": "characters/pei-shaoyou",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:luo-mi",
+        "path": "characters/luo-mi",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:chi-wanzhao",
+        "path": "characters/chi-wanzhao",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:fumin",
+        "path": "characters/fumin",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:lane",
+        "path": "characters/lane",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:heguan",
+        "path": "characters/heguan",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:peiyu",
+        "path": "characters/peiyu",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:ke-fen",
+        "path": "characters/ke-fen",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:yatu",
+        "path": "characters/yatu",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:jiang-sheng",
+        "path": "characters/jiang-sheng",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:lu-tai",
+        "path": "characters/lu-tai",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:leng-qi",
+        "path": "characters/leng-qi",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "meet:qu-xian",
+        "path": "characters/qu-xian",
+        "errors": []
+      },
+      {
+        "l": "zh",
+        "id": "home",
+        "path": "home",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.bolt-diy",
+        "path": "apps/bolt-diy",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.chatbox",
+        "path": "apps/chatbox",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.data-formulator",
+        "path": "apps/data-formulator",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "org.nimiplatform.deeptutor",
+        "path": "apps/deeptutor",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.deer-flow",
+        "path": "apps/deer-flow",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.inscape",
+        "path": "apps/inscape",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.ai-pose-gallery-zh",
+        "path": "apps/io-github-nimiplatform-ai-pose-gallery-zh",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.jev-search",
+        "path": "apps/jev-search",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.jev-ultrafast",
+        "path": "apps/jev-ultrafast",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.meetily",
+        "path": "apps/meetily",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "moneyprinterturbo.studio",
+        "path": "apps/moneyprinterturbo",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.next-ai-draw-io",
+        "path": "apps/next-ai-draw-io",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.nextchat",
+        "path": "apps/nextchat",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.note-gen",
+        "path": "apps/note-gen",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.odd-bureau",
+        "path": "apps/odd-bureau",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.open-notebook",
+        "path": "apps/open-notebook",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.opencut",
+        "path": "apps/opencut",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "openmontage.studio",
+        "path": "apps/openmontage",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "ai.nimi.openwhispr",
+        "path": "apps/openwhispr",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.overtone",
+        "path": "apps/overtone",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.paperless-ai",
+        "path": "apps/paperless-ai",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.parentos",
+        "path": "apps/parentos",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.presenton",
+        "path": "apps/presenton",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.prompt-optimizer",
+        "path": "apps/prompt-optimizer",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.realm-persona-studio",
+        "path": "apps/realm-persona-studio",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.realm-world-studio",
+        "path": "apps/realm-world-studio",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.screenshot-to-code",
+        "path": "apps/screenshot-to-code",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.shijing",
+        "path": "apps/shijing",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "org.nimiplatform.sillytavern",
+        "path": "apps/sillytavern",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.storybook",
+        "path": "apps/storybook",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.toonflow-app",
+        "path": "apps/toonflow-app",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimiplatform.voicestudio",
+        "path": "apps/voicestudio",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.zhiyu",
+        "path": "examples/zhiyu",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.utopia",
+        "path": "examples/utopia",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.harness",
+        "path": "examples/harness",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.stage",
+        "path": "examples/stage",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.lab",
+        "path": "examples/lab",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.avatar",
+        "path": "examples/avatar",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimi.polyagent",
+        "path": "examples/polyagent",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.airi",
+        "path": "examples/airi",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.anything-llm",
+        "path": "examples/anything-llm",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "ai.nimi.dsh",
+        "path": "examples/dsh",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.dyad",
+        "path": "examples/dyad",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "langcore-live2d-studio",
+        "path": "examples/langcore-live2d-studio",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.mealie",
+        "path": "examples/mealie",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.open-design",
+        "path": "examples/open-design",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.open-pencil",
+        "path": "apps/open-pencil",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.pdfmathtranslate",
+        "path": "examples/pdfmathtranslate",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.reactive-resume",
+        "path": "examples/reactive-resume",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.readest",
+        "path": "examples/readest",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.resume-matcher",
+        "path": "examples/resume-matcher",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.shinsekai",
+        "path": "examples/shinsekai",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "ai.nimi.videolingo",
+        "path": "examples/videolingo",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "nimiplatform.vane",
+        "path": "examples/vane",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "io.github.nimiplatform.weknora",
+        "path": "examples/weknora",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "text.generate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "text.decide",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "text.embed",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "text.annotate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "image.generate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "image.upscale",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "vision.locate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "image.face_swap",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "video.generate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "video.face_swap",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "video.upscale",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "audio.synthesize",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "audio.transcribe",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "voice.create",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "audio.speaker.embed",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "audio.separate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "audio.voice.convert",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhu-bajie",
+        "path": "characters/zhu-bajie",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "music.transcribe",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "music.generate",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "realtime.interact",
+        "path": "capabilities",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yip-sau-wan",
+        "path": "characters/yip-sau-wan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xin-xiaoyao",
+        "path": "characters/xin-xiaoyao",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:golden-toad",
+        "path": "characters/golden-toad",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhan-zhusha",
+        "path": "characters/zhan-zhusha",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yau-fung-lin",
+        "path": "characters/yau-fung-lin",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xiao-shizhou",
+        "path": "characters/xiao-shizhou",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:ye-xiaoman",
+        "path": "characters/ye-xiaoman",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:fan-zhenzi",
+        "path": "characters/fan-zhenzi",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xun-yebai",
+        "path": "characters/xun-yebai",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xu-guiying",
+        "path": "characters/xu-guiying",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xing-tian",
+        "path": "characters/xing-tian",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yui-shinonome",
+        "path": "characters/yui-shinonome",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:shun-hayami",
+        "path": "characters/shun-hayami",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yan-shouzhuo",
+        "path": "characters/yan-shouzhuo",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yu-qingshuang",
+        "path": "characters/yu-qingshuang",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zuo-huaibi",
+        "path": "characters/zuo-huaibi",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yan-sasa",
+        "path": "characters/yan-sasa",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhan-su",
+        "path": "characters/zhan-su",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yin-weiguo",
+        "path": "characters/yin-weiguo",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhen-liejia",
+        "path": "characters/zhen-liejia",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yue-canbi",
+        "path": "characters/yue-canbi",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhen-mingshu",
+        "path": "characters/zhen-mingshu",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhuang-miduo",
+        "path": "characters/zhuang-miduo",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:ye-xingzhou",
+        "path": "characters/ye-xingzhou",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xu-yanbai",
+        "path": "characters/xu-yanbai",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xiang-xiaoling",
+        "path": "characters/xiang-xiaoling",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xie-zhexiao",
+        "path": "characters/xie-zhexiao",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhou-sinian",
+        "path": "characters/zhou-sinian",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhao-tieshou",
+        "path": "characters/zhao-tieshou",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:tomas-kovacs",
+        "path": "characters/tomas-kovacs",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:old-josef",
+        "path": "characters/old-josef",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhen-mingzhu",
+        "path": "characters/zhen-mingzhu",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yin-siniang",
+        "path": "characters/yin-siniang",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:ye-cuilan",
+        "path": "characters/ye-cuilan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:you-jiurao",
+        "path": "characters/you-jiurao",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zuo-dachuan",
+        "path": "characters/zuo-dachuan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhu-xiaozhen",
+        "path": "characters/zhu-xiaozhen",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yun-wujiu",
+        "path": "characters/yun-wujiu",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:xu-ye",
+        "path": "characters/xu-ye",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:tang-qiuniang",
+        "path": "characters/tang-qiuniang",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:vex-fourarms",
+        "path": "characters/vex-fourarms",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yu-wanniang",
+        "path": "characters/yu-wanniang",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:wen-zongbo",
+        "path": "characters/wen-zongbo",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:voss-brassplate",
+        "path": "characters/voss-brassplate",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yan-zhiwei",
+        "path": "characters/yan-zhiwei",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhong-weiran",
+        "path": "characters/zhong-weiran",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yin-zhaoying",
+        "path": "characters/yin-zhaoying",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhu-sa",
+        "path": "characters/zhu-sa",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yan-cifeng",
+        "path": "characters/yan-cifeng",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:wu-zhenhai",
+        "path": "characters/wu-zhenhai",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:tomaso-barovier",
+        "path": "characters/tomaso-barovier",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:ottavio-loredan",
+        "path": "characters/ottavio-loredan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zheng-sanbai",
+        "path": "characters/zheng-sanbai",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:wan-manman",
+        "path": "characters/wan-manman",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhou-xiaomin",
+        "path": "characters/zhou-xiaomin",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhao-zhinan",
+        "path": "characters/zhao-zhinan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhan-zishan",
+        "path": "characters/zhan-zishan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:ayane-yukimura",
+        "path": "characters/ayane-yukimura",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:mei-yuzuki",
+        "path": "characters/mei-yuzuki",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zuo-sangeng",
+        "path": "characters/zuo-sangeng",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yan-peishan",
+        "path": "characters/yan-peishan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yan-beigui",
+        "path": "characters/yan-beigui",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zheng-heping",
+        "path": "characters/zheng-heping",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yuan-laoshuan",
+        "path": "characters/yuan-laoshuan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:mateo-solis",
+        "path": "characters/mateo-solis",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:sofia-navarro",
+        "path": "characters/sofia-navarro",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:old-zheng",
+        "path": "characters/old-zheng",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:lucky-no-8",
+        "path": "characters/lucky-no-8",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:zhang-youning",
+        "path": "characters/zhang-youning",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:wen-xi",
+        "path": "characters/wen-xi",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:nora",
+        "path": "characters/nora",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:geng-dingxiang",
+        "path": "characters/geng-dingxiang",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:liu-wenxing",
+        "path": "characters/liu-wenxing",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:luo-mi",
+        "path": "characters/luo-mi",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:tang-long",
+        "path": "characters/tang-long",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:pei-shaoyou",
+        "path": "characters/pei-shaoyou",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:chi-wanzhao",
+        "path": "characters/chi-wanzhao",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:fumin",
+        "path": "characters/fumin",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:lane",
+        "path": "characters/lane",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:heguan",
+        "path": "characters/heguan",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:peiyu",
+        "path": "characters/peiyu",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:ke-fen",
+        "path": "characters/ke-fen",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:jiang-sheng",
+        "path": "characters/jiang-sheng",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:yatu",
+        "path": "characters/yatu",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:lu-tai",
+        "path": "characters/lu-tai",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:qu-xian",
+        "path": "characters/qu-xian",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "meet:leng-qi",
+        "path": "characters/leng-qi",
+        "errors": []
+      },
+      {
+        "l": "en",
+        "id": "home",
+        "path": "home",
+        "errors": []
+      }
+    ],
+    "insideActions": [
+      {
+        "id": "io.github.nimiplatform.chatbox",
+        "label": "旅行规划师",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.data-formulator",
+        "label": "制作预算",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.bolt-diy",
+        "label": "批准示例修改",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "org.nimiplatform.deeptutor",
+        "label": "沉浸阅读",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.deer-flow",
+        "label": "counts.csv",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.inscape",
+        "label": "关系之间",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.ai-pose-gallery-zh",
+        "label": "服装",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.jev-search",
+        "label": "查看示例搜索结果",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.jev-ultrafast",
+        "label": "探索示例",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.meetily",
+        "label": "摘要",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "moneyprinterturbo.studio",
+        "label": "查看创作参数",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.next-ai-draw-io",
+        "label": "添加示例步骤",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.note-gen",
+        "label": "预览",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.nextchat",
+        "label": "直接开始",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.odd-bureau",
+        "label": "调查杯子",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.opencut",
+        "label": "文本",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.open-notebook",
+        "label": "城市花园",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "openmontage.studio",
+        "label": "制作设置",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "ai.nimi.openwhispr",
+        "label": "统计",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.overtone",
+        "label": "创作设置",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.paperless-ai",
+        "label": "采用建议的文档信息",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.presenton",
+        "label": "添加示例幻灯片",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.parentos",
+        "label": "成长随记",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.prompt-optimizer",
+        "label": "优化",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.realm-persona-studio",
+        "label": "素材库",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.realm-world-studio",
+        "label": "草稿",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.screenshot-to-code",
+        "label": "手机",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.shijing",
+        "label": "月镜",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "org.nimiplatform.sillytavern",
+        "label": "世界信息",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.storybook",
+        "label": "我的足迹",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.toonflow-app",
+        "label": "添加文本节点",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimiplatform.voicestudio",
+        "label": "深夜电台",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.zhiyu",
+        "label": "发现角色",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.harness",
+        "label": "拒绝",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.utopia",
+        "label": "全景俯瞰",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.stage",
+        "label": "制作",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.lab",
+        "label": "图像生成",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.avatar",
+        "label": "形象设置",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimi.polyagent",
+        "label": "订单账本",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.anything-llm",
+        "label": "设计工作室",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.airi",
+        "label": "我能帮忙吗",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "ai.nimi.dsh",
+        "label": "拒绝",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "langcore-live2d-studio",
+        "label": "水平镜像",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.dyad",
+        "label": "批准方案",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.mealie",
+        "label": "柠檬燕麦饼",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.open-pencil",
+        "label": "标题",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.open-design",
+        "label": "幻灯片",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.pdfmathtranslate",
+        "label": "预览示例译文",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.reactive-resume",
+        "label": "设计",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.readest",
+        "label": "高亮末段",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.resume-matcher",
+        "label": "投递看板",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "nimiplatform.vane",
+        "label": "资料库",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.shinsekai",
+        "label": "花园里的约定",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "ai.nimi.videolingo",
+        "label": "批量处理",
+        "errors": [],
+        "changed": true
+      },
+      {
+        "id": "io.github.nimiplatform.weknora",
+        "label": "访客指南.pdf",
+        "errors": [],
+        "changed": true
+      }
+    ],
+    "labLayouts": 80,
+    "sampleFrames": 152
+  },
+  "axePages": 54
+}

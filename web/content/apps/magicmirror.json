@@ -1,0 +1,319 @@
+{
+  "schema_version": 2,
+  "app_id": "io.github.nimiplatform.magicmirror",
+  "slug": "magicmirror",
+  "publisher_id": "nimi-official",
+  "display_name": "MagicMirror²",
+  "names": {
+    "en": "MagicMirror²",
+    "zh": "MagicMirror² 魔镜"
+  },
+  "taglines": {
+    "en": "One glance at the time and what comes next",
+    "zh": "抬眼看时间，也看下一件事"
+  },
+  "summaries": {
+    "en": "Arrange a clock, upcoming events and weather on a dark browser display. Set the time format, add a local event and export your layout.",
+    "zh": "在深色网页面板上摆放时钟、近期日程和天气。设置时间格式，添加本地活动，再导出布局配置。"
+  },
+  "default_locale": "en",
+  "origin": "open-source-adapted",
+  "upstream": {
+    "name": "MagicMirror²",
+    "url": "https://github.com/MagicMirrorOrg/MagicMirror"
+  },
+  "distribution_modes": [
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [],
+  "pc_target_releases": {},
+  "capabilities": [
+    "audio.synthesize",
+    "text.generate"
+  ],
+  "primary_genre": "lifestyle",
+  "secondary_genres": [],
+  "tag_ids": [
+    "local-first"
+  ],
+  "accent_color": "#759FCB",
+  "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/0c6055ebef0834a75d108360f46a75a9c526a2cd5947751116adbeb7a4dcc585.png"
+      },
+      "alt": {
+        "en": "MagicMirror²",
+        "zh": "MagicMirror² 魔镜"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "MagicMirror² and a fine analog clock face over a midnight blue background",
+        "zh": "深蓝色背景上的 MagicMirror² 标志和纤细的模拟钟面"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "MagicMirror² and a fine analog clock face over a midnight blue background",
+        "zh": "深蓝色背景上的 MagicMirror² 标志和纤细的模拟钟面"
+      },
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/MagicMirror",
+  "safety_summary": {
+    "version": "2.38.1",
+    "declared": true
+  },
+  "displayed_version": null,
+  "web": {
+    "url": "https://magicmirror.nimi.xyz/",
+    "version": "2.38.1",
+    "client_id": "io.github.nimiplatform.magicmirror.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "not-applicable",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "not-applicable",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "audio",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [
+          "precise-location"
+        ],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
+  "detail_status": "storefront_only",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "io.github.nimiplatform.magicmirror",
+    "default_locale": "en",
+    "primary_genre": "lifestyle",
+    "secondary_genres": [],
+    "tag_ids": [
+      "local-first"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "MagicMirror²",
+        "summary": "Arrange a clock, upcoming events and weather on a dark browser display. Set the time format, add a local event and export your layout.",
+        "introduction_markdown": "# MagicMirror²\n\nArrange a clock, upcoming events and weather on a dark browser display. Set the time format, add a local event and export your layout.\n\n## Try it in your browser without signing in\n\n1. Open **Mirror Companion** at the lower right, then choose **Mirror Setup**. Pick a clock format and choose which modules to show.\n2. Enter a title and date under the local agenda, then choose **Add Event**. Close the panel to check the display. Use **Export config.js** to download your settings.\n\n## Data and limits\n\nSettings, location and local events stay in this browser. Check personal details before sharing your display or exported file. External calendars need to allow browser access.\n\nLive weather and place lookups send location details to external services. **Local preview** shows sample weather when a forecast is unavailable. Requests for a Nimi briefing require a connection and may include agenda titles.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/MagicMirror/issues) · [Nimi adaptation](https://github.com/nimiplatform/MagicMirror) · [Upstream project](https://github.com/MagicMirrorOrg/MagicMirror)\n",
+        "tagline": "One glance at the time and what comes next",
+        "highlights": [
+          {
+            "id": "display-tip",
+            "title": "Keep a copy of your setup",
+            "description": "Export a config.js file with your clock and display settings after arranging the mirror.",
+            "showcase_id": "display"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "MagicMirror² 魔镜",
+        "summary": "在深色网页面板上摆放时钟、近期日程和天气。设置时间格式，添加本地活动，再导出布局配置。",
+        "introduction_markdown": "# MagicMirror² 魔镜\n\n在深色网页面板上摆放时钟、近期日程和天气。设置时间格式，添加本地活动，再导出布局配置。\n\n## 无需登录，在浏览器中试用\n\n1. 打开右下角的 **Mirror Companion**，进入 **Mirror Setup**。选择时钟格式和要显示的模块。\n2. 在本地日程里填写标题和日期，再选 **Add Event**。关闭面板查看效果。用 **Export config.js** 下载设置。\n\n## 数据与限制\n\n设置、地点和本地活动保存在当前浏览器里。展示面板或分享配置文件前请核对个人信息。外部日历需允许浏览器访问。\n\n实时天气和地点查询会将位置信息发送给外部服务。预报不可用时，标有 **Local preview** 的天气为示例数据。请求 Nimi 简报需要连接，内容可能包括日程标题。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/MagicMirror/issues) · [Nimi 适配源码](https://github.com/nimiplatform/MagicMirror) · [上游项目](https://github.com/MagicMirrorOrg/MagicMirror)\n",
+        "tagline": "抬眼看时间，也看下一件事",
+        "highlights": [
+          {
+            "id": "display-tip",
+            "title": "保留自己的面板配置",
+            "description": "完成布局后，导出包含时钟和显示设置的 config.js 配置文件。",
+            "showcase_id": "display"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/0c6055ebef0834a75d108360f46a75a9c526a2cd5947751116adbeb7a4dcc585.png"
+        },
+        "alt": {
+          "en": "MagicMirror²",
+          "zh": "MagicMirror² 魔镜"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "MagicMirror² and a fine analog clock face over a midnight blue background",
+          "zh": "深蓝色背景上的 MagicMirror² 标志和纤细的模拟钟面"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/3f4cef4291b1d832e8c98122d1fca04f57768e1cb201b7166a98f0628d347ed3.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "MagicMirror² and a fine analog clock face over a midnight blue background",
+          "zh": "深蓝色背景上的 MagicMirror² 标志和纤细的模拟钟面"
+        },
+        "focal_point": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "showcase": [
+        {
+          "id": "setup",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/7ac31939781c4969bf4e939325fca782ec84d6d8eca02e17ead82b4393a58bbc.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/7ac31939781c4969bf4e939325fca782ec84d6d8eca02e17ead82b4393a58bbc.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/7ac31939781c4969bf4e939325fca782ec84d6d8eca02e17ead82b4393a58bbc.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Set up the clock and agenda",
+            "zh": "设置时钟与日程"
+          },
+          "caption": {
+            "en": "Open Mirror Setup, switch to a 12-hour clock and add an event with a date. Export the configuration to keep a copy.",
+            "zh": "在镜面设置里切换到 12 小时制，添加一条带日期的活动，再导出配置留存。"
+          },
+          "alt": {
+            "en": "Mirror Setup drawer with a sample Lantern walk event and a 12-hour clock selected",
+            "zh": "镜面设置面板中已选 12 小时制，并添加了示例日程 Lantern walk"
+          }
+        },
+        {
+          "id": "display",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/4aaab1171a7dd7477c4675e22ff16614a773aafd231f57172ce9f199049afc84.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/4aaab1171a7dd7477c4675e22ff16614a773aafd231f57172ce9f199049afc84.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.magicmirror/4aaab1171a7dd7477c4675e22ff16614a773aafd231f57172ce9f199049afc84.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Read the finished display",
+            "zh": "查看设置后的面板"
+          },
+          "caption": {
+            "en": "Close the drawer to see your next event beside the clock. The weather shown here is a labeled local preview.",
+            "zh": "关闭设置面板，查看时钟和下一场活动。画面中的天气标有本地预览，供示例展示。"
+          },
+          "alt": {
+            "en": "Sample dark dashboard with a clock, an upcoming lantern walk and local preview weather for New York",
+            "zh": "深色示例面板显示时钟、即将参加的提灯夜游和纽约的本地预览天气"
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#759FCB",
+    "surface_tone": "dark"
+  },
+  "technical": null
+}

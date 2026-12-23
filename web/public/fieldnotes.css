@@ -1,0 +1,158 @@
+.stops .egrets {
+  gap: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  align-items: stretch;
+  background: #f8edce;
+  scroll-margin-top: 16px;
+}
+.reed-bed {
+  background: #37665a;
+  color: #fff9e7;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 50px);
+}
+.reed-bed > span {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-size: 16px;
+}
+.reed-photo {
+  aspect-ratio: 1.78;
+  position: relative;
+  overflow: hidden;
+  margin-block: 1em;
+}
+.stops .reed-bed .reed-photo img {
+  position: absolute;
+  width: 185%;
+  max-width: none;
+  height: auto;
+  left: -80%;
+  top: 50%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  transform: translateY(-50%);
+}
+.stops .egrets h2 {
+  font-size: clamp(29px, 2.72vw, 46px);
+  line-height: 1.22;
+}
+.stops .egrets p {
+  font-size: clamp(16px, 1.27vw, 21px);
+  line-height: 1.58;
+  margin: 1em 0;
+}
+.stops .egrets .line {
+  font-size: 15px;
+}
+.sighting {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(25px, 3.2vw, 56px);
+}
+.sighting > b {
+  font-size: clamp(20px, 1.65vw, 29px);
+  line-height: 1.25;
+}
+.sighting label,
+.sighting .times {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.sighting label {
+  margin-top: 24px;
+  font-size: 17px;
+}
+.sighting output {
+  font-size: 20px;
+  font-weight: 800;
+}
+.sighting input[type='range'] {
+  width: 100%;
+  height: 36px;
+  accent-color: #174f43;
+  padding: 0;
+  cursor: pointer;
+}
+.times button {
+  border: 1px solid #71664e;
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: 14px;
+}
+.times button[aria-pressed='true'] {
+  background: #173f38;
+  color: white;
+  border-color: transparent;
+}
+.bird-data {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #c6ba9c;
+}
+.bird-data h3 {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.bird-data > div {
+  display: grid;
+  grid-template-columns: 3em 1fr 2.3em;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.bird-data strong {
+  text-align: right;
+}
+.bird-data i {
+  height: 18px;
+  background: #316455;
+  display: block;
+  border-radius: 0 6px 6px 0;
+  transition: width 0.3s;
+}
+.bird-data div:last-child i {
+  background: #c6562b;
+}
+.sighting small {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.sighting .actions {
+  gap: 12px 22px;
+  margin-block: 22px 14px;
+}
+.sighting .pill {
+  font-size: 16px;
+}
+.stops .app-stop img {
+  aspect-ratio: 16/9;
+  object-position: center center;
+}
+@media (max-width: 890px) {
+  .stops .egrets {
+    grid-template-columns: 1fr;
+  }
+  .reed-photo {
+    width: min(340px, 100%);
+    align-self: center;
+  }
+  .sighting {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bird-data i {
+    transition: none;
+  }
+}

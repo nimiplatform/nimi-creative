@@ -1,0 +1,212 @@
+{
+  "actual": {
+    "version": "26.12.1",
+    "description": [
+      "可以进入示例账本的准备页，本次未确认能完成加载。请勿输入真实财务资料。",
+      "The demo entry opens. We could not confirm the budget finished loading. Keep real financial data out of the demo."
+    ]
+  },
+  "asbplayer": {
+    "version": "1.25.1",
+    "description": [
+      "可从本地字幕和显示设置开始。AI 处理需要另选模型。",
+      "Start with local subtitles and display settings. AI tasks need a model."
+    ]
+  },
+  "bolt-diy": {
+    "version": "1.0.5",
+    "description": [
+      "访客可起草需求、查看侧栏。构建和运行项目另有环境要求。",
+      "Draft a request and explore the sidebar as a guest. Building and running projects have additional requirements."
+    ]
+  },
+  "calino": {
+    "version": "0.44.1",
+    "description": [
+      "可先查看本地日历。浏览器里的日程和主电脑的资料分开。",
+      "Explore the local calendar first. A browser schedule is separate from your PC data."
+    ]
+  },
+  "cboard": {
+    "version": "0.1.3",
+    "description": [
+      "可以用沟通板选取和撤回图卡。AI 工作室与电脑同步另有条件。",
+      "Try selecting and removing symbols. The AI studio and PC sync have separate requirements."
+    ]
+  },
+  "chatbox": {
+    "version": "0.0.3",
+    "description": [
+      "免登录可先起草一条消息并查看提示词模板。发送前请检查模型和连接。",
+      "Draft a message and browse prompt templates as a guest. Check your model and connection before sending."
+    ]
+  },
+  "circuitjs1": {
+    "version": "5.0.7",
+    "description": [
+      "可在网页浏览电路与示波器，查看仿真设置。",
+      "Inspect circuits, waveforms and simulation settings in your browser."
+    ]
+  },
+  "deer-flow": {
+    "version": "2.3.1",
+    "description": [
+      "可免登录阅读一份公开研究样例。使用自己的项目需登录并连接主电脑。",
+      "Read the public research sample without signing in. Personal projects require sign-in and a connection to your PC."
+    ]
+  },
+  "drawnix": {
+    "version": "0.0.5",
+    "description": [
+      "可先在网页打开白板，尝试手绘、形状和箭头。",
+      "Open the whiteboard and try drawing, shapes and arrows."
+    ]
+  },
+  "gdevelop": {
+    "version": "5.6.291",
+    "description": [
+      "可以进入编辑器。账号、AI 和在线服务各有使用条件。",
+      "Visit the editor. Account, AI and online services have their own requirements."
+    ]
+  },
+  "hydra": {
+    "version": "1.5.3",
+    "description": [
+      "可以查看代码与补丁库。画面运行取决于浏览器的图形支持。",
+      "Explore the editor and its patch library. Rendering depends on browser graphics support."
+    ]
+  },
+  "jev-search": {
+    "version": "0.1.5",
+    "description": [
+      "免登录可查看搜索入口、输入查询和切换主题。实际检索还要核对服务条件。",
+      "Inspect the search interface, draft a query and change the theme before signing in. Check the service requirements before running a search."
+    ]
+  },
+  "magicmirror": {
+    "version": "2.38.1",
+    "description": [
+      "可以在网页查看仪表板和设置。",
+      "Explore the dashboard and settings in a browser."
+    ]
+  },
+  "molstar": {
+    "version": "6.0.2",
+    "description": [
+      "可查看结构与视图控制，三维显示需要浏览器图形支持。",
+      "Explore the viewer and its controls. 3D display requires browser graphics support."
+    ]
+  },
+  "next-ai-draw-io": {
+    "version": "0.4.26",
+    "description": [
+      "免登录可起草流程描述、查看提示词。生成图表需要另外配置。",
+      "Draft a diagram brief and inspect prompts before sign-in. Generating diagrams needs additional setup."
+    ]
+  },
+  "nextchat": {
+    "version": "2.16.5",
+    "description": [
+      "访客可以阅读内置的庭院配文示例对话。使用自己的模型前，请核对账号和主机条件。",
+      "Read the built-in courtyard caption sample as a guest. Check your account and computer before using a personal model."
+    ]
+  },
+  "note-gen": {
+    "version": "0.40.4",
+    "description": [
+      "免登录可导入、编辑和下载 Markdown。AI 写作需连接主电脑。草稿留在浏览器，共用设备上请先下载再点「新建」清空。",
+      "Import, edit and download Markdown as a guest. Connect a PC for AI writing. On shared devices, download your draft and choose New to clear it."
+    ]
+  },
+  "open-pencil": {
+    "version": "0.18.5",
+    "description": [
+      "无需登录即可编辑示例设计，下载可继续修改的 .fig 文件。AI 辅助设计另需登录并连接主电脑。",
+      "Edit the sample as a guest and download an editable .fig file. AI design tools require sign-in and your connected PC."
+    ]
+  },
+  "opencut": {
+    "version": "0.1.1",
+    "description": [
+      "免登录可操作样例时间线、选择镜头和逐帧查看。",
+      "Explore a sample timeline, select a shot and step through frames without signing in."
+    ]
+  },
+  "opendaw": {
+    "version": "0.5.2",
+    "description": [
+      "可打开浏览器音频工作区。音频设备、工程存储和 AI 功能各有条件。",
+      "Explore the audio workspace. Check device, storage and AI requirements separately."
+    ]
+  },
+  "parchment": {
+    "version": "2026.8.23",
+    "description": [
+      "可以从内置文字冒险或自己的故事文件开始。",
+      "Start with the built-in adventure or a local story file."
+    ]
+  },
+  "peri": {
+    "version": "2.6.8",
+    "description": [
+      "可查看日历。访客资料会保存在当前浏览器，请避免使用共享设备。",
+      "Explore the calendar. Guest entries stay in the browser. Avoid shared devices."
+    ]
+  },
+  "prompt-optimizer": {
+    "version": "2.18.3",
+    "description": [
+      "访客可编辑草稿，在同一浏览器刷新后继续。调用模型需登录。",
+      "Edit a draft and reload it in this browser as a guest. Sign in to use a model."
+    ]
+  },
+  "qwerty-learner": {
+    "version": "0.1.0",
+    "description": [
+      "可以在浏览器选择章节和打字练习。",
+      "Choose a chapter for typing practice in the browser."
+    ]
+  },
+  "screenshot-to-code": {
+    "version": "0.1.2",
+    "description": [
+      "无需登录即可看内置示例、手机预览和 HTML。生成自己的页面需登录。",
+      "Explore a built-in example, mobile layout and HTML as a guest. Sign in to generate your own page."
+    ]
+  },
+  "stage": {
+    "version": "0.1.7",
+    "description": [
+      "可查看舞台与制作入口。使用模型和个人素材前请核对接入条件与授权。",
+      "Explore the stage and production views. Check access and media permissions before using a model or personal files."
+    ]
+  },
+  "storybook": {
+    "version": "0.1.14",
+    "description": [
+      "可免登录翻开内置短篇，试读故事。继续创作要按应用提示接入。",
+      "Start a built-in story without signing in. Follow the app’s prompts for authoring features."
+    ]
+  },
+  "storyforge": {
+    "version": "4.0.13",
+    "description": [
+      "可进入写作工作区。浏览器中的项目请及时另存。",
+      "Explore the writing workspace. Keep a separate copy of any browser project."
+    ]
+  },
+  "trek": {
+    "version": "5.3.1",
+    "description": [
+      "可以查看示例行程和旅行设置。",
+      "Inspect a sample itinerary and its settings."
+    ]
+  },
+  "youth-fantasy-engine": {
+    "version": "3.9.6",
+    "description": [
+      "可先看示范项目，再决定是否新建自己的作品。",
+      "Explore the demo project before creating your own."
+    ]
+  }
+}

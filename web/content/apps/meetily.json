@@ -1,0 +1,432 @@
+{
+  "schema_version": 2,
+  "app_id": "io.github.nimiplatform.meetily",
+  "slug": "meetily",
+  "publisher_id": "nimi-official",
+  "display_name": "Meetily",
+  "names": {
+    "en": "Meetily",
+    "zh": "Meetily 会议笔记"
+  },
+  "taglines": {
+    "en": "From meeting audio to decisions you can revisit",
+    "zh": "从会议录音找回原话，整理决定与待办"
+  },
+  "summaries": {
+    "en": "Record meetings on your PC, revisit the timestamped transcript, and turn discussions into editable meeting notes.",
+    "zh": "在电脑上录制或导入会议录音，按时间点回听原话，并将讨论整理成可编辑的会议纪要。"
+  },
+  "default_locale": "en",
+  "origin": "open-source-adapted",
+  "upstream": {
+    "name": "Meetily",
+    "url": "https://github.com/Zackriya-Solutions/meetily"
+  },
+  "distribution_modes": [
+    "desktop"
+  ],
+  "bundled_target": null,
+  "pc_targets": [
+    "macos-aarch64",
+    "windows-x86_64"
+  ],
+  "pc_target_releases": {
+    "macos-aarch64": {
+      "version": "0.5.0",
+      "size": 132492894,
+      "os": "macos",
+      "arch": "arm64",
+      "runtime_kind": "native"
+    },
+    "windows-x86_64": {
+      "version": "0.5.0",
+      "size": 170778794,
+      "os": "windows",
+      "arch": "x86_64",
+      "runtime_kind": "native"
+    }
+  },
+  "capabilities": [
+    "audio.transcribe",
+    "text.generate"
+  ],
+  "primary_genre": "audio-music",
+  "secondary_genres": [],
+  "tag_ids": [
+    "audio",
+    "notes",
+    "local-first"
+  ],
+  "accent_color": "#225F48",
+  "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T18:36:33.791Z",
+  "published_at": "2026-12-14T18:36:33.791Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.meetily/77e236ae7a4bce96895519bb3a1445615394e8c66fbe051d57824996f68e909b.png"
+      },
+      "alt": {
+        "en": "Meetily",
+        "zh": "Meetily 会议笔记"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1280,
+        "height": 720,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.meetily/074f5ad8b1a8d9dc43898d22ccd68b34f7fd07db8ba53b302fc2ec5c811f7863.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.meetily/074f5ad8b1a8d9dc43898d22ccd68b34f7fd07db8ba53b302fc2ec5c811f7863.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.meetily/074f5ad8b1a8d9dc43898d22ccd68b34f7fd07db8ba53b302fc2ec5c811f7863.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "A desktop microphone next to a green meeting notebook",
+        "zh": "桌面话筒和绿色会议笔记本"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1680,
+        "height": 720,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.meetily/bf0ca7d38b51b06d91548150ebdab57a2ecb526496283742b63876036f8b6a5d.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.meetily/bf0ca7d38b51b06d91548150ebdab57a2ecb526496283742b63876036f8b6a5d.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.meetily/bf0ca7d38b51b06d91548150ebdab57a2ecb526496283742b63876036f8b6a5d.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "A conference microphone and a notebook on a forest-green desk",
+        "zh": "深绿色桌面上的会议话筒和笔记本"
+      },
+      "focal_point": {
+        "x": 0.76,
+        "y": 0.55
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/meetily",
+  "safety_summary": {
+    "version": "0.5.0",
+    "declared": true
+  },
+  "displayed_version": "0.5.0",
+  "web": null,
+  "detail_status": "published",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "io.github.nimiplatform.meetily",
+    "default_locale": "en",
+    "primary_genre": "audio-music",
+    "secondary_genres": [],
+    "tag_ids": [
+      "audio",
+      "notes",
+      "local-first"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "Meetily",
+        "summary": "Record meetings on your PC, revisit the timestamped transcript, and turn discussions into editable meeting notes.",
+        "introduction_markdown": "# Meetily\n\nRecord a meeting on your PC, read what was said alongside the recording, and turn the transcript into editable notes.\n\n## First meeting\n\n1. Use the Nimi button at the edge of the window to choose a local transcription model with timestamps. For summaries, select a text model there too.\n2. Choose **New meeting**, enter a name, and select a microphone. Enable **Include system audio** to record sound playing on the computer. The system asks you to confirm. Meetily uses the audio and immediately releases the screen video. Participants should know that the meeting is being recorded.\n3. Choose **Record**. You can pause and resume. **Stop** finishes saving the recording and waits for the last transcription results. **Save recording for playback** controls whether the mixed audio is kept.\n4. To use an existing file, install FFmpeg on your PC and choose **Import audio**. Open the meeting from **Meeting history**. Choose **Play recording** and then a timestamp to listen from that point. **Re-transcribe** replaces the transcript after the new result is ready.\n5. Open **Summary**, choose a meeting template, and generate notes. You can edit the result and export Markdown. Use **Notes** for your own writing and choose **Save notes** before leaving.\n\n## Your data\n\nRecording and speech recognition take place on the PC. A transcription request requires a local execution route. If a cloud route is selected, the request fails before audio reaches a provider. A summary uses the text model you choose. Choosing a cloud model sends transcript text and summary instructions to that provider.\n\nMeetings and notes are saved in a SQLite library under the app’s Electron profile. Saved recordings and imported audio are stored alongside it. A small Nimi-managed record identifies the library for your current account and app registration. Reopen the same development registration to recover its meetings. A new registration or installed copy uses a separate profile. A recording interrupted before **Stop** may need **Re-transcribe** to rebuild its transcript from the saved audio.\n\nChoose **Import existing Meetily library** to copy meetings, transcripts, notes and summaries from a previous Meetily SQLite database. Existing records keep their edits. To reconnect an older meeting to its original recording, choose **Attach existing recording** and select the audio file yourself. Check the transcript and summary before sharing.\n\nMeetily Community Edition is by Zackriya Solutions and the Meetily contributors and is distributed under the MIT License. [Help and issues](https://github.com/nimiplatform/meetily/issues)\n",
+        "tagline": "From meeting audio to decisions you can revisit",
+        "highlights": [
+          {
+            "id": "transcript",
+            "title": "Find the words behind a decision",
+            "description": "Read the transcript next to its timestamps and play back the recording from any chosen moment.",
+            "showcase_id": "transcript"
+          },
+          {
+            "id": "actions",
+            "title": "Keep the next steps together",
+            "description": "Generate notes from the transcript and your chosen template, then review the decisions and action owners.",
+            "showcase_id": "actions"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "Meetily 会议笔记",
+        "summary": "在电脑上录制或导入会议录音，按时间点回听原话，并将讨论整理成可编辑的会议纪要。",
+        "introduction_markdown": "# Meetily\n\n在电脑上录制会议，按逐字稿时间点回听原声，或将逐字稿整理为可编辑的纪要。\n\n## 第一次使用\n\n1. 点击窗口侧边的 Nimi 按钮，选择支持时间戳的本机转写模型。需要生成纪要时，再选择文本模型。\n2. 选择 **New meeting**，输入会议名称并选择麦克风。需要录下电脑播放的声音时勾选 **Include system audio**，再在系统提示中确认。Meetily 只使用声音，获取音频后立即释放屏幕画面。请让与会者知晓本次录音。\n3. 点击 **Record** 开始，可随时暂停和继续。**Stop** 会保存录音并等待最后一段转写。**Save recording for playback** 决定是否保留音频供回放。\n4. 已有录音时，先在电脑上安装 FFmpeg，再选择 **Import audio** 导入。在 **Meeting history** 打开会议后，点击 **Play recording** 和时间戳即可回听。**Re-transcribe** 在新结果完成后替换逐字稿。\n5. 打开 **Summary**，选择模板并生成纪要。可以编辑结果并导出 Markdown，也可在 **Notes** 写自己的笔记，离开前点击 **Save notes**。\n\n## 会议数据\n\n采集和语音识别均在电脑上进行。转写要求本地执行路线，云端路线会在传送音频给提供方之前被拒绝。摘要使用你选择的文本模型。选择云端模型会将逐字稿和摘要要求发送给该提供方。\n\n逐字稿、个人笔记和纪要存入当前 Electron 配置目录下的 SQLite 数据库。保存的录音和导入的音频在同一资料库目录中。Nimi 托管一份小记录，为当前账号及 App 注册定位资料库。继续使用原开发注册可找回历史会议，新注册和安装版使用各自的目录。录音中途断开时，可以对已经保存的音频执行 **Re-transcribe** 恢复逐字稿。\n\n通过 **Import existing Meetily library** 从旧版 Meetily 的 SQLite 数据库导入会议、逐字稿、笔记与摘要。已有会议保留当前编辑。要恢复旧会议的音频关联，请选择 **Attach existing recording** 并选取原录音。请在分享前核对转写和纪要。\n\nMeetily 社区版由 Zackriya Solutions 与 Meetily 贡献者开发，采用 MIT 许可证。[帮助与问题反馈](https://github.com/nimiplatform/meetily/issues)\n",
+        "tagline": "从会议录音找回原话，整理决定与待办",
+        "highlights": [
+          {
+            "id": "transcript",
+            "title": "找到作出决定的那句话",
+            "description": "对照时间点阅读逐字稿，在电脑上从选定片段回听原声。",
+            "showcase_id": "transcript"
+          },
+          {
+            "id": "actions",
+            "title": "把后续任务写清楚",
+            "description": "按会议模板生成纪要，再核对关键决定、负责人和行动项。",
+            "showcase_id": "actions"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.meetily/77e236ae7a4bce96895519bb3a1445615394e8c66fbe051d57824996f68e909b.png"
+        },
+        "alt": {
+          "en": "Meetily",
+          "zh": "Meetily 会议笔记"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1280,
+          "height": 720,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.meetily/074f5ad8b1a8d9dc43898d22ccd68b34f7fd07db8ba53b302fc2ec5c811f7863.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.meetily/074f5ad8b1a8d9dc43898d22ccd68b34f7fd07db8ba53b302fc2ec5c811f7863.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.meetily/074f5ad8b1a8d9dc43898d22ccd68b34f7fd07db8ba53b302fc2ec5c811f7863.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "A desktop microphone next to a green meeting notebook",
+          "zh": "桌面话筒和绿色会议笔记本"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1680,
+          "height": 720,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.meetily/bf0ca7d38b51b06d91548150ebdab57a2ecb526496283742b63876036f8b6a5d.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.meetily/bf0ca7d38b51b06d91548150ebdab57a2ecb526496283742b63876036f8b6a5d.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.meetily/bf0ca7d38b51b06d91548150ebdab57a2ecb526496283742b63876036f8b6a5d.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "A conference microphone and a notebook on a forest-green desk",
+          "zh": "深绿色桌面上的会议话筒和笔记本"
+        },
+        "focal_point": {
+          "x": 0.76,
+          "y": 0.55
+        }
+      },
+      "showcase": [
+        {
+          "id": "transcript",
+          "kind": "poster",
+          "default": {
+            "width": 1408,
+            "height": 792,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.meetily/71b320050949d43409ae45dfae09f937fd523bbd7e6e9dc675c22df5217182e7.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.meetily/71b320050949d43409ae45dfae09f937fd523bbd7e6e9dc675c22df5217182e7.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.meetily/71b320050949d43409ae45dfae09f937fd523bbd7e6e9dc675c22df5217182e7.w960.webp"
+            }
+          },
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
+          "title": {
+            "en": "Read the meeting transcript",
+            "zh": "阅读会议逐字稿"
+          },
+          "caption": {
+            "en": "A sample recording transcribed on the PC appears in the meeting library.",
+            "zh": "电脑上转写的示例录音显示在会议资料库中。"
+          },
+          "alt": {
+            "en": "Meetily shows the timestamped discussion about a Friday design review.",
+            "zh": "Meetily 显示有关周五设计评审的带时间点逐字稿。"
+          }
+        },
+        {
+          "id": "actions",
+          "kind": "poster",
+          "default": {
+            "width": 1408,
+            "height": 792,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.meetily/02aa205fe03d449ce8ca47033f7d025bf1fafeb0a12e5ce777706f73db56eefe.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.meetily/02aa205fe03d449ce8ca47033f7d025bf1fafeb0a12e5ce777706f73db56eefe.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.meetily/02aa205fe03d449ce8ca47033f7d025bf1fafeb0a12e5ce777706f73db56eefe.w960.webp"
+            }
+          },
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
+          "title": {
+            "en": "Review decisions and action items",
+            "zh": "核对会议决定和行动项"
+          },
+          "caption": {
+            "en": "A standard meeting template organizes the example discussion and identifies who will bring the notebook.",
+            "zh": "标准会议模板将示例讨论整理成纪要，并注明谁负责携带笔记本。"
+          },
+          "alt": {
+            "en": "The generated design review notes list the meeting time and the action assigned to Alice.",
+            "zh": "生成的设计评审纪要列出了会议时间和 Alice 的待办事项。"
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#225F48",
+    "surface_tone": "dark"
+  },
+  "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.meetily",
+    "version": "0.5.0",
+    "display_name": "Meetily",
+    "summary": "Record meetings on your PC, revisit the timestamped transcript, and turn discussions into editable meeting notes.",
+    "readme_markdown": "# Meetily\n\nRecord a meeting on your PC, read what was said alongside the recording, and turn the transcript into editable notes.\n\n## First meeting\n\n1. Use the Nimi button at the edge of the window to choose a local transcription model with timestamps. For summaries, select a text model there too.\n2. Choose **New meeting**, enter a name, and select a microphone. Enable **Include system audio** to record sound playing on the computer. The system asks you to confirm. Meetily uses the audio and immediately releases the screen video. Participants should know that the meeting is being recorded.\n3. Choose **Record**. You can pause and resume. **Stop** finishes saving the recording and waits for the last transcription results. **Save recording for playback** controls whether the mixed audio is kept.\n4. To use an existing file, install FFmpeg on your PC and choose **Import audio**. Open the meeting from **Meeting history**. Choose **Play recording** and then a timestamp to listen from that point. **Re-transcribe** replaces the transcript after the new result is ready.\n5. Open **Summary**, choose a meeting template, and generate notes. You can edit the result and export Markdown. Use **Notes** for your own writing and choose **Save notes** before leaving.\n\n## Your data\n\nRecording and speech recognition take place on the PC. A transcription request requires a local execution route. If a cloud route is selected, the request fails before audio reaches a provider. A summary uses the text model you choose. Choosing a cloud model sends transcript text and summary instructions to that provider.\n\nMeetings and notes are saved in a SQLite library under the app’s Electron profile. Saved recordings and imported audio are stored alongside it. A small Nimi-managed record identifies the library for your current account and app registration. Reopen the same development registration to recover its meetings. A new registration or installed copy uses a separate profile. A recording interrupted before **Stop** may need **Re-transcribe** to rebuild its transcript from the saved audio.\n\nChoose **Import existing Meetily library** to copy meetings, transcripts, notes and summaries from a previous Meetily SQLite database. Existing records keep their edits. To reconnect an older meeting to its original recording, choose **Attach existing recording** and select the audio file yourself. Check the transcript and summary before sharing.\n\nMeetily Community Edition is by Zackriya Solutions and the Meetily contributors and is distributed under the MIT License. [Help and issues](https://github.com/nimiplatform/meetily/issues)\n",
+    "release_notes_markdown": "# Meetily 0.5.0 for Nimi\n\n- Record a meeting on your PC or import an audio file with FFmpeg installed.\n- Select a local transcription model in Nimi Center. Use timestamps to jump from a line in the transcript to the recording.\n- Choose a separate model for summaries. Edit the notes and export them as Markdown.\n\nTell participants before recording. If you choose a cloud summary model, the transcript is sent to that service. Review important details before sharing the notes.\n",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2024 Zackriya Solutions\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    "author": "Zackriya Solutions and Meetily contributors",
+    "homepage_url": "https://github.com/nimiplatform/meetily",
+    "support_url": "https://github.com/nimiplatform/meetily/issues",
+    "carriers": [
+      "native"
+    ],
+    "surface_tone": "light",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume"
+    ],
+    "ai_slots": [
+      {
+        "allowed_routes": [
+          "local"
+        ],
+        "capability_contract": "audio.transcribe",
+        "description": "On-device speech recognition model with timestamps for meeting recordings.",
+        "label": "Transcription Model",
+        "local_only": true,
+        "required": true,
+        "slot_id": "transcribe"
+      },
+      {
+        "capability_contract": "text.generate",
+        "description": "Text generation model used to write structured meeting notes and summaries.",
+        "label": "Summary Model",
+        "required": true,
+        "slot_id": "summary"
+      }
+    ],
+    "capability_contract_refs": [
+      "audio.transcribe",
+      "text.generate"
+    ],
+    "storage_policy": {
+      "kind": "app-owned-os-storage",
+      "os_storage_disclosure": [
+        {
+          "expected_size_band": "Depends on recording length and meeting count",
+          "path_pattern": "Electron host profile / Meetily",
+          "purpose": "Meeting transcripts, summaries, personal notes and recordings"
+        }
+      ]
+    },
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [
+          "health"
+        ],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [
+        "medical-diagnosis-treatment"
+      ],
+      "intended_audience": "general"
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Meetily",
+          "introduction_markdown": "# Meetily\n\nRecord a meeting on your PC, read what was said alongside the recording, and turn the transcript into editable notes.\n\n## First meeting\n\n1. Use the Nimi button at the edge of the window to choose a local transcription model with timestamps. For summaries, select a text model there too.\n2. Choose **New meeting**, enter a name, and select a microphone. Enable **Include system audio** to record sound playing on the computer. The system asks you to confirm. Meetily uses the audio and immediately releases the screen video. Participants should know that the meeting is being recorded.\n3. Choose **Record**. You can pause and resume. **Stop** finishes saving the recording and waits for the last transcription results. **Save recording for playback** controls whether the mixed audio is kept.\n4. To use an existing file, install FFmpeg on your PC and choose **Import audio**. Open the meeting from **Meeting history**. Choose **Play recording** and then a timestamp to listen from that point. **Re-transcribe** replaces the transcript after the new result is ready.\n5. Open **Summary**, choose a meeting template, and generate notes. You can edit the result and export Markdown. Use **Notes** for your own writing and choose **Save notes** before leaving.\n\n## Your data\n\nRecording and speech recognition take place on the PC. A transcription request requires a local execution route. If a cloud route is selected, the request fails before audio reaches a provider. A summary uses the text model you choose. Choosing a cloud model sends transcript text and summary instructions to that provider.\n\nMeetings and notes are saved in a SQLite library under the app’s Electron profile. Saved recordings and imported audio are stored alongside it. A small Nimi-managed record identifies the library for your current account and app registration. Reopen the same development registration to recover its meetings. A new registration or installed copy uses a separate profile. A recording interrupted before **Stop** may need **Re-transcribe** to rebuild its transcript from the saved audio.\n\nChoose **Import existing Meetily library** to copy meetings, transcripts, notes and summaries from a previous Meetily SQLite database. Existing records keep their edits. To reconnect an older meeting to its original recording, choose **Attach existing recording** and select the audio file yourself. Check the transcript and summary before sharing.\n\nMeetily Community Edition is by Zackriya Solutions and the Meetily contributors and is distributed under the MIT License. [Help and issues](https://github.com/nimiplatform/meetily/issues)\n",
+          "summary": "Record meetings on your PC, revisit the timestamped transcript, and turn discussions into editable meeting notes."
+        },
+        "zh": {
+          "display_name": "Meetily 会议笔记",
+          "introduction_markdown": "# Meetily\n\n在电脑上录制会议，按逐字稿时间点回听原声，或将逐字稿整理为可编辑的纪要。\n\n## 第一次使用\n\n1. 点击窗口侧边的 Nimi 按钮，选择支持时间戳的本机转写模型。需要生成纪要时，再选择文本模型。\n2. 选择 **New meeting**，输入会议名称并选择麦克风。需要录下电脑播放的声音时勾选 **Include system audio**，再在系统提示中确认。Meetily 只使用声音，获取音频后立即释放屏幕画面。请让与会者知晓本次录音。\n3. 点击 **Record** 开始，可随时暂停和继续。**Stop** 会保存录音并等待最后一段转写。**Save recording for playback** 决定是否保留音频供回放。\n4. 已有录音时，先在电脑上安装 FFmpeg，再选择 **Import audio** 导入。在 **Meeting history** 打开会议后，点击 **Play recording** 和时间戳即可回听。**Re-transcribe** 在新结果完成后替换逐字稿。\n5. 打开 **Summary**，选择模板并生成纪要。可以编辑结果并导出 Markdown，也可在 **Notes** 写自己的笔记，离开前点击 **Save notes**。\n\n## 会议数据\n\n采集和语音识别均在电脑上进行。转写要求本地执行路线，云端路线会在传送音频给提供方之前被拒绝。摘要使用你选择的文本模型。选择云端模型会将逐字稿和摘要要求发送给该提供方。\n\n逐字稿、个人笔记和纪要存入当前 Electron 配置目录下的 SQLite 数据库。保存的录音和导入的音频在同一资料库目录中。Nimi 托管一份小记录，为当前账号及 App 注册定位资料库。继续使用原开发注册可找回历史会议，新注册和安装版使用各自的目录。录音中途断开时，可以对已经保存的音频执行 **Re-transcribe** 恢复逐字稿。\n\n通过 **Import existing Meetily library** 从旧版 Meetily 的 SQLite 数据库导入会议、逐字稿、笔记与摘要。已有会议保留当前编辑。要恢复旧会议的音频关联，请选择 **Attach existing recording** 并选取原录音。请在分享前核对转写和纪要。\n\nMeetily 社区版由 Zackriya Solutions 与 Meetily 贡献者开发，采用 MIT 许可证。[帮助与问题反馈](https://github.com/nimiplatform/meetily/issues)\n",
+          "summary": "在电脑上录制或导入会议录音，按时间点回听原话，并将讨论整理成可编辑的会议纪要。"
+        }
+      }
+    },
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "0.5.0",
+        "size": 132492894,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
+      },
+      "windows-x86_64": {
+        "version": "0.5.0",
+        "size": 170778794,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
+      }
+    }
+  }
+}

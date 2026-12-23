@@ -1,0 +1,493 @@
+{
+  "schema_version": 2,
+  "app_id": "nimi.storybook",
+  "slug": "storybook",
+  "publisher_id": "nimi-official",
+  "display_name": "Storybook",
+  "names": {
+    "en": "Storybook",
+    "zh": "Storybook",
+    "zh-CN": "Storybook"
+  },
+  "taglines": {
+    "en": "Follow a light through the fog, choose a path or write a branch of your own.",
+    "zh": "循着雾里的灯光走下去，选一条路，或亲手写出下一条分支。",
+    "zh-CN": "循着雾里的灯光走下去，选一条路，或亲手写出下一条分支。"
+  },
+  "summaries": {
+    "en": "Read and create interactive stories where characters, choices, and narrative move together.",
+    "zh": "阅读和创作互动故事，让角色、选择与叙事共同推进故事体验。",
+    "zh-CN": "阅读和创作互动故事，让角色、选择与叙事共同推进故事体验。"
+  },
+  "default_locale": "en",
+  "origin": "nimi-official",
+  "upstream": null,
+  "distribution_modes": [
+    "desktop",
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "0.1.13",
+      "size": 2363945,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "capabilities": [
+    "text.generate"
+  ],
+  "primary_genre": "ai-games",
+  "secondary_genres": [],
+  "tag_ids": [
+    "interactive-fiction"
+  ],
+  "accent_color": "#365B45",
+  "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 2,
+  "updated_at": "2026-12-14T18:33:33.287Z",
+  "published_at": "2026-12-14T18:33:33.287Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/nimi.storybook/cc73e1042572301f572b7d3ef634bf202a837d2f2414c738924afadd2a5c67e4.png"
+      },
+      "alt": {
+        "en": "Storybook",
+        "zh": "Storybook",
+        "zh-CN": "Storybook"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.storybook/21d8108b8e15b5352dc51ef6609c39f6ac8843bbdbaeb597c4d7b9246af50db7.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/nimi.storybook/21d8108b8e15b5352dc51ef6609c39f6ac8843bbdbaeb597c4d7b9246af50db7.w480.webp",
+          "w960": "https://media.nimi.ai/nimi.storybook/21d8108b8e15b5352dc51ef6609c39f6ac8843bbdbaeb597c4d7b9246af50db7.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "A train with glowing windows waits at a lakeside station as the sun sets behind the mountains.",
+        "zh": "暮色中的湖畔车站，亮着暖灯的列车停在群山脚下。"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1680,
+        "height": 720,
+        "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.storybook/ef98daed8a803706d963952cadba030ca1d5ad4caf04ff77a818facd4bb18594.webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/nimi.storybook/ef98daed8a803706d963952cadba030ca1d5ad4caf04ff77a818facd4bb18594.w480.webp",
+          "w960": "https://media.nimi.ai/nimi.storybook/ef98daed8a803706d963952cadba030ca1d5ad4caf04ff77a818facd4bb18594.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "A lone figure follows a wet stone pier toward a lighthouse and a village in the fog.",
+        "zh": "孤独的身影沿着湿漉漉的石码头走向雾中的灯塔和村庄。"
+      },
+      "focal_point": {
+        "x": 0.66,
+        "y": 0.56
+      }
+    }
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/nimiplatform/nimiapp-storybook",
+  "safety_summary": {
+    "version": "0.1.13",
+    "declared": true
+  },
+  "displayed_version": "0.1.13",
+  "web": {
+    "url": "https://storybook.nimi.xyz/",
+    "version": "0.1.14",
+    "client_id": "nimi.storybook.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
+  "detail_status": "published",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "nimi.storybook",
+    "default_locale": "en",
+    "primary_genre": "ai-games",
+    "secondary_genres": [],
+    "tag_ids": [
+      "interactive-fiction"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "Storybook",
+        "summary": "Read and create interactive stories where characters, choices, and narrative move together.",
+        "introduction_markdown": "# Storybook User Guide\n\nChoose a story from the shelf and follow a branch. Import character cards and lorebooks in **Play**, or use **Studio** to turn your own writing into a branching story.\n\n---\n\n## Getting Started & Connecting to Nimi\n\n- **Desktop App**: Open Storybook from the Nimi Home app library. It automatically uses your active Nimi Home account.\n- **Hosted Web**: Open Storybook from the [Nimi App Storefront](https://nimi.ai/apps/storybook) or [storybook.nimi.xyz](https://storybook.nimi.xyz/), sign in via the official Nimi account page, and connect to your primary PC's Runtime. On first connection from this Web origin, review and approve the source once in Nimi Home on your primary PC (**Settings → Account Security → Remote access**).\n- **Host PC & AI Model Setup**: Keep Nimi Home and Runtime running on your primary PC. You can read authored branches without a model once the story loads. For character chat, improvisation or adaptation, open AI Models in Nimi Center and choose a text model. Save before signing out.\n\n---\n\n## Reader Guide (Play)\n\n### 1. Story Shelf & Content Import\n- **Curated Original Stories**: Your shelf includes three complete branching short stories out of the box—*Letters from Fog Harbor* (《雾港来信》), *The Last Train Without a Terminus* (《末班车没有终点》), and *The Rainy Day Letter Shop* (《雨天营业的信件店》).\n- **Import Characters & Worlds**: Select **Import Character or Work** to drop or paste **Character Card V2 (JSON / PNG)**, **Storybook works (JSON)**, and **Lorebooks (JSON)** up to **8 MiB** per file (these are story and character content files, not `.nimiapp` app installers). When a PNG contains multiple embedded character payloads, Storybook lets you inspect and choose which version to import while preserving original card fields.\n\n### 2. Branching Choices & AI Improvisation\n- **Guided Choices & Free-Text Input**: Authored stories advance through contextual scene choices. Whenever you want to ask an off-script question or speak freely to the character in scene, expand the **AI Improvisation** input; after the character responds, the scene's choices remain ready to move the plot forward.\n- **Direct Character Card Play**: Plain Character Card V2 files support immediate open-ended conversation and alternate greetings without requiring chapters or a Storybook Bible.\n\n### 3. Timeline Forking, Reading Comfort & Endings\n- **Rewind & Branch**: Open **My Storyline** in the reader header to review every checkpoint you passed and fork onto an alternate path; earlier journeys remain saved under **My Footprints**.\n- **Reading Controls**: Use the `Aa` control to adjust font size and toggle Day / Night reading mode. How choices affect variables, relationships, or endings depends on each work's authored rules.\n\n---\n\n## Creator Guide (Studio)\n\n### 1. Build Standalone Works\n- Select **New Experience Work** in Studio to author a portable Storybook work using a guided form paired with a live-validated JSON definition editor. Configure title, summary, creative direction, role slots, default character cards, and lorebooks, then save to your shelf or export as standalone JSON.\n\n### 2. Adapt Narrative Text into Branching Stories\n- Select **Adapt from Narrative Text** to paste or import a `.txt` or `.md` excerpt up to **8,000 characters** (or start from built-in story seeds) and pick a narrative direction.\n- AI drafts an editable story foundation—title, premise, world background, player perspective, core tension, narrative voice, and character cast—for your review. Once you approve the foundation, Storybook generates a branching chapter and runs a continuity pass.\n- Inside the project workbench, switch across **Story Setup**, **Branches & Playtest**, **Advanced Editor**, and **Creative Memory** to inspect scene reachability, refine continuity with revision notes, publish to your local Play shelf, or export `.storybook.json`.\n\n---\n\n## Data Handling & Privacy\n\n- **Private Storage on Your Primary PC**: Unpublished drafts, imported character cards and lorebooks, saved runs, and dialogue transcripts are stored in Nimi App private storage scoped to your account and Storybook on your primary PC. They are never mixed into shared LocalAgent memory.\n- **AI Routing & Explicit Export**: AI calls follow the Local or Cloud route you select in **Settings & AI**. When using a Cloud route, only the story and dialogue context required for that turn is sent to your chosen provider. Exporting a JSON file is always an explicit user action.\n\n---\n\n## Current Limitations & Help\n\n- **Pre-Alpha & In-App UI Language**: Storybook is in Pre-Alpha. The in-app interface is currently presented in Simplified Chinese, while storefront metadata and user documentation are provided in both Chinese and English.\n- **External Link Policy**: Inside the desktop managed carrier, only validated `https://` links open in your system browser; plaintext `http://` links in story prose render as plain text.\n- **Disconnects & Unsaved Edits**: If the connection drops, content already open on the page remains readable, while saving, importing, and AI generation require an active connection. Unsaved edits stay only on the current page and can be lost if you sign out or close the tab; reconnecting never auto-replays interrupted AI requests.\n- **Source & Support**: Visit the [Storybook repository](https://github.com/nimiplatform/nimiapp-storybook) or report issues on [GitHub Issues](https://github.com/nimiplatform/nimiapp-storybook/issues).\n",
+        "tagline": "Follow a light through the fog, choose a path or write a branch of your own.",
+        "highlights": [
+          {
+            "id": "play-shelf",
+            "title": "Pick a world",
+            "description": "Start with one of three built-in stories in Chinese. Once a story loads, you can follow its written choices without an AI model.",
+            "showcase_id": "play-shelf"
+          },
+          {
+            "id": "play-reading",
+            "title": "What if you chose differently?",
+            "description": "Visit an earlier choice in your storyline and explore another branch while keeping the path you took before.",
+            "showcase_id": "play-reading"
+          },
+          {
+            "id": "studio-home",
+            "title": "Take the author’s seat",
+            "description": "Bring a passage of your own to Studio. Review the proposed setting and characters, then play through the resulting branches.",
+            "showcase_id": "studio-home"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "Storybook",
+        "summary": "阅读和创作互动故事，让角色、选择与叙事共同推进故事体验。",
+        "introduction_markdown": "# Storybook 使用指南\n\n在「发现故事」里选一本短篇，从一个岔路读下去。也可以导入自己的角色卡和世界设定，或在「创作间」把一段文字改成能试玩的分支故事。\n\n---\n\n## 快速开始与连接 Nimi\n\n- **桌面版**：从 Nimi Home 的应用列表打开，自动沿用 Home 当前登录账号。\n- **网页版**：从 [Nimi 应用页](https://nimi.ai/apps/storybook) 或 [Storybook 网页版](https://storybook.nimi.xyz/) 进入，通过 Nimi 官方页面登录并连接此账号的主 Runtime；首次接入该网页来源需要在主 PC 的 Nimi Home（**Settings → Account Security → Remote access**）核对并允许一次。\n- **主机与模型要求**：请保持主电脑上的 Nimi Home 和 Runtime 运行。故事加载后，阅读和选择已有分支无需模型。即兴对话或改编原文时，在 Nimi Center 的「AI 模型」中选择文字模型。退出前请先保存。\n\n---\n\n## 读者指南（发现故事 · Play）\n\n### 1. 书架与导入外部内容\n- **内置原创故事**：首次打开书架即包含三部完整分支短篇——《雾港来信》、《末班车没有终点》和《雨天营业的信件店》，可直接点击翻开阅读。\n- **导入角色卡与世界资料**：点击「导入角色或作品」，支持拖入或粘贴 **Character Card V2（JSON / PNG）**、**Storybook 作品（JSON）** 与 **Lorebook（JSON）**，单文件上限 **8 MiB**（此处导入的是故事与角色内容文件，而非 `.nimiapp` 应用安装包）。如果一张 PNG 角色卡内含多个角色数据块，导入界面会列出各版本供核对选择，并保留角色卡原有字段。\n\n### 2. 分支抉择与 AI 即兴对话\n- **推荐行动与自由交互**：带有分支编排的作品可通过场景下方的情境选项推进剧情；若在当前场景有额外想法，可展开「我想说点别的（AI 即兴对话）」直接与在场角色交流，对话后仍可按选项继续推进。\n- **开放式角色卡体验**：导入普通 Character Card V2 后可直接选择开场白并展开开放式互动，不强求预设章节或固定选项数量。\n\n### 3. 故事线回溯、阅读设置与多结局\n- **故事线与分叉**：阅读时点击顶部「我的故事线」可回看已走过的每个节点，并从任意历史岔路分叉开启新路线，原有经历会保留在「我的足迹」中。\n- **阅读偏好**：点击顶部 `Aa` 可调整正文字号并切换日间 / 夜读模式。选择对剧情走向、变量或结局的影响取决于具体作品的设定。\n\n---\n\n## 创作者指南（创作间 · Studio）\n\n### 1. 新建体验作品\n- 在「创作间」点击「新建体验作品」，可通过左侧可视化表单与右侧实时校验的 Storybook 作品 JSON 编辑器同步编排作品名、简介、创作意图、角色位、默认角色卡与世界资料（Lorebook），并支持导出独立 JSON 文件或另存副本。\n\n### 2. 从叙事文本改编\n- 点击「从叙事文本改编」，粘贴或导入不超过 **8,000 字** 的 `.txt` / `.md` 文本（也可从内置灵感种子开始）并选择改编方向。\n- AI 会先提炼故事简介、世界背景、玩家身份、核心两难、叙述风格与角色阵容供创作者逐项审阅和修改；确认设定后，再生成完整分支章节并执行连贯性检查。\n- 在项目工作台可切换「故事设定」「分支与试玩」「高级编辑」「创作记忆」，检查场景连通性、填写优化意见迭代修改、放上书架试玩或导出 `.storybook.json`。\n\n---\n\n## 数据去向与隐私\n\n- **主 PC 私有存储**：所有未发布的创作草稿、导入的角色卡与世界资料、游玩存档及对话记录均通过 Nimi 保存于当前账号、本应用专属的主 PC Runtime 存储中，不会写入外部 LocalAgent 的共享记忆。\n- **AI 路由与导出边界**：AI 请求严格遵循你在「设置与 AI」中选定的 Local 或 Cloud 路由；使用 Cloud 路由时，仅将当前回合所需的设定与对话上下文发送给所选服务商。导出 JSON 为用户显式触发的本地操作。\n\n---\n\n## 当前限制与获取帮助\n\n- **阶段与界面语言**：Storybook 处于 Pre-Alpha 阶段；当前应用内界面语言为简体中文（商店介绍与使用指南提供中英双语）。\n- **外部链接边界**：桌面受管容器仅在系统默认浏览器中打开安全的 `https://` 外部网页链接，正文中的明文 `http://` 地址会降级为纯文本展示。\n- **断线与未保存编辑**：连接断开后可继续阅读当前页面已打开的内容，但保存、导入和 AI 生成需要重新建立连接。未保存编辑仅停留在当前页面，退出账号或关闭标签页可能丢失，请及时保存；重新连接后不会自动重发中断的 AI 请求。\n- **源码与问题反馈**：访问 [Storybook 开源仓库](https://github.com/nimiplatform/nimiapp-storybook) 或前往 [GitHub Issues 反馈问题](https://github.com/nimiplatform/nimiapp-storybook/issues)。\n",
+        "tagline": "循着雾里的灯光走下去，选一条路，或亲手写出下一条分支。",
+        "highlights": [
+          {
+            "id": "play-shelf",
+            "title": "打开一个故事",
+            "description": "从三篇内置中文故事里挑一篇。加载完成后，不用配置 AI 模型也能沿着已有选项读下去。",
+            "showcase_id": "play-shelf"
+          },
+          {
+            "id": "play-reading",
+            "title": "如果当时选了另一条路呢？",
+            "description": "打开「我的故事线」，回到之前的选择，换条路继续读。原来的故事线也会保留。",
+            "showcase_id": "play-reading"
+          },
+          {
+            "id": "studio-home",
+            "title": "到创作间动笔",
+            "description": "把自己写的一段文字带到创作间，先核对世界设定和角色，再编排分支，亲自走一遍。",
+            "showcase_id": "studio-home"
+          }
+        ]
+      },
+      "zh-CN": {
+        "display_name": "Storybook",
+        "summary": "阅读和创作互动故事，让角色、选择与叙事共同推进故事体验。",
+        "introduction_markdown": "# Storybook 使用指南\n\n在「发现故事」里选一本短篇，从一个岔路读下去。也可以导入自己的角色卡和世界设定，或在「创作间」把一段文字改成能试玩的分支故事。\n\n---\n\n## 快速开始与连接 Nimi\n\n- **桌面版**：从 Nimi Home 的应用列表打开，自动沿用 Home 当前登录账号。\n- **网页版**：从 [Nimi 应用页](https://nimi.ai/apps/storybook) 或 [Storybook 网页版](https://storybook.nimi.xyz/) 进入，通过 Nimi 官方页面登录并连接此账号的主 Runtime；首次接入该网页来源需要在主 PC 的 Nimi Home（**Settings → Account Security → Remote access**）核对并允许一次。\n- **主机与模型要求**：请保持主电脑上的 Nimi Home 和 Runtime 运行。故事加载后，阅读和选择已有分支无需模型。即兴对话或改编原文时，在 Nimi Center 的「AI 模型」中选择文字模型。退出前请先保存。\n\n---\n\n## 读者指南（发现故事 · Play）\n\n### 1. 书架与导入外部内容\n- **内置原创故事**：首次打开书架即包含三部完整分支短篇——《雾港来信》、《末班车没有终点》和《雨天营业的信件店》，可直接点击翻开阅读。\n- **导入角色卡与世界资料**：点击「导入角色或作品」，支持拖入或粘贴 **Character Card V2（JSON / PNG）**、**Storybook 作品（JSON）** 与 **Lorebook（JSON）**，单文件上限 **8 MiB**（此处导入的是故事与角色内容文件，而非 `.nimiapp` 应用安装包）。如果一张 PNG 角色卡内含多个角色数据块，导入界面会列出各版本供核对选择，并保留角色卡原有字段。\n\n### 2. 分支抉择与 AI 即兴对话\n- **推荐行动与自由交互**：带有分支编排的作品可通过场景下方的情境选项推进剧情；若在当前场景有额外想法，可展开「我想说点别的（AI 即兴对话）」直接与在场角色交流，对话后仍可按选项继续推进。\n- **开放式角色卡体验**：导入普通 Character Card V2 后可直接选择开场白并展开开放式互动，不强求预设章节或固定选项数量。\n\n### 3. 故事线回溯、阅读设置与多结局\n- **故事线与分叉**：阅读时点击顶部「我的故事线」可回看已走过的每个节点，并从任意历史岔路分叉开启新路线，原有经历会保留在「我的足迹」中。\n- **阅读偏好**：点击顶部 `Aa` 可调整正文字号并切换日间 / 夜读模式。选择对剧情走向、变量或结局的影响取决于具体作品的设定。\n\n---\n\n## 创作者指南（创作间 · Studio）\n\n### 1. 新建体验作品\n- 在「创作间」点击「新建体验作品」，可通过左侧可视化表单与右侧实时校验的 Storybook 作品 JSON 编辑器同步编排作品名、简介、创作意图、角色位、默认角色卡与世界资料（Lorebook），并支持导出独立 JSON 文件或另存副本。\n\n### 2. 从叙事文本改编\n- 点击「从叙事文本改编」，粘贴或导入不超过 **8,000 字** 的 `.txt` / `.md` 文本（也可从内置灵感种子开始）并选择改编方向。\n- AI 会先提炼故事简介、世界背景、玩家身份、核心两难、叙述风格与角色阵容供创作者逐项审阅和修改；确认设定后，再生成完整分支章节并执行连贯性检查。\n- 在项目工作台可切换「故事设定」「分支与试玩」「高级编辑」「创作记忆」，检查场景连通性、填写优化意见迭代修改、放上书架试玩或导出 `.storybook.json`。\n\n---\n\n## 数据去向与隐私\n\n- **主 PC 私有存储**：所有未发布的创作草稿、导入的角色卡与世界资料、游玩存档及对话记录均通过 Nimi 保存于当前账号、本应用专属的主 PC Runtime 存储中，不会写入外部 LocalAgent 的共享记忆。\n- **AI 路由与导出边界**：AI 请求严格遵循你在「设置与 AI」中选定的 Local 或 Cloud 路由；使用 Cloud 路由时，仅将当前回合所需的设定与对话上下文发送给所选服务商。导出 JSON 为用户显式触发的本地操作。\n\n---\n\n## 当前限制与获取帮助\n\n- **阶段与界面语言**：Storybook 处于 Pre-Alpha 阶段；当前应用内界面语言为简体中文（商店介绍与使用指南提供中英双语）。\n- **外部链接边界**：桌面受管容器仅在系统默认浏览器中打开安全的 `https://` 外部网页链接，正文中的明文 `http://` 地址会降级为纯文本展示。\n- **断线与未保存编辑**：连接断开后可继续阅读当前页面已打开的内容，但保存、导入和 AI 生成需要重新建立连接。未保存编辑仅停留在当前页面，退出账号或关闭标签页可能丢失，请及时保存；重新连接后不会自动重发中断的 AI 请求。\n- **源码与问题反馈**：访问 [Storybook 开源仓库](https://github.com/nimiplatform/nimiapp-storybook) 或前往 [GitHub Issues 反馈问题](https://github.com/nimiplatform/nimiapp-storybook/issues)。\n",
+        "tagline": "循着雾里的灯光走下去，选一条路，或亲手写出下一条分支。",
+        "highlights": [
+          {
+            "id": "play-shelf",
+            "title": "打开一个故事",
+            "description": "从三篇内置中文故事里挑一篇。加载完成后，不用配置 AI 模型也能沿着已有选项读下去。",
+            "showcase_id": "play-shelf"
+          },
+          {
+            "id": "play-reading",
+            "title": "如果当时选了另一条路呢？",
+            "description": "打开「我的故事线」，回到之前的选择，换条路继续读。原来的故事线也会保留。",
+            "showcase_id": "play-reading"
+          },
+          {
+            "id": "studio-home",
+            "title": "到创作间动笔",
+            "description": "把自己写的一段文字带到创作间，先核对世界设定和角色，再编排分支，亲自走一遍。",
+            "showcase_id": "studio-home"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/nimi.storybook/cc73e1042572301f572b7d3ef634bf202a837d2f2414c738924afadd2a5c67e4.png"
+        },
+        "alt": {
+          "en": "Storybook",
+          "zh": "Storybook",
+          "zh-CN": "Storybook"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.storybook/21d8108b8e15b5352dc51ef6609c39f6ac8843bbdbaeb597c4d7b9246af50db7.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/nimi.storybook/21d8108b8e15b5352dc51ef6609c39f6ac8843bbdbaeb597c4d7b9246af50db7.w480.webp",
+            "w960": "https://media.nimi.ai/nimi.storybook/21d8108b8e15b5352dc51ef6609c39f6ac8843bbdbaeb597c4d7b9246af50db7.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "A train with glowing windows waits at a lakeside station as the sun sets behind the mountains.",
+          "zh": "暮色中的湖畔车站，亮着暖灯的列车停在群山脚下。"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1680,
+          "height": 720,
+          "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.storybook/ef98daed8a803706d963952cadba030ca1d5ad4caf04ff77a818facd4bb18594.webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/nimi.storybook/ef98daed8a803706d963952cadba030ca1d5ad4caf04ff77a818facd4bb18594.w480.webp",
+            "w960": "https://media.nimi.ai/nimi.storybook/ef98daed8a803706d963952cadba030ca1d5ad4caf04ff77a818facd4bb18594.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "A lone figure follows a wet stone pier toward a lighthouse and a village in the fog.",
+          "zh": "孤独的身影沿着湿漉漉的石码头走向雾中的灯塔和村庄。"
+        },
+        "focal_point": {
+          "x": 0.66,
+          "y": 0.56
+        }
+      },
+      "showcase": [
+        {
+          "id": "play-shelf",
+          "kind": "poster",
+          "target_carrier": "all",
+          "is_fictional_sample": false,
+          "title": {
+            "en": "Three doors into a story",
+            "zh": "从三本书里挑一本"
+          },
+          "caption": {
+            "en": "A letter shop in the rain, the last train or a fogbound harbor? Start a new story or return to your place on the shelf.",
+            "zh": "是雨夜里的信件店、没有终点的末班车，还是藏着来信的雾港？从书架打开一本，也可以继续上次的旅程。"
+          },
+          "alt": {
+            "en": "The Chinese bookshelf shows three illustrated covers and a shortcut to resume the harbor story.",
+            "zh": "中文书架上方是《雾港来信》的续读入口，下方并排放着信件店、列车和雾港三张封面。"
+          },
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.storybook/86de4721d8992831a021112b8073a7a6861485f9e597d38b3de1a4a492ca6125.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.storybook/86de4721d8992831a021112b8073a7a6861485f9e597d38b3de1a4a492ca6125.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.storybook/86de4721d8992831a021112b8073a7a6861485f9e597d38b3de1a4a492ca6125.w960.webp"
+            }
+          }
+        },
+        {
+          "id": "play-reading",
+          "kind": "poster",
+          "target_carrier": "all",
+          "is_fictional_sample": false,
+          "title": {
+            "en": "Seven seconds of darkness",
+            "zh": "第七秒的黑暗"
+          },
+          "caption": {
+            "en": "Footsteps sound below the lighthouse. In this scene from the built-in harbor story, choose what to do with the photograph.",
+            "zh": "灯塔楼下传来脚步声。在《雾港来信》这一幕里，你要怎么处理刚发现的照片？"
+          },
+          "alt": {
+            "en": "A lighthouse illustration accompanies the Chinese scene text, with two choices below the last paragraph.",
+            "zh": "左侧是《雾港来信》的灯塔插画，右侧「第七秒的黑暗」正文下方展开两个选项。"
+          },
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.storybook/9a0014facd83b4b8abdb940ebf87c7cf4e1f2631b784c1e9e0a0274aeaecf0ab.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.storybook/9a0014facd83b4b8abdb940ebf87c7cf4e1f2631b784c1e9e0a0274aeaecf0ab.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.storybook/9a0014facd83b4b8abdb940ebf87c7cf4e1f2631b784c1e9e0a0274aeaecf0ab.w960.webp"
+            }
+          }
+        },
+        {
+          "id": "studio-home",
+          "kind": "poster",
+          "target_carrier": "all",
+          "is_fictional_sample": false,
+          "title": {
+            "en": "Start a story of your own",
+            "zh": "把一段文字变成能玩的故事"
+          },
+          "caption": {
+            "en": "Open Studio to begin a new work or adapt prose into a branching story. This app’s interface is in Simplified Chinese.",
+            "zh": "进入创作间，新建一部作品，或者从已有的叙事文本开始改编。"
+          },
+          "alt": {
+            "en": "The Chinese Studio screen pairs two creation options with an illustration of a warmly lit shop in a rainy garden.",
+            "zh": "创作间左侧提供新建作品和改编文本两个入口，右侧是雨夜花园中亮着灯的小店。"
+          },
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.storybook/29a2f800849739293f71da2f526ca5fe58cd95eabc4e1e3c901fb13fa8b247f8.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.storybook/29a2f800849739293f71da2f526ca5fe58cd95eabc4e1e3c901fb13fa8b247f8.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.storybook/29a2f800849739293f71da2f526ca5fe58cd95eabc4e1e3c901fb13fa8b247f8.w960.webp"
+            }
+          }
+        }
+      ]
+    },
+    "rev": 2,
+    "accent_color": "#365B45",
+    "surface_tone": "dark"
+  },
+  "technical": {
+    "schema_version": 1,
+    "app_id": "nimi.storybook",
+    "version": "0.1.13",
+    "display_name": "Storybook",
+    "summary": "Read and create interactive stories where characters, choices, and narrative move together.",
+    "readme_markdown": "# Storybook User Guide\n\nChoose a story from the shelf and follow a branch. Import character cards and lorebooks in **Play**, or use **Studio** to turn your own writing into a branching story.\n\n---\n\n## Getting Started & Connecting to Nimi\n\n- **Desktop App**: Open Storybook from the Nimi Home app library. It automatically uses your active Nimi Home account.\n- **Hosted Web**: Open Storybook from the [Nimi App Storefront](https://nimi.ai/apps/storybook) or [storybook.nimi.xyz](https://storybook.nimi.xyz/), sign in via the official Nimi account page, and connect to your primary PC's Runtime. On first connection from this Web origin, review and approve the source once in Nimi Home on your primary PC (**Settings → Account Security → Remote access**).\n- **Host PC & AI Model Setup**: Keep Nimi Home and Runtime running on your primary PC. You can read authored branches without a model once the story loads. For character chat, improvisation or adaptation, open AI Models in Nimi Center and choose a text model. Save before signing out.\n\n---\n\n## Reader Guide (Play)\n\n### 1. Story Shelf & Content Import\n- **Curated Original Stories**: Your shelf includes three complete branching short stories out of the box—*Letters from Fog Harbor* (《雾港来信》), *The Last Train Without a Terminus* (《末班车没有终点》), and *The Rainy Day Letter Shop* (《雨天营业的信件店》).\n- **Import Characters & Worlds**: Select **Import Character or Work** to drop or paste **Character Card V2 (JSON / PNG)**, **Storybook works (JSON)**, and **Lorebooks (JSON)** up to **8 MiB** per file (these are story and character content files, not `.nimiapp` app installers). When a PNG contains multiple embedded character payloads, Storybook lets you inspect and choose which version to import while preserving original card fields.\n\n### 2. Branching Choices & AI Improvisation\n- **Guided Choices & Free-Text Input**: Authored stories advance through contextual scene choices. Whenever you want to ask an off-script question or speak freely to the character in scene, expand the **AI Improvisation** input; after the character responds, the scene's choices remain ready to move the plot forward.\n- **Direct Character Card Play**: Plain Character Card V2 files support immediate open-ended conversation and alternate greetings without requiring chapters or a Storybook Bible.\n\n### 3. Timeline Forking, Reading Comfort & Endings\n- **Rewind & Branch**: Open **My Storyline** in the reader header to review every checkpoint you passed and fork onto an alternate path; earlier journeys remain saved under **My Footprints**.\n- **Reading Controls**: Use the `Aa` control to adjust font size and toggle Day / Night reading mode. How choices affect variables, relationships, or endings depends on each work's authored rules.\n\n---\n\n## Creator Guide (Studio)\n\n### 1. Build Standalone Works\n- Select **New Experience Work** in Studio to author a portable Storybook work using a guided form paired with a live-validated JSON definition editor. Configure title, summary, creative direction, role slots, default character cards, and lorebooks, then save to your shelf or export as standalone JSON.\n\n### 2. Adapt Narrative Text into Branching Stories\n- Select **Adapt from Narrative Text** to paste or import a `.txt` or `.md` excerpt up to **8,000 characters** (or start from built-in story seeds) and pick a narrative direction.\n- AI drafts an editable story foundation—title, premise, world background, player perspective, core tension, narrative voice, and character cast—for your review. Once you approve the foundation, Storybook generates a branching chapter and runs a continuity pass.\n- Inside the project workbench, switch across **Story Setup**, **Branches & Playtest**, **Advanced Editor**, and **Creative Memory** to inspect scene reachability, refine continuity with revision notes, publish to your local Play shelf, or export `.storybook.json`.\n\n---\n\n## Data Handling & Privacy\n\n- **Private Storage on Your Primary PC**: Unpublished drafts, imported character cards and lorebooks, saved runs, and dialogue transcripts are stored in Nimi App private storage scoped to your account and Storybook on your primary PC. They are never mixed into shared LocalAgent memory.\n- **AI Routing & Explicit Export**: AI calls follow the Local or Cloud route you select in **Settings & AI**. When using a Cloud route, only the story and dialogue context required for that turn is sent to your chosen provider. Exporting a JSON file is always an explicit user action.\n\n---\n\n## Current Limitations & Help\n\n- **Pre-Alpha & In-App UI Language**: Storybook is in Pre-Alpha. The in-app interface is currently presented in Simplified Chinese, while storefront metadata and user documentation are provided in both Chinese and English.\n- **External Link Policy**: Inside the desktop managed carrier, only validated `https://` links open in your system browser; plaintext `http://` links in story prose render as plain text.\n- **Disconnects & Unsaved Edits**: If the connection drops, content already open on the page remains readable, while saving, importing, and AI generation require an active connection. Unsaved edits stay only on the current page and can be lost if you sign out or close the tab; reconnecting never auto-replays interrupted AI requests.\n- **Source & Support**: Visit the [Storybook repository](https://github.com/nimiplatform/nimiapp-storybook) or report issues on [GitHub Issues](https://github.com/nimiplatform/nimiapp-storybook/issues).\n",
+    "release_notes_markdown": "## 0.1.13\n\n- 从阅读页或创作间打开 Nimi 中心设置叙事模型。重新连接后，在同一账户下继续编辑当前草稿。\n- 优化故事分支与创作间的操作说明，便于区分查看、编辑和保存。\n\n## 0.1.10 · Storefront 展示资料、0.24 RC 载体与 Hosted Web 基线\n\n- 同步原生端与托管 Web 端（`0.1.10`，`storybook.nimi.xyz`）产品基线，升级至公开 `@nimiplatform/app-tools` `0.16.0-rc.12`，沿用 `@nimiplatform/sdk` `0.24.0-rc.10` 与 `@nimiplatform/kit` `0.24.0-rc.16`，共享统一的 `nimi.storybook` 身份、主 PC Runtime 应用私有存储与 AIConfig 配置面。\n- 补全 Nimi App Storefront 双语展示资料：归入「伙伴与世界（Companions & Worlds）」分类，提供中英双语使用指南、标签、核心亮点、16:9 封面及真实产品界面画廊（发现书架、沉浸式分支阅读、故事线分叉回溯、角色卡与作品导入、创作间 Studio 与作品编排）。\n- 展示图片通过独立的聚合媒体包分发，不增加原生 `.nimiapp` 安装包体积。\n\n## 0.1.8 · Published platform dependencies\n\nUses public npm SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.1 and nimi-coding 0.6.5 with frozen registry lockfiles. Local Nimi tarball overrides are removed; Desktop-supervised development and installed Apps use the same published carrier.\n\n# Storybook 0.1.7\n\n补充受众、AI 文字输出、故事导出及外部媒体加载的事实声明，供支持该字段的 Nimi 展示。保留 SDK 0.11 / Kit 0.7 配对；不新增业务能力或运行门禁。发行与 Catalog 准入独立进行，声明不构成安全认证。\n\n# Storybook 0.1.6\n\n本次候选版本接入 Nimi App v2 发行信息协议：\n\n- 随安装包提供应用图标、简介、使用说明、版本说明和许可证。\n- 携带应用已声明的 App Access、能力需求与存储方式。\n- 提供与包内同字节的信息资产，供 Nimi 在安装前展示应用信息。\n\n此文件是当前源码候选的版本说明；正式发布与 Registry 审核是独立步骤。\n",
+    "license": {
+      "identifier": "Apache-2.0",
+      "text": "Copyright (c) 2026 Nimi Tester\n\n\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
+    },
+    "author": "Nimi Team",
+    "homepage_url": "https://github.com/nimiplatform/nimiapp-storybook",
+    "support_url": "https://github.com/nimiplatform/nimiapp-storybook/issues",
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "surface_tone": "light",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Used for story adaptation, branching chapters, and in-scene character dialogue.",
+        "label": "Narrative Text",
+        "required": false,
+        "slot_id": "main"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate"
+    ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Storybook",
+          "introduction_markdown": "# Storybook User Guide\n\nChoose a story from the shelf and follow a branch. Import character cards and lorebooks in **Play**, or use **Studio** to turn your own writing into a branching story.\n\n---\n\n## Getting Started & Connecting to Nimi\n\n- **Desktop App**: Open Storybook from the Nimi Home app library. It automatically uses your active Nimi Home account.\n- **Hosted Web**: Open Storybook from the [Nimi App Storefront](https://nimi.ai/apps/storybook) or [storybook.nimi.xyz](https://storybook.nimi.xyz/), sign in via the official Nimi account page, and connect to your primary PC's Runtime. On first connection from this Web origin, review and approve the source once in Nimi Home on your primary PC (**Settings → Account Security → Remote access**).\n- **Host PC & AI Model Setup**: Keep Nimi Home and Runtime running on your primary PC. You can read authored branches without a model once the story loads. For character chat, improvisation or adaptation, open AI Models in Nimi Center and choose a text model. Save before signing out.\n\n---\n\n## Reader Guide (Play)\n\n### 1. Story Shelf & Content Import\n- **Curated Original Stories**: Your shelf includes three complete branching short stories out of the box—*Letters from Fog Harbor* (《雾港来信》), *The Last Train Without a Terminus* (《末班车没有终点》), and *The Rainy Day Letter Shop* (《雨天营业的信件店》).\n- **Import Characters & Worlds**: Select **Import Character or Work** to drop or paste **Character Card V2 (JSON / PNG)**, **Storybook works (JSON)**, and **Lorebooks (JSON)** up to **8 MiB** per file (these are story and character content files, not `.nimiapp` app installers). When a PNG contains multiple embedded character payloads, Storybook lets you inspect and choose which version to import while preserving original card fields.\n\n### 2. Branching Choices & AI Improvisation\n- **Guided Choices & Free-Text Input**: Authored stories advance through contextual scene choices. Whenever you want to ask an off-script question or speak freely to the character in scene, expand the **AI Improvisation** input; after the character responds, the scene's choices remain ready to move the plot forward.\n- **Direct Character Card Play**: Plain Character Card V2 files support immediate open-ended conversation and alternate greetings without requiring chapters or a Storybook Bible.\n\n### 3. Timeline Forking, Reading Comfort & Endings\n- **Rewind & Branch**: Open **My Storyline** in the reader header to review every checkpoint you passed and fork onto an alternate path; earlier journeys remain saved under **My Footprints**.\n- **Reading Controls**: Use the `Aa` control to adjust font size and toggle Day / Night reading mode. How choices affect variables, relationships, or endings depends on each work's authored rules.\n\n---\n\n## Creator Guide (Studio)\n\n### 1. Build Standalone Works\n- Select **New Experience Work** in Studio to author a portable Storybook work using a guided form paired with a live-validated JSON definition editor. Configure title, summary, creative direction, role slots, default character cards, and lorebooks, then save to your shelf or export as standalone JSON.\n\n### 2. Adapt Narrative Text into Branching Stories\n- Select **Adapt from Narrative Text** to paste or import a `.txt` or `.md` excerpt up to **8,000 characters** (or start from built-in story seeds) and pick a narrative direction.\n- AI drafts an editable story foundation—title, premise, world background, player perspective, core tension, narrative voice, and character cast—for your review. Once you approve the foundation, Storybook generates a branching chapter and runs a continuity pass.\n- Inside the project workbench, switch across **Story Setup**, **Branches & Playtest**, **Advanced Editor**, and **Creative Memory** to inspect scene reachability, refine continuity with revision notes, publish to your local Play shelf, or export `.storybook.json`.\n\n---\n\n## Data Handling & Privacy\n\n- **Private Storage on Your Primary PC**: Unpublished drafts, imported character cards and lorebooks, saved runs, and dialogue transcripts are stored in Nimi App private storage scoped to your account and Storybook on your primary PC. They are never mixed into shared LocalAgent memory.\n- **AI Routing & Explicit Export**: AI calls follow the Local or Cloud route you select in **Settings & AI**. When using a Cloud route, only the story and dialogue context required for that turn is sent to your chosen provider. Exporting a JSON file is always an explicit user action.\n\n---\n\n## Current Limitations & Help\n\n- **Pre-Alpha & In-App UI Language**: Storybook is in Pre-Alpha. The in-app interface is currently presented in Simplified Chinese, while storefront metadata and user documentation are provided in both Chinese and English.\n- **External Link Policy**: Inside the desktop managed carrier, only validated `https://` links open in your system browser; plaintext `http://` links in story prose render as plain text.\n- **Disconnects & Unsaved Edits**: If the connection drops, content already open on the page remains readable, while saving, importing, and AI generation require an active connection. Unsaved edits stay only on the current page and can be lost if you sign out or close the tab; reconnecting never auto-replays interrupted AI requests.\n- **Source & Support**: Visit the [Storybook repository](https://github.com/nimiplatform/nimiapp-storybook) or report issues on [GitHub Issues](https://github.com/nimiplatform/nimiapp-storybook/issues).\n",
+          "summary": "Read and create interactive stories where characters, choices, and narrative move together."
+        },
+        "zh-CN": {
+          "display_name": "Storybook",
+          "introduction_markdown": "# Storybook 使用指南\n\n在「发现故事」里选一本短篇，从一个岔路读下去。也可以导入自己的角色卡和世界设定，或在「创作间」把一段文字改成能试玩的分支故事。\n\n---\n\n## 快速开始与连接 Nimi\n\n- **桌面版**：从 Nimi Home 的应用列表打开，自动沿用 Home 当前登录账号。\n- **网页版**：从 [Nimi 应用页](https://nimi.ai/apps/storybook) 或 [Storybook 网页版](https://storybook.nimi.xyz/) 进入，通过 Nimi 官方页面登录并连接此账号的主 Runtime；首次接入该网页来源需要在主 PC 的 Nimi Home（**Settings → Account Security → Remote access**）核对并允许一次。\n- **主机与模型要求**：请保持主电脑上的 Nimi Home 和 Runtime 运行。故事加载后，阅读和选择已有分支无需模型。即兴对话或改编原文时，在 Nimi Center 的「AI 模型」中选择文字模型。退出前请先保存。\n\n---\n\n## 读者指南（发现故事 · Play）\n\n### 1. 书架与导入外部内容\n- **内置原创故事**：首次打开书架即包含三部完整分支短篇——《雾港来信》、《末班车没有终点》和《雨天营业的信件店》，可直接点击翻开阅读。\n- **导入角色卡与世界资料**：点击「导入角色或作品」，支持拖入或粘贴 **Character Card V2（JSON / PNG）**、**Storybook 作品（JSON）** 与 **Lorebook（JSON）**，单文件上限 **8 MiB**（此处导入的是故事与角色内容文件，而非 `.nimiapp` 应用安装包）。如果一张 PNG 角色卡内含多个角色数据块，导入界面会列出各版本供核对选择，并保留角色卡原有字段。\n\n### 2. 分支抉择与 AI 即兴对话\n- **推荐行动与自由交互**：带有分支编排的作品可通过场景下方的情境选项推进剧情；若在当前场景有额外想法，可展开「我想说点别的（AI 即兴对话）」直接与在场角色交流，对话后仍可按选项继续推进。\n- **开放式角色卡体验**：导入普通 Character Card V2 后可直接选择开场白并展开开放式互动，不强求预设章节或固定选项数量。\n\n### 3. 故事线回溯、阅读设置与多结局\n- **故事线与分叉**：阅读时点击顶部「我的故事线」可回看已走过的每个节点，并从任意历史岔路分叉开启新路线，原有经历会保留在「我的足迹」中。\n- **阅读偏好**：点击顶部 `Aa` 可调整正文字号并切换日间 / 夜读模式。选择对剧情走向、变量或结局的影响取决于具体作品的设定。\n\n---\n\n## 创作者指南（创作间 · Studio）\n\n### 1. 新建体验作品\n- 在「创作间」点击「新建体验作品」，可通过左侧可视化表单与右侧实时校验的 Storybook 作品 JSON 编辑器同步编排作品名、简介、创作意图、角色位、默认角色卡与世界资料（Lorebook），并支持导出独立 JSON 文件或另存副本。\n\n### 2. 从叙事文本改编\n- 点击「从叙事文本改编」，粘贴或导入不超过 **8,000 字** 的 `.txt` / `.md` 文本（也可从内置灵感种子开始）并选择改编方向。\n- AI 会先提炼故事简介、世界背景、玩家身份、核心两难、叙述风格与角色阵容供创作者逐项审阅和修改；确认设定后，再生成完整分支章节并执行连贯性检查。\n- 在项目工作台可切换「故事设定」「分支与试玩」「高级编辑」「创作记忆」，检查场景连通性、填写优化意见迭代修改、放上书架试玩或导出 `.storybook.json`。\n\n---\n\n## 数据去向与隐私\n\n- **主 PC 私有存储**：所有未发布的创作草稿、导入的角色卡与世界资料、游玩存档及对话记录均通过 Nimi 保存于当前账号、本应用专属的主 PC Runtime 存储中，不会写入外部 LocalAgent 的共享记忆。\n- **AI 路由与导出边界**：AI 请求严格遵循你在「设置与 AI」中选定的 Local 或 Cloud 路由；使用 Cloud 路由时，仅将当前回合所需的设定与对话上下文发送给所选服务商。导出 JSON 为用户显式触发的本地操作。\n\n---\n\n## 当前限制与获取帮助\n\n- **阶段与界面语言**：Storybook 处于 Pre-Alpha 阶段；当前应用内界面语言为简体中文（商店介绍与使用指南提供中英双语）。\n- **外部链接边界**：桌面受管容器仅在系统默认浏览器中打开安全的 `https://` 外部网页链接，正文中的明文 `http://` 地址会降级为纯文本展示。\n- **断线与未保存编辑**：连接断开后可继续阅读当前页面已打开的内容，但保存、导入和 AI 生成需要重新建立连接。未保存编辑仅停留在当前页面，退出账号或关闭标签页可能丢失，请及时保存；重新连接后不会自动重发中断的 AI 请求。\n- **源码与问题反馈**：访问 [Storybook 开源仓库](https://github.com/nimiplatform/nimiapp-storybook) 或前往 [GitHub Issues 反馈问题](https://github.com/nimiplatform/nimiapp-storybook/issues)。\n",
+          "summary": "阅读和创作互动故事，让角色、选择与叙事共同推进故事体验。"
+        }
+      }
+    },
+    "pc_target_releases": {
+      "desktop-universal": {
+        "version": "0.1.13",
+        "size": 2363945,
+        "os": "any",
+        "arch": "any",
+        "runtime_kind": "managed-web"
+      }
+    }
+  }
+}

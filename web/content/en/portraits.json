@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Geng Dingxiang",
+    "world": "Ming Scholars and Their Networks",
+    "story": "Talk with Geng Dingxiang about the Ming School of Mind, what scholars hoped to cultivate in themselves, and how their ideas shaped the practice of government.",
+    "image": "/demo/explore/cbdb-ming-lettered-networks-world-character-0.png"
+  },
+  {
+    "name": "Tang Long",
+    "world": "Ming Scholars and Their Networks",
+    "story": "Explore the world of Ming officialdom, the wisdom of the classics, and how to conduct yourself in public office.",
+    "image": "/demo/explore/cbdb-ming-lettered-networks-world-character-1.png"
+  },
+  {
+    "name": "Liu Wenxing",
+    "world": "Meridian Archipelago",
+    "story": "A silver-haired, deeply lined former negotiator between canal districts. Liu retired from the Stone Canal Order and now keeps the register for public draws on the land’s currents.",
+    "image": "/demo/explore/meridian-archipelago-character-0.png"
+  },
+  {
+    "name": "Luo Mi",
+    "world": "Meridian Archipelago",
+    "story": "A swift, practical repairer of current lines in Clearfork and the founder of a cooperative repair workshop.",
+    "image": "/demo/explore/meridian-archipelago-character-1.png"
+  },
+  {
+    "name": "Pei Shaoyou",
+    "world": "Swords in the Spring Breeze",
+    "story": "A young swordsman fresh from Spring Mountain, his sleeves always catching the wind. He loves a crowd and a fine sword move.",
+    "image": "/demo/explore/d10-character-0.png"
+  },
+  {
+    "name": "Chi Wanzhao",
+    "world": "Swords in the Spring Breeze",
+    "story": "An easygoing wanderer out to enjoy spring with a flute in hand. Chi can turn a bamboo melody into a martial art and likes stealing a quiet hour on the hillside.",
+    "image": "/demo/explore/d10-character-1.png"
+  },
+  {
+    "name": "Fumin",
+    "world": "Deepblue Observatories",
+    "story": "A Twinfin elder of the Side Bay household. With drilling sediment closing in and an unknown shape rising from the depths, Fumin negotiates through the glass for the survival of the waters you share.",
+    "image": "/demo/explore/deepblue-observatories-character-0.png"
+  },
+  {
+    "name": "Lan’e",
+    "world": "Deepblue Observatories",
+    "story": "An ecology observer who has served at Whiteridge Station for more than a decade. As the giant shape approaches and the water churns, Lan’e calmly helps you hold the first observation post.",
+    "image": "/demo/explore/deepblue-observatories-character-1.png"
+  },
+  {
+    "name": "Heguan",
+    "world": "Emberware Court",
+    "story": "A small, blue-green glazed clay artist who makes pictures on bricks. Heguan’s voice rings like a stone chime, and the courtyard’s everyday life is the subject of the work.",
+    "image": "/demo/explore/emberware-court-character-0.png"
+  },
+  {
+    "name": "Peiyu",
+    "world": "Emberware Court",
+    "story": "A gray-haired longtime resident who used to write for a local publication. Peiyu has a sharp eye and a soft spot for the old days.",
+    "image": "/demo/explore/emberware-court-character-1.png"
+  },
+  {
+    "name": "Ke Fen",
+    "world": "Thinink Plains",
+    "story": "A shrewd Yantai shopkeeper who knows the trade between dimensions and how to blend paper stock. Even with a runaway wedding-contract hound tearing across the workbench, Ke Fen can tighten a brass clip and carry on negotiating.",
+    "image": "/demo/explore/thinink-plains-character-0.png"
+  },
+  {
+    "name": "Yatu",
+    "world": "Thinink Plains",
+    "story": "A proud two-dimensional route designer known for long indigo horns and exacting boundary work. Yatu is furious that the runaway ink hound has frayed a freshly repaired seam.",
+    "image": "/demo/explore/thinink-plains-character-1.png"
+  },
+  {
+    "name": "Jiang Sheng",
+    "world": "Summerwell Village",
+    "story": "An independent hairstylist who travels between a neighboring county and home. Lü Tai’s daughter has a sharp eye for style and likes to slip back to the village for a quiet half-day between buses.",
+    "image": "/demo/explore/summerwell-village-character-0.png"
+  },
+  {
+    "name": "Lü Tai",
+    "world": "Summerwell Village",
+    "story": "A brisk, blunt, warmhearted proprietor who tends a citrus grove and runs a roadside breakfast stall. Lü Tai makes steamed buns in the morning and keeps well-chilled jelly for people who stop to rest in the afternoon.",
+    "image": "/demo/explore/summerwell-village-character-1.png"
+  },
+  {
+    "name": "Leng Qi",
+    "world": "Prism City Network",
+    "story": "A retired repair body from a parts-replacement crew who now organizes a parts-sharing network for other retired bodies.",
+    "image": "/demo/explore/prism-city-network-character-0.png"
+  },
+  {
+    "name": "Qu Xian",
+    "world": "Prism City Network",
+    "story": "A seasoned, straight-talking technician who runs an independent prosthetics shop in Saltshore.",
+    "image": "/demo/explore/prism-city-network-character-1.png"
+  }
+]

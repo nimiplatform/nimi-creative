@@ -1,0 +1,28 @@
+node_modules/
+out/
+.remotion/
+.cache/
+.wrangler/
+.playwright-cli/
+.DS_Store
+*.blend[0-9]*
+*.tsbuildinfo
+*.tar.gz
+*.tar.gz.sha256
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Workstation-only history, exports, private materials and archives
+/.nimi/local/
+# Forge reference images, provenance, tags and personal decisions
+/.nimi/forge/
+# Catch accidental writes to the former private path as well.
+/local/
+
+# Local tools installed outside the shared Blender skill
+/.agents/skills/remotion-best-practices/
+/.agents/skills/seed-audio-1-5-pe/
+/skills-lock.json

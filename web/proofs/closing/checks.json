@@ -1,0 +1,318 @@
+{
+  "at": "2026-12-23T10:18:34.138Z",
+  "live": {
+    "version": "0.4.0",
+    "catalog": "aa708c9d143312c15deb703e2465601d4efbb771e980af733818978f1d54d899",
+    "checked": "2026-12-23T10:17:18.215Z",
+    "feeds": [
+      "macos-arm64",
+      "windows-amd64"
+    ],
+    "details": 51,
+    "issues": []
+  },
+  "addressChecks": {
+    "httpsResponded200": 237,
+    "hostedDeclarations": 47,
+    "observed": "2026-12-23T10:04:22.162Z",
+    "reviewedChange": {
+      "id": "molstar",
+      "version": "6.0.2",
+      "check": "viewer-panel-toggle"
+    }
+  },
+  "web": {
+    "pages": 486,
+    "indexed": 484,
+    "redirects": 1458,
+    "searches": {
+      "zh": 353,
+      "en": 353
+    }
+  },
+  "webAxeViolations": [],
+  "docs": {
+    "pages": 146,
+    "internal": 1455,
+    "webToDocs": 74,
+    "docsToWeb": 50,
+    "axeCases": 40,
+    "errors": [],
+    "axeIssues": []
+  },
+  "docsSearch": {
+    "chaptersPerLanguage": 508,
+    "bodyPagesPerLanguage": 72
+  },
+  "desktop": {
+    "zh": {
+      "desktop": 31,
+      "pairs": 930,
+      "firstOverstates": 150
+    },
+    "en": {
+      "desktop": 31,
+      "pairs": 930,
+      "firstOverstates": 150
+    }
+  },
+  "keyScenarios": {
+    "log": [
+      {
+        "id": "chromium-desktop",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "pick a task and follow the main action through a language change"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "a Windows-only partner narrows either order, without hiding the Mac alternative"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "early preview is labelled and guide stays outside workspace"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "pick a task and follow the main action through a language change"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "a Windows-only partner narrows either order, without hiding the Mac alternative"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "early preview is labelled and guide stays outside workspace"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "pick a task and follow the main action through a language change"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "a Windows-only partner narrows either order, without hiding the Mac alternative"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "early preview is labelled and guide stays outside workspace"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "pick a task and follow the main action through a language change"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "a Windows-only partner narrows either order, without hiding the Mac alternative"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "early preview is labelled and guide stays outside workspace"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "pick a task and follow the main action through a language change"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "a Windows-only partner narrows either order, without hiding the Mac alternative"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "early preview is labelled and guide stays outside workspace"
+      }
+    ],
+    "failures": []
+  },
+  "journeys": [
+    56,
+    14
+  ],
+  "sitePair": 30,
+  "continuity": 26,
+  "legacyAndMigration": 98,
+  "windowEntries": 328,
+  "viewport": {
+    "reel": 440,
+    "withoutScript": 16,
+    "issues": []
+  },
+  "editionLifecycle": [
+    "published edition without preview",
+    "profile without chat",
+    "portrait order independent of address",
+    "withdraw web version only",
+    "pause a guest action and retain desktop",
+    "reject a stale guest description for a different release",
+    "suppress expired web observation",
+    "suppress a withdrawn Home release",
+    "reject blocked application",
+    "reject inconsistent translation and retain last build"
+  ],
+  "recoveryCount": 6,
+  "handoffCount": 10,
+  "outsideThisCheck": [
+    "signed-in sessions and approved host connections",
+    "OS installation, upgrades and hardware",
+    "paid models, real inference and app interoperability",
+    "production domains, cache purge and legal clearance",
+    "research with human participants"
+  ]
+}

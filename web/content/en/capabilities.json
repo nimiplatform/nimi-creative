@@ -1,0 +1,161 @@
+{
+  "text.generate": {
+    "name": "Text & multimodal",
+    "body": "Handles text, images, audio and video, with reasoning output, structured JSON and up to 64 tools.",
+    "examples": [
+      "Send a desk photo and ask for a natural description of the main object.",
+      "Identified the ceramic mug’s bright orange glaze and curved handle."
+    ]
+  },
+  "text.embed": {
+    "name": "Semantic search",
+    "body": "Converts notes and chats into embeddings so apps can search by meaning rather than exact keywords.",
+    "examples": [
+      "Index four documents and search in plain language to find the closest match.",
+      "The note on local AI privacy ranked first even without exact keyword overlap."
+    ]
+  },
+  "text.decide": {
+    "name": "Smart decisions",
+    "body": "Scores confidence weights across defined options so apps can make consistent choices.",
+    "examples": [
+      "Fits cases where an app needs a clear pick among defined choices—such as balancing privacy against speed, ordering multi-step tasks, or keeping game and workflow decisions consistent."
+    ]
+  },
+  "text.annotate": {
+    "name": "Syntax & clauses",
+    "body": "Offline 8-language part-of-speech, syntax analysis and natural subtitle clause splitting.",
+    "examples": [
+      "Pass a long spoken passage to a local model to split natural subtitle clauses offline.",
+      "Marks word roles and clause breaks without altering the original text so subtitles split cleanly."
+    ]
+  },
+  "image.generate": {
+    "name": "Image generation",
+    "body": "Generate images from text prompts, or adjust colors and details from a reference image.",
+    "examples": [
+      "Generate a blue mug by a window, then turn only the mug orange using the first image.",
+      "Preserved window light, framing and handle shape while changing only the mug color to orange."
+    ]
+  },
+  "image.upscale": {
+    "name": "4× image upscale",
+    "body": "Upscale low-resolution photos or drafts by 2× or 4× on your local GPU.",
+    "examples": [
+      "Select a 1024 px image and run 4× super-resolution locally.",
+      "Reduced aliasing while keeping the composition intact, outputting a 4096 × 4096 image."
+    ]
+  },
+  "image.face_swap": {
+    "name": "Portrait swap",
+    "body": "Blend portrait features on your own computer using a local model.",
+    "examples": [
+      "Select a reference portrait and a target frame for local face blending.",
+      "Matched scene lighting in a new PNG output without modifying the source files."
+    ]
+  },
+  "vision.locate": {
+    "name": "Visual pointing",
+    "body": "Describe an object in plain words and return its coordinates in the image.",
+    "examples": [
+      "Ask the model to locate the blue ceramic mug inside a 512 × 512 photo.",
+      "Placed the marker on the mug body so apps can read the coordinates directly."
+    ]
+  },
+  "video.generate": {
+    "name": "Video generation",
+    "body": "Generate short motion video clips from a text prompt or a reference keyframe.",
+    "examples": [
+      "Prompt “a red paper boat drifting on blue water” from text or a reference frame.",
+      "Generated continuous water ripples and boat motion ready for storyboard timelines."
+    ]
+  },
+  "video.upscale": {
+    "name": "4× video upscale",
+    "body": "Upscale low-resolution clips locally with stable frames and original audio sync.",
+    "examples": [
+      "Drop in a low-resolution video clip with audio for local temporal 4× enhancement.",
+      "Improved frame detail with reduced flicker while keeping all 300 frames and original audio intact."
+    ]
+  },
+  "video.face_swap": {
+    "name": "Live video swap",
+    "body": "Process full video clips or drive live 720p streams, clearing temporary frames when a session closes.",
+    "examples": [
+      "Bind a character portrait to reenact expressions across an MP4 clip or live 720p stream.",
+      "Matched expressions and audio timing, clearing live frame buffers when the session ends."
+    ]
+  },
+  "audio.synthesize": {
+    "name": "Natural speech",
+    "body": "Synthesize expressive speech with natural pacing for companions, audiobooks and narration.",
+    "examples": [
+      "Pick a voice style and read a passage with calm, expressive breathing and cadence.",
+      "Produced natural pacing and phrasing ready for live playback or narration."
+    ]
+  },
+  "audio.transcribe": {
+    "name": "Transcription",
+    "body": "Turn voice notes, meetings and videos into time-aligned transcripts.",
+    "examples": [
+      "Drop in a 10-second spoken voice note without manually picking the language.",
+      "Detected the language automatically, aligned timestamps and restored punctuation, names and numbers."
+    ]
+  },
+  "voice.create": {
+    "name": "Voice cloning",
+    "body": "Describe a voice in words or use a short reference clip to create a reusable custom voice.",
+    "examples": [
+      "Provide a short reference clip (or describe a voice style in words) to read new lines in that voice.",
+      "Saved a consistent custom voice for companions, stories and narration."
+    ]
+  },
+  "audio.speaker.embed": {
+    "name": "Speaker embeddings",
+    "body": "Extract speaker features from a short voice clip locally, without uploading the recording.",
+    "examples": [
+      "Select a short clip of clear speech.",
+      "Runtime returns an embedding and its vector space. Apps can compare embeddings in the same space and manage speaker grouping and filing."
+    ]
+  },
+  "audio.separate": {
+    "name": "Stem splitter",
+    "body": "Separate mixed songs or video audio into isolated Vocals, Drums, Bass and Backing stems.",
+    "examples": [
+      "Select a mixed recording to split clean vocal and accompaniment stems.",
+      "Preserves background music for dubbing or provides isolated stems for arrangement."
+    ]
+  },
+  "audio.voice.convert": {
+    "name": "Singing swap",
+    "body": "Preserve the phrasing, breath and timing of a vocal take while converting it to a target voice.",
+    "examples": [
+      "Feed a dry singing vocal take, pick a target voice and set an optional semitone shift.",
+      "Delivered a converted vocal track matched to the original phrasing and timing."
+    ]
+  },
+  "music.generate": {
+    "name": "Music generation",
+    "body": "Describe the mood and instruments to generate an original soundtrack for video or other projects.",
+    "examples": [
+      "Describe the mood and instrumentation for an original stereo music cue.",
+      "Generated a 44.1 kHz stereo track ready for timelines or further arrangement."
+    ]
+  },
+  "music.transcribe": {
+    "name": "Audio to MIDI",
+    "body": "Convert hummed melodies or instrument recordings into editable MIDI notes and chord charts.",
+    "examples": [
+      "Select an acoustic or vocal recording to extract notes, chords and beat bars locally.",
+      "Exported editable MIDI notes, ABC notation and beat-aligned chord progressions."
+    ]
+  },
+  "realtime.interact": {
+    "name": "Realtime duplex",
+    "body": "Two-way real-time voice conversation with barge-in support and synced captions.",
+    "examples": [
+      "Start a live voice call with a companion and interrupt mid-sentence at any time.",
+      "Streams voice with time-aligned captions and cuts off the current reply immediately on barge-in."
+    ]
+  }
+}

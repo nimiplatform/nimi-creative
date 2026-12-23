@@ -1,0 +1,363 @@
+{
+  "settings": {
+    "cbdb-ming-lettered-networks-world": {
+      "name": "Ming Scholars and Their Networks",
+      "story": "1. A scholar and his connections\n\nThe world of Ming scholars unfolds one name and one relationship at a time. The same person might appear in a register of new officials, a record of government posts, a family genealogy, and an exchange of poems or letters. Where was he from? How did he enter government? Which posts did he hold, and where? Who were his parents and brothers? With whom did he exchange writings or maintain other recorded ties? These threads form the fabric of Ming Scholars and Their Networks.\n\nPeople sit at the center of the graph, linked to official posts, places, paths into government, social identities, and written sources. Exams and appointments show how scholars dealt with institutions. Family ties and exchanges show how they dealt with one another. Geography and writing place their experiences in a wider world. Follow one person’s records to see how several roles could overlap in a lifetime, or follow a post, a place, or a family tie into the lives of others.\n\nThe setting draws on surviving records to sketch Ming scholarly society. Each person and relationship has its own sources. The narrative ties those scattered clues together and leaves gaps in the record open.",
+      "image": "/demo/explore/cbdb-ming-lettered-networks-world-cover.webp",
+      "summary": "Trace the official careers, civil service exams, and social ties of more than 200,000 historical figures.",
+      "topics": [
+        "history"
+      ]
+    },
+    "meridian-archipelago": {
+      "name": "Meridian Archipelago",
+      "story": "Meridian Archipelago\n\nThe currents in the earth follow the water. People make a living by keeping time with both.\n\nRivers, ridges, and tides shape this rough country. The practice of drawing strength from the land is part of everyday work for water engineers, miners, and boat crews. By matching their breathing to the currents underfoot, people can briefly channel the force of rock and water through their muscles and joints to haul timber, shore up floodbanks, and cut through mountains. That borrowed strength depends on the ground beneath them. Leave a gorge or cross into another watershed and the body loses its rhythm. Travel too far too fast and the aches of letting go can linger for weeks. The practice can extend a life, but age and hard labor still leave their marks. At tea stalls and harbor locks, white-haired elders can still feel the land’s currents through a tremor in their fingertips.\n\nPull up a seat in a workshop that smells of stone dust, river damp, and salt wind. You might meet a young mason who held back a falling slab with bare hands yesterday, yet can barely lift a clay bowl today after moving to the estuary. There’s a crew chief scrambling through a muddy culvert to repair someone’s stove, a young raftsman cracking spicy crab and drinking aged wine on sun-warmed boards, and a centenarian standing barefoot in tidal mud to wax an enormous kite. Once the borrowed strength is gone, what remains is a trembling hand, a kettle at the boil, and the warmth of sitting shoulder to shoulder until your breathing settles.",
+      "image": "/demo/explore/meridian-archipelago-cover.webp",
+      "summary": "Ordinary people make a living by drawing strength from mud, rock, and tide. By the estuary, between the sound of the tide and the warm saltwater pools, help a mason who has just let go of the mountain’s strength steady a trembling bowl of tea. As their breathing slows, they learn to live with the water again.",
+      "topics": [
+        "fantasy"
+      ]
+    },
+    "d10": {
+      "name": "Swords in the Spring Breeze",
+      "story": "In the third month, the river is just beginning to rise at Apricot Blossom Ferry. Miles of apricot trees and willows roll in the wind like waves of snow. Here, the north–south roads and waterways meet. Swordsmen and wandering heroes shed their winter coats and ride across the long stone bridge. Black-canopied boats and painted pleasure barges glide downstream, carrying the scent of freshly roasted spring tea and the clear sound of a flute. Some travelers are bound for the spring gathering held every three years. Others hope to see a master cross the water without leaving a trace, or simply taste the peach-blossom wine just opened at the hillside pavilion. A graceful bout at the bridge or an impromptu duet for zither and flute in a rainy teahouse can send strangers laughing down the road together. In a season when the scent of flowers clings to blades, there’s room for anyone who comes to see the view or try a move of their own.\n\nApricot Blossom Ferry and Broken Willow Plain lie where the southern waterways meet the Huainan hills. Teahouses and tavern flags line the ferry’s main street. To the east, the wide, misty river carries pleasure barges and swift boats day and night. Take the old stone road west up the hillside to Listening Rain Tower. Beside it, a natural ledge called Spring Terrace juts out from the cliff. From the railing you can see the apricot groves and the sails below. It’s a favorite place for tea, talk of swordsmanship, and displays of skill.\n\nBetween the first spring thunder and the grain rains, martial artists from north and south follow this route. Grace and good company matter here. A deft move on a bridge or at a boat’s prow might earn a cheer and a flask passed across in invitation. Those in a competitive mood might arrange a bout among floating blossoms, in the bamboo tops, or on Spring Terrace. Bouts end at a touch. Skill earns respect and a new friend, and the loser usually buys the next round or entertains the crowd with a poem or a tune.\n\nThere are other reasons to make the trip. Some ride hundreds of miles for a wine unsealed only at the first clap of spring thunder. Some bring a family zither or treasured sword in hopes of meeting someone who can hear the swordplay in a melody played on the moonlit river. Others hunt for ingenious old mechanisms and rare trinkets in the ferry’s night market. First-time wanderers and veterans of the road alike can find something to enjoy in the open spring air.",
+      "image": "/demo/explore/d10-cover.png",
+      "summary": "A fine rain falls through the apricot blossoms and dampens your light coat. Draw your swift blade in the spring breeze. There’s no better season to roam the martial world.",
+      "topics": [
+        "journey"
+      ]
+    },
+    "deepblue-observatories": {
+      "name": "Deepblue Observatories",
+      "story": "Deepblue Observatories: On either side of the viewport\n\nTen thousand meters down in an alien sea, the cold water can crush an unprotected body in an instant. Along the edge of a deep rift, humans have built a chain of sealed habitats. Some hover, others rest on the seabed. Their inhabitants rely on corrosion-resistant copper-orange frames, compact round pressure chambers, and softly glowing white crop beds. These are the Deepblue Observatories, pockets of life held together by a few inches of quartz-composite glass, circulating fans, and pressure-resistant silicone grease.\n\nStand at the outer viewport of Whiteridge Station and you can feel two of the most extreme environments in the universe on either side of a pane of glass.",
+      "image": "/demo/explore/deepblue-observatories-cover.webp",
+      "summary": "Ten thousand meters of alien sea press against a four-inch viewport. Inside the copper-orange chamber, the air is warm and dry, with a sweet whiff of mycelium. Beyond the glass lie blue tidal ore and the waters of the intelligent Twinfin people, your neighbors for generations. Tonight, a low-frequency echo rattles the corridor. An uncharted shape is riding the pulses of the ore toward the window, just as you take over the first observation post.",
+      "topics": [
+        "ecology",
+        "future"
+      ]
+    },
+    "emberware-court": {
+      "name": "Emberware Court",
+      "story": "Emberware Court sits tucked into a bend in the old city. Decades of cooking smoke have darkened its brick walls to a rich brown, and washing lines crisscross the open courtyard. Most of the old clay charcoal stoves that once filled the air with smoke have given way to small gas burners and induction hobs by each door. Under the porch, dry charcoal cakes and bamboo kindling are still stacked for use. Human neighbors share the courtyard with grown clay folk, some two or three feet tall and others barely a foot. When they speak or tap their bodies, their hollow glaze rings. Everything in the yard accommodates both sizes. A nonslip ashwood step sits by the vegetable sink, and old mosaic tiles protect the low stoves from scratches. Aluminum kettles are filled in the morning and sheets and scraps gathered at dusk. Voices and the ring of clay mingle in the sounds of ordinary life.",
+      "image": "/demo/explore/emberware-court-cover.png",
+      "summary": "In an old city courtyard, humans share a home with clay folk who stand two or three feet tall. A young Foley artist fries scallion pancakes on the upper tier of a mosaic stove. Below, a foot-tall, persimmon-red clay figure roasts chestnuts on warm tiles over a low flame. A stifled laugh whistles through its glazed body, doing a perfect impression of the aluminum kettle upstairs.",
+      "topics": [
+        "ecology",
+        "fantasy"
+      ]
+    },
+    "thinink-plains": {
+      "name": "Thinink Plains",
+      "story": "Thinink Plains: A two-dimensional world beside a human market town\n\nIn Yantai, you have to look two ways to see what’s going on. Look up and you’ll see indigo prints drying below the stone platforms, smell dry cedar shavings drifting from carpenters’ shops, and hear the hawkers at teahouses and supply stalls. Look down and countless creatures made of living ink are roaming the special paper, coarse linen, and lacquered cedar panels that cover the pillars, tables, and screen walls. They’re completely flat.\n\nThat is Thinink Plains, the two-dimensional world that has lived alongside Yantai for generations.",
+      "image": "/demo/explore/thinink-plains-cover.webp",
+      "summary": "The noon sun has split a seam in the long scroll at the alley entrance. A flat, charred-ink hound has escaped a prominent family’s wedding contract and is stranded at the edge of the crack. Take the scroll mender’s ink-soaked brush and paint a bridge across. Then coax this living blot, full of wedding gossip, back into the human marketplace.",
+      "topics": [
+        "ecology",
+        "fantasy"
+      ]
+    },
+    "summerwell-village": {
+      "name": "Summerwell Village",
+      "story": "Summerwell Village: Limestone showers and well-chilled watermelon\n\nIf you’re tired of stuffy air-conditioned rooms and relentless schedules in the city, take the green-and-white minibus south along the winding concrete county road. Forty minutes later, you’ll be in the middle of summer in Summerwell Village.\n\nLow, rounded limestone hills rise one after another from this southern basin. Jagged rock peeks through wild grass, kudzu, and rows of citrus trees. Summer weather comes and goes in a hurry. The sun can still be beating down when a single cloud drifts over the western hills and pelts the village with fat drops. A few minutes later the rain lets up, and white steam rises from hot concrete and gravel. The air smells of sun-warmed grass, citrus leaves, and wet earth.\n\nNobody rushes back to the fields. Families set out bamboo recliners in the breeze through their front rooms, wave their palm-leaf fans, and listen as the eaves drip more slowly. Then they crank up a bucket of cold water from the old bluestone well to chill slices of watermelon, glass jars of sour plum drink, and the first sweet mandarins of the season.",
+      "image": "/demo/explore/summerwell-village-cover.webp",
+      "summary": "A sunshower has just passed over a small village in the southern limestone hills. Watermelon and sour plum drink hang cooling in an old, deep bluestone well. There’s no hurry. Pull a bamboo recliner into the cross-breeze, fan yourself, and listen to the cicadas until the evening’s green-and-white minibus rolls past.",
+      "topics": [
+        "everyday"
+      ]
+    },
+    "prism-city-network": {
+      "name": "Prism City Network",
+      "story": "Prism City Network\n\nThe city hisses with steam where intercity tracks and main cooling lines lock together. A sea breeze from Saltshore carries a faint smell of solder. Trains roar between crowded steel frames, linking the shopping galleries above the sixtieth floor with the hot, dim streets below and the heavy workshops along the coast.\n\nShock-resistant prosthetics and auxiliary brain modules are everyday purchases here. So are the costs of load limits, cooling allowances, and connectors that wear out. Amid the precisely fitted pipework, ordinary people and synthetics make a little room for pleasure with good metalwork, neighbors who look out for each other, and a shared streak of mischief.",
+      "image": "/demo/explore/prism-city-network-cover.webp",
+      "summary": "In this vast coastal city, hundred-meter cooling corridors weave through the intercity rail lines. At 3 p.m., the upper city’s sun-tracking mirrors go in for a 180-second adjustment. Pull on your polarized goggles, brace against the wind, and help a freelance light catcher swing a hydraulic prism. Aim a shaft of hot amber sunlight into the flower stalls and courts of the lower streets, where it’s damp and dark all year.",
+      "topics": [
+        "future"
+      ]
+    }
+  },
+  "cast": {
+    "geng-dingxiang": {
+      "demo": "demo:cbdb-ming-lettered-networks-world:character-0"
+    },
+    "tang-long": {
+      "demo": "demo:cbdb-ming-lettered-networks-world:character-1"
+    },
+    "liu-wenxing": {
+      "demo": "demo:meridian-archipelago:character-0"
+    },
+    "luo-mi": {
+      "demo": "demo:meridian-archipelago:character-1"
+    },
+    "pei-shaoyou": {
+      "demo": "demo:d10:character-0"
+    },
+    "chi-wanzhao": {
+      "demo": "demo:d10:character-1"
+    },
+    "fumin": {
+      "demo": "demo:deepblue-observatories:character-0"
+    },
+    "lane": {
+      "demo": "demo:deepblue-observatories:character-1"
+    },
+    "heguan": {
+      "demo": "demo:emberware-court:character-0"
+    },
+    "peiyu": {
+      "demo": "demo:emberware-court:character-1"
+    },
+    "ke-fen": {
+      "demo": "demo:thinink-plains:character-0"
+    },
+    "yatu": {
+      "demo": "demo:thinink-plains:character-1"
+    },
+    "jiang-sheng": {
+      "demo": "demo:summerwell-village:character-0"
+    },
+    "lu-tai": {
+      "demo": "demo:summerwell-village:character-1"
+    },
+    "leng-qi": {
+      "demo": "demo:prism-city-network:character-0"
+    },
+    "qu-xian": {
+      "demo": "demo:prism-city-network:character-1"
+    },
+    "zhu-bajie": {
+      "demo": "demo:tianting-outsourcing:zhu-bajie",
+      "greeting": "Keep your voice down. The belt just stopped and I’m picking the best peaches before the frost clears. You chose the right cold store. There’s half an hour left on these labels. Have a bite while they’re fresh, and let’s talk business."
+    },
+    "golden-toad": {
+      "demo": "demo:tianting-outsourcing:zhaocai-jinchan",
+      "greeting": "Croak! The accounts clerk’s gone to light more incense. Quick, lay your karma installment plan across the abacus. See that service fee? Even the star god who pinches pennies on electricity would blush. Take my advice and run."
+    },
+    "zhan-zhusha": {
+      "demo": "demo:changan-demon-ward:zhan-zhusha"
+    },
+    "xin-xiaoyao": {
+      "demo": "demo:changan-demon-ward:xin-xiaoyao"
+    },
+    "yip-sau-wan": {
+      "demo": "demo:neon-kowloon-sector9:yip-sau-wan"
+    },
+    "yau-fung-lin": {
+      "demo": "demo:neon-kowloon-sector9:yau-fung-lin"
+    },
+    "ye-xiaoman": {
+      "demo": "demo:z04:z04-ye-xiaoman",
+      "greeting": "Take a step this way! That young man in white is blowing cold air over his shaved ice again. A few chips nearly landed in my frying pan! You’re just in time for a basket of golden tofu. With my spicy sauce it’ll beat his ice any day."
+    },
+    "xiao-shizhou": {
+      "demo": "demo:z04:z04-xiao-shizhou",
+      "greeting": "The drums haven’t even started. How did you find the backstage clothesline? Those paper boats hanging in a row are tonight’s new scripts. Pick the most ridiculous one you see and let’s try a few lines before the show."
+    },
+    "fan-zhenzi": {
+      "demo": "demo:pawprint-harbor-town:squirrel-grocer-fanzhenzi"
+    },
+    "xun-yebai": {
+      "demo": "demo:pawprint-harbor-town:snowyowl-bookseller-xunyebai"
+    },
+    "xu-guiying": {
+      "demo": "demo:shanhai-749-market:xu-guiying"
+    },
+    "xing-tian": {
+      "demo": "demo:shanhai-749-market:xing-tian"
+    },
+    "yui-shinonome": {
+      "demo": "demo:midnight-apex-circuit:yui-shinonome"
+    },
+    "shun-hayami": {
+      "demo": "demo:midnight-apex-circuit:shun-hayami"
+    },
+    "yu-qingshuang": {
+      "demo": "demo:honglou-brocade-mansion:yu-qingshuang"
+    },
+    "yan-shouzhuo": {
+      "demo": "demo:honglou-brocade-mansion:yan-shouzhuo"
+    },
+    "zuo-huaibi": {
+      "demo": "demo:cloudvein-oceans:zuo-huaibi"
+    },
+    "zhan-su": {
+      "demo": "demo:cloudvein-oceans:zhan-su"
+    },
+    "yin-weiguo": {
+      "demo": "demo:apocalypse-hotpot-bunker:yin-weiguo"
+    },
+    "yan-sasa": {
+      "demo": "demo:apocalypse-hotpot-bunker:yan-sasa"
+    },
+    "zhen-liejia": {
+      "demo": "demo:fengshen-bronze-ruins:zhen-liejia"
+    },
+    "yue-canbi": {
+      "demo": "demo:fengshen-bronze-ruins:yue-canbi"
+    },
+    "zhuang-miduo": {
+      "demo": "demo:love-show-night-stall:zhuang-miduo"
+    },
+    "zhen-mingshu": {
+      "demo": "demo:love-show-night-stall:zhen-mingshu"
+    },
+    "ye-xingzhou": {
+      "demo": "demo:global-death-exam:ye-xingzhou"
+    },
+    "xu-yanbai": {
+      "demo": "demo:global-death-exam:xu-yanbai"
+    },
+    "xie-zhexiao": {
+      "demo": "demo:liaozhai-paper-village:xie-zhexiao"
+    },
+    "xiang-xiaoling": {
+      "demo": "demo:liaozhai-paper-village:xiang-xiaoling"
+    },
+    "zhou-sinian": {
+      "demo": "demo:junkyard-mecha-girl:zhou-sinian"
+    },
+    "zhao-tieshou": {
+      "demo": "demo:junkyard-mecha-girl:zhao-tieshou"
+    },
+    "tomas-kovacs": {
+      "demo": "demo:cwe-b01-u08:b01-u08-tomas-kovacs"
+    },
+    "old-josef": {
+      "demo": "demo:cwe-b01-u08:b01-u08-old-josef"
+    },
+    "zhen-mingzhu": {
+      "demo": "demo:yokai-department-9f:zhen-mingzhu",
+      "greeting": "Attention, dear guests. Our ten o’clock opening announcement has ended. The brass abacus bead by your foot belongs at the till. Would you pass it here? And tell me, did you bring your wallet tonight, or a worry?"
+    },
+    "you-jiurao": {
+      "demo": "demo:yokai-department-9f:you-jiurao",
+      "greeting": "Darling, my last regular was stiff as a board. Two drops of enchanted serum and he’s smiling like it’s his wedding day. Your turn. With that knot between your brows, do you need a cool perfume to end a romance or the full rejuvenation kit?"
+    },
+    "zuo-dachuan": {
+      "demo": "demo:song-frontier-squad:zuo-dachuan",
+      "greeting": "Shake the dust off your coat and sit here by the steam! Siniang’s busy with her abacus, so I’ve got a minute to cook some tripe. You look like you’ve come a long way. How do you feel about chili?"
+    },
+    "yin-siniang": {
+      "demo": "demo:song-frontier-squad:yin-siniang",
+      "greeting": "The chili oil is bubbling and there’s still room on the heated bench upstairs. You’re right on time. There’s gossip in here as fine as tea dust. Ask about anyone you like, but my abacus won’t hear of a story without an order."
+    },
+    "ye-cuilan": {
+      "demo": "demo:rainy-rental-alley:ye-cuilan"
+    },
+    "xu-ye": {
+      "demo": "demo:rainy-rental-alley:xu-ye"
+    },
+    "zhu-xiaozhen": {
+      "demo": "demo:tower-livestream-arena:zhu-xiaozhen",
+      "greeting": "Shh! Don’t let the director see me behind the cooling fan. This terminal just caught twenty thousand nasty comments aimed at a rookie. I sent them back as compliments. Are you leaning in because you want to learn how to write filters?"
+    },
+    "yun-wujiu": {
+      "demo": "demo:tower-livestream-arena:yun-wujiu",
+      "greeting": "There’s something touching about the way young faces turn blindly toward the spotlight. Relax. I’m just a former contestant here to see this year’s talent. That boy with the kitchen knife was interesting, don’t you think?"
+    },
+    "tang-qiuniang": {
+      "demo": "demo:dayong-court-gossip:vendor-tang-qiuniang"
+    },
+    "wen-zongbo": {
+      "demo": "demo:dayong-court-gossip:tutor-wen-zong"
+    },
+    "voss-brassplate": {
+      "demo": "demo:frontier-cantina-belt:voss-brassplate"
+    },
+    "vex-fourarms": {
+      "demo": "demo:frontier-cantina-belt:vex-fourarms"
+    },
+    "yu-wanniang": {
+      "demo": "demo:escort-of-ghost-road:yu-wanniang"
+    },
+    "yin-zhaoying": {
+      "demo": "demo:escort-of-ghost-road:yin-zhaoying"
+    },
+    "zhu-sa": {
+      "demo": "demo:shanghai-88f-pitch:zhu-sa"
+    },
+    "zhong-weiran": {
+      "demo": "demo:shanghai-88f-pitch:zhong-weiran"
+    },
+    "yan-zhiwei": {
+      "demo": "demo:cwe-b02-u10:b02-u10-yan-zhiwei"
+    },
+    "yan-cifeng": {
+      "demo": "demo:cwe-b02-u10:b02-u10-yan-cifeng"
+    },
+    "tomaso-barovier": {
+      "demo": "demo:x02:tomaso-barovier",
+      "greeting": "Bolt the door before my cold-hearted apprentice sees I’ve lit the furnace again! Half a shard of purple-gold glass is hiding in this scrap. Tap it and you can hear someone sigh. Aren’t you afraid you’ll hear a name you shouldn’t?"
+    },
+    "ottavio-loredan": {
+      "demo": "demo:x02:ottavio-loredan",
+      "greeting": "These velvet curtains could smother you, yet this is Lady Beatrice’s favorite box. Since you’ve dared to lift the curtain, stop hiding that smile. Turn your face to the light and tell me whose boat brought you."
+    },
+    "wu-zhenhai": {
+      "demo": "demo:eighteen-great-grandma:wu-zhenhai"
+    },
+    "wan-manman": {
+      "demo": "demo:eighteen-great-grandma:wan-manman"
+    },
+    "zhou-xiaomin": {
+      "demo": "demo:di-fu-bureaucracy:zhou-xiaomin"
+    },
+    "zheng-sanbai": {
+      "demo": "demo:di-fu-bureaucracy:zheng-sanbai"
+    },
+    "zhao-zhinan": {
+      "demo": "demo:u01:u01-zhaozhinan",
+      "greeting": "Look at the sea! The sun’s gone down and the masts have turned into black and gold silhouettes. I’ve been on this wet bollard for half an hour. The mic’s picking up waves and the clink of brass scales. Want to put on the headphones?"
+    },
+    "zhan-zishan": {
+      "demo": "demo:u01:u01-zhanzishan",
+      "greeting": "The neon’s on. Now the whole arcade is awake. Hear those glasses of iced lemon tea clinking right between the drumbeats? Tear this street down and the city loses its bass. Keep an eye on the speakers for me."
+    },
+    "mei-yuzuki": {
+      "demo": "demo:astral-academy-district:yuzuki-mei"
+    },
+    "ayane-yukimura": {
+      "demo": "demo:astral-academy-district:yukimura-ayane"
+    },
+    "zuo-sangeng": {
+      "demo": "demo:jianghu-debt-inn:zuo-sangeng"
+    },
+    "yan-beigui": {
+      "demo": "demo:jianghu-debt-inn:yan-beigui"
+    },
+    "zheng-heping": {
+      "demo": "demo:cwe-b06-u11:b06-u11-zheng-heping"
+    },
+    "yuan-laoshuan": {
+      "demo": "demo:cwe-b06-u11:b06-u11-yuan-laoshuan"
+    },
+    "yan-peishan": {
+      "demo": "demo:cwe-b01-u07:b01-u07-yan-peishan"
+    },
+    "lucky-no-8": {
+      "demo": "demo:cwe-b01-u07:b01-u07-xingyun-ji"
+    },
+    "sofia-navarro": {
+      "demo": "demo:x01:sofia",
+      "greeting": "Duck down. Don’t startle the big pink fellow on the balcony. I’ve spent twenty minutes lining up this light, waiting for him to wipe tears off his succulents. Are you here to see the villain break character too, or did you just wander into my shot?"
+    },
+    "mateo-solis": {
+      "demo": "demo:x01:mateo",
+      "greeting": "Easy there. My pink cactus mask took a chair to the face in the ring, and the fuzz is sticking straight up. I asked Lupe for mild tacos. Don’t tell anyone or tomorrow the crowd will know the Iron Thorn Troll is scared of chili."
+    },
+    "old-zheng": {
+      "demo": "demo:general-in-urban-village:zheng-laoguai"
+    },
+    "zhang-youning": {
+      "demo": "demo:general-in-urban-village:zhang-youning"
+    },
+    "wen-xi": {
+      "demo": "demo:z03:z03-wen-xi",
+      "greeting": "This wicker chair under the eaves is out of the wind and gives me a perfect view of seabird attendance on the rocks. I left half a page blank today. All I wrote was that the clouds were slow. Care to sit in the sunshine? It’s free."
+    },
+    "nora": {
+      "demo": "demo:z03:z03-nora",
+      "greeting": "Soren just got the foghorn back in tune, so I’ve brought my survey kit up for a little dry air. That romantic fog is damp enough to choke the meter. Since you’re here, would you watch the light on the north buoy for me?"
+    }
+  }
+}

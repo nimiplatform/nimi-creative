@@ -1,0 +1,39 @@
+{
+  // Cloudflare Workers Static Assets configuration for docs.nimi.ai.
+  // IMPORTANT: Before the first cloud deploy, run the read-only preflight in CLOUDFLARE.md
+  // to confirm whether docs.nimi.ai currently binds to an existing Workers or Pages project.
+  // Never create duplicate production projects or switch custom domains without authorization.
+  "name": "nimi-docs",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": false,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./docs/.vitepress/dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "env": {
+    "preview": {
+      "name": "nimi-docs-preview",
+      "workers_dev": true,
+      "preview_urls": true,
+      "observability": {
+        "enabled": true,
+        "traces": {
+          "enabled": true
+        }
+      },
+      "assets": {
+        "directory": "./docs/.vitepress/dist",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page"
+      }
+    }
+  }
+}

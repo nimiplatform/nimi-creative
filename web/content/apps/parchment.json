@@ -1,0 +1,323 @@
+{
+  "schema_version": 2,
+  "app_id": "io.github.nimiplatform.parchment",
+  "slug": "parchment",
+  "publisher_id": "nimi-official",
+  "display_name": "Parchment",
+  "names": {
+    "en": "Parchment",
+    "zh": "Parchment 互动小说"
+  },
+  "taglines": {
+    "en": "Type a direction and see where the story takes you.",
+    "zh": "敲下一个方向，看看故事通往哪里。"
+  },
+  "summaries": {
+    "en": "Play interactive fiction in your browser. Start the sample adventure or open a story file, enter commands and return to a saved turn.",
+    "zh": "在浏览器中读互动小说。尝试示例冒险，或打开自己的故事文件。输入指令探索场景，存档后可以回到之前的回合。"
+  },
+  "default_locale": "en",
+  "origin": "open-source-adapted",
+  "upstream": {
+    "name": "Parchment",
+    "url": "https://github.com/curiousdannii/parchment"
+  },
+  "distribution_modes": [
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [],
+  "pc_target_releases": {},
+  "capabilities": [
+    "audio.synthesize",
+    "image.generate",
+    "text.generate"
+  ],
+  "primary_genre": "ai-games",
+  "secondary_genres": [],
+  "tag_ids": [
+    "interactive-fiction",
+    "text"
+  ],
+  "accent_color": "#AE4B25",
+  "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.parchment/910a4b7911e93f1edf1ecc883794c994f57d26fdfde0e2be2a18a7ea98f9a1f1.png"
+      },
+      "alt": {
+        "en": "Parchment",
+        "zh": "Parchment 互动小说"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "Parchment, a command prompt and a mountain sunset framed by a cave entrance.",
+        "zh": "Parchment 字标与命令提示符，洞口外是落日和山谷。"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "Parchment, a command prompt and a mountain sunset framed by a cave entrance.",
+        "zh": "Parchment 字标与命令提示符，洞口外是落日和山谷。"
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/parchment",
+  "safety_summary": {
+    "version": "2026.8.23",
+    "declared": true
+  },
+  "displayed_version": null,
+  "web": {
+    "url": "https://parchment.nimi.xyz/",
+    "version": "2026.8.23",
+    "client_id": "io.github.nimiplatform.parchment.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "image",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "not-applicable",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "audio",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [
+        "violence",
+        "frightening-content"
+      ],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
+  "detail_status": "storefront_only",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "io.github.nimiplatform.parchment",
+    "default_locale": "en",
+    "primary_genre": "ai-games",
+    "secondary_genres": [],
+    "tag_ids": [
+      "interactive-fiction",
+      "text"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "Parchment",
+        "summary": "Play interactive fiction in your browser. Start the sample adventure or open a story file, enter commands and return to a saved turn.",
+        "introduction_markdown": "# Parchment\n\nPlay interactive fiction in your browser. Start the sample adventure or open a story file, enter commands and return to a saved turn.\n\n## Try it on Hosted Web\n\n1. Choose **Play Colossal Cave Adventure** to try the sample without an account. You can also open a local story file, including Z-machine and Glulx stories.\n2. At the prompt, type **east** and press Enter. Read the room description before deciding what to try next.\n3. Type **save** and name the file. Move **west**, then type **restore**, select the saved file and choose **Open**.\n\n## Data and limits\n\nCommands vary by story. Guest saves and journal notes stay in this browser. Download saves you want to keep before clearing site data. Opening a story URL depends on the remote host and its access policy. Some works contain violence or frightening scenes.\n\nOptional companion features can use your story transcript. They require sign-in, a connected Nimi PC and a configured model. Check the selected model and any usage costs before sharing a passage.\n\n## Help\n\n[Report an issue](https://github.com/nimiplatform/parchment/issues) · [Upstream project](https://github.com/curiousdannii/parchment)\n",
+        "tagline": "Type a direction and see where the story takes you.",
+        "highlights": [
+          {
+            "id": "restore",
+            "title": "Return to a saved turn",
+            "description": "Save before leaving a room. Restore that turn to try a different route without retracing every step.",
+            "showcase_id": "restore"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "Parchment 互动小说",
+        "summary": "在浏览器中读互动小说。尝试示例冒险，或打开自己的故事文件。输入指令探索场景，存档后可以回到之前的回合。",
+        "introduction_markdown": "# Parchment 互动小说\n\n在浏览器中读互动小说。尝试示例冒险，或打开自己的故事文件。输入指令探索场景，存档后可以回到之前的回合。\n\n## 开始使用网页版\n\n1. 选择 **Play Colossal Cave Adventure**，无需登录即可体验示例。也可以打开自己的故事文件，包括 Z-machine 和 Glulx 格式。\n2. 在提示符后输入 **east** 并按回车，阅读房间描述，再决定下一步行动。\n3. 输入 **save** 并为存档命名。输入 **west** 离开，再输入 **restore**，选中存档后点击 **Open**。\n\n## 数据与使用限制\n\n不同故事支持的指令可能不同。访客存档和日志保存在当前浏览器，清除站点数据前请先下载要保留的存档。通过网址打开故事取决于远端站点的访问策略。部分作品可能包含暴力或惊吓场景。\n\n可选的阅读助手可能使用故事文本，需要登录、连接 Nimi 电脑并配置模型。提供文本前，请确认所选模型及可能产生的使用费用。\n\n## 获取帮助\n\n[反馈问题](https://github.com/nimiplatform/parchment/issues) · [上游项目](https://github.com/curiousdannii/parchment)\n",
+        "tagline": "敲下一个方向，看看故事通往哪里。",
+        "highlights": [
+          {
+            "id": "restore",
+            "title": "回到存档的回合",
+            "description": "离开房间前存档。读档就能回到那个回合，换一条路线探索。",
+            "showcase_id": "restore"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.parchment/910a4b7911e93f1edf1ecc883794c994f57d26fdfde0e2be2a18a7ea98f9a1f1.png"
+        },
+        "alt": {
+          "en": "Parchment",
+          "zh": "Parchment 互动小说"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "Parchment, a command prompt and a mountain sunset framed by a cave entrance.",
+          "zh": "Parchment 字标与命令提示符，洞口外是落日和山谷。"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.parchment/f05c1490d137283e30b39082ed0dc1eba9a69e1189c4a7b7f78c3a70ab32ab20.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "Parchment, a command prompt and a mountain sunset framed by a cave entrance.",
+          "zh": "Parchment 字标与命令提示符，洞口外是落日和山谷。"
+        }
+      },
+      "showcase": [
+        {
+          "id": "explore",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.parchment/e011110495b470ebfcf26c97c041e3ebeeda0559cd0bdd3f161de71c5d38f0b4.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.parchment/e011110495b470ebfcf26c97c041e3ebeeda0559cd0bdd3f161de71c5d38f0b4.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.parchment/e011110495b470ebfcf26c97c041e3ebeeda0559cd0bdd3f161de71c5d38f0b4.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Step inside",
+            "zh": "走进小屋"
+          },
+          "caption": {
+            "en": "In Colossal Cave Adventure, entering “east” takes you from the end of the road into a building.",
+            "zh": "在示例故事 Colossal Cave Adventure 中输入 east，从路的尽头走进小屋。"
+          },
+          "alt": {
+            "en": "The transcript shows the east command and Inside Building on move one.",
+            "zh": "故事正文显示 east 指令，第一回合的位置变成 Inside Building。"
+          }
+        },
+        {
+          "id": "restore",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.parchment/4fe8cb9e9a0ce15622f8d1c38cdd1bea8adcde18b6b3d3df45531055f6705b4f.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.parchment/4fe8cb9e9a0ce15622f8d1c38cdd1bea8adcde18b6b3d3df45531055f6705b4f.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.parchment/4fe8cb9e9a0ce15622f8d1c38cdd1bea8adcde18b6b3d3df45531055f6705b4f.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Return to a saved turn",
+            "zh": "回到存档的回合"
+          },
+          "caption": {
+            "en": "After walking west, enter “restore” and choose the saved game to return to the building.",
+            "zh": "向西走后输入 restore，选择之前的存档，即可回到小屋。"
+          },
+          "alt": {
+            "en": "The save dialog lists bluebell.glksave over the adventure transcript.",
+            "zh": "故事上方的读档窗口中列出 bluebell.glksave。"
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#AE4B25",
+    "surface_tone": "light"
+  },
+  "technical": null
+}

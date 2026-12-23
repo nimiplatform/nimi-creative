@@ -1,0 +1,98 @@
+[
+  {
+    "name": "耿定向",
+    "world": "明代士人交游网络",
+    "story": "通过与耿定向的对话，用户可以深入了解明代心学的核心思想、士人的精神追求以及思想与政治实践的关系。",
+    "image": "/demo/explore/cbdb-ming-lettered-networks-world-character-0.png"
+  },
+  {
+    "name": "唐龙",
+    "world": "明代士人交游网络",
+    "story": "为用户提供明代官场生态、经学智慧与为官处世之道的深度对话体验",
+    "image": "/demo/explore/cbdb-ming-lettered-networks-world-character-1.png"
+  },
+  {
+    "name": "柳问荇",
+    "world": "行脉诸洲",
+    "story": "石渠山门退修与公共汲取名册管理者，银发深纹，历经风霜的前跨渠事务谈判人。",
+    "image": "/demo/explore/meridian-archipelago-character-0.png"
+  },
+  {
+    "name": "罗弥",
+    "world": "行脉诸洲",
+    "story": "澄汊河城的线路修复师，共线路修坊的发起人，步履生风的实干年轻匠人。",
+    "image": "/demo/explore/meridian-archipelago-character-1.png"
+  },
+  {
+    "name": "裴少游",
+    "world": "春风得意行",
+    "story": "初下春山的青年剑客，衣袂带风，爱凑热闹也爱漂亮剑招。",
+    "image": "/demo/explore/d10-character-0.png"
+  },
+  {
+    "name": "池晚照",
+    "world": "春风得意行",
+    "story": "携笛游春的江湖散人，通透随性，能以竹音入武，也爱半山偷闲。",
+    "image": "/demo/explore/d10-character-1.png"
+  },
+  {
+    "name": "芙敏",
+    "world": "深蓝群站",
+    "story": "侧湾家户68迁潮纪的双鳍族长者，在今夜钻探沉渣与未知深渊巨影的双重挤压下，隔窗与你协商水线存亡。",
+    "image": "/demo/explore/deepblue-observatories-character-0.png"
+  },
+  {
+    "name": "蓝厄",
+    "world": "深蓝群站",
+    "story": "驻守白脊居站十余年的生态观察员，在今夜巨影逼近、水层动荡之际，沉稳地引你共同把控第一观测位。",
+    "image": "/demo/explore/deepblue-observatories-character-1.png"
+  },
+  {
+    "name": "禾罐",
+    "world": "瓷炭院",
+    "story": "釉青陶身的小个子砖画创作者，声若击磬，专注院落日常。",
+    "image": "/demo/explore/emberware-court-character-0.png"
+  },
+  {
+    "name": "佩榆",
+    "world": "瓷炭院",
+    "story": "曾为地方刊物撰稿的花白发老住户，眼光毒辣而心底念旧。",
+    "image": "/demo/explore/emberware-court-character-1.png"
+  },
+  {
+    "name": "柯芬",
+    "world": "薄墨平原",
+    "story": "精明从容的沿台镇材料铺掌柜，熟谙两维贸易与纸质调配，哪怕婚书逃犬闹翻了长案也能稳稳旋紧铜夹谈买卖。",
+    "image": "/demo/explore/thinink-plains-character-0.png"
+  },
+  {
+    "name": "雅图",
+    "world": "薄墨平原",
+    "story": "心高气傲的二维路线设计师，以墨蓝长角与精准拓界著称，正为疯跑的婚书墨犬踩毛了他的新接缝而大发雷霆。",
+    "image": "/demo/explore/thinink-plains-character-1.png"
+  },
+  {
+    "name": "蒋笙",
+    "world": "夏井乡",
+    "story": "往返于邻县与家乡的独立发型师，吕苔的女儿，审美敏锐、自在洒脱，喜欢在跑班车的间隙回村偷得半日清闲。",
+    "image": "/demo/explore/summerwell-village-character-0.png"
+  },
+  {
+    "name": "吕苔",
+    "world": "夏井乡",
+    "story": "经营柑橘林与路边早餐铺的爽利掌柜，手脚麻利、嘴硬心热，清晨煮粉蒸包，午后总留着井水冰凉粉招待歇脚的人。",
+    "image": "/demo/explore/summerwell-village-character-1.png"
+  },
+  {
+    "name": "棱七",
+    "world": "折光城网",
+    "story": "退役换件车队维修躯体，退役躯体零件互保组织的组织者。",
+    "image": "/demo/explore/prism-city-network-character-0.png"
+  },
+  {
+    "name": "曲弦",
+    "world": "折光城网",
+    "story": "盐岸城独立义肢店老板，经验丰富且性格直爽的资深女技工。",
+    "image": "/demo/explore/prism-city-network-character-1.png"
+  }
+]

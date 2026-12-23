@@ -1,0 +1,2859 @@
+{
+  "revision": "2242da90f42b43292dbc4f820b346c86105bcc00",
+  "authority": {
+    "rule.nimi.platform.app-ecosystem.p-napp-035a": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-scaf-016b": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.platform.product-lifecycle.p-pkgrel-009": ".nimi/spec/platform/product-lifecycle.authority.yaml",
+    "rule.nimi.runtime.agent-participation.r195": ".nimi/spec/runtime/agent-participation.authority.yaml",
+    "rule.nimi.runtime.agent-participation.r196": ".nimi/spec/runtime/agent-participation.authority.yaml",
+    "definition.nimi.runtime.agent-participation.presentation-profile-plane": ".nimi/spec/runtime/agent-participation.authority.yaml",
+    "rule.nimi.platform.ui-design-system.remote-app-session": ".nimi/spec/platform/ui-design-system.authority.yaml",
+    "rule.nimi.platform.ui-design-system.p-design-002b": ".nimi/spec/platform/ui-design-system.authority.yaml",
+    "rule.nimi.platform.ui-design-system.p-design-005": ".nimi/spec/platform/ui-design-system.authority.yaml",
+    "rule.nimi.platform.ui-design-system.p-design-022a": ".nimi/spec/platform/ui-design-system.authority.yaml",
+    "rule.nimi.platform.core-protocol.p-arch-001a": ".nimi/spec/platform/core-protocol.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-appacc-002": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.runtime.app-surface.r001": ".nimi/spec/runtime/app-surface.authority.yaml",
+    "definition.nimi.platform.product-lifecycle.home-surface": ".nimi/spec/platform/product-lifecycle.authority.yaml",
+    "rule.nimi.platform.product-lifecycle.p-web-005a": ".nimi/spec/platform/product-lifecycle.authority.yaml",
+    "rule.nimi.platform.product-lifecycle.remote-runtime-management": ".nimi/spec/platform/product-lifecycle.authority.yaml",
+    "rule.nimi.runtime.local-compute.r067": ".nimi/spec/runtime/local-compute.authority.yaml",
+    "rule.nimi.runtime.ai-provider.r064": ".nimi/spec/runtime/ai-provider.authority.yaml",
+    "rule.nimi.runtime.ai-provider.media-upscale-contract": ".nimi/spec/runtime/ai-provider.authority.yaml",
+    "definition.nimi.platform.core-protocol.cognition-domain": ".nimi/spec/platform/core-protocol.authority.yaml",
+    "rule.nimi.runtime.remote-access.direct-transport": ".nimi/spec/runtime/remote-access.authority.yaml",
+    "rule.nimi.runtime.remote-access.source-admission": ".nimi/spec/runtime/remote-access.authority.yaml",
+    "rule.nimi.runtime.remote-access.connection-lifetime": ".nimi/spec/runtime/remote-access.authority.yaml",
+    "definition.nimi.platform.core-protocol.app-operation-contract": ".nimi/spec/platform/core-protocol.authority.yaml",
+    "rule.nimi.platform.core-protocol.p-proto-021": ".nimi/spec/platform/core-protocol.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-appacc-001": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.runtime.security-core.r087": ".nimi/spec/runtime/security-core.authority.yaml",
+    "rule.nimi.platform.core-protocol.p-capcat-001a": ".nimi/spec/platform/core-protocol.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-napp-005a": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-scaf-004": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-napp-042a": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "definition.nimi.runtime.rpc-foundations.error-plane": ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+    "definition.nimi.sdks.client-core.error-projection-plane": ".nimi/spec/sdks/client-core.authority.yaml",
+    "rule.nimi.sdks.client-core.r021": ".nimi/spec/sdks/client-core.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-napp-042d": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.runtime.remote-access.primary-control": ".nimi/spec/runtime/remote-access.authority.yaml",
+    "rule.nimi.runtime.ai-provider.text-content-rules": ".nimi/spec/runtime/ai-provider.authority.yaml",
+    "rule.nimi.runtime.ai-provider.text-content-boundaries": ".nimi/spec/runtime/ai-provider.authority.yaml",
+    "rule.nimi.runtime.ai-provider.text-content-history": ".nimi/spec/runtime/ai-provider.authority.yaml",
+    "rule.nimi.runtime.integration.admission": ".nimi/spec/runtime/integration.authority.yaml",
+    "rule.nimi.runtime.integration.app-provider-asset-transfer": ".nimi/spec/runtime/integration.authority.yaml",
+    "rule.nimi.runtime.integration.provider-replacement": ".nimi/spec/runtime/integration.authority.yaml",
+    "rule.nimi.runtime.integration.snapshot-observation": ".nimi/spec/runtime/integration.authority.yaml",
+    "rule.nimi.sdks.feature-clients.integrations": ".nimi/spec/sdks/feature-clients.authority.yaml",
+    "rule.nimi.runtime.ai-provider.dialect-local-diffusion": ".nimi/spec/runtime/ai-provider.authority.yaml",
+    "rule.nimi.runtime.remote-access.operation-carrier": ".nimi/spec/runtime/remote-access.authority.yaml",
+    "rule.nimi.runtime.remote-access.asset-write-stream": ".nimi/spec/runtime/remote-access.authority.yaml",
+    "rule.nimi.sdks.feature-clients.r005": ".nimi/spec/sdks/feature-clients.authority.yaml",
+    "rule.nimi.sdks.feature-clients.r014": ".nimi/spec/sdks/feature-clients.authority.yaml",
+    "rule.nimi.sdks.feature-clients.local-app-text-behaviors": ".nimi/spec/sdks/feature-clients.authority.yaml",
+    "rule.nimi.sdks.client-core.remote-runtime-carrier": ".nimi/spec/sdks/client-core.authority.yaml",
+    "rule.nimi.platform.core-protocol.world-creator-app-operations": ".nimi/spec/platform/core-protocol.authority.yaml",
+    "rule.nimi.sdks.realm-consumer.runtime-client-context": ".nimi/spec/sdks/realm-consumer.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-napp-029a": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.storefront-publication": ".nimi/spec/platform/hosted-web.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.hosted-web-publication": ".nimi/spec/platform/hosted-web.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.hosted-web-preview-sandbox": ".nimi/spec/platform/hosted-web.authority.yaml",
+    "rule.nimi.platform.remote-clients.web-registration": ".nimi/spec/platform/remote-clients.authority.yaml",
+    "rule.nimi.platform.remote-clients.android-registration": ".nimi/spec/platform/remote-clients.authority.yaml",
+    "rule.nimi.platform.remote-clients.android-development": ".nimi/spec/platform/remote-clients.authority.yaml",
+    "rule.nimi.platform.ui-design-system.android-app-session": ".nimi/spec/platform/ui-design-system.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.mobile-development-entry": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.scaffold-web-carrier": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.p-scaf-001a": ".nimi/spec/platform/app-ecosystem.authority.yaml",
+    "rule.nimi.platform.governance-release.p-gov-026-positioning": ".nimi/spec/platform/governance-release.authority.yaml",
+    "rule.nimi.runtime.service-operations.r086": ".nimi/spec/runtime/service-operations.authority.yaml",
+    "rule.nimi.platform.app-ecosystem.lab-web-carrier": ".nimi/spec/platform/app-ecosystem.authority.yaml"
+  },
+  "objects": {
+    ".nimi/methodology/authority-authoring.yaml": "3425f72e60e00f723b7044e1f687067ff6e3694b",
+    ".nimi/spec/cognition/memory.authority.yaml": "46e4b34452a5f6955554c013bf9af35d4a63f9d2",
+    ".nimi/spec/cognition/runtime-bridge.authority.yaml": "4cbc6d2f22d7358b0923d3f2152efac1c8783a85",
+    ".nimi/spec/desktop/agent-projection.authority.yaml": "06d8d77a75f1660b735717e1ee1f951107586ae5",
+    ".nimi/spec/desktop/ai-consumption.authority.yaml": "95a7a229d9e3c87c43f5dce612464e8782e8167a",
+    ".nimi/spec/desktop/product-surfaces.authority.yaml": "23a7be777fcb79c3abc9f45c0e69324386b5970c",
+    ".nimi/spec/desktop/shell-ui.authority.yaml": "93baa0ea23af91b7867f746a92898a0d698a15d6",
+    ".nimi/spec/platform/app-ecosystem.authority.yaml": "6284628d3f44d59ef46492467ffaec0a2e099f5a",
+    ".nimi/spec/platform/core-protocol.authority.yaml": "d87c9c0e15d4b4f0d9a572ee2da5429551a4a549",
+    ".nimi/spec/platform/governance-release.authority.yaml": "d4ec1702b3dfc63e6676b7984fe42d8b63fda900",
+    ".nimi/spec/platform/hosted-web.authority.yaml": "d6aa4247816f25af22b2fa6878570ccb05ac5816",
+    ".nimi/spec/platform/product-lifecycle.authority.yaml": "1f8fba0406ce35091e36194b2eb924288a521d13",
+    ".nimi/spec/platform/remote-clients.authority.yaml": "90fb289b9e10c648e24d1c2de14d96de17ce461d",
+    ".nimi/spec/platform/ui-design-system.authority.yaml": "ff144dce3c60dff5041faaf80588b6ed86e72a5d",
+    ".nimi/spec/runtime/agent-life.authority.yaml": "5182d9a21484808918cb2aa0419b39b79c4f2ad7",
+    ".nimi/spec/runtime/agent-participation.authority.yaml": "efbde7592291dfd05a7d675e8d5741295654fb68",
+    ".nimi/spec/runtime/agent-service.authority.yaml": "0896a5eca2d5a6ffbcb65cdbf7b5e7b10128a142",
+    ".nimi/spec/runtime/ai-provider.authority.yaml": "ad2872c4adb05f5ce391f377a9747696819872d4",
+    ".nimi/spec/runtime/app-surface.authority.yaml": "33b92a6cb2ed56a072ff19fba3f218e8d7453f43",
+    ".nimi/spec/runtime/delegation.authority.yaml": "322e9c9e8d243212781dc63434e830ee155ccfca",
+    ".nimi/spec/runtime/integration.authority.yaml": "f1defa480d3189abd7e28d66466fc27189cd8b7e",
+    ".nimi/spec/runtime/local-compute.authority.yaml": "21e747ca5aa39d0244b0e236332bb671251711a5",
+    ".nimi/spec/runtime/memory-world.authority.yaml": "7c86b4325b9709d2f10573df4d3b37d99ccce1a7",
+    ".nimi/spec/runtime/model-catalog.authority.yaml": "264a50ede56f116f0d2337eeb7556200764c6fea",
+    ".nimi/spec/runtime/protected-session.authority.yaml": "4ef21e56c2be3f9a2419121bac292a12dbfa6690",
+    ".nimi/spec/runtime/realm-realtime.authority.yaml": "d306c78d252bfd48d4b7dde46b2a9c73b22cc0eb",
+    ".nimi/spec/runtime/remote-access.authority.yaml": "0c8c0cc19998742189fb1a86fc9c2d9df5a7f36d",
+    ".nimi/spec/runtime/rpc-foundations.authority.yaml": "1b712205ba7564be6f510b4a27ab06905da93620",
+    ".nimi/spec/runtime/security-core.authority.yaml": "6f4d0c8a3d81349493cd95147cfe3db09d02b2b8",
+    ".nimi/spec/runtime/service-operations.authority.yaml": "585bc38ba36d1553d61fa63bea8575d63dc11336",
+    ".nimi/spec/sdks/client-core.authority.yaml": "f59a1ed8946bd6863723e2bee12ae15a5b1402c2",
+    ".nimi/spec/sdks/feature-clients.authority.yaml": "bee7969b670e7f2efab56ff4183f3adf300c0514",
+    ".nimi/spec/sdks/realm-consumer.authority.yaml": "06357b427ebe4e5820bab7ec765df35aba1f15d7",
+    "LOCAL_DEVELOPMENT.md": "e122fefe8ecffad0cb3908b340c9efee8378bf77",
+    "README.md": "c6f647f53a61c745906231e4fec615bdc4242412",
+    "README.zh-CN.md": "c07f1d6407bdf62d4980c9cfd3f112e8b100a7a6",
+    "VISION.md": "35dad29d2a1eef878cd61fb1fefc3f229c7861ff",
+    "VISION.zh-CN.md": "251eb8bb77e6c4fe9c57c9f996eaba695389e9a3",
+    "app-tools/README.md": "73c8e4584c8cf6185cc567158ac4bfc7ce223fed",
+    "app-tools/bin/nimi-app.mjs": "5c7adc2ea5499d79bd34cafa8eeea5634ea77110",
+    "app-tools/lib/app-access-declaration.mjs": "1b2e9651028058d07548cb51246c7b922896938f",
+    "app-tools/lib/app-ast-checks.mjs": "aac18b44f753798aea295f9e3777abf25a255734",
+    "app-tools/lib/app-lifecycle-guidance.mjs": "41a77bb1b6207c3fdf7aca176bc6239fa35d29af",
+    "app-tools/lib/app-manifest-v2.mjs": "a7db4c1a2a59419f8bc7d5ca7e7d848d85e831bc",
+    "app-tools/lib/app-pack.mjs": "9e2791285d01996f6a26739bc535aceb09a451fc",
+    "app-tools/lib/app-safety-profile.mjs": "eb57d6d399bfec3b314ff4cff109695f87e40a8b",
+    "app-tools/lib/app-scaffold.mjs": "ad7bb88d4bb1c72f139882a4f0be27244425e612",
+    "app-tools/lib/canonical-capability-ids.generated.mjs": "1d4f5fd93d6ecd40f79c27b1882ba4ea39b5c195",
+    "app-tools/lib/hosted-web-release.mjs": "a3c1a69ccdc15d39146f061b5d45e93cbe49936b",
+    "app-tools/lib/mobile-development.mjs": "aa4b59058c3506e3763175b638728750b13cc437",
+    "app-tools/lib/public-storefront.mjs": "7bdbb777f71fe100f9def55ebd1cd415ec52731f",
+    "app-tools/lib/storefront-source.mjs": "c1e42b35e223d8af719c410f6851e5a4e9ce54c4",
+    "app-tools/lib/tunnel-reserved-paths.json": "77116312b1af21a600a67255ee7eb86de7b47a3b",
+    "app-tools/lib/vite-plugin.d.mts": "f3011abe4e365515663b435d1ae54da01158351c",
+    "app-tools/lib/vite-plugin.mjs": "16c68f586ef9df330245d6ebd012c77b7579ef49",
+    "app-tools/lib/web-development.mjs": "7651ec5d9a13e4c43fdab828123d34e1e03899e8",
+    "app-tools/lib/web-local-dev.mjs": "0def73f1da503d843ee2fad662c55b45976213a5",
+    "app-tools/lib/web-server.mjs": "bd0d1fa1f3536f70c29c242f9c69930db4f68cc0",
+    "app-tools/package.json": "3b790785a38dc217d779b9cc47ff9ffb6aaa2fe8",
+    "app-tools/scripts/dev-shell.mjs": "e0feff9a9440797f153211db98e6431ee522968d",
+    "app-tools/skills/nimi-app-lifecycle/SKILL.md": "395887298641d8e46e91fde564c5f0bcbe177a81",
+    "app-tools/skills/nimi-app-lifecycle/references/adapt.md": "ddf3db13dc24472aa824ed0e599d648e95c08a39",
+    "app-tools/skills/nimi-app-lifecycle/references/safety-declaration.md": "4add310ca58516e79ecfab52dc7c450b5757eece",
+    "app-tools/templates/default-starter/index.html": "9564e8ea9b4e61c715e3d57b6dd2c92616f38ff9",
+    "app-tools/templates/default-starter/src/main.ts": "b4f6e92a9465049f4ac045af5ba33370226819fb",
+    "apps/desktop/README.md": "fd24c15bd2593b445710ff05397f0f50aabb5e70",
+    "apps/desktop/src-electron/local-development-plan.ts": "bc6b1c8750de5d16a39c36489d5516664fc964f5",
+    "apps/desktop/src/shell/renderer/features/chat/home-partner-conversation.tsx": "2378b708289075d073aecdd8ae59d2ed2242e70f",
+    "apps/desktop/src/shell/renderer/features/runtime-config/runtime-capability-inventory.ts": "99ca155219e5856ac8f54578bc4c4fdf20748724",
+    "apps/harness/README.md": "72877458f8bb8b69d1f5f8da70e78bb833f637de",
+    "apps/harness/src-electron/integration-tools.ts": "19900da7f14d031addfa0ea3cb39a3bcaa940847",
+    "apps/harness/src-electron/session-provider.ts": "05f46c9351a736b378dc46564486a9b0eb4f57cd",
+    "apps/hosted-web/README.md": "e120cc4972fc52eb33a6d5ba09a8a8533ca24de5",
+    "apps/lab/NIMI_APP.md": "829ce6d4c3867363319dc43385d24deeb92f5ba4",
+    "apps/lab/README.md": "b7723883e085423074e399d8353d04efc839fa4d",
+    "apps/lab/package.json": "0850cd47d3920125ebaaf599b813494736645c82",
+    "apps/lab/src/lab/lab-ai-config-store.ts": "793c4f5353e65797969ea7f6c96255676d82ddb8",
+    "apps/lab/src/lab/lab-ai-slots.ts": "772816a1e50fb640afc12caeb3bd7293b972c3a0",
+    "apps/lab/src/lab/lab-non-success.ts": "d025daefcc2f0ceaef5a14d798e12a1311f720c7",
+    "apps/lab/src/lab/lab-only/upscale.ts": "11c0ebab4d545567b78932d790b6bd8f4433c566",
+    "apps/lab/src/lab/lab-runtime.ts": "5aa459e05018de2d60761095246a7427857a915c",
+    "apps/lab/src/studio-modules/studio-media/parameter-panel.tsx": "f69a1fd74d0b97637398925b3ee22a1a4ea6f76c",
+    "apps/web/README.md": "42cc243619c2ef946d2f868ce888437f4144722d",
+    "apps/web/src/auth/account-center-model.ts": "65fe56c3ea9314b8f8bf4d510aba6cc336a5d751",
+    "config/platform-canonical-capability-catalog.yaml": "8f137d41e5d218be044e6f7037b23d097352d996",
+    "config/platform-nimi-ui-primitives.yaml": "8aa08c88e19fffa0e5f849fde4de1159c0c0edc7",
+    "config/platform-nimi-ui-themes.yaml": "840049b4d5151683081ea892abe102460f16ab9b",
+    "config/platform-nimi-ui-tokens.yaml": "dd8633340d348b8470e39bda96fbcc06ce3c9c78",
+    "config/published-installers.json": "e7221c26102069c0b3187c05ae9fea7e1a71464d",
+    "config/runtime-managed-image-backend-packages.yaml": "743462bb32f9230e62d35babe6fb950763d9ad39",
+    "config/sdks-error-codes.yaml": "421b13b68e605330a57abe80171c1680d678ce0c",
+    "examples/apps/hello-nimi-app/index.html": "3613bd80c9564770138e0fc8297e4642942cdc46",
+    "examples/apps/hello-nimi-app/nimi.app.yaml": "4ea49f76abec8f1cad8992ac012420732768864d",
+    "examples/apps/hello-nimi-app/package.json": "046be9e197a7324ca25243b2cf26c26683333a3e",
+    "examples/apps/hello-nimi-app/src/main.ts": "302790955e9ddb7c9522cfe12b5a319d45999784",
+    "examples/apps/hello-nimi-app/src/notes-store.ts": "1a6a12611ddaf026bdad002aba5a106dbf90ff50",
+    "examples/apps/pc-app-tunnel/nimi.app.yaml": "25907452d75839e47c338c63ebd97072f972ebf6",
+    "examples/integrations/standalone-runtime-realm.ts": "066050458507a24e4b7364f8534414ead760ed75",
+    "examples/remote-runtime-mobile/README.md": "05bd23d5db00fb0943486308b76955542bde9ab2",
+    "examples/remote-runtime-web/README.md": "df5472b0e62b1e36a0b03a3a22172d94dd89ba6b",
+    "examples/sdk/01-first-call.ts": "32d7bf9c6cb1d478e9e232f79bc844f9695257a4",
+    "examples/sdk/02-streaming.ts": "57a52833df127cb0863954ea7e93a618aa497e7c",
+    "examples/sdk/03-ai-config.ts": "73a343d3fe3638eff6db5347e54462346a341ac1",
+    "examples/sdk/04-vercel-ai-sdk.ts": "eed689fbc1b70f92cc097951a6c86cb282923478",
+    "examples/sdk/05-scenario-job.ts": "fa1d3fcbbf291101e4fbf38a1382c3fbe2504dc7",
+    "examples/sdk/06-errors.ts": "faf4828907cbd627fd50ba492c12922ce1ac51af",
+    "examples/sdk/07-voice-create.ts": "5f4cbabb7d3774a007632eb54845ea18e691e4cd",
+    "examples/sdk/08-remote-runtime.ts": "664f9b4d0f900d13b7807fbe08cc4942ba7e50b0",
+    "examples/sdk/09-media-jobs.ts": "b80ceddff074d8895dea3bebe5127633cccfa1b4",
+    "examples/sdk/10-tools-and-structured.ts": "c979d51e98884dd1e43b7fae43a5dfee7709aaeb",
+    "examples/sdk/11-embeddings-rerank-decide.ts": "80e3286020d3bf855f4989d1059fa56d171a1346",
+    "examples/sdk/12-storage-and-agents.ts": "e2e082d528211665ce4c8e34785381acf4cca7f0",
+    "examples/sdk/13-testing-with-sdk.ts": "718133c50118dc194c7a13382ca9b8ed9cac43c1",
+    "examples/sdk/advanced/app-access.ts": "65eb8db9f3291d6fd53151b9d730c4f9cce31447",
+    "examples/sdk/advanced/raw-stream-turn.ts": "1055a07f01321475b3286f3e22b08407320a7999",
+    "kit/DESIGN.md": "fc057cc3748af0a61e3c8e9cba523ac7569f93cf",
+    "kit/README.md": "807b8299c32261c33f07f088c22bf5255bb80be7",
+    "kit/features/agent-center/src/components/AgentCenterAIConfigSection.tsx": "d0eef71f99c94b070d7701f2dac5504678bdefbd",
+    "kit/features/avatar/src/desktop-display.ts": "1c5df93516dd6ba40be9d2b50f5bc5d1a11d3969",
+    "kit/features/chat/src/components/canonical-message-actions.tsx": "33fb7b3286116c6fb5c87893a87859901d5f1a59",
+    "kit/package.json": "2f43ce45f424e71686239ea09d1ea7fd9e7156e6",
+    "nimi-cognition/README.md": "29644601960c12389a4b67fe52da1df7763f3b88",
+    "package.json": "545a062e6ecbb9005c530f95f7d54b99fa3925c1",
+    "packages/app-shell/README.md": "f0015542bbadd13850aa61092e119ae5c4661dac",
+    "packages/app-shell/android": "3604e80bc07296f150435fbc113131862d044340",
+    "packages/app-shell/package.json": "719dcfc32ddf9d32c0c205fa9c2b1ea9d18cbc6a",
+    "packages/app-shell/src/core/app-session.ts": "4c9bce579b513fd8ec7d4c07cf11ac6670f5d452",
+    "packages/app-shell/src/core/types.ts": "a101e6d7914229394ce71c7ad0d4019248483026",
+    "packages/app-shell/src/core/web.ts": "5957169c2081a5845e493d79b24697000062dfad",
+    "packages/app-shell/src/mobile.ts": "87ad2e7544c83fbd15f9a89aa935d32cdba339e9",
+    "proto/runtime/v1/account.proto": "8fea46e0deb6b7a8ffee89dbf6e263a20e2eebd6",
+    "proto/runtime/v1/agent_presentation.proto": "bf15880203a6499b8abab8b8ad5863fdcee4c30f",
+    "proto/runtime/v1/agent_service.proto": "0ab64610a63347b414b339750af012a2122f48e9",
+    "proto/runtime/v1/ai.proto": "720bbc23f2a7c52f4b7c2da3c963003416f31585",
+    "proto/runtime/v1/ai_realtime.proto": "019ca789df61a056004af2c25368799ad6f346f6",
+    "proto/runtime/v1/app.proto": "69c9f38be7874027853738eb082902854600b2b4",
+    "proto/runtime/v1/app_activity.proto": "5aba573936c82d442bc1bfdbd226f5a4125137fb",
+    "proto/runtime/v1/audit.proto": "09111c7f54b5592b6b8a75671a839c23af330282",
+    "proto/runtime/v1/auth.proto": "4468c2b5dd380e5c5d717d39ae0356ffc02bbdd0",
+    "proto/runtime/v1/capability_configuration.proto": "563eaef5d1782ababc319645519800ed1f474a07",
+    "proto/runtime/v1/common.proto": "d5f514857e189b84d6fa5cea13c61401129ee284",
+    "proto/runtime/v1/connector.proto": "0593cda05867f8687ba49598755f981fa8a58c1c",
+    "proto/runtime/v1/external_executor.proto": "56939539e85e1acc56912bf8b2c60e993747b1d0",
+    "proto/runtime/v1/integration.proto": "88f56230972a57511553f856eb8a94162a7b91ea",
+    "proto/runtime/v1/local_runtime.proto": "b741bf0c94b7556946851d5dc53c0d4f2d1201d0",
+    "proto/runtime/v1/remote_access.proto": "6f1a68270d827363c0d3c5e49eb23e5a8c8e5831",
+    "proto/runtime/v1/voice.proto": "b366e119ea6c0a58d7314e5b3c3b677e56906ea6",
+    "runtime/README.md": "ecad162c9467241d25ff43cf2a67229f0567ed70",
+    "runtime/catalog/local/offers.yaml": "8207e2f553e6ad92f0948cca6af3f930f9c2602a",
+    "runtime/catalog/source/local": "1e7c3a99898a925a5fa4579f186afb22ba669da3",
+    "runtime/cmd/nimi/doctor_commands.go": "8827791361b56380566b80367d2f760e713807f6",
+    "runtime/cmd/nimi/runtime_health_commands.go": "c4688a3730d2d6348588b10e09a6666a1a101a83",
+    "runtime/cmd/nimi/usage_text.go": "7aafd7fe7e0748a6ef480c63d535f9d57d894d6e",
+    "runtime/internal/appaccess/declaration.go": "257614660d12e6357669b2b3b65a1a6294796e67",
+    "runtime/internal/authn/interceptor.go": "1b2e67057184d55c8ad12c495731989200e1b112",
+    "runtime/internal/authn/validator.go": "cfc6d0fc30186fcb03ef071572062a85ac2af521",
+    "runtime/internal/config/data_plane.go": "b736ac768cf24c926667ec50d35f0b9b5dfaa34d",
+    "runtime/internal/config/file_config_io.go": "d024b1c8e0574b1d087e2233c61fddb178dab771",
+    "runtime/internal/config/load.go": "fde02d73ca487841655dbda09a6ca8156adc3a5f",
+    "runtime/internal/config/types.go": "8c45fb62054ebf651b7e7f2ff24928b6bb532be3",
+    "runtime/internal/daemonctl/protected_service_controller_stub.go": "3a3cc30f3ee7fce27da08c1d572279c5cb8ff7da",
+    "runtime/internal/grpcserver/interceptor_public_transport.go": "d74078097b705e2cccde6f78c4425717693de5d1",
+    "runtime/internal/grpcserver/remote_transport.go": "d566486dc38d0cc3cdc86a8174144148e4f98089",
+    "runtime/internal/localappop/contract.go": "a1e7dadd6c193d60fb53186a182c4f9090388aad",
+    "runtime/internal/nimillm/dialect_vidu_visual_jobs.go": "b4498bd8e317104f7a3ec6a00ca17af3a21a412d",
+    "runtime/internal/providerregistry/generated.go": "9ffcf12a75bcb248332982183156200d122096fe",
+    "runtime/internal/remoteaccess": "139d659cd0626af870a263f7a16e41bf167c7d2b",
+    "runtime/internal/riskcontrol/detector.go": "e47b5f857000cd8b0ddb49242ac21cf5ecd60200",
+    "runtime/internal/services/ai/external_sync_stream.go": "0e52c9895d4ca03ba975b5e10e266f63b8d297e2",
+    "runtime/internal/services/ai/local_text_execution.go": "c64796a6f20600e89c080c5e7eba30a0fc9e238c",
+    "runtime/internal/services/ai/text_risk_checks.go": "17c9877891693bf97353d21b4d4a49788b78fb20",
+    "runtime/internal/services/app/local_app_session_kernel.go": "feae3f1a8f3487b84f390b446ca0aa21554259ac",
+    "runtime/internal/services/integration/provider.go": "654546e58dae972a6a2bc36443582083efc170cb",
+    "runtime/internal/services/integration/service.go": "41116a2fa3e8d790166d33b9ce3e69f438dabf36",
+    "runtime/internal/services/integration/store.go": "0c7442111527a6e740da479263b6d6b6fbe96531",
+    "runtime/internal/services/runtimeagent/local_app_work.go": "4308b4b7e7925dd1be321d23cdb5205cb46d431a",
+    "runtime/internal/services/runtimeagent/local_app_work_memory_test.go": "779a6730cb616e67f11f180d2d7d2613a7068d7d",
+    "runtime/internal/services/runtimeagent/presentation_asset_store.go": "5666347c962766e493ee8fa7d2efaa9aa68c3970",
+    "scripts/check-docs-source.mjs": "9f050975b14885e00b2603d1b4c7005389f22b30",
+    "scripts/dev-app.mjs": "7b5ccfa3e42c0509df0fbd3d86ac85372c7a5c8e",
+    "scripts/dev-runtime.mjs": "8ab65fb69ffec2098bdd82819e2a39c23dd72a14",
+    "scripts/lib/docs-source.mjs": "4a431b721570a5b7aab898412bc0f2bb00f541c0",
+    "sdks/typescript/adapters/vercel-ai/README.md": "75a242277e78feea5c022d0852599e2905af77d8",
+    "sdks/typescript/adapters/vercel-ai/index.ts": "338cc9af518dd6c6a5e9c40fd08bffdcb64b4090",
+    "sdks/typescript/adapters/vercel-ai/package.json": "59b58efc9db38da6d65364d36a7b4644cf485dff",
+    "sdks/typescript/core-client/index.ts": "035480887cd6428af65290ad6282483f74009e3c",
+    "sdks/typescript/core/ai/capability-configuration.ts": "4b48963efed795ade5a09cac957d7e68457e2418",
+    "sdks/typescript/core/ai/capability-profile.ts": "15045c86c17383ecc836a969967f87d5357c4d5d",
+    "sdks/typescript/core/ai/config-selection.ts": "4b632cb31377527781403cb9f1d49b45ac7a33f5",
+    "sdks/typescript/core/ai/index.ts": "d09526d4c7057294849a6b89d6f9a83bcdd56825",
+    "sdks/typescript/core/ai/local-app-model.ts": "6d32a64dc12f22ea49cc903e90a4bd3362560996",
+    "sdks/typescript/core/app/local-app-runtime-platform-activity.ts": "735ad7e5debf13fd1d7db5125e2306a93231d65e",
+    "sdks/typescript/core/app/local-app-runtime-platform-agent-work.ts": "19db8ca54ff010593ab5a0687efaf2de55193ef1",
+    "sdks/typescript/core/app/local-app-runtime-platform-ai-config.ts": "01b45edb15db630a0d87b3b80b6e11e0e033a655",
+    "sdks/typescript/core/app/local-app-runtime-platform-ai.ts": "f36c5322d60963a662cb0c5226c97548467cc856",
+    "sdks/typescript/core/app/local-app-runtime-platform-assets.ts": "3cd8192ffc17544f8f5aa227920b6dc9bec66b7f",
+    "sdks/typescript/core/app/local-app-runtime-platform-configure.ts": "51b57e80be3e910aa6f8a7f6bc47d5abb20b4d2d",
+    "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts": "b51249a0bc3c388b44b10e2cd73bd9f2c6cd6a9f",
+    "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts": "ffd9bc1398a041f0f036a92cd1e05e1d6cd1b817",
+    "sdks/typescript/core/app/local-app-runtime-platform-integration.ts": "8268b43bf3ccee631be2fb46936f959efd69421f",
+    "sdks/typescript/core/app/local-app-runtime-platform-persona-character.ts": "97b18df6057289344ff63c3beafbd5c50d386ead",
+    "sdks/typescript/core/app/local-app-runtime-platform-world-creator.ts": "4b45ea4fa8169a88ebddb6a63fccb57116d887f2",
+    "sdks/typescript/core/app/local-app-runtime-platform.ts": "1194135f35626a17ce3c769fe75f507747f7fb5b",
+    "sdks/typescript/core/app/portable-client.ts": "3b8663f44e9e932636839766d97d1a2641326fe2",
+    "sdks/typescript/core/testing/index.ts": "b585a12bb1609bc48939901631087dfd00476431",
+    "sdks/typescript/package.json": "fb29397bf497478bf4382db486068e48f1282061",
+    "sdks/typescript/realm/generated.ts": "f18b38c291d6ef5d64b1c6e5a280af4dfbda6fc2",
+    "sdks/typescript/realm/index.ts": "44d200ea436e2d14ecb90dc7cf054bda42519bb7",
+    "sdks/typescript/realm/runtime-client.ts": "79abef97895baaa0edec679f6cb6402cb3b59e45",
+    "sdks/typescript/root-client.ts": "c1876f80666978d0f6dbfc4758cef6f200004e21",
+    "sdks/typescript/runtime/index.ts": "d2caad1b11931ea752adb1fe06ec12aa4e3321b6",
+    "sdks/typescript/runtime/remote-app.ts": "6bb3abfb7a00876bd8526bf76cdc5f4debf3a57e",
+    "sdks/typescript/runtime/remote-data-channel.ts": "de7709ed343e27547d0b80255cf3ad5279a0f3ef",
+    "sdks/typescript/runtime/remote.ts": "9a092f98d386e84f163638d8f6978d46ad4e5e54",
+    "sdks/typescript/runtime/runtime-local-environment-client.ts": "39c049a76c50094a5a14bbdd233bbbfb2d24f1a5",
+    "sdks/typescript/types/errors.ts": "7970b9199f046897071e73f464f0e067a4511f5c",
+    "sdks/typescript/types/index.ts": "2fbbdc03d1b9b2738635aec8de2f57a856396b00"
+  },
+  "pages": [
+    {
+      "file": "docs/agent.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-016b"
+      ],
+      "sources": [
+        "app-tools/skills/nimi-app-lifecycle/SKILL.md",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/package.json",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        "packages/app-shell/README.md",
+        "app-tools/skills/nimi-app-lifecycle/SKILL.md",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/package.json",
+        "app-tools/README.md",
+        "packages/app-shell/README.md",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/avatar/index.md",
+      "ids": [
+        "rule.nimi.platform.product-lifecycle.p-pkgrel-009",
+        "rule.nimi.runtime.agent-participation.r195",
+        "rule.nimi.runtime.agent-participation.r196"
+      ],
+      "sources": [
+        "app-tools/lib/app-manifest-v2.mjs",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        ".nimi/spec/platform/product-lifecycle.authority.yaml",
+        "app-tools/lib/app-manifest-v2.mjs",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts"
+      ]
+    },
+    {
+      "file": "docs/avatar/live2d-integration.md",
+      "ids": [
+        "definition.nimi.runtime.agent-participation.presentation-profile-plane",
+        "rule.nimi.runtime.agent-participation.r195"
+      ],
+      "sources": [
+        "proto/runtime/v1/agent_presentation.proto",
+        "runtime/internal/services/runtimeagent/presentation_asset_store.go"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        "proto/runtime/v1/agent_presentation.proto",
+        "runtime/internal/services/runtimeagent/presentation_asset_store.go"
+      ]
+    },
+    {
+      "file": "docs/avatar/vrm-motion-authoring.md",
+      "ids": [
+        "definition.nimi.runtime.agent-participation.presentation-profile-plane",
+        "rule.nimi.runtime.agent-participation.r195"
+      ],
+      "sources": [
+        "proto/runtime/v1/agent_presentation.proto",
+        "runtime/internal/services/runtimeagent/presentation_asset_store.go"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        "proto/runtime/v1/agent_presentation.proto",
+        "runtime/internal/services/runtimeagent/presentation_asset_store.go"
+      ]
+    },
+    {
+      "file": "docs/build/app-shell.md",
+      "ids": [
+        "rule.nimi.platform.ui-design-system.remote-app-session",
+        "rule.nimi.platform.app-ecosystem.p-scaf-016b"
+      ],
+      "sources": [
+        "packages/app-shell/src/core/types.ts",
+        "packages/app-shell/README.md",
+        "app-tools/lib/app-ast-checks.mjs",
+        "sdks/typescript/core/ai/config-selection.ts"
+      ],
+      "basis": [
+        "packages/app-shell/src/core/types.ts",
+        "packages/app-shell/README.md",
+        "app-tools/lib/app-ast-checks.mjs",
+        "sdks/typescript/core/ai/config-selection.ts",
+        ".nimi/spec/platform/ui-design-system.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/build/index.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-016b"
+      ],
+      "sources": [
+        "app-tools/lib/app-manifest-v2.mjs",
+        "app-tools/lib/app-ast-checks.mjs",
+        "app-tools/README.md",
+        "app-tools/skills/nimi-app-lifecycle/references/adapt.md"
+      ],
+      "basis": [
+        "app-tools/lib/app-manifest-v2.mjs",
+        "app-tools/lib/app-ast-checks.mjs",
+        "app-tools/README.md",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/skills/nimi-app-lifecycle/references/adapt.md"
+      ]
+    },
+    {
+      "file": "docs/build/kit-ui.md",
+      "ids": [
+        "rule.nimi.platform.ui-design-system.p-design-002b",
+        "rule.nimi.platform.ui-design-system.p-design-005",
+        "rule.nimi.platform.ui-design-system.p-design-022a"
+      ],
+      "sources": [
+        "kit/package.json",
+        "kit/DESIGN.md",
+        "config/platform-nimi-ui-themes.yaml",
+        "app-tools/lib/app-ast-checks.mjs"
+      ],
+      "basis": [
+        "kit/DESIGN.md",
+        "kit/package.json",
+        "kit/DESIGN.md",
+        "kit/README.md",
+        "config/platform-nimi-ui-tokens.yaml",
+        "config/platform-nimi-ui-themes.yaml",
+        "config/platform-nimi-ui-primitives.yaml",
+        "app-tools/lib/app-ast-checks.mjs",
+        ".nimi/spec/platform/ui-design-system.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/build/reference-apps.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.p-napp-035a"
+      ],
+      "sources": [
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/pc-app-tunnel/nimi.app.yaml",
+        "apps/harness/README.md",
+        "apps/lab/README.md",
+        "apps/hosted-web/README.md",
+        "examples/remote-runtime-web/README.md",
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts"
+      ],
+      "basis": [
+        "README.md",
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/pc-app-tunnel/nimi.app.yaml",
+        "apps/lab/README.md",
+        "apps/harness/README.md",
+        "apps/hosted-web/README.md",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "examples/remote-runtime-web/README.md",
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts"
+      ]
+    },
+    {
+      "file": "docs/build/storage-and-access.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-appacc-002",
+        "rule.nimi.runtime.app-surface.r001"
+      ],
+      "sources": [
+        "examples/sdk/12-storage-and-agents.ts",
+        "examples/sdk/advanced/app-access.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-assets.ts"
+      ],
+      "basis": [
+        "examples/sdk/12-storage-and-agents.ts",
+        "examples/sdk/advanced/app-access.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-assets.ts",
+        "runtime/internal/localappop/contract.go",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/runtime/app-surface.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/desktop/conversations.md",
+      "ids": [
+        "definition.nimi.platform.product-lifecycle.home-surface",
+        "rule.nimi.platform.core-protocol.p-arch-001a"
+      ],
+      "sources": [
+        "apps/desktop/src/shell/renderer/features/chat/home-partner-conversation.tsx",
+        "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts"
+      ],
+      "basis": [
+        ".nimi/spec/desktop/product-surfaces.authority.yaml",
+        ".nimi/spec/desktop/agent-projection.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts",
+        "kit/features/chat/src/components/canonical-message-actions.tsx",
+        "apps/desktop/src/shell/renderer/features/chat/home-partner-conversation.tsx"
+      ]
+    },
+    {
+      "file": "docs/desktop/index.md",
+      "ids": [
+        "definition.nimi.platform.product-lifecycle.home-surface",
+        "rule.nimi.platform.product-lifecycle.p-web-005a",
+        "rule.nimi.platform.product-lifecycle.remote-runtime-management"
+      ],
+      "sources": [
+        "apps/web/src/auth/account-center-model.ts",
+        "apps/web/README.md",
+        "apps/desktop/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/product-lifecycle.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/desktop/shell-ui.authority.yaml",
+        "apps/web/src/auth/account-center-model.ts",
+        "apps/web/README.md",
+        "apps/desktop/README.md"
+      ]
+    },
+    {
+      "file": "docs/desktop/local-ai.md",
+      "ids": [
+        "rule.nimi.runtime.local-compute.r067",
+        "rule.nimi.runtime.ai-provider.r064",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract"
+      ],
+      "sources": [
+        "apps/desktop/src/shell/renderer/features/runtime-config/runtime-capability-inventory.ts",
+        "config/runtime-managed-image-backend-packages.yaml"
+      ],
+      "basis": [
+        ".nimi/spec/desktop/ai-consumption.authority.yaml",
+        ".nimi/spec/runtime/local-compute.authority.yaml",
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        "apps/desktop/src/shell/renderer/features/runtime-config/runtime-capability-inventory.ts",
+        "config/runtime-managed-image-backend-packages.yaml"
+      ]
+    },
+    {
+      "file": "docs/index.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        "VISION.md"
+      ]
+    },
+    {
+      "file": "docs/nimicoding/cli-reference.md",
+      "ids": [],
+      "sources": [
+        "package.json",
+        ".nimi/methodology/authority-authoring.yaml",
+        "scripts/check-docs-source.mjs",
+        "scripts/lib/docs-source.mjs"
+      ],
+      "basis": [
+        "package.json",
+        ".nimi/methodology/authority-authoring.yaml",
+        "scripts/check-docs-source.mjs"
+      ]
+    },
+    {
+      "file": "docs/nimicoding/index.md",
+      "ids": [],
+      "sources": [
+        "package.json",
+        ".nimi/methodology/authority-authoring.yaml",
+        "scripts/check-docs-source.mjs",
+        "scripts/lib/docs-source.mjs"
+      ],
+      "basis": [
+        "package.json",
+        ".nimi/methodology/authority-authoring.yaml"
+      ]
+    },
+    {
+      "file": "docs/philosophy.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        "VISION.md",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        ".nimi/spec/runtime/integration.authority.yaml",
+        ".nimi/spec/cognition/memory.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/platform/agents.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.p-appacc-002"
+      ],
+      "sources": [
+        "runtime/internal/localappop/contract.go",
+        "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        ".nimi/spec/runtime/agent-service.authority.yaml",
+        ".nimi/spec/runtime/memory-world.authority.yaml",
+        "runtime/internal/localappop/contract.go",
+        "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts"
+      ]
+    },
+    {
+      "file": "docs/platform/index.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "definition.nimi.platform.core-protocol.cognition-domain"
+      ],
+      "sources": [
+        "runtime/README.md",
+        "nimi-cognition/README.md",
+        "packages/app-shell/README.md"
+      ],
+      "basis": [
+        "VISION.md",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/product-lifecycle.authority.yaml",
+        ".nimi/spec/cognition/memory.authority.yaml",
+        "runtime/README.md",
+        "nimi-cognition/README.md",
+        "packages/app-shell/README.md"
+      ]
+    },
+    {
+      "file": "docs/platform/protocol.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.runtime.remote-access.direct-transport",
+        "rule.nimi.runtime.remote-access.source-admission",
+        "rule.nimi.runtime.remote-access.connection-lifetime"
+      ],
+      "sources": [
+        "sdks/typescript/runtime/remote.ts",
+        "runtime/internal/remoteaccess",
+        "proto/runtime/v1/remote_access.proto"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        ".nimi/spec/platform/remote-clients.authority.yaml",
+        ".nimi/spec/runtime/protected-session.authority.yaml",
+        "sdks/typescript/runtime/remote.ts",
+        "proto/runtime/v1/remote_access.proto"
+      ]
+    },
+    {
+      "file": "docs/platform/worlds-and-realm.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.p-appacc-002"
+      ],
+      "sources": [
+        "runtime/internal/localappop/contract.go",
+        "sdks/typescript/core/app/local-app-runtime-platform.ts"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/sdks/realm-consumer.authority.yaml",
+        ".nimi/spec/runtime/realm-realtime.authority.yaml",
+        "runtime/internal/localappop/contract.go",
+        "sdks/typescript/core/app/local-app-runtime-platform.ts"
+      ]
+    },
+    {
+      "file": "docs/reference/app-access.md",
+      "ids": [
+        "definition.nimi.platform.core-protocol.app-operation-contract",
+        "rule.nimi.platform.core-protocol.p-proto-021",
+        "rule.nimi.platform.app-ecosystem.p-appacc-001",
+        "rule.nimi.platform.app-ecosystem.p-appacc-002",
+        "rule.nimi.runtime.security-core.r087"
+      ],
+      "sources": [
+        "runtime/internal/appaccess/declaration.go",
+        "runtime/internal/localappop/contract.go",
+        "runtime/internal/services/app/local_app_session_kernel.go",
+        "app-tools/lib/app-access-declaration.mjs"
+      ],
+      "basis": [
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/security-core.authority.yaml",
+        "runtime/internal/appaccess/declaration.go",
+        "runtime/internal/localappop/contract.go",
+        "runtime/internal/services/app/local_app_session_kernel.go",
+        "app-tools/lib/app-access-declaration.mjs"
+      ]
+    },
+    {
+      "file": "docs/reference/capabilities.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-capcat-001a",
+        "rule.nimi.platform.app-ecosystem.p-napp-005a"
+      ],
+      "sources": [
+        "config/platform-canonical-capability-catalog.yaml"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        "config/platform-canonical-capability-catalog.yaml",
+        "app-tools/lib/canonical-capability-ids.generated.mjs"
+      ]
+    },
+    {
+      "file": "docs/reference/cli.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-scaf-004",
+        "rule.nimi.platform.app-ecosystem.p-napp-042a"
+      ],
+      "sources": [
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/app-scaffold.mjs",
+        "app-tools/lib/vite-plugin.d.mts",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/app-scaffold.mjs",
+        "app-tools/lib/vite-plugin.d.mts",
+        "app-tools/README.md"
+      ]
+    },
+    {
+      "file": "docs/reference/error-ownership.md",
+      "ids": [
+        "definition.nimi.runtime.rpc-foundations.error-plane",
+        "definition.nimi.sdks.client-core.error-projection-plane",
+        "rule.nimi.sdks.client-core.r021"
+      ],
+      "sources": [
+        "sdks/typescript/types/errors.ts",
+        "proto/runtime/v1/common.proto",
+        "config/sdks-error-codes.yaml"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        "sdks/typescript/types/errors.ts",
+        "proto/runtime/v1/common.proto",
+        "config/sdks-error-codes.yaml"
+      ]
+    },
+    {
+      "file": "docs/reference/glossary.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "definition.nimi.platform.product-lifecycle.home-surface"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "packages/app-shell/README.md",
+        "nimi-cognition/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/product-lifecycle.authority.yaml",
+        "app-tools/README.md",
+        "packages/app-shell/README.md",
+        "nimi-cognition/README.md"
+      ]
+    },
+    {
+      "file": "docs/reference/index.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-004"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "config/platform-canonical-capability-catalog.yaml",
+        "runtime/internal/localappop/contract.go"
+      ],
+      "basis": [
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/README.md",
+        "config/platform-canonical-capability-catalog.yaml",
+        "runtime/internal/localappop/contract.go"
+      ]
+    },
+    {
+      "file": "docs/reference/manifest.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-scaf-004",
+        "rule.nimi.platform.app-ecosystem.p-napp-005a",
+        "rule.nimi.platform.app-ecosystem.p-napp-042a",
+        "rule.nimi.platform.app-ecosystem.p-napp-042d"
+      ],
+      "sources": [
+        "app-tools/lib/app-manifest-v2.mjs",
+        "app-tools/lib/tunnel-reserved-paths.json",
+        "app-tools/lib/storefront-source.mjs",
+        "app-tools/lib/public-storefront.mjs",
+        "app-tools/lib/web-server.mjs",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/lib/app-manifest-v2.mjs",
+        "app-tools/lib/tunnel-reserved-paths.json",
+        "app-tools/lib/storefront-source.mjs",
+        "app-tools/lib/public-storefront.mjs",
+        "app-tools/lib/web-server.mjs",
+        "app-tools/README.md"
+      ]
+    },
+    {
+      "file": "docs/reference/state-machines.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a"
+      ],
+      "sources": [
+        "proto/runtime/v1/common.proto",
+        "proto/runtime/v1/audit.proto",
+        "proto/runtime/v1/ai.proto"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        "proto/runtime/v1/common.proto",
+        "proto/runtime/v1/audit.proto",
+        "proto/runtime/v1/ai.proto"
+      ]
+    },
+    {
+      "file": "docs/runtime/account-and-session.md",
+      "ids": [
+        "rule.nimi.runtime.remote-access.source-admission",
+        "rule.nimi.runtime.remote-access.primary-control"
+      ],
+      "sources": [
+        "sdks/typescript/realm/runtime-client.ts",
+        "packages/app-shell/src/core/app-session.ts"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/protected-session.authority.yaml",
+        ".nimi/spec/runtime/security-core.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        ".nimi/spec/platform/remote-clients.authority.yaml",
+        "proto/runtime/v1/account.proto",
+        "proto/runtime/v1/auth.proto",
+        "proto/runtime/v1/remote_access.proto",
+        "runtime/internal/authn/validator.go",
+        "runtime/internal/authn/interceptor.go"
+      ]
+    },
+    {
+      "file": "docs/runtime/agents-and-memory.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/agent-service.authority.yaml",
+        ".nimi/spec/runtime/agent-life.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        ".nimi/spec/runtime/memory-world.authority.yaml",
+        ".nimi/spec/cognition/memory.authority.yaml",
+        ".nimi/spec/cognition/runtime-bridge.authority.yaml",
+        "nimi-cognition/README.md",
+        "proto/runtime/v1/agent_service.proto",
+        "proto/runtime/v1/agent_presentation.proto",
+        "sdks/typescript/core/app/local-app-runtime-platform-configure.ts",
+        "examples/sdk/12-storage-and-agents.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-agent-work.ts",
+        "runtime/internal/services/runtimeagent/local_app_work.go",
+        "runtime/internal/services/runtimeagent/local_app_work_memory_test.go",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts",
+        "kit/features/avatar/src/desktop-display.ts"
+      ]
+    },
+    {
+      "file": "docs/runtime/ai-risk-control.md",
+      "ids": [
+        "rule.nimi.runtime.ai-provider.text-content-rules",
+        "rule.nimi.runtime.ai-provider.text-content-boundaries",
+        "rule.nimi.runtime.ai-provider.text-content-history"
+      ],
+      "sources": [
+        "runtime/internal/riskcontrol/detector.go",
+        "runtime/internal/services/ai/text_risk_checks.go",
+        "runtime/internal/services/ai/local_text_execution.go",
+        "runtime/internal/services/ai/external_sync_stream.go"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/runtime/security-core.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        "runtime/internal/riskcontrol/detector.go",
+        "runtime/internal/services/ai/text_risk_checks.go",
+        "runtime/internal/services/ai/local_text_execution.go",
+        "runtime/internal/services/ai/external_sync_stream.go"
+      ]
+    },
+    {
+      "file": "docs/runtime/audit-local.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        "proto/runtime/v1/audit.proto",
+        "runtime/internal/config/types.go",
+        "runtime/internal/config/data_plane.go"
+      ]
+    },
+    {
+      "file": "docs/runtime/cli-and-config.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/protected-session.authority.yaml",
+        "runtime/cmd/nimi/usage_text.go",
+        "runtime/cmd/nimi/runtime_health_commands.go",
+        "runtime/cmd/nimi/doctor_commands.go",
+        "runtime/internal/daemonctl/protected_service_controller_stub.go",
+        "runtime/internal/config/types.go",
+        "runtime/internal/config/load.go",
+        "runtime/internal/config/file_config_io.go",
+        "runtime/internal/config/data_plane.go",
+        "scripts/dev-runtime.mjs"
+      ]
+    },
+    {
+      "file": "docs/runtime/connectors-and-providers.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/runtime/model-catalog.authority.yaml",
+        "proto/runtime/v1/connector.proto",
+        "proto/runtime/v1/external_executor.proto",
+        "runtime/internal/providerregistry/generated.go"
+      ]
+    },
+    {
+      "file": "docs/runtime/index.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        "proto/runtime/v1/ai.proto",
+        "proto/runtime/v1/local_runtime.proto",
+        "runtime/README.md"
+      ]
+    },
+    {
+      "file": "docs/runtime/integrations.md",
+      "ids": [
+        "rule.nimi.runtime.integration.admission",
+        "rule.nimi.runtime.integration.app-provider-asset-transfer",
+        "rule.nimi.runtime.integration.provider-replacement",
+        "rule.nimi.runtime.integration.snapshot-observation",
+        "rule.nimi.sdks.feature-clients.integrations"
+      ],
+      "sources": [
+        "sdks/typescript/core/app/local-app-runtime-platform-integration.ts",
+        "sdks/typescript/core/app/portable-client.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-activity.ts",
+        "runtime/internal/grpcserver/remote_transport.go",
+        "runtime/internal/services/integration/provider.go",
+        "runtime/internal/services/integration/service.go",
+        "runtime/internal/services/integration/store.go",
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts"
+      ],
+      "basis": [
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts",
+        ".nimi/spec/runtime/integration.authority.yaml",
+        ".nimi/spec/runtime/delegation.authority.yaml",
+        ".nimi/spec/runtime/app-surface.authority.yaml",
+        "proto/runtime/v1/integration.proto",
+        "proto/runtime/v1/app_activity.proto",
+        "proto/runtime/v1/app.proto",
+        "sdks/typescript/core/app/local-app-runtime-platform-integration.ts",
+        "sdks/typescript/core/app/portable-client.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-activity.ts",
+        "runtime/internal/grpcserver/remote_transport.go",
+        "runtime/internal/services/integration/provider.go",
+        "runtime/internal/services/integration/store.go",
+        "runtime/internal/services/integration/service.go",
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts"
+      ]
+    },
+    {
+      "file": "docs/runtime/local-models.md",
+      "ids": [
+        "rule.nimi.runtime.local-compute.r067",
+        "rule.nimi.runtime.ai-provider.r064",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract",
+        "rule.nimi.runtime.ai-provider.dialect-local-diffusion"
+      ],
+      "sources": [
+        "config/runtime-managed-image-backend-packages.yaml",
+        "runtime/catalog/local/offers.yaml",
+        "runtime/catalog/source/local"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/local-compute.authority.yaml",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/desktop/ai-consumption.authority.yaml",
+        "config/runtime-managed-image-backend-packages.yaml",
+        "proto/runtime/v1/local_runtime.proto",
+        "proto/runtime/v1/capability_configuration.proto",
+        "runtime/catalog/local/offers.yaml",
+        "runtime/catalog/source/local"
+      ]
+    },
+    {
+      "file": "docs/runtime/multimodal.md",
+      "ids": [
+        "rule.nimi.runtime.remote-access.operation-carrier",
+        "rule.nimi.runtime.remote-access.asset-write-stream",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract",
+        "rule.nimi.runtime.ai-provider.dialect-local-diffusion"
+      ],
+      "sources": [
+        "runtime/internal/grpcserver/remote_transport.go",
+        "sdks/typescript/runtime/remote-data-channel.ts",
+        "examples/sdk/09-media-jobs.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts",
+        "apps/lab/src/lab/lab-only/upscale.ts"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/runtime/model-catalog.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        "examples/sdk/09-media-jobs.ts",
+        "sdks/typescript/core/ai/capability-profile.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts",
+        "runtime/internal/nimillm/dialect_vidu_visual_jobs.go"
+      ]
+    },
+    {
+      "file": "docs/runtime/streaming.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        "proto/runtime/v1/ai.proto",
+        "proto/runtime/v1/ai_realtime.proto",
+        "examples/sdk/05-scenario-job.ts",
+        "examples/sdk/12-storage-and-agents.ts"
+      ]
+    },
+    {
+      "file": "docs/runtime/voice-asset-lifecycle.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/runtime/model-catalog.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        "proto/runtime/v1/voice.proto",
+        "examples/sdk/07-voice-create.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts"
+      ]
+    },
+    {
+      "file": "docs/sdk/adapters.md",
+      "ids": [
+        "rule.nimi.sdks.feature-clients.r005"
+      ],
+      "sources": [
+        "sdks/typescript/adapters/vercel-ai/package.json",
+        "sdks/typescript/adapters/vercel-ai/index.ts",
+        "examples/sdk/04-vercel-ai-sdk.ts"
+      ],
+      "basis": [
+        "sdks/typescript/adapters/vercel-ai/package.json",
+        "sdks/typescript/adapters/vercel-ai/index.ts",
+        "sdks/typescript/adapters/vercel-ai/README.md",
+        "examples/sdk/04-vercel-ai-sdk.ts",
+        ".nimi/spec/sdks/feature-clients.authority.yaml",
+        ".nimi/spec/sdks/client-core.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/sdk/ai-config-surface.md",
+      "ids": [
+        "rule.nimi.sdks.feature-clients.r014"
+      ],
+      "sources": [
+        "sdks/typescript/core/app/local-app-runtime-platform-ai-config.ts",
+        "sdks/typescript/core/ai/capability-configuration.ts",
+        "examples/sdk/03-ai-config.ts",
+        "app-tools/lib/app-ast-checks.mjs"
+      ],
+      "basis": [
+        ".nimi/spec/sdks/feature-clients.authority.yaml",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai-config.ts",
+        "sdks/typescript/core/ai/capability-configuration.ts",
+        "examples/sdk/03-ai-config.ts",
+        "app-tools/lib/app-ast-checks.mjs",
+        "kit/features/agent-center/src/components/AgentCenterAIConfigSection.tsx"
+      ]
+    },
+    {
+      "file": "docs/sdk/first-ai-call.md",
+      "ids": [
+        "rule.nimi.sdks.feature-clients.local-app-text-behaviors"
+      ],
+      "sources": [
+        "app-tools/templates/default-starter/src/main.ts",
+        "examples/sdk/01-first-call.ts",
+        "examples/sdk/02-streaming.ts",
+        "examples/sdk/advanced/raw-stream-turn.ts",
+        "sdks/typescript/core/ai/local-app-model.ts"
+      ],
+      "basis": [
+        "examples/sdk/01-first-call.ts",
+        "app-tools/templates/default-starter/src/main.ts",
+        "examples/sdk/01-first-call.ts",
+        "examples/sdk/02-streaming.ts",
+        "examples/sdk/advanced/raw-stream-turn.ts",
+        "sdks/typescript/core/ai/local-app-model.ts",
+        ".nimi/spec/sdks/feature-clients.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/sdk/index.md",
+      "ids": [
+        "rule.nimi.sdks.client-core.remote-runtime-carrier"
+      ],
+      "sources": [
+        "sdks/typescript/package.json",
+        "sdks/typescript/root-client.ts",
+        "sdks/typescript/core/app/portable-client.ts",
+        "packages/app-shell/package.json",
+        "sdks/typescript/adapters/vercel-ai/package.json"
+      ],
+      "basis": [
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        ".nimi/spec/sdks/feature-clients.authority.yaml",
+        "sdks/typescript/package.json",
+        "sdks/typescript/root-client.ts",
+        "sdks/typescript/core/app/portable-client.ts",
+        "packages/app-shell/package.json",
+        "runtime/internal/grpcserver/interceptor_public_transport.go"
+      ]
+    },
+    {
+      "file": "docs/sdk/realm-world-client.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.world-creator-app-operations",
+        "rule.nimi.sdks.realm-consumer.runtime-client-context"
+      ],
+      "sources": [
+        "sdks/typescript/core/app/local-app-runtime-platform.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-world-creator.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-persona-character.ts",
+        "sdks/typescript/realm/index.ts",
+        "examples/integrations/standalone-runtime-realm.ts"
+      ],
+      "basis": [
+        ".nimi/spec/sdks/realm-consumer.authority.yaml",
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        ".nimi/spec/runtime/protected-session.authority.yaml",
+        "sdks/typescript/core/app/local-app-runtime-platform.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-world-creator.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-persona-character.ts",
+        "sdks/typescript/realm/index.ts",
+        "sdks/typescript/realm/generated.ts",
+        "examples/integrations/standalone-runtime-realm.ts"
+      ]
+    },
+    {
+      "file": "docs/sdk/runtime-client.md",
+      "ids": [
+        "rule.nimi.sdks.client-core.remote-runtime-carrier",
+        "rule.nimi.runtime.remote-access.operation-carrier",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract",
+        "rule.nimi.runtime.ai-provider.dialect-local-diffusion"
+      ],
+      "sources": [
+        "sdks/typescript/package.json",
+        "sdks/typescript/runtime/remote.ts",
+        "sdks/typescript/runtime/remote-app.ts",
+        "sdks/typescript/runtime/runtime-local-environment-client.ts",
+        "examples/sdk/08-remote-runtime.ts",
+        "examples/sdk/09-media-jobs.ts",
+        "examples/integrations/standalone-runtime-realm.ts"
+      ],
+      "basis": [
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        ".nimi/spec/sdks/feature-clients.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        "sdks/typescript/runtime/index.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "sdks/typescript/runtime/remote-app.ts",
+        "sdks/typescript/runtime/runtime-local-environment-client.ts",
+        "examples/sdk/08-remote-runtime.ts",
+        "examples/sdk/09-media-jobs.ts",
+        "examples/integrations/standalone-runtime-realm.ts"
+      ]
+    },
+    {
+      "file": "docs/sdk/tools-and-structured.md",
+      "ids": [
+        "rule.nimi.sdks.feature-clients.local-app-text-behaviors"
+      ],
+      "sources": [
+        "examples/sdk/10-tools-and-structured.ts",
+        "examples/sdk/11-embeddings-rerank-decide.ts",
+        "sdks/typescript/core/ai/local-app-model.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts"
+      ],
+      "basis": [
+        "examples/sdk/10-tools-and-structured.ts",
+        "examples/sdk/11-embeddings-rerank-decide.ts",
+        "sdks/typescript/core/ai/index.ts",
+        "sdks/typescript/core/ai/local-app-model.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts",
+        ".nimi/spec/sdks/feature-clients.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/sdk/transport-and-error.md",
+      "ids": [
+        "rule.nimi.runtime.remote-access.direct-transport",
+        "rule.nimi.runtime.remote-access.asset-write-stream",
+        "rule.nimi.runtime.remote-access.connection-lifetime"
+      ],
+      "sources": [
+        "sdks/typescript/types/index.ts",
+        "sdks/typescript/types/errors.ts",
+        "sdks/typescript/core-client/index.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "sdks/typescript/runtime/remote-data-channel.ts",
+        "sdks/typescript/core/testing/index.ts",
+        "examples/sdk/06-errors.ts",
+        "examples/sdk/13-testing-with-sdk.ts"
+      ],
+      "basis": [
+        "examples/sdk/05-scenario-job.ts",
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        "sdks/typescript/types/index.ts",
+        "sdks/typescript/types/errors.ts",
+        "sdks/typescript/core-client/index.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "sdks/typescript/runtime/remote-data-channel.ts",
+        "sdks/typescript/core/testing/index.ts",
+        "packages/app-shell/src/core/app-session.ts",
+        "examples/sdk/06-errors.ts",
+        "examples/sdk/13-testing-with-sdk.ts"
+      ]
+    },
+    {
+      "file": "docs/ship/desktop.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-029a",
+        "rule.nimi.platform.app-ecosystem.p-napp-035a"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "app-tools/lib/app-pack.mjs"
+      ],
+      "basis": [
+        "app-tools/README.md",
+        "app-tools/lib/app-pack.mjs",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/ship/index.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-042d",
+        "rule.nimi.platform.app-ecosystem.p-napp-029a",
+        "rule.nimi.platform.app-ecosystem.storefront-publication"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "app-tools/lib/app-safety-profile.mjs",
+        "app-tools/lib/storefront-source.mjs",
+        "app-tools/lib/public-storefront.mjs"
+      ],
+      "basis": [
+        "app-tools/skills/nimi-app-lifecycle/references/safety-declaration.md",
+        "app-tools/README.md",
+        "app-tools/lib/app-safety-profile.mjs",
+        "app-tools/skills/nimi-app-lifecycle/references/safety-declaration.md",
+        "app-tools/lib/storefront-source.mjs",
+        "app-tools/lib/public-storefront.mjs",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/hosted-web.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/ship/web-and-mobile.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.hosted-web-publication",
+        "rule.nimi.platform.app-ecosystem.hosted-web-preview-sandbox",
+        "rule.nimi.platform.remote-clients.web-registration",
+        "rule.nimi.platform.remote-clients.android-registration"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "app-tools/lib/hosted-web-release.mjs",
+        "apps/hosted-web/README.md",
+        "examples/remote-runtime-web/README.md"
+      ],
+      "basis": [
+        "app-tools/README.md",
+        "app-tools/README.md",
+        "app-tools/lib/hosted-web-release.mjs",
+        "apps/hosted-web/README.md",
+        "examples/remote-runtime-web/README.md",
+        ".nimi/spec/platform/hosted-web.authority.yaml",
+        ".nimi/spec/platform/remote-clients.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/start/connect-android-app.md",
+      "ids": [
+        "rule.nimi.platform.remote-clients.android-registration",
+        "rule.nimi.platform.remote-clients.android-development",
+        "rule.nimi.platform.ui-design-system.android-app-session",
+        "rule.nimi.platform.app-ecosystem.mobile-development-entry"
+      ],
+      "sources": [
+        "packages/app-shell/src/mobile.ts",
+        "packages/app-shell/android",
+        "app-tools/lib/mobile-development.mjs",
+        "examples/remote-runtime-mobile/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/remote-clients.authority.yaml",
+        ".nimi/spec/platform/ui-design-system.authority.yaml",
+        "packages/app-shell/README.md",
+        "packages/app-shell/src/mobile.ts",
+        "packages/app-shell/android",
+        "app-tools/lib/mobile-development.mjs",
+        "examples/remote-runtime-mobile/README.md"
+      ]
+    },
+    {
+      "file": "docs/start/connect-web-app.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.scaffold-web-carrier",
+        "rule.nimi.platform.app-ecosystem.hosted-web-publication",
+        "rule.nimi.platform.remote-clients.web-registration",
+        "rule.nimi.sdks.client-core.remote-runtime-carrier",
+        "rule.nimi.runtime.remote-access.source-admission",
+        "rule.nimi.runtime.remote-access.direct-transport"
+      ],
+      "sources": [
+        "app-tools/package.json",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/vite-plugin.mjs",
+        "app-tools/lib/web-development.mjs",
+        "app-tools/lib/web-local-dev.mjs",
+        "packages/app-shell/src/core/web.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "examples/apps/pc-app-tunnel/nimi.app.yaml",
+        "examples/remote-runtime-web/README.md"
+      ],
+      "basis": [
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/hosted-web.authority.yaml",
+        ".nimi/spec/platform/remote-clients.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        "app-tools/package.json",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/vite-plugin.mjs",
+        "app-tools/lib/web-development.mjs",
+        "app-tools/lib/web-local-dev.mjs",
+        "packages/app-shell/src/core/web.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "examples/apps/pc-app-tunnel/nimi.app.yaml",
+        "examples/remote-runtime-web/README.md"
+      ]
+    },
+    {
+      "file": "docs/start/create-an-app.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-001a"
+      ],
+      "sources": [
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/package.json",
+        "app-tools/lib/app-scaffold.mjs",
+        "app-tools/templates/default-starter/src/main.ts",
+        "app-tools/templates/default-starter/index.html",
+        "app-tools/scripts/dev-shell.mjs"
+      ],
+      "basis": [
+        "app-tools/templates/default-starter/src/main.ts",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/package.json",
+        "app-tools/lib/app-scaffold.mjs",
+        "app-tools/templates/default-starter/src/main.ts",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/templates/default-starter/index.html",
+        "app-tools/scripts/dev-shell.mjs"
+      ]
+    },
+    {
+      "file": "docs/start/develop-with-ai.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-016b"
+      ],
+      "sources": [
+        "app-tools/skills/nimi-app-lifecycle/SKILL.md",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/app-lifecycle-guidance.mjs",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        "app-tools/skills/nimi-app-lifecycle/SKILL.md",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/app-lifecycle-guidance.mjs",
+        "app-tools/README.md",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/start/hello-nimi-notes.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-001a"
+      ],
+      "sources": [
+        "app-tools/package.json",
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/hello-nimi-app/index.html",
+        "examples/apps/hello-nimi-app/src/notes-store.ts",
+        "examples/apps/hello-nimi-app/src/main.ts",
+        "sdks/typescript/core/ai/config-selection.ts",
+        "examples/apps/hello-nimi-app/package.json"
+      ],
+      "basis": [
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/hello-nimi-app/index.html",
+        "examples/apps/hello-nimi-app/src/notes-store.ts",
+        "examples/apps/hello-nimi-app/src/main.ts",
+        "app-tools/package.json",
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/hello-nimi-app/index.html",
+        "examples/apps/hello-nimi-app/src/main.ts",
+        "examples/apps/hello-nimi-app/src/notes-store.ts",
+        "sdks/typescript/core/ai/config-selection.ts",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "examples/apps/hello-nimi-app/package.json"
+      ]
+    },
+    {
+      "file": "docs/start/index.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.scaffold-web-carrier",
+        "rule.nimi.platform.app-ecosystem.mobile-development-entry"
+      ],
+      "sources": [
+        "app-tools/package.json",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/package.json",
+        "app-tools/README.md",
+        "packages/app-shell/README.md"
+      ]
+    },
+    {
+      "file": "docs/start/install.md",
+      "ids": [
+        "rule.nimi.platform.governance-release.p-gov-026-positioning",
+        "rule.nimi.platform.app-ecosystem.p-scaf-001a"
+      ],
+      "sources": [
+        "app-tools/package.json",
+        "packages/app-shell/package.json",
+        "config/published-installers.json",
+        "sdks/typescript/package.json",
+        "kit/package.json",
+        "sdks/typescript/adapters/vercel-ai/package.json",
+        "app-tools/scripts/dev-shell.mjs",
+        "apps/desktop/src-electron/local-development-plan.ts"
+      ],
+      "basis": [
+        "LOCAL_DEVELOPMENT.md",
+        "config/published-installers.json",
+        "app-tools/package.json",
+        "packages/app-shell/package.json",
+        "sdks/typescript/package.json",
+        "kit/package.json",
+        "sdks/typescript/adapters/vercel-ai/package.json",
+        "app-tools/README.md",
+        "LOCAL_DEVELOPMENT.md",
+        ".nimi/spec/platform/governance-release.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/scripts/dev-shell.mjs",
+        "apps/desktop/src-electron/local-development-plan.ts"
+      ]
+    },
+    {
+      "file": "docs/start/troubleshooting.md",
+      "ids": [
+        "rule.nimi.runtime.remote-access.source-admission",
+        "rule.nimi.runtime.remote-access.connection-lifetime",
+        "rule.nimi.runtime.service-operations.r086"
+      ],
+      "sources": [
+        "app-tools/scripts/dev-shell.mjs",
+        "runtime/cmd/nimi/runtime_health_commands.go",
+        "scripts/dev-app.mjs",
+        "packages/app-shell/src/core/app-session.ts"
+      ],
+      "basis": [
+        "LOCAL_DEVELOPMENT.md",
+        "app-tools/scripts/dev-shell.mjs",
+        "runtime/cmd/nimi/runtime_health_commands.go",
+        "scripts/dev-app.mjs",
+        "packages/app-shell/src/core/app-session.ts",
+        "app-tools/lib/app-ast-checks.mjs",
+        "app-tools/README.md",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/start/use-nimi-lab.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.lab-web-carrier",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract",
+        "rule.nimi.runtime.ai-provider.dialect-local-diffusion"
+      ],
+      "sources": [
+        "apps/lab/README.md",
+        "apps/lab/NIMI_APP.md",
+        "apps/lab/package.json",
+        "apps/lab/src/lab/lab-ai-slots.ts",
+        "apps/lab/src/lab/lab-only/upscale.ts",
+        "apps/lab/src/studio-modules/studio-media/parameter-panel.tsx"
+      ],
+      "basis": [
+        "LOCAL_DEVELOPMENT.md",
+        "apps/lab/src/lab/lab-ai-slots.ts",
+        "apps/lab/README.md",
+        "apps/lab/NIMI_APP.md",
+        "apps/lab/package.json",
+        "apps/lab/src/lab/lab-ai-slots.ts",
+        "apps/lab/src/lab/lab-ai-config-store.ts",
+        "apps/lab/src/lab/lab-runtime.ts",
+        "apps/lab/src/lab/lab-non-success.ts",
+        "apps/lab/src/lab/lab-only/upscale.ts",
+        "apps/lab/src/studio-modules/studio-media/parameter-panel.tsx",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/runtime/ai-provider.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/agent.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-016b"
+      ],
+      "sources": [
+        "app-tools/skills/nimi-app-lifecycle/SKILL.md",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/package.json",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        "packages/app-shell/README.md",
+        "app-tools/skills/nimi-app-lifecycle/SKILL.md",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/package.json",
+        "app-tools/README.md",
+        "packages/app-shell/README.md",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/avatar/index.md",
+      "ids": [
+        "rule.nimi.platform.product-lifecycle.p-pkgrel-009",
+        "rule.nimi.runtime.agent-participation.r195",
+        "rule.nimi.runtime.agent-participation.r196"
+      ],
+      "sources": [
+        "app-tools/lib/app-manifest-v2.mjs",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        ".nimi/spec/platform/product-lifecycle.authority.yaml",
+        "app-tools/lib/app-manifest-v2.mjs",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/avatar/live2d-integration.md",
+      "ids": [
+        "definition.nimi.runtime.agent-participation.presentation-profile-plane",
+        "rule.nimi.runtime.agent-participation.r195"
+      ],
+      "sources": [
+        "proto/runtime/v1/agent_presentation.proto",
+        "runtime/internal/services/runtimeagent/presentation_asset_store.go"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        "proto/runtime/v1/agent_presentation.proto",
+        "runtime/internal/services/runtimeagent/presentation_asset_store.go"
+      ]
+    },
+    {
+      "file": "docs/zh/avatar/vrm-motion-authoring.md",
+      "ids": [
+        "definition.nimi.runtime.agent-participation.presentation-profile-plane",
+        "rule.nimi.runtime.agent-participation.r195"
+      ],
+      "sources": [
+        "proto/runtime/v1/agent_presentation.proto",
+        "runtime/internal/services/runtimeagent/presentation_asset_store.go"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        "proto/runtime/v1/agent_presentation.proto",
+        "runtime/internal/services/runtimeagent/presentation_asset_store.go"
+      ]
+    },
+    {
+      "file": "docs/zh/build/app-shell.md",
+      "ids": [
+        "rule.nimi.platform.ui-design-system.remote-app-session",
+        "rule.nimi.platform.app-ecosystem.p-scaf-016b"
+      ],
+      "sources": [
+        "packages/app-shell/src/core/types.ts",
+        "packages/app-shell/README.md",
+        "app-tools/lib/app-ast-checks.mjs",
+        "sdks/typescript/core/ai/config-selection.ts"
+      ],
+      "basis": [
+        "packages/app-shell/src/core/types.ts",
+        "packages/app-shell/README.md",
+        "app-tools/lib/app-ast-checks.mjs",
+        "sdks/typescript/core/ai/config-selection.ts",
+        ".nimi/spec/platform/ui-design-system.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/build/index.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-016b"
+      ],
+      "sources": [
+        "app-tools/lib/app-manifest-v2.mjs",
+        "app-tools/lib/app-ast-checks.mjs",
+        "app-tools/README.md",
+        "app-tools/skills/nimi-app-lifecycle/references/adapt.md"
+      ],
+      "basis": [
+        "app-tools/lib/app-manifest-v2.mjs",
+        "app-tools/lib/app-ast-checks.mjs",
+        "app-tools/README.md",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/skills/nimi-app-lifecycle/references/adapt.md"
+      ]
+    },
+    {
+      "file": "docs/zh/build/kit-ui.md",
+      "ids": [
+        "rule.nimi.platform.ui-design-system.p-design-002b",
+        "rule.nimi.platform.ui-design-system.p-design-005",
+        "rule.nimi.platform.ui-design-system.p-design-022a"
+      ],
+      "sources": [
+        "kit/package.json",
+        "kit/DESIGN.md",
+        "config/platform-nimi-ui-themes.yaml",
+        "app-tools/lib/app-ast-checks.mjs"
+      ],
+      "basis": [
+        "kit/DESIGN.md",
+        "kit/package.json",
+        "kit/DESIGN.md",
+        "kit/README.md",
+        "config/platform-nimi-ui-tokens.yaml",
+        "config/platform-nimi-ui-themes.yaml",
+        "config/platform-nimi-ui-primitives.yaml",
+        "app-tools/lib/app-ast-checks.mjs",
+        ".nimi/spec/platform/ui-design-system.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/build/reference-apps.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.p-napp-035a"
+      ],
+      "sources": [
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/pc-app-tunnel/nimi.app.yaml",
+        "apps/harness/README.md",
+        "apps/lab/README.md",
+        "apps/hosted-web/README.md",
+        "examples/remote-runtime-web/README.md",
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts"
+      ],
+      "basis": [
+        "README.zh-CN.md",
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/pc-app-tunnel/nimi.app.yaml",
+        "apps/lab/README.md",
+        "apps/harness/README.md",
+        "apps/hosted-web/README.md",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "examples/remote-runtime-web/README.md",
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/build/storage-and-access.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-appacc-002",
+        "rule.nimi.runtime.app-surface.r001"
+      ],
+      "sources": [
+        "examples/sdk/12-storage-and-agents.ts",
+        "examples/sdk/advanced/app-access.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-assets.ts"
+      ],
+      "basis": [
+        "examples/sdk/12-storage-and-agents.ts",
+        "examples/sdk/advanced/app-access.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-assets.ts",
+        "runtime/internal/localappop/contract.go",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/runtime/app-surface.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/desktop/conversations.md",
+      "ids": [
+        "definition.nimi.platform.product-lifecycle.home-surface",
+        "rule.nimi.platform.core-protocol.p-arch-001a"
+      ],
+      "sources": [
+        "apps/desktop/src/shell/renderer/features/chat/home-partner-conversation.tsx",
+        "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts"
+      ],
+      "basis": [
+        ".nimi/spec/desktop/product-surfaces.authority.yaml",
+        ".nimi/spec/desktop/agent-projection.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts",
+        "kit/features/chat/src/components/canonical-message-actions.tsx",
+        "apps/desktop/src/shell/renderer/features/chat/home-partner-conversation.tsx"
+      ]
+    },
+    {
+      "file": "docs/zh/desktop/index.md",
+      "ids": [
+        "definition.nimi.platform.product-lifecycle.home-surface",
+        "rule.nimi.platform.product-lifecycle.p-web-005a",
+        "rule.nimi.platform.product-lifecycle.remote-runtime-management"
+      ],
+      "sources": [
+        "apps/web/src/auth/account-center-model.ts",
+        "apps/web/README.md",
+        "apps/desktop/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/product-lifecycle.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/desktop/shell-ui.authority.yaml",
+        "apps/web/src/auth/account-center-model.ts",
+        "apps/web/README.md",
+        "apps/desktop/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/desktop/local-ai.md",
+      "ids": [
+        "rule.nimi.runtime.local-compute.r067",
+        "rule.nimi.runtime.ai-provider.r064",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract"
+      ],
+      "sources": [
+        "apps/desktop/src/shell/renderer/features/runtime-config/runtime-capability-inventory.ts",
+        "config/runtime-managed-image-backend-packages.yaml"
+      ],
+      "basis": [
+        ".nimi/spec/desktop/ai-consumption.authority.yaml",
+        ".nimi/spec/runtime/local-compute.authority.yaml",
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        "apps/desktop/src/shell/renderer/features/runtime-config/runtime-capability-inventory.ts",
+        "config/runtime-managed-image-backend-packages.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/index.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        "VISION.zh-CN.md"
+      ]
+    },
+    {
+      "file": "docs/zh/nimicoding/cli-reference.md",
+      "ids": [],
+      "sources": [
+        "package.json",
+        ".nimi/methodology/authority-authoring.yaml",
+        "scripts/check-docs-source.mjs",
+        "scripts/lib/docs-source.mjs"
+      ],
+      "basis": [
+        "package.json",
+        ".nimi/methodology/authority-authoring.yaml",
+        "scripts/check-docs-source.mjs"
+      ]
+    },
+    {
+      "file": "docs/zh/nimicoding/index.md",
+      "ids": [],
+      "sources": [
+        "package.json",
+        ".nimi/methodology/authority-authoring.yaml",
+        "scripts/check-docs-source.mjs",
+        "scripts/lib/docs-source.mjs"
+      ],
+      "basis": [
+        "package.json",
+        ".nimi/methodology/authority-authoring.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/philosophy.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        "VISION.zh-CN.md",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        ".nimi/spec/runtime/integration.authority.yaml",
+        ".nimi/spec/cognition/memory.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/platform/agents.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.p-appacc-002"
+      ],
+      "sources": [
+        "runtime/internal/localappop/contract.go",
+        "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        ".nimi/spec/runtime/agent-service.authority.yaml",
+        ".nimi/spec/runtime/memory-world.authority.yaml",
+        "runtime/internal/localappop/contract.go",
+        "sdks/typescript/core/app/local-app-runtime-platform-conversation.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/platform/index.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "definition.nimi.platform.core-protocol.cognition-domain"
+      ],
+      "sources": [
+        "runtime/README.md",
+        "nimi-cognition/README.md",
+        "packages/app-shell/README.md"
+      ],
+      "basis": [
+        "VISION.zh-CN.md",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/product-lifecycle.authority.yaml",
+        ".nimi/spec/cognition/memory.authority.yaml",
+        "runtime/README.md",
+        "nimi-cognition/README.md",
+        "packages/app-shell/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/platform/protocol.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.runtime.remote-access.direct-transport",
+        "rule.nimi.runtime.remote-access.source-admission",
+        "rule.nimi.runtime.remote-access.connection-lifetime"
+      ],
+      "sources": [
+        "sdks/typescript/runtime/remote.ts",
+        "runtime/internal/remoteaccess",
+        "proto/runtime/v1/remote_access.proto"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        ".nimi/spec/platform/remote-clients.authority.yaml",
+        ".nimi/spec/runtime/protected-session.authority.yaml",
+        "sdks/typescript/runtime/remote.ts",
+        "proto/runtime/v1/remote_access.proto"
+      ]
+    },
+    {
+      "file": "docs/zh/platform/worlds-and-realm.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.p-appacc-002"
+      ],
+      "sources": [
+        "runtime/internal/localappop/contract.go",
+        "sdks/typescript/core/app/local-app-runtime-platform.ts"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/sdks/realm-consumer.authority.yaml",
+        ".nimi/spec/runtime/realm-realtime.authority.yaml",
+        "runtime/internal/localappop/contract.go",
+        "sdks/typescript/core/app/local-app-runtime-platform.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/reference/app-access.md",
+      "ids": [
+        "definition.nimi.platform.core-protocol.app-operation-contract",
+        "rule.nimi.platform.core-protocol.p-proto-021",
+        "rule.nimi.platform.app-ecosystem.p-appacc-001",
+        "rule.nimi.platform.app-ecosystem.p-appacc-002",
+        "rule.nimi.runtime.security-core.r087"
+      ],
+      "sources": [
+        "runtime/internal/appaccess/declaration.go",
+        "runtime/internal/localappop/contract.go",
+        "runtime/internal/services/app/local_app_session_kernel.go",
+        "app-tools/lib/app-access-declaration.mjs"
+      ],
+      "basis": [
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/security-core.authority.yaml",
+        "runtime/internal/appaccess/declaration.go",
+        "runtime/internal/localappop/contract.go",
+        "runtime/internal/services/app/local_app_session_kernel.go",
+        "app-tools/lib/app-access-declaration.mjs"
+      ]
+    },
+    {
+      "file": "docs/zh/reference/capabilities.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-capcat-001a",
+        "rule.nimi.platform.app-ecosystem.p-napp-005a"
+      ],
+      "sources": [
+        "config/platform-canonical-capability-catalog.yaml"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        "config/platform-canonical-capability-catalog.yaml",
+        "app-tools/lib/canonical-capability-ids.generated.mjs"
+      ]
+    },
+    {
+      "file": "docs/zh/reference/cli.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-scaf-004",
+        "rule.nimi.platform.app-ecosystem.p-napp-042a"
+      ],
+      "sources": [
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/app-scaffold.mjs",
+        "app-tools/lib/vite-plugin.d.mts",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/app-scaffold.mjs",
+        "app-tools/lib/vite-plugin.d.mts",
+        "app-tools/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/reference/error-ownership.md",
+      "ids": [
+        "definition.nimi.runtime.rpc-foundations.error-plane",
+        "definition.nimi.sdks.client-core.error-projection-plane",
+        "rule.nimi.sdks.client-core.r021"
+      ],
+      "sources": [
+        "sdks/typescript/types/errors.ts",
+        "proto/runtime/v1/common.proto",
+        "config/sdks-error-codes.yaml"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        "sdks/typescript/types/errors.ts",
+        "proto/runtime/v1/common.proto",
+        "config/sdks-error-codes.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/reference/glossary.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "definition.nimi.platform.product-lifecycle.home-surface"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "packages/app-shell/README.md",
+        "nimi-cognition/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/product-lifecycle.authority.yaml",
+        "app-tools/README.md",
+        "packages/app-shell/README.md",
+        "nimi-cognition/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/reference/index.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-004"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "config/platform-canonical-capability-catalog.yaml",
+        "runtime/internal/localappop/contract.go"
+      ],
+      "basis": [
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/README.md",
+        "config/platform-canonical-capability-catalog.yaml",
+        "runtime/internal/localappop/contract.go"
+      ]
+    },
+    {
+      "file": "docs/zh/reference/manifest.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-scaf-004",
+        "rule.nimi.platform.app-ecosystem.p-napp-005a",
+        "rule.nimi.platform.app-ecosystem.p-napp-042a",
+        "rule.nimi.platform.app-ecosystem.p-napp-042d"
+      ],
+      "sources": [
+        "app-tools/lib/app-manifest-v2.mjs",
+        "app-tools/lib/tunnel-reserved-paths.json",
+        "app-tools/lib/storefront-source.mjs",
+        "app-tools/lib/public-storefront.mjs",
+        "app-tools/lib/web-server.mjs",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/lib/app-manifest-v2.mjs",
+        "app-tools/lib/tunnel-reserved-paths.json",
+        "app-tools/lib/storefront-source.mjs",
+        "app-tools/lib/public-storefront.mjs",
+        "app-tools/lib/web-server.mjs",
+        "app-tools/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/reference/state-machines.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a"
+      ],
+      "sources": [
+        "proto/runtime/v1/common.proto",
+        "proto/runtime/v1/audit.proto",
+        "proto/runtime/v1/ai.proto"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        "proto/runtime/v1/common.proto",
+        "proto/runtime/v1/audit.proto",
+        "proto/runtime/v1/ai.proto"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/account-and-session.md",
+      "ids": [
+        "rule.nimi.runtime.remote-access.source-admission",
+        "rule.nimi.runtime.remote-access.primary-control"
+      ],
+      "sources": [
+        "sdks/typescript/realm/runtime-client.ts",
+        "packages/app-shell/src/core/app-session.ts"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/protected-session.authority.yaml",
+        ".nimi/spec/runtime/security-core.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        ".nimi/spec/platform/remote-clients.authority.yaml",
+        "proto/runtime/v1/account.proto",
+        "proto/runtime/v1/auth.proto",
+        "proto/runtime/v1/remote_access.proto",
+        "runtime/internal/authn/validator.go",
+        "runtime/internal/authn/interceptor.go"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/agents-and-memory.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/agent-service.authority.yaml",
+        ".nimi/spec/runtime/agent-life.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        ".nimi/spec/runtime/memory-world.authority.yaml",
+        ".nimi/spec/cognition/memory.authority.yaml",
+        ".nimi/spec/cognition/runtime-bridge.authority.yaml",
+        "nimi-cognition/README.md",
+        "proto/runtime/v1/agent_service.proto",
+        "proto/runtime/v1/agent_presentation.proto",
+        "sdks/typescript/core/app/local-app-runtime-platform-configure.ts",
+        "examples/sdk/12-storage-and-agents.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-agent-work.ts",
+        "runtime/internal/services/runtimeagent/local_app_work.go",
+        "runtime/internal/services/runtimeagent/local_app_work_memory_test.go",
+        "sdks/typescript/core/app/local-app-runtime-platform-embodiment.ts",
+        "kit/features/avatar/src/desktop-display.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/ai-risk-control.md",
+      "ids": [
+        "rule.nimi.runtime.ai-provider.text-content-rules",
+        "rule.nimi.runtime.ai-provider.text-content-boundaries",
+        "rule.nimi.runtime.ai-provider.text-content-history"
+      ],
+      "sources": [
+        "runtime/internal/riskcontrol/detector.go",
+        "runtime/internal/services/ai/text_risk_checks.go",
+        "runtime/internal/services/ai/local_text_execution.go",
+        "runtime/internal/services/ai/external_sync_stream.go"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/runtime/security-core.authority.yaml",
+        ".nimi/spec/runtime/agent-participation.authority.yaml",
+        "runtime/internal/riskcontrol/detector.go",
+        "runtime/internal/services/ai/text_risk_checks.go",
+        "runtime/internal/services/ai/local_text_execution.go",
+        "runtime/internal/services/ai/external_sync_stream.go"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/audit-local.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        "proto/runtime/v1/audit.proto",
+        "runtime/internal/config/types.go",
+        "runtime/internal/config/data_plane.go"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/cli-and-config.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/protected-session.authority.yaml",
+        "runtime/cmd/nimi/usage_text.go",
+        "runtime/cmd/nimi/runtime_health_commands.go",
+        "runtime/cmd/nimi/doctor_commands.go",
+        "runtime/internal/daemonctl/protected_service_controller_stub.go",
+        "runtime/internal/config/types.go",
+        "runtime/internal/config/load.go",
+        "runtime/internal/config/file_config_io.go",
+        "runtime/internal/config/data_plane.go",
+        "scripts/dev-runtime.mjs"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/connectors-and-providers.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/runtime/model-catalog.authority.yaml",
+        "proto/runtime/v1/connector.proto",
+        "proto/runtime/v1/external_executor.proto",
+        "runtime/internal/providerregistry/generated.go"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/index.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        "proto/runtime/v1/ai.proto",
+        "proto/runtime/v1/local_runtime.proto",
+        "runtime/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/integrations.md",
+      "ids": [
+        "rule.nimi.runtime.integration.admission",
+        "rule.nimi.runtime.integration.app-provider-asset-transfer",
+        "rule.nimi.runtime.integration.provider-replacement",
+        "rule.nimi.runtime.integration.snapshot-observation",
+        "rule.nimi.sdks.feature-clients.integrations"
+      ],
+      "sources": [
+        "sdks/typescript/core/app/local-app-runtime-platform-integration.ts",
+        "sdks/typescript/core/app/portable-client.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-activity.ts",
+        "runtime/internal/grpcserver/remote_transport.go",
+        "runtime/internal/services/integration/provider.go",
+        "runtime/internal/services/integration/service.go",
+        "runtime/internal/services/integration/store.go",
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts"
+      ],
+      "basis": [
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts",
+        ".nimi/spec/runtime/integration.authority.yaml",
+        ".nimi/spec/runtime/delegation.authority.yaml",
+        ".nimi/spec/runtime/app-surface.authority.yaml",
+        "proto/runtime/v1/integration.proto",
+        "proto/runtime/v1/app_activity.proto",
+        "proto/runtime/v1/app.proto",
+        "sdks/typescript/core/app/local-app-runtime-platform-integration.ts",
+        "sdks/typescript/core/app/portable-client.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-activity.ts",
+        "runtime/internal/grpcserver/remote_transport.go",
+        "runtime/internal/services/integration/provider.go",
+        "runtime/internal/services/integration/store.go",
+        "runtime/internal/services/integration/service.go",
+        "apps/harness/src-electron/integration-tools.ts",
+        "apps/harness/src-electron/session-provider.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/local-models.md",
+      "ids": [
+        "rule.nimi.runtime.local-compute.r067",
+        "rule.nimi.runtime.ai-provider.r064",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract",
+        "rule.nimi.runtime.ai-provider.dialect-local-diffusion"
+      ],
+      "sources": [
+        "config/runtime-managed-image-backend-packages.yaml",
+        "runtime/catalog/local/offers.yaml",
+        "runtime/catalog/source/local"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/local-compute.authority.yaml",
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/desktop/ai-consumption.authority.yaml",
+        "config/runtime-managed-image-backend-packages.yaml",
+        "proto/runtime/v1/local_runtime.proto",
+        "proto/runtime/v1/capability_configuration.proto",
+        "runtime/catalog/local/offers.yaml",
+        "runtime/catalog/source/local"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/multimodal.md",
+      "ids": [
+        "rule.nimi.runtime.remote-access.operation-carrier",
+        "rule.nimi.runtime.remote-access.asset-write-stream",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract",
+        "rule.nimi.runtime.ai-provider.dialect-local-diffusion"
+      ],
+      "sources": [
+        "runtime/internal/grpcserver/remote_transport.go",
+        "sdks/typescript/runtime/remote-data-channel.ts",
+        "examples/sdk/09-media-jobs.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts",
+        "apps/lab/src/lab/lab-only/upscale.ts"
+      ],
+      "basis": [
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/runtime/model-catalog.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        "examples/sdk/09-media-jobs.ts",
+        "sdks/typescript/core/ai/capability-profile.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts",
+        "runtime/internal/nimillm/dialect_vidu_visual_jobs.go"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/streaming.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        "proto/runtime/v1/ai.proto",
+        "proto/runtime/v1/ai_realtime.proto",
+        "examples/sdk/05-scenario-job.ts",
+        "examples/sdk/12-storage-and-agents.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/runtime/voice-asset-lifecycle.md",
+      "ids": [],
+      "sources": [],
+      "basis": [
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        ".nimi/spec/runtime/model-catalog.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml",
+        "proto/runtime/v1/voice.proto",
+        "examples/sdk/07-voice-create.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/sdk/adapters.md",
+      "ids": [
+        "rule.nimi.sdks.feature-clients.r005"
+      ],
+      "sources": [
+        "sdks/typescript/adapters/vercel-ai/package.json",
+        "sdks/typescript/adapters/vercel-ai/index.ts",
+        "examples/sdk/04-vercel-ai-sdk.ts"
+      ],
+      "basis": [
+        "sdks/typescript/adapters/vercel-ai/package.json",
+        "sdks/typescript/adapters/vercel-ai/index.ts",
+        "sdks/typescript/adapters/vercel-ai/README.md",
+        "examples/sdk/04-vercel-ai-sdk.ts",
+        ".nimi/spec/sdks/feature-clients.authority.yaml",
+        ".nimi/spec/sdks/client-core.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/sdk/ai-config-surface.md",
+      "ids": [
+        "rule.nimi.sdks.feature-clients.r014"
+      ],
+      "sources": [
+        "sdks/typescript/core/app/local-app-runtime-platform-ai-config.ts",
+        "sdks/typescript/core/ai/capability-configuration.ts",
+        "examples/sdk/03-ai-config.ts",
+        "app-tools/lib/app-ast-checks.mjs"
+      ],
+      "basis": [
+        ".nimi/spec/sdks/feature-clients.authority.yaml",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai-config.ts",
+        "sdks/typescript/core/ai/capability-configuration.ts",
+        "examples/sdk/03-ai-config.ts",
+        "app-tools/lib/app-ast-checks.mjs",
+        "kit/features/agent-center/src/components/AgentCenterAIConfigSection.tsx"
+      ]
+    },
+    {
+      "file": "docs/zh/sdk/first-ai-call.md",
+      "ids": [
+        "rule.nimi.sdks.feature-clients.local-app-text-behaviors"
+      ],
+      "sources": [
+        "app-tools/templates/default-starter/src/main.ts",
+        "examples/sdk/01-first-call.ts",
+        "examples/sdk/02-streaming.ts",
+        "examples/sdk/advanced/raw-stream-turn.ts",
+        "sdks/typescript/core/ai/local-app-model.ts"
+      ],
+      "basis": [
+        "examples/sdk/01-first-call.ts",
+        "app-tools/templates/default-starter/src/main.ts",
+        "examples/sdk/01-first-call.ts",
+        "examples/sdk/02-streaming.ts",
+        "examples/sdk/advanced/raw-stream-turn.ts",
+        "sdks/typescript/core/ai/local-app-model.ts",
+        ".nimi/spec/sdks/feature-clients.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/sdk/index.md",
+      "ids": [
+        "rule.nimi.sdks.client-core.remote-runtime-carrier"
+      ],
+      "sources": [
+        "sdks/typescript/package.json",
+        "sdks/typescript/root-client.ts",
+        "sdks/typescript/core/app/portable-client.ts",
+        "packages/app-shell/package.json",
+        "sdks/typescript/adapters/vercel-ai/package.json"
+      ],
+      "basis": [
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        ".nimi/spec/sdks/feature-clients.authority.yaml",
+        "sdks/typescript/package.json",
+        "sdks/typescript/root-client.ts",
+        "sdks/typescript/core/app/portable-client.ts",
+        "packages/app-shell/package.json",
+        "runtime/internal/grpcserver/interceptor_public_transport.go"
+      ]
+    },
+    {
+      "file": "docs/zh/sdk/realm-world-client.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.world-creator-app-operations",
+        "rule.nimi.sdks.realm-consumer.runtime-client-context"
+      ],
+      "sources": [
+        "sdks/typescript/core/app/local-app-runtime-platform.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-world-creator.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-persona-character.ts",
+        "sdks/typescript/realm/index.ts",
+        "examples/integrations/standalone-runtime-realm.ts"
+      ],
+      "basis": [
+        ".nimi/spec/sdks/realm-consumer.authority.yaml",
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        ".nimi/spec/runtime/protected-session.authority.yaml",
+        "sdks/typescript/core/app/local-app-runtime-platform.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-world-creator.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-persona-character.ts",
+        "sdks/typescript/realm/index.ts",
+        "sdks/typescript/realm/generated.ts",
+        "examples/integrations/standalone-runtime-realm.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/sdk/runtime-client.md",
+      "ids": [
+        "rule.nimi.sdks.client-core.remote-runtime-carrier",
+        "rule.nimi.runtime.remote-access.operation-carrier",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract",
+        "rule.nimi.runtime.ai-provider.dialect-local-diffusion"
+      ],
+      "sources": [
+        "sdks/typescript/package.json",
+        "sdks/typescript/runtime/remote.ts",
+        "sdks/typescript/runtime/remote-app.ts",
+        "sdks/typescript/runtime/runtime-local-environment-client.ts",
+        "examples/sdk/08-remote-runtime.ts",
+        "examples/sdk/09-media-jobs.ts",
+        "examples/integrations/standalone-runtime-realm.ts"
+      ],
+      "basis": [
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        ".nimi/spec/sdks/feature-clients.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        ".nimi/spec/runtime/ai-provider.authority.yaml",
+        "sdks/typescript/runtime/index.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "sdks/typescript/runtime/remote-app.ts",
+        "sdks/typescript/runtime/runtime-local-environment-client.ts",
+        "examples/sdk/08-remote-runtime.ts",
+        "examples/sdk/09-media-jobs.ts",
+        "examples/integrations/standalone-runtime-realm.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/sdk/tools-and-structured.md",
+      "ids": [
+        "rule.nimi.sdks.feature-clients.local-app-text-behaviors"
+      ],
+      "sources": [
+        "examples/sdk/10-tools-and-structured.ts",
+        "examples/sdk/11-embeddings-rerank-decide.ts",
+        "sdks/typescript/core/ai/local-app-model.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts"
+      ],
+      "basis": [
+        "examples/sdk/10-tools-and-structured.ts",
+        "examples/sdk/11-embeddings-rerank-decide.ts",
+        "sdks/typescript/core/ai/index.ts",
+        "sdks/typescript/core/ai/local-app-model.ts",
+        "sdks/typescript/core/app/local-app-runtime-platform-ai.ts",
+        ".nimi/spec/sdks/feature-clients.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/sdk/transport-and-error.md",
+      "ids": [
+        "rule.nimi.runtime.remote-access.direct-transport",
+        "rule.nimi.runtime.remote-access.asset-write-stream",
+        "rule.nimi.runtime.remote-access.connection-lifetime"
+      ],
+      "sources": [
+        "sdks/typescript/types/index.ts",
+        "sdks/typescript/types/errors.ts",
+        "sdks/typescript/core-client/index.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "sdks/typescript/runtime/remote-data-channel.ts",
+        "sdks/typescript/core/testing/index.ts",
+        "examples/sdk/06-errors.ts",
+        "examples/sdk/13-testing-with-sdk.ts"
+      ],
+      "basis": [
+        "examples/sdk/05-scenario-job.ts",
+        ".nimi/spec/sdks/client-core.authority.yaml",
+        ".nimi/spec/runtime/rpc-foundations.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        "sdks/typescript/types/index.ts",
+        "sdks/typescript/types/errors.ts",
+        "sdks/typescript/core-client/index.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "sdks/typescript/runtime/remote-data-channel.ts",
+        "sdks/typescript/core/testing/index.ts",
+        "packages/app-shell/src/core/app-session.ts",
+        "examples/sdk/06-errors.ts",
+        "examples/sdk/13-testing-with-sdk.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/ship/desktop.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-029a",
+        "rule.nimi.platform.app-ecosystem.p-napp-035a"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "app-tools/lib/app-pack.mjs"
+      ],
+      "basis": [
+        "app-tools/README.md",
+        "app-tools/lib/app-pack.mjs",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/ship/index.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-042d",
+        "rule.nimi.platform.app-ecosystem.p-napp-029a",
+        "rule.nimi.platform.app-ecosystem.storefront-publication"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "app-tools/lib/app-safety-profile.mjs",
+        "app-tools/lib/storefront-source.mjs",
+        "app-tools/lib/public-storefront.mjs"
+      ],
+      "basis": [
+        "app-tools/skills/nimi-app-lifecycle/references/safety-declaration.md",
+        "app-tools/README.md",
+        "app-tools/lib/app-safety-profile.mjs",
+        "app-tools/skills/nimi-app-lifecycle/references/safety-declaration.md",
+        "app-tools/lib/storefront-source.mjs",
+        "app-tools/lib/public-storefront.mjs",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/hosted-web.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/ship/web-and-mobile.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.hosted-web-publication",
+        "rule.nimi.platform.app-ecosystem.hosted-web-preview-sandbox",
+        "rule.nimi.platform.remote-clients.web-registration",
+        "rule.nimi.platform.remote-clients.android-registration"
+      ],
+      "sources": [
+        "app-tools/README.md",
+        "app-tools/lib/hosted-web-release.mjs",
+        "apps/hosted-web/README.md",
+        "examples/remote-runtime-web/README.md"
+      ],
+      "basis": [
+        "app-tools/README.md",
+        "app-tools/README.md",
+        "app-tools/lib/hosted-web-release.mjs",
+        "apps/hosted-web/README.md",
+        "examples/remote-runtime-web/README.md",
+        ".nimi/spec/platform/hosted-web.authority.yaml",
+        ".nimi/spec/platform/remote-clients.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/start/connect-android-app.md",
+      "ids": [
+        "rule.nimi.platform.remote-clients.android-registration",
+        "rule.nimi.platform.remote-clients.android-development",
+        "rule.nimi.platform.ui-design-system.android-app-session",
+        "rule.nimi.platform.app-ecosystem.mobile-development-entry"
+      ],
+      "sources": [
+        "packages/app-shell/src/mobile.ts",
+        "packages/app-shell/android",
+        "app-tools/lib/mobile-development.mjs",
+        "examples/remote-runtime-mobile/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/remote-clients.authority.yaml",
+        ".nimi/spec/platform/ui-design-system.authority.yaml",
+        "packages/app-shell/README.md",
+        "packages/app-shell/src/mobile.ts",
+        "packages/app-shell/android",
+        "app-tools/lib/mobile-development.mjs",
+        "examples/remote-runtime-mobile/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/start/connect-web-app.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.scaffold-web-carrier",
+        "rule.nimi.platform.app-ecosystem.hosted-web-publication",
+        "rule.nimi.platform.remote-clients.web-registration",
+        "rule.nimi.sdks.client-core.remote-runtime-carrier",
+        "rule.nimi.runtime.remote-access.source-admission",
+        "rule.nimi.runtime.remote-access.direct-transport"
+      ],
+      "sources": [
+        "app-tools/package.json",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/vite-plugin.mjs",
+        "app-tools/lib/web-development.mjs",
+        "app-tools/lib/web-local-dev.mjs",
+        "packages/app-shell/src/core/web.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "examples/apps/pc-app-tunnel/nimi.app.yaml",
+        "examples/remote-runtime-web/README.md"
+      ],
+      "basis": [
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/platform/hosted-web.authority.yaml",
+        ".nimi/spec/platform/remote-clients.authority.yaml",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        "app-tools/package.json",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/vite-plugin.mjs",
+        "app-tools/lib/web-development.mjs",
+        "app-tools/lib/web-local-dev.mjs",
+        "packages/app-shell/src/core/web.ts",
+        "sdks/typescript/runtime/remote.ts",
+        "examples/apps/pc-app-tunnel/nimi.app.yaml",
+        "examples/remote-runtime-web/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/start/create-an-app.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-001a"
+      ],
+      "sources": [
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/package.json",
+        "app-tools/lib/app-scaffold.mjs",
+        "app-tools/templates/default-starter/src/main.ts",
+        "app-tools/templates/default-starter/index.html",
+        "app-tools/scripts/dev-shell.mjs"
+      ],
+      "basis": [
+        "app-tools/templates/default-starter/src/main.ts",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/package.json",
+        "app-tools/lib/app-scaffold.mjs",
+        "app-tools/templates/default-starter/src/main.ts",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/templates/default-starter/index.html",
+        "app-tools/scripts/dev-shell.mjs"
+      ]
+    },
+    {
+      "file": "docs/zh/start/develop-with-ai.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-016b"
+      ],
+      "sources": [
+        "app-tools/skills/nimi-app-lifecycle/SKILL.md",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/app-lifecycle-guidance.mjs",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        "app-tools/skills/nimi-app-lifecycle/SKILL.md",
+        "app-tools/bin/nimi-app.mjs",
+        "app-tools/lib/app-lifecycle-guidance.mjs",
+        "app-tools/README.md",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/start/hello-nimi-notes.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.p-napp-035a",
+        "rule.nimi.platform.app-ecosystem.p-scaf-001a"
+      ],
+      "sources": [
+        "app-tools/package.json",
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/hello-nimi-app/index.html",
+        "examples/apps/hello-nimi-app/src/notes-store.ts",
+        "examples/apps/hello-nimi-app/src/main.ts",
+        "sdks/typescript/core/ai/config-selection.ts",
+        "examples/apps/hello-nimi-app/package.json"
+      ],
+      "basis": [
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/hello-nimi-app/index.html",
+        "examples/apps/hello-nimi-app/src/notes-store.ts",
+        "examples/apps/hello-nimi-app/src/main.ts",
+        "app-tools/package.json",
+        "examples/apps/hello-nimi-app/nimi.app.yaml",
+        "examples/apps/hello-nimi-app/index.html",
+        "examples/apps/hello-nimi-app/src/main.ts",
+        "examples/apps/hello-nimi-app/src/notes-store.ts",
+        "sdks/typescript/core/ai/config-selection.ts",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "examples/apps/hello-nimi-app/package.json"
+      ]
+    },
+    {
+      "file": "docs/zh/start/index.md",
+      "ids": [
+        "rule.nimi.platform.core-protocol.p-arch-001a",
+        "rule.nimi.platform.app-ecosystem.scaffold-web-carrier",
+        "rule.nimi.platform.app-ecosystem.mobile-development-entry"
+      ],
+      "sources": [
+        "app-tools/package.json",
+        "app-tools/README.md"
+      ],
+      "basis": [
+        ".nimi/spec/platform/core-protocol.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/package.json",
+        "app-tools/README.md",
+        "packages/app-shell/README.md"
+      ]
+    },
+    {
+      "file": "docs/zh/start/install.md",
+      "ids": [
+        "rule.nimi.platform.governance-release.p-gov-026-positioning",
+        "rule.nimi.platform.app-ecosystem.p-scaf-001a"
+      ],
+      "sources": [
+        "app-tools/package.json",
+        "packages/app-shell/package.json",
+        "config/published-installers.json",
+        "sdks/typescript/package.json",
+        "kit/package.json",
+        "sdks/typescript/adapters/vercel-ai/package.json",
+        "app-tools/scripts/dev-shell.mjs",
+        "apps/desktop/src-electron/local-development-plan.ts"
+      ],
+      "basis": [
+        "LOCAL_DEVELOPMENT.md",
+        "config/published-installers.json",
+        "app-tools/package.json",
+        "packages/app-shell/package.json",
+        "sdks/typescript/package.json",
+        "kit/package.json",
+        "sdks/typescript/adapters/vercel-ai/package.json",
+        "app-tools/README.md",
+        "LOCAL_DEVELOPMENT.md",
+        ".nimi/spec/platform/governance-release.authority.yaml",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        "app-tools/scripts/dev-shell.mjs",
+        "apps/desktop/src-electron/local-development-plan.ts"
+      ]
+    },
+    {
+      "file": "docs/zh/start/troubleshooting.md",
+      "ids": [
+        "rule.nimi.runtime.remote-access.source-admission",
+        "rule.nimi.runtime.remote-access.connection-lifetime",
+        "rule.nimi.runtime.service-operations.r086"
+      ],
+      "sources": [
+        "app-tools/scripts/dev-shell.mjs",
+        "runtime/cmd/nimi/runtime_health_commands.go",
+        "scripts/dev-app.mjs",
+        "packages/app-shell/src/core/app-session.ts"
+      ],
+      "basis": [
+        "LOCAL_DEVELOPMENT.md",
+        "app-tools/scripts/dev-shell.mjs",
+        "runtime/cmd/nimi/runtime_health_commands.go",
+        "scripts/dev-app.mjs",
+        "packages/app-shell/src/core/app-session.ts",
+        "app-tools/lib/app-ast-checks.mjs",
+        "app-tools/README.md",
+        ".nimi/spec/runtime/remote-access.authority.yaml",
+        ".nimi/spec/runtime/service-operations.authority.yaml"
+      ]
+    },
+    {
+      "file": "docs/zh/start/use-nimi-lab.md",
+      "ids": [
+        "rule.nimi.platform.app-ecosystem.lab-web-carrier",
+        "rule.nimi.runtime.ai-provider.media-upscale-contract",
+        "rule.nimi.runtime.ai-provider.dialect-local-diffusion"
+      ],
+      "sources": [
+        "apps/lab/README.md",
+        "apps/lab/NIMI_APP.md",
+        "apps/lab/package.json",
+        "apps/lab/src/lab/lab-ai-slots.ts",
+        "apps/lab/src/lab/lab-only/upscale.ts",
+        "apps/lab/src/studio-modules/studio-media/parameter-panel.tsx"
+      ],
+      "basis": [
+        "LOCAL_DEVELOPMENT.md",
+        "apps/lab/src/lab/lab-ai-slots.ts",
+        "apps/lab/README.md",
+        "apps/lab/NIMI_APP.md",
+        "apps/lab/package.json",
+        "apps/lab/src/lab/lab-ai-slots.ts",
+        "apps/lab/src/lab/lab-ai-config-store.ts",
+        "apps/lab/src/lab/lab-runtime.ts",
+        "apps/lab/src/lab/lab-non-success.ts",
+        "apps/lab/src/lab/lab-only/upscale.ts",
+        "apps/lab/src/studio-modules/studio-media/parameter-panel.tsx",
+        ".nimi/spec/platform/app-ecosystem.authority.yaml",
+        ".nimi/spec/runtime/ai-provider.authority.yaml"
+      ]
+    }
+  ]
+}

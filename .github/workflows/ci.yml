@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ci.yml'
+      - 'docs/**'
+      - 'web/**'
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - 'docs/**'
+      - 'web/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  docs:
+    name: Docs Build & Verify
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: pnpm
+          cache-dependency-path: docs/pnpm-lock.yaml
+
+      - name: Install Docs dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Run Docs source, type, build, search & deploy checks
+        run: pnpm test
+
+      - name: Package & verify self-contained Docs candidate
+        run: pnpm run candidate -- ci-${{ github.run_id }} --out output/candidates
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nimi-docs-dist
+          path: docs/docs/.vitepress/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  web:
+    name: Web Build & Contract Verify
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            web/engine/package-lock.json
+
+      - name: Bootstrap Web & Engine dependencies
+        run: npm run bootstrap
+
+      - name: Check Engine types, unit tests & release fact sheet
+        run: |
+          npm run check:engine
+          npm run test:engine
+          npm run check:facts
+
+      - name: Build public website
+        env:
+          SITE_ORIGIN: https://nimi.ai
+          ACCOUNT_ORIGIN: https://nimi.ai
+        run: npm run build
+
+      - name: Verify routing contract, portal adapter & isolated preview worker
+        run: |
+          npm run test:contract
+          npm run test:portal
+          npm run test:cloudflare-preview
+
+      - name: Package & verify self-contained Web public candidate
+        run: npm run candidate -- ci-${{ github.run_id }} --out output/candidates
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nimi-web-dist
+          path: web/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  pair-regression:
+    name: Cross-Site Consistency & Browser Regressions
+    needs: [docs, web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            web/engine/package-lock.json
+
+      - name: Install Web test runner dependencies & Playwright Chromium
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          npx playwright install --with-deps chromium
+
+      - name: Download built Docs & Web artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: nimi-*-dist
+          merge-multiple: false
+
+      - name: Place built artifacts into workspace paths
+        run: |
+          mkdir -p docs/docs/.vitepress/dist web/dist
+          cp -R nimi-docs-dist/. docs/docs/.vitepress/dist/
+          cp -R nimi-web-dist/. web/dist/
+          rm -rf nimi-docs-dist nimi-web-dist
+
+      - name: Verify cross-site facts & Philosophy/Vision manuscript parity
+        working-directory: web
+        run: node tools/facts.mjs --pair --check
+
+      - name: Run paired HTTP smoke, cross-site links, agent entry, manuscripts & journeys
+        run: |
+          (cd docs && node tools/serve.mjs --pair > /tmp/docs-pair.log 2>&1) &
+          DOCS_PID=$!
+          (cd web && node tools/serve.mjs --pair > /tmp/web-pair.log 2>&1) &
+          WEB_PID=$!
+          trap "kill $DOCS_PID $WEB_PID 2>/dev/null || true" EXIT
+          for port in 4417 4414; do
+            for i in $(seq 1 30); do
+              curl -fsS "http://localhost:${port}/" >/dev/null && break
+              sleep 0.5
+            done
+          done
+          (cd docs && node tools/verify-deploy.mjs --url http://localhost:4417 --expect-noindex)
+          (cd web && npm run test:agent)
+          (cd web && npm run test:docs)
+          (cd web && ENGINES=chromium npm run test:manuscripts)
+          (cd web && ENGINES=chromium npm run test:pair)
+          (cd web && ENGINES=chromium npm run test:migration)
+          (cd web && npm run test:continue)

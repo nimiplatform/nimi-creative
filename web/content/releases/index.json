@@ -1,0 +1,19 @@
+{
+  "version": "0.4.0",
+  "channel": "Beta",
+  "asOf": "2026-12-23",
+  "withdrawn": false,
+  "sourceRevision": "f13a550cffad21ba5a9407235f474bec1ebc8229",
+  "checks": {
+    "mac": {
+      "bytes": 389205205,
+      "manifestSHA256": "7b08dbea8ce8ce6452296e4ecc561fa549e271f4b03d952e76e42024b44e6066",
+      "sha256": "2074e1cb16d9056513f51bc30f91bc6888945b6a29f38644cadfa8a202197eda"
+    },
+    "windows": {
+      "bytes": 239654438,
+      "manifestSHA256": "0ebfe61fd8c5270df6a3d8d15a26c42899a5ae9f1ee195556d43ec5714305f9f",
+      "sha256": "49c05dbc11dc719b20eb5a4727874a3d6ffd089c061fe789796c50c0e4630197"
+    }
+  }
+}

@@ -1,0 +1,3167 @@
+{
+  "date": "2026-12-17",
+  "revision": "2e070102d08e9c2ba517c8ab9287130e48fd1defb6d3d9bf45f3aec355f2a694",
+  "checks": {
+    "pairs": 82,
+    "pairsWithFailure": 0,
+    "detailMatches": 32,
+    "specPanels": 64,
+    "matchingHeadings": 64,
+    "matchingAppTargets": 64,
+    "frames": 328,
+    "frameFailures": 0,
+    "changed": 55,
+    "matchingAssets": 767,
+    "absentAssets": 11
+  },
+  "screens": [
+    [
+      "两位读者，一份前端",
+      "重做",
+      "开发者",
+      "同一个网页能否让两个人各用自己的资料和模型？",
+      "把 A 切到云端后做摘要，B 从访客进入已连接示意。模型账单、主电脑、业务服务器的分工在同一张图里。",
+      "保留两人的差异和请求路径，在开发者页的评估步骤旁按需展开。收起装饰性的滚动叙事，清楚标出预设结果，让读者试一次拒绝或掉线。",
+      "developers?lang=zh#scene-demo",
+      "developers/#adapt",
+      "src/pages/developers-dual-window.tsx",
+      [
+        [
+          "dual-before",
+          "原站 · B 是访客"
+        ],
+        [
+          "dual-after",
+          "原站 · B 已连接"
+        ],
+        [
+          "new-brief",
+          "04 · 任务说明"
+        ],
+        [
+          "m3000-demo",
+          "原站 · 手机"
+        ]
+      ]
+    ],
+    [
+      "收回一项授权",
+      "重做",
+      "平台",
+      "撤掉一款应用的权限，别的应用还能工作吗？",
+      "实测只收回 Vane，一项改为已收回，织羽和 ParentOS 仍获准。复位后可再次执行。这里是示意账号。",
+      "沿用 04 的论文翻译任务，补上另一款仍然获准的应用。把原站的多方范围与 04 的前后时序合成一个例子，避免把第三方渠道画成已经全部开通。",
+      "platform?lang=zh#integrations",
+      "platform/#permission",
+      "src/pages/platform-integrations-section.tsx",
+      [
+        [
+          "integrations",
+          "原站 · 撤掉 Vane"
+        ],
+        [
+          "new-access",
+          "04 · 单份 PDF"
+        ],
+        [
+          "m3000-access",
+          "原站 · 手机"
+        ],
+        [
+          "m4414-access",
+          "04 · 手机"
+        ]
+      ]
+    ],
+    [
+      "模型从哪里来",
+      "重做",
+      "平台",
+      "我准备好的模型能不能支持这个动作？",
+      "旧页可看本地模型与云服务。定位示例改选眼镜，准星为 0.729 / 0.230，下方固定结果仍写杯子 0.501 / 0.655。",
+      "保留 04 实验室和独立目录。恢复按能力查模型的入口，显示资料版本、实际限制、来源与验证方式。应用声明、供应商支持和个人可用性分别呈现。",
+      "platform?lang=zh#capabilities",
+      "platform/#lab",
+      "src/pages/platform-capability-routes.tsx",
+      [
+        [
+          "platform-routes",
+          "原站 · 本地模型"
+        ],
+        [
+          "locate",
+          "原站 · 结果不同步"
+        ],
+        [
+          "new-lab",
+          "04 · 实验室"
+        ],
+        [
+          "new-cap",
+          "04 · 能力目录"
+        ]
+      ]
+    ],
+    [
+      "进入 Home 再回到原处",
+      "保留",
+      "首页",
+      "一段对话换个窗口还在吗？",
+      "在织羽试发一句，切回 Home 看到同一句和回复。真正有说服力的是可认出的内容与同一次会话。",
+      "保留引导、跳过、同会话和返回。沿用 04 海岸首页及独立窗口。入口和正式 Home 登录继续分开，不在首屏强制启动演示。",
+      "?lang=zh#hero-demo",
+      "?try=home",
+      "src/landing/components/hero-demo-session.tsx",
+      [
+        [
+          "home-desktop",
+          "原站 · 第一步"
+        ],
+        [
+          "home-return",
+          "原站 · 换窗后"
+        ],
+        [
+          "new-trial",
+          "04 · 独立窗口"
+        ],
+        [
+          "old-first",
+          "原站 · 首页"
+        ],
+        [
+          "new-first",
+          "04 · 首页"
+        ]
+      ]
+    ],
+    [
+      "从一个问题走进工具",
+      "重做",
+      "首页",
+      "换了应用，哪些设置会留下来？",
+      "旧页直接切换本地模型与云服务，进入织羽的状态与记忆页，再比较 ParentOS 权限、Vane 与 ParentOS 工作区。",
+      "恢复带有目标的深链接，如直接打开某种能力、某一份权限说明。保留 04 的短入口，不再要求用户穿过整段滚动舞台。",
+      "?lang=zh#ownership-models",
+      "home/#desktop",
+      "src/landing/components/story/story-experience.tsx",
+      [
+        [
+          "ownership-models",
+          "原站 · 模型"
+        ],
+        [
+          "ownership-cloud",
+          "原站 · 云端"
+        ],
+        [
+          "ownership-memory",
+          "原站 · 记忆"
+        ],
+        [
+          "ownership-continuity",
+          "原站 · 权限"
+        ],
+        [
+          "new-home",
+          "04 · Home 指南"
+        ]
+      ]
+    ],
+    [
+      "世界里先遇见谁",
+      "重做",
+      "伙伴",
+      "从一处风景出发，能否先听到一个人的声音？",
+      "旧展卷可以拖动、按方向键、选中主画、试听两位人物，再进入同一世界的 Home 样例。窗口打开时地址仍为 #worlds。",
+      "保留 04 每个世界与人物的稳定地址。把相邻画面预告、人物试听和回到原位置的手感带回来。人物数量由真实资料决定。",
+      "home?lang=zh#worlds",
+      "worlds/whalebone-post/",
+      "src/landing/components/story/story-worlds.tsx",
+      [
+        [
+          "post-wheel",
+          "原站 · 展卷"
+        ],
+        [
+          "post-inside",
+          "原站 · 进入邮局"
+        ],
+        [
+          "new-worlds",
+          "04 · 画册"
+        ],
+        [
+          "new-world",
+          "04 · 独立世界"
+        ]
+      ]
+    ],
+    [
+      "相处的分寸",
+      "重做",
+      "伙伴",
+      "允许问候、允许偶遇和允许看私人资料是同一个决定吗？",
+      "切到极地，改变天象，地点与人物的活动随之改变。公开 Home 页还可以单独切换主动问候、独处与记忆更正。",
+      "把一个小而具体的场景放回角色与伙伴路径。延用真实来源和原有场景资产，保留 04 的试听、公开档案和短对话。示例不写回真实伙伴。",
+      "?lang=zh#local-agents",
+      "characters/heguan/",
+      "src/landing/components/story/story-companion-showcase.tsx",
+      [
+        [
+          "polar",
+          "原站 · 极地"
+        ],
+        [
+          "origin",
+          "原站 · 试听"
+        ],
+        [
+          "home-memory",
+          "原站 · 分寸"
+        ],
+        [
+          "new-chapter",
+          "04 · 砖画对话"
+        ],
+        [
+          "new-heguan",
+          "04 · 禾罐"
+        ]
+      ]
+    ],
+    [
+      "伙伴能带进来什么",
+      "重做",
+      "平台",
+      "换窗口、换形象和对外发送各有什么边界？",
+      "原站五个面板里可以切换沟通场景、显示形象、更正与遗忘、协作级别，以及海岛中的相处偏好。",
+      "将个人记忆来源和删除交给 Home 指南，授权范围交给平台。以一项任务的输入与可见信息代替整组重复开关。",
+      "platform?lang=zh#domains",
+      "home/#companion",
+      "src/pages/platform-memory-identity-section.tsx",
+      [
+        [
+          "mind-context",
+          "原站 · 切窗"
+        ],
+        [
+          "mind-projection",
+          "原站 · 形象"
+        ],
+        [
+          "mind-memory",
+          "原站 · 更正"
+        ],
+        [
+          "domain-delegate",
+          "原站 · 放权"
+        ],
+        [
+          "mind-utopia",
+          "原站 · 海岛"
+        ],
+        [
+          "new-memory",
+          "04 · 本机记忆"
+        ]
+      ]
+    ],
+    [
+      "同一个清单，两种条件",
+      "补齐",
+      "应用",
+      "分享给别人的筛选条件还有效吗？",
+      "原站选择网页可用、macOS、最近更新后显示 22 款。相同查询交给 04，返回全部 32 款。旧站有标签、排序与预装筛选，当前清单没有预装项。",
+      "保留 04 的任务、对比和紧凑模式。补回交叉筛选、返回上下文与旧查询转换。不要把“有 Web 版且支持 Mac”挤进单一平台选择。",
+      "apps?lang=zh&carrier=hosted-web&os=macos&sort=updated",
+      "apps/?carrier=hosted-web&os=macos&sort=updated",
+      "src/pages/storefront/use-storefront-filters.ts",
+      [
+        [
+          "apps-dual-filter",
+          "原站 · 交叉筛选"
+        ],
+        [
+          "new-apps",
+          "04 · 目录结构"
+        ],
+        [
+          "m3000-catalog",
+          "原站 · 手机"
+        ],
+        [
+          "m4414-catalog",
+          "04 · 手机"
+        ]
+      ]
+    ],
+    [
+      "从公开详情返回私人环境",
+      "补齐",
+      "应用",
+      "从自己的 Home 打开的链接，能回到同一款应用吗？",
+      "只有带网页入口且 from 与 slug 一致时，旧详情才提供“在 Nimi Home 查看接入状态”。错误来源和纯桌面应用不出现。",
+      "保留原有意图及严格匹配。仅导航至受信任的对应应用路径，登录、状态查询和授权由 Home 完成。",
+      "apps/open-notebook?lang=zh&from=open-notebook",
+      "apps/open-notebook/?from=open-notebook",
+      "src/pages/storefront/public-storefront-page.tsx",
+      [
+        [
+          "access-3000",
+          "原站 · 有返回动作"
+        ],
+        [
+          "access-4414",
+          "04 · 缺返回动作"
+        ],
+        [
+          "old-spec",
+          "原站 · 规格页"
+        ]
+      ]
+    ],
+    [
+      "多一款软件，多一种用途",
+      "有条件保留",
+      "开发者",
+      "一篇论文怎样从阅读到翻译，再到听读？",
+      "阅读器四步场景从模型、PDF 翻译、语音到伙伴协办。切换时能看见参与者与预期交付物。",
+      "只保留有证据的环节与明确标注的组合设想。真实联合链路由应用作者验证，先展示一段可核对的输入输出和责任边界。",
+      "developers?lang=zh#scene-orbit",
+      "developers/#proof",
+      "src/pages/developers-backend-stage.tsx",
+      [
+        [
+          "scene-orbit",
+          "原站 · 叠加工具"
+        ],
+        [
+          "new-proof",
+          "04 · 工程依据"
+        ],
+        [
+          "new-access",
+          "04 · 授权示意"
+        ]
+      ]
+    ],
+    [
+      "架构如何被看见",
+      "精简",
+      "平台",
+      "一个请求由谁执行，哪些东西保持独立？",
+      "四幕结构图通过相同布局呈现重复配置、共享资源和计算切换。另有十万人规模的假设模型，容易让读者把演示当作真实成本结论。",
+      "留下变化前后的因果和可点选的路径。优先用一个请求走过应用、执行层和提供方。不上整面滚动墙，不公布未经验证的经济承诺。",
+      "platform?lang=zh",
+      "platform/#architecture",
+      "src/pages/platform-stack-stage.tsx",
+      [
+        [
+          "stack-1",
+          "原站 · 重复"
+        ],
+        [
+          "stack-2",
+          "原站 · 共享"
+        ],
+        [
+          "stack-3",
+          "原站 · 本地或云"
+        ],
+        [
+          "architecture",
+          "原站 · 成本假设"
+        ],
+        [
+          "new-structure",
+          "04 · 分层"
+        ]
+      ]
+    ],
+    [
+      "开发者真正的第一步",
+      "补齐",
+      "开发者",
+      "复制的提示和代码能从受支持的版本起步吗？",
+      "原站可切 SDK 与 Vercel AI，键盘操作与迟到的复制结果有专项测试。部分旧提示依赖已返回 404 的指南。",
+      "保留 04 五条任务。核过安装前提、依赖、失败与取消后，补回第二种代码和复制状态检查。",
+      "developers?lang=zh#start-with-ai",
+      "developers/#adapt",
+      "src/pages/developers-page.tsx",
+      [
+        [
+          "start-with-ai",
+          "原站 · 两种代码"
+        ],
+        [
+          "new-brief",
+          "04 · 五条路径"
+        ],
+        [
+          "new-code",
+          "04 · 接入示例"
+        ]
+      ]
+    ],
+    [
+      "从手机把链接带走",
+      "补齐",
+      "下载",
+      "现在只拿着手机，怎样让之后的自己接着做？",
+      "原站明确说明当前设备与目标电脑的区别，优先复制链接。04 允许手动选择目标设备并按应用判断，还能查清单和文件摘要。",
+      "保留 04 的查询与到期降级。手机优先给“在电脑继续”，包括应用和语言。另保留装好后进入 Home 应用列表的路径。",
+      "download?lang=zh",
+      "download/",
+      "src/pages/release-pages.tsx",
+      [
+        [
+          "m3000-download",
+          "原站 · 手机"
+        ],
+        [
+          "m4414-download",
+          "04 · 手机"
+        ],
+        [
+          "download-old",
+          "原站 · 桌面"
+        ],
+        [
+          "new-get",
+          "04 · 桌面"
+        ]
+      ]
+    ]
+  ],
+  "cases": [
+    {
+      "original": "/",
+      "actual": "/zh/",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "和 AI 一起，\n生活与创造\n。",
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/",
+      "note": "检查语言与默认入口"
+    },
+    {
+      "original": "/?locale=zh",
+      "actual": "/zh/?locale=zh",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "和 AI 一起，\n生活与创造\n。",
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/",
+      "note": "检查语言与默认入口"
+    },
+    {
+      "original": "/index.html?lang=en",
+      "actual": "/index.html?lang=en",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "和 AI 一起，\n生活与创造\n。",
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/",
+      "note": "检查语言与默认入口"
+    },
+    {
+      "original": "/index.html?lang=zh",
+      "actual": "/index.html?lang=zh",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "和 AI 一起，\n生活与创造\n。",
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/",
+      "note": "检查语言与默认入口"
+    },
+    {
+      "original": "/home?lang=zh#worlds",
+      "actual": "/zh/home/#worlds",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "Nimi Home",
+      "hasTarget": false,
+      "count": 0,
+      "account": [
+        "/account",
+        "/account"
+      ],
+      "canonical": "http://localhost:4414/zh/home/",
+      "note": "目标章节丢失，需映射"
+    },
+    {
+      "original": "/home.html?lang=en#local-agent",
+      "actual": "/home.html?lang=en#local-agent",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "note": "兼容 .html 地址与语言"
+    },
+    {
+      "original": "/apps?lang=zh#apps-catalog",
+      "actual": "/zh/apps/#apps-catalog",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "应用目录",
+      "hasTarget": false,
+      "count": 32,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/apps/",
+      "note": "目标章节丢失，需映射"
+    },
+    {
+      "original": "/apps.html?lang=zh",
+      "actual": "/apps.html?lang=zh",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "兼容 .html 地址与语言"
+    },
+    {
+      "original": "/apps?lang=zh&carrier=hosted-web&os=macos&sort=updated",
+      "actual": "/zh/apps/?carrier=hosted-web&os=macos&sort=updated",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "应用目录",
+      "count": 32,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/apps/",
+      "note": "筛选语义丢失",
+      "priorCount": 22
+    },
+    {
+      "original": "/apps?lang=zh&origin=open-source-adapted",
+      "actual": "/zh/apps/",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "应用目录",
+      "count": 32,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/apps/",
+      "note": "筛选语义丢失",
+      "priorCount": 24
+    },
+    {
+      "original": "/apps?lang=en&tag=notes",
+      "actual": "/en/apps/?tag=notes",
+      "code": 200,
+      "lang": "en",
+      "h1": "App catalog",
+      "count": 32,
+      "account": [],
+      "canonical": "http://localhost:4414/en/apps/",
+      "note": "筛选语义丢失",
+      "priorCount": 6
+    },
+    {
+      "original": "/apps/open-notebook?lang=zh&from=open-notebook",
+      "actual": "/zh/apps/open-notebook/?from=open-notebook",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "Open Notebook",
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/apps/open-notebook/",
+      "note": "缺少按来源返回 Home 的链接"
+    },
+    {
+      "original": "/apps/zhiyu?lang=zh",
+      "actual": "/apps/zhiyu?lang=zh",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "核实历史发行与权利，转说明页或返回 410"
+    },
+    {
+      "original": "/apps/vane?lang=en",
+      "actual": "/apps/vane?lang=en",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "核实历史发行与权利，转说明页或返回 410"
+    },
+    {
+      "original": "/apps/polyagent?lang=zh",
+      "actual": "/apps/polyagent?lang=zh",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "核实历史发行与权利，转说明页或返回 410"
+    },
+    {
+      "original": "/apps/videolingo?lang=zh",
+      "actual": "/apps/videolingo?lang=zh",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "核实历史发行与权利，转说明页或返回 410"
+    },
+    {
+      "original": "/platform?lang=zh#capabilities",
+      "actual": "/zh/platform/#capabilities",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "应用怎样共用\n你的模型？",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/platform/",
+      "note": "目标章节丢失，需映射"
+    },
+    {
+      "original": "/platform?lang=en#integrations",
+      "actual": "/en/platform/#integrations",
+      "code": 200,
+      "lang": "en",
+      "h1": "How apps share\nyour models",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/en/platform/",
+      "note": "目标章节丢失，需映射"
+    },
+    {
+      "original": "/platform.html?lang=zh#domains",
+      "actual": "/platform.html?lang=zh#domains",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "note": "兼容 .html 地址与语言"
+    },
+    {
+      "original": "/developers?lang=zh#start-with-ai",
+      "actual": "/zh/developers/#start-with-ai",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "让你的应用\n接入 Nimi。",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/developers/",
+      "note": "目标章节丢失，需映射"
+    },
+    {
+      "original": "/developers.html?lang=en#architecture",
+      "actual": "/developers.html?lang=en#architecture",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "note": "兼容 .html 地址与语言"
+    },
+    {
+      "original": "/download?lang=zh#download-windows",
+      "actual": "/zh/download/#download-windows",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "下载 Nimi",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/download/",
+      "note": "目标章节丢失，需映射"
+    },
+    {
+      "original": "/download.html?lang=en",
+      "actual": "/download.html?lang=en",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "兼容 .html 地址与语言"
+    },
+    {
+      "original": "/terms.html?lang=en",
+      "actual": "/terms.html?lang=en",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "兼容 .html 地址与语言"
+    },
+    {
+      "original": "/privacy.html?lang=zh",
+      "actual": "/privacy.html?lang=zh",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "兼容 .html 地址与语言"
+    },
+    {
+      "original": "/terms?lang=zh",
+      "actual": "/zh/terms/",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "服务条款",
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/terms/",
+      "note": "保留并回归"
+    },
+    {
+      "original": "/privacy?lang=en",
+      "actual": "/en/privacy/",
+      "code": 200,
+      "lang": "en",
+      "h1": "Privacy Policy",
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/en/privacy/",
+      "note": "保留并回归"
+    },
+    {
+      "original": "/code-signing.html?lang=zh#verification",
+      "actual": "/code-signing.html?lang=zh#verification",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "note": "兼容 .html 地址与语言"
+    },
+    {
+      "original": "/code-signing?lang=zh#verification",
+      "actual": "/zh/code-signing/#verification",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "代码签名政策",
+      "hasTarget": true,
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/code-signing/",
+      "note": "保留并回归"
+    },
+    {
+      "original": "/blueyard",
+      "actual": "/blueyard",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "按旧托管约定返回 410"
+    },
+    {
+      "original": "/blueyard.html",
+      "actual": "/blueyard.html",
+      "code": 404,
+      "lang": "zh-CN",
+      "h1": "404",
+      "count": 0,
+      "account": [],
+      "note": "按旧托管约定返回 410"
+    },
+    {
+      "original": "/?lang=zh#hero-demo",
+      "actual": "/zh/#hero-demo",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "和 AI 一起，\n生活与创造\n。",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/",
+      "note": "目标章节丢失，需映射"
+    },
+    {
+      "original": "/?lang=en#ownership-memory",
+      "actual": "/en/#ownership-memory",
+      "code": 200,
+      "lang": "en",
+      "h1": "Live and create\nwith AI\n.",
+      "hasTarget": false,
+      "count": 0,
+      "account": [],
+      "canonical": "http://localhost:4414/en/",
+      "note": "目标章节丢失，需映射"
+    },
+    {
+      "original": "/apps?lang=zh&q=Open+Notebook",
+      "actual": "/zh/apps/?q=Open+Notebook",
+      "code": 200,
+      "lang": "zh-CN",
+      "h1": "应用目录",
+      "count": 1,
+      "account": [],
+      "canonical": "http://localhost:4414/zh/apps/",
+      "note": "保留并回归",
+      "priorCount": 1
+    }
+  ],
+  "trials": [
+    {
+      "id": "nimi.zhiyu",
+      "path": "examples/zhiyu/",
+      "zh": "织羽",
+      "en": "Zhiyu",
+      "sampleVersion": "0.1.0",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "发现角色",
+      "observed": true
+    },
+    {
+      "id": "nimi.utopia",
+      "path": "examples/utopia/",
+      "zh": "NimiUtopia 洞天",
+      "en": "NimiUtopia",
+      "sampleVersion": "0.1.0",
+      "sampleFormats": [
+        "pc"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "全景俯瞰",
+      "observed": true
+    },
+    {
+      "id": "nimi.parentos",
+      "path": "apps/parentos/",
+      "zh": "ParentOS 成长底稿",
+      "en": "ParentOS",
+      "sampleVersion": "0.1.12",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.1.13"
+      ],
+      "web": "0.1.13",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "成长随记",
+      "observed": true
+    },
+    {
+      "id": "nimi.harness",
+      "path": "examples/harness/",
+      "zh": "Nimi Harness",
+      "en": "Nimi Harness",
+      "sampleVersion": "0.3.0",
+      "sampleFormats": [
+        "pc"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "拒绝",
+      "observed": true
+    },
+    {
+      "id": "nimi.stage",
+      "path": "examples/stage/",
+      "zh": "Stage",
+      "en": "Stage",
+      "sampleVersion": "0.1.7",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "制作",
+      "observed": true
+    },
+    {
+      "id": "nimi.storybook",
+      "path": "apps/storybook/",
+      "zh": "Storybook",
+      "en": "Storybook",
+      "sampleVersion": "0.1.11",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.1.13"
+      ],
+      "web": "0.1.13",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "我的足迹",
+      "observed": true
+    },
+    {
+      "id": "nimi.avatar",
+      "path": "examples/avatar/",
+      "zh": "Nimi Avatar",
+      "en": "Nimi Avatar",
+      "sampleVersion": "0.1.0",
+      "sampleFormats": [
+        "pc"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "形象设置",
+      "observed": true
+    },
+    {
+      "id": "nimi.lab",
+      "path": "examples/lab/",
+      "zh": "Nimi Lab",
+      "en": "Nimi Lab",
+      "sampleVersion": "0.1.0",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "图像生成",
+      "observed": true
+    },
+    {
+      "id": "nimi.inscape",
+      "path": "apps/inscape/",
+      "zh": "Inscape 心相",
+      "en": "Inscape",
+      "sampleVersion": "0.1.9",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.1.10"
+      ],
+      "web": "0.1.10",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "关系之间",
+      "observed": true
+    },
+    {
+      "id": "nimi.odd-bureau",
+      "path": "apps/odd-bureau/",
+      "zh": "奇物局",
+      "en": "Odd Bureau",
+      "sampleVersion": "0.1.6",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.1.6"
+      ],
+      "web": "0.1.6",
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "调查杯子",
+      "observed": true
+    },
+    {
+      "id": "nimi.overtone",
+      "path": "apps/overtone/",
+      "zh": "Nimi Overtone",
+      "en": "Nimi Overtone",
+      "sampleVersion": "0.1.10",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.1.11"
+      ],
+      "web": "0.1.11",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "创作设置",
+      "observed": true
+    },
+    {
+      "id": "nimi.polyagent",
+      "path": "examples/polyagent/",
+      "zh": "PolyAgent",
+      "en": "PolyAgent",
+      "sampleVersion": "0.1.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "订单账本",
+      "observed": true
+    },
+    {
+      "id": "nimi.realm-persona-studio",
+      "path": "apps/realm-persona-studio/",
+      "zh": "Realm Persona Studio",
+      "en": "Realm Persona Studio",
+      "sampleVersion": "0.1.8",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.1.9"
+      ],
+      "web": "0.1.9",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "素材库",
+      "observed": true
+    },
+    {
+      "id": "nimi.realm-world-studio",
+      "path": "apps/realm-world-studio/",
+      "zh": "Realm World Studio",
+      "en": "Realm World Studio",
+      "sampleVersion": "0.1.8",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.1.9"
+      ],
+      "web": "0.1.9",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "草稿",
+      "observed": true
+    },
+    {
+      "id": "nimi.shijing",
+      "path": "apps/shijing/",
+      "zh": "时镜 ShiJing",
+      "en": "ShiJing",
+      "sampleVersion": "0.1.12",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.1.13"
+      ],
+      "web": "0.1.13",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "月镜",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.ai-pose-gallery-zh",
+      "path": "apps/io-github-nimiplatform-ai-pose-gallery-zh/",
+      "zh": "AI 角色参考与合成工作台",
+      "en": "Pose & Character Atlas",
+      "sampleVersion": "2.0.0",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "2.0.2"
+      ],
+      "web": "2.0.2",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "服装",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.airi",
+      "path": "examples/airi/",
+      "zh": "AIRI",
+      "en": "AIRI",
+      "sampleVersion": "0.15.6-nimi.1",
+      "sampleFormats": [
+        "pc"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "我能帮忙吗",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.anything-llm",
+      "path": "examples/anything-llm/",
+      "zh": "AnythingLLM",
+      "en": "AnythingLLM",
+      "sampleVersion": "1.20.0",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "设计工作室",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.bolt-diy",
+      "path": "apps/bolt-diy/",
+      "zh": "bolt.diy",
+      "en": "bolt.diy",
+      "sampleVersion": "1.0.4",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "1.0.4"
+      ],
+      "web": "1.0.4",
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "批准示例修改",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.chatbox",
+      "path": "apps/chatbox/",
+      "zh": "Chatbox",
+      "en": "Chatbox",
+      "sampleVersion": "0.0.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.0.1"
+      ],
+      "web": "0.0.1",
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "旅行规划师",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.data-formulator",
+      "path": "apps/data-formulator/",
+      "zh": "Data Formulator",
+      "en": "Data Formulator",
+      "sampleVersion": "0.1.0",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.1.2"
+      ],
+      "web": "0.1.2",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "制作预算",
+      "observed": true
+    },
+    {
+      "id": "ai.nimi.dsh",
+      "path": "examples/dsh/",
+      "zh": "Nimi DSH",
+      "en": "Nimi DSH",
+      "sampleVersion": "0.2.3",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "拒绝",
+      "observed": true
+    },
+    {
+      "id": "org.nimiplatform.deeptutor",
+      "path": "apps/deeptutor/",
+      "zh": "DeepTutor",
+      "en": "DeepTutor",
+      "sampleVersion": "1.6.22",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [],
+      "web": "1.6.24",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "沉浸阅读",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.deer-flow",
+      "path": "apps/deer-flow/",
+      "zh": "DeerFlow",
+      "en": "DeerFlow",
+      "sampleVersion": "2.3.0-dev",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "2.3.0"
+      ],
+      "web": "2.3.0",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "counts.csv",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.dyad",
+      "path": "examples/dyad/",
+      "zh": "Dyad",
+      "en": "Dyad",
+      "sampleVersion": "1.25.0-beta.1.nimi.5",
+      "sampleFormats": [
+        "pc"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "批准方案",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.jev-search",
+      "path": "apps/jev-search/",
+      "zh": "Jev Search",
+      "en": "Jev Search",
+      "sampleVersion": "0.1.3",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.1.3"
+      ],
+      "web": "0.1.3",
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": true,
+      "action": "查看示例搜索结果",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.jev-ultrafast",
+      "path": "apps/jev-ultrafast/",
+      "zh": "Jev Ultrafast",
+      "en": "Jev Ultrafast",
+      "sampleVersion": "0.1.4",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.1.4"
+      ],
+      "web": "0.1.4",
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": true,
+      "action": "探索示例",
+      "observed": true
+    },
+    {
+      "id": "langcore-live2d-studio",
+      "path": "examples/langcore-live2d-studio/",
+      "zh": "语核酱 Studio",
+      "en": "LangCore Live2D Studio",
+      "sampleVersion": "1.0.0",
+      "sampleFormats": [],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "水平镜像",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.mealie",
+      "path": "examples/mealie/",
+      "zh": "Mealie 家庭食谱本",
+      "en": "Mealie",
+      "sampleVersion": "3.31.1-nimi.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "柠檬燕麦饼",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.meetily",
+      "path": "apps/meetily/",
+      "zh": "Meetily 会议笔记",
+      "en": "Meetily",
+      "sampleVersion": "0.5.0",
+      "sampleFormats": [
+        "pc"
+      ],
+      "pc": [
+        "0.5.0"
+      ],
+      "web": null,
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "摘要",
+      "observed": true
+    },
+    {
+      "id": "moneyprinterturbo.studio",
+      "path": "apps/moneyprinterturbo/",
+      "zh": "MoneyPrinterTurbo",
+      "en": "MoneyPrinterTurbo",
+      "sampleVersion": "0.1.2",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.1.4"
+      ],
+      "web": "0.1.3",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "查看创作参数",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.next-ai-draw-io",
+      "path": "apps/next-ai-draw-io/",
+      "zh": "Next AI Draw.io",
+      "en": "Next AI Draw.io",
+      "sampleVersion": "0.4.24",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.4.24"
+      ],
+      "web": "0.4.24",
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": true,
+      "action": "添加示例步骤",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.nextchat",
+      "path": "apps/nextchat/",
+      "zh": "NextChat",
+      "en": "NextChat",
+      "sampleVersion": "2.16.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "2.16.2"
+      ],
+      "web": null,
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "直接开始",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.note-gen",
+      "path": "apps/note-gen/",
+      "zh": "NoteGen",
+      "en": "NoteGen",
+      "sampleVersion": "0.40.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.40.2"
+      ],
+      "web": "0.40.2",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "预览",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.open-design",
+      "path": "examples/open-design/",
+      "zh": "OpenDesign",
+      "en": "OpenDesign",
+      "sampleVersion": "0.27.3-nimi.4",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "幻灯片",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.open-notebook",
+      "path": "apps/open-notebook/",
+      "zh": "Open Notebook",
+      "en": "Open Notebook",
+      "sampleVersion": "1.15.3-nimi.1",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "1.15.3"
+      ],
+      "web": "1.15.3",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "城市花园",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.open-pencil",
+      "path": "examples/open-pencil/",
+      "zh": "OpenPencil",
+      "en": "OpenPencil",
+      "sampleVersion": "0.18.0-beta.1.nimi.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "标题",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.opencut",
+      "path": "apps/opencut/",
+      "zh": "OpenCut",
+      "en": "OpenCut",
+      "sampleVersion": "0.1.0",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.1.0"
+      ],
+      "web": "0.1.0",
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "文本",
+      "observed": true
+    },
+    {
+      "id": "openmontage.studio",
+      "path": "apps/openmontage/",
+      "zh": "OpenMontage",
+      "en": "OpenMontage",
+      "sampleVersion": "0.1.4",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.1.5"
+      ],
+      "web": "0.1.5",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "制作设置",
+      "observed": true
+    },
+    {
+      "id": "ai.nimi.openwhispr",
+      "path": "apps/openwhispr/",
+      "zh": "OpenWhispr",
+      "en": "OpenWhispr",
+      "sampleVersion": "1.12.0",
+      "sampleFormats": [
+        "pc"
+      ],
+      "pc": [
+        "1.12.8"
+      ],
+      "web": null,
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "统计",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.paperless-ai",
+      "path": "apps/paperless-ai/",
+      "zh": "Paperless-AI 文档档案库",
+      "en": "Paperless-AI",
+      "sampleVersion": "4.8.3-nimi.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "4.8.5"
+      ],
+      "web": "4.8.5",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "采用建议的文档信息",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.pdfmathtranslate",
+      "path": "examples/pdfmathtranslate/",
+      "zh": "PDFMathTranslate 论文翻译",
+      "en": "PDFMathTranslate",
+      "sampleVersion": "1.9.12",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "预览示例译文",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.presenton",
+      "path": "apps/presenton/",
+      "zh": "Presenton",
+      "en": "Presenton",
+      "sampleVersion": "0.9.12-beta.2",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.9.12"
+      ],
+      "web": "0.9.12",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "添加示例幻灯片",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.prompt-optimizer",
+      "path": "apps/prompt-optimizer/",
+      "zh": "Prompt Optimizer 提示词优化器",
+      "en": "Prompt Optimizer",
+      "sampleVersion": "2.18.0",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "2.18.2"
+      ],
+      "web": "2.18.2",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": false,
+      "action": "优化",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.reactive-resume",
+      "path": "examples/reactive-resume/",
+      "zh": "Reactive Resume",
+      "en": "Reactive Resume",
+      "sampleVersion": "6.1.2",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "设计",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.readest",
+      "path": "examples/readest/",
+      "zh": "Readest 阅读器",
+      "en": "Readest",
+      "sampleVersion": "0.12.26",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "高亮末段",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.resume-matcher",
+      "path": "examples/resume-matcher/",
+      "zh": "Resume Matcher 简历匹配",
+      "en": "Resume Matcher",
+      "sampleVersion": "1.4.0",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "投递看板",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.screenshot-to-code",
+      "path": "apps/screenshot-to-code/",
+      "zh": "Screenshot to Code 截图转代码",
+      "en": "Screenshot to Code",
+      "sampleVersion": "0.1.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "0.1.1"
+      ],
+      "web": "0.1.1",
+      "release": true,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "手机",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.shinsekai",
+      "path": "examples/shinsekai/",
+      "zh": "Shinsekai",
+      "en": "Shinsekai",
+      "sampleVersion": "2.7.0",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "花园里的约定",
+      "observed": true
+    },
+    {
+      "id": "org.nimiplatform.sillytavern",
+      "path": "apps/sillytavern/",
+      "zh": "SillyTavern",
+      "en": "SillyTavern",
+      "sampleVersion": "1.19.9-nimi.2",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "1.19.9"
+      ],
+      "web": "1.19.9",
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "世界信息",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.toonflow-app",
+      "path": "apps/toonflow-app/",
+      "zh": "Toonflow",
+      "en": "Toonflow",
+      "sampleVersion": "2.0.2",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [
+        "2.0.5"
+      ],
+      "web": null,
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "添加文本节点",
+      "observed": true
+    },
+    {
+      "id": "nimiplatform.vane",
+      "path": "examples/vane/",
+      "zh": "Vane",
+      "en": "Vane",
+      "sampleVersion": "0.1.11",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "资料库",
+      "observed": true
+    },
+    {
+      "id": "ai.nimi.videolingo",
+      "path": "examples/videolingo/",
+      "zh": "VideoLingo",
+      "en": "VideoLingo",
+      "sampleVersion": "0.2.0",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "批量处理",
+      "observed": true
+    },
+    {
+      "id": "nimiplatform.voicestudio",
+      "path": "apps/voicestudio/",
+      "zh": "VoiceStudio",
+      "en": "VoiceStudio",
+      "sampleVersion": "0.5.9",
+      "sampleFormats": [
+        "pc",
+        "web",
+        "mobile"
+      ],
+      "pc": [
+        "0.5.11"
+      ],
+      "web": null,
+      "release": true,
+      "versionOutside": true,
+      "otherFormats": true,
+      "action": "深夜电台",
+      "observed": true
+    },
+    {
+      "id": "io.github.nimiplatform.weknora",
+      "path": "examples/weknora/",
+      "zh": "WeKnora",
+      "en": "WeKnora",
+      "sampleVersion": "0.9.1",
+      "sampleFormats": [
+        "pc",
+        "web"
+      ],
+      "pc": [],
+      "web": null,
+      "release": false,
+      "versionOutside": false,
+      "otherFormats": false,
+      "action": "访客指南.pdf",
+      "observed": true
+    }
+  ],
+  "relations": [
+    {
+      "id": "text.generate",
+      "local": 3,
+      "remote": 29,
+      "references": [
+        {
+          "name": "织羽",
+          "slug": "zhiyu",
+          "status": "sample-only"
+        },
+        {
+          "name": "Vane",
+          "slug": "vane",
+          "status": "sample-only"
+        },
+        {
+          "name": "Open Notebook",
+          "slug": "open-notebook",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "text.embed",
+      "local": 3,
+      "remote": 15,
+      "references": [
+        {
+          "name": "Vane",
+          "slug": "vane",
+          "status": "sample-only"
+        },
+        {
+          "name": "Open Notebook",
+          "slug": "open-notebook",
+          "status": "declared"
+        },
+        {
+          "name": "织羽",
+          "slug": "zhiyu",
+          "status": "sample-only"
+        }
+      ]
+    },
+    {
+      "id": "text.decide",
+      "local": 3,
+      "remote": 2,
+      "references": [
+        {
+          "name": "PolyAgent",
+          "slug": "polyagent",
+          "status": "sample-only"
+        }
+      ]
+    },
+    {
+      "id": "text.annotate",
+      "local": 11,
+      "remote": 0,
+      "references": [
+        {
+          "name": "VideoLingo",
+          "slug": "videolingo",
+          "status": "sample-only"
+        }
+      ]
+    },
+    {
+      "id": "image.generate",
+      "local": 9,
+      "remote": 20,
+      "references": [
+        {
+          "name": "Persona Studio",
+          "slug": "realm-persona-studio",
+          "status": "declared"
+        },
+        {
+          "name": "OpenMontage",
+          "slug": "openmontage",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "image.upscale",
+      "local": 4,
+      "remote": 0,
+      "references": [
+        {
+          "name": "Persona Studio",
+          "slug": "realm-persona-studio",
+          "status": "not-listed"
+        },
+        {
+          "name": "OpenMontage",
+          "slug": "openmontage",
+          "status": "not-listed"
+        }
+      ]
+    },
+    {
+      "id": "image.face_swap",
+      "local": 2,
+      "remote": 0,
+      "references": [
+        {
+          "name": "Persona Studio",
+          "slug": "realm-persona-studio",
+          "status": "not-listed"
+        }
+      ]
+    },
+    {
+      "id": "vision.locate",
+      "local": 3,
+      "remote": 0,
+      "references": [
+        {
+          "name": "奇物局",
+          "slug": "odd-bureau",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "video.generate",
+      "local": 3,
+      "remote": 18,
+      "references": [
+        {
+          "name": "OpenMontage",
+          "slug": "openmontage",
+          "status": "declared"
+        },
+        {
+          "name": "MoneyPrinter",
+          "slug": "moneyprinterturbo",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "video.upscale",
+      "local": 4,
+      "remote": 1,
+      "references": [
+        {
+          "name": "OpenMontage",
+          "slug": "openmontage",
+          "status": "not-listed"
+        },
+        {
+          "name": "MoneyPrinter",
+          "slug": "moneyprinterturbo",
+          "status": "not-listed"
+        }
+      ]
+    },
+    {
+      "id": "video.face_swap",
+      "local": 2,
+      "remote": 0,
+      "references": [
+        {
+          "name": "OpenMontage",
+          "slug": "openmontage",
+          "status": "not-listed"
+        }
+      ]
+    },
+    {
+      "id": "audio.synthesize",
+      "local": 30,
+      "remote": 23,
+      "references": [
+        {
+          "name": "织羽",
+          "slug": "zhiyu",
+          "status": "sample-only"
+        },
+        {
+          "name": "VoiceStudio",
+          "slug": "voicestudio",
+          "status": "declared"
+        },
+        {
+          "name": "VideoLingo",
+          "slug": "videolingo",
+          "status": "sample-only"
+        }
+      ]
+    },
+    {
+      "id": "audio.transcribe",
+      "local": 13,
+      "remote": 15,
+      "references": [
+        {
+          "name": "OpenWhispr",
+          "slug": "openwhispr",
+          "status": "declared"
+        },
+        {
+          "name": "VideoLingo",
+          "slug": "videolingo",
+          "status": "sample-only"
+        },
+        {
+          "name": "ParentOS",
+          "slug": "parentos",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "voice.create",
+      "local": 25,
+      "remote": 8,
+      "references": [
+        {
+          "name": "VoiceStudio",
+          "slug": "voicestudio",
+          "status": "declared"
+        },
+        {
+          "name": "织羽",
+          "slug": "zhiyu",
+          "status": "sample-only"
+        },
+        {
+          "name": "VideoLingo",
+          "slug": "videolingo",
+          "status": "sample-only"
+        }
+      ]
+    },
+    {
+      "id": "audio.speaker.embed",
+      "local": 1,
+      "remote": 0,
+      "references": [
+        {
+          "name": "ParentOS",
+          "slug": "parentos",
+          "status": "not-listed"
+        },
+        {
+          "name": "OpenWhispr",
+          "slug": "openwhispr",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "audio.separate",
+      "local": 4,
+      "remote": 0,
+      "references": [
+        {
+          "name": "VideoLingo",
+          "slug": "videolingo",
+          "status": "sample-only"
+        },
+        {
+          "name": "Overtone",
+          "slug": "overtone",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "audio.voice.convert",
+      "local": 2,
+      "remote": 0,
+      "references": [
+        {
+          "name": "Overtone",
+          "slug": "overtone",
+          "status": "declared"
+        },
+        {
+          "name": "VoiceStudio",
+          "slug": "voicestudio",
+          "status": "not-listed"
+        }
+      ]
+    },
+    {
+      "id": "music.generate",
+      "local": 2,
+      "remote": 9,
+      "references": [
+        {
+          "name": "Overtone",
+          "slug": "overtone",
+          "status": "declared"
+        },
+        {
+          "name": "OpenMontage",
+          "slug": "openmontage",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "music.transcribe",
+      "local": 2,
+      "remote": 0,
+      "references": [
+        {
+          "name": "Overtone",
+          "slug": "overtone",
+          "status": "declared"
+        }
+      ]
+    },
+    {
+      "id": "realtime.interact",
+      "local": 0,
+      "remote": 7,
+      "references": [
+        {
+          "name": "织羽",
+          "slug": "zhiyu",
+          "status": "sample-only"
+        }
+      ]
+    }
+  ],
+  "framing": [
+    {
+      "name": "chromium",
+      "version": "143.0.7499.4",
+      "mode": "current",
+      "headers": 0,
+      "ready": true,
+      "shell": 1,
+      "warming": 0,
+      "errors": []
+    },
+    {
+      "name": "chromium",
+      "version": "143.0.7499.4",
+      "mode": "all-deny",
+      "headers": 1,
+      "ready": false,
+      "shell": 1,
+      "warming": 1,
+      "errors": [
+        "Framing 'http://localhost:4414/' violates the following Content Security Policy directive: \"frame-ancestors 'none'\". The request has been blocked.\n"
+      ]
+    },
+    {
+      "name": "chromium",
+      "version": "143.0.7499.4",
+      "mode": "window-same-origin",
+      "headers": 1,
+      "ready": true,
+      "shell": 1,
+      "warming": 0,
+      "errors": []
+    },
+    {
+      "name": "webkit",
+      "version": "26.0",
+      "mode": "current",
+      "headers": 0,
+      "ready": true,
+      "shell": 1,
+      "warming": 0,
+      "errors": []
+    },
+    {
+      "name": "webkit",
+      "version": "26.0",
+      "mode": "all-deny",
+      "headers": 1,
+      "ready": false,
+      "shell": 1,
+      "warming": 1,
+      "errors": [
+        "Refused to load http://localhost:4414/window.html?lang=zh&view=home because it does not appear in the frame-ancestors directive of the Content Security Policy."
+      ]
+    },
+    {
+      "name": "webkit",
+      "version": "26.0",
+      "mode": "window-same-origin",
+      "headers": 1,
+      "ready": true,
+      "shell": 1,
+      "warming": 0,
+      "errors": []
+    },
+    {
+      "name": "firefox",
+      "version": "159.0",
+      "mode": "current",
+      "headers": 0,
+      "ready": true,
+      "shell": 1,
+      "warming": 0,
+      "errors": []
+    },
+    {
+      "name": "firefox",
+      "version": "159.0",
+      "mode": "all-deny",
+      "headers": 1,
+      "ready": false,
+      "shell": 1,
+      "warming": 1,
+      "errors": [
+        "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked the loading of a resource (frame-ancestors) at http://localhost:4414/zh/?try=home because it violates the following directive: “frame-anc"
+      ]
+    },
+    {
+      "name": "firefox",
+      "version": "159.0",
+      "mode": "window-same-origin",
+      "headers": 1,
+      "ready": true,
+      "shell": 1,
+      "warming": 0,
+      "errors": [
+        "[JavaScript Warning: \"Content-Security-Policy: Ignoring ‘x-frame-options’ because of ‘frame-ancestors’ directive.\"]"
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "lang": "en",
+      "id": "terms",
+      "characters": 2268,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "terms",
+      "characters": 792,
+      "match": true
+    },
+    {
+      "lang": "en",
+      "id": "privacy",
+      "characters": 3068,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "privacy",
+      "characters": 1027,
+      "match": true
+    },
+    {
+      "lang": "en",
+      "id": "code-signing",
+      "characters": 11152,
+      "match": true
+    },
+    {
+      "lang": "en",
+      "id": "philosophy",
+      "bytes": 48603,
+      "match": true
+    },
+    {
+      "lang": "en",
+      "id": "vision",
+      "bytes": 17289,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "code-signing",
+      "characters": 5313,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "philosophy",
+      "bytes": 45473,
+      "match": true
+    },
+    {
+      "lang": "zh",
+      "id": "vision",
+      "bytes": 16336,
+      "match": true
+    }
+  ],
+  "links": {
+    "https://docs.nimi.ai/zh/agent": "404",
+    "https://docs.nimi.ai/zh/start/develop-with-ai": "404",
+    "https://docs.nimi.ai/zh/start/create-an-app": "200",
+    "https://docs.nimi.ai/zh/start/connect-web-app": "200",
+    "https://docs.nimi.ai/agent": "404",
+    "https://docs.nimi.ai/start/develop-with-ai": "404",
+    "https://docs.nimi.ai/start/create-an-app": "200",
+    "https://docs.nimi.ai/start/connect-web-app": "200"
+  },
+  "mobile": [
+    {
+      "n": "home",
+      "port": 4414,
+      "sectionHeight": 4571,
+      "documentOverflow": 0
+    },
+    {
+      "n": "home",
+      "port": 3000,
+      "sectionHeight": 7494,
+      "documentOverflow": 0
+    },
+    {
+      "n": "partners",
+      "port": 4414,
+      "sectionHeight": 893,
+      "documentOverflow": 0
+    },
+    {
+      "n": "worlds",
+      "port": 4414,
+      "sectionHeight": 739,
+      "documentOverflow": 0
+    },
+    {
+      "n": "partners",
+      "port": 3000,
+      "sectionHeight": 1410,
+      "documentOverflow": 0
+    },
+    {
+      "n": "catalog",
+      "port": 4414,
+      "sectionHeight": 5743,
+      "documentOverflow": 0
+    },
+    {
+      "n": "access",
+      "port": 4414,
+      "sectionHeight": 798,
+      "documentOverflow": 0
+    },
+    {
+      "n": "worlds",
+      "port": 3000,
+      "sectionHeight": 1001,
+      "documentOverflow": 0
+    },
+    {
+      "n": "memory",
+      "port": 4414,
+      "sectionHeight": 767,
+      "documentOverflow": 0
+    },
+    {
+      "n": "lab",
+      "port": 4414,
+      "sectionHeight": 1197,
+      "documentOverflow": 0
+    },
+    {
+      "n": "demo",
+      "port": 4414,
+      "sectionHeight": 1218,
+      "documentOverflow": 0
+    },
+    {
+      "n": "download",
+      "port": 4414,
+      "sectionHeight": 2656,
+      "documentOverflow": 0
+    },
+    {
+      "n": "catalog",
+      "port": 3000,
+      "sectionHeight": 11004,
+      "documentOverflow": 0
+    },
+    {
+      "n": "access",
+      "port": 3000,
+      "sectionHeight": 1382,
+      "documentOverflow": 0
+    },
+    {
+      "n": "memory",
+      "port": 3000,
+      "sectionHeight": 2172,
+      "documentOverflow": 0
+    },
+    {
+      "n": "lab",
+      "port": 3000,
+      "sectionHeight": 1747,
+      "documentOverflow": 0
+    },
+    {
+      "n": "demo",
+      "port": 3000,
+      "sectionHeight": 1542,
+      "documentOverflow": 0
+    },
+    {
+      "n": "download",
+      "port": 3000,
+      "sectionHeight": 1989,
+      "documentOverflow": 0
+    }
+  ],
+  "routes": [
+    {
+      "route": "",
+      "lang": "zh",
+      "old": "让 AI 真正属于你",
+      "current": "和 AI 一起，\n生活与创造\n。"
+    },
+    {
+      "route": "platform",
+      "lang": "zh",
+      "old": "让独立应用共享模型、按授权协作",
+      "current": "应用怎样共用\n你的模型？"
+    },
+    {
+      "route": "home",
+      "lang": "zh",
+      "old": "在电脑上认识一位 AI 伙伴",
+      "current": "Nimi Home"
+    },
+    {
+      "route": "developers",
+      "lang": "zh",
+      "old": "假如每个用户，\n都已经拥有自己的后端？",
+      "current": "让你的应用\n接入 Nimi。"
+    },
+    {
+      "route": "download",
+      "lang": "zh",
+      "old": "下载 Nimi",
+      "current": "下载 Nimi"
+    },
+    {
+      "route": "code-signing",
+      "lang": "zh",
+      "old": "代码签名政策",
+      "current": "代码签名政策"
+    },
+    {
+      "route": "terms",
+      "lang": "zh",
+      "old": "服务条款",
+      "current": "服务条款"
+    },
+    {
+      "route": "privacy",
+      "lang": "zh",
+      "old": "隐私政策",
+      "current": "隐私政策"
+    },
+    {
+      "route": "apps/bolt-diy",
+      "lang": "zh",
+      "old": "bolt.diy",
+      "current": "bolt.diy",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps",
+      "lang": "zh",
+      "old": "探索应用",
+      "current": "应用目录"
+    },
+    {
+      "route": "apps/data-formulator",
+      "lang": "zh",
+      "old": "Data Formulator",
+      "current": "Data Formulator",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/chatbox",
+      "lang": "zh",
+      "old": "Chatbox",
+      "current": "Chatbox",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/deeptutor",
+      "lang": "zh",
+      "old": "DeepTutor",
+      "current": "DeepTutor",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/io-github-nimiplatform-ai-pose-gallery-zh",
+      "lang": "zh",
+      "old": "AI 角色参考与合成工作台",
+      "current": "AI 角色参考与合成工作台",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/deer-flow",
+      "lang": "zh",
+      "old": "DeerFlow",
+      "current": "DeerFlow",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/inscape",
+      "lang": "zh",
+      "old": "心相",
+      "current": "心相",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/jev-search",
+      "lang": "zh",
+      "old": "Jev Search",
+      "current": "Jev Search",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/jev-ultrafast",
+      "lang": "zh",
+      "old": "Jev Ultrafast",
+      "current": "Jev Ultrafast",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/meetily",
+      "lang": "zh",
+      "old": "Meetily 会议笔记",
+      "current": "Meetily 会议笔记",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/moneyprinterturbo",
+      "lang": "zh",
+      "old": "MoneyPrinterTurbo",
+      "current": "MoneyPrinterTurbo",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/note-gen",
+      "lang": "zh",
+      "old": "NoteGen",
+      "current": "NoteGen",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/nextchat",
+      "lang": "zh",
+      "old": "NextChat",
+      "current": "NextChat",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/odd-bureau",
+      "lang": "zh",
+      "old": "奇物局",
+      "current": "奇物局",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/next-ai-draw-io",
+      "lang": "zh",
+      "old": "Next AI Draw.io",
+      "current": "Next AI Draw.io",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/openwhispr",
+      "lang": "zh",
+      "old": "OpenWhispr",
+      "current": "OpenWhispr",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/openmontage",
+      "lang": "zh",
+      "old": "OpenMontage",
+      "current": "OpenMontage",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/opencut",
+      "lang": "zh",
+      "old": "OpenCut",
+      "current": "OpenCut",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/open-notebook",
+      "lang": "zh",
+      "old": "Open Notebook",
+      "current": "Open Notebook",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/paperless-ai",
+      "lang": "zh",
+      "old": "Paperless-AI 文档档案库",
+      "current": "Paperless-AI 文档档案库",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/parentos",
+      "lang": "zh",
+      "old": "ParentOS 成长底稿",
+      "current": "ParentOS 成长底稿",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/overtone",
+      "lang": "zh",
+      "old": "Nimi Overtone",
+      "current": "Nimi Overtone",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/presenton",
+      "lang": "zh",
+      "old": "Presenton",
+      "current": "Presenton",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/realm-world-studio",
+      "lang": "zh",
+      "old": "Realm World Studio",
+      "current": "Realm World Studio",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/realm-persona-studio",
+      "lang": "zh",
+      "old": "角色工坊",
+      "current": "角色工坊",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/prompt-optimizer",
+      "lang": "zh",
+      "old": "Prompt Optimizer 提示词优化器",
+      "current": "Prompt Optimizer 提示词优化器",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/screenshot-to-code",
+      "lang": "zh",
+      "old": "Screenshot to Code 截图转代码",
+      "current": "Screenshot to Code 截图转代码",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/shijing",
+      "lang": "zh",
+      "old": "时镜",
+      "current": "时镜",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/toonflow-app",
+      "lang": "zh",
+      "old": "Toonflow",
+      "current": "Toonflow",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/storybook",
+      "lang": "zh",
+      "old": "Storybook",
+      "current": "Storybook",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/sillytavern",
+      "lang": "zh",
+      "old": "SillyTavern",
+      "current": "SillyTavern",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "",
+      "lang": "en",
+      "old": "Make AI truly yours",
+      "current": "Live and create\nwith AI\n."
+    },
+    {
+      "route": "platform",
+      "lang": "en",
+      "old": "Independent apps that share models and work together",
+      "current": "How apps share\nyour models"
+    },
+    {
+      "route": "home",
+      "lang": "en",
+      "old": "Meet an AI companion on your computer",
+      "current": "Nimi Home"
+    },
+    {
+      "route": "download",
+      "lang": "en",
+      "old": "Download Nimi",
+      "current": "Download Nimi"
+    },
+    {
+      "route": "developers",
+      "lang": "en",
+      "old": "What if every user\nalready had a backend?",
+      "current": "Bring your app\nto Nimi."
+    },
+    {
+      "route": "terms",
+      "lang": "en",
+      "old": "Terms of Service",
+      "current": "Terms of Service"
+    },
+    {
+      "route": "privacy",
+      "lang": "en",
+      "old": "Privacy Policy",
+      "current": "Privacy Policy"
+    },
+    {
+      "route": "code-signing",
+      "lang": "en",
+      "old": "Code signing policy",
+      "current": "Code signing policy"
+    },
+    {
+      "route": "apps/chatbox",
+      "lang": "en",
+      "old": "Chatbox",
+      "current": "Chatbox",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/bolt-diy",
+      "lang": "en",
+      "old": "bolt.diy",
+      "current": "bolt.diy",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps",
+      "lang": "en",
+      "old": "Explore apps",
+      "current": "App catalog"
+    },
+    {
+      "route": "apps/voicestudio",
+      "lang": "zh",
+      "old": "VoiceStudio",
+      "current": "VoiceStudio",
+      "titleMatch": true,
+      "metadataDiff": [],
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/data-formulator",
+      "lang": "en",
+      "old": "Data Formulator",
+      "current": "Data Formulator",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/deeptutor",
+      "lang": "en",
+      "old": "DeepTutor",
+      "current": "DeepTutor",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/inscape",
+      "lang": "en",
+      "old": "Inscape",
+      "current": "Inscape",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/deer-flow",
+      "lang": "en",
+      "old": "DeerFlow",
+      "current": "DeerFlow",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/meetily",
+      "lang": "en",
+      "old": "Meetily",
+      "current": "Meetily",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/jev-ultrafast",
+      "lang": "en",
+      "old": "Jev Ultrafast",
+      "current": "Jev Ultrafast",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/io-github-nimiplatform-ai-pose-gallery-zh",
+      "lang": "en",
+      "old": "Pose & Character Atlas",
+      "current": "Pose & Character Atlas",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/jev-search",
+      "lang": "en",
+      "old": "Jev Search",
+      "current": "Jev Search",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/nextchat",
+      "lang": "en",
+      "old": "NextChat",
+      "current": "NextChat",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/next-ai-draw-io",
+      "lang": "en",
+      "old": "Next AI Draw.io",
+      "current": "Next AI Draw.io",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/note-gen",
+      "lang": "en",
+      "old": "NoteGen",
+      "current": "NoteGen",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/moneyprinterturbo",
+      "lang": "en",
+      "old": "MoneyPrinterTurbo",
+      "current": "MoneyPrinterTurbo",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/open-notebook",
+      "lang": "en",
+      "old": "Open Notebook",
+      "current": "Open Notebook",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/opencut",
+      "lang": "en",
+      "old": "OpenCut",
+      "current": "OpenCut",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/openmontage",
+      "lang": "en",
+      "old": "OpenMontage",
+      "current": "OpenMontage",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/odd-bureau",
+      "lang": "en",
+      "old": "Odd Bureau",
+      "current": "Odd Bureau",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/overtone",
+      "lang": "en",
+      "old": "Nimi Overtone",
+      "current": "Nimi Overtone",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/paperless-ai",
+      "lang": "en",
+      "old": "Paperless-AI",
+      "current": "Paperless-AI",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/openwhispr",
+      "lang": "en",
+      "old": "OpenWhispr",
+      "current": "OpenWhispr",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/parentos",
+      "lang": "en",
+      "old": "ParentOS",
+      "current": "ParentOS",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/realm-world-studio",
+      "lang": "en",
+      "old": "Realm World Studio",
+      "current": "Realm World Studio",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/realm-persona-studio",
+      "lang": "en",
+      "old": "Realm Persona Studio",
+      "current": "Realm Persona Studio",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/presenton",
+      "lang": "en",
+      "old": "Presenton",
+      "current": "Presenton",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/prompt-optimizer",
+      "lang": "en",
+      "old": "Prompt Optimizer",
+      "current": "Prompt Optimizer",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/shijing",
+      "lang": "en",
+      "old": "ShiJing",
+      "current": "ShiJing",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/screenshot-to-code",
+      "lang": "en",
+      "old": "Screenshot to Code",
+      "current": "Screenshot to Code",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/storybook",
+      "lang": "en",
+      "old": "Storybook",
+      "current": "Storybook",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/sillytavern",
+      "lang": "en",
+      "old": "SillyTavern",
+      "current": "SillyTavern",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/toonflow-app",
+      "lang": "en",
+      "old": "Toonflow",
+      "current": "Toonflow",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    },
+    {
+      "route": "apps/voicestudio",
+      "lang": "en",
+      "old": "VoiceStudio",
+      "current": "VoiceStudio",
+      "titleMatch": true,
+      "publicLinkCheck": true
+    }
+  ],
+  "control": [
+    [
+      "open-notebook",
+      "open-notebook",
+      "/account/apps/open-notebook?lang=zh",
+      null
+    ],
+    [
+      "open-notebook",
+      "wrong",
+      null,
+      null
+    ],
+    [
+      "voicestudio",
+      "voicestudio",
+      null,
+      null
+    ]
+  ]
+}

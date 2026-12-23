@@ -1,0 +1,272 @@
+import { participate } from './participation.mjs'
+import { chromium, webkit, firefox } from 'playwright'
+import fs from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const base = process.env.BASE_URL || 'http://localhost:4414'
+const appCount = JSON.parse(await fs.readFile('content/revision.json', 'utf8')).slugs.length
+const publicEditions = JSON.parse(await fs.readFile('content/editions.json', 'utf8'))
+const accessibleWeb = Object.values(publicEditions).filter((e) => e.verified).length
+const engines = { chromium, webkit, firefox }
+await Promise.all(
+  ['output/participate', 'output/playwright'].map((dir) => fs.mkdir(dir, { recursive: true })),
+)
+const fail = []
+const records = []
+for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
+  const b = await engines[name].launch({
+    timeout: 16000,
+    ...(process.env.EXE ? { executablePath: process.env.EXE } : {}),
+  })
+  try {
+    for (const mobile of name === 'firefox' ? [false] : [false, true]) {
+      const p = await b.newPage({
+        viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+        ...(mobile ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}),
+        reducedMotion: 'reduce',
+        acceptDownloads: true,
+      })
+      p.setDefaultTimeout(7000)
+      const events = []
+      p.on('pageerror', (e) => events.push([p.url(), e.message]))
+      p.on('response', (r) => {
+        if (r.status() >= 400) events.push([p.url(), r.url(), r.status()])
+      })
+      p.on('request', (r) => {
+        if (!r.url().startsWith(base) && !r.url().startsWith('blob:')) events.push(['remote', r.url()])
+      })
+      await p.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', {
+          value: {
+            writeText: async (x) => {
+              window.testCopy = x
+            },
+          },
+        })
+      })
+      const click = (sel) => p.locator(sel).first()[mobile ? 'tap' : 'click']()
+      const go = async (path = '') => {
+        await p.goto(base + '/' + path)
+        await p.evaluate(() => document.fonts.ready)
+      }
+      const text = (sel) => p.locator(sel).first().innerText()
+      const awaitURL = (pattern) => p.waitForURL(pattern)
+      const check = async (sel, expected) => assert.match(await text(sel), expected)
+      const wait = (sel) => p.locator(sel).first().waitFor()
+      const test = async (label, fn) => {
+        try {
+          await fn()
+          records.push([name, b.version(), mobile, label])
+        } catch (e) {
+          console.error(name, mobile, label, p.url(), e.message.slice(0, 560))
+          await p
+            .screenshot({ path: 'output/playwright/error-' + name + '-' + label + '.jpg' })
+            .catch(() => {})
+          fail.push([name, mobile, label, p.url(), e.message])
+        }
+      }
+      await test('navigation', async () => {
+        await go()
+        await click('.face')
+        await check('.tip', /欢迎/)
+        await click('.dial')
+        await click('.shift')
+        assert.ok(await p.locator('body.night').count())
+        await click('.shift')
+        if (mobile) {
+          await click('.menu')
+          await wait('#menu a')
+          await p.keyboard.press('Escape')
+          assert.ok(!(await p.locator('#menu').isVisible()))
+        }
+        await click('.friend')
+        await awaitURL(/characters\/heguan/)
+        await click('.chat-box .actions button')
+        await click('.chat-box .actions button')
+        await check('.chat-box', /Home/)
+        await click('.change-lang')
+        await awaitURL(/en\/characters\/heguan/)
+      })
+      await test('find', async () => {
+        await go('en/')
+        if (mobile) await click('[data-finder]')
+        else await p.keyboard.press('/')
+        await wait('.finder input')
+        await p.fill('.finder input', '闻溪')
+        await p.keyboard.press('Enter')
+        await awaitURL(/characters\/wen-xi/)
+        await check('h1', /Wen Xi/)
+        await p.locator('audio').evaluate((el) => (el.muted = true))
+        await click('.voice')
+        await p.waitForFunction(() => document.querySelector('audio').currentTime > 0)
+        await click('.voice')
+        await p.waitForFunction(() => document.querySelector('audio').paused)
+        await click('.copy')
+        assert.match(await p.evaluate(() => window.testCopy), /characters\/wen-xi/)
+        await click('.locality')
+        await awaitURL(/worlds\/whalebone-post/)
+        await click('.duo article:nth-child(2) .portrait-link')
+        await awaitURL(/characters\/nora/)
+        await check('h1', /Nora/)
+        await p.goBack()
+        await awaitURL(/worlds\/whalebone-post/)
+        await click('.change-lang')
+        await awaitURL(/zh\/worlds\/whalebone-post/)
+        await check('h1', /鲸骨邮局/)
+      })
+      await test('catalog', async () => {
+        await go('zh/apps/')
+        assert.equal(await p.locator('.app-card:visible').count(), appCount)
+        await click('.more-filters')
+        await p.selectOption('[name=setup]', 'optional')
+        assert.equal(await p.locator('.app-card:visible').count(), 2)
+        await p.selectOption('[name=setup]', '')
+        await p.selectOption('[name=platform]', 'web')
+        assert.equal(await p.locator('.app-card:visible').count(), accessibleWeb)
+        for (const [slug, entry] of Object.entries(publicEditions))
+          assert.equal(await p.locator('#app-' + slug).isVisible(), entry.verified, slug)
+        await p.fill('[name=q]', 'abcxyz123')
+        await wait('.empty')
+        await click('[data-reset]')
+        await p.waitForFunction(
+          (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
+          appCount,
+        )
+        await click('[data-add="note-gen"]')
+        await click('[data-add="open-notebook"]')
+        await click('.tray a')
+        await awaitURL(/compare\/\?ids=/)
+        await wait('.comparison article:visible')
+        assert.equal(await p.locator('.comparison article:visible').count(), 2)
+        await p.selectOption('[name=add]', 'deeptutor')
+        await click('.change-lang')
+        await awaitURL(/en\/compare\/\?ids=/)
+        await wait('.comparison article:visible')
+        assert.equal(await p.locator('.comparison article:visible').count(), 3)
+        await click('.model-check summary')
+        await click('.slot-options [value="text.generate"]')
+        await check('.matches', /Selected capabilities cover required slots/)
+        await click('[data-compare=deeptutor] button')
+        assert.equal(await p.locator('.comparison article:visible').count(), 2)
+        await click('[data-compare=open-notebook] .line')
+        await awaitURL(/apps\/open-notebook/)
+        await click('[data-dir="1"]')
+        await click('figure:visible [data-zoom]')
+        await click('.magnify button')
+        await p.keyboard.press('Escape')
+        await click('.change-lang')
+        await awaitURL(/zh\/apps\/open-notebook\/\?frame=2/)
+        await wait('[data-frame="1"][aria-pressed=true]')
+        await click('.product-intro a[href="#install"]')
+        await click('.install a[href*="/download/"]')
+        await awaitURL(/download\/\?app=open-notebook/)
+        await check('#return-app', /Open Notebook/)
+      })
+      await test('read', async () => {
+        await go('zh/philosophy/#p5')
+        await wait('#p5')
+        await click('[data-size]')
+        await p.locator('#p5').scrollIntoViewIfNeeded()
+        await click('#p5 a')
+        assert.match(await p.evaluate(() => window.testCopy), /#p5/)
+        await p.waitForTimeout(200)
+        await click('.change-lang')
+        await awaitURL(/en\/philosophy\/#p5/)
+        await check('#p5', /Neutrality in coordinating shared infrastructure/)
+        await go('zh/vision/')
+        if (mobile) await click('.mobile-toc summary')
+        await click((mobile ? '.mobile-toc' : '.margin') + ' [href="#chapter-6"]')
+        await awaitURL(/#chapter-6/)
+        await check('#chapter-6', /六、从今天出发/)
+        assert.ok(await p.locator('#chapter-6').evaluate((h) => h.getBoundingClientRect().top >= 65))
+        await go('en/works/bookshop/')
+        await click('#part-2 summary')
+        await click('.change-lang')
+        await awaitURL(/zh\/works\/bookshop\/#part-2/)
+        await wait('#part-2[open] p')
+      })
+      await test('draft', async () => {
+        await go('zh/create/')
+        await click('[data-tab="world"]')
+        await p.locator('[data-pane="world"] input').fill('湾区邮局')
+        await p.locator('[data-pane="world"] textarea').first().fill('test / <input> 这行不能离开页面。')
+        await click('[data-pane=world] [data-print-text]')
+        assert.match(await p.evaluate(() => window.testCopy), /这行不能/)
+        const filePromise = p.waitForEvent('download', { timeout: 4000 }).catch(() => null)
+        await click('[data-pane=world] [type=submit]')
+        const f = await filePromise
+        assert.ok(f)
+        assert.match(await fs.readFile(await f.path(), 'utf8'), /湾区邮局/)
+        assert.ok(!p.url().includes('test'))
+        await go('en/developers/')
+        await click('[data-tab="task2"]')
+        await click('[data-clipboard="instruction2"]')
+        assert.match(await p.evaluate(() => window.testCopy), /idea/)
+        await click('[data-clipboard="sample"]')
+        assert.match(await p.evaluate(() => window.testCopy), /summarizeNotes/)
+      })
+      await test('conditions', async () => {
+        await go('zh/download/')
+        await p.selectOption('[name=device]', 'phone')
+        await check('.outcome', /手机/)
+        await p.selectOption('[name=device]', 'windows')
+        await p.selectOption('[name=version]', 'no')
+        await check('.outcome', /低于/)
+        await p.selectOption('[name=version]', 'yes')
+        await check('.outcome', /符合/)
+        await click('[name=offline]')
+        await check('.outcome', /首次/)
+        await go('zh/download/?app=voicestudio')
+        await wait('#return-app a')
+        await p.selectOption('[name=device]', 'mac')
+        await p.selectOption('[name=version]', 'yes')
+        await check('.outcome', /没有这个平台/)
+        await go('en/platform/')
+        await click('[data-route=cloud]')
+        await click('[data-grant]')
+        await check('.outcome', /this PDF/)
+        await click('[data-grant]')
+        await check('.outcome', /Revoked.*earlier translation/)
+        await go('zh/home/')
+        await click('[data-forget]')
+        await check('.memory', /已删除/)
+        await click('[data-restore]')
+        await wait('.memory input')
+        await go('zh/capabilities/')
+        await p.fill('[name=q]', 'text.embed')
+        await click('[data-item]:visible a[href*="apps/?cap="]')
+        await awaitURL(/apps\/\?cap=text.embed/)
+        assert.ok((await p.locator('.app-card:visible').count()) > 0)
+      })
+      await test('explore', async () => {
+        await go('en/worlds/')
+        await click('[data-dir="1"]')
+        await click('.feature:visible a')
+        await awaitURL(/worlds\/whalebone-post/)
+        await go('en/characters/?world=whalebone-post')
+        assert.equal(await p.locator('.portrait-card:visible').count(), 2)
+        await click('.change-lang')
+        await awaitURL(/zh\/characters\/\?world=whalebone-post/)
+        assert.equal(await p.locator('.portrait-card:visible').count(), 2)
+        await go('zh/search/?q=Storybook')
+        await wait('.results a')
+        await click('.results a')
+        await awaitURL(/apps\/storybook/)
+      })
+      await participate({ p, go, click, check, test, wait, awaitURL, mobile, name })
+      if (events.length) fail.push([name, mobile, 'events', events])
+      console.log(name, b.version(), mobile, records.length, 'finished', fail.length, 'failed')
+      await p.close()
+    }
+  } finally {
+    await b.close()
+  }
+}
+await fs.writeFile(
+  'output/journeys-' +
+    Object.keys(engines)
+      .filter((k) => (process.env.ENGINES || 'chromium,webkit').includes(k))
+      .join('-') +
+    '.json',
+  JSON.stringify({ records, fail }, null, 2),
+)
+assert.equal(fail.length, 0)

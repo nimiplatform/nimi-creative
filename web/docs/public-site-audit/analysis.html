@@ -1,0 +1,410 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>公开网站迁移审计 · Nimi</title>
+<style>
+:root{--paper:#faf7ef;--ink:#18201c;--edge:#202d2929;--gray:#535e59;--green:#0c594b;--orange:#ac3f20;--mint:#d1eddf;--sun:#ffda72;--width:min(94vw,1480px);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,a,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;text-align:left;cursor:pointer}a{text-underline-offset:4px}a:hover{color:var(--green)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2867ba;outline-offset:3px}a,button{touch-action:manipulation}small{font-size:13px}img{max-width:100%;display:block}header,main,footer{width:var(--width);margin:auto}header,nav,.head,.bar,.links,.numbers,.filters,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,nav,.bar{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--edge)}header b{font-size:24px;font-weight:850;letter-spacing:-1.2px}header span{font-size:13px;letter-spacing:1px;color:var(--gray);margin-left:12px}header a{font-size:14px}header i{display:inline-block;background:#77d6ab;border-radius:50%;width:11px;height:11px;margin-right:9px}
+h1{font-size:clamp(26px,7.2vw,36px);font-weight:800;letter-spacing:-.045em;line-height:1.2}h2{font-size:clamp(24px,2vw,36px);line-height:1.25;letter-spacing:-.04em}h3{font-size:17px}@media(min-width:801px){h1{font-size:clamp(34px,3vw,51px)}}.head{margin:34px 0 26px;justify-content:space-between;align-items:flex-end;gap:22px}p{max-width:52em}p,li,td,th,code{overflow-wrap:anywhere}.head p{margin-top:10px;color:var(--gray)}.numbers{gap:18px}.numbers span{display:grid;gap:4px;padding-left:16px;border-left:1px solid var(--edge);font-size:13px;color:var(--gray)}.numbers b{font-size:26px;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+nav{border-bottom:1px solid var(--edge);margin-bottom:24px;gap:18px;justify-content:start}nav button{padding:8px 4px 12px;font-weight:700;border-bottom:3px solid transparent}nav button[aria-pressed=true]{border-color:#de5025}nav button span{font-weight:500;font-size:13px;margin-left:6px}nav a{font-size:14px;margin-left:auto}
+.layout{display:grid;grid-template-columns:clamp(242px,20vw,316px) minmax(0,1fr);gap:clamp(20px,3.3vw,58px);align-items:start}aside{border-block:1px solid var(--edge)}aside button{width:100%;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--edge);padding:13px 12px;border-radius:0;font-size:15px;font-weight:590}aside button:last-child{border:none}aside button:hover{background:#ece9df}aside button[aria-pressed=true]{background:#1b2924;color:#fff;border-radius:10px}aside small{font-variant-numeric:tabular-nums;opacity:.78}aside span{flex:auto}aside i{width:10px;height:10px;border-radius:50%;flex:none}
+#story{min-width:0}.bar{gap:10px}.bar .over{display:flex;gap:12px;align-items:center;font-size:14px}.tag,.tabs button,.filters button{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:7px 14px;font-size:14px;line-height:1.4;font-weight:650}button.round{min-width:38px;height:38px;text-align:center;border:1px solid var(--edge);border-radius:50%;font-size:19px}button.round:hover{background:var(--sun)}.bar .arrows{display:flex;gap:7px}.bar h2{font-size:25px}.question{font-size:clamp(20px,1.7vw,27px);font-weight:720;letter-spacing:-.025em;line-height:1.42;margin:10px 0 14px}.tabs{margin:12px 0;gap:6px}.tabs button,.filters button{border:1px solid var(--edge);min-height:38px}.tabs button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(217px,.86fr);gap:22px;align-items:start}.photo{position:relative;display:grid;width:100%;overflow:hidden;align-items:center;justify-items:center;border:1px solid #18201c44;background:#e9e6dc;box-shadow:0 8px 22px #40382210;border-radius:15px;aspect-ratio:14/9}.photo img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.photo.phone{aspect-ratio:1.25;background:#e4e9e3}.photo.phone img{padding:5px 0}.photo span{position:absolute;bottom:12px;right:12px;background:#fffcf3ed;color:var(--ink);font-size:13px;border-radius:27px;padding:5px 12px;border:1px solid var(--edge)}.photo:hover span{background:var(--sun)}
+.judge{font-size:15px}.judge p{margin-top:7px}.judge h3{font-size:14px;color:var(--green);letter-spacing:.05em}.verdict{background:var(--mint);padding:17px 19px;margin-top:16px;border-radius:13px}.links{gap:16px;margin-top:20px;font-weight:650;font-size:14px}.links a:first-child{color:#fff;background:var(--ink);text-decoration:none;padding:9px 17px;border-radius:99px}.ref{font-size:13px;color:var(--gray);border-top:1px solid var(--edge);padding-top:14px;margin-top:17px;overflow-wrap:anywhere}.caution{padding:18px 22px;background:#ffe8a6;border-radius:14px;margin-bottom:22px;line-height:1.65;font-size:15px}
+#records h2{margin-bottom:12px}#records>p{max-width:68em}.filters{margin:20px 0;gap:9px}.filters input{border-radius:40px;background:transparent;border:1px solid #17201a77;padding:9px 16px;width:min(100%,300px)}.filters small{margin-left:auto}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:14px}th,td{padding:14px 10px;border-bottom:1px solid var(--edge);vertical-align:top}th{font-weight:700;color:#374741;background:#eeeade}td:first-child{font-weight:650}tr:hover{background:#eeeee4}td a{text-decoration-thickness:1px}td small{display:block;color:var(--gray)}code{font:13px/1.55 ui-monospace,SFMono-Regular,monospace}td .tag{font-size:13px;padding:5px 10px}.tag.good{background:var(--mint);color:#134633}.tag.warn{background:#ffe0c8;color:#7a3017}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--edge);margin:50px auto 24px;padding-top:20px;font-size:13px;color:var(--gray)}footer a{margin-right:14px}
+dialog{background:#18201c;border:0;border-radius:16px;padding:0;color:white;max-width:98vw;max-height:98dvh;width:fit-content}dialog::backdrop{background:#0a1512cd}dialog img{max-height:86dvh;max-width:95vw;object-fit:contain}dialog>div{padding:10px 16px;display:flex;justify-content:space-between;gap:12px;font-size:14px}dialog button{color:#ffe08a;padding:2px 10px}
+@media(max-width:1150px){.stage{grid-template-columns:1fr}.judge{display:grid;grid-template-columns:1fr 1fr;gap:20px}.verdict{margin-top:0}.photo.phone{aspect-ratio:1.5}.numbers{display:none}}
+@media(max-width:800px){:root{--width:91vw}header{padding:14px 0}header b{font-size:20px}header span{font-size:12px;margin-left:8px}header a{display:none}.head{margin:25px 0 16px}.head p{font-size:14px}.layout{grid-template-columns:1fr;gap:16px}aside{display:flex;overflow:auto;scrollbar-width:thin}aside button{width:auto;flex:none;font-size:14px;border:0;padding:11px 12px}nav{gap:16px;margin-bottom:16px}nav button{padding:8px 0;font-size:15px}nav a{display:none}.judge{display:block}.verdict{margin-top:16px}.photo.phone{aspect-ratio:.94}.tabs button,.filters button{font-size:13px;padding:7px 11px}.bar h2{font-size:20px}.arrows button{min-width:34px;height:34px}.question{font-size:21px}.bar .over{gap:7px}.bar .over .tag{font-size:13px;padding-inline:10px}.links{gap:8px 14px}.links a{font-size:13px}.scroll{overflow:visible}table,tbody,td{display:block}tr{display:grid;gap:6px;padding:12px;border-top:1px solid var(--edge)}th,thead{display:none}td{border:none;padding:2px 0}td:before{content:attr(data-col);display:inline-block;margin-right:.65em;color:var(--gray);font-size:12px;font-weight:450}td small{display:inline;margin-left:6px}.filters input{flex-basis:100%}}
+@media(max-width:430px){.bar .over{flex-wrap:wrap;max-width:calc(100% - 91px)}nav{justify-content:space-between;gap:4px}nav button span{margin-left:4px;font-size:11px}.tag{font-size:13px}}
+[hidden]{display:none!important}
+
+.maintext{display:grid;grid-template-columns:245px minmax(0,820px);justify-content:center;align-items:start;gap:5vw;margin-top:45px}
+article p{font-size:17px;line-height:1.94;margin:1.2em 0;color:#333e39;text-wrap:pretty}
+article h1{font-size:clamp(34px,4vw,58px);line-height:1.19}
+article h2{font-size:clamp(26px,2.5vw,36px);margin:2em 0 1em;padding-top:1.2em;border-top:1px solid var(--edge);scroll-margin:18px}
+article h3{margin:1.65em 0 .6em;font-size:22px}
+article p:first-of-type,article p:nth-of-type(2){color:var(--gray);font-size:14px}
+article a{color:#12543f}
+code{border-radius:4px;background:#e9e5d8;padding:2px 4px}
+article td{line-height:1.8}
+article ul{padding-left:1.4em}article li{margin-bottom:13px;line-height:1.87}
+article strong{font-weight:750;color:#142c21}
+article hr{margin-top:44px;border:0;border-top:1px solid var(--edge)}
+.maintext aside{position:sticky;top:30px;border:0;display:grid;white-space:normal;gap:6px;font-size:15px}
+.maintext aside a{display:block;padding:8px 0;text-decoration:none;line-height:1.52}
+.maintext aside a:hover{text-decoration:underline}
+.maintext aside a:first-child{font-weight:720;color:#145442;margin-bottom:14px}
+.maintext table{table-layout:auto}
+.maintext table th:first-child{min-width:130px}
+.maintext td{min-width:132px}.maintext td:first-child{max-width:200px}
+@media(max-width:905px){.maintext{display:flex;flex-direction:column;margin-top:18px;gap:25px}.maintext aside{position:static;display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.maintext aside a:first-child{width:100%;margin:0}.maintext article{max-width:100%}article p{font-size:16px}.maintext td:first-child{max-width:none}.maintext table td,.maintext table th:first-child{min-width:0}.maintext table td:before{margin:0}.maintext table th,.maintext thead{display:revert}.maintext table{display:table;font-size:14px;width:100%;table-layout:fixed}.maintext tbody{display:table-row-group}.maintext tr{display:table-row}.maintext table td,.maintext table th{display:table-cell;border-top:1px solid var(--edge);padding:8px 5px}}
+@media print{.maintext aside,header,footer{display:none}.maintext{display:block}body{background:white}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}article p{font-size:12pt}}
+</style></head>
+<body><header><div><b>Nimi</b><span>WEB　/　迁移审计</span></div><small>内部评审 · 2026.12.17</small><a href="index.html">返回对照册 ↗</a></header>
+<main class="maintext"><aside><a href="index.html">← 交互对照册</a><a href="#topic-1">我的判断</a><a href="#topic-2">01　范围与证据</a><a href="#topic-3">02　谁接下什么</a><a href="#topic-4">03　切换前必须解决</a><a href="#topic-5">04　最值得继续使用的交互资产</a><a href="#topic-6">05　哪些东西已经在这里，哪些仍然缺失</a><a href="#topic-7">06　建议的近期完成顺序</a></aside>
+<article><h1>Nimi 公开网站迁移审计</h1>
+<p>2026 年 12 月 17 日 · 内部决策稿 · 范围为原站公开页面、Web 04 和已交接的试玩参考。</p>
+<p><a href="index.html">打开交互对照册</a>　<a href="index.html#links">34 条旧链接</a>　<a href="index.html#apps">55 项应用记录</a>　<a href="index.html#claims">38 条能力关系</a>　<a href="evidence.json">实测数据</a>　<a href="inventory.json">文件对照</a></p>
+<h2 id="topic-1">我的判断</h2>
+<p>建议把 Web 04 确立为公开网站的唯一创作与实现基础。让原工程继续掌管账号、私有控制台、可信来源及生产运行。Nimi Home 的公开介绍和模拟环境属于官网。让持有个人身份的会话进入 Nimi Home Web，仍由工程侧的正式入口承担。</p>
+<p>这次最容易误判的地方，是把一切已经在 Web 04 目录中的东西都算成迁移完成。旧站有两类特别好的设计。第一类让人摸到一款软件，第二类让人改变一个条件，观察另一个地方发生了什么。第一类大多已经进入 04。第二类只保留了一部分，而它恰好说明了 Nimi 为什么值得在许多款应用之间存在。</p>
+<p>举一个我实际操作过的例子。在旧平台页，收回 Vane 的访问时，织羽和 ParentOS 仍然可用。在 Web 04，撤回一次翻译授权，已经得到的译文仍然在。一个回答“还影响谁”，另一个回答“还影响哪一次”。合在一起，访客才有机会理解一次授权的完整范围。这比在新版放两块各有一组开关的演示更好。</p>
+<p><strong>我支持现在启动迁移。直接把 04 的 dist 替换旧站静态目录仍有阻断项。</strong> 第一轮应把一条真实访问路径从旧地址走到新站、正式系统和安全返回，优先解决意图丢失、冲突与不可恢复问题。保留旧站可回退，待工程侧审计后再切换。</p>
+<h2 id="topic-2">01　范围与证据</h2>
+<p>旧源路径以下均相对 <code>nimi/apps/web/</code>。文中 Web 04 对应当前仓库的 <code>web/</code>。只读检查公开路由、页面、演示、素材目录、相关测试和公开托管行为；登录与控制台仅核对公开链接与路由边界。未查看账号内部实现、主仓其它工程、环境文件或真实用户资料。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核对对象</th>
+<th>本次做了什么</th>
+<th>已确认与不能推断的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>页面</td>
+<td>9 种入口加 32 个发行详情，中英文共 82 组新旧对照</td>
+<td>逐页读取浏览器中的标题、章节、动作。64 个应用详情核对主标题、原版或正式 Web 入口并打开原站规格面板。未逐条人工校订全部翻译</td>
+</tr>
+<tr>
+<td>产品事实</td>
+<td>取得 3000 的公开目录和 32 份公开详情，与 04 收录数据对照</td>
+<td>当前 32 份完整 JSON 一致。8 款原生、24 款适配，31 款有桌面发行，27 款有 Web 地址。原始数据一致不代表展示内容与动作一致</td>
+</tr>
+<tr>
+<td>原站试玩</td>
+<td>核对参考包、当前源码和 04 引擎，读取内存构建中实际输出的模块</td>
+<td>中英文共 328 个入口复查通过。55 款应用各完成一个具名操作并观察到状态变化。不能据此推断每种操作、模型或登录后流程已经通过</td>
+</tr>
+<tr>
+<td>关键交互</td>
+<td>操作 Home 换窗、模型切换、权限、世界、开发者双窗、计算假设、组合图、代码示例、目录筛选和返回</td>
+<td>另查 390 × 844 触屏模拟下的 9 组页面状态，桌面采集了主要切换过程。未做真机或真人理解度研究</td>
+</tr>
+<tr>
+<td>政策</td>
+<td>展开并对照条款、隐私、签名三组双语可见正文</td>
+<td>去空白后一致。法律适用范围、链接与下一版责任仍须正式维护者确认</td>
+</tr>
+<tr>
+<td>交接</td>
+<td>34 个有意选择的旧地址，三组 Home 返回条件，三种浏览器嵌入配置</td>
+<td>这些是本地复现结果及旧源码约定。没有验证生产流量占比、CDN 实际规则、签名、公网账号回跳或授权</td>
+</tr>
+</tbody>
+</table></div>
+<p>页面对照使用独立浏览器上下文。批量提取正文时不加载图片、字体与媒体，另用正常加载的浏览器看画面及交互。未播放缺少交接许可的录音。公开目录修订保存在 <code>evidence.json</code>。本次资料不能代替后续发行状态核对。</p>
+<h2 id="topic-3">02　谁接下什么</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>入口或职责</th>
+<th>迁移目标</th>
+<th>具体判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code>、<code>/index.html</code></td>
+<td>04 首页、发现、试玩、平台</td>
+<td>保留海岸、昼夜、直接下载与独立作品。原首屏的三步对话继续在可主动打开的 Home 中。模型、记忆与授权解释分别回到判断发生处</td>
+</tr>
+<tr>
+<td><code>/home</code>、<code>/home.html</code></td>
+<td>04 的 Home 指南、伙伴与世界、角色、独立试玩</td>
+<td>原页明确是公开体验。保留原来找人、听声音和进入某个世界的意图。04 的 <code>/zh/home/</code> 现在主要是使用指南，不宜把全部旧 Home 链接统一送到指南</td>
+</tr>
+<tr>
+<td><code>/apps</code>、<code>/apps/:slug</code></td>
+<td>04 发行目录、详情、任务、比较与试玩</td>
+<td>保留原始发行标识、署名、版别、访问与声明。补齐筛选和从 Home 回来的场景。动态服务继续由原系统供数</td>
+</tr>
+<tr>
+<td><code>/platform</code></td>
+<td>04 平台、能力目录、帮助、信任页</td>
+<td>保留最能看出选择后果的机制，操作和数据两侧同时核对。工程切片和长期方向分开</td>
+</tr>
+<tr>
+<td><code>/developers</code></td>
+<td>04 开发者、正式 Docs 与公开仓库</td>
+<td>恢复双窗口的解释力，保留新版按任务开始的接入方式。版本化细节回到工具链和文档</td>
+</tr>
+<tr>
+<td><code>/download</code></td>
+<td>04 下载、帮助、Home 指南</td>
+<td>继续使用真实发布来源，提供手机转交电脑的动作与正式 Home 入口。保留按具体应用核对兼容性</td>
+</tr>
+<tr>
+<td><code>/code-signing</code>、<code>/terms</code>、<code>/privacy</code> 及原 HTML 链接</td>
+<td>04 独立政策阅读页</td>
+<td>原文沿用。策略审核、历史地址、语言和签名说明属于迁移验收。不能因为有摘要就写成已完成制品验签</td>
+</tr>
+<tr>
+<td><code>/login</code>、<code>/register</code>、<code>/account</code> 与子路径</td>
+<td>原 Nimi Home Web</td>
+<td>不进入公开页面生成器或语言前缀重写。不接收凭据，不复制当前用户、绑定或真实授权状态</td>
+</tr>
+<tr>
+<td>公开清单、发布服务、API、托管与安全头</td>
+<td>正式工程与 Web 联合核对</td>
+<td>官网消费获准发布的资料。动态入口、生产路由、签名、撤下和缓存失效由受信任系统完成。只迁移展示责任会漏掉服务行为</td>
+</tr>
+</tbody>
+</table></div>
+<p>依据包括 <code>src/site-router.tsx</code>、<code>src/pages/static-page.tsx</code>、<code>public/_worker.js</code>、<code>public/_headers</code>、<code>public/_routes.json</code> 和各页面的可见链接。原工程的 <code>src/landing/</code> 只是本次范围的一部分。</p>
+<h2 id="topic-4">03　切换前必须解决</h2>
+<h3>直接套用原站响应头，会把试玩挡在窗口外</h3>
+<p><code>public/_headers</code> 对页面声明禁止嵌入，<code>public/_worker.js</code> 的 <code>applySecurityHeaders</code> 也设置 <code>X-Frame-Options: DENY</code> 与 <code>frame-ancestors 'none'</code>。原站 Home 是页面内的 React 组件，04 使用 <code>/window.html</code>。这一处技术形态已经改变。</p>
+<p>我在独立浏览器上下文中，仅给 4414 本地预览的文档响应加上待测条件。父页面保持禁止嵌入。以下是 Home 内部界面是否真实挂载的结果。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>测试</th>
+<th>Chromium 143</th>
+<th>WebKit 26</th>
+<th>Firefox 159</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地现状</td>
+<td>可见</td>
+<td>可见</td>
+<td>可见</td>
+</tr>
+<tr>
+<td>所有页面沿用原站的禁止嵌入规则</td>
+<td>仅外框</td>
+<td>仅外框</td>
+<td>仅外框</td>
+</tr>
+<tr>
+<td>仅本地试玩文档允许同源父页</td>
+<td>可见</td>
+<td>可见</td>
+<td>可见</td>
+</tr>
+</tbody>
+</table></div>
+<p>这证明存在迁移冲突。原样保留全站限制会影响所有共用此窗口的入口，本次三组测试直接验证的是 Home。<strong>禁止通过全站放开来解决。</strong> 建议工程侧为可信试玩文档设计单独策略，同时检查父页、代理叠加的响应头和来源。框架同源仍可接触同源存储。若正式控制台与公开站同源，需要单独评估身份、脚本和存储隔离。第三方代码进入之前应采用更强的独立来源方案并重审消息协议。</p>
+<p><a href="frame-check.mjs">复现脚本</a> 仅读本地 4414。安装 04 依赖和 Playwright 引擎后运行 <code>node docs/public-site-audit/frame-check.mjs</code>。可用 <code>EXE</code> 指定本机 Firefox 路径。浏览器规则见 <a target="_blank" rel="noreferrer" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors">MDN 的 frame-ancestors 说明</a> 与 <a target="_blank" rel="noreferrer" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options">X-Frame-Options 说明</a>。</p>
+<h3>旧链接能打开，来意也可能已经丢失</h3>
+<p>34 个选定请求里，14 个在 4414 返回 404。分别是 8 个 .html 别名、4 个历史应用路径和 2 个本应退役的地址。另有 8 个成功返回页面却找不到原锚点。样本有意选择风险路径，不能用它计算全站故障率。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>原意</th>
+<th>实测落差</th>
+<th>应如何承接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/?lang=zh#hero-demo</code>，<code>#ownership-models</code>、<code>#ownership-memory</code>、<code>#ownership-continuity</code></td>
+<td>章节丢失，首页仍能打开</td>
+<td>换窗引导、模型入口、记忆示例、授权演示分别定位。优先保留实际目标，不能通通回到页首</td>
+</tr>
+<tr>
+<td><code>/home?lang=zh#worlds</code>、<code>#local-agent</code>、<code>#realm-origin</code></td>
+<td>04 指南承载的职责已经变化</td>
+<td>画册、伙伴设置示例和首次添加步骤分别落地。无锚点的旧入口保留醒目的角色与世界路径</td>
+</tr>
+<tr>
+<td><code>/apps#apps-catalog</code>、<code>#create-your-own</code></td>
+<td>原目录和作者入口失去定位</td>
+<td>目录筛选区、适配或新建应用的相应任务</td>
+</tr>
+<tr>
+<td><code>/platform#capabilities</code>、<code>#integrations</code>、<code>#domains</code>、<code>#topology</code>、<code>#trust</code></td>
+<td>新旧章名和深度不同</td>
+<td>分别去能力目录或示例、授权、记忆、设备与信任。先确定内容目的再映射</td>
+</tr>
+<tr>
+<td><code>/developers#scene-demo</code>、<code>#architecture</code>、<code>#scene-orbit</code>、<code>#start-with-ai</code>、<code>#proof</code>、<code>#surfaces</code></td>
+<td>部分目标消失，<code>#proof</code> 已保留</td>
+<td>在本页保留稳定的解释、证据、任务和工具链地址</td>
+</tr>
+<tr>
+<td><code>/download#download-windows</code> 等</td>
+<td>原锚点失效</td>
+<td>指向相应平台，并保留首装与校验入口。签名政策 <code>#verification</code> 已验证可达</td>
+</tr>
+<tr>
+<td><code>/terms.html</code> 与 <code>/privacy.html</code></td>
+<td>原站 sitemap 明列的两个路径在 04 返回 404</td>
+<td>保留带语言的正式目标与旧文件别名。校验重定向终点，避免回环</td>
+</tr>
+<tr>
+<td><code>/apps/zhiyu</code>、<code>/apps/vane</code>、<code>/apps/polyagent</code>、<code>/apps/videolingo</code></td>
+<td>旧静态 sitemap 有记录，当前 32 款清单里没有。04 有对应示例</td>
+<td>先核实历史收录与可保留范围。可以保留的做说明并给示例入口，已撤销的按责任人决定返回 410。不得把示例冒充正式发行</td>
+</tr>
+<tr>
+<td><code>/blueyard</code> 和 <code>/blueyard.html</code></td>
+<td>旧 Worker 显式规定 410，预览是 404</td>
+<td>保持退役语义，不生成新页面</td>
+</tr>
+<tr>
+<td>默认语言、<code>?locale=</code>、<code>?lang=</code>、带 HTML 文件名的请求</td>
+<td>原站采用语言参数、已有偏好与浏览器语言。04 根默认中文。<code>/index.html?lang=en</code> 实测仍是中文</td>
+<td>明确新根路径策略。显式语言优先，保留复制出的对象和章节。不要把参数拼到登录回调上</td>
+</tr>
+</tbody>
+</table></div>
+<p>片段不会随 HTTP 请求传给服务端。地址迁移需要在旧路径落地时保留查询及片段，再由浏览器把已知片段定位到新目标。只做服务器重定向无法解决全部问题。完整试例见<a href="index.html#links">旧地址记录</a>。</p>
+<h3>目录回退与返回 Home 是实际产品功能</h3>
+<p>原站支持 q、genre、tag、carrier、os、origin、sort、after 与 limit。下表使用完全相同的 URL 条件分别访问。现有 04 的单个“平台”选择无法表达“有 Web 入口而且有 Mac 版本”的交集。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>公开查询</th>
+<th style="text-align:right">原站</th>
+<th style="text-align:right">04 直接接收旧查询</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>carrier=hosted-web&amp;os=macos&amp;sort=updated</code></td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">32</td>
+</tr>
+<tr>
+<td><code>origin=open-source-adapted</code></td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">32</td>
+</tr>
+<tr>
+<td><code>tag=notes</code></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">32</td>
+</tr>
+<tr>
+<td><code>q=Open+Notebook</code></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>建议恢复独立的版别与桌面系统条件。保留 04 的模型、第三方账号和任务选择。支持标签与最近更新，在没有预装记录时不占用主要位置。旧游标是服务分页状态，失效时保留有效条件并解释已从首批显示。04 的客户端检索有跨语言价值，继续保留。尤其留意空结果、直接访问、刷页、浏览器后退和多条件排序。</p>
+<p>原站 <code>src/pages/storefront/public-storefront-page.tsx</code> 还存在一个窄而重要的入口。对 <code>/apps/open-notebook?lang=zh&amp;from=open-notebook</code>，显示返回 <code>/account/apps/open-notebook?lang=zh</code> 查看接入状态。错误来源和只有桌面版的 VoiceStudio 均不显示。04 在三个情形下都没有这个动作。下载页另有 <code>/account/apps</code> 入口。应由公开页恢复这些有依据的固定目的地，登录和访问判断仍然全部归 Home。来源参数只能与已知的产品标识匹配，不能充当授权证明或任意跳转地址。</p>
+<h3>目录、分享和发布资料仍需要活的责任人</h3>
+<p>原站的公开接口有首页选择、列表与详情，并有无凭据读取、结构校验、产品与公开入口匹配、下架判断和异常分支。生产 Worker 还能按清单更新详情分享预览与 sitemap，失败时有回退行为。本次观察旧站静态 sitemap 的 23 条产品路径，只有 19 条与当前 32 款相交。此处说的是文件，不代表线上爬虫收到的响应。</p>
+<p>04 可以保留双语静态正文和可索引性。建议由正式系统按修订号交付审定过的公开数据，整批更新详情、检索、比较、分享图、sitemap 与获取动作。旧链接撤销、已下架媒体和上一批缓存需要一起演练。原始清单与试玩映射不应永久一一绑定。旧版、当前版、可公开的历史说明和纯样例可以独立存在。</p>
+<p>本版两份下载清单的有效期至北京时间 <strong>2027 年 1 月 13 日 03:20:04</strong>。沿用 04 的过期降级，后续发布指针、签名公钥、验签与撤回由工程侧核定。下载页优先提供手机转交电脑的动作，系统推荐只作提示，不替使用者决定目标电脑。继续保留直接看发行信息、检查版本和暂缓安装的选择。</p>
+<h2 id="topic-5">04　最值得继续使用的交互资产</h2>
+<h3>第一优先　让一个选择改变另一处的结果</h3>
+<p><strong>两位读者打开同一个网址。</strong> 这是我认为原站中最需要被重新发现的作品。左边切换本地与云端并请求章节摘要，右边保持访客状态，再进入另一个读者的已连接示意。应用作者、网页、个人电脑和服务商的分工在一张图里变得可读。04 的五条接入路径解决了“从哪里开始”，这件作品解决了“我为什么要接入”。两者应该接在一起。</p>
+<p>建议在开发者页保留两列独立资料，用户可以改变计算位置、拒绝连接或中途更换路线。一次只高亮发生变化的部分。窄屏用同一问题切换两个读者，保留另一边的状态摘要。访客功能由作者决定，这个示例不能冒充真实的匿名服务。旧代码有“切换模型后摘要失效”和“切换中取消待返回结果”的测试，值得与实现一起带进来。</p>
+<p><strong>一份授权的空间与时间。</strong> 旧站里逐一撤销应用的设计，能解释一个连接为什么可以服务多款产品。04 更擅长解释已经交付的结果。建议以一次材料委托为中心，保留另一项独立授权。访客做出拒绝后，明确展示仍可执行的操作、已经取得的文件和下一次需要重新确认的请求。原图中的各消息平台、MCP 和应用互调只作为受条件约束的示意，不列成未经核对的互通矩阵。</p>
+<p><strong>模型与应用之间的缺口。</strong> 旧站能力页有一处容易丢掉的专业价值。点开本地和云端数量，能查具体的模型与服务条目。04 则能查看哪些应用声明这项能力。两边结合后能回答“这款软件需要的操作，我准备用什么完成”。建议按可靠来源逐步补回，给出适用版本和条件。没有权威更新源的数量不放在标题上。个人是否已安装、服务是否通、还有多少额度，留给正式 Home。</p>
+<h3>第二优先　把人物与技术之间的关系留下</h3>
+<p><strong>画卷、声音和独立地址。</strong> 原站 <code>/home#worlds</code> 横向展卷支持拖动、方向键、邻近图像、试听与进入对应世界。我从第一幅退到鲸骨邮局，又从画卷走进了同名的 Home 窗口。可惜地址仍是同一条 <code>#worlds</code>。04 的独立地址解决了转发问题。建议保留 04 的世界正文和角色档案，挑选有充分素材的世界恢复邻景预告、两三步可达的试听与返回位置。没有角色或声音的世界依旧应该可以发表。不要按现有两人一组的素材规模固化结构。</p>
+<p><strong>安静的伙伴也有内容。</strong> 在极地科考站改变天象之后，人物活动的描写、地点和场景一起改变。主动问候、与其他伙伴偶遇、夜间免打扰是不同的问题。04 目前用砖画对话、人物档案、记忆演示和独立 Utopia 试玩分别承接了一部分价值。最值得留下的是这些选择之间的区别。用一个具体人物的一小段日常表达它们，原站的场景、图像与动作可以继续使用。无需在首页和平台页各复制一套角色控制台。</p>
+<p><strong>从问题直接进入选中的操作。</strong> 旧首页“本地或云端、状态与记忆、应用与权限”三段，能把某个视图直接展开为可操作的 Home。原生滚动与示例窗口各自处理自己的操作，值得保留。04 可把这种上下文带到主动点击的入口。点到“我的资料会给谁”时先打开对应的示例权限面板，关闭后仍在原问题，而非从 Home 总览重走。</p>
+<h3>适合精简或退到专题的创意</h3>
+<ul>
+<li><strong>四幕结构图</strong>值得保留“同一组应用，改变一项基础条件”的视觉因果。建议从写作与阅读两个应用开始，切换前后对比，执行位置与文件归属可逐项查看。旧四幕滚动和持续运动不必占据平台长页。</li>
+<li><strong>软件互补关系图</strong>里阅读、翻译、朗读与伙伴协办的连续想象很强。适合保留为可查看技术依据的专题。每步写清属于已核实实现、示意组合还是未来假设。来源项目里的两个工程切片不能证明整条链自动成立。</li>
+<li><strong>十万用户与成本矩阵</strong>保留为解释工具。人数、每人十次任务和分担方式都是设定，无法由此得出实际成本或吞吐。若没有可审查的假设和结算口径，暂不上主要路径。</li>
+<li><strong>旋转卡片、长滚动舞台、重复的接口示意与应用墙</strong>留作创作参考。把视觉预算用于第一次能看懂差异的动作。04 的海岸、书店、独立产品画面和自然阅读节奏继续承担品牌表达。</li>
+<li><strong>署名与许可、加载错误、焦点与键盘、减少动态、重试和复制失败</strong>必须保留。它们经常被当成旧设计的实现细节丢掉，实际上直接决定能否把一次工作做完。</li>
+</ul>
+<h2 id="topic-6">05　哪些东西已经在这里，哪些仍然缺失</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>代码核对结果</th>
+<th>对迁移的意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公开素材</td>
+<td>对照原站 <code>public/demo</code>、<code>public/story</code>、<code>public/platform</code> 三个目录的 778 份文件，分别有 439、309、19 份与 04 内副本字节一致，合计 767 份。其余 11 份录音没有进入独立参考包和 04</td>
+<td>不重复搬运。文件相同无法证明已经在浏览器使用，也不授予发布权。四个相关能力保留当前无声图解，声音、人物、品牌和第三方来源继续按用途审核</td>
+</tr>
+<tr>
+<td>公开站组件</td>
+<td>原站 <code>src/landing</code> 与 <code>src/pages</code> 的 250 份文件中，独立参考有 231 份相同、4 份不同，15 份未收录</td>
+<td>单独的试玩参考不能替代公开站审计。开发者、下载、目录外壳和原站路由尤其如此</td>
+</tr>
+<tr>
+<td>04 的实际产物</td>
+<td>对 04 的试玩引擎执行无落盘构建，在有输出代码的模块里，旧 <code>components/story</code> 只见语音钩子；<code>src/pages</code> 有信息文案、能力样本和两类能力舞台</td>
+<td>旧展卷、伙伴日常、切换模型说明、模型路线浮层、多方授权、分级协作与四幕结构图，虽有源码副本，未作为原组件进入 04 试玩。部分功能由 04 自己实现，不能因此全判为缺失</td>
+</tr>
+<tr>
+<td>参考与源文件的变化</td>
+<td><code>use-copy-command.ts</code>、两种语言的 <code>story-copy.*.json</code> 和 <code>platform-page.tsx</code> 与参考包不同</td>
+<td>保留复制请求的先后次序处理。吸收新文案收紧的事实边界，避免固定分钟数、无成本、任意后端都能接入等不受证据支持的承诺</td>
+</tr>
+<tr>
+<td>开发者专属资产</td>
+<td><code>developers-page.tsx</code>、<code>developers-dual-window.tsx</code>、<code>developers-backend-stage.tsx</code>、<code>developers-copy.ts</code>、<code>developers-story.css</code> 不在试玩参考包</td>
+<td>需要有选择地移植到 04，保留原测试描述的行为，改用新版视觉与词汇。不要为此引入登录、工作区或完整旧站 React 路由</td>
+</tr>
+<tr>
+<td>应用内部</td>
+<td>55 个样例有对应入口。实测各有一个控件产生可见状态变化。Web 04 对白鹭、NoteGen、织羽人物和个别无声体验有专门改动</td>
+<td>继续维护现有工作副本恢复、按角色直达和分享边界。禁止以整包覆盖方式回退这些工作</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="inventory.json">文件对照</a>逐项给出源文件相对位置、在参考与 04 里的状态。<code>rendered</code> 只衡量此轮 04 试玩构建的 JavaScript 模块输出，不能衡量图片、样式、静态页面或某个分支是否已被使用。未交接的录音仅核对文件名与缺失状态。</p>
+<h3>两处资料容易被错用</h3>
+<p><strong>试玩里的应用清单。</strong> 55 个演示里，32 个对应正式发行详情，23 个对应示例说明。以相同 app_id 比较，32 个中有 23 个演示版本号与当期任何桌面或网页发行号都不同，15 个演示的 PC / Web / Mobile 标签集合和公开清单的桌面、Web 记录不同。两项统计有重叠。这里的 23 个版本差异与另 23 个纯样例是两组不同的对象。</p>
+<p>实操发现 04 的模拟 Home 在“移动端”条件下列出 16 项。VoiceStudio 在其中，当前公开清单只列 Windows。DeepTutor 样例也可筛出多个形式，正式清单只有 Web。演示数据本来就有自己的用途，不能据此判断实际客户端可下载。建议让“可在手机上看样例”和“有手机发行”采用不同词汇，真实获取始终读发行记录。每个入口结束后应当能找到真正的软件或明确的示例说明。</p>
+<p><strong>代表应用与能力关系。</strong> 将原 <code>platform-capability-samples.ts</code> 的 <code>usedApps</code> 做了 38 次逐项匹配。以预览图标键对照 app_id，把 Persona Studio 与 MoneyPrinter 分别映射到 <code>realm-persona-studio</code> 和 <code>moneyprinterturbo</code>。17 条在本次发行清单找到同名能力，13 条指向只收录了样例的应用，8 条未见对应契约。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本次未见的契约</th>
+<th>原页列举对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image.upscale</code></td>
+<td>Persona Studio、OpenMontage</td>
+</tr>
+<tr>
+<td><code>image.face_swap</code></td>
+<td>Persona Studio</td>
+</tr>
+<tr>
+<td><code>video.upscale</code></td>
+<td>OpenMontage、MoneyPrinter</td>
+</tr>
+<tr>
+<td><code>video.face_swap</code></td>
+<td>OpenMontage</td>
+</tr>
+<tr>
+<td><code>audio.speaker.embed</code></td>
+<td>ParentOS</td>
+</tr>
+<tr>
+<td><code>audio.voice.convert</code></td>
+<td>VoiceStudio</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是待核实关系，不是对软件实际能力的否定。17 个已声明的关系，也没有证明某幅预览图就是由该软件制作。迁移时保留来源，严格区分“出现在产品资料中”“能力已声明”“使用该版本完成过”“编辑联想”。</p>
+<h3>开发者与旧地址</h3>
+<p>原站的 SDK 与 Vercel AI 两种代码风格、只读评估优先、保持原项目界面的适配方向，以及从证据卡打开具体实现的路径都值得保留。04 现有的只读评估、适配、新建、访客、发布前检查更适合处理不同目的。原页的四个选项不需要覆盖现有五条路径。</p>
+<p>本次读取旧提示所指向的 <code>/agent</code>、<code>/start/develop-with-ai</code> 和两者的 <code>/zh/</code> 对应路径，公开请求均返回 404。当前 <a target="_blank" rel="noreferrer" href="https://docs.nimi.ai/zh/start/create-an-app">应用创建指南</a> 与 <a target="_blank" rel="noreferrer" href="https://docs.nimi.ai/zh/start/connect-web-app">网页接入指南</a> 中英文地址当次都返回 200。接入正文、示例环境和命令按对应包版本校验，页面可达不代表代码能运行。没有运行真实应用接入、模型、发布或外部账号操作。</p>
+<h2 id="topic-7">06　建议的近期完成顺序</h2>
+<h3>第一轮　把一个旧链接完整迁过来</h3>
+<p><strong>验证对象先选 Open Notebook。</strong> 输入一条带筛选条件的旧应用链接，从目录回到原筛选。再以带 from 的 Web 入口走到同一份详情，核对版本、上游、试玩、安装与返回 Home 的意图。进入白鹭专题，用不同假设得到一份笔记，下载后再回来。由此验证应用、内容、演示、正式系统四种职责，避免只验收新页面截图。</p>
+<p>同一轮用 VoiceStudio 验证 Windows 限定和不适用时的替代方向，用 DeepTutor 验证仅网页版，用 MoneyPrinterTurbo 验证双端不同版本，用不带试玩的新条目验证新增流程，用撤回一项网页发行验证退出。没有明确发行路径的示例仍然保留自己的公开身份。</p>
+<p><strong>完成条件。</strong> 原链接语义保持，正式登录地址不被公共站接管，旧政策路径可用，发布数据可以拒绝并回滚。预演响应头、错误页和媒体请求，确认所有依赖同一试玩窗口的入口都能打开。完成前保留原站部署不变。</p>
+<h3>第二轮　补回只有 Nimi 自己能讲透的互动</h3>
+<p>一组解释“同一个应用，两位用户各自拥有什么”，放在开发者页。一组解释“撤回哪个操作，影响哪一份资料与哪一次请求”，放在平台和信任路径。一组解释“认识一个角色、允许问候、建立关系之间的区别”，放在伙伴与世界。每组只做一个短而可撤回的判断，保留可深读的独立入口。</p>
+<p><strong>完成条件。</strong> 用户可以在操作前预测下一步，操作后辨认变化与不变之处，退出后能找到真实使用路径。请首次接触者自行说明上述差异。自动化通过不能代替这一轮理解验证。</p>
+<h3>第三轮　把可持续维护变成迁移的一部分</h3>
+<p>在独立工程保留稳定内容 ID、翻译关系、版本与素材来源。把产品事实、样例状态、编辑推荐分别更新。旧源码已收录但未使用的部分先做保留清单，按明确用途逐项接进来。维护内置样例无需同时发版整个 Nimi。</p>
+<p>公开站可以直接承担版面、正文、检索、旧参数转换、演示包装、文案以及错误恢复。工程侧掌握登录跳转的准入、真实权限、正式 API、当前发布与签名、安全头及域名切换。应用作者确认真实使用条件、示例授权和具体成果可否再用。当前不需要建设统一社区、在线专业编辑器或真实跨应用授权系统。</p>
+<p><strong>最终判断。</strong> 04 的公开对象和创作语言值得长期保留。原站最重要的遗产是它能让人在相同材料上做一次选择，并亲眼看到这次选择改变了什么。让这两种价值在同一个地址上成立，就是接下来官网迁移的产品目标。</p>
+<hr>
+<p>核查入口包括原站 <code>src/landing/components/story/</code>、<code>src/pages/</code>、<code>scripts/generate-landing-data.mjs</code>、公开托管资源与相应交互测试，独立参考 <code>.nimi/local/archive/web/references/nimi-web-demos/INDEX.md</code>，以及 04 的 <code>src/</code>、<code>engine/preview/</code>、<code>public/</code>、<code>content/</code>、<code>tools/</code>。本目录仅用于评审，未修改公开站点、参考工程、正式业务工程或部署。</p>
+</article></main>
+<footer><div>内部研究　/　Nimi Web 04</div><div><a href="README.md">Markdown 原稿</a><a href="index.html">对照册</a></div></footer></body></html>

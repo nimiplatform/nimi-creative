@@ -1,0 +1,402 @@
+{
+  "revision": 1,
+  "checks": {
+    "zh/philosophy": {
+      "source": "docs/zh/philosophy.md",
+      "sha256": "2e226f80ea69fd4bb7bdc2b5f50e66d559550b1cd68a02fb7119fff53b588b11",
+      "matching": [
+        "web/content/zh/philosophy.md",
+        "web/dist/texts/zh/philosophy.md",
+        "docs/docs/zh/philosophy.md"
+      ],
+      "headings": {
+        "thesis": "核心立论",
+        "theses": "一、六项核心命题",
+        "t1": "T1｜人类与人工智能的长期共存，以及智能主体的存在连续性",
+        "t2": "T2｜AI 重构软件的创造端与组织端",
+        "t3": "T3｜主要瓶颈移向信任与协调，多主体积累促使角色分离",
+        "t4": "T4｜各要素拥有独立生命周期，并向物理世界延展",
+        "t5": "T5｜代码透明的信任价值与开源生态经济学",
+        "t6": "T6｜广域协作与跨载体延续，指向单一连通的公共 AI 基座",
+        "foundation": "二、共同 AI 基座需要满足的条件",
+        "late-binding": "1. 延迟绑定与使用时成形",
+        "continuity-dimensions": "2. 跨载体执行与工作延续性的五个维度",
+        "delegation": "3. 身份、委托、授权、责任与关系解除",
+        "multi-party": "4. 多主体与跨个体协作",
+        "principles": "三、Nimi 坚守的八项核心原则",
+        "p1": "P1｜平等边界下的人的主权与渐进式委托",
+        "p2": "P2｜智能主体的连续存在、个体发展与隐私边界",
+        "p3": "P3｜创造者的独立性、拒绝权与贡献回报",
+        "p4": "P4｜原生生态开源透明，外部服务按明确边界接入",
+        "p5": "P5｜公共协调权的中立行使",
+        "p6": "P6｜成本解耦架构、总负担核算与商业账本分离",
+        "p7": "P7｜组织独立与拒绝控制权让渡",
+        "p8": "P8｜协调权的边界与无关事务的延续",
+        "evolution": "四、哲学与实践的演化层级",
+        "layers": "1. 五类命题的性质与演进规则",
+        "open-tech": "2. 不预设最终技术形态",
+        "self-test": "3. Nimi 自身亦服从同一尺度",
+        "chapter-1": "Source Basis"
+      }
+    },
+    "en/philosophy": {
+      "source": "docs/philosophy.md",
+      "sha256": "2c40ee13f280c8b58564130de2b84a2a59684953238243fa248160841ac6000c",
+      "matching": [
+        "web/content/en/philosophy.md",
+        "web/dist/texts/en/philosophy.md",
+        "docs/docs/philosophy.md"
+      ],
+      "headings": {
+        "thesis": "Central argument",
+        "theses": "1. Six core theses",
+        "t1": "T1 | Human–AI coexistence and the continuity of intelligent subjects",
+        "t2": "T2 | AI reshapes both the creation and the organization of software",
+        "t3": "T3 | Trust and coordination become the bottlenecks as roles diverge",
+        "t4": "T4 | Independent lifecycles and the reach of software into the physical world",
+        "t5": "T5 | Trust, transparent code and the economics of open source",
+        "t6": "T6 | Broad collaboration and continuity across environments point to a single connected AI foundation",
+        "foundation": "2. Structural requirements of a shared AI foundation",
+        "late-binding": "1. Late binding and experiences shaped at the point of use",
+        "continuity-dimensions": "2. Cross-device execution and five dimensions of work continuity",
+        "delegation": "3. Identity, delegation, authorization, accountability and ending relationships",
+        "multi-party": "4. Collaboration across participants and private environments",
+        "principles": "3. Eight principles for building Nimi",
+        "p1": "P1 | Human sovereignty, reciprocal boundaries and gradual delegation",
+        "p2": "P2 | Continuity and individual development of AI within the bounds of privacy",
+        "p3": "P3 | Creator independence, freedom to refuse and a return on contributions",
+        "p4": "P4 | Open source for native applications and clear terms for external services",
+        "p5": "P5 | Neutrality in coordinating shared infrastructure",
+        "p6": "P6 | Public costs, the total burden and separate commercial accounts",
+        "p7": "P7 | Organizational independence and control",
+        "p8": "P8 | The limits of a coordinator’s authority and the continuity of unrelated work",
+        "evolution": "4. How philosophy and practice evolve",
+        "layers": "1. Five classes of statements and how they evolve",
+        "open-tech": "2. Leaving the choice of technology open",
+        "self-test": "3. The same standard applies to Nimi",
+        "chapter-1": "Source Basis"
+      }
+    },
+    "zh/vision": {
+      "source": "VISION.zh-CN.md",
+      "sha256": "f6726f84701aff5aa63a7a28ac0a38558bf4d0bba2a96494e3bdd0afb41aeff3",
+      "matching": [
+        "web/content/zh/vision.md",
+        "web/dist/texts/zh/vision.md"
+      ],
+      "headings": {
+        "chapter-1": "一、重新组织软件与个人 AI",
+        "personal-environments": "一份软件，许多不同的个人环境",
+        "public-entry": "从一个公开的入口开始",
+        "project-handoff": "在同一个工程里轮流接手",
+        "chapter-2": "二、从个人电脑到物理世界",
+        "chapter-3": "三、可以共同经历与改变的世界",
+        "chapter-4": "四、人与智能主体共生的社会、文化与游戏",
+        "new-experiences": "再见面时，彼此都有新的经历",
+        "character-relationship": "一位角色与一段关系",
+        "playing-together": "一同进入游戏",
+        "chapter-5": "五、我们如何建设这一切",
+        "chapter-6": "六、从今天出发",
+        "chapter-7": "已经发布的起点",
+        "architecture-in-progress": "当前架构与源码中的探索",
+        "chapter-8": "接下来要做的事",
+        "chapter-9": "我们如何判断自己走在正轨上"
+      }
+    },
+    "en/vision": {
+      "source": "VISION.md",
+      "sha256": "998fc05ba5a743b505580fe4a6d9dbe31732202777004cf14873f4356337a810",
+      "matching": [
+        "web/content/en/vision.md",
+        "web/dist/texts/en/vision.md"
+      ],
+      "headings": {
+        "chapter-1": "1. Reorganizing Software and Personal AI",
+        "personal-environments": "One application, many personal computing environments",
+        "public-entry": "Starting with a public link",
+        "project-handoff": "Taking turns on the same project",
+        "chapter-2": "2. From the Personal Computer into the Physical World",
+        "chapter-3": "3. Shared Worlds People Can Enter and Change",
+        "chapter-4": "4. Human-AI Society, Culture and Interactive Games",
+        "new-experiences": "When we meet again, both of us have news",
+        "character-relationship": "A character and a relationship",
+        "playing-together": "Playing together",
+        "chapter-5": "5. How We Build This World",
+        "chapter-6": "6. Starting From Today",
+        "chapter-7": "What has shipped",
+        "architecture-in-progress": "Current architecture and work in the source tree",
+        "chapter-8": "What comes next",
+        "chapter-9": "How we measure progress"
+      }
+    }
+  },
+  "browser": [
+    {
+      "engine": "chromium",
+      "version": "143.0.7499.4",
+      "mobile": false,
+      "lang": "zh"
+    },
+    {
+      "engine": "chromium",
+      "version": "143.0.7499.4",
+      "mobile": false,
+      "lang": "en"
+    },
+    {
+      "engine": "chromium",
+      "version": "143.0.7499.4",
+      "mobile": true,
+      "lang": "zh"
+    },
+    {
+      "engine": "chromium",
+      "version": "143.0.7499.4",
+      "mobile": true,
+      "lang": "en"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "mobile": false,
+      "lang": "zh"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "mobile": false,
+      "lang": "en"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "mobile": true,
+      "lang": "zh"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "mobile": true,
+      "lang": "en"
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "mobile": false,
+      "lang": "zh"
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "mobile": false,
+      "lang": "en"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/zh/vision/",
+      "problem": [],
+      "width": 320,
+      "tables": 1
+    },
+    {
+      "route": "/zh/vision/",
+      "problem": [],
+      "width": 390,
+      "tables": 1
+    },
+    {
+      "route": "/zh/vision/",
+      "problem": [],
+      "width": 768,
+      "tables": 1
+    },
+    {
+      "route": "/zh/vision/",
+      "problem": [],
+      "width": 1280,
+      "tables": 1
+    },
+    {
+      "route": "/zh/vision/",
+      "problem": [],
+      "width": 1640,
+      "tables": 1
+    },
+    {
+      "route": "/zh/philosophy/",
+      "problem": [],
+      "width": 320,
+      "tables": 6
+    },
+    {
+      "route": "/zh/philosophy/",
+      "problem": [],
+      "width": 390,
+      "tables": 6
+    },
+    {
+      "route": "/zh/philosophy/",
+      "problem": [],
+      "width": 768,
+      "tables": 6
+    },
+    {
+      "route": "/zh/philosophy/",
+      "problem": [],
+      "width": 1280,
+      "tables": 6
+    },
+    {
+      "route": "/zh/philosophy/",
+      "problem": [],
+      "width": 1640,
+      "tables": 6
+    },
+    {
+      "route": "4417/zh/philosophy",
+      "problem": [],
+      "width": 320,
+      "tables": 6
+    },
+    {
+      "route": "4417/zh/philosophy",
+      "problem": [],
+      "width": 390,
+      "tables": 6
+    },
+    {
+      "route": "4417/zh/philosophy",
+      "problem": [],
+      "width": 768,
+      "tables": 6
+    },
+    {
+      "route": "4417/zh/philosophy",
+      "problem": [],
+      "width": 1280,
+      "tables": 6
+    },
+    {
+      "route": "4417/zh/philosophy",
+      "problem": [],
+      "width": 1640,
+      "tables": 6
+    },
+    {
+      "route": "/en/vision/",
+      "problem": [],
+      "width": 320,
+      "tables": 1
+    },
+    {
+      "route": "/en/vision/",
+      "problem": [],
+      "width": 390,
+      "tables": 1
+    },
+    {
+      "route": "/en/vision/",
+      "problem": [],
+      "width": 768,
+      "tables": 1
+    },
+    {
+      "route": "/en/vision/",
+      "problem": [],
+      "width": 1280,
+      "tables": 1
+    },
+    {
+      "route": "/en/vision/",
+      "problem": [],
+      "width": 1640,
+      "tables": 1
+    },
+    {
+      "route": "/en/philosophy/",
+      "problem": [],
+      "width": 320,
+      "tables": 6
+    },
+    {
+      "route": "/en/philosophy/",
+      "problem": [],
+      "width": 390,
+      "tables": 6
+    },
+    {
+      "route": "/en/philosophy/",
+      "problem": [],
+      "width": 768,
+      "tables": 6
+    },
+    {
+      "route": "/en/philosophy/",
+      "problem": [],
+      "width": 1280,
+      "tables": 6
+    },
+    {
+      "route": "/en/philosophy/",
+      "problem": [],
+      "width": 1640,
+      "tables": 6
+    },
+    {
+      "route": "4417/philosophy",
+      "problem": [],
+      "width": 320,
+      "tables": 6
+    },
+    {
+      "route": "4417/philosophy",
+      "problem": [],
+      "width": 390,
+      "tables": 6
+    },
+    {
+      "route": "4417/philosophy",
+      "problem": [],
+      "width": 768,
+      "tables": 6
+    },
+    {
+      "route": "4417/philosophy",
+      "problem": [],
+      "width": 1280,
+      "tables": 6
+    },
+    {
+      "route": "4417/philosophy",
+      "problem": [],
+      "width": 1640,
+      "tables": 6
+    }
+  ],
+  "external": {
+    "blob/main/README.md": "200",
+    "blob/main/README.zh-CN.md": "200",
+    "tree/main/.nimi/spec": "200",
+    "tree/main/examples": "200",
+    "blob/main/.nimi/spec/platform/core-protocol.authority.yaml": "200",
+    "tree/main/apps/harness": "200",
+    "blob/main/.nimi/spec/runtime/integration.authority.yaml": "200",
+    "blob/main/.nimi/spec/platform/app-ecosystem.authority.yaml": "200",
+    "blob/main/.nimi/spec/runtime/agent-participation.authority.yaml": "200",
+    "releases/tag/nimi%2Fv0.4.0": "200",
+    "blob/main/.nimi/spec/cognition/memory.authority.yaml": "200"
+  },
+  "links": {
+    "pages": 146,
+    "internal": 1457,
+    "webToDocs": 78,
+    "docsToWeb": 50,
+    "axeCases": 40,
+    "errors": [],
+    "axeIssues": []
+  },
+  "oldCopyRejection": {
+    "oldManuscriptRejectedAndNewRestored": 6
+  }
+}

@@ -1,0 +1,1519 @@
+{
+  "snapshot": "2026-12-23",
+  "routes": {
+    "text.generate": {
+      "providers": [
+        "anthropic",
+        "azure",
+        "bedrock",
+        "cohere",
+        "dashscope",
+        "deepseek",
+        "fireworks",
+        "gemini",
+        "glm",
+        "groq",
+        "kimi",
+        "mimo",
+        "minimax",
+        "mistral",
+        "nimillm",
+        "openai",
+        "openai_chatgpt_plan",
+        "openai_compatible",
+        "openrouter",
+        "perplexity",
+        "qianfan",
+        "siliconflow",
+        "spark",
+        "spark_maas",
+        "spark_reasoning",
+        "stepfun",
+        "together",
+        "volcengine",
+        "xai"
+      ],
+      "models": [
+        {
+          "name": "gemma-4-e2b-it-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "local/gemma-4-e2b-it",
+          "byo": true
+        },
+        {
+          "name": "llama/gemma-4-e2b-it",
+          "byo": true
+        },
+        {
+          "name": "unsloth/gemma-4-E2B-it-GGUF",
+          "byo": true
+        },
+        {
+          "name": "gemma-4-26b-a4b-it-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "local/gemma-4-26b-a4b-it",
+          "byo": true
+        },
+        {
+          "name": "llama/gemma-4-26b-a4b-it",
+          "byo": true
+        },
+        {
+          "name": "unsloth/gemma-4-26B-A4B-it-GGUF",
+          "byo": true
+        },
+        {
+          "name": "qwen3.5-4b-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "unsloth/Qwen3.5-4B-GGUF",
+          "byo": true
+        },
+        {
+          "name": "qwen3.8-27b-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "lfm3-1.7b-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "gemma-4-12b-unified-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "domyn-edge-sft-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "raon-1-mini-preview-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "inkling-2-mini-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "ideogram4-qwen3-vl-8b-encoder-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "local/ideogram4-qwen3-vl-encoder",
+          "byo": true
+        },
+        {
+          "name": "minimax-h3-qwen3-vl-32b-encoder-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "local/minimax-h3-qwen3-vl-encoder",
+          "byo": true
+        }
+      ]
+    },
+    "audio.synthesize": {
+      "providers": [
+        "aws_polly",
+        "azure",
+        "azure_speech",
+        "dashscope",
+        "elevenlabs",
+        "fish_audio",
+        "gemini",
+        "glm",
+        "google_cloud_tts",
+        "groq",
+        "mimo",
+        "minimax",
+        "mistral",
+        "nimillm",
+        "openai",
+        "openai_compatible",
+        "openrouter",
+        "siliconflow",
+        "stepfun",
+        "together",
+        "vidu",
+        "volcengine_openspeech",
+        "xai"
+      ],
+      "models": [
+        {
+          "name": "qwen3-tts-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "qwen3-tts",
+          "byo": true
+        },
+        {
+          "name": "local/qwen3-tts",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3tts",
+          "byo": true
+        },
+        {
+          "name": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+          "byo": true
+        },
+        {
+          "name": "qwen3-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "qwen3-tts-base-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-tts-base",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3tts-base",
+          "byo": true
+        },
+        {
+          "name": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+          "byo": true
+        },
+        {
+          "name": "qwen3-tts-voicedesign-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-tts-voicedesign",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3tts-design",
+          "byo": true
+        },
+        {
+          "name": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "byo": true
+        },
+        {
+          "name": "cosyvoice2-local",
+          "byo": true
+        },
+        {
+          "name": "gpt-sovits-local",
+          "byo": true
+        },
+        {
+          "name": "f5-tts-local",
+          "byo": true
+        },
+        {
+          "name": "piper-local",
+          "byo": true
+        },
+        {
+          "name": "kokoro-local",
+          "byo": true
+        },
+        {
+          "name": "voxcpm2-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "voxmel-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "chatterbox-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/chatterbox-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/chatterbox-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "confucius4-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/confucius4-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/confucius4-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "dots-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/dots-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/dots-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "dramabox-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/dramabox-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/dramabox-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "fish-audio-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/fish-audio-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/fish-audio-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "glm-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/glm-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/glm-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "higgs-audio-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/higgs-audio-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/higgs-audio-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "index-tts2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/index-tts2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/index-tts2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "inflect-v2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/inflect-v2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/inflect-v2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "irodori-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/irodori-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/irodori-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "miotts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/miotts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/miotts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "moss-tts-local-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/moss-tts-local-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/moss-tts-local-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "moss-tts-nano-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/moss-tts-nano-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/moss-tts-nano-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "neutts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/neutts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/neutts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "omnivoice-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/omnivoice-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/omnivoice-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "outetts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/outetts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/outetts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "pocket-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/pocket-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/pocket-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "qwen3-tts-audio-cpp-base-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-tts-base-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3-tts-base-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "supertonic-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/supertonic-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/supertonic-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "vibevoice-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/vibevoice-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/vibevoice-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "vietneu-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/vietneu-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/vietneu-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "voxcpm2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/voxcpm2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/voxcpm2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "minimax-h3-audio-cpp-tts-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/minimax-h3-audio-cpp-tts",
+          "byo": true
+        },
+        {
+          "name": "speech/minimax-h3-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "vevo2-audio-cpp-tts-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/vevo2-audio-cpp-tts",
+          "byo": true
+        },
+        {
+          "name": "speech/vevo2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "fish-drama3-small-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "kitten-tts2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "plapre3-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ]
+    },
+    "audio.transcribe": {
+      "providers": [
+        "azure",
+        "dashscope",
+        "gemini",
+        "glm",
+        "groq",
+        "mimo",
+        "mistral",
+        "nimillm",
+        "openai",
+        "openai_compatible",
+        "openrouter",
+        "siliconflow",
+        "together",
+        "volcengine_openspeech",
+        "xai"
+      ],
+      "models": [
+        {
+          "name": "whisper-large-v3-turbo-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "whisper-large-v3-local",
+          "byo": true
+        },
+        {
+          "name": "local/whisper-large-v3",
+          "byo": true
+        },
+        {
+          "name": "speech/whisper-large-v3",
+          "byo": true
+        },
+        {
+          "name": "qwen3-asr-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-asr",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3asr",
+          "byo": true
+        },
+        {
+          "name": "Qwen/Qwen3-ASR-0.6B",
+          "byo": true
+        },
+        {
+          "name": "qwen3-asr-transformers-0.6b-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-asr-transformers-0.6b",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3asr-transformers-0.6b",
+          "byo": true
+        },
+        {
+          "name": "Qwen/Qwen3-ASR-0.6B-hf",
+          "byo": true
+        },
+        {
+          "name": "qwen3-asr-transformers-1.7b-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-asr-transformers-1.7b",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3asr-transformers-1.7b",
+          "byo": true
+        },
+        {
+          "name": "Qwen/Qwen3-ASR-1.7B-hf",
+          "byo": true
+        },
+        {
+          "name": "citrinet-asr-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "fun-asr-nano-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "higgs-audio-stt-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "hviske-asr-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "kroko-asr-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "nemotron-asr-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "parakeet-tdt-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "qwen3-asr-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "sense-asr-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "vibevoice-asr-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "voxtral-realtime-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ]
+    },
+    "image.generate": {
+      "providers": [
+        "azure",
+        "dashscope",
+        "flux",
+        "gemini",
+        "glm",
+        "ideogram",
+        "kimi",
+        "kling",
+        "luma",
+        "minimax",
+        "nimillm",
+        "openai",
+        "openai_compatible",
+        "openrouter",
+        "siliconflow",
+        "stability",
+        "together",
+        "vidu",
+        "volcengine",
+        "xai"
+      ],
+      "models": [
+        {
+          "name": "qwen-image-21-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "sdxl-base-1.0-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "minimax-h3-image-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "flux3-image-klein-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "flux.1-schnell-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "local/flux.1-schnell",
+          "byo": true
+        },
+        {
+          "name": "media/flux.1-schnell",
+          "byo": true
+        },
+        {
+          "name": "z-image-turbo-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "ideogram4-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "ideogram4-uncond-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "local/ideogram4-uncond",
+          "byo": true
+        },
+        {
+          "name": "qwen-image-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "qwen-image-edit-2511-local",
+          "byo": false,
+          "kind": "weights"
+        }
+      ]
+    },
+    "text.embed": {
+      "providers": [
+        "azure",
+        "cohere",
+        "dashscope",
+        "fireworks",
+        "gemini",
+        "glm",
+        "mistral",
+        "nimillm",
+        "openai",
+        "openai_compatible",
+        "openrouter",
+        "qianfan",
+        "siliconflow",
+        "together",
+        "volcengine"
+      ],
+      "models": [
+        {
+          "name": "nomic-embed-text-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "local/nomic-embed-text",
+          "byo": true
+        },
+        {
+          "name": "llama/nomic-embed-text",
+          "byo": true
+        },
+        {
+          "name": "qwen3-embedding-0.6b-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "Qwen/Qwen3-Embedding-0.6B-GGUF",
+          "byo": true
+        },
+        {
+          "name": "embeddinggemma-2-text-local",
+          "byo": false,
+          "kind": "weights"
+        }
+      ]
+    },
+    "video.generate": {
+      "providers": [
+        "azure",
+        "dashscope",
+        "flux",
+        "gemini",
+        "glm",
+        "kling",
+        "luma",
+        "minimax",
+        "nimillm",
+        "openai",
+        "openai_compatible",
+        "openrouter",
+        "pika",
+        "runway",
+        "together",
+        "vidu",
+        "volcengine",
+        "xai"
+      ],
+      "models": [
+        {
+          "name": "wan2.2-ti2v-5b-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "hyperflow-h3-flash-fl2va-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "hyperflow-h3-flash-ref2va-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "minimax-h3-fl2va-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "minimax-h3-ref2va-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "local/minimax-h3-ref2va",
+          "byo": true
+        },
+        {
+          "name": "wan2.1-video-local",
+          "byo": true
+        },
+        {
+          "name": "local/wan2.1-video",
+          "byo": true
+        },
+        {
+          "name": "media/wan2.1-video",
+          "byo": true
+        }
+      ]
+    },
+    "text.rerank": {
+      "providers": [
+        "cohere",
+        "dashscope",
+        "nimillm",
+        "openai_compatible",
+        "siliconflow"
+      ],
+      "models": []
+    },
+    "realtime.interact": {
+      "providers": [
+        "dashscope",
+        "gemini",
+        "nimillm",
+        "openai",
+        "openai_compatible",
+        "vidu",
+        "xai"
+      ],
+      "models": []
+    },
+    "voice.create": {
+      "providers": [
+        "dashscope",
+        "elevenlabs",
+        "fish_audio",
+        "gemini",
+        "mimo",
+        "mistral",
+        "stepfun",
+        "vidu"
+      ],
+      "models": [
+        {
+          "name": "qwen3-tts-base-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-tts-base",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3tts-base",
+          "byo": true
+        },
+        {
+          "name": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+          "byo": true
+        },
+        {
+          "name": "qwen3-tts-voicedesign-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-tts-voicedesign",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3tts-design",
+          "byo": true
+        },
+        {
+          "name": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "byo": true
+        },
+        {
+          "name": "voxmel-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "chatterbox-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/chatterbox-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/chatterbox-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "confucius4-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/confucius4-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/confucius4-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "dots-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/dots-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/dots-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "dramabox-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/dramabox-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/dramabox-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "fish-audio-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/fish-audio-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/fish-audio-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "glm-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/glm-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/glm-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "higgs-audio-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/higgs-audio-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/higgs-audio-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "index-tts2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/index-tts2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/index-tts2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "irodori-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/irodori-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/irodori-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "miotts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/miotts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/miotts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "moss-tts-local-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/moss-tts-local-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/moss-tts-local-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "moss-tts-nano-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/moss-tts-nano-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/moss-tts-nano-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "omnivoice-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/omnivoice-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/omnivoice-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "outetts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/outetts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/outetts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "pocket-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/pocket-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/pocket-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "qwen3-tts-audio-cpp-base-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/qwen3-tts-base-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/qwen3-tts-base-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "vibevoice-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/vibevoice-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/vibevoice-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "vietneu-tts-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/vietneu-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/vietneu-tts-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "voxcpm2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/voxcpm2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "speech/voxcpm2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "vevo2-audio-cpp-tts-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "local/vevo2-audio-cpp-tts",
+          "byo": true
+        },
+        {
+          "name": "speech/vevo2-audio-cpp",
+          "byo": true
+        },
+        {
+          "name": "fish-drama3-small-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "kitten-tts2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "plapre3-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ]
+    },
+    "audio.sound_effect.generate": {
+      "providers": [
+        "elevenlabs",
+        "vidu"
+      ],
+      "models": []
+    },
+    "music.generate": {
+      "providers": [
+        "elevenlabs",
+        "gemini",
+        "loudly",
+        "minimax",
+        "mubert",
+        "nimillm",
+        "openai_compatible",
+        "soundverse",
+        "stability"
+      ],
+      "models": [
+        {
+          "name": "ace-step-local",
+          "byo": true
+        },
+        {
+          "name": "sidecar/ace-step",
+          "byo": true
+        },
+        {
+          "name": "sidecar/ace-step-turbo",
+          "byo": true
+        },
+        {
+          "name": "minimax-music3-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "musicgen-local",
+          "byo": true
+        },
+        {
+          "name": "sidecar/musicgen",
+          "byo": true
+        },
+        {
+          "name": "sidecar/transformers-musicgen",
+          "byo": true
+        },
+        {
+          "name": "audiocraft-musicgen-sidecar",
+          "byo": true
+        },
+        {
+          "name": "sidecar/audiocraft-musicgen",
+          "byo": true
+        },
+        {
+          "name": "stable-audio-open-sidecar",
+          "byo": true
+        },
+        {
+          "name": "sidecar/stable-audio-open",
+          "byo": true
+        },
+        {
+          "name": "sidecar/stable-audio-open-default",
+          "byo": true
+        },
+        {
+          "name": "yue2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ]
+    },
+    "text.decide": {
+      "providers": [
+        "gemini",
+        "typesafe"
+      ],
+      "models": []
+    },
+    "world.generate": {
+      "providers": [
+        "spaitial",
+        "worldlabs"
+      ],
+      "models": []
+    },
+    "video.portrait.animate": {
+      "providers": [
+        "vidu"
+      ],
+      "models": []
+    },
+    "video.transform": {
+      "providers": [
+        "vidu"
+      ],
+      "models": []
+    },
+    "video.upscale": {
+      "providers": [
+        "vidu"
+      ],
+      "models": [
+        {
+          "name": "relayvsr-2x-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "relayvsr-4x-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "seedvr2-3b-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "seedvr2-7b-sharp-local",
+          "byo": false,
+          "kind": "weights"
+        }
+      ]
+    },
+    "vision.locate": {
+      "providers": [],
+      "models": [
+        {
+          "name": "locateanything-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "grounding-dino-tiny-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "grounding-dino-base-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ]
+    },
+    "vision.hand_landmarks": {
+      "providers": [],
+      "models": [
+        {
+          "name": "mediapipe-palm-onnx-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "mediapipe-hand-onnx-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ]
+    },
+    "image.normal_map": {
+      "providers": [],
+      "models": [
+        {
+          "name": "deepbump-onnx-local",
+          "byo": false,
+          "kind": "verified-github-commit-files"
+        }
+      ]
+    },
+    "image.upscale": {
+      "providers": [],
+      "models": [
+        {
+          "name": "relayvsr-2x-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "relayvsr-4x-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "seedvr2-3b-local",
+          "byo": false,
+          "kind": "weights"
+        },
+        {
+          "name": "seedvr2-7b-sharp-local",
+          "byo": false,
+          "kind": "weights"
+        }
+      ]
+    },
+    "music.transcribe": {
+      "providers": [],
+      "models": [
+        {
+          "name": "sheetsage2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "basic-pitch-onnx-local",
+          "byo": false,
+          "kind": "verified-github-commit-files"
+        }
+      ]
+    },
+    "audio.voice.convert": {
+      "providers": [],
+      "models": [
+        {
+          "name": "vevo2-audio-cpp-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ]
+    },
+    "audio.separate": {
+      "providers": [],
+      "models": [
+        {
+          "name": "spleeter-2stems-local",
+          "byo": false,
+          "kind": "verified-release-archive"
+        },
+        {
+          "name": "spleeter-4stems-local",
+          "byo": false,
+          "kind": "verified-release-archive"
+        }
+      ]
+    }
+  }
+}

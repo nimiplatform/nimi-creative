@@ -1,0 +1,14 @@
+SHOT day.blend 3000 1560 719 1 1 22.0
+Info: No missing files
+SHOT night.blend 3000 1560 721 1 1 22.0
+Info: No missing files
+SHOT bookshop.blend 1600 1600 299 1 1 10.479999542236328
+Info: No missing files
+SHOT kit.blend 1560 1248 60 1 1 7.78000020980835
+Info: No missing files
+SHOT plug.blend 1560 1248 59 1 1 7.889999866485596
+Info: No missing files
+SHOT cup.blend 1560 1248 89 1 1 8.149999618530273
+Info: No missing files
+SHOT parcel.blend 1560 1248 18 1 1 7.619999885559082
+Info: No missing files

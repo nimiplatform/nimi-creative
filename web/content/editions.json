@@ -1,0 +1,1394 @@
+{
+  "actual": {
+    "id": "io.github.nimiplatform.actual",
+    "version": "26.12.1",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "advisor",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Budget & Spending Advisor"
+      },
+      {
+        "slotId": "ocr",
+        "capabilityContract": "document.ocr",
+        "required": false,
+        "label": "Receipt Scanner (OCR)"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "demo-entry-only",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "asbplayer": {
+    "id": "io.github.nimiplatform.asbplayer",
+    "version": "1.25.1",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "tutor",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Subtitle Tutor"
+      },
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "AI Subtitle Transcriber"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "subtitle-settings",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "bolt-diy": {
+    "id": "io.github.nimiplatform.bolt-diy",
+    "version": "1.0.5",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Chat Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "draft-sidebar",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "calino": {
+    "id": "io.github.nimiplatform.calino",
+    "version": "0.44.1",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "planner",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Schedule Assistant"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "calendar-setup",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "cboard": {
+    "id": "io.github.nimiplatform.cboard",
+    "version": "0.1.3",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "composer",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Sentence Expander & Board Builder"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Neural Voice"
+      },
+      {
+        "slotId": "pictogram",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Custom Pictogram Generator"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "symbol-board",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "chatbox": {
+    "id": "io.github.nimiplatform.chatbox",
+    "version": "0.0.3",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Chat Model"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Image Creator"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "draft-template",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "circuitjs1": {
+    "id": "io.github.nimiplatform.circuitjs1",
+    "version": "5.0.7",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "designer",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Circuit Designer & Tutor"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "circuit-view",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "data-formulator": {
+    "id": "io.github.nimiplatform.data-formulator",
+    "version": "0.1.2",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "pc-app-tunnel",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Analysis Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "deeptutor": {
+    "id": "org.nimiplatform.deeptutor",
+    "version": "1.6.24",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "pc-app-tunnel",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Learning & Writing"
+      },
+      {
+        "slotId": "embed",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Document Embeddings"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Read-Aloud Speech"
+      },
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Speech Transcription"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Image Generation"
+      },
+      {
+        "slotId": "video",
+        "capabilityContract": "video.generate",
+        "required": false,
+        "label": "Video Generation"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "deer-flow": {
+    "id": "io.github.nimiplatform.deer-flow",
+    "version": "2.3.1",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Chat & Agent"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Image Generation"
+      },
+      {
+        "slotId": "video",
+        "capabilityContract": "video.generate",
+        "required": false,
+        "label": "Video Generation"
+      },
+      {
+        "slotId": "music",
+        "capabilityContract": "music.generate",
+        "required": false,
+        "label": "Music Generation"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Speech Synthesis"
+      },
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Speech Transcription"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "public-sample-login",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "drawnix": {
+    "id": "io.github.nimiplatform.drawnix",
+    "version": "0.0.5",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Mind Map & Flowchart Generator"
+      },
+      {
+        "slotId": "illustration",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "AI Board Illustration"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sketch-tools",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "gdevelop": {
+    "id": "io.github.nimiplatform.gdevelop",
+    "version": "5.6.291",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "designer",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Game Designer & Event Architect"
+      },
+      {
+        "slotId": "sprites",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "AI 2D Sprite & Concept Artist"
+      },
+      {
+        "slotId": "sfx",
+        "capabilityContract": "audio.sound_effect.generate",
+        "required": false,
+        "label": "AI Game Sound Designer"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "editor-language",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "hydra": {
+    "id": "io.github.nimiplatform.hydra",
+    "version": "1.5.3",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "synth",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Visual Patch Director"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "patches",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "inscape": {
+    "id": "nimi.inscape",
+    "version": "0.1.11",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Local Text Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "io-github-nimiplatform-ai-pose-gallery-zh": {
+    "id": "io.github.nimiplatform.ai-pose-gallery-zh",
+    "version": "2.0.3",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "image.generate",
+        "required": true,
+        "label": "Image Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "jev-search": {
+    "id": "io.github.nimiplatform.jev-search",
+    "version": "0.1.5",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.decide",
+        "required": true,
+        "label": "Decision Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "draft-theme",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "jev-ultrafast": {
+    "id": "io.github.nimiplatform.jev-ultrafast",
+    "version": "0.1.4",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "decide",
+        "capabilityContract": "text.decide",
+        "required": true,
+        "label": "Action Decision Model"
+      },
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Field Writer Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "magicmirror": {
+    "id": "io.github.nimiplatform.magicmirror",
+    "version": "2.38.1",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "companion",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Mirror Companion Briefing"
+      },
+      {
+        "slotId": "voice",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Spoken Mirror Briefing"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "widgets",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "molstar": {
+    "id": "io.github.nimiplatform.molstar",
+    "version": "6.0.2",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "scientist",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Structural Biology & Chemistry Tutor"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "viewer-panel-toggle",
+    "checked": "2026-12-23T10:04:51.320Z"
+  },
+  "moneyprinterturbo": {
+    "id": "moneyprinterturbo.studio",
+    "version": "0.1.3",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "pc-app-tunnel",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Script & Copy"
+      },
+      {
+        "slotId": "embed",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Material Matching"
+      },
+      {
+        "slotId": "narration",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Narration Voice"
+      },
+      {
+        "slotId": "subtitle",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Subtitle Alignment"
+      },
+      {
+        "slotId": "voice",
+        "capabilityContract": "voice.create",
+        "required": false,
+        "label": "Reference Voice"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "AI Images"
+      },
+      {
+        "slotId": "video",
+        "capabilityContract": "video.generate",
+        "required": false,
+        "label": "AI Video Clips"
+      },
+      {
+        "slotId": "music",
+        "capabilityContract": "music.generate",
+        "required": false,
+        "label": "Background Music"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "next-ai-draw-io": {
+    "id": "io.github.nimiplatform.next-ai-draw-io",
+    "version": "0.4.26",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Diagram Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "draft-prompts",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "nextchat": {
+    "id": "io.github.nimiplatform.nextchat",
+    "version": "2.16.5",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Chat Model"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Image Generation"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Read-Aloud Speech"
+      },
+      {
+        "slotId": "realtime",
+        "capabilityContract": "realtime.interact",
+        "required": false,
+        "label": "Realtime Voice"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sample-chat",
+    "checked": "2026-12-23T06:16:04.887Z"
+  },
+  "note-gen": {
+    "id": "io.github.nimiplatform.note-gen",
+    "version": "0.40.4",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Writing & Chat Model"
+      },
+      {
+        "slotId": "embed",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Embedding Model"
+      },
+      {
+        "slotId": "rerank",
+        "capabilityContract": "text.rerank",
+        "required": false,
+        "label": "Rerank Model"
+      },
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Transcription Model"
+      },
+      {
+        "slotId": "ocr",
+        "capabilityContract": "document.ocr",
+        "required": false,
+        "label": "Read text in images"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Speech Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "draft-preview-export",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "odd-bureau": {
+    "id": "nimi.odd-bureau",
+    "version": "0.1.7",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "vision",
+        "capabilityContract": "vision.locate",
+        "required": true,
+        "label": "Object Vision"
+      },
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Story & Play"
+      },
+      {
+        "slotId": "voice",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Object Voice"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "open-notebook": {
+    "id": "io.github.nimiplatform.open-notebook",
+    "version": "1.15.3",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "pc-app-tunnel",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Research & Analysis"
+      },
+      {
+        "slotId": "embed",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Semantic Search Embeddings"
+      },
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Audio Transcription"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Podcast Narration"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "open-pencil": {
+    "id": "io.github.nimiplatform.open-pencil",
+    "version": "0.18.5",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Design Model"
+      },
+      {
+        "slotId": "review",
+        "capabilityContract": "text.generate",
+        "required": false,
+        "label": "Design review"
+      },
+      {
+        "slotId": "vision",
+        "capabilityContract": "text.generate",
+        "required": false,
+        "label": "Image input"
+      },
+      {
+        "slotId": "fast",
+        "capabilityContract": "text.generate",
+        "required": false,
+        "label": "Conversation titles"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "edit-save-fig-reopen-and-save",
+    "checked": "2026-12-23T06:16:04.887Z"
+  },
+  "opencut": {
+    "id": "io.github.nimiplatform.opencut",
+    "version": "0.1.1",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Caption Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sample-selection",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "opendaw": {
+    "id": "io.github.nimiplatform.opendaw",
+    "version": "0.5.2",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "producer",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Music Producer & Arranger"
+      },
+      {
+        "slotId": "compose",
+        "capabilityContract": "music.generate",
+        "required": false,
+        "label": "AI Loop & Backing Track Generator"
+      },
+      {
+        "slotId": "separate",
+        "capabilityContract": "audio.separate",
+        "required": false,
+        "label": "AI Stem Separator"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "studio",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "openmontage": {
+    "id": "openmontage.studio",
+    "version": "0.1.5",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "pc-app-tunnel",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Script & Scene Planning"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Storyboard Visuals"
+      },
+      {
+        "slotId": "narration",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Scene Narration"
+      },
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Source Transcription"
+      },
+      {
+        "slotId": "video",
+        "capabilityContract": "video.generate",
+        "required": false,
+        "label": "Scene Video Generation"
+      },
+      {
+        "slotId": "music",
+        "capabilityContract": "music.generate",
+        "required": false,
+        "label": "Soundtrack Generation"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "overtone": {
+    "id": "nimi.overtone",
+    "version": "0.1.13",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "text",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Text generation"
+      },
+      {
+        "slotId": "music",
+        "capabilityContract": "music.generate",
+        "required": true,
+        "label": "Music generation"
+      },
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "music.transcribe",
+        "required": false,
+        "label": "Recording transcription"
+      },
+      {
+        "slotId": "voice-convert",
+        "capabilityContract": "audio.voice.convert",
+        "required": false,
+        "label": "Voice conversion"
+      },
+      {
+        "slotId": "separate",
+        "capabilityContract": "audio.separate",
+        "required": false,
+        "label": "Stem separation"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "paperless-ai": {
+    "id": "io.github.nimiplatform.paperless-ai",
+    "version": "4.8.5",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Classification & Chat"
+      },
+      {
+        "slotId": "embed",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Archive Embeddings"
+      },
+      {
+        "slotId": "ocr",
+        "capabilityContract": "document.ocr",
+        "required": false,
+        "label": "Document OCR"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "parchment": {
+    "id": "io.github.nimiplatform.parchment",
+    "version": "2026.8.23",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "companion",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Story Companion"
+      },
+      {
+        "slotId": "art",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Scene Illustrator"
+      },
+      {
+        "slotId": "voice",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Narrator Voice"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "library",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "parentos": {
+    "id": "nimi.parentos",
+    "version": "0.1.14",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": false,
+        "label": "Text generation"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Audio transcription"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "peri": {
+    "id": "io.github.nimiplatform.peri",
+    "version": "2.6.8",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "wellness",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Private Wellness Reflection"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "calendar-view",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "presenton": {
+    "id": "io.github.nimiplatform.presenton",
+    "version": "0.9.12",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "pc-app-tunnel",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Writing & Editing"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Generated Images"
+      },
+      {
+        "slotId": "embed",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Icon & Document Search"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "prompt-optimizer": {
+    "id": "io.github.nimiplatform.prompt-optimizer",
+    "version": "2.18.3",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "text",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Text Model"
+      },
+      {
+        "slotId": "review",
+        "capabilityContract": "text.generate",
+        "required": false,
+        "label": "Comparison text model"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Image Model"
+      },
+      {
+        "slotId": "image-compare",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Comparison image model"
+      },
+      {
+        "slotId": "video",
+        "capabilityContract": "video.generate",
+        "required": false,
+        "label": "Video Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "draft-login",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "qwerty-learner": {
+    "id": "io.github.nimiplatform.qwerty-learner",
+    "version": "0.1.0",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "tutor",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "AI Vocabulary Tutor"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "AI Pronunciation Speech"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "lessons",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "realm-persona-studio": {
+    "id": "nimi.realm-persona-studio",
+    "version": "0.1.10",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Text Generation"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Image Generation"
+      },
+      {
+        "slotId": "voice",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Voice Synthesis"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "realm-world-studio": {
+    "id": "nimi.realm-world-studio",
+    "version": "0.1.10",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Worldbuilding"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "screenshot-to-code": {
+    "id": "io.github.nimiplatform.screenshot-to-code",
+    "version": "0.1.2",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Code Generation"
+      },
+      {
+        "slotId": "compare",
+        "capabilityContract": "text.generate",
+        "required": false,
+        "label": "Comparison model"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Image Generation"
+      },
+      {
+        "slotId": "locate",
+        "capabilityContract": "vision.locate",
+        "required": false,
+        "label": "Asset Extraction"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "drawing-sample",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "shijing": {
+    "id": "nimi.shijing",
+    "version": "0.1.14",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Main Reading Model"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "sillytavern": {
+    "id": "org.nimiplatform.sillytavern",
+    "version": "1.19.9",
+    "verified": true,
+    "access": "auth-required",
+    "mode": "pc-app-tunnel",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Chat Model"
+      },
+      {
+        "slotId": "embed",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Retrieval Embeddings"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Image Generation"
+      },
+      {
+        "slotId": "speech",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Text-to-Speech"
+      },
+      {
+        "slotId": "transcribe",
+        "capabilityContract": "audio.transcribe",
+        "required": false,
+        "label": "Speech-to-Text"
+      },
+      {
+        "slotId": "decide",
+        "capabilityContract": "text.decide",
+        "required": false,
+        "label": "Expression Classifier"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sign-in-dialog",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "stage": {
+    "id": "nimi.stage",
+    "version": "0.1.7",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "portrait",
+        "capabilityContract": "video.portrait.animate",
+        "required": false,
+        "label": "Portrait performance"
+      },
+      {
+        "slotId": "dialogue",
+        "capabilityContract": "realtime.interact",
+        "required": false,
+        "label": "Hosted conversation"
+      },
+      {
+        "slotId": "transform",
+        "capabilityContract": "video.transform",
+        "required": false,
+        "label": "Video transformation"
+      },
+      {
+        "slotId": "upscale",
+        "capabilityContract": "video.upscale",
+        "required": false,
+        "label": "Video super-resolution"
+      },
+      {
+        "slotId": "image",
+        "capabilityContract": "image.generate",
+        "required": false,
+        "label": "Portrait design"
+      },
+      {
+        "slotId": "video",
+        "capabilityContract": "video.generate",
+        "required": false,
+        "label": "Video generation"
+      },
+      {
+        "slotId": "voiceover",
+        "capabilityContract": "audio.synthesize",
+        "required": false,
+        "label": "Voice-over"
+      },
+      {
+        "slotId": "clone",
+        "capabilityContract": "voice.create",
+        "required": false,
+        "label": "Voice cloning"
+      },
+      {
+        "slotId": "livevoice",
+        "capabilityContract": "voice.create",
+        "required": false,
+        "label": "Live voice cloning"
+      },
+      {
+        "slotId": "effects",
+        "capabilityContract": "audio.sound_effect.generate",
+        "required": false,
+        "label": "Sound design"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "production",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "storybook": {
+    "id": "nimi.storybook",
+    "version": "0.1.14",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "main",
+        "capabilityContract": "text.generate",
+        "required": false,
+        "label": "Narrative Text"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "open-story",
+    "checked": "2026-12-23T05:26:28.335Z"
+  },
+  "storyforge": {
+    "id": "storyforge.novel",
+    "version": "4.0.13",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "writing",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Prose Writing"
+      },
+      {
+        "slotId": "planning",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Story Planning & Worldbuilding"
+      },
+      {
+        "slotId": "review",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Consistency Review & Extraction"
+      },
+      {
+        "slotId": "embedding",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Semantic Retrieval Embedding"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "overview",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "trek": {
+    "id": "io.github.nimiplatform.trek",
+    "version": "5.3.1",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "concierge",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Travel Concierge"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "settings",
+    "checked": "2026-12-23T08:46:14.040Z"
+  },
+  "youth-fantasy-engine": {
+    "id": "nimi.community.youth-fantasy-engine",
+    "version": "3.9.6",
+    "verified": true,
+    "access": "guest-preview",
+    "mode": "direct",
+    "slots": [
+      {
+        "slotId": "writing",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Story Writing"
+      },
+      {
+        "slotId": "review",
+        "capabilityContract": "text.generate",
+        "required": true,
+        "label": "Manuscript Review"
+      },
+      {
+        "slotId": "planning",
+        "capabilityContract": "text.generate",
+        "required": false,
+        "label": "Outline & Utility"
+      },
+      {
+        "slotId": "embedding",
+        "capabilityContract": "text.embed",
+        "required": false,
+        "label": "Semantic Recall"
+      }
+    ],
+    "shell": "0.28.0",
+    "observation": "sample",
+    "checked": "2026-12-23T08:46:14.040Z"
+  }
+}

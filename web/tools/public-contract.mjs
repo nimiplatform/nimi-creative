@@ -1,0 +1,85 @@
+// Exercise the production-neutral route decision and the built HTML together.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import { publicRoute } from './public-routing.mjs'
+const read = (p) => fs.readFileSync('dist/' + p, 'utf8')
+const routes = new Set(JSON.parse(read('routes.json')))
+const exists = (path) => routes.has(path)
+const origin = new URL(read('sitemap.xml').match(/<loc>([^<]+)/)[1]).origin
+const indexed = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]))
+let redirects = 0
+for (const path of routes) {
+  const lang = path.slice(1, 3),
+    key = path.slice(4, -1)
+  const html = read(path.slice(1) + 'index.html')
+  const canonical = origin + path
+  assert.equal(indexed.has(canonical), key !== 'search', path)
+  assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), path)
+  assert.ok(html.includes('property="og:url" content="' + canonical + '"'), path)
+  for (const [prefix, code] of [
+    ['zh', 'zh-CN'],
+    ['en', 'en'],
+  ]) {
+    const pair = '/' + prefix + path.slice(3)
+    assert.ok(
+      exists(pair) && html.includes('hreflang="' + code + '" href="' + origin + pair + '"'),
+      path,
+    )
+  }
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1]
+  assert.ok(
+    image && image.startsWith(origin + '/') && fs.existsSync('dist' + new URL(image).pathname),
+    path,
+  )
+  assert.ok(html.includes('name="twitter:image" content="' + image + '"'), path)
+  assert.equal(publicRoute(new URL(canonical), exists).type, 'page', path)
+  for (const alias of [
+    '/' + (key || 'index') + '.html?locale=' + lang,
+    '/' + key + '?lang=' + lang,
+    path + 'index.html',
+  ]) {
+    const input = new URL(alias, origin)
+    input.searchParams.set('q', 'With spaces 与中文')
+    const route = publicRoute(input, exists)
+    assert.equal(route.type, 'redirect', alias)
+    const next = new URL(route.location, origin)
+    assert.equal(next.origin, origin)
+    assert.equal(next.pathname, path, alias)
+    assert.equal(next.searchParams.get('q'), 'With spaces 与中文')
+    assert.equal(publicRoute(next, exists).type, 'page', alias)
+    redirects++
+  }
+}
+for (const url of indexed) assert.ok(url.startsWith(origin + '/') && exists(new URL(url).pathname), url)
+for (const path of [
+  '/login',
+  '/register',
+  '/account',
+  '/account/apps/open-notebook',
+  '/.well-known/nimi-apps',
+  '/api/',
+]) {
+  const u = new URL(path + '?lang=en&q=test', origin)
+  const before = u.href
+  assert.equal(publicRoute(u, exists).type, 'service')
+  assert.equal(u.href, before)
+}
+const searches = {}
+for (const lang of ['zh', 'en']) {
+  const entries = JSON.parse(read(lang + '/search.json'))
+  for (const { path, group } of entries) {
+    if (group === 'docs') {
+      assert.match(path, /^@docs\/[a-z0-9/#-]*$/)
+      continue
+    } // test:docs resolves every chapter against the independent build.
+    const [key, fragment] = path.split('#')
+    const url = '/' + lang + '/' + (key ? key + '/' : '')
+    assert.ok(exists(url), url)
+    if (fragment) assert.ok(read(url.slice(1) + 'index.html').includes('id="' + fragment + '"'), path)
+  }
+  searches[lang] = entries.length
+}
+const counts = { pages: routes.size, indexed: indexed.size, redirects, searches }
+console.log(counts)
+fs.mkdirSync('output', { recursive: true })
+fs.writeFileSync('output/contract.json', JSON.stringify(counts, null, 2))

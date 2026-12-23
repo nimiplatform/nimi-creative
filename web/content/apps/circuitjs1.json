@@ -1,0 +1,310 @@
+{
+  "schema_version": 2,
+  "app_id": "io.github.nimiplatform.circuitjs1",
+  "slug": "circuitjs1",
+  "publisher_id": "nimi-official",
+  "display_name": "CircuitJS1",
+  "names": {
+    "en": "CircuitJS1",
+    "zh": "CircuitJS1 电路仿真器"
+  },
+  "taglines": {
+    "en": "Flip a switch and follow the waveform",
+    "zh": "拨动开关，跟着波形看电路变化"
+  },
+  "summaries": {
+    "en": "Experiment with circuit examples in the browser. Change a component or close a switch and watch voltage and current change on the schematic and scopes.",
+    "zh": "在浏览器里试验示例电路。调节元件参数或闭合开关，从电路图和示波器观察电压、电流变化。"
+  },
+  "default_locale": "en",
+  "origin": "open-source-adapted",
+  "upstream": {
+    "name": "CircuitJS1",
+    "url": "https://github.com/pfalstad/circuitjs1"
+  },
+  "distribution_modes": [
+    "hosted-web"
+  ],
+  "bundled_target": null,
+  "pc_targets": [],
+  "pc_target_releases": {},
+  "capabilities": [
+    "text.generate"
+  ],
+  "primary_genre": "research-learning",
+  "secondary_genres": [],
+  "tag_ids": [
+    "learning",
+    "diagrams"
+  ],
+  "accent_color": "#21BB8E",
+  "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/0d3f1215341306736565a9060d53bb66306462c0fffb4cc2c8df75e4137f9eb1.png"
+      },
+      "alt": {
+        "en": "CircuitJS1",
+        "zh": "CircuitJS1 电路仿真器"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "CircuitJS1 with a resistor, capacitor and yellow waveform against a dark grid",
+        "zh": "深色网格上的 CircuitJS1 标志、电阻、电容和黄色波形"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "CircuitJS1 with a resistor, capacitor and yellow waveform against a dark grid",
+        "zh": "深色网格上的 CircuitJS1 标志、电阻、电容和黄色波形"
+      },
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "license": "GPL-2.0-or-later",
+  "repository": "https://github.com/nimiplatform/circuitjs1",
+  "safety_summary": {
+    "version": "5.0.7",
+    "declared": true
+  },
+  "displayed_version": null,
+  "web": {
+    "url": "https://circuitjs1.nimi.xyz/",
+    "version": "5.0.7",
+    "client_id": "io.github.nimiplatform.circuitjs1.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
+  "detail_status": "storefront_only",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "io.github.nimiplatform.circuitjs1",
+    "default_locale": "en",
+    "primary_genre": "research-learning",
+    "secondary_genres": [],
+    "tag_ids": [
+      "learning",
+      "diagrams"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "CircuitJS1",
+        "summary": "Experiment with circuit examples in the browser. Change a component or close a switch and watch voltage and current change on the schematic and scopes.",
+        "introduction_markdown": "# CircuitJS1\n\nExperiment with circuit examples in the browser. Change a component or close a switch and watch voltage and current change on the schematic and scopes.\n\n## Try it in your browser without signing in\n\n1. Click the switch in the opening LRC circuit and watch the traces. Change a slider to compare the response.\n2. In **Circuits**, open **Passive Filters** and choose **Low-Pass Filter (RC)**. Use **File** to export your own circuit as text before loading another example.\n\n## Data and limits\n\nGuest editing happens in your browser. Save a file for a lasting copy. A shared circuit link can reveal the schematic, and the web edition does not shorten links.\n\nComplex circuits may need a smaller time step. Lab requests require a Nimi connection and may send the current schematic with your question to the selected model.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/circuitjs1/issues) · [Nimi adaptation](https://github.com/nimiplatform/circuitjs1) · [Upstream project](https://github.com/pfalstad/circuitjs1)\n",
+        "tagline": "Flip a switch and follow the waveform",
+        "highlights": [
+          {
+            "id": "filter-tip",
+            "title": "Try a different circuit",
+            "description": "Load a filter or another built-in example and change its component values to explore the result.",
+            "showcase_id": "filter"
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "CircuitJS1 电路仿真器",
+        "summary": "在浏览器里试验示例电路。调节元件参数或闭合开关，从电路图和示波器观察电压、电流变化。",
+        "introduction_markdown": "# CircuitJS1 电路仿真器\n\n在浏览器里试验示例电路。调节元件参数或闭合开关，从电路图和示波器观察电压、电流变化。\n\n## 无需登录，在浏览器中试用\n\n1. 点击初始 LRC 电路中的开关，观察波形，再拖动滑块对比响应。\n2. 打开 **Circuits** 下的 **Passive Filters**，选择 **Low-Pass Filter (RC)**。切换示例前，可以用 **File** 把自己的电路导出为文本。\n\n## 数据与限制\n\n访客可以直接在浏览器中编辑。请用文件保留长期副本。分享链接会包含电路信息，网页版不提供短链接。\n\n复杂电路可能需要调小仿真步长。实验室功能需要连接 Nimi，提问时可能会把当前电路图一并发送给所选模型。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/circuitjs1/issues) · [Nimi 适配源码](https://github.com/nimiplatform/circuitjs1) · [上游项目](https://github.com/pfalstad/circuitjs1)\n",
+        "tagline": "拨动开关，跟着波形看电路变化",
+        "highlights": [
+          {
+            "id": "filter-tip",
+            "title": "从内置电路开始实验",
+            "description": "载入滤波器等内置示例，改变元件参数，观察电路响应。",
+            "showcase_id": "filter"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/0d3f1215341306736565a9060d53bb66306462c0fffb4cc2c8df75e4137f9eb1.png"
+        },
+        "alt": {
+          "en": "CircuitJS1",
+          "zh": "CircuitJS1 电路仿真器"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "CircuitJS1 with a resistor, capacitor and yellow waveform against a dark grid",
+          "zh": "深色网格上的 CircuitJS1 标志、电阻、电容和黄色波形"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/9e1e7cb3b4a7ff1d129bdfd8a33695576860337250c255fcffaa847db7ced46d.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "CircuitJS1 with a resistor, capacitor and yellow waveform against a dark grid",
+          "zh": "深色网格上的 CircuitJS1 标志、电阻、电容和黄色波形"
+        },
+        "focal_point": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "showcase": [
+        {
+          "id": "switch",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/0f6f27959a3c41c34e599eab957ab35ecc3a69b342a78e291b56d7cf0e87d63d.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/0f6f27959a3c41c34e599eab957ab35ecc3a69b342a78e291b56d7cf0e87d63d.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/0f6f27959a3c41c34e599eab957ab35ecc3a69b342a78e291b56d7cf0e87d63d.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Close a switch",
+            "zh": "闭合开关"
+          },
+          "caption": {
+            "en": "Start with the LRC circuit. Click the switch, then watch the traces below the diagram as the voltage changes.",
+            "zh": "从 LRC 电路入手，点击开关，观察电压变化时图下方的示波器曲线。"
+          },
+          "alt": {
+            "en": "Sample LRC circuit with the switch closed and traces for the inductor, capacitor and resistor",
+            "zh": "示例 LRC 电路已闭合开关，下方显示电感、电容和电阻的曲线"
+          }
+        },
+        {
+          "id": "filter",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/fbc092a667794c7df13bf82ec4165d47102c42a419018414c45dc41c6338f281.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/fbc092a667794c7df13bf82ec4165d47102c42a419018414c45dc41c6338f281.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.circuitjs1/fbc092a667794c7df13bf82ec4165d47102c42a419018414c45dc41c6338f281.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Compare two signals",
+            "zh": "对照输入和输出"
+          },
+          "caption": {
+            "en": "Open the RC low-pass filter from the passive filters menu. Compare its input sweep with the output and try a different resistance.",
+            "zh": "在无源滤波器菜单中选择 RC 低通滤波器。对照扫频输入与输出，再换一个电阻值试试。"
+          },
+          "alt": {
+            "en": "Sample RC low-pass filter with a signal source, a resistor, a capacitor and two scope plots",
+            "zh": "示例 RC 低通滤波器包含信号源、电阻和电容，下方有两组示波器曲线"
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#21BB8E",
+    "surface_tone": "dark"
+  },
+  "technical": null
+}

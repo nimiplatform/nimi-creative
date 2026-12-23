@@ -1,0 +1,309 @@
+{
+  "created": "2026-12-23T09:22:41.618Z",
+  "live": {
+    "version": "0.4.0",
+    "catalog": "1039f9a94abab4bb78b871f5cc466e11cc0eb3880d8eabe6a336740d57953c3c",
+    "checked": "2026-12-23T09:21:13.411Z",
+    "feeds": [
+      "macos-arm64",
+      "windows-amd64"
+    ],
+    "details": 51,
+    "issues": []
+  },
+  "hosted": {
+    "entries": 47,
+    "checked": "2026-12-23T09:07:06.079Z",
+    "unconfirmed": []
+  },
+  "web": {
+    "pages": 486,
+    "indexed": 484,
+    "redirects": 1458,
+    "searches": {
+      "zh": 353,
+      "en": 353
+    }
+  },
+  "docs": {
+    "pages": 146,
+    "internal": 1455,
+    "webToDocs": 74,
+    "docsToWeb": 50,
+    "axeCases": 40,
+    "errors": [],
+    "axeIssues": []
+  },
+  "axe": [],
+  "scenarios": {
+    "log": [
+      {
+        "id": "chromium-desktop",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "chromium-desktop",
+        "name": "early preview is labelled and guide stays outside workspace"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "chromium-touch",
+        "name": "early preview is labelled and guide stays outside workspace"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "webkit-desktop",
+        "name": "early preview is labelled and guide stays outside workspace"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "webkit-touch",
+        "name": "early preview is labelled and guide stays outside workspace"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "a second app, extra requirement and retained checklist"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "different capabilities, invalid and old links"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "two app checklist allows only their shared platform"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "task, topic and direct guest destination"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "scroll a selected tray past the floating control"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "two meanings of offline, retry and real passage"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "readable inventory, preserved chapter"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "a reply is my text, not a generated conversation"
+      },
+      {
+        "id": "firefox-desktop",
+        "name": "early preview is labelled and guide stays outside workspace"
+      }
+    ],
+    "failures": []
+  },
+  "journeys": 70,
+  "pair": 30,
+  "continuity": 26,
+  "migration": 98,
+  "sampleEntries": 328,
+  "lifecycle": [
+    "published edition without preview",
+    "profile without chat",
+    "portrait order independent of address",
+    "withdraw web version only",
+    "pause a guest action and retain desktop",
+    "reject a stale guest description for a different release",
+    "suppress expired web observation",
+    "suppress a withdrawn Home release",
+    "reject blocked application",
+    "reject inconsistent translation and retain last build"
+  ],
+  "localMeasurements": [
+    {
+      "path": "zh/",
+      "mobile": false,
+      "lcp": 84,
+      "cls": 0,
+      "kb": 1892,
+      "bodyKiB": 1910,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/",
+      "mobile": true,
+      "lcp": 72,
+      "cls": 0,
+      "kb": 1892,
+      "bodyKiB": 1910,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "en/",
+      "mobile": false,
+      "lcp": 60,
+      "cls": 0.04615062751142086,
+      "kb": 1554,
+      "bodyKiB": 1573,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "en/",
+      "mobile": true,
+      "lcp": 60,
+      "cls": 0,
+      "kb": 1306,
+      "bodyKiB": 1325,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/apps/",
+      "mobile": false,
+      "lcp": 60,
+      "cls": 0,
+      "kb": 1437,
+      "bodyKiB": 1564,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    },
+    {
+      "path": "zh/apps/",
+      "mobile": true,
+      "lcp": 48,
+      "cls": 0,
+      "kb": 1112,
+      "bodyKiB": 1247,
+      "engineRequests": 0,
+      "exhibitRequests": 0
+    }
+  ],
+  "unverified": [
+    "Home installation and sign-in",
+    "actual model selection, fees, inference and authorization",
+    "host-to-phone continuity",
+    "retention or user preference",
+    "public routing and rollout"
+  ]
+}

@@ -1,0 +1,469 @@
+[
+  {
+    "id": "nimi.zhiyu",
+    "title": "织羽",
+    "short": "遇见新伙伴，延续每一次对话",
+    "art": "/story/app-artwork/nimi.zhiyu/cover.webp",
+    "lead": "从 Nimi Home 打开织羽，发现角色、了解他们的世界，再把喜欢的角色加为伙伴。下次见面，从同一个对话接着聊。",
+    "shots": [
+      {
+        "title": "她的夜市",
+        "caption": "在织羽发现摊主叶小满，从角色介绍打开「鲤灯夜游」。插画取材于她的摊位，地名摘自预装版的角色介绍。",
+        "image": "/story/app-artwork/nimi.zhiyu/show-night-market.zh.webp",
+        "alt": "鲤鱼灯下的夜市摊位插画，旁边是叶小满介绍中的世界名称"
+      },
+      {
+        "title": "从一盏鱼灯聊起",
+        "caption": "问叶小满「今晚，河边哪盏鲤鱼灯最亮？」。在预装版这次对话中，她聊起摊前那盏「拱桥守岁灯」。画中是发送前的示例草稿。",
+        "image": "/story/app-artwork/nimi.zhiyu/show-first-message.zh.webp",
+        "alt": "手把纸羽放在河边窗台上，画面中保留了在织羽输入的示例草稿"
+      }
+    ]
+  },
+  {
+    "id": "nimi.utopia",
+    "title": "NimiUtopia 洞天",
+    "short": "拜访伙伴居住的小岛",
+    "art": "/story/app-artwork/nimi.utopia/cover.webp"
+  },
+  {
+    "id": "nimi.harness",
+    "title": "Nimi Harness",
+    "short": "让伙伴处理任务，逐项确认改动",
+    "art": "/story/app-artwork/nimi.harness/cover.webp"
+  },
+  {
+    "id": "nimi.stage",
+    "title": "Stage",
+    "short": "为角色设计肖像、表演和配音",
+    "art": "/story/app-artwork/nimi.stage/cover.webp",
+    "lead": "为角色设计肖像，和舞台上的伙伴对话，制作视频、配音和音效。",
+    "shots": [
+      {
+        "title": "请河道修复师登台",
+        "caption": "导入罗弥的肖像，写下他的身份，再请他解释清晨渡船停航的原因。画面展示的是开播前的预览。",
+        "image": "/story/app-artwork/nimi.stage/show-portrait-preview.webp",
+        "alt": "实时表演页面左侧是河边的罗弥，右侧是托管模型对话设置和渡船停航的提示词。"
+      },
+      {
+        "title": "清晨的渡船离岸",
+        "caption": "让水拍船身的声音持续五秒，汽笛从第二秒响到结尾。检查好时间后再点「Create」生成。",
+        "image": "/story/app-artwork/nimi.stage/show-sound-cues.webp",
+        "alt": "音效制作表单列出两段重叠的音效，水声从第 0 秒到第 5 秒，汽笛声从第 2 秒到第 5 秒。"
+      }
+    ]
+  },
+  {
+    "id": "nimi.avatar",
+    "title": "Nimi Avatar",
+    "short": "让伙伴以动态形象陪在桌面",
+    "art": "/story/app-artwork/nimi.avatar/cover.webp"
+  },
+  {
+    "id": "nimi.lab",
+    "title": "Nimi Lab",
+    "short": "试一试模型能做什么",
+    "art": "/story/app-artwork/nimi.lab/cover.webp"
+  },
+  {
+    "id": "nimi.polyagent",
+    "title": "PolyAgent",
+    "short": "用模拟资金检验策略",
+    "art": "/story/app-artwork/nimi.polyagent/cover.webp",
+    "lead": "选择伙伴，观察预测市场，设置策略约束，用模拟资金核对订单和持仓。",
+    "shots": [
+      {
+        "title": "一笔没通过检查的候选",
+        "caption": "候选市场的买卖价差超出模拟策略上限。点选这一行，就能在旁边的盘口看到未通过的原因。",
+        "image": "/story/app-artwork/nimi.polyagent/show-01-desk.webp",
+        "alt": "模拟交易工作台列出五个候选市场，右侧展开用电量市场的盘口和价差超限提示。"
+      },
+      {
+        "title": "助理为何继续观察？",
+        "caption": "把建议入场和继续观察的两条决定放在一起看。示例记录中列出了判断理由和引用的结算规则。",
+        "image": "/story/app-artwork/nimi.polyagent/show-02-decisions.webp",
+        "alt": "「Agent 决策」左侧展开两条评估及引用依据，右侧按时间列出模拟运行记录。"
+      },
+      {
+        "title": "逐笔核对模拟成交",
+        "caption": "示例账本中有一笔订单只成交了一部分，剩余部分已取消。图中金额和成交情况均为模拟数据。",
+        "image": "/story/app-artwork/nimi.polyagent/show-04-orders.webp",
+        "alt": "中文订单账本列出四笔模拟买卖的成交额、预估费用和订单状态。"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.airi",
+    "title": "AIRI",
+    "short": "和屏幕前的角色交流",
+    "art": "/story/app-artwork/io.github.nimiplatform.airi/cover.webp",
+    "lead": "选择喜欢的角色，输入文字或录下语音，边看角色的动作边聊天。下次回来，还能接着上次的话题说下去。",
+    "shots": [
+      {
+        "title": "同一个角色的两种模样",
+        "caption": "AIRI 桌面舞台里的两种形象，左侧为 VRM 全身像，右侧为 Live2D 近景。",
+        "image": "/story/app-artwork/io.github.nimiplatform.airi/show-character-models.webp",
+        "alt": "两张并列的桌面舞台原版截图，分别展示蓝发角色的三维形象和插画形象。"
+      },
+      {
+        "title": "听听 Iru 的鼓励",
+        "caption": "左侧是桌面舞台，右侧的真实聊天窗口中，Iru 正在用中文鼓励练习画画的朋友。",
+        "image": "/story/app-artwork/io.github.nimiplatform.airi/show-desktop-chat.webp",
+        "alt": "左边是角色 Iru，右边的桌面聊天窗口显示 Nimi 已连接，并保留画画请求与中文鼓励回复。"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.anything-llm",
+    "title": "AnythingLLM",
+    "short": "向文档提问，回到原文核对",
+    "art": "/story/app-artwork/io.github.nimiplatform.anything-llm/cover.webp",
+    "lead": "在主电脑把文档整理成工作区，从桌面或浏览器针对原文提问，打开回答旁的引用查看相关资料。",
+    "shots": []
+  },
+  {
+    "id": "ai.nimi.dsh",
+    "title": "Nimi DSH",
+    "short": "在不同设备上接着处理任务",
+    "art": "/story/app-artwork/ai.nimi.dsh/cover.webp",
+    "lead": "在主电脑选择工作区和 Nimi 模型，与助手一起完成任务。在浏览器打开同一会话，继续提问并查看结果。",
+    "shots": [
+      {
+        "title": "审阅代码修改",
+        "caption": "在桌面对话旁查看助手提出的文件修改。",
+        "image": "/story/app-artwork/ai.nimi.dsh/show-workspace-diff.zh.webp",
+        "alt": "并排显示的代码差异与任务对话"
+      },
+      {
+        "title": "在浏览器继续任务",
+        "caption": "虚构的种子图书馆请桌面助手整理领取通知，回答确认周六共有 18 包种子。",
+        "image": "/story/app-artwork/ai.nimi.dsh/show-remote-session.zh.webp",
+        "alt": "浏览器会话显示周六领取 18 包种子的通知"
+      },
+      {
+        "title": "选择任务模型",
+        "caption": "在桌面工作区查看可用的本机模型与云端连接。",
+        "image": "/story/app-artwork/ai.nimi.dsh/show-model-settings.zh.webp",
+        "alt": "桌面的本地和云端模型配置界面"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.dyad",
+    "title": "Dyad",
+    "short": "预览每一次代码修改",
+    "art": "/story/app-artwork/io.github.nimiplatform.dyad/cover.webp",
+    "lead": "在本地 Git 工作区中生成、检查代码并实时预览应用。",
+    "shots": [
+      {
+        "title": "新建应用",
+        "caption": "桌面工作区的需求输入框与项目导入按钮。",
+        "image": "/story/app-artwork/io.github.nimiplatform.dyad/show-workspace.webp",
+        "alt": "Dyad 首页显示需求输入框和导入项目按钮。"
+      },
+      {
+        "title": "操作实时预览",
+        "caption": "点击 Wave Counter 的 Add 后计数变为 1，旁边列出本次生成修改的四个文件。",
+        "image": "/story/app-artwork/io.github.nimiplatform.dyad/show-preview.webp",
+        "alt": "桌面预览显示 Wave Counter 的计数为 1。"
+      }
+    ]
+  },
+  {
+    "id": "langcore-live2d-studio",
+    "title": "语核酱 Studio",
+    "short": "调整 Live2D 角色与舞台",
+    "art": "/story/app-artwork/langcore-live2d-studio/cover.webp"
+  },
+  {
+    "id": "io.github.nimiplatform.mealie",
+    "title": "Mealie 家庭食谱本",
+    "short": "把一周的食谱变成购物清单",
+    "art": "/story/app-artwork/io.github.nimiplatform.mealie/cover.webp",
+    "lead": "把食谱存进主 PC 的厨房，安排每天做什么，再把需要的食材加入购物清单。",
+    "shots": [
+      {
+        "title": "照着食谱做一道菜",
+        "caption": "桌面厨房中的示例鹰嘴豆沙拉，份量与烹饪步骤集中展示。",
+        "image": "/story/app-artwork/io.github.nimiplatform.mealie/show-recipe-box.webp",
+        "alt": "Mealie 桌面食谱中的鹰嘴豆沙拉、食材和步骤。"
+      },
+      {
+        "title": "从一道吐司生成购物清单",
+        "caption": "野餐购物清单中列出薄荷黄瓜吐司所需的四项食材。",
+        "image": "/story/app-artwork/io.github.nimiplatform.mealie/show-groceries.webp",
+        "alt": "Mealie 购物清单中列出了酸面包、黄瓜、薄荷叶和酸奶。"
+      },
+      {
+        "title": "在网页打开 PC 厨房食谱",
+        "caption": "将豌豆吐司笔记整理成食谱后，在网页厨房重新查看食材和做法。",
+        "image": "/story/app-artwork/io.github.nimiplatform.mealie/show-web-kitchen.webp",
+        "alt": "Mealie 网页厨房展示豌豆吐司的五项食材和两个制作步骤。"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.open-design",
+    "title": "OpenDesign",
+    "short": "在对话中推敲设计方案",
+    "art": "/story/app-artwork/io.github.nimiplatform.open-design/cover.webp",
+    "lead": "用对话确认设计方向，在同一个项目里修改文件、预览效果并导出作品。",
+    "shots": [
+      {
+        "title": "在浏览器查看海报",
+        "caption": "从网页发送简报后，主电脑生成了《叶脉手记》植物拓印课海报。设计对话和 HTML 预览可在同一项目中查看。",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-design/show-companion.webp",
+        "alt": "网页工作区中，植物拓印课的设计简报与海报预览并列显示"
+      },
+      {
+        "title": "对话与预览",
+        "caption": "在 Windows 工作台中实际生成的邀请函，预览中保留了简报指定的时间与地点。",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-design/show-workspace.webp",
+        "alt": "设计对话与邀请函预览并排显示"
+      },
+      {
+        "title": "导出完成的页面",
+        "caption": "打开项目的导出菜单，可以将邀请函另存为独立 HTML 文件。",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-design/show-export.webp",
+        "alt": "邀请函旁展开的导出菜单"
+      },
+      {
+        "title": "逐页查看幻灯片",
+        "caption": "桌面 App 使用 Simple Deck 模板实际生成的三页中文幻灯片。",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-design/show-slides.webp",
+        "alt": "OpenDesign 中并排显示三页缩略图和当前幻灯片"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.open-pencil",
+    "title": "OpenPencil",
+    "short": "编辑设计文件，导出图层",
+    "art": "/story/app-artwork/io.github.nimiplatform.open-pencil/cover.webp",
+    "lead": "打开设计文件，调整组件与文字排版，再将选中的图层导出为图片或代码。",
+    "shots": [
+      {
+        "title": "设计手册封面",
+        "caption": "设计助手生成《潮汐图集》封面，文字与色带均可单独编辑。",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-pencil/show-web-atlas.zh.webp",
+        "alt": "网页编辑器中选中的深青色 Tidal Atlas 封面，右侧显示图层属性。"
+      },
+      {
+        "title": "用对话创建按钮",
+        "caption": "设计助手已把蓝色按钮添加为新图层。",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-pencil/show-editor.webp",
+        "alt": "蓝色矩形出现在画布上，旁边显示聊天结果和图层树"
+      },
+      {
+        "title": "在画布上测量",
+        "caption": "检查对象之间的距离。",
+        "image": "/story/app-artwork/io.github.nimiplatform.open-pencil/show-spacing.webp",
+        "alt": "带间距测量标注的画布对象"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.pdfmathtranslate",
+    "title": "PDFMathTranslate 论文翻译",
+    "short": "对照原文与译文阅读论文",
+    "art": "/story/app-artwork/io.github.nimiplatform.pdfmathtranslate/cover.webp",
+    "lead": "在电脑上翻译整篇科研论文或指定页码，保存单语译文，或用双语 PDF 逐页对照原文。",
+    "shots": [
+      {
+        "title": "翻译一篇论文",
+        "caption": "浏览器工作区显示已完成的运动学短文，以及单语和双语导出按钮。",
+        "image": "/story/app-artwork/io.github.nimiplatform.pdfmathtranslate/show-workspace.webp",
+        "alt": "PDFMathTranslate 网页工作区，文档列表里有已完成的示例。"
+      },
+      {
+        "title": "逐页对读",
+        "caption": "示例导出的中英文页面保留了相同的速度公式和图线。",
+        "image": "/story/app-artwork/io.github.nimiplatform.pdfmathtranslate/show-bilingual.webp",
+        "alt": "运动学短文的英文页与简体中文页，都有原文中的速度公式。"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.reactive-resume",
+    "title": "Reactive Resume",
+    "short": "从个人经历开始编写简历",
+    "art": "/story/app-artwork/io.github.nimiplatform.reactive-resume/cover.webp",
+    "lead": "在页面编辑器里整理经历和求职材料，使用选定的 Nimi 模型，根据简历已有内容起草修改建议。",
+    "shots": [
+      {
+        "title": "编辑中的简历",
+        "caption": "桌面编辑器中已保存的三页虚构简历。",
+        "image": "/story/app-artwork/io.github.nimiplatform.reactive-resume/show-editor.webp",
+        "alt": "游戏开发者简历第一页与栏目列表"
+      },
+      {
+        "title": "审阅建议摘要",
+        "caption": "助手通过 Nimi 为虚构简历生成了中文摘要建议。",
+        "image": "/story/app-artwork/io.github.nimiplatform.reactive-resume/show-assistant.webp",
+        "alt": "中文修改提案与原始简历并排显示"
+      },
+      {
+        "title": "在浏览器审阅摘要建议",
+        "caption": "浏览器显示主电脑上选定的三页虚构简历，以及等待审阅的模型建议。",
+        "image": "/story/app-artwork/io.github.nimiplatform.reactive-resume/show-browser-editor.webp",
+        "alt": "左侧是职位标题、职业摘要和助手建议，右侧为简历实际分页预览。"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.readest",
+    "title": "Readest 阅读器",
+    "short": "在原文旁保留高亮和笔记",
+    "art": "/story/app-artwork/io.github.nimiplatform.readest/cover.webp",
+    "lead": "将电子书导入个人书库，自选字号与版式阅读，把高亮和笔记留在对应的段落旁。",
+    "shots": [
+      {
+        "title": "带着问题读原文",
+        "caption": "在浏览器里打开示例书《Harbor Signals》，对照加了书签的原文核对助手对港口信号旗的回答。",
+        "image": "/story/app-artwork/io.github.nimiplatform.readest/show-book-chat.webp",
+        "alt": "书页中记录了藏红花色三角旗的用途，旁边的阅读助手引用了同一段话"
+      },
+      {
+        "title": "翻开第一章",
+        "caption": "在 Nimi 桌面版打开《爱丽丝漫游奇境》的第一章，在左侧目录查看当前位置。",
+        "image": "/story/app-artwork/io.github.nimiplatform.readest/show-alice.webp",
+        "alt": "爱丽丝第一章的双栏正文与左侧章节列表"
+      },
+      {
+        "title": "在上下文中查看高亮",
+        "caption": "Readest 上游桌面阅读器中的高亮段落和批注列表。",
+        "image": "/story/app-artwork/io.github.nimiplatform.readest/show-annotations.webp",
+        "alt": "双栏书页中的黄色高亮和左侧批注"
+      },
+      {
+        "title": "夜间阅读",
+        "caption": "Readest 上游桌面阅读器中的深色书页与章节导航。",
+        "image": "/story/app-artwork/io.github.nimiplatform.readest/show-night.webp",
+        "alt": "深色背景下的德文双栏书页和章节列表"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.resume-matcher",
+    "title": "Resume Matcher 简历匹配",
+    "short": "对照职位要求修改简历",
+    "art": "/story/app-artwork/io.github.nimiplatform.resume-matcher/cover.webp",
+    "lead": "导入个人经历，对照职位描述审核修改，排版导出 PDF，并在看板中跟踪投递进度。",
+    "shots": [
+      {
+        "title": "主简历",
+        "caption": "桌面查看器中已完成解析的虚构简历。",
+        "image": "/story/app-artwork/io.github.nimiplatform.resume-matcher/show-master.webp",
+        "alt": "查看器显示虚构求职者林岚的工作经历和教育背景"
+      },
+      {
+        "title": "岗位定制草稿",
+        "caption": "示例分析师职位以及修改程度和简历长度设置。",
+        "image": "/story/app-artwork/io.github.nimiplatform.resume-matcher/show-tailor.webp",
+        "alt": "填有虚构职位描述的定制表单"
+      },
+      {
+        "title": "审核岗位定制建议",
+        "caption": "保存投递版本前，对照原简历检查建议修改。",
+        "image": "/story/app-artwork/io.github.nimiplatform.resume-matcher/show-web-review.webp",
+        "alt": "浏览器中展示虚构分析师简历的两处经历修改及一个可选关键词。"
+      },
+      {
+        "title": "打开已保存的岗位简历",
+        "caption": "保存的岗位版本包含已审核的个人简介和报表分析经历。",
+        "image": "/story/app-artwork/io.github.nimiplatform.resume-matcher/show-web-result.webp",
+        "alt": "浏览器中显示虚构求职者 Robin Vale 为数据质量分析师岗位保存的简历。"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.shinsekai",
+    "title": "Shinsekai",
+    "short": "从小说角色开始写分支剧本",
+    "art": "/story/app-artwork/io.github.nimiplatform.shinsekai/cover.webp",
+    "lead": "在自己的小说库里浏览章节、识别角色，或者在桌面上创作有多种结局的互动剧本。",
+    "shots": [
+      {
+        "title": "雨后图书馆的角色",
+        "caption": "从两章虚构短篇中识别出馆员林月和邮差陈舟。",
+        "image": "/story/app-artwork/io.github.nimiplatform.shinsekai/show-novel-characters.webp",
+        "alt": "网页展示两章目录和两条实际模型角色分析。"
+      },
+      {
+        "title": "通向两种结局的节点",
+        "caption": "在原桌面节点编辑器重新打开《雨后图书馆的地图》的九个节点。",
+        "image": "/story/app-artwork/io.github.nimiplatform.shinsekai/show-story-graph.webp",
+        "alt": "图书馆短剧的场景卡排列在画布上，两条线通往不同结局。"
+      }
+    ]
+  },
+  {
+    "id": "nimiplatform.vane",
+    "title": "Vane",
+    "short": "对照引用检查文档问答",
+    "art": "/story/app-artwork/nimiplatform.vane/cover.webp",
+    "lead": "上传文档、提出问题，并用引文核对回答。连接 PC 上的搜索服务后，还可以结合外部网页开展研究。",
+    "shots": [
+      {
+        "title": "向交接记录提问",
+        "caption": "阅读室用什么信号开门？从文档找到答案，再用编号引用核查。",
+        "image": "/story/app-artwork/nimiplatform.vane/show-cited-answer.webp",
+        "alt": "Vane 根据虚构的杜松站交接记录回答阅读室的开放时间与信号，答案附编号引用。"
+      },
+      {
+        "title": "打开引用，核对原句",
+        "caption": "点开引文，可以看到铜色风筝和 16:15 开放时间的出处。",
+        "image": "/story/app-artwork/nimiplatform.vane/show-source-passage.webp",
+        "alt": "来源窗口展示虚构记录的原文，包括开放时间和风筝信号。"
+      },
+      {
+        "title": "从研究库接着读",
+        "caption": "研究库保存问题、附件和带引文的回答，便于稍后继续查阅。",
+        "image": "/story/app-artwork/nimiplatform.vane/show-saved-library.webp",
+        "alt": "深色主题的研究库中列出虚构的杜松站问题及对应附件。"
+      }
+    ]
+  },
+  {
+    "id": "ai.nimi.videolingo",
+    "title": "VideoLingo",
+    "short": "按时间轴校对双语字幕",
+    "art": "/story/app-artwork/ai.nimi.videolingo/cover.webp",
+    "lead": "导入视频或录音，核对带时间对齐的原文，翻译并校对双语字幕。在浏览器继续处理自己电脑上的同一个项目。",
+    "shots": [
+      {
+        "title": "把原声转成可核对的文字",
+        "caption": "示例录音在电脑上转写。浏览器显示中文原稿和 57 个时间单元，可导出文本后校订。",
+        "image": "/story/app-artwork/ai.nimi.videolingo/show-real-transcription.webp",
+        "alt": "VideoLingo 浏览器工作区中的中文转写、识别语言、时间单元及三个导出按钮。"
+      },
+      {
+        "title": "对照原文校订字幕",
+        "caption": "打开已有字幕项目，把原文和译文放在一起检查，修订稿与模型原稿分别保留。",
+        "image": "/story/app-artwork/ai.nimi.videolingo/show-subtitle-review.zh.webp",
+        "alt": "桌面端并排显示原文和译文的字幕校订工作区。"
+      }
+    ]
+  },
+  {
+    "id": "io.github.nimiplatform.weknora",
+    "title": "WeKnora",
+    "short": "整理文档，建立个人知识库",
+    "art": "/story/app-artwork/io.github.nimiplatform.weknora/cover.webp",
+    "lead": "将文档整理成个人知识库，针对选定的资料提问，随时核对答案引用的原始段落。",
+    "shots": [
+      {
+        "title": "向观察手记提问",
+        "caption": "快速问答比较两次观察，回答新叶数量变化并引用记录。",
+        "image": "/story/app-artwork/io.github.nimiplatform.weknora/show-answer.webp",
+        "alt": "WeKnora 的回答指出新增三盆，并引用了绿色记录册的原文。"
+      },
+      {
+        "title": "核对原始段落",
+        "caption": "点击引用，在答案旁查看高亮的观察日期和计数。",
+        "image": "/story/app-artwork/io.github.nimiplatform.weknora/show-citation.webp",
+        "alt": "来源面板在答案旁高亮显示薄荷观察记录。"
+      }
+    ]
+  }
+]
