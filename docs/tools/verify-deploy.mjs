@@ -2,13 +2,13 @@
 // Always validates an explicit `--dist` directory (fails if search chunks are missing), consumes/cancels
 // all HTTP response bodies so Node exits cleanly, and verifies headers, caching, MIME, search, 404, noindex & indexability.
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { computeDocsDistTreeSha256, sha256 } from '../../tools/release-lib.mjs';
 
-const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
+export const W1_DOCS_DIST_TREE_SHA256 = '5ed909599eccd0af953d2997a7e6ab6be7c89f124fc0171fb1c346f6ce108d00';
 
 export function parseHeadersFile(text) {
   const rules = [];
@@ -131,16 +131,50 @@ export function inspectVerifiedDist(distDir) {
     searchChunks[lang] = { rel, sha256: sha256(buf), bytes: buf.length };
   }
 
-  const assetFiles = fs.readdirSync(path.join(resolved, 'assets')).filter((n) => n.endsWith('.css'));
+  const assetFiles = fs
+    .readdirSync(path.join(resolved, 'assets'))
+    .filter((n) => n.endsWith('.css'))
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   assert.ok(assetFiles.length > 0, 'Expected at least 1 hashed CSS asset in dist/assets');
-  const sampleCssRel = `assets/${assetFiles[0]}`;
-  const sampleCssSha256 = sha256(fs.readFileSync(path.join(resolved, sampleCssRel)));
+  const cssAssets = assetFiles.map((fileName) => {
+    const rel = `assets/${fileName}`;
+    const buf = fs.readFileSync(path.join(resolved, rel));
+    return { rel, sha256: sha256(buf), bytes: buf.length };
+  });
+  const sampleCssRel = cssAssets[0].rel;
+  const sampleCssSha256 = cssAssets[0].sha256;
 
-  return { resolved, searchChunks, sampleCssRel, sampleCssSha256 };
+  const exactFileDigests = {};
+  for (const rel of [
+    'llms.txt',
+    'versions.json',
+    'sections.json',
+    'hashmap.json',
+    'sitemap.xml',
+    'robots.txt',
+    'practice/bookstore-en.md',
+    'practice/bookstore-zh.md',
+  ]) {
+    exactFileDigests[rel] = sha256(fs.readFileSync(path.join(resolved, rel)));
+  }
+  const distTreeSha256 = computeDocsDistTreeSha256(resolved);
+
+  return {
+    resolved,
+    distTreeSha256,
+    searchChunks,
+    cssAssets,
+    sampleCssRel,
+    sampleCssSha256,
+    exactFileDigests,
+  };
 }
 
-export function verifyOfflineArtifact(distDir = path.resolve('docs/.vitepress/dist')) {
-  const { resolved } = inspectVerifiedDist(distDir);
+export function verifyOfflineArtifact(
+  distDir = path.resolve('docs/.vitepress/dist'),
+  { allowHistoricalV100 = false } = {},
+) {
+  const { resolved, distTreeSha256 } = inspectVerifiedDist(distDir);
 
   const versions = JSON.parse(fs.readFileSync(path.join(resolved, 'versions.json'), 'utf8'));
   assert.equal(versions.documents.length, 12, 'Expected 12 machine Markdown documents');
@@ -153,12 +187,15 @@ export function verifyOfflineArtifact(distDir = path.resolve('docs/.vitepress/di
   }
 
   // Verify email_off Scrape Shield protection wraps #app on agent pages containing npm @version strings
-  for (const agentHtmlRel of ['agent.html', 'zh/agent.html']) {
-    const html = fs.readFileSync(path.join(resolved, agentHtmlRel), 'utf8');
-    assert.ok(
-      html.includes('<!--email_off--><div id="app">') && html.includes('<!--/email_off-->'),
-      `${agentHtmlRel} missing <!--email_off--> protection against Cloudflare npm @version obfuscation`,
-    );
+  // (historical W1 docs/v1.0.0 predated email_off and is exempted only when explicitly verifying historical baseline)
+  if (!(allowHistoricalV100 && distTreeSha256 === W1_DOCS_DIST_TREE_SHA256)) {
+    for (const agentHtmlRel of ['agent.html', 'zh/agent.html']) {
+      const html = fs.readFileSync(path.join(resolved, agentHtmlRel), 'utf8');
+      assert.ok(
+        html.includes('<!--email_off--><div id="app">') && html.includes('<!--/email_off-->'),
+        `${agentHtmlRel} missing <!--email_off--> protection against Cloudflare npm @version obfuscation`,
+      );
+    }
   }
 
   for (const [rel, visionUrl] of [
@@ -238,7 +275,7 @@ export function verifyOfflineArtifact(distDir = path.resolve('docs/.vitepress/di
 }
 
 export async function verifyLiveOrigin(origin, { distDir = path.resolve('docs/.vitepress/dist'), expectNoindex = false } = {}) {
-  const { searchChunks, sampleCssRel, sampleCssSha256 } = inspectVerifiedDist(distDir);
+  const { distTreeSha256, searchChunks, cssAssets, exactFileDigests } = inspectVerifiedDist(distDir);
   const base = origin.replace(/\/$/, '');
   const isLocalServe = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/u.test(base);
 
@@ -327,26 +364,32 @@ export async function verifyLiveOrigin(origin, { distDir = path.resolve('docs/.v
     for (const needle of needles) assert.ok(body.includes(needle), `${route} missing ${needle}`);
   }
 
-  // 3. Indexability resources: robots.txt and sitemap.xml
+  // 3. Indexability resources: robots.txt and sitemap.xml (verified against target dist digests)
   const robotsRes = await req('/robots.txt');
   assert.equal(robotsRes.status, 200, '/robots.txt');
   assert.ok(robotsRes.headers.get('content-type')?.includes('text/plain'), '/robots.txt MIME');
-  const robotsBody = await robotsRes.text();
+  const robotsBuf = Buffer.from(await robotsRes.arrayBuffer());
+  const robotsBody = robotsBuf.toString('utf8');
   assert.ok(robotsBody.includes('Allow: /') && robotsBody.includes('https://docs.nimi.ai/sitemap.xml'), '/robots.txt content');
+  assert.equal(sha256(robotsBuf), exactFileDigests['robots.txt'], '/robots.txt SHA-256 mismatch against target dist');
 
   const sitemapRes = await req('/sitemap.xml');
   assert.equal(sitemapRes.status, 200, '/sitemap.xml');
   assert.ok((sitemapRes.headers.get('content-type') || '').includes('xml'), '/sitemap.xml MIME');
-  const sitemapBody = await sitemapRes.text();
+  const sitemapBuf = Buffer.from(await sitemapRes.arrayBuffer());
+  const sitemapBody = sitemapBuf.toString('utf8');
   assert.ok(sitemapBody.includes('<loc>https://docs.nimi.ai/zh/</loc>'), '/sitemap.xml zh entry');
+  assert.equal(sha256(sitemapBuf), exactFileDigests['sitemap.xml'], '/sitemap.xml SHA-256 mismatch against target dist');
 
   // 4. Machine entrypoints: llms.txt, versions.json, sections.json, hashmap.json, 12 .md files + 2 practice .md files
   const llmsRes = await req('/llms.txt');
   assert.equal(llmsRes.status, 200);
   assert.ok(llmsRes.headers.get('content-type')?.includes('text/plain'), 'llms.txt MIME');
   assertRevalidateCache(llmsRes, '/llms.txt');
-  const llmsText = await llmsRes.text();
+  const llmsBuf = Buffer.from(await llmsRes.arrayBuffer());
+  const llmsText = llmsBuf.toString('utf8');
   assert.ok(llmsText.includes('https://docs.nimi.ai/versions.json'), 'llms.txt versions.json link');
+  assert.equal(sha256(llmsBuf), exactFileDigests['llms.txt'], '/llms.txt SHA-256 mismatch against target dist');
 
   let versions = null;
   for (const jsonRoute of ['/versions.json', '/sections.json', '/hashmap.json']) {
@@ -354,7 +397,10 @@ export async function verifyLiveOrigin(origin, { distDir = path.resolve('docs/.v
     assert.equal(r.status, 200, jsonRoute);
     assert.ok(r.headers.get('content-type')?.includes('application/json'), `${jsonRoute} MIME`);
     assertRevalidateCache(r, jsonRoute);
-    const parsed = JSON.parse(await r.text());
+    const buf = Buffer.from(await r.arrayBuffer());
+    const relKey = jsonRoute.slice(1);
+    assert.equal(sha256(buf), exactFileDigests[relKey], `${jsonRoute} SHA-256 mismatch against target dist`);
+    const parsed = JSON.parse(buf.toString('utf8'));
     if (jsonRoute === '/versions.json') versions = parsed;
   }
   assert.equal(versions?.documents?.length, 12, 'Expected 12 documents in /versions.json');
@@ -373,11 +419,12 @@ export async function verifyLiveOrigin(origin, { distDir = path.resolve('docs/.v
     const r = await req(practice);
     assert.equal(r.status, 200, practice);
     assert.ok(r.headers.get('content-type')?.includes('text/markdown'), `${practice} MIME`);
-    const text = await r.text();
-    assert.ok(text.length > 40, `${practice} empty body`);
+    const buf = Buffer.from(await r.arrayBuffer());
+    assert.ok(buf.length > 40, `${practice} empty body`);
+    assert.equal(sha256(buf), exactFileDigests[practice.slice(1)], `${practice} SHA-256 mismatch against target dist`);
   }
 
-  // 5. Mandatory search chunks & immutable hashed CSS asset verification against verified dist
+  // 5. Mandatory search chunks & all immutable hashed CSS assets verification against target dist
   for (const [lang, info] of Object.entries(searchChunks)) {
     const r = await req('/' + info.rel);
     assert.equal(r.status, 200, `Search chunk ${info.rel} HTTP ${r.status}`);
@@ -390,14 +437,20 @@ export async function verifyLiveOrigin(origin, { distDir = path.resolve('docs/.v
     assert.equal(sha256(buf), info.sha256, `Search chunk ${lang} (${info.rel}) SHA-256 mismatch against dist`);
   }
 
-  const cssRes = await req('/' + sampleCssRel);
-  assert.equal(cssRes.status, 200, sampleCssRel);
-  assert.ok(cssRes.headers.get('content-type')?.includes('text/css'), `${sampleCssRel} MIME`);
-  if (!isLocalServe) {
-    const cc = cssRes.headers.get('cache-control') || '';
-    assert.ok(cc.includes('max-age=31536000') && cc.includes('immutable'), `${sampleCssRel} immutable cache: ${cc}`);
+  for (const cssInfo of cssAssets) {
+    const cssRes = await req('/' + cssInfo.rel);
+    assert.equal(cssRes.status, 200, `CSS asset ${cssInfo.rel} HTTP ${cssRes.status}`);
+    assert.ok(cssRes.headers.get('content-type')?.includes('text/css'), `${cssInfo.rel} MIME`);
+    if (!isLocalServe) {
+      const cc = cssRes.headers.get('cache-control') || '';
+      assert.ok(cc.includes('max-age=31536000') && cc.includes('immutable'), `${cssInfo.rel} immutable cache: ${cc}`);
+    }
+    assert.equal(
+      sha256(Buffer.from(await cssRes.arrayBuffer())),
+      cssInfo.sha256,
+      `${cssInfo.rel} SHA-256 mismatch against target dist`,
+    );
   }
-  assert.equal(sha256(Buffer.from(await cssRes.arrayBuffer())), sampleCssSha256, `${sampleCssRel} SHA-256 mismatch`);
 
   // 6. Missing route returns HTTP 404 with 404.html, no-store, and noindex (never 200 SPA fallback)
   const miss = await req('/__nonexistent_docs_probe__', { retry404: false });
@@ -412,7 +465,9 @@ export async function verifyLiveOrigin(origin, { distDir = path.resolve('docs/.v
     /<meta[^>]+name=["']robots["'][^>]+noindex/iu.test(missBody);
   assert.ok(has404Noindex, '404 response must carry noindex via X-Robots-Tag header or 404.html meta tag');
 
-  console.log(`Live Docs HTTP smoke verification passed against ${base} (expectNoindex=${expectNoindex}, searchChunks=en+zh)`);
+  console.log(
+    `Live Docs HTTP smoke verification passed against ${base} (expectNoindex=${expectNoindex}, distTree=${distTreeSha256.slice(0, 12)}…, searchChunks=en+zh, cssAssets=${cssAssets.length})`,
+  );
 }
 
 const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

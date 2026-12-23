@@ -79,8 +79,10 @@ copyDir(dist, path.join(bundleDir, 'dist'), 'dist');
 files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 distOnlyEntries.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 
+// Unified deployed dist/ content identity keeps the `dist/` prefix (`${sha256}  dist/${relPath}\n`),
+// matching CF0/CF2 (`5ed909599eccd0af953d2997a7e6ab6be7c89f124fc0171fb1c346f6ce108d00` for W1 docs/v1.0.0).
 const treeDigest = computeTreeSha256(files);
-const distTreeSha256 = computeTreeSha256(distOnlyEntries);
+const distTreeSha256 = computeTreeSha256(files.filter((f) => f.path.startsWith('dist/')));
 const distColonTreeSha256 = computeColonTreeSha256(distOnlyEntries);
 
 const manuscripts = JSON.parse(fs.readFileSync(path.join(root, 'tools/manuscripts.json'), 'utf8'));
@@ -174,6 +176,13 @@ for (const item of expected) {
 }
 const tree = sha256(expected.map((f) => f.sha256 + '  ' + f.path + '\\n').join(''));
 assert.equal(tree, manifest.summary.treeSha256, 'Tree digest mismatch');
+const distTree = sha256(
+  expected
+    .filter((f) => f.path.startsWith('dist/'))
+    .map((f) => f.sha256 + '  ' + f.path + '\\n')
+    .join(''),
+);
+assert.equal(distTree, manifest.summary.distTreeSha256, 'Deploy distTreeSha256 mismatch');
 for (const lang of ['en', 'zh']) {
   assert.equal(
     seen.filter((p) => p.startsWith('dist/assets/chunks/' + lang + '.data.') && p.endsWith('.js')).length,

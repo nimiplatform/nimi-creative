@@ -43,6 +43,56 @@ export function computeColonTreeSha256(entries) {
   return sha256(sorted.map((f) => `${f.path}:${f.sha256}\n`).join(''))
 }
 
+/**
+ * Walk a Docs `dist` directory and collect deterministic file entries with canonical `dist/` prefix.
+ * Matches CF0 / CF2's canonical deployed `dist` tree digest convention (`${sha256}  dist/${relPath}\n`).
+ */
+export function collectDocsDistEntries(distDir) {
+  const absDist = path.resolve(distDir)
+  assert.ok(fs.existsSync(absDist) && fs.statSync(absDist).isDirectory(), `Missing Docs dist directory: ${absDist}`)
+  const entries = []
+
+  function walk(curDir, relPrefix) {
+    const dirents = fs
+      .readdirSync(curDir, { withFileTypes: true })
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    for (const d of dirents) {
+      if (d.name === '.DS_Store' || d.name.startsWith('._')) continue
+      const full = path.join(curDir, d.name)
+      const st = fs.lstatSync(full)
+      assert.ok(!st.isSymbolicLink(), `Symlink forbidden in Docs dist: ${full}`)
+      const relFromDist = relPrefix ? `${relPrefix}/${d.name}` : d.name
+      if (st.isDirectory()) {
+        walk(full, relFromDist)
+      } else if (st.isFile()) {
+        const buf = fs.readFileSync(full)
+        entries.push({
+          path: `dist/${relFromDist}`,
+          relPath: relFromDist,
+          bytes: buf.length,
+          sha256: sha256(buf),
+        })
+      } else {
+        assert.fail(`Special file forbidden in Docs dist: ${full}`)
+      }
+    }
+  }
+
+  walk(absDist, '')
+  entries.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+  return entries
+}
+
+/**
+ * Compute canonical Docs deployed `dist/` tree SHA-256 (keeping `dist/` prefix).
+ * For historical W1 (`docs/v1.0.0`, deployment `72c06c90-8137-49d7-a390-7d4ead1f3363`),
+ * this produces `5ed909599eccd0af953d2997a7e6ab6be7c89f124fc0171fb1c346f6ce108d00` (493 files),
+ * matching CF0 and CF2 bit-for-bit.
+ */
+export function computeDocsDistTreeSha256(distDir) {
+  return computeTreeSha256(collectDocsDistEntries(distDir))
+}
+
 export function validateSafeArchiveRelPath(relPath) {
   assert.equal(typeof relPath, 'string', 'Archive entry path must be a string')
   assert.ok(relPath.length > 0 && !relPath.includes('\0'), 'Empty or NUL-containing archive path')
@@ -259,6 +309,7 @@ export function extractAndVerifyTarGz({
   destDir,
   expectedWrapperName = null,
   requireCleanMetadata = true,
+  allowLegacySidecars = false,
 }) {
   const gzBuf = fs.readFileSync(tarGzPath)
   const tarBuf = zlib.gunzipSync(gzBuf)
@@ -271,6 +322,7 @@ export function extractAndVerifyTarGz({
   let pendingPax = null
   let extractedFiles = 0
   let extractedDirs = 0
+  let skippedLegacySidecars = 0
   let offset = 0
 
   while (offset < tarBuf.length) {
@@ -321,6 +373,22 @@ export function extractAndVerifyTarGz({
     const combinedName = pendingPax?.path ?? (rawPrefix ? `${rawPrefix}/${rawName}` : rawName)
     pendingPax = null
 
+    if (allowLegacySidecars && !requireCleanMetadata) {
+      const trimmed = combinedName.replace(/\/+$/u, '')
+      const segs = trimmed.split('/')
+      const hasUnsafeTraversal =
+        !trimmed ||
+        trimmed.startsWith('/') ||
+        trimmed.includes('\\') ||
+        trimmed.includes('\0') ||
+        segs.some((s) => s === '' || s === '.' || s === '..')
+      assert.ok(!hasUnsafeTraversal, `Path traversal or invalid archive path: ${combinedName}`)
+      if (segs.some((s) => s.startsWith('._') || s === '.DS_Store')) {
+        skippedLegacySidecars += 1
+        continue
+      }
+    }
+
     const cleanRel = validateSafeArchiveRelPath(combinedName)
     if (expectedWrapperName) {
       assert.ok(
@@ -347,7 +415,7 @@ export function extractAndVerifyTarGz({
     }
   }
 
-  return { extractedDirs, extractedFiles, members: [...seenMembers] }
+  return { extractedDirs, extractedFiles, skippedLegacySidecars, members: [...seenMembers] }
 }
 
 /**

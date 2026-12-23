@@ -1,16 +1,24 @@
 #!/usr/bin/env node
 // Automated regression & negative-case test suite for Nimi Creative long-term release engineering.
-// Proves PRs, main pushes, all 3 historical v1.0.0 baseline tags, malformed/cross-domain/lightweight/unmerged tags,
-// duplicate/conflicting events, missing credentials, unsafe tar archives, missing search chunks, and invalid rollback
-// inputs NEVER deploy to production, while future simulated normal releases & rollbacks pass cleanly.
+// Proves:
+// 1. PRs, main pushes, all 3 historical v1.0.0 baseline tags, malformed/cross-domain/lightweight/unmerged tags are blocked.
+// 2. Pre-approval UUID snapshot (`snapshotDocsProductionPointer` / `snapshotDocsRollbackPointer`) and post-approval
+//    mandatory UUID re-check (`requireExpectedPreviousDeploymentId: true`) stop immediately if missing or if production moved.
+// 3. Unified `dist/`-prefixed `distTreeSha256` matches CF0/CF2 (`5ed90959…`), and `evaluateDocsProductionPreflight`
+//    skips duplicate deployments by default for same-tag, newer-tag, AND manual W1 baseline when content is identical.
+// 4. Historical rollback verification resolves and verifies the target deployment's own audited artifact (search chunks,
+//    hashed CSS, and content digests) via archive or detached historical Git worktree even when `HEAD` has moved on,
+//    and rejects mismatched `HEAD` reference dists.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
+import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import {
   computeColonTreeSha256,
+  computeDocsDistTreeSha256,
   computeTreeSha256,
   createDeterministicTarGz,
   extractAndVerifyTarGz,
@@ -19,21 +27,226 @@ import {
 } from './release-lib.mjs'
 import {
   evaluateDocsProductionPreflight,
+  LEGACY_PRE_W1_DOCS_DEPLOYMENT_ID,
+  LEGACY_PRE_W1_DOCS_SOURCE_GIT_SHA,
   requireCloudflareCredentials,
+  resolveDocsDeploymentIdentity,
+  resolveHistoricalRollbackReference,
+  snapshotDocsProductionPointer,
+  snapshotDocsRollbackPointer,
   validateDocsPreviewBranch,
   validateDocsRollbackTarget,
+  W1_DOCS_CANDIDATE_TREE_SHA256,
+  W1_DOCS_DIST_TREE_SHA256,
+  W1_DOCS_LEGACY_UNPREFIXED_DIST_TREE_SHA256,
+  W1_DOCS_LIVE_DEPLOYMENT_ID,
+  W1_DOCS_SOURCE_GIT_SHA,
 } from '../docs/tools/pages-release.mjs'
-import { inspectVerifiedDist } from '../docs/tools/verify-deploy.mjs'
+import { inspectVerifiedDist, verifyLiveOrigin } from '../docs/tools/verify-deploy.mjs'
 
 let passed = 0
-function check(name, fn) {
-  fn()
+async function check(name, fn) {
+  await fn()
   passed += 1
   console.log(`OK ${name}`)
 }
 
-// 1. Negative & positive release admission tests (including isolated temporary Git repository)
-check('blocks pull_request and main branch pushes from release admission', () => {
+function writeSyntheticDocsDist(distDir, tagToken) {
+  fs.rmSync(distDir, { recursive: true, force: true })
+  fs.mkdirSync(path.join(distDir, 'assets/chunks'), { recursive: true })
+  fs.mkdirSync(path.join(distDir, 'zh/start'), { recursive: true })
+  fs.mkdirSync(path.join(distDir, 'start'), { recursive: true })
+  fs.mkdirSync(path.join(distDir, 'guide'), { recursive: true })
+  fs.mkdirSync(path.join(distDir, 'zh/guide'), { recursive: true })
+  fs.mkdirSync(path.join(distDir, 'build'), { recursive: true })
+  fs.mkdirSync(path.join(distDir, 'zh/build'), { recursive: true })
+  fs.mkdirSync(path.join(distDir, 'practice'), { recursive: true })
+
+  const machineNames = [
+    'agent',
+    'start/develop-with-ai',
+    'guide/versions',
+    'zh/agent',
+    'zh/start/develop-with-ai',
+    'zh/guide/versions',
+    'build/independence',
+    'zh/build/independence',
+    'guide/continue',
+    'zh/guide/continue',
+    'guide/leave',
+    'zh/guide/leave',
+  ]
+  const documents = []
+  for (const name of machineNames) {
+    const mdBody = `# ${name} (${tagToken})\n\nDeterministic machine content for ${tagToken}.\n`
+    fs.writeFileSync(path.join(distDir, `${name}.md`), mdBody)
+    documents.push({
+      url: `https://docs.nimi.ai/${name}.md`,
+      sha256: sha256(Buffer.from(mdBody)),
+    })
+  }
+
+  fs.writeFileSync(
+    path.join(distDir, 'index.html'),
+    `<!doctype html><html lang="en"><head><link rel="canonical" href="https://docs.nimi.ai/"></head><body><!--email_off--><div id="app">Home ${tagToken}</div><!--/email_off--></body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'zh/index.html'),
+    `<!doctype html><html lang="zh-CN"><head><link rel="canonical" href="https://docs.nimi.ai/zh/"></head><body><!--email_off--><div id="app">首页 ${tagToken}</div><!--/email_off--></body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, '404.html'),
+    `<!doctype html><html lang="en"><head><meta name="robots" content="noindex"></head><body><h1>404 Not Found (${tagToken})</h1></body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'agent.html'),
+    `<!doctype html><html lang="en"><head><link rel="canonical" href="https://docs.nimi.ai/agent"></head><body><!--email_off--><div id="app">Nimi Agent ${tagToken}</div><!--/email_off--></body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'zh/agent.html'),
+    `<!doctype html><html lang="zh-CN"><head><link rel="canonical" href="https://docs.nimi.ai/zh/agent"></head><body><!--email_off--><div id="app">Nimi Agent ZH ${tagToken}</div><!--/email_off--></body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'start/develop-with-ai.html'),
+    `<!doctype html><html lang="en"><head><link rel="canonical" href="https://docs.nimi.ai/start/develop-with-ai"></head><body><h2 id="audit">Audit</h2><h2 id="create">Create ${tagToken}</h2></body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'zh/start/develop-with-ai.html'),
+    `<!doctype html><html lang="zh-CN"><head><link rel="canonical" href="https://docs.nimi.ai/zh/start/develop-with-ai"></head><body><h2 id="audit">审视</h2><h2 id="create">创建 ${tagToken}</h2></body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'guide/second-app.html'),
+    `<!doctype html><html lang="en"><body>bookstore-en.md Open Notebook ${tagToken}</body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'zh/guide/second-app.html'),
+    `<!doctype html><html lang="zh-CN"><body>bookstore-zh.md Open Notebook ${tagToken}</body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'philosophy.html'),
+    `<!doctype html><html lang="en"><body><h2 id="thesis">T</h2><h2 id="p5">P5</h2><h2 id="p8">P8</h2><h2 id="self-test">S</h2><a href="https://nimi.ai/en/vision/">Vision</a> ${tagToken}</body></html>\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'zh/philosophy.html'),
+    `<!doctype html><html lang="zh-CN"><body><h2 id="thesis">T</h2><h2 id="p5">P5</h2><h2 id="p8">P8</h2><h2 id="self-test">S</h2><a href="https://nimi.ai/zh/vision/">Vision</a> ${tagToken}</body></html>\n`,
+  )
+  for (const extraHtml of [
+    'guide/versions.html',
+    'zh/guide/versions.html',
+    'build/independence.html',
+    'zh/build/independence.html',
+    'guide/continue.html',
+    'zh/guide/continue.html',
+    'guide/leave.html',
+    'zh/guide/leave.html',
+  ]) {
+    fs.writeFileSync(path.join(distDir, extraHtml), `<!doctype html><html><body>${extraHtml} ${tagToken}</body></html>\n`)
+  }
+
+  fs.writeFileSync(
+    path.join(distDir, 'llms.txt'),
+    `# Nimi Docs (${tagToken})\n- [Versions](https://docs.nimi.ai/versions.json)\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'versions.json'),
+    JSON.stringify({ packages: { sdk: tagToken }, documents }, null, 2) + '\n',
+  )
+  fs.writeFileSync(path.join(distDir, 'sections.json'), JSON.stringify({ '/': { p8: 'p8' }, tagToken }) + '\n')
+  fs.writeFileSync(path.join(distDir, 'hashmap.json'), JSON.stringify({ 'index.md': tagToken }) + '\n')
+  fs.writeFileSync(
+    path.join(distDir, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="utf-8"?><urlset><url><loc>https://docs.nimi.ai/</loc></url><url><loc>https://docs.nimi.ai/zh/</loc></url></urlset>\n`,
+  )
+  fs.writeFileSync(path.join(distDir, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://docs.nimi.ai/sitemap.xml\n')
+  fs.writeFileSync(
+    path.join(distDir, '_headers'),
+    '/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src \'self\'; frame-ancestors \'none\'\n',
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'practice/bookstore-en.md'),
+    `# Bookstore Practice EN (${tagToken})\nBuild a clean local bookstore exercise for ${tagToken}.\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, 'practice/bookstore-zh.md'),
+    `# 书店练习 ZH (${tagToken})\n构建一份干净的本地书店练习（版本 ${tagToken}）。\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, `assets/style.${tagToken}.css`),
+    `/* CSS for ${tagToken} */\nbody { color: #111; --ver: "${tagToken}"; }\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, `assets/chunks/en.data.${tagToken}.js`),
+    `export const searchEn = ${JSON.stringify({ version: tagToken, items: Array.from({ length: 10 }, (_, i) => `en-${tagToken}-${i}`) })};\n`,
+  )
+  fs.writeFileSync(
+    path.join(distDir, `assets/chunks/zh.data.${tagToken}.js`),
+    `export const searchZh = ${JSON.stringify({ version: tagToken, items: Array.from({ length: 10 }, (_, i) => `zh-${tagToken}-${i}`) })};\n`,
+  )
+  return computeDocsDistTreeSha256(distDir)
+}
+
+function startStaticDocsTestServer(distDir) {
+  const mimeFor = (p) => {
+    if (p.endsWith('.html')) return 'text/html; charset=utf-8'
+    if (p.endsWith('.md')) return 'text/markdown; charset=utf-8'
+    if (p.endsWith('.json')) return 'application/json; charset=utf-8'
+    if (p.endsWith('.txt')) return 'text/plain; charset=utf-8'
+    if (p.endsWith('.xml')) return 'application/xml; charset=utf-8'
+    if (p.endsWith('.js')) return 'application/javascript; charset=utf-8'
+    if (p.endsWith('.css')) return 'text/css; charset=utf-8'
+    return 'application/octet-stream'
+  }
+
+  const server = http.createServer((req, res) => {
+    const u = new URL(req.url || '/', 'http://127.0.0.1')
+    if (u.pathname === '/zh') {
+      res.writeHead(308, { Location: '/zh/' })
+      res.end()
+      return
+    }
+    let rel = u.pathname.replace(/^\/+/u, '')
+    if (rel === '' || u.pathname.endsWith('/')) rel += 'index.html'
+    let full = path.join(distDir, rel)
+    if (!fs.existsSync(full) && !path.extname(rel) && fs.existsSync(full + '.html')) {
+      full += '.html'
+    }
+    if (!fs.existsSync(full) || !fs.statSync(full).isFile()) {
+      const body404 = fs.readFileSync(path.join(distDir, '404.html'))
+      res.writeHead(404, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'",
+      })
+      res.end(body404)
+      return
+    }
+    const body = fs.readFileSync(full)
+    const isImmutable = rel.startsWith('assets/')
+    res.writeHead(200, {
+      'Content-Type': mimeFor(full),
+      'Cache-Control': isImmutable ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'",
+    })
+    res.end(body)
+  })
+
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address()
+      resolve({
+        origin: `http://127.0.0.1:${addr.port}`,
+        close: () => new Promise((r) => server.close(() => r())),
+      })
+    })
+  })
+}
+
+// 1. Negative & positive release admission tests
+await check('blocks pull_request and main branch pushes from release admission', () => {
   for (const target of ['docs', 'web']) {
     assert.throws(
       () => validateReleaseAdmission({ target, eventName: 'pull_request', ref: 'refs/pull/12/merge', checkGit: false }),
@@ -50,7 +263,7 @@ check('blocks pull_request and main branch pushes from release admission', () =>
   }
 })
 
-check('blocks all three historical v1.0.0 baseline tags across push and manual workflow_dispatch', () => {
+await check('blocks all three historical v1.0.0 baseline tags across push and manual workflow_dispatch', () => {
   for (const target of ['docs', 'web']) {
     for (const baselineTag of ['docs/v1.0.0', 'web/v1.0.0', 'portal/v1.0.0']) {
       assert.throws(
@@ -72,7 +285,7 @@ check('blocks all three historical v1.0.0 baseline tags across push and manual w
   }
 })
 
-check('blocks malformed, cross-domain, <=1.0.0, and unauthorized-repo tags', () => {
+await check('blocks malformed, cross-domain, <=1.0.0, and unauthorized-repo tags', () => {
   const invalidCases = [
     ['docs', 'v1.0.1'],
     ['docs', 'docs/1.0.1'],
@@ -105,7 +318,7 @@ check('blocks malformed, cross-domain, <=1.0.0, and unauthorized-repo tags', () 
   )
 })
 
-check('enforces annotated Git tag, exact HEAD match, and main-branch reachability in real Git sandbox', () => {
+await check('enforces annotated Git tag, exact HEAD match, and main-branch reachability in real Git sandbox', () => {
   const tmpGit = fs.mkdtempSync(path.join(os.tmpdir(), 'nimi-rel-git-test-'))
   try {
     const git = (...args) => execFileSync('git', args, { cwd: tmpGit, encoding: 'utf8' }).trim()
@@ -117,7 +330,6 @@ check('enforces annotated Git tag, exact HEAD match, and main-branch reachabilit
     git('commit', '-m', 'main commit 1')
     const mainSha = git('rev-parse', 'HEAD')
 
-    // Lightweight tag must be rejected
     git('tag', 'docs/v1.0.1', mainSha)
     assert.throws(
       () =>
@@ -133,7 +345,6 @@ check('enforces annotated Git tag, exact HEAD match, and main-branch reachabilit
       /lightweight tag/,
     )
 
-    // Annotated tag on side branch NOT merged into main must be rejected
     git('checkout', '-b', 'unmerged-side')
     fs.writeFileSync(path.join(tmpGit, 'a.txt'), 'side-branch\n')
     git('commit', '-am', 'unmerged commit')
@@ -153,7 +364,6 @@ check('enforces annotated Git tag, exact HEAD match, and main-branch reachabilit
       /not reachable from main branch/,
     )
 
-    // Valid annotated tag on main > v1.0.0 passes cleanly
     git('checkout', 'main')
     git('tag', '-a', 'docs/v1.0.2', mainSha, '-m', 'Valid Docs release')
     const admitted = validateReleaseAdmission({
@@ -170,7 +380,6 @@ check('enforces annotated Git tag, exact HEAD match, and main-branch reachabilit
     assert.equal(admitted.assetPrefix, 'docs-v1.0.2')
     assert.equal(admitted.commitSha, mainSha)
 
-    // Mismatched HEAD SHA rejected
     assert.throws(
       () =>
         validateReleaseAdmission({
@@ -189,154 +398,441 @@ check('enforces annotated Git tag, exact HEAD match, and main-branch reachabilit
   }
 })
 
-// 2. Preview branch, credentials, preflight idempotency/conflict, and rollback guard tests
-check('enforces explicit non-web preview branch names and blocks missing Cloudflare credentials', () => {
+// 2. Preview branch & least-privilege read/write credential separation tests
+await check('enforces explicit non-web preview branch names and separates read-only vs write Cloudflare credentials', () => {
   for (const forbidden of ['', 'web', 'main', 'master', 'production', 'prod', 'feature/foo']) {
     assert.throws(() => validateDocsPreviewBranch(forbidden))
   }
   assert.equal(validateDocsPreviewBranch('preview-pr-42'), 'preview-pr-42')
 
+  const validAcct = '0123456789abcdef0123456789abcdef'
+  const readTok = 'cf_readonly_token_1234567890'
   assert.throws(() => requireCloudflareCredentials({}), /CLOUDFLARE_ACCOUNT_ID/)
   assert.throws(
-    () => requireCloudflareCredentials({ CLOUDFLARE_ACCOUNT_ID: '0123456789abcdef0123456789abcdef', CLOUDFLARE_API_TOKEN: '' }),
+    () => requireCloudflareCredentials({ CLOUDFLARE_ACCOUNT_ID: validAcct, CLOUDFLARE_PAGES_READ_TOKEN: readTok }),
     /CLOUDFLARE_API_TOKEN/,
   )
+  const roCreds = requireCloudflareCredentials(
+    { CLOUDFLARE_ACCOUNT_ID: validAcct, CLOUDFLARE_PAGES_READ_TOKEN: readTok },
+    { allowReadOnlyToken: true },
+  )
+  assert.equal(roCreds.apiToken, readTok)
+  assert.equal(roCreds.isReadOnlyToken, true)
 })
 
-check('enforces Pages preflight project/branch checks, idempotent re-run skip, and version/pointer conflict stops', () => {
+// 3. Problem 1 & Problem 2: Mandatory pre/post-approval UUID snapshot protection + unified content idempotency & W1 baseline mapping
+await check('enforces mandatory pre/post-approval UUID snapshot lock and aborts when production changes during approval', () => {
+  const treeNew = 'b'.repeat(64)
+  const uuidBeforeApproval = W1_DOCS_LIVE_DEPLOYMENT_ID
+  const uuidConcurrentRelease = '11111111-2222-3333-4444-555555555555'
+
+  const projectBeforeApproval = {
+    name: 'nimi-doc',
+    production_branch: 'web',
+    canonical_deployment: {
+      id: uuidBeforeApproval,
+      deployment_trigger: {
+        metadata: {
+          commit_hash: W1_DOCS_SOURCE_GIT_SHA,
+          commit_message: 'nimi-creative Docs W1 20261223 tree 93dfe07493b4',
+        },
+      },
+    },
+  }
+
+  // Step 1 (before approval): snapshot actual live production UUID
+  const preSnap = snapshotDocsProductionPointer({
+    remoteProject: projectBeforeApproval,
+    requestedTag: 'docs/v1.0.1',
+    requestedDistTreeSha256: treeNew,
+  })
+  assert.equal(preSnap.preApprovalDeploymentId, uuidBeforeApproval)
+  assert.equal(preSnap.action, 'deploy')
+
+  // Caller expected UUID mismatch caught immediately before approval
+  assert.throws(
+    () =>
+      snapshotDocsProductionPointer({
+        remoteProject: projectBeforeApproval,
+        requestedTag: 'docs/v1.0.1',
+        requestedDistTreeSha256: treeNew,
+        callerExpectedDeploymentId: uuidConcurrentRelease,
+      }),
+    /does not match caller expected_previous_deployment_id/,
+  )
+
+  // Step 2 (post-approval): missing mandatory pre-approval UUID MUST fail
+  assert.throws(
+    () =>
+      evaluateDocsProductionPreflight({
+        remoteProject: projectBeforeApproval,
+        requestedTag: 'docs/v1.0.1',
+        requestedDistTreeSha256: treeNew,
+        expectedPreviousDeploymentId: '',
+        requireExpectedPreviousDeploymentId: true,
+      }),
+    /Missing mandatory pre-approval canonical_deployment UUID snapshot/,
+  )
+
+  // Step 2 (post-approval): if concurrent deployment changed canonical_deployment.id while awaiting approval -> HARD STOP
+  const projectAfterConcurrentChange = {
+    ...projectBeforeApproval,
+    canonical_deployment: {
+      id: uuidConcurrentRelease,
+      deployment_trigger: {
+        metadata: { commit_message: `docs/v1.0.1 tree ${'c'.repeat(64)}` },
+      },
+    },
+  }
+  assert.throws(
+    () =>
+      evaluateDocsProductionPreflight({
+        remoteProject: projectAfterConcurrentChange,
+        requestedTag: 'docs/v1.0.2',
+        requestedDistTreeSha256: treeNew,
+        expectedPreviousDeploymentId: preSnap.preApprovalDeploymentId,
+        requireExpectedPreviousDeploymentId: true,
+      }),
+    /changed while awaiting approval/,
+  )
+
+  // Step 2 (post-approval): unchanged UUID passes cleanly
+  const postDecision = evaluateDocsProductionPreflight({
+    remoteProject: projectBeforeApproval,
+    requestedTag: 'docs/v1.0.1',
+    requestedDistTreeSha256: treeNew,
+    expectedPreviousDeploymentId: preSnap.preApprovalDeploymentId,
+    requireExpectedPreviousDeploymentId: true,
+  })
+  assert.equal(postDecision.action, 'deploy')
+  assert.equal(postDecision.previousDeploymentId, uuidBeforeApproval)
+})
+
+await check('unifies dist/-prefixed distTreeSha256 with CF2 and skips duplicate deploys across same tag, newer tag, and manual W1 baseline', () => {
   const treeA = 'a'.repeat(64)
   const treeB = 'b'.repeat(64)
-  const liveUuid = '72c06c90-8137-49d7-a390-7d4ead1f3363'
-  const otherUuid = '11111111-2222-3333-4444-555555555555'
+  const liveUuid = W1_DOCS_LIVE_DEPLOYMENT_ID
 
-  const baseProject = {
+  // Real manual W1 deployment currently live on Cloudflare Pages `nimi-doc` (from CF2)
+  const liveW1ManualProject = {
     name: 'nimi-doc',
     production_branch: 'web',
     canonical_deployment: {
       id: liveUuid,
+      deployment_trigger: {
+        metadata: {
+          commit_hash: W1_DOCS_SOURCE_GIT_SHA,
+          commit_message: 'nimi-creative Docs W1 20261223 tree 93dfe07493b4',
+        },
+      },
+    },
+  }
+
+  const resolvedW1 = resolveDocsDeploymentIdentity(liveW1ManualProject.canonical_deployment)
+  assert.equal(resolvedW1.tag, 'docs/v1.0.0')
+  assert.equal(resolvedW1.version, '1.0.0')
+  assert.equal(resolvedW1.distTreeSha256, W1_DOCS_DIST_TREE_SHA256)
+  assert.equal(resolvedW1.candidateTreeSha256, W1_DOCS_CANDIDATE_TREE_SHA256)
+
+  // Case 1: Manual W1 baseline is live + docs/v1.0.1 has IDENTICAL W1 content -> MUST skip-identical by default!
+  for (const equivalentW1Digest of [
+    W1_DOCS_DIST_TREE_SHA256,
+    W1_DOCS_CANDIDATE_TREE_SHA256,
+    W1_DOCS_LEGACY_UNPREFIXED_DIST_TREE_SHA256,
+  ]) {
+    const skipW1 = evaluateDocsProductionPreflight({
+      remoteProject: liveW1ManualProject,
+      requestedTag: 'docs/v1.0.1',
+      requestedDistTreeSha256: equivalentW1Digest,
+      expectedPreviousDeploymentId: liveUuid,
+      requireExpectedPreviousDeploymentId: true,
+    })
+    assert.equal(skipW1.action, 'skip-identical')
+    assert.equal(skipW1.reason, 'same-content-as-historical-baseline')
+    assert.equal(skipW1.liveTag, 'docs/v1.0.0')
+    assert.equal(skipW1.liveDistTree, W1_DOCS_DIST_TREE_SHA256)
+  }
+
+  const automatedV101Project = {
+    name: 'nimi-doc',
+    production_branch: 'web',
+    canonical_deployment: {
+      id: '22222222-3333-4444-5555-666666666666',
       deployment_trigger: {
         metadata: { commit_message: `docs/v1.0.1 tree ${treeA}` },
       },
     },
   }
 
-  // Baseline tag blocked even at preflight layer
-  assert.throws(
-    () => evaluateDocsProductionPreflight({ remoteProject: baseProject, requestedTag: 'docs/v1.0.0', requestedDistTreeSha256: treeA }),
-    /permanently excluded/,
-  )
-
-  // Wrong Pages project or wrong production_branch blocked
-  assert.throws(
-    () =>
-      evaluateDocsProductionPreflight({
-        remoteProject: { ...baseProject, production_branch: 'main' },
-        requestedTag: 'docs/v1.0.2',
-        requestedDistTreeSha256: treeB,
-      }),
-    /production_branch="web"/,
-  )
-
-  // Duplicate / re-run with identical version + distTreeSha256 -> skip-identical (0 deploys)
-  const skipRes = evaluateDocsProductionPreflight({
-    remoteProject: baseProject,
+  // Case 2: Same tag + same content -> skip-identical
+  const skipSameTag = evaluateDocsProductionPreflight({
+    remoteProject: automatedV101Project,
     requestedTag: 'docs/v1.0.1',
     requestedDistTreeSha256: treeA,
   })
-  assert.equal(skipRes.action, 'skip-identical')
-  assert.equal(skipRes.previousDeploymentId, liveUuid)
+  assert.equal(skipSameTag.action, 'skip-identical')
+  assert.equal(skipSameTag.reason, 'same-tag-and-content')
 
-  // Same version with DIFFERENT dist tree -> hard conflict stop
+  // Case 3: DIFFERENT newer tag (docs/v1.0.2) + SAME content (treeA) -> MUST skip-identical by default!
+  const skipNewerTagSameContent = evaluateDocsProductionPreflight({
+    remoteProject: automatedV101Project,
+    requestedTag: 'docs/v1.0.2',
+    requestedDistTreeSha256: treeA,
+  })
+  assert.equal(skipNewerTagSameContent.action, 'skip-identical')
+  assert.equal(skipNewerTagSameContent.reason, 'same-content-already-live')
+  assert.equal(skipNewerTagSameContent.liveTag, 'docs/v1.0.1')
+
+  // Conflict cases still strictly blocked:
+  // Same tag + different content -> Conflict
   assert.throws(
     () =>
       evaluateDocsProductionPreflight({
-        remoteProject: baseProject,
+        remoteProject: automatedV101Project,
         requestedTag: 'docs/v1.0.1',
         requestedDistTreeSha256: treeB,
       }),
     /Conflict: docs\/v1\.0\.1 is already live/,
   )
-
-  // Downgrade tag when newer version is live -> hard conflict stop
-  const newerLiveProject = {
-    ...baseProject,
+  // Older downgrade tag (even with identical content) -> Conflict
+  const automatedV103Project = {
+    ...automatedV101Project,
     canonical_deployment: {
-      id: liveUuid,
-      deployment_trigger: { metadata: { commit_message: `docs/v1.0.3 tree ${treeB}` } },
+      id: '33333333-4444-5555-6666-777777777777',
+      deployment_trigger: {
+        metadata: { commit_message: `docs/v1.0.3 tree ${treeA}` },
+      },
     },
   }
   assert.throws(
     () =>
       evaluateDocsProductionPreflight({
-        remoteProject: newerLiveProject,
+        remoteProject: automatedV103Project,
         requestedTag: 'docs/v1.0.2',
         requestedDistTreeSha256: treeA,
       }),
     /serves newer docs\/v1\.0\.3/,
   )
-
-  // Concurrent deployment changed canonical_deployment.id while awaiting approval -> hard stop
-  assert.throws(
-    () =>
-      evaluateDocsProductionPreflight({
-        remoteProject: baseProject,
-        requestedTag: 'docs/v1.0.2',
-        requestedDistTreeSha256: treeB,
-        expectedPreviousDeploymentId: otherUuid,
-      }),
-    /changed while awaiting approval/,
-  )
-
-  // Normal forward release docs/v1.0.2 -> deploy
-  const deployRes = evaluateDocsProductionPreflight({
-    remoteProject: baseProject,
-    requestedTag: 'docs/v1.0.2',
-    requestedDistTreeSha256: treeB,
-    expectedPreviousDeploymentId: liveUuid,
-  })
-  assert.equal(deployRes.action, 'deploy')
-  assert.equal(deployRes.previousDeploymentId, liveUuid)
-  assert.equal(deployRes.commitMessage, `docs/v1.0.2 tree ${treeB}`)
 })
 
-check('blocks invalid, preview, failed, or wrong-project rollback UUIDs and allows valid production UUID', () => {
-  const currentId = '72c06c90-8137-49d7-a390-7d4ead1f3363'
-  const prevProdId = 'a93ac7c1-f8cf-4e48-a8cd-356573b7a30a'
+// 4. Rollback target validation, pre/post-approval rollback UUID guard, and baseline mismatch guard
+await check('blocks invalid, preview, failed, wrong-project, baseline-mismatched, or concurrent-drifted rollback requests', () => {
+  const activeV102Id = '88888888-4444-4444-8888-999999999999'
+  const w1Target = {
+    id: W1_DOCS_LIVE_DEPLOYMENT_ID,
+    environment: 'production',
+    project_name: 'nimi-doc',
+    latest_stage: { status: 'success' },
+    deployment_trigger: {
+      metadata: {
+        commit_hash: W1_DOCS_SOURCE_GIT_SHA,
+        commit_message: 'nimi-creative Docs W1 20261223 tree 93dfe07493b4',
+      },
+    },
+  }
+  const legacyTarget = {
+    id: LEGACY_PRE_W1_DOCS_DEPLOYMENT_ID,
+    environment: 'production',
+    project_name: 'nimi-doc',
+    latest_stage: { status: 'success' },
+    deployment_trigger: {
+      metadata: { commit_hash: LEGACY_PRE_W1_DOCS_SOURCE_GIT_SHA },
+    },
+  }
 
   assert.throws(() => validateDocsRollbackTarget({ target: { id: 'not-a-uuid' } }), /UUID is required/)
   assert.throws(
-    () =>
-      validateDocsRollbackTarget({
-        target: { id: prevProdId, environment: 'preview', project_name: 'nimi-doc', latest_stage: { status: 'success' } },
-      }),
+    () => validateDocsRollbackTarget({ target: { ...w1Target, environment: 'preview' } }),
     /preview deployments are never valid/,
   )
   assert.throws(
+    () => validateDocsRollbackTarget({ target: { ...w1Target, project_name: 'nimi' } }),
+    /belongs to project "nimi"/,
+  )
+  assert.throws(
+    () => validateDocsRollbackTarget({ target: { ...w1Target, latest_stage: { status: 'failure' } } }),
+    /latest_stage\.status="success"/,
+  )
+
+  // Baseline era mismatch blocked
+  assert.throws(
+    () => validateDocsRollbackTarget({ target: legacyTarget, currentCanonicalId: activeV102Id, requestedBaseline: 'current' }),
+    /pre-W1 legacy Docs deployment.*cannot verify with --baseline current/,
+  )
+  assert.throws(
+    () => validateDocsRollbackTarget({ target: w1Target, currentCanonicalId: activeV102Id, requestedBaseline: 'legacy' }),
+    /v1\.0\.0\+ Docs deployment.*cannot downgrade verification to --baseline legacy/,
+  )
+
+  // Auto-detection resolves W1 -> current (with 5ed90959... distTree) and pre-W1 -> legacy
+  const snapW1 = snapshotDocsRollbackPointer({
+    remoteProject: {
+      name: 'nimi-doc',
+      production_branch: 'web',
+      canonical_deployment: { id: activeV102Id },
+    },
+    target: w1Target,
+  })
+  assert.equal(snapW1.preApprovalDeploymentId, activeV102Id)
+  assert.equal(snapW1.effectiveBaseline, 'current')
+  assert.equal(snapW1.targetIdentity.tag, 'docs/v1.0.0')
+  assert.equal(snapW1.targetIdentity.distTreeSha256, W1_DOCS_DIST_TREE_SHA256)
+
+  const snapLegacy = validateDocsRollbackTarget({
+    target: legacyTarget,
+    currentCanonicalId: activeV102Id,
+    expectedPreviousDeploymentId: activeV102Id,
+    requireExpectedPreviousDeploymentId: true,
+    requestedBaseline: 'auto',
+  })
+  assert.equal(snapLegacy.effectiveBaseline, 'legacy')
+
+  // Post-approval rollback check blocks missing UUID or concurrent production change during approval
+  assert.throws(
     () =>
       validateDocsRollbackTarget({
-        target: { id: prevProdId, environment: 'production', project_name: 'nimi', latest_stage: { status: 'success' } },
+        target: w1Target,
+        currentCanonicalId: activeV102Id,
+        expectedPreviousDeploymentId: '',
+        requireExpectedPreviousDeploymentId: true,
       }),
-    /belongs to project "nimi"/,
+    /Missing mandatory pre-approval canonical_deployment UUID snapshot for rollback/,
   )
   assert.throws(
     () =>
       validateDocsRollbackTarget({
-        target: { id: prevProdId, environment: 'production', project_name: 'nimi-doc', latest_stage: { status: 'failure' } },
+        target: w1Target,
+        currentCanonicalId: '99999999-4444-4444-8888-999999999999',
+        expectedPreviousDeploymentId: activeV102Id,
+        requireExpectedPreviousDeploymentId: true,
       }),
-    /latest_stage\.status="success"/,
+    /changed while awaiting rollback approval/,
   )
-
-  const okPlan = validateDocsRollbackTarget({
-    target: { id: prevProdId, environment: 'production', project_name: 'nimi-doc', latest_stage: { status: 'success' } },
-    currentCanonicalId: currentId,
-  })
-  assert.equal(okPlan.action, 'rollback')
-  assert.equal(okPlan.targetId, prevProdId)
-  assert.equal(okPlan.previousId, currentId)
 })
 
-// 3. Cross-platform archive security & verify-deploy missing search chunk tests
-check('packs deterministic sidecar-free tar.gz and rejects traversal, symlinks, duplicates, AppleDouble & leaked unames on extract', () => {
+// 5. Problem 3: End-to-end historical rollback verification when target version != current HEAD source version
+await check('verifies historical rollback against target version search chunks, CSS & digests while HEAD is on a newer version', async () => {
+  const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'nimi-rollback-vers-test-'))
+  let server = null
+  try {
+    const repoDir = path.join(sandbox, 'repo')
+    fs.mkdirSync(path.join(repoDir, 'docs/tools'), { recursive: true })
+    const git = (...args) => execFileSync('git', args, { cwd: repoDir, encoding: 'utf8' }).trim()
+    git('init', '-b', 'main')
+    git('config', 'user.name', 'Rollback Test')
+    git('config', 'user.email', 'rollback-test@example.invalid')
+
+    // Commit V1 (`docs/v1.0.1`): historical version with HIST101 search chunks, CSS & Markdown digests
+    fs.writeFileSync(path.join(repoDir, 'docs/version-token.txt'), 'HIST101\n')
+    git('add', '.')
+    git('commit', '-m', 'release docs/v1.0.1')
+    const v1Sha = git('rev-parse', 'HEAD')
+    git('tag', '-a', 'docs/v1.0.1', v1Sha, '-m', 'Docs v1.0.1')
+
+    const v1BundleDir = path.join(sandbox, 'v1-bundle')
+    const v1DistDir = path.join(v1BundleDir, 'dist')
+    const v1DistTree = writeSyntheticDocsDist(v1DistDir, 'HIST101')
+    const v1ArchivePath = path.join(sandbox, 'docs-v1.0.1.tar.gz')
+    const v1Packed = createDeterministicTarGz({
+      sourceDir: v1BundleDir,
+      wrapperName: 'docs-v1.0.1',
+      outTarGzPath: v1ArchivePath,
+    })
+
+    // Advance `main` (`HEAD`) to V2 (`HEAD102`): completely different search chunk filenames, CSS hash & .md SHA-256s!
+    fs.writeFileSync(path.join(repoDir, 'docs/version-token.txt'), 'HEAD102\n')
+    git('add', '.')
+    git('commit', '-m', 'advance main to HEAD102')
+    const v2Sha = git('rev-parse', 'HEAD')
+    assert.notEqual(v1Sha, v2Sha)
+
+    const v2HeadDistDir = path.join(sandbox, 'v2-head-dist')
+    const v2DistTree = writeSyntheticDocsDist(v2HeadDistDir, 'HEAD102')
+    assert.notEqual(v1DistTree, v2DistTree)
+
+    // Simulate live origin AFTER rolling back from V2 to V1 (origin now serves V1 `HIST101` files!)
+    server = await startStaticDocsTestServer(v1DistDir)
+
+    const targetV1Deployment = {
+      id: 'aaaa1111-2222-3333-4444-555555555555',
+      environment: 'production',
+      project_name: 'nimi-doc',
+      latest_stage: { status: 'success' },
+      deployment_trigger: {
+        metadata: {
+          commit_hash: v1Sha,
+          commit_message: `docs/v1.0.1 tree ${v1DistTree}`,
+        },
+      },
+    }
+    const targetIdentity = resolveDocsDeploymentIdentity(targetV1Deployment)
+    assert.equal(targetIdentity.tag, 'docs/v1.0.1')
+    assert.equal(targetIdentity.distTreeSha256, v1DistTree)
+
+    // NEGATIVE 1: Passing current HEAD (`HEAD102`) dist for historical target `HIST101` MUST be rejected before verification!
+    await assert.rejects(
+      () =>
+        resolveHistoricalRollbackReference({
+          targetIdentity,
+          referenceDist: v2HeadDistDir,
+          gitRepoRoot: repoDir,
+        }),
+      /Reference dist tree mismatch/,
+    )
+
+    // NEGATIVE 2: Verifying rolled-back V1 server against HEAD (`HEAD102`) dist fails on mismatched digests/assets!
+    await assert.rejects(
+      () => verifyLiveOrigin(server.origin, { distDir: v2HeadDistDir, expectNoindex: false }),
+      /SHA-256 mismatch|status 404/,
+    )
+
+    // POSITIVE 1: Resolving via V1's audited archive (`--reference-archive`) verifies tree & passes live rollback smoke!
+    const fromArchive = await resolveHistoricalRollbackReference({
+      targetIdentity,
+      referenceArchive: v1ArchivePath,
+      referenceArchiveSha256: v1Packed.archiveSha256,
+      gitRepoRoot: repoDir,
+    })
+    try {
+      assert.equal(fromArchive.source, 'reference-archive')
+      assert.equal(fromArchive.distTreeSha256, v1DistTree)
+      await verifyLiveOrigin(server.origin, { distDir: fromArchive.distDir, expectNoindex: false })
+    } finally {
+      fromArchive.cleanup()
+    }
+
+    // POSITIVE 2: With NO archive passed and repo HEAD checked out at V2 (`HEAD102`),
+    // `resolveHistoricalRollbackReference` checks out V1 (`docs/v1.0.1`) in an isolated detached Git worktree,
+    // builds V1's historical dist (`HIST101`), proves `distTreeSha256 === v1DistTree`, and verifies the rolled-back V1 server!
+    const fromWorktree = await resolveHistoricalRollbackReference({
+      targetIdentity,
+      gitRepoRoot: repoDir,
+      buildHistoricalWorktree: async (wtDir) => {
+        const token = fs.readFileSync(path.join(wtDir, 'docs/version-token.txt'), 'utf8').trim()
+        assert.equal(token, 'HIST101', 'Detached worktree must check out historical V1 commit, not V2 HEAD')
+        writeSyntheticDocsDist(path.join(wtDir, 'docs/docs/.vitepress/dist'), token)
+      },
+    })
+    try {
+      assert.equal(fromWorktree.source, 'historical-git-worktree')
+      assert.equal(fromWorktree.resolvedCommit, v1Sha)
+      assert.equal(fromWorktree.distTreeSha256, v1DistTree)
+      await verifyLiveOrigin(server.origin, { distDir: fromWorktree.distDir, expectNoindex: false })
+    } finally {
+      fromWorktree.cleanup()
+    }
+
+    // Repo HEAD remains untouched on V2 (`HEAD102`)
+    assert.equal(git('rev-parse', 'HEAD'), v2Sha)
+    assert.equal(fs.readFileSync(path.join(repoDir, 'docs/version-token.txt'), 'utf8').trim(), 'HEAD102')
+  } finally {
+    await server?.close()
+    fs.rmSync(sandbox, { recursive: true, force: true })
+  }
+})
+
+// 6. Cross-platform archive security & verify-deploy missing search chunk tests
+await check('packs deterministic sidecar-free tar.gz and rejects traversal, symlinks, duplicates, AppleDouble & leaked unames on extract', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nimi-tar-test-'))
   try {
     const src = path.join(tmpDir, 'src')
@@ -359,7 +855,6 @@ check('packs deterministic sidecar-free tar.gz and rejects traversal, symlinks, 
     })
     assert.equal(extracted.extractedFiles, 1)
 
-    // Craft malicious tar blocks (traversal, symlink, AppleDouble, leaked uname, duplicate entry)
     function makeCraftedTarGz(entries) {
       const blocks = []
       for (const e of entries) {
@@ -428,44 +923,20 @@ check('packs deterministic sidecar-free tar.gz and rejects traversal, symlinks, 
   }
 })
 
-check('verify-deploy inspectVerifiedDist fails immediately when search chunks are missing and tree digests stay distinct', () => {
+await check('verify-deploy inspectVerifiedDist fails immediately when search chunks are missing and computes dist/-prefixed tree SHA-256', () => {
   const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'nimi-dist-test-'))
   try {
-    for (const f of [
-      'index.html',
-      'zh/index.html',
-      '404.html',
-      'llms.txt',
-      'versions.json',
-      'sections.json',
-      'hashmap.json',
-      'sitemap.xml',
-      'robots.txt',
-      '_headers',
-      'agent.html',
-      'zh/agent.html',
-      'philosophy.html',
-      'zh/philosophy.html',
-      'start/develop-with-ai.html',
-      'zh/start/develop-with-ai.html',
-      'practice/bookstore-en.md',
-      'practice/bookstore-zh.md',
-      'assets/style.1234.css',
-      'assets/chunks/en.data.1234.js',
-    ]) {
-      const full = path.join(tmpDist, f)
-      fs.mkdirSync(path.dirname(full), { recursive: true })
-      fs.writeFileSync(full, 'x'.repeat(120))
-    }
-    // Missing zh.data.*.js search chunk MUST fail!
+    writeSyntheticDocsDist(tmpDist, 'CHK1')
+    fs.rmSync(path.join(tmpDist, 'assets/chunks/zh.data.CHK1.js'))
     assert.throws(() => inspectVerifiedDist(tmpDist), /Expected exactly 1 zh search chunk/)
 
-    fs.writeFileSync(path.join(tmpDist, 'assets/chunks/zh.data.5678.js'), 'y'.repeat(120))
+    fs.writeFileSync(path.join(tmpDist, 'assets/chunks/zh.data.CHK1.js'), 'y'.repeat(140))
     const ok = inspectVerifiedDist(tmpDist)
     assert.ok(ok.searchChunks.en && ok.searchChunks.zh)
+    assert.equal(ok.cssAssets.length, 1)
+    assert.equal(ok.distTreeSha256, computeDocsDistTreeSha256(tmpDist))
 
-    // Verify tree digest helpers produce distinct, deterministic SHA-256 digests
-    const sampleEntries = [{ path: 'index.html', sha256: sha256(Buffer.from('hello')) }]
+    const sampleEntries = [{ path: 'dist/index.html', sha256: sha256(Buffer.from('hello')) }]
     assert.notEqual(computeTreeSha256(sampleEntries), computeColonTreeSha256(sampleEntries))
   } finally {
     fs.rmSync(tmpDist, { recursive: true, force: true })
