@@ -21,7 +21,7 @@
    - `/{zh,en}/*/index.html`：双语规范静态页面（含首页、`home`、`apps`、`apps/:slug`、`examples/:slug`、`worlds`、`characters/:slug`、`tasks/:id`、`compare`、`create`、`developers`、`platform`、`capabilities`、`download`、`help`、`trust`、`about`、`philosophy`、`vision`、`privacy`、`terms`、`code-signing`、`sources`、`search`、`collections/*`、`works/*`）。
    - `/{zh,en}/search.json`、`/{zh,en}/compare.json`、`/{zh,en}/previews.json`、`/{zh,en}/inspiration.json`：浏览器端按需读取的本地检索、选型对比、164 个试玩入口与创作灵感映射。
    - `/texts/{zh,en}/{philosophy,vision}.md`：与授权母本逐字节一致的原稿下载文件（`text/markdown; charset=utf-8`）。
-   - `/window.html`、`/experience-assets/*`、`/exhibits/*`：同源按需加载的试玩窗口与双窗口/岛上生活交互分块（文件名含 8 位以上内容哈希）。
+   - `/window.html`、`/experience-assets/*`、`/exhibits/*`：同源按需加载的试玩窗口与双窗口/岛上生活交互分块（含 `readers-<hash>.js`、`everyday-<hash>.js` 在内的全部 `/exhibits/*` 文件均带内容哈希，与主仓 `Cache-Control: public, max-age=31536000, immutable` 及 `_routes.json` 静态直出策略严格匹配）。
    - `/demo/*`、`/art/*`、`/media/*`、`/extras/*`、`/thumb/*`、`/tour/*`、`/fonts/*`、`/*.css`、`/*.js`：公共媒体、样音（MP3）、无声示意视频（MP4）、3D 渲染 WebP、子集化字体及原生交互脚本。
    - `/demo/nimi-web-license.txt`：试玩演示代码 MIT 许可声明。
    - `/sitemap.xml`、`/robots.txt`、`/404.html`：站点地图（排除 `/search/`）、爬虫入口与双语 404 恢复页。

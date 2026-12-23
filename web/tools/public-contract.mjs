@@ -79,7 +79,16 @@ for (const lang of ['zh', 'en']) {
   }
   searches[lang] = entries.length
 }
-const counts = { pages: routes.size, indexed: indexed.size, redirects, searches }
+const exhibitFiles = fs.readdirSync('dist/exhibits')
+assert.ok(exhibitFiles.length >= 3, 'Missing dist/exhibits chunks')
+for (const file of exhibitFiles) {
+  assert.match(
+    file,
+    /^[A-Za-z0-9_-]+-[A-Za-z0-9_-]{6,}\.js$/u,
+    `Exhibit chunk in dist/exhibits must be content-hashed for immutable caching: ${file}`,
+  )
+}
+const counts = { pages: routes.size, indexed: indexed.size, redirects, searches, exhibits: exhibitFiles.length }
 console.log(counts)
 fs.mkdirSync('output', { recursive: true })
 fs.writeFileSync('output/contract.json', JSON.stringify(counts, null, 2))

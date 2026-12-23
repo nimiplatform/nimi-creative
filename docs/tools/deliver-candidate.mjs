@@ -1,10 +1,18 @@
-// Package an immutable, self-verifying Docs deployment candidate into the handoff directory.
+// Package an immutable, cross-platform, sidecar-free Docs deployment candidate for Cloudflare Pages (`nimi-doc`).
+// Separates transport archive digest (`tarSha256`) from deployment content tree digests (`distTreeSha256`).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  computeColonTreeSha256,
+  computeTreeSha256,
+  createDeterministicTarGz,
+  extractAndVerifyTarGz,
+  sha256,
+} from '../../tools/release-lib.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = path.resolve(root, '..');
@@ -12,8 +20,9 @@ const dist = path.join(root, 'docs/.vitepress/dist');
 
 const rawArgs = process.argv.slice(2);
 const args = rawArgs[0] === '--' ? rawArgs.slice(1) : rawArgs;
-const tag = args[0] && !args[0].startsWith('--') ? args[0] : 'w0-baseline';
-assert.match(tag, /^[a-z0-9][a-z0-9._-]*$/i, 'Use alphanumeric tag name');
+const rawTag = args[0] && !args[0].startsWith('--') ? args[0] : 'candidate';
+const cleanTagSlug = rawTag.replace(/^docs\//u, '');
+assert.match(cleanTagSlug, /^[a-z0-9][a-z0-9._-]*$/iu, `Invalid candidate tag name: ${rawTag}`);
 
 const defaultOutRoot = fs.existsSync(path.join(repo, 'AGENTS.md'))
   ? path.join(repo, '.nimi/local/handoffs/web-docs-v1/candidates')
@@ -21,58 +30,59 @@ const defaultOutRoot = fs.existsSync(path.join(repo, 'AGENTS.md'))
 const outIdx = args.indexOf('--out');
 const outRoot = outIdx !== -1 ? path.resolve(args[outIdx + 1]) : defaultOutRoot;
 
-execFileSync(process.execPath, [path.join(root, 'tools/verify-deploy.mjs')], {
+execFileSync(process.execPath, [path.join(root, 'tools/verify-deploy.mjs'), '--dist', dist], {
   cwd: root,
   stdio: 'inherit',
 });
 
-const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
-const git = (args) => {
+const git = (gitArgs) => {
   try {
-    return execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
+    return execFileSync('git', gitArgs, { cwd: repo, encoding: 'utf8' }).trim();
   } catch {
     return 'unknown';
   }
 };
 
-const bundleName = `docs-${tag}`;
+const bundleName = cleanTagSlug.startsWith('docs-') ? cleanTagSlug : `docs-${cleanTagSlug}`;
 const bundleDir = path.join(outRoot, bundleName);
 fs.rmSync(bundleDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(bundleDir, 'dist'), { recursive: true });
 
 const files = [];
+const distOnlyEntries = [];
 function copyDir(srcDir, destDir, prefix) {
-  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
-    if (entry.name === '.DS_Store') continue;
+  for (const entry of fs
+    .readdirSync(srcDir, { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    if (entry.name === '.DS_Store' || entry.name.startsWith('._')) continue;
     const srcPath = path.join(srcDir, entry.name);
     const destPath = path.join(destDir, entry.name);
-    const relPath = prefix + '/' + entry.name;
-    if (entry.isDirectory()) {
+    const st = fs.lstatSync(srcPath);
+    assert.ok(!st.isSymbolicLink(), `Symlink forbidden in Docs dist: ${srcPath}`);
+    const relPath = `${prefix}/${entry.name}`;
+    if (st.isDirectory()) {
       fs.mkdirSync(destPath, { recursive: true });
       copyDir(srcPath, destPath, relPath);
-    } else if (entry.isFile()) {
+    } else if (st.isFile()) {
       fs.copyFileSync(srcPath, destPath);
       const buf = fs.readFileSync(destPath);
-      files.push({ path: relPath, bytes: buf.length, sha256: sha256(buf) });
+      const digest = sha256(buf);
+      files.push({ path: relPath, bytes: buf.length, sha256: digest });
+      distOnlyEntries.push({ path: relPath.slice('dist/'.length), bytes: buf.length, sha256: digest });
+    } else {
+      assert.fail(`Special file forbidden in Docs dist: ${srcPath}`);
     }
   }
 }
 
 copyDir(dist, path.join(bundleDir, 'dist'), 'dist');
-
-const wranglerSrc = fs.readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8').replaceAll(
-  '"./docs/.vitepress/dist"',
-  '"./dist"',
-);
-fs.writeFileSync(path.join(bundleDir, 'wrangler.jsonc'), wranglerSrc);
-files.push({
-  path: 'wrangler.jsonc',
-  bytes: Buffer.byteLength(wranglerSrc),
-  sha256: sha256(wranglerSrc),
-});
 files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+distOnlyEntries.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 
-const treeDigest = sha256(files.map((f) => `${f.sha256}  ${f.path}\n`).join(''));
+const treeDigest = computeTreeSha256(files);
+const distTreeSha256 = computeTreeSha256(distOnlyEntries);
+const distColonTreeSha256 = computeColonTreeSha256(distOnlyEntries);
+
 const manuscripts = JSON.parse(fs.readFileSync(path.join(root, 'tools/manuscripts.json'), 'utf8'));
 const versions = JSON.parse(fs.readFileSync(path.join(root, 'versions.json'), 'utf8'));
 const basis = JSON.parse(fs.readFileSync(path.join(root, 'source-basis.json'), 'utf8'));
@@ -80,10 +90,16 @@ const distVersions = JSON.parse(fs.readFileSync(path.join(dist, 'versions.json')
 const htmlCount = files.filter((f) => f.path.startsWith('dist/') && f.path.endsWith('.html') && f.path !== 'dist/404.html').length;
 
 const manifest = {
-  schema: 'nimi-docs-candidate/v1',
-  tag,
+  schema: 'nimi-docs-candidate/v2',
+  tag: rawTag,
+  bundleName,
   generatedAt: new Date().toISOString(),
   targetOrigin: 'https://docs.nimi.ai',
+  pagesTarget: {
+    projectName: 'nimi-doc',
+    productionBranch: 'web',
+    deployDirectory: 'dist',
+  },
   creativeSource: {
     gitCommit: git(['rev-parse', 'HEAD']),
     gitBranch: git(['rev-parse', '--abbrev-ref', 'HEAD']),
@@ -105,6 +121,8 @@ const manifest = {
     canonicalHtmlPages: htmlCount,
     machineMarkdownDocuments: distVersions.documents.length,
     treeSha256: treeDigest,
+    distTreeSha256,
+    distColonTreeSha256,
   },
 };
 
@@ -115,7 +133,8 @@ fs.writeFileSync(
   files.map((f) => `${f.sha256}  ${f.path}`).join('\n') + '\n',
 );
 
-const standaloneVerifier = `// Standalone zero-dependency verifier for a Nimi Docs release candidate bundle.
+const standaloneVerifier = `// Standalone zero-dependency verifier for a Nimi Docs Cloudflare Pages candidate bundle.
+// Rejects AppleDouble sidecars, .DS_Store, symlinks, undeclared files, and missing search chunks.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -125,18 +144,27 @@ const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
 const expected = JSON.parse(fs.readFileSync('files.json', 'utf8'));
 
+const allowedRoot = new Set(['DEPLOY.md', 'SHA256SUMS', 'dist', 'files.json', 'manifest.json', 'verify.mjs']);
+for (const entry of fs.readdirSync('.', { withFileTypes: true })) {
+  assert.ok(!entry.name.startsWith('._') && entry.name !== '.DS_Store', 'Forbidden macOS metadata file: ' + entry.name);
+  assert.ok(allowedRoot.has(entry.name), 'Undeclared root entry in Docs bundle: ' + entry.name);
+  assert.ok(!fs.lstatSync(entry.name).isSymbolicLink(), 'Symlinks forbidden: ' + entry.name);
+}
+
 const seen = [];
 function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === '.DS_Store') continue;
     const rel = path.posix.join(dir, e.name);
-    if (e.isDirectory()) walk(rel);
-    else if (e.isFile()) seen.push(rel);
+    assert.ok(!e.name.startsWith('._') && e.name !== '.DS_Store', 'Forbidden macOS metadata file: ' + rel);
+    const st = fs.lstatSync(rel);
+    assert.ok(!st.isSymbolicLink(), 'Symlinks forbidden: ' + rel);
+    if (st.isDirectory()) walk(rel);
+    else if (st.isFile()) seen.push(rel);
+    else assert.fail('Special file forbidden: ' + rel);
   }
 }
 walk('dist');
-if (fs.existsSync('wrangler.jsonc')) seen.push('wrangler.jsonc');
-seen.sort();
+seen.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
 assert.deepEqual(seen, expected.map((f) => f.path), 'File inventory mismatch');
 for (const item of expected) {
@@ -146,15 +174,24 @@ for (const item of expected) {
 }
 const tree = sha256(expected.map((f) => f.sha256 + '  ' + f.path + '\\n').join(''));
 assert.equal(tree, manifest.summary.treeSha256, 'Tree digest mismatch');
-console.log('Verified Nimi Docs candidate:', manifest.tag, '(' + expected.length + ' files, tree ' + tree.slice(0, 12) + '…)');
+for (const lang of ['en', 'zh']) {
+  assert.equal(
+    seen.filter((p) => p.startsWith('dist/assets/chunks/' + lang + '.data.') && p.endsWith('.js')).length,
+    1,
+    'Missing search chunk for ' + lang,
+  );
+}
+console.log('Verified Nimi Docs candidate:', manifest.tag, '(' + expected.length + ' files, distTree ' + manifest.summary.distTreeSha256.slice(0, 12) + '…)');
 `;
 fs.writeFileSync(path.join(bundleDir, 'verify.mjs'), standaloneVerifier);
 
-const deployGuide = `# Nimi Docs Candidate Bundle (${tag})
+const deployGuide = `# Nimi Docs Candidate Bundle (${rawTag})
 
 - Target domain: \`https://docs.nimi.ai\`
+- Cloudflare Pages project: \`nimi-doc\` (production branch: \`web\`, upload ONLY \`./dist\`)
 - Creative commit: \`${manifest.creativeSource.gitCommit}\`
-- Tree SHA-256: \`${treeDigest}\`
+- Deploy \`dist/\` Tree SHA-256: \`${distTreeSha256}\` (colon format: \`${distColonTreeSha256}\`)
+- Candidate Tree SHA-256: \`${treeDigest}\`
 - Canonical HTML pages: \`${htmlCount}\`
 - Machine Markdown documents: \`${distVersions.documents.length}\`
 
@@ -165,45 +202,101 @@ node verify.mjs
 shasum -a 256 -c SHA256SUMS
 \`\`\`
 
-## 2. Deploy Preview (Isolated from Production)
+## 2. Deploy Preview (Explicit Non-\`web\` Branch on Pages \`nimi-doc\`)
 
 \`\`\`sh
-npx wrangler@4 versions upload --config wrangler.jsonc --env preview
+WRANGLER_OUTPUT_FILE_PATH=/tmp/docs-preview.jsonl \\
+npx wrangler@4.177.0 pages deploy ./dist \\
+  --project-name nimi-doc \\
+  --branch preview-${cleanTagSlug} \\
+  --commit-hash ${manifest.creativeSource.gitCommit} \\
+  --commit-message "${rawTag} preview tree ${distTreeSha256}" \\
+  --commit-dirty=false
 \`\`\`
 
-Then run live smoke checks from \`nimi-creative/docs\`:
+## 3. Deploy Production (Protected \`docs-production\` Approval Required)
 
-\`\`\`sh
-node tools/verify-deploy.mjs --url <PREVIEW_URL> --expect-noindex
-\`\`\`
-
-## 3. Promote Verified Version to Production
-
-1. Upload immutable production version without immediate traffic switch:
+1. Run preflight against \`nimi-doc\` to record current \`canonical_deployment.id\` and check idempotency/conflicts.
+2. Upload ONLY \`./dist\` to production branch \`web\` (never \`main\`, never Workers versions):
    \`\`\`sh
-   npx wrangler@4 versions upload --config wrangler.jsonc
+   WRANGLER_OUTPUT_FILE_PATH=/tmp/docs-production.jsonl \\
+   npx wrangler@4.177.0 pages deploy ./dist \\
+     --project-name nimi-doc \\
+     --branch web \\
+     --commit-hash ${manifest.creativeSource.gitCommit} \\
+     --commit-message "${rawTag} tree ${distTreeSha256}" \\
+     --commit-dirty=false
    \`\`\`
-2. Smoke-test the returned version preview URL, then promote that exact \`<VERSION_ID>\`:
-   \`\`\`sh
-   npx wrangler@4 versions deploy <VERSION_ID>@100% --config wrangler.jsonc -y
-   node tools/verify-deploy.mjs --url https://docs.nimi.ai
-   \`\`\`
+3. Verify both the fixed deployment URL (\`--expect-noindex\`) and \`https://docs.nimi.ai\` using \`tools/verify-deploy.mjs --dist ./dist\`.
 
-*(If preflight confirmed \`docs.nimi.ai\` is hosted on an existing Cloudflare Pages project instead of Workers Static Assets, deploy \`./dist\` directly via \`npx wrangler@4 pages deploy ./dist --project-name <EXISTING_DOCS_PROJECT> --branch main\`.)*
+## 4. Rollback
 
-## 4. Instant Rollback
-
-\`\`\`sh
-npx wrangler@4 rollback <PREVIOUS_APPROVED_VERSION_ID> --config wrangler.jsonc -y
-\`\`\`
+Roll back via Cloudflare Pages Deployment Rollback API (\`tools/pages-release.mjs rollback <PRODUCTION_DEPLOYMENT_UUID>\`) targeting a verified \`environment: "production"\` deployment UUID (never a preview UUID), or deploy an approved emergency restore bundle's \`./dist\` to \`--branch web\` if the old deployment aged out of Pages retention.
 `;
 fs.writeFileSync(path.join(bundleDir, 'DEPLOY.md'), deployGuide);
 
 const tarPath = path.join(outRoot, `${bundleName}.tar.gz`);
 fs.rmSync(tarPath, { force: true });
-execFileSync('tar', ['-czf', tarPath, '-C', outRoot, bundleName], { stdio: 'inherit' });
-const tarDigest = sha256(fs.readFileSync(tarPath));
-fs.writeFileSync(tarPath + '.sha256', `${tarDigest}  ${bundleName}.tar.gz\n`);
+const packed = createDeterministicTarGz({
+  sourceDir: bundleDir,
+  wrapperName: bundleName,
+  outTarGzPath: tarPath,
+});
+fs.writeFileSync(tarPath + '.sha256', `${packed.archiveSha256}  ${bundleName}.tar.gz\n`);
+fs.writeFileSync(
+  path.join(outRoot, `${bundleName}.manifest.json`),
+  JSON.stringify(
+    {
+      schema: 'nimi-creative-docs-release-manifest/v1',
+      repository: 'nimiplatform/nimi-creative',
+      tag: rawTag,
+      bundleName,
+      sourceGitSha: manifest.creativeSource.gitCommit,
+      archiveName: `${bundleName}.tar.gz`,
+      archiveBytes: packed.archiveBytes,
+      archiveSha256: packed.archiveSha256,
+      candidateTreeSha256: treeDigest,
+      distTreeSha256,
+      distColonTreeSha256,
+      totalDistFiles: files.length,
+      canonicalHtmlPages: htmlCount,
+      machineMarkdownDocuments: distVersions.documents.length,
+      pagesProject: 'nimi-doc',
+      productionBranch: 'web',
+    },
+    null,
+    2,
+  ) + '\n',
+);
 
-execFileSync(process.execPath, ['verify.mjs'], { cwd: bundleDir, stdio: 'inherit' });
-console.log(JSON.stringify({ bundleDir, tarPath, tarSha256: tarDigest, treeSha256: treeDigest }, null, 2));
+// Verify round-trip extraction in an isolated temp directory (proving zero sidecars & cross-platform safety)
+const verifyTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nimi-docs-cand-verify-'));
+try {
+  extractAndVerifyTarGz({
+    tarGzPath: tarPath,
+    destDir: verifyTmp,
+    expectedWrapperName: bundleName,
+    requireCleanMetadata: true,
+  });
+  execFileSync(process.execPath, ['verify.mjs'], {
+    cwd: path.join(verifyTmp, bundleName),
+    stdio: 'inherit',
+  });
+} finally {
+  fs.rmSync(verifyTmp, { recursive: true, force: true });
+}
+
+console.log(
+  JSON.stringify(
+    {
+      bundleDir,
+      tarPath,
+      tarSha256: packed.archiveSha256,
+      treeSha256: treeDigest,
+      distTreeSha256,
+      distColonTreeSha256,
+    },
+    null,
+    2,
+  ),
+);

@@ -1,8 +1,21 @@
+import fs from 'node:fs'
 import { lang, t, all, read, docs, apps } from './data.mjs'
 import { I, join, img, art, copy, pill, line, esc, thumb, link } from './view.mjs'
 import { launch } from './experiences.mjs'
+
+function resolveExhibitModule(id) {
+  const files = fs
+    .readdirSync('engine/dist/exhibits')
+    .filter((f) => new RegExp(`^${id}-[A-Za-z0-9_-]{6,}\\.js$`, 'u').test(f))
+  if (files.length !== 1) {
+    throw Error(`Expected exactly 1 content-hashed exhibit chunk for "${id}", found ${files.length}`)
+  }
+  return '/exhibits/' + files[0]
+}
+
 export function exhibit(id) {
-  return `<div data-exhibit="${id}" aria-busy="true"><div class="mounting"><p>${t('正在打开交互示例…', 'Opening the example…')}</p></div></div>`
+  const modPath = resolveExhibitModule(id)
+  return `<div data-exhibit="${id}" data-module="${esc(modPath)}" aria-busy="true"><div class="mounting"><p>${t('正在打开交互示例…', 'Opening the example…')}</p></div></div>`
 }
 export const readingRoom = () => `<section id="readers" class="twin-room"><div class="wrap">
 <div class="ex-title"><div><span class="eyebrow">${t('一个阅读器 · 两位读者', 'One reader app · Two people')}</span><h2>${t('同一款阅读器，<br>两间书房。', 'Same app. Separate libraries.')}</h2></div>

@@ -17,7 +17,7 @@ if not args.name.replace('-', '').isalnum():
     parser.error('Use letters, digits and hyphens')
 
 names = ['.gitignore', '.prettierrc.json', 'README.md', 'package.json', 'package-lock.json',
-         'wrangler.preview.jsonc', 'src', 'content', 'art', 'docs', 'proofs', 'public', 'tools', 'engine']
+         'src', 'content', 'art', 'docs', 'proofs', 'public', 'tools', 'engine']
 if not args.source_only:
     if not all((ROOT / file).is_file() for file in ['dist/index.html', 'engine/dist/window.html']):
         parser.error('Run npm run build first, or use --source-only')

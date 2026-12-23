@@ -12,7 +12,7 @@ export default defineConfig({
     rolldownOptions: {
       preserveEntrySignatures: 'strict',
       input: { readers: entry('readers'), everyday: entry('everyday') },
-      output: { entryFileNames: 'exhibits/[name].js', chunkFileNames: 'exhibits/[name]-[hash].js' },
+      output: { entryFileNames: 'exhibits/[name]-[hash].js', chunkFileNames: 'exhibits/[name]-[hash].js' },
     },
   },
 })

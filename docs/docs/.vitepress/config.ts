@@ -50,6 +50,14 @@ export default defineConfig({
   lastUpdated: false,
   appearance: true,
   metaChunk: true,
+  // Wrap #app externally so Cloudflare Scrape Shield Email Obfuscation does not rewrite
+  // npm package version specifiers (e.g. app-tools@0.18.3) in raw HTML, while keeping
+  // #app's internal DOM identical for Vue 3 SSR client hydration.
+  transformHtml(code) {
+    return code
+      .replace('<div id="app">', '<!--email_off--><div id="app">')
+      .replace('</body>', '<!--/email_off--></body>');
+  },
 
   markdown: {
     config(md) {

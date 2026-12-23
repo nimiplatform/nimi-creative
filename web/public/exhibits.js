@@ -33,12 +33,14 @@ for (const group of nodes('[data-stepper]')) {
 }
 for (const div of nodes('[data-exhibit]')) {
   const id = div.dataset.exhibit
+  const moduleUrl = div.dataset.module || ''
   async function mount() {
     try {
       div.setAttribute('aria-busy', 'true')
-      const mod = await (id === 'readers'
-        ? import('/exhibits/readers.js')
-        : import('/exhibits/everyday.js'))
+      if (!/^\/exhibits\/(readers|everyday)-[A-Za-z0-9_-]{6,}\.js$/u.test(moduleUrl)) {
+        throw new Error('Invalid exhibit module path')
+      }
+      const mod = await import(moduleUrl)
       mod.mount(div, lang)
     } catch {
       const retry = document.createElement('a')

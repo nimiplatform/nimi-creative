@@ -4,12 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/ci.yml'
+      - '.github/workflows/**'
+      - 'tools/**'
       - 'docs/**'
       - 'web/**'
   pull_request:
     paths:
       - '.github/workflows/**'
+      - 'tools/**'
       - 'docs/**'
       - 'web/**'
   workflow_dispatch:
@@ -22,22 +24,35 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  release-engineering:
+    name: Release Guards & Cross-Platform Archive Tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - name: Run release admission, archive security & Pages controller tests
+        run: node tools/test-release-engineering.mjs
+
   docs:
     name: Docs Build & Verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: docs
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           version: 10.34.9
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '24.24.0'
+          node-version: '24'
           cache: pnpm
           cache-dependency-path: docs/pnpm-lock.yaml
 
@@ -47,10 +62,10 @@ jobs:
       - name: Run Docs source, type, build, search & deploy checks
         run: pnpm test
 
-      - name: Package & verify self-contained Docs candidate
+      - name: Package & verify sidecar-free Docs Pages candidate on Linux
         run: pnpm run candidate -- ci-${{ github.run_id }} --out output/candidates
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: nimi-docs-dist
           path: docs/docs/.vitepress/dist/
@@ -59,16 +74,16 @@ jobs:
 
   web:
     name: Web Build & Contract Verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '24.24.0'
+          node-version: '24'
           cache: npm
           cache-dependency-path: |
             web/package-lock.json
@@ -89,16 +104,15 @@ jobs:
           ACCOUNT_ORIGIN: https://nimi.ai
         run: npm run build
 
-      - name: Verify routing contract, portal adapter & isolated preview worker
+      - name: Verify routing contract, content-hashed exhibits & portal adapter
         run: |
           npm run test:contract
           npm run test:portal
-          npm run test:cloudflare-preview
 
-      - name: Package & verify self-contained Web public candidate
+      - name: Package & verify sidecar-free Web public candidate on Linux
         run: npm run candidate -- ci-${{ github.run_id }} --out output/candidates
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: nimi-web-dist
           path: web/dist/
@@ -108,17 +122,17 @@ jobs:
   pair-regression:
     name: Cross-Site Consistency & Browser Regressions
     needs: [docs, web]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           version: 10.34.9
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '24.24.0'
+          node-version: '24'
           cache: npm
           cache-dependency-path: |
             web/package-lock.json
@@ -131,7 +145,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Download built Docs & Web artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: nimi-*-dist
           merge-multiple: false
@@ -147,7 +161,7 @@ jobs:
         working-directory: web
         run: node tools/facts.mjs --pair --check
 
-      - name: Run paired HTTP smoke, cross-site links, agent entry, manuscripts & journeys
+      - name: Run paired HTTP smoke, cross-site links, agent entry, manuscripts, recovery & journeys
         run: |
           (cd docs && node tools/serve.mjs --pair > /tmp/docs-pair.log 2>&1) &
           DOCS_PID=$!
@@ -160,10 +174,11 @@ jobs:
               sleep 0.5
             done
           done
-          (cd docs && node tools/verify-deploy.mjs --url http://localhost:4417 --expect-noindex)
+          (cd docs && node tools/verify-deploy.mjs --dist docs/.vitepress/dist --url http://localhost:4417 --expect-noindex)
           (cd web && npm run test:agent)
           (cd web && npm run test:docs)
           (cd web && ENGINES=chromium npm run test:manuscripts)
           (cd web && ENGINES=chromium npm run test:pair)
           (cd web && ENGINES=chromium npm run test:migration)
           (cd web && npm run test:continue)
+          (cd web && npm run test:recovery)

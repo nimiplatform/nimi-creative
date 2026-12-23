@@ -1,12 +1,18 @@
-// Package a clean, self-verifying Public Web Candidate Bundle for Nimi main repository integration.
-// Excludes creative sources (.blend, art/, proofs/, docs/, node_modules, output, local configs).
+// Package a clean, cross-platform, sidecar-free Public Web Candidate Bundle for Nimi main repository integration.
+// Excludes creative sources (.blend, art/, proofs/, docs/, node_modules, output, local configs, AppleDouble sidecars).
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { verifyProductEnvelope, PRODUCT_TARGETS } from '../src/release/product-update-contract.mjs'
+import {
+  computeTreeSha256,
+  createDeterministicTarGz,
+  extractAndVerifyTarGz,
+  sha256,
+} from '../../tools/release-lib.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const repo = path.resolve(root, '..')
@@ -14,8 +20,9 @@ const dist = path.join(root, 'dist')
 
 const rawArgs = process.argv.slice(2)
 const args = rawArgs[0] === '--' ? rawArgs.slice(1) : rawArgs
-const tag = args[0] && !args[0].startsWith('--') ? args[0] : 'w0-baseline'
-assert.match(tag, /^[a-z0-9][a-z0-9._-]*$/i, 'Use alphanumeric tag name')
+const rawTag = args[0] && !args[0].startsWith('--') ? args[0] : 'candidate'
+const cleanTagSlug = rawTag.replace(/^web\//u, '')
+assert.match(cleanTagSlug, /^[a-z0-9][a-z0-9._-]*$/iu, `Use alphanumeric tag name, got: ${rawTag}`)
 
 const defaultOutRoot = fs.existsSync(path.join(repo, 'AGENTS.md'))
   ? path.join(repo, '.nimi/local/handoffs/web-docs-v1/candidates')
@@ -23,7 +30,6 @@ const defaultOutRoot = fs.existsSync(path.join(repo, 'AGENTS.md'))
 const outIdx = args.indexOf('--out')
 const outRoot = outIdx !== -1 ? path.resolve(args[outIdx + 1]) : defaultOutRoot
 
-const sha256 = (buf) => createHash('sha256').update(buf).digest('hex')
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
 
 // 1. Validate dist was built for formal production origin https://nimi.ai and passes contract/portal tests
@@ -67,26 +73,35 @@ for (const target of PRODUCT_TARGETS) {
 }
 
 // 3. Assemble clean candidate directory (ONLY dist/ + adapter/ + metadata + standalone verifier + docs)
-const bundleName = `web-${tag}`
+const bundleName = cleanTagSlug.startsWith('web-') ? cleanTagSlug : `web-${cleanTagSlug}`
 const bundleDir = path.join(outRoot, bundleName)
 fs.rmSync(bundleDir, { recursive: true, force: true })
 fs.mkdirSync(path.join(bundleDir, 'dist'), { recursive: true })
 fs.mkdirSync(path.join(bundleDir, 'adapter'), { recursive: true })
 
 const files = []
+const publicDistEntries = []
 function copyDir(srcDir, destDir, prefix) {
-  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
-    if (entry.name === '.DS_Store') continue
+  for (const entry of fs
+    .readdirSync(srcDir, { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    if (entry.name === '.DS_Store' || entry.name.startsWith('._')) continue
     const srcPath = path.join(srcDir, entry.name)
     const destPath = path.join(destDir, entry.name)
+    const st = fs.lstatSync(srcPath)
+    assert.ok(!st.isSymbolicLink(), `Symlink forbidden in Web dist: ${srcPath}`)
     const relPath = prefix + '/' + entry.name
-    if (entry.isDirectory()) {
+    if (st.isDirectory()) {
       fs.mkdirSync(destPath, { recursive: true })
       copyDir(srcPath, destPath, relPath)
-    } else if (entry.isFile()) {
+    } else if (st.isFile()) {
       fs.copyFileSync(srcPath, destPath)
       const buf = fs.readFileSync(destPath)
-      files.push({ path: relPath, bytes: buf.length, sha256: sha256(buf) })
+      const digest = sha256(buf)
+      files.push({ path: relPath, bytes: buf.length, sha256: digest })
+      publicDistEntries.push({ path: relPath.slice('dist/'.length), bytes: buf.length, sha256: digest })
+    } else {
+      assert.fail(`Special file forbidden in Web dist: ${srcPath}`)
     }
   }
 }
@@ -100,11 +115,17 @@ for (const mod of ['public-routing.mjs', 'portal.mjs']) {
   files.push({ path: 'adapter/' + mod, bytes: buf.length, sha256: sha256(buf) })
 }
 files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+publicDistEntries.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
 
-const treeDigest = sha256(files.map((f) => `${f.sha256}  ${f.path}\n`).join(''))
-const git = (args) => {
+const treeDigest = computeTreeSha256(files)
+const publicDistTreeSha256 = computeTreeSha256(publicDistEntries)
+const routesBytes = fs.readFileSync(path.join(dist, 'routes.json'))
+const routesSha256 = sha256(routesBytes)
+const routes = JSON.parse(routesBytes.toString('utf8'))
+
+const git = (gitArgs) => {
   try {
-    return execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim()
+    return execFileSync('git', gitArgs, { cwd: repo, encoding: 'utf8' }).trim()
   } catch {
     return 'unknown'
   }
@@ -112,11 +133,11 @@ const git = (args) => {
 
 const baseline = readJson(path.join(root, 'content/baseline.json'))
 const revision = readJson(path.join(root, 'content/revision.json'))
-const routes = readJson(path.join(dist, 'routes.json'))
 
 const manifest = {
   schema: 'nimi-web-public-candidate/v1',
-  tag,
+  tag: rawTag,
+  bundleName,
   generatedAt: new Date().toISOString(),
   origins: {
     siteOrigin: 'https://nimi.ai',
@@ -166,6 +187,7 @@ const manifest = {
   routingContract: {
     canonicalPagesCount: routes.length,
     routesManifest: 'dist/routes.json',
+    routesSha256,
     adapterModules: ['adapter/public-routing.mjs', 'adapter/portal.mjs'],
     canonical308Aliases: ['www.nimi.ai', 'web.nimi.ai', 'nimi.xyz', 'www.nimi.xyz'],
     excludedSubdomains: '*.nimi.xyz (hosted apps must never be redirected to nimi.ai)',
@@ -183,8 +205,11 @@ const manifest = {
   },
   summary: {
     totalFiles: files.length,
+    publicDistFiles: publicDistEntries.length,
+    adapterFiles: 2,
     totalBytes: files.reduce((n, f) => n + f.bytes, 0),
     treeSha256: treeDigest,
+    publicDistTreeSha256,
   },
 }
 
@@ -196,7 +221,7 @@ fs.writeFileSync(
 )
 
 const standaloneVerifier = `// Zero-dependency standalone verifier for the Nimi Web Public Candidate Bundle.
-// Run inside the extracted bundle directory: node verify.mjs
+// Rejects AppleDouble sidecars, .DS_Store, symlinks, undeclared files, and digest mismatches.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
@@ -207,19 +232,28 @@ const sha256 = (b) => createHash('sha256').update(b).digest('hex')
 const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'))
 const expected = JSON.parse(fs.readFileSync('files.json', 'utf8'))
 
-// 1. Verify every file in dist/ and adapter/ matches files.json & treeSha256
+const allowedRoot = new Set(['INTEGRATION.md', 'SHA256SUMS', 'adapter', 'dist', 'files.json', 'manifest.json', 'verify.mjs'])
+for (const entry of fs.readdirSync('.', { withFileTypes: true })) {
+  assert.ok(!entry.name.startsWith('._') && entry.name !== '.DS_Store', 'Forbidden macOS metadata file at root: ' + entry.name)
+  assert.ok(allowedRoot.has(entry.name), 'Undeclared root entry in bundle: ' + entry.name)
+  assert.ok(!fs.lstatSync(entry.name).isSymbolicLink(), 'Symlinks are forbidden in bundle: ' + entry.name)
+}
+
 const seen = []
 function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === '.DS_Store') continue
     const rel = path.posix.join(dir, e.name)
-    if (e.isDirectory()) walk(rel)
-    else if (e.isFile()) seen.push(rel)
+    assert.ok(!e.name.startsWith('._') && e.name !== '.DS_Store', 'Forbidden macOS metadata file: ' + rel)
+    const st = fs.lstatSync(rel)
+    assert.ok(!st.isSymbolicLink(), 'Symlink forbidden: ' + rel)
+    if (st.isDirectory()) walk(rel)
+    else if (st.isFile()) seen.push(rel)
+    else assert.fail('Special file forbidden: ' + rel)
   }
 }
 walk('dist')
 walk('adapter')
-seen.sort()
+seen.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
 
 assert.deepEqual(seen, expected.map((f) => f.path), 'Candidate file inventory mismatch')
 for (const item of expected) {
@@ -230,7 +264,6 @@ for (const item of expected) {
 const tree = sha256(expected.map((f) => f.sha256 + '  ' + f.path + '\\n').join(''))
 assert.equal(tree, manifest.summary.treeSha256, 'Tree SHA-256 mismatch')
 
-// 2. Verify adapter/portal.mjs + adapter/public-routing.mjs + dist/routes.json contract
 const paths = JSON.parse(fs.readFileSync('dist/routes.json', 'utf8'))
 assert.equal(paths.length, manifest.routingContract.canonicalPagesCount)
 const serve = portal({
@@ -271,17 +304,17 @@ console.log('Verified Nimi Web Public Candidate:', manifest.tag, '(' + expected.
 `
 fs.writeFileSync(path.join(bundleDir, 'verify.mjs'), standaloneVerifier)
 
-const integrationDoc = `# Nimi Web Public Candidate Bundle (${tag}) — Main Repo Integration Guide
+const integrationDoc = `# Nimi Web Public Candidate Bundle (${rawTag}) — Main Repo Integration Guide
 
-This bundle contains ONLY audited public static build outputs (\`dist/\`) and zero-dependency ESM routing adapters (\`adapter/\`). No Creative workspace tools, node_modules, Blender assets, or private credentials are required or included.
+This bundle contains ONLY audited public static build outputs (\`dist/\`) and zero-dependency ESM routing adapters (\`adapter/\`). No Creative workspace tools, node_modules, Blender assets, macOS sidecars, or private credentials are required or included.
 
 - **Target Origin**: \`https://nimi.ai\` (Account origin: \`https://nimi.ai\`, Docs origin: \`https://docs.nimi.ai\`)
 - **Creative Git Commit**: \`${manifest.creativeSource.gitCommit}\`
 - **Home Release Cohort**: \`${baseline.home} (${baseline.channel})\` · Product \`${baseline.sourceRevision}\` · Engineering \`${baseline.engineering}\`
 - **Storefront Catalog Revision**: \`${revision.revision}\` (${revision.slugs.length} products)
 - **Manuscripts Revision**: \`${manuscripts.revision}\` (Philosophy & Vision SHA-256 verified)
-- **Canonical Bilingual Routes**: \`${routes.length}\`
-- **Tree SHA-256**: \`${treeDigest}\`
+- **Canonical Bilingual Routes**: \`${routes.length}\` (\`routes.json\` SHA-256 \`${routesSha256}\`)
+- **Candidate Tree SHA-256**: \`${treeDigest}\` (Public \`dist/\` Tree SHA-256: \`${publicDistTreeSha256}\`)
 
 ## 1. Standalone Verification (Before Integration)
 
@@ -290,44 +323,93 @@ node verify.mjs
 shasum -a 256 -c SHA256SUMS
 \`\`\`
 
-## 2. Host Adapter Integration (\`adapter/portal.mjs\`)
+## 2. Critical Integration Invariants
 
-Wire \`portal()\` in the \`nimi.ai\` production Worker / Pages Function before any SPA fallback:
-
-\`\`\`js
-import routes from './dist/routes.json' with { type: 'json' }
-import { portal } from './adapter/portal.mjs'
-
-const handlePortal = portal({
-  paths: routes,
-  // Upstream signed-in account/auth SPA & handlers (/login, /register, /account/*)
-  account: (request) => handleAccountAndAuth(request),
-  // Upstream Storefront v2 API (/.well-known/nimi-apps*)
-  directory: (request) => handleStorefrontDirectory(request),
-  // Static asset reader backed by ./dist (receives only public cache/range headers, never Cookie)
-  assets: (key, init) => env.PUBLIC_ASSETS.fetch(new Request('https://nimi.ai' + key, init)),
-  // Optional preferred language detector ("zh" | "en") for unprefixed paths without ?lang=
-  language: (request) => resolvePreferredLocale(request),
-  // Optional emergency path withdrawal list (returns HTTP 410)
-  withdrawn: [],
-})
-\`\`\`
-
-## 3. Critical Integration Invariants
-
-1. **Service Priority Before Static Pages**: \`/login\`, \`/register\`, \`/account/*\` (including \`/account/connect\`, \`/account/runtime\`, \`/account/oauth/callback\`, \`/account/2fa\`, \`/account/recovery\`), and \`/.well-known/nimi-apps*\` MUST dispatch to main-repo handlers without stripping query parameters or cookies. \`/api/*\` returns \`404\` at the portal boundary.
-2. **Do Not Apply Global \`X-Frame-Options: DENY\` Over \`/window.html\`**: Every public page uses \`X-Frame-Options: DENY\` and \`frame-ancestors 'none'\` EXCEPT \`/window.html\`, which MUST keep \`X-Frame-Options: SAMEORIGIN\` and \`frame-ancestors 'self'\` so on-demand local demo islands work. Remove or scope any legacy Cloudflare \`_headers\` rule that forces \`DENY\` on \`/*\`.
-3. **No SPA \`200 index.html\` Fallback on Unknown Public URLs**: Missing public routes must return \`dist/404.html\` with HTTP \`404\`, while \`/account/*\` deep links continue to use the account SPA router.
-4. **Domain Aliases vs Hosted App Subdomains**: Redirect \`www.nimi.ai\`, \`web.nimi.ai\`, \`nimi.xyz\`, and \`www.nimi.xyz\` (\`308\`) to \`https://nimi.ai\`, preserving path and query. NEVER redirect \`<app>.nimi.xyz\` hosted Web App subdomains.
-5. **Release Order & Rollback**: Verify \`https://docs.nimi.ai\` routes are live before switching \`https://nimi.ai\`. Retain previous deployment's \`/experience-assets/*\` and \`/exhibits/*\` hashed chunks during rollout if gradual traffic shifting is used. Roll back by switching back to the previous verified candidate bundle after confirming no withdrawn installer or blocked app is reintroduced.
+1. **Service Priority Before Static Pages**: \`/login\`, \`/register\`, \`/account/*\`, and \`/.well-known/nimi-apps*\` dispatch to main-repo handlers without stripping query parameters or cookies. \`/api/*\` returns \`404\` at the portal boundary.
+2. **Preserve \`/window.html\` Same-Origin Framing**: Every public page uses \`X-Frame-Options: DENY\` and \`frame-ancestors 'none'\` EXCEPT \`/window.html\` (\`SAMEORIGIN\` / \`frame-ancestors 'self'\`).
+3. **Immutable Hashed Chunks**: Both \`/experience-assets/*\` and \`/exhibits/*\` (including \`readers-<hash>.js\` and \`everyday-<hash>.js\`) use content-hashed filenames compatible with \`Cache-Control: public, max-age=31536000, immutable\`.
 `
 fs.writeFileSync(path.join(bundleDir, 'INTEGRATION.md'), integrationDoc)
 
 const tarPath = path.join(outRoot, `${bundleName}.tar.gz`)
 fs.rmSync(tarPath, { force: true })
-execFileSync('tar', ['-czf', tarPath, '-C', outRoot, bundleName], { stdio: 'inherit' })
-const tarDigest = sha256(fs.readFileSync(tarPath))
-fs.writeFileSync(tarPath + '.sha256', `${tarDigest}  ${bundleName}.tar.gz\n`)
+const packed = createDeterministicTarGz({
+  sourceDir: bundleDir,
+  wrapperName: bundleName,
+  outTarGzPath: tarPath,
+})
+fs.writeFileSync(tarPath + '.sha256', `${packed.archiveSha256}  ${bundleName}.tar.gz\n`)
 
-execFileSync(process.execPath, ['verify.mjs'], { cwd: bundleDir, stdio: 'inherit' })
-console.log(JSON.stringify({ bundleDir, tarPath, tarSha256: tarDigest, treeSha256: treeDigest }, null, 2))
+const publicReleaseManifest = {
+  schema: 'nimi-creative-web-release-manifest/v1',
+  repository: 'nimiplatform/nimi-creative',
+  tag: rawTag,
+  bundleName,
+  sourceGitSha: manifest.creativeSource.gitCommit,
+  generatedAt: manifest.generatedAt,
+  asset: {
+    name: `${bundleName}.tar.gz`,
+    bytes: packed.archiveBytes,
+    sha256: packed.archiveSha256,
+    checksumAsset: `${bundleName}.tar.gz.sha256`,
+  },
+  integrity: {
+    candidateManifestSchema: 'nimi-web-public-candidate/v1',
+    candidateTreeSha256: treeDigest,
+    publicDistTreeSha256,
+    routesSha256,
+    canonicalRouteCount: routes.length,
+    publicDistFileCount: publicDistEntries.length,
+    adapterFileCount: 2,
+    candidateTotalFileCount: files.length,
+  },
+  factsBasis: {
+    channel: 'web-docs-v1',
+    storefrontRevision: revision.revision,
+    storefrontProductCount: revision.slugs.length,
+    snapshotId: baseline.snapshotId || null,
+    domainDigests: baseline.domains || null,
+    homeVersion: baseline.home,
+    homeChannel: baseline.channel,
+    productSourceRevision: baseline.sourceRevision,
+    mainSourceRevision: baseline.engineering,
+    toolchainPackages: baseline.tools,
+    manuscriptsSha256: manuscripts.sha256,
+  },
+}
+fs.writeFileSync(
+  path.join(outRoot, `${bundleName}.manifest.json`),
+  JSON.stringify(publicReleaseManifest, null, 2) + '\n',
+)
+
+// Round-trip strict extraction verification in an isolated temp directory
+const verifyTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nimi-web-cand-verify-'))
+try {
+  extractAndVerifyTarGz({
+    tarGzPath: tarPath,
+    destDir: verifyTmp,
+    expectedWrapperName: bundleName,
+    requireCleanMetadata: true,
+  })
+  execFileSync(process.execPath, ['verify.mjs'], {
+    cwd: path.join(verifyTmp, bundleName),
+    stdio: 'inherit',
+  })
+} finally {
+  fs.rmSync(verifyTmp, { recursive: true, force: true })
+}
+
+console.log(
+  JSON.stringify(
+    {
+      bundleDir,
+      tarPath,
+      tarSha256: packed.archiveSha256,
+      treeSha256: treeDigest,
+      publicDistTreeSha256,
+      routesSha256,
+    },
+    null,
+    2,
+  ),
+)

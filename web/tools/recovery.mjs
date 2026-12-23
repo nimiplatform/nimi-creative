@@ -57,7 +57,7 @@ try {
     await p.locator('[data-end]').tap()
   })
   await example('failed-interactive-chapter', async (p) => {
-    await p.route('**/exhibits/readers.js', (route) => route.abort(), { times: 1 })
+    await p.route('**/exhibits/readers-*.js', (route) => route.abort(), { times: 1 })
     await p.goto(root + '/en/developers/#readers')
     await p.locator('[data-exhibit=readers] a').tap()
     await p.locator('[data-dual-a-summarize]').waitFor()

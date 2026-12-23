@@ -1,0 +1,13 @@
+# Selective 1:1 canonical redirects for renamed legacy Docs topics (next candidate).
+# Intentionally retired subsystem/UI routes (/cognition/, /realm/, /zh/realm/, /zh/desktop/profile)
+# are NOT redirected to the homepage and remain true HTTP 404.
+/platform/vision https://nimi.ai/en/vision/ 308
+/zh/platform/vision https://nimi.ai/zh/vision/ 308
+/runtime/cli-and-daemon /runtime/cli-and-config 308
+/zh/runtime/cli-and-daemon /zh/runtime/cli-and-config 308
+/desktop/chat /desktop/conversations 308
+/zh/desktop/chat /zh/desktop/conversations 308
+/nimicoding/installation /nimicoding/ 308
+/zh/nimicoding/installation /zh/nimicoding/ 308
+/platform/architecture/ /platform/ 308
+/zh/platform/architecture/ /zh/platform/ 308

@@ -1,0 +1,232 @@
+name: Web Public Candidate Release
+
+# Builds, verifies, and publishes versioned Public Web candidate archives (`web-vX.Y.Z.tar.gz`) to GitHub Releases
+# for downstream consumption by `nimiplatform/nimi` (`portal/vX.Y.Z`).
+# - Holds ZERO Cloudflare credentials, NEVER deploys to Cloudflare Pages `nimi`, NEVER creates preview Workers.
+# - Permanently excludes historical baseline tag `web/v1.0.0` (and `docs/v*`, `portal/v*`).
+on:
+  push:
+    tags:
+      - 'web/v*'
+  workflow_dispatch:
+    inputs:
+      dry_run_only:
+        description: 'Build and verify cross-platform Web candidate artifact without publishing a GitHub Release'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-public-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-candidate:
+    name: Validate Tag & Build Sidecar-Free Web Public Candidate
+    runs-on: ubuntu-24.04
+    outputs:
+      publish_release: ${{ steps.admit.outputs.publish_release }}
+      release_tag: ${{ steps.admit.outputs.release_tag }}
+      bundle_name: ${{ steps.admit.outputs.bundle_name }}
+      source_sha: ${{ steps.admit.outputs.source_sha }}
+      archive_sha256: ${{ steps.pack.outputs.archive_sha256 }}
+      tree_sha256: ${{ steps.pack.outputs.tree_sha256 }}
+      routes_sha256: ${{ steps.pack.outputs.routes_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            web/engine/package-lock.json
+
+      - name: Enforce Web release admission & baseline v1.0.0 exclusion gate
+        id: admit
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF_VAL: ${{ github.ref }}
+          GITHUB_REPO_VAL: ${{ github.repository }}
+          GITHUB_SHA_VAL: ${{ github.sha }}
+          DRY_RUN_ONLY: ${{ inputs.dry_run_only }}
+        run: |
+          node --input-type=module - <<'EOF'
+          import fs from 'node:fs'
+          import { validateReleaseAdmission, HISTORICAL_BASELINE_TAGS } from './tools/release-lib.mjs'
+
+          const eventName = process.env.EVENT_NAME
+          const ref = process.env.GITHUB_REF_VAL
+          const headSha = process.env.GITHUB_SHA_VAL
+
+          if (eventName === 'workflow_dispatch') {
+            if (process.env.DRY_RUN_ONLY !== 'true') {
+              throw new Error('Formal GitHub Releases for web/vX.Y.Z must be triggered by pushing an annotated web/vX.Y.Z tag')
+            }
+            if (HISTORICAL_BASELINE_TAGS.has(ref.replace(/^refs\/tags\//, ''))) {
+              throw new Error('Historical baseline v1.0.0 tags are excluded')
+            }
+            const slug = `dryrun-${headSha.slice(0, 12)}`
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+              'publish_release=false',
+              `release_tag=${slug}`,
+              `bundle_name=web-${slug}`,
+              `source_sha=${headSha}`,
+            ].join('\n') + '\n')
+          } else {
+            const admitted = validateReleaseAdmission({
+              target: 'web',
+              eventName,
+              ref,
+              repository: process.env.GITHUB_REPO_VAL,
+              headSha,
+            })
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+              'publish_release=true',
+              `release_tag=${admitted.tag}`,
+              `bundle_name=${admitted.assetPrefix}`,
+              `source_sha=${admitted.commitSha}`,
+            ].join('\n') + '\n')
+          }
+          EOF
+
+      - name: Bootstrap, test & build Nimi Public Web
+        working-directory: web
+        env:
+          SITE_ORIGIN: https://nimi.ai
+          ACCOUNT_ORIGIN: https://nimi.ai
+        run: |
+          npm run bootstrap
+          npm run check:engine
+          npm run test:engine
+          npm run check:facts
+          npm run build
+          npm run test:contract
+          npm run test:portal
+
+      - name: Package & strictly verify cross-platform Web candidate archive
+        id: pack
+        working-directory: web
+        env:
+          REL_TAG: ${{ steps.admit.outputs.release_tag }}
+          BUNDLE_NAME: ${{ steps.admit.outputs.bundle_name }}
+        run: |
+          npm run candidate -- "$REL_TAG" --out output/candidates
+          node --input-type=module - <<'EOF'
+          import fs from 'node:fs'
+          const m = JSON.parse(fs.readFileSync(`output/candidates/${process.env.BUNDLE_NAME}.manifest.json`, 'utf8'))
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+            `archive_sha256=${m.asset.sha256}`,
+            `tree_sha256=${m.integrity.candidateTreeSha256}`,
+            `routes_sha256=${m.integrity.routesSha256}`,
+          ].join('\n') + '\n')
+          EOF
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ steps.admit.outputs.bundle_name }}
+          path: |
+            web/output/candidates/${{ steps.admit.outputs.bundle_name }}.tar.gz
+            web/output/candidates/${{ steps.admit.outputs.bundle_name }}.tar.gz.sha256
+            web/output/candidates/${{ steps.admit.outputs.bundle_name }}.manifest.json
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-github-release:
+    name: Publish Immutable GitHub Release Assets & Re-Verify Fixed URL
+    if: ${{ needs.build-candidate.outputs.publish_release == 'true' }}
+    needs: [build-candidate]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.build-candidate.outputs.bundle_name }}
+          path: release-assets
+
+      - name: Re-verify downloaded artifact before GitHub Release creation
+        env:
+          BUNDLE_NAME: ${{ needs.build-candidate.outputs.bundle_name }}
+          EXPECTED_SHA: ${{ needs.build-candidate.outputs.archive_sha256 }}
+        run: |
+          cd release-assets
+          sha256sum -c "${BUNDLE_NAME}.tar.gz.sha256"
+          node --input-type=module - <<'EOF'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          import { extractAndVerifyTarGz, sha256 } from '../tools/release-lib.mjs'
+
+          const actual = sha256(fs.readFileSync(`${process.env.BUNDLE_NAME}.tar.gz`))
+          assert.equal(actual, process.env.EXPECTED_SHA, 'Archive SHA-256 mismatch before publish')
+          extractAndVerifyTarGz({
+            tarGzPath: `${process.env.BUNDLE_NAME}.tar.gz`,
+            destDir: 'extracted',
+            expectedWrapperName: process.env.BUNDLE_NAME,
+            requireCleanMetadata: true,
+          })
+          EOF
+          cd "extracted/${BUNDLE_NAME}"
+          node verify.mjs
+
+      - name: Create GitHub Release (`--latest=false`, non-overwriting) & verify fixed asset download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REL_TAG: ${{ needs.build-candidate.outputs.release_tag }}
+          BUNDLE_NAME: ${{ needs.build-candidate.outputs.bundle_name }}
+          SOURCE_SHA: ${{ needs.build-candidate.outputs.source_sha }}
+          ARCHIVE_SHA: ${{ needs.build-candidate.outputs.archive_sha256 }}
+          TREE_SHA: ${{ needs.build-candidate.outputs.tree_sha256 }}
+          ROUTES_SHA: ${{ needs.build-candidate.outputs.routes_sha256 }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "$REL_TAG" --repo "$REPO" >/dev/null 2>&1; then
+            EXISTING_DIGEST=$(gh api "repos/${REPO}/releases/tags/${REL_TAG}" --jq ".assets[] | select(.name == \"${BUNDLE_NAME}.tar.gz\") | .digest")
+            if [ "$EXISTING_DIGEST" = "sha256:${ARCHIVE_SHA}" ]; then
+              echo "Release $REL_TAG already exists with identical asset digest; skipping re-upload."
+            else
+              echo "::error::Release $REL_TAG already exists with conflicting asset digest ($EXISTING_DIGEST != sha256:${ARCHIVE_SHA}); refusing to overwrite."
+              exit 1
+            fi
+          else
+            gh release create "$REL_TAG" \
+              --repo "$REPO" \
+              --verify-tag \
+              --latest=false \
+              --title "Nimi Public Web (${REL_TAG})" \
+              --notes "Public static website candidate for \`https://nimi.ai\` (\`${REL_TAG}\`, commit \`${SOURCE_SHA}\`, archive SHA-256 \`${ARCHIVE_SHA}\`, candidate tree SHA-256 \`${TREE_SHA}\`, routes SHA-256 \`${ROUTES_SHA}\`)." \
+              "release-assets/${BUNDLE_NAME}.tar.gz" \
+              "release-assets/${BUNDLE_NAME}.tar.gz.sha256" \
+              "release-assets/${BUNDLE_NAME}.manifest.json"
+          fi
+
+          FIXED_URL=$(gh api "repos/${REPO}/releases/tags/${REL_TAG}" --jq ".assets[] | select(.name == \"${BUNDLE_NAME}.tar.gz\") | .browser_download_url")
+          test -n "$FIXED_URL"
+
+          DL_TMP=$(mktemp -d)
+          trap "rm -rf $DL_TMP" EXIT
+          curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$FIXED_URL" -o "$DL_TMP/${BUNDLE_NAME}.tar.gz"
+          echo "${ARCHIVE_SHA}  $DL_TMP/${BUNDLE_NAME}.tar.gz" | sha256sum -c -
+
+          {
+            echo "### Published Nimi Public Web Release (\`$REL_TAG\`)"
+            echo "- Fixed Asset URL: \`$FIXED_URL\`"
+            echo "- Source Git SHA: \`$SOURCE_SHA\`"
+            echo "- Archive SHA-256: \`$ARCHIVE_SHA\`"
+            echo "- Candidate Tree SHA-256: \`$TREE_SHA\`"
+            echo "- \`routes.json\` SHA-256: \`$ROUTES_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"

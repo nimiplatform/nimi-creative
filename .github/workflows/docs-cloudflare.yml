@@ -1,46 +1,401 @@
 name: Docs Cloudflare Pages Release & Rollback
 
-# Admission-guarded workflow for https://docs.nimi.ai (Cloudflare Pages project `nimi-doc`, production branch `web`).
-# Historical baseline tags (`docs/v1.0.0`, `web/v1.0.0`, `portal/v1.0.0`) are permanently blocked from triggering
-# any preview or production deployment across all event types, manual dispatches, and re-runs.
+# Long-term release, preview, and rollback workflow for https://docs.nimi.ai (Cloudflare Pages project `nimi-doc`, production branch `web`).
+# - Build & verification run with ZERO cloud credentials.
+# - Historical baseline tags (`docs/v1.0.0`, `web/v1.0.0`, `portal/v1.0.0`) are permanently blocked at every admission point.
+# - Production deploys & rollbacks serialize per project (`cancel-in-progress: false`), require protected `docs-production` approval,
+#   and upload ONLY verified `./dist` to `--project-name nimi-doc --branch web` (never `main`, never Workers versions).
 on:
+  push:
+    tags:
+      - 'docs/v*'
   workflow_dispatch:
     inputs:
-      mode:
-        description: 'Operation mode (baseline v1.0.0 tags are permanently excluded)'
+      action:
+        description: 'Operation mode'
         required: true
         type: choice
-        default: validate-only
+        default: preview
         options:
-          - validate-only
+          - preview
+          - deploy-tag
+          - rollback-production
+      target_tag:
+        description: 'Annotated docs/vX.Y.Z tag (> 1.0.0, required for deploy-tag; docs/v1.0.0 is blocked)'
+        required: false
+        type: string
+        default: ''
+      preview_branch:
+        description: 'Explicit non-web Pages preview branch (must match preview-<slug>; required for preview)'
+        required: false
+        type: string
+        default: 'preview-manual'
+      expected_previous_deployment_id:
+        description: 'Optional expected current production UUID on nimi-doc to guard against concurrent releases'
+        required: false
+        type: string
+        default: ''
+      rollback_deployment_id:
+        description: 'Target successful production Pages deployment UUID on nimi-doc (required for rollback-production)'
+        required: false
+        type: string
+        default: ''
+      rollback_baseline:
+        description: 'Verification baseline after rollback (current for v1.0.0+, legacy for pre-W1 deployments)'
+        required: false
+        type: choice
+        default: current
+        options:
+          - current
+          - legacy
 
 permissions:
   contents: read
 
-concurrency:
-  group: docs-pages-release
-  cancel-in-progress: false
-
 jobs:
-  admission-guard:
-    name: Enforce Baseline Tag Exclusion & Zero-Deploy Guard
-    runs-on: ubuntu-latest
+  build-and-verify:
+    name: Validate Admission & Build Immutable Docs Artifact (Zero Secrets)
+    if: ${{ github.event_name == 'push' || inputs.action == 'preview' || inputs.action == 'deploy-tag' }}
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.admit.outputs.mode }}
+      release_tag: ${{ steps.admit.outputs.release_tag }}
+      bundle_name: ${{ steps.admit.outputs.bundle_name }}
+      source_sha: ${{ steps.admit.outputs.source_sha }}
+      archive_sha256: ${{ steps.pack.outputs.archive_sha256 }}
+      dist_tree_sha256: ${{ steps.pack.outputs.dist_tree_sha256 }}
+      preview_branch: ${{ steps.admit.outputs.preview_branch }}
     steps:
-      - name: Reject historical baseline tags and unauthorized repositories
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: docs/pnpm-lock.yaml
+
+      - name: Enforce release admission & baseline v1.0.0 exclusion gate
+        id: admit
         env:
-          REPO: ${{ github.repository }}
-          REF: ${{ github.ref }}
-          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF_VAL: ${{ github.ref }}
+          GITHUB_REPO_VAL: ${{ github.repository }}
+          GITHUB_SHA_VAL: ${{ github.sha }}
+          INPUT_ACTION: ${{ inputs.action }}
+          INPUT_TAG: ${{ inputs.target_tag }}
+          INPUT_PREVIEW_BRANCH: ${{ inputs.preview_branch }}
+        run: |
+          node --input-type=module - <<'EOF'
+          import fs from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+          import { validateReleaseAdmission, HISTORICAL_BASELINE_TAGS } from './tools/release-lib.mjs'
+          import { validateDocsPreviewBranch } from './docs/tools/pages-release.mjs'
+
+          const eventName = process.env.EVENT_NAME
+          const ref = process.env.GITHUB_REF_VAL
+          const repository = process.env.GITHUB_REPO_VAL
+          const headSha = process.env.GITHUB_SHA_VAL
+          const action = eventName === 'push' ? 'deploy-tag' : process.env.INPUT_ACTION
+
+          if (action === 'preview') {
+            if (HISTORICAL_BASELINE_TAGS.has(ref.replace(/^refs\/tags\//, '')) || HISTORICAL_BASELINE_TAGS.has(process.env.INPUT_TAG || '')) {
+              throw new Error('Historical baseline v1.0.0 tags are excluded from preview deployment triggers')
+            }
+            const previewBranch = validateDocsPreviewBranch(process.env.INPUT_PREVIEW_BRANCH || `preview-${headSha.slice(0, 12)}`)
+            const slug = `${previewBranch}-${headSha.slice(0, 12)}`
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+              'mode=preview',
+              `release_tag=${slug}`,
+              `bundle_name=docs-${slug}`,
+              `source_sha=${headSha}`,
+              `preview_branch=${previewBranch}`,
+            ].join('\n') + '\n')
+          } else {
+            const admitted = validateReleaseAdmission({
+              target: 'docs',
+              eventName,
+              ref,
+              inputTag: process.env.INPUT_TAG,
+              repository,
+              headSha: eventName === 'push' ? headSha : '',
+            })
+            if (eventName === 'workflow_dispatch') {
+              execFileSync('git', ['checkout', '--detach', admitted.commitSha], { stdio: 'inherit' })
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+              'mode=production',
+              `release_tag=${admitted.tag}`,
+              `bundle_name=docs-v${admitted.version}`,
+              `source_sha=${admitted.commitSha}`,
+              'preview_branch=',
+            ].join('\n') + '\n')
+          }
+          EOF
+
+      - name: Clean install & full Docs verification
+        working-directory: docs
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm test
+
+      - name: Package & verify immutable cross-platform Docs candidate
+        id: pack
+        working-directory: docs
+        env:
+          REL_TAG: ${{ steps.admit.outputs.release_tag }}
+          BUNDLE_NAME: ${{ steps.admit.outputs.bundle_name }}
+        run: |
+          pnpm run candidate -- "$REL_TAG" --out output/candidates
+          node --input-type=module - <<'EOF'
+          import fs from 'node:fs'
+          const m = JSON.parse(fs.readFileSync(`output/candidates/${process.env.BUNDLE_NAME}.manifest.json`, 'utf8'))
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+            `archive_sha256=${m.archiveSha256}`,
+            `dist_tree_sha256=${m.distTreeSha256}`,
+          ].join('\n') + '\n')
+          EOF
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ steps.admit.outputs.bundle_name }}
+          path: |
+            docs/output/candidates/${{ steps.admit.outputs.bundle_name }}.tar.gz
+            docs/output/candidates/${{ steps.admit.outputs.bundle_name }}.tar.gz.sha256
+            docs/output/candidates/${{ steps.admit.outputs.bundle_name }}.manifest.json
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy-preview:
+    name: Deploy & Verify Pages Preview (Non-web Branch)
+    if: ${{ needs.build-and-verify.outputs.mode == 'preview' }}
+    needs: [build-and-verify]
+    runs-on: ubuntu-24.04
+    environment: docs-preview
+    concurrency:
+      group: docs-pages-nimi-doc-preview-${{ needs.build-and-verify.outputs.preview_branch }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.build-and-verify.outputs.bundle_name }}
+          path: candidate-archive
+
+      - name: Strictly extract & re-verify immutable candidate before Pages preview upload
+        env:
+          BUNDLE_NAME: ${{ needs.build-and-verify.outputs.bundle_name }}
+          EXPECTED_ARCHIVE_SHA: ${{ needs.build-and-verify.outputs.archive_sha256 }}
+          PREVIEW_BRANCH: ${{ needs.build-and-verify.outputs.preview_branch }}
+        run: |
+          cd candidate-archive
+          sha256sum -c "${BUNDLE_NAME}.tar.gz.sha256"
+          node --input-type=module - <<'EOF'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          import { extractAndVerifyTarGz, sha256 } from '../tools/release-lib.mjs'
+          import { validateDocsPreviewBranch } from '../docs/tools/pages-release.mjs'
+
+          validateDocsPreviewBranch(process.env.PREVIEW_BRANCH)
+          const actualSha = sha256(fs.readFileSync(`${process.env.BUNDLE_NAME}.tar.gz`))
+          assert.equal(actualSha, process.env.EXPECTED_ARCHIVE_SHA, 'Downloaded artifact SHA-256 mismatch')
+          extractAndVerifyTarGz({
+            tarGzPath: `${process.env.BUNDLE_NAME}.tar.gz`,
+            destDir: 'extracted',
+            expectedWrapperName: process.env.BUNDLE_NAME,
+            requireCleanMetadata: true,
+          })
+          EOF
+          cd "extracted/${BUNDLE_NAME}"
+          node verify.mjs
+
+      - name: Upload verified ./dist to Pages `nimi-doc` preview branch & verify noindex URL
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BUNDLE_NAME: ${{ needs.build-and-verify.outputs.bundle_name }}
+          PREVIEW_BRANCH: ${{ needs.build-and-verify.outputs.preview_branch }}
+          SOURCE_SHA: ${{ needs.build-and-verify.outputs.source_sha }}
+          DIST_TREE_SHA: ${{ needs.build-and-verify.outputs.dist_tree_sha256 }}
+        run: |
+          DIST_DIR="$PWD/candidate-archive/extracted/${BUNDLE_NAME}/dist"
+          WRANGLER_OUTPUT_FILE_PATH=/tmp/docs-preview.jsonl \
+          npx --yes wrangler@4.177.0 pages deploy "$DIST_DIR" \
+            --project-name nimi-doc \
+            --branch "$PREVIEW_BRANCH" \
+            --commit-hash "$SOURCE_SHA" \
+            --commit-message "preview ${PREVIEW_BRANCH} tree ${DIST_TREE_SHA}" \
+            --commit-dirty=false
+          node docs/tools/pages-release.mjs verify-deployment /tmp/docs-preview.jsonl "$DIST_DIR" --preview
+
+  deploy-production:
+    name: Deploy Verified Artifact to Pages `nimi-doc` (`web` Branch)
+    if: ${{ needs.build-and-verify.outputs.mode == 'production' }}
+    needs: [build-and-verify]
+    runs-on: ubuntu-24.04
+    environment:
+      name: docs-production
+      url: https://docs.nimi.ai
+    concurrency:
+      group: docs-pages-nimi-doc-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.build-and-verify.outputs.bundle_name }}
+          path: candidate-archive
+
+      - name: Strictly extract & re-verify immutable candidate before production preflight
+        env:
+          BUNDLE_NAME: ${{ needs.build-and-verify.outputs.bundle_name }}
+          EXPECTED_ARCHIVE_SHA: ${{ needs.build-and-verify.outputs.archive_sha256 }}
+        run: |
+          cd candidate-archive
+          sha256sum -c "${BUNDLE_NAME}.tar.gz.sha256"
+          node --input-type=module - <<'EOF'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          import { extractAndVerifyTarGz, sha256 } from '../tools/release-lib.mjs'
+
+          const actualSha = sha256(fs.readFileSync(`${process.env.BUNDLE_NAME}.tar.gz`))
+          assert.equal(actualSha, process.env.EXPECTED_ARCHIVE_SHA, 'Downloaded artifact SHA-256 mismatch')
+          extractAndVerifyTarGz({
+            tarGzPath: `${process.env.BUNDLE_NAME}.tar.gz`,
+            destDir: 'extracted',
+            expectedWrapperName: process.env.BUNDLE_NAME,
+            requireCleanMetadata: true,
+          })
+          EOF
+          cd "extracted/${BUNDLE_NAME}"
+          node verify.mjs
+
+      - name: Post-approval Pages preflight, idempotent deploy to `web` branch & live verification
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          REL_TAG: ${{ needs.build-and-verify.outputs.release_tag }}
+          BUNDLE_NAME: ${{ needs.build-and-verify.outputs.bundle_name }}
+          SOURCE_SHA: ${{ needs.build-and-verify.outputs.source_sha }}
+          ARCHIVE_SHA: ${{ needs.build-and-verify.outputs.archive_sha256 }}
+          DIST_TREE_SHA: ${{ needs.build-and-verify.outputs.dist_tree_sha256 }}
+          EXPECTED_PREV_UUID: ${{ inputs.expected_previous_deployment_id }}
         run: |
           set -euo pipefail
-          if [ "$REPO" != "nimiplatform/nimi-creative" ]; then
-            echo "::error::Unauthorized repository: $REPO"
-            exit 1
+          DIST_DIR="$PWD/candidate-archive/extracted/${BUNDLE_NAME}/dist"
+          DECISION_JSON=$(node docs/tools/pages-release.mjs preflight "$REL_TAG" "$DIST_TREE_SHA" "$EXPECTED_PREV_UUID")
+          echo "Preflight decision: $DECISION_JSON"
+          ACTION=$(node -e 'console.log(JSON.parse(process.argv[1]).action)' "$DECISION_JSON")
+          PREV_UUID=$(node -e 'console.log(JSON.parse(process.argv[1]).previousDeploymentId)' "$DECISION_JSON")
+
+          if [ "$ACTION" = "skip-identical" ]; then
+            node docs/tools/verify-deploy.mjs --dist "$DIST_DIR" --url https://docs.nimi.ai
+            {
+              echo "### Docs Production Idempotent Skip (\`$REL_TAG\`)"
+              echo "- Active Production UUID (unchanged): \`$PREV_UUID\`"
+              echo "- Dist Tree SHA-256: \`$DIST_TREE_SHA\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
-          case "$REF_NAME" in
-            docs/v1.0.0|web/v1.0.0|portal/v1.0.0)
-              echo "::error::Historical baseline tag $REF_NAME marks already-live production and is permanently excluded from deployment."
-              exit 1
-              ;;
-          esac
-          echo "Admission guard active (zero cloud deployment actions enabled during W2 baseline sync)."
+
+          WRANGLER_OUTPUT_FILE_PATH=/tmp/docs-production.jsonl \
+          npx --yes wrangler@4.177.0 pages deploy "$DIST_DIR" \
+            --project-name nimi-doc \
+            --branch web \
+            --commit-hash "$SOURCE_SHA" \
+            --commit-message "${REL_TAG} tree ${DIST_TREE_SHA}" \
+            --commit-dirty=false
+
+          VERIFY_JSON=$(node docs/tools/pages-release.mjs verify-deployment /tmp/docs-production.jsonl "$DIST_DIR" --production | tail -n 1)
+          NEW_UUID=$(node -e 'console.log(JSON.parse(process.argv[1]).deploymentId)' "$VERIFY_JSON")
+          FIXED_URL=$(node -e 'console.log(JSON.parse(process.argv[1]).url)' "$VERIFY_JSON")
+
+          mkdir -p release-receipt
+          node -e '
+            const fs = require("fs");
+            fs.writeFileSync("release-receipt/docs-production-receipt.json", JSON.stringify({
+              tag: process.env.REL_TAG,
+              sourceGitSha: process.env.SOURCE_SHA,
+              archiveSha256: process.env.ARCHIVE_SHA,
+              distTreeSha256: process.env.DIST_TREE_SHA,
+              pagesProject: "nimi-doc",
+              productionBranch: "web",
+              previousProductionUuid: process.argv[1],
+              newProductionUuid: process.argv[2],
+              fixedDeploymentUrl: process.argv[3],
+              rollbackCommand: `node docs/tools/pages-release.mjs rollback ${process.argv[1]} --baseline current`
+            }, null, 2) + "\n");
+          ' "$PREV_UUID" "$NEW_UUID" "$FIXED_URL"
+
+          {
+            echo "### Docs Production Deployed (\`$REL_TAG\`)"
+            echo "- Pages Project / Branch: \`nimi-doc\` / \`web\`"
+            echo "- New Production UUID: \`$NEW_UUID\` ($FIXED_URL)"
+            echo "- Previous Production UUID (rollback anchor): \`$PREV_UUID\`"
+            echo "- Source Git SHA: \`$SOURCE_SHA\`"
+            echo "- Archive SHA-256: \`$ARCHIVE_SHA\`"
+            echo "- Deploy \`dist/\` Tree SHA-256: \`$DIST_TREE_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: docs-production-receipt-${{ github.run_id }}
+          path: release-receipt/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  rollback-production:
+    name: Rollback `nimi-doc` Production to Verified Pages UUID
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.action == 'rollback-production' }}
+    runs-on: ubuntu-24.04
+    environment:
+      name: docs-production
+      url: https://docs.nimi.ai
+    concurrency:
+      group: docs-pages-nimi-doc-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: docs/pnpm-lock.yaml
+
+      - name: Build reference dist when verifying current-baseline rollback
+        if: ${{ inputs.rollback_baseline == 'current' }}
+        working-directory: docs
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build
+
+      - name: Validate production UUID, execute Pages rollback & re-verify https://docs.nimi.ai
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET_UUID: ${{ inputs.rollback_deployment_id }}
+          BASELINE_MODE: ${{ inputs.rollback_baseline }}
+        run: |
+          node docs/tools/pages-release.mjs rollback "$TARGET_UUID" --dist docs/docs/.vitepress/dist --baseline "$BASELINE_MODE"
