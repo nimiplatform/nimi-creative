@@ -34,7 +34,12 @@ for (const group of nodes('[data-stepper]')) {
 for (const div of nodes('[data-exhibit]')) {
   const id = div.dataset.exhibit
   const moduleUrl = div.dataset.module || ''
+  let started = false
+  let watch = null
   async function mount() {
+    if (started) return
+    started = true
+    watch?.disconnect()
     try {
       div.setAttribute('aria-busy', 'true')
       if (!/^\/exhibits\/(readers|everyday)-[A-Za-z0-9_-]{6,}\.js$/u.test(moduleUrl)) {
@@ -53,14 +58,16 @@ for (const div of nodes('[data-exhibit]')) {
       div.setAttribute('aria-busy', 'false')
     }
   }
-  const watch = new IntersectionObserver(
+  const checkHash = () => {
+    if (location.hash === '#' + id) mount()
+  }
+  watch = new IntersectionObserver(
     ([e]) => {
-      if (e.isIntersecting) {
-        watch.disconnect()
-        mount()
-      }
+      if (e.isIntersecting) mount()
     },
     { rootMargin: '480px' },
   )
   watch.observe(div)
+  addEventListener('hashchange', checkHash)
+  checkHash()
 }
