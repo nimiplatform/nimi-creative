@@ -91,7 +91,7 @@ export async function getActiveClient(): Promise<NimiAppRuntimeClient> {
 
 - `@nimiplatform/sdk` `0.27.1`
 - `@nimiplatform/app-shell` `0.28.0`
-- `@nimiplatform/kit` `0.27.0`
+- `@nimiplatform/kit` `0.27.1`
 - `@nimiplatform/sdk-adapter-vercel-ai` `0.11.0`（peer 依赖 `@nimiplatform/sdk@^0.27.0`、`ai@^7.0.0`、`@ai-sdk/provider@^4.0.0`）
 
 ## SDK 模块总览

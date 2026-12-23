@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.cboard",
   "slug": "cboard",
   "publisher_id": "nimi-official",
@@ -28,12 +27,64 @@
   "bundled_target": null,
   "pc_targets": [],
   "pc_target_releases": {},
+  "displayed_version": null,
+  "web": {
+    "url": "https://cboard.nimi.xyz/",
+    "version": "0.1.3",
+    "client_id": "io.github.nimiplatform.cboard.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [
+          "health"
+        ],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    }
+  },
   "capabilities": [
     "audio.synthesize",
     "image.generate",
     "text.generate"
   ],
-  "primary_genre": "lifestyle",
   "secondary_genres": [
     "research-learning"
   ],
@@ -42,56 +93,62 @@
     "image",
     "local-first"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/nimiplatform/cboard",
+  "safety_summary": {
+    "version": "0.1.3",
+    "declared": true
+  },
+  "primary_genre": "lifestyle",
   "accent_color": "#5C38C5",
   "surface_tone": "light",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-23T07:18:12.682Z",
-  "published_at": "2026-12-23T07:18:12.682Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/58ea9b2f6a6cf7298c9def4421461edda58e89e7468c83c689f87bbe767ff094.png"
-      },
       "alt": {
         "en": "Cboard AAC",
         "zh": "Cboard 沟通板"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/58ea9b2f6a6cf7298c9def4421461edda58e89e7468c83c689f87bbe767ff094.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "Cboard AAC with four tiles showing a smile, a check mark, a heart and a speech bubble",
+        "zh": "Cboard AAC 标志和笑脸、对勾、爱心、对话框四张图卡"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.png",
         "width": 1600,
         "height": 900,
         "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.w960.webp"
         }
-      },
-      "alt": {
-        "en": "Cboard AAC with four tiles showing a smile, a check mark, a heart and a speech bubble",
-        "zh": "Cboard AAC 标志和笑脸、对勾、爱心、对话框四张图卡"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "Cboard AAC with four tiles showing a smile, a check mark, a heart and a speech bubble",
+        "zh": "Cboard AAC 标志和笑脸、对勾、爱心、对话框四张图卡"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.png",
         "width": 1600,
         "height": 900,
         "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.w960.webp"
         }
-      },
-      "alt": {
-        "en": "Cboard AAC with four tiles showing a smile, a check mark, a heart and a speech bubble",
-        "zh": "Cboard AAC 标志和笑脸、对勾、爱心、对话框四张图卡"
       },
       "focal_point": {
         "x": 0.5,
@@ -99,72 +156,10 @@
       }
     }
   },
-  "license": "GPL-3.0-only",
-  "repository": "https://github.com/nimiplatform/cboard",
-  "safety_summary": {
-    "version": "0.1.3",
-    "declared": true
-  },
-  "displayed_version": null,
-  "web": {
-    "url": "https://cboard.nimi.xyz/",
-    "version": "0.1.3",
-    "client_id": "io.github.nimiplatform.cboard.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "not-applicable",
-            "exposure": "in-app-only",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [
-          "health"
-        ],
-        "telemetry": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "storefront_only",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -175,11 +170,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.cboard",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "lifestyle",
     "secondary_genres": [
@@ -190,12 +185,14 @@
       "image",
       "local-first"
     ],
+    "accent_color": "#5C38C5",
+    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Cboard AAC",
+        "tagline": "Choose pictures to say what you need",
         "summary": "Build a message with picture tiles on a communication board. Answer a question, open a topic and change the last symbol before sharing your message.",
         "introduction_markdown": "# Cboard AAC\n\nBuild a message with picture tiles on a communication board. Answer a question, open a topic and change the last symbol before sharing your message.\n\n## Try it in your browser without signing in\n\n1. On the home board, select **yes** or **no**. Your selection appears at the top. Remove the last symbol with Backspace, or clear the bar to start again.\n2. Open **Food** and select **I’m hungry**. You can show the message to someone even when the browser has no suitable voice.\n\n## Data and limits\n\nThe available voices and initial language depend on the browser and device. Unlock editing to change boards or languages. Export a backup before clearing browser storage.\n\nGuest boards and preferences are stored in this browser. A board can include sensitive personal information. Check what is on it before exporting or saving to a connected Nimi PC. Online symbol searches require internet access.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/cboard/issues) · [Nimi adaptation](https://github.com/nimiplatform/cboard) · [Upstream project](https://github.com/cboard-org/cboard)\n",
-        "tagline": "Choose pictures to say what you need",
         "highlights": [
           {
             "id": "food-tip",
@@ -207,9 +204,9 @@
       },
       "zh": {
         "display_name": "Cboard 沟通板",
+        "tagline": "用图卡说出自己的需要",
         "summary": "点选沟通板上的图卡来回答问题、表达需要。可进入主题图板，随时撤回最后一个符号。",
         "introduction_markdown": "# Cboard 沟通板\n\n点选沟通板上的图卡来回答问题、表达需要。可进入主题图板，随时撤回最后一个符号。\n\n## 无需登录，在浏览器中试用\n\n1. 在主图板上点 **是的** 或 **不**，选择就会出现在顶部。用退格键撤回最后一张图卡，或清空表达栏重新开始。\n2. 进入 **食物** 图板，选择 **我饿了**。即使浏览器里没有合适的语音，也能把这条信息直接展示给对方。\n\n## 数据与限制\n\n初始语言和可用语音取决于浏览器及设备。解锁编辑后可以修改图板或切换语言。清除浏览器存储前，请先导出备份。\n\n访客图板和偏好设置保存在当前浏览器里。图板可能含有敏感个人信息，导出或保存到已连接的 Nimi 电脑前请先检查。在线搜索图标需要网络。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/cboard/issues) · [Nimi 适配源码](https://github.com/nimiplatform/cboard) · [上游项目](https://github.com/cboard-org/cboard)\n",
-        "tagline": "用图卡说出自己的需要",
         "highlights": [
           {
             "id": "food-tip",
@@ -222,47 +219,47 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/58ea9b2f6a6cf7298c9def4421461edda58e89e7468c83c689f87bbe767ff094.png"
-        },
         "alt": {
           "en": "Cboard AAC",
           "zh": "Cboard 沟通板"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/58ea9b2f6a6cf7298c9def4421461edda58e89e7468c83c689f87bbe767ff094.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "Cboard AAC with four tiles showing a smile, a check mark, a heart and a speech bubble",
+          "zh": "Cboard AAC 标志和笑脸、对勾、爱心、对话框四张图卡"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.w960.webp"
           }
-        },
-        "alt": {
-          "en": "Cboard AAC with four tiles showing a smile, a check mark, a heart and a speech bubble",
-          "zh": "Cboard AAC 标志和笑脸、对勾、爱心、对话框四张图卡"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "Cboard AAC with four tiles showing a smile, a check mark, a heart and a speech bubble",
+          "zh": "Cboard AAC 标志和笑脸、对勾、爱心、对话框四张图卡"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.cboard/88b3e530b5f4e65241c6b00f6294a8de106c75da0478659ad05b6b7e99fefe40.w960.webp"
           }
-        },
-        "alt": {
-          "en": "Cboard AAC with four tiles showing a smile, a check mark, a heart and a speech bubble",
-          "zh": "Cboard AAC 标志和笑脸、对勾、爱心、对话框四张图卡"
         },
         "focal_point": {
           "x": 0.5,
@@ -271,20 +268,24 @@
       },
       "showcase": [
         {
-          "id": "reply",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Sample reply on the Chinese home board with the symbol for yes in the message bar",
+            "zh": "中文主图板上的示例回答，表达栏显示“是的”图卡"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/ca45c34c6f8039951fdfc344b26c89778091163fa1213692933a0324612ecb19.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/ca45c34c6f8039951fdfc344b26c89778091163fa1213692933a0324612ecb19.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.cboard/ca45c34c6f8039951fdfc344b26c89778091163fa1213692933a0324612ecb19.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.cboard/ca45c34c6f8039951fdfc344b26c89778091163fa1213692933a0324612ecb19.w960.webp"
             }
           },
+          "id": "reply",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Give a quick answer",
             "zh": "快速回答问题"
@@ -292,27 +293,27 @@
           "caption": {
             "en": "Select a tile to put it in the message bar. Backspace removes the last symbol so you can correct a reply.",
             "zh": "点选图卡就能把它放进上方的表达栏。想改口时，用退格键移除最后一个符号。"
-          },
-          "alt": {
-            "en": "Sample reply on the Chinese home board with the symbol for yes in the message bar",
-            "zh": "中文主图板上的示例回答，表达栏显示“是的”图卡"
           }
         },
         {
-          "id": "food",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Sample Food board in Chinese with the symbol for I’m hungry selected above the food tiles",
+            "zh": "中文食物图板上方显示示例短语“我饿了”，下方是各类食物图卡"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/e5d6aae24dd12a704445bd0e1c2a021f1dff7a0c495f4ac0e2ba2b100bf70d12.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.cboard/e5d6aae24dd12a704445bd0e1c2a021f1dff7a0c495f4ac0e2ba2b100bf70d12.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.cboard/e5d6aae24dd12a704445bd0e1c2a021f1dff7a0c495f4ac0e2ba2b100bf70d12.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.cboard/e5d6aae24dd12a704445bd0e1c2a021f1dff7a0c495f4ac0e2ba2b100bf70d12.w960.webp"
             }
           },
+          "id": "food",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Express a need",
             "zh": "表达具体需要"
@@ -320,17 +321,10 @@
           "caption": {
             "en": "Open the Food board and choose a picture for hunger or a particular food. Point to the message bar to show someone your choice.",
             "zh": "打开食物图板，选择表示饥饿的图卡或某种食物。指给对方看上方的表达栏，就能传达选择。"
-          },
-          "alt": {
-            "en": "Sample Food board in Chinese with the symbol for I’m hungry selected above the food tiles",
-            "zh": "中文食物图板上方显示示例短语“我饿了”，下方是各类食物图卡"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#5C38C5",
-    "surface_tone": "light"
+    }
   },
   "technical": null
 }

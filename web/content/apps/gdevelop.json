@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.gdevelop",
   "slug": "gdevelop",
   "publisher_id": "nimi-official",
@@ -28,12 +27,69 @@
   "bundled_target": null,
   "pc_targets": [],
   "pc_target_releases": {},
+  "displayed_version": null,
+  "web": {
+    "url": "https://gdevelop.nimi.xyz/",
+    "version": "5.6.291",
+    "client_id": "io.github.nimiplatform.gdevelop.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [
+        "violence"
+      ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [
+          "crash-diagnostics"
+        ],
+        "commercial_features": [
+          "purchase",
+          "subscription"
+        ],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      }
+    }
+  },
   "capabilities": [
     "audio.sound_effect.generate",
     "image.generate",
     "text.generate"
   ],
-  "primary_genre": "creative-studio",
   "secondary_genres": [
     "ai-games"
   ],
@@ -42,56 +98,62 @@
     "editing",
     "learning"
   ],
+  "active_revision": 2,
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/GDevelop",
+  "safety_summary": {
+    "version": "5.6.291",
+    "declared": true
+  },
+  "primary_genre": "creative-studio",
   "accent_color": "#623DE1",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 2,
-  "updated_at": "2026-12-23T07:18:12.682Z",
-  "published_at": "2026-12-23T07:18:12.682Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/1e9f4a27077cf285f84c60af0e4ecf6735e4dc464ae123249bbfec8ae0105578.png"
-      },
       "alt": {
         "en": "GDevelop",
         "zh": "GDevelop 游戏引擎"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/1e9f4a27077cf285f84c60af0e4ecf6735e4dc464ae123249bbfec8ae0105578.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "GDevelop with a pixel landscape, golden collectibles and a flag against a setting sun",
+        "zh": "GDevelop 标志和像素风景，落日前有金色收集物和一面旗帜"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.png",
         "width": 1600,
         "height": 900,
         "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.w960.webp"
         }
-      },
-      "alt": {
-        "en": "GDevelop with a pixel landscape, golden collectibles and a flag against a setting sun",
-        "zh": "GDevelop 标志和像素风景，落日前有金色收集物和一面旗帜"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "GDevelop with a pixel landscape, golden collectibles and a flag against a setting sun",
+        "zh": "GDevelop 标志和像素风景，落日前有金色收集物和一面旗帜"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.png",
         "width": 1600,
         "height": 900,
         "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.w960.webp"
         }
-      },
-      "alt": {
-        "en": "GDevelop with a pixel landscape, golden collectibles and a flag against a setting sun",
-        "zh": "GDevelop 标志和像素风景，落日前有金色收集物和一面旗帜"
       },
       "focal_point": {
         "x": 0.5,
@@ -99,77 +161,10 @@
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/GDevelop",
-  "safety_summary": {
-    "version": "5.6.291",
-    "declared": true
-  },
-  "displayed_version": null,
-  "web": {
-    "url": "https://gdevelop.nimi.xyz/",
-    "version": "5.6.291",
-    "client_id": "io.github.nimiplatform.gdevelop.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "present",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "user-confirmed"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [
-        "violence"
-      ],
-      "data_practices": {
-        "commercial_features": [
-          "purchase",
-          "subscription"
-        ],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [
-          "crash-diagnostics"
-        ],
-        "third_party_account": "optional",
-        "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "storefront_only",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -180,11 +175,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.gdevelop",
+    "rev": 2,
     "default_locale": "en",
     "primary_genre": "creative-studio",
     "secondary_genres": [
@@ -195,12 +190,14 @@
       "editing",
       "learning"
     ],
+    "accent_color": "#623DE1",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "GDevelop",
+        "tagline": "Build a 2D scene and decide how it behaves",
         "summary": "Start a 2D game in the browser. Choose scene objects, set up actions in a visual event sheet and preview your project in a separate window.",
         "introduction_markdown": "# GDevelop\n\nStart a 2D game in the browser. Choose scene objects, set up actions in a visual event sheet and preview your project in a separate window.\n\n## Try it in your browser without signing in\n\n1. Select **Create new game**, choose **Empty project** and name your game. In the 2D scene, open **Add object** and choose **New object from scratch** for built-in options.\n2. In the **Events** tab, add an event and choose **Add action**. Open **Other actions**, then **Scene**, and set **Background color**. Select **Preview** to try the project.\n\n## Data and limits\n\nKeep a local copy of your project before closing the tab. Browser previews have a size limit, run in isolation and cannot use network services or save game progress. Live 3D editing and debugging are unavailable here.\n\nExternal assets and cloud builds depend on separate GDevelop services. Optional Nimi tools and PC storage require a connection. Check project contents before sending or uploading them.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/GDevelop/issues) · [Nimi adaptation](https://github.com/nimiplatform/GDevelop) · [Upstream project](https://github.com/4ian/GDevelop)\n",
-        "tagline": "Build a 2D scene and decide how it behaves",
         "highlights": [
           {
             "id": "actions-tip",
@@ -212,9 +209,9 @@
       },
       "zh": {
         "display_name": "GDevelop 游戏引擎",
+        "tagline": "搭建二维场景，设定游戏里的动作",
         "summary": "在浏览器中制作二维游戏。选择场景对象，用可视化事件表设置动作，再打开独立窗口预览项目。",
         "introduction_markdown": "# GDevelop 游戏引擎\n\n在浏览器中制作二维游戏。选择场景对象，用可视化事件表设置动作，再打开独立窗口预览项目。\n\n## 无需登录，在浏览器中试用\n\n1. 选择 **Create new game**，从 **Empty project** 开始，为游戏起名。在二维场景中打开 **Add object**，选择 **New object from scratch** 查看内置类型。\n2. 切到 **Events** 标签页，添加一个事件，再选 **Add action**。在 **Other actions** 的 **Scene** 下设置 **Background color**，然后选 **Preview** 试运行。\n\n## 数据与限制\n\n关闭页面前请保存项目的本地副本。浏览器预览有大小限制，在隔离环境中运行，无法联网或保存游戏进度。这里不支持实时三维编辑和调试。\n\n在线素材和云构建依赖独立的 GDevelop 服务。可选的 Nimi 工具和电脑存储需要连接。发送或上传前，请核对项目内容。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/GDevelop/issues) · [Nimi 适配源码](https://github.com/nimiplatform/GDevelop) · [上游项目](https://github.com/4ian/GDevelop)\n",
-        "tagline": "搭建二维场景，设定游戏里的动作",
         "highlights": [
           {
             "id": "actions-tip",
@@ -227,47 +224,47 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/1e9f4a27077cf285f84c60af0e4ecf6735e4dc464ae123249bbfec8ae0105578.png"
-        },
         "alt": {
           "en": "GDevelop",
           "zh": "GDevelop 游戏引擎"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/1e9f4a27077cf285f84c60af0e4ecf6735e4dc464ae123249bbfec8ae0105578.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "GDevelop with a pixel landscape, golden collectibles and a flag against a setting sun",
+          "zh": "GDevelop 标志和像素风景，落日前有金色收集物和一面旗帜"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.w960.webp"
           }
-        },
-        "alt": {
-          "en": "GDevelop with a pixel landscape, golden collectibles and a flag against a setting sun",
-          "zh": "GDevelop 标志和像素风景，落日前有金色收集物和一面旗帜"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "GDevelop with a pixel landscape, golden collectibles and a flag against a setting sun",
+          "zh": "GDevelop 标志和像素风景，落日前有金色收集物和一面旗帜"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/a4bb327c5971bc5775c25fe14015659b791077935d315536fdd7cd53a3ca266b.w960.webp"
           }
-        },
-        "alt": {
-          "en": "GDevelop with a pixel landscape, golden collectibles and a flag against a setting sun",
-          "zh": "GDevelop 标志和像素风景，落日前有金色收集物和一面旗帜"
         },
         "focal_point": {
           "x": 0.5,
@@ -276,20 +273,24 @@
       },
       "showcase": [
         {
-          "id": "objects",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "New object dialog for a sample project showing built-in sprite, tile map and text options",
+            "zh": "示例项目的新建对象窗口，列出精灵、瓦片地图和文本等选项"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/ae899db61ff540ff7d350667870c2790f187d4e17e93f3062a32bddf30a11fdf.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/ae899db61ff540ff7d350667870c2790f187d4e17e93f3062a32bddf30a11fdf.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/ae899db61ff540ff7d350667870c2790f187d4e17e93f3062a32bddf30a11fdf.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/ae899db61ff540ff7d350667870c2790f187d4e17e93f3062a32bddf30a11fdf.w960.webp"
             }
           },
+          "id": "objects",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Choose a scene object",
             "zh": "选择场景对象"
@@ -297,27 +298,27 @@
           "caption": {
             "en": "Open Add object and choose New object from scratch to explore built-in object types, including sprites, tile maps and text.",
             "zh": "点击添加对象，再选从零创建，查看精灵、瓦片地图和文字等内置对象类型。"
-          },
-          "alt": {
-            "en": "New object dialog for a sample project showing built-in sprite, tile map and text options",
-            "zh": "示例项目的新建对象窗口，列出精灵、瓦片地图和文本等选项"
           }
         },
         {
-          "id": "actions",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Sample game event editor with Background color selected and a blue RGB value entered",
+            "zh": "示例游戏的事件编辑器选中背景色动作，右侧填入蓝色的 RGB 值"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/05b7ba0db0a50ee36268e4b59b79e2f096c5a78e884d2a27db591d223bdad765.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/05b7ba0db0a50ee36268e4b59b79e2f096c5a78e884d2a27db591d223bdad765.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/05b7ba0db0a50ee36268e4b59b79e2f096c5a78e884d2a27db591d223bdad765.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.gdevelop/05b7ba0db0a50ee36268e4b59b79e2f096c5a78e884d2a27db591d223bdad765.w960.webp"
             }
           },
+          "id": "actions",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Set a background color",
             "zh": "设置场景背景色"
@@ -325,17 +326,10 @@
           "caption": {
             "en": "Add an event, select a scene action and enter a color. Confirm to place the new action on the event sheet.",
             "zh": "在事件表中添加事件，选择场景动作并输入颜色。确认后，这个动作就会出现在事件表中。"
-          },
-          "alt": {
-            "en": "Sample game event editor with Background color selected and a blue RGB value entered",
-            "zh": "示例游戏的事件编辑器选中背景色动作，右侧填入蓝色的 RGB 值"
           }
         }
       ]
-    },
-    "rev": 2,
-    "accent_color": "#623DE1",
-    "surface_tone": "dark"
+    }
   },
   "technical": null
 }

@@ -15,7 +15,7 @@ Already have a repository? [Adopt your project](/build/#adopt). To run the compl
 In an interactive terminal, start in a directory where you can create a new folder.
 
 ```bash
-pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app create --dir hello-nimi --carrier managed-web,web
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create --dir hello-nimi --carrier managed-web,web
 ```
 
 The wizard asks for the app ID, initial version, display name, package name and author. Use the suggested values for a local experiment or choose your own. Review the preview and enter **`y`** at **Create this App?** to write the files. (Note: passing `--version` to `create` sets **your app's version**; select the CLI version via `--package`.)

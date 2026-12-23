@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.peri",
   "slug": "peri",
   "publisher_id": "nimi-official",
@@ -28,118 +27,114 @@
   "bundled_target": null,
   "pc_targets": [],
   "pc_target_releases": {},
-  "capabilities": [
-    "text.generate"
-  ],
-  "primary_genre": "lifestyle",
-  "secondary_genres": [],
-  "tag_ids": [
-    "local-first",
-    "self-reflection"
-  ],
-  "accent_color": "#5841B5",
-  "surface_tone": "light",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-23T07:18:12.682Z",
-  "published_at": "2026-12-23T07:18:12.682Z",
-  "blocked": false,
-  "media": {
-    "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.peri/d690f1f2bfcfaf40e5aa52a9012e66e154ea1d91ba76724af569633389292f65.png"
-      },
-      "alt": {
-        "en": "Peri",
-        "zh": "Peri 经期记录"
-      }
-    },
-    "capsule_wide": {
-      "default": {
-        "width": 1600,
-        "height": 900,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.png",
-        "variants": {
-          "w480": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w480.webp",
-          "w960": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w960.webp"
-        }
-      },
-      "alt": {
-        "en": "Peri beside a crescent moon, stars and a lavender ring of dots.",
-        "zh": "Peri 字标旁的弯月、星星和一圈浅紫色圆点。"
-      }
-    },
-    "hero_banner": {
-      "default": {
-        "width": 1600,
-        "height": 900,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.png",
-        "variants": {
-          "w480": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w480.webp",
-          "w960": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w960.webp"
-        }
-      },
-      "alt": {
-        "en": "Peri beside a crescent moon, stars and a lavender ring of dots.",
-        "zh": "Peri 字标旁的弯月、星星和一圈浅紫色圆点。"
-      }
-    }
-  },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/peri",
-  "safety_summary": {
-    "version": "2.6.8",
-    "declared": true
-  },
   "displayed_version": null,
   "web": {
     "url": "https://peri.nimi.xyz/",
     "version": "2.6.8",
     "client_id": "io.github.nimiplatform.peri.web",
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
         "outputs": [
           {
-            "export_visible_marking": "absent",
+            "modality": "text",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "text",
             "publication_control": "not-applicable"
           }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": false,
         "sensitive_data_categories": [
           "health"
         ],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     }
   },
+  "capabilities": [
+    "text.generate"
+  ],
+  "secondary_genres": [],
+  "tag_ids": [
+    "local-first",
+    "self-reflection"
+  ],
+  "active_revision": 1,
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/peri",
+  "safety_summary": {
+    "version": "2.6.8",
+    "declared": true
+  },
+  "primary_genre": "lifestyle",
+  "accent_color": "#5841B5",
+  "surface_tone": "light",
+  "media": {
+    "icon": {
+      "alt": {
+        "en": "Peri",
+        "zh": "Peri 经期记录"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.peri/d690f1f2bfcfaf40e5aa52a9012e66e154ea1d91ba76724af569633389292f65.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
+      }
+    },
+    "capsule_wide": {
+      "alt": {
+        "en": "Peri beside a crescent moon, stars and a lavender ring of dots.",
+        "zh": "Peri 字标旁的弯月、星星和一圈浅紫色圆点。"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.png",
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w960.webp"
+        }
+      }
+    },
+    "hero_banner": {
+      "alt": {
+        "en": "Peri beside a crescent moon, stars and a lavender ring of dots.",
+        "zh": "Peri 字标旁的弯月、星星和一圈浅紫色圆点。"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.png",
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w960.webp"
+        }
+      }
+    }
+  },
+  "schema_version": 2,
   "detail_status": "storefront_only",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -150,11 +145,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.peri",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "lifestyle",
     "secondary_genres": [],
@@ -162,12 +157,14 @@
       "local-first",
       "self-reflection"
     ],
+    "accent_color": "#5841B5",
+    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Peri",
+        "tagline": "A calendar for your period history.",
         "summary": "Mark period days on a calendar and review the length of each entry. Keep guest records in this browser and export a copy when you choose.",
         "introduction_markdown": "# Peri\n\nMark period days on a calendar and review the length of each entry. Keep guest records in this browser and export a copy when you choose.\n\n## Try it on Hosted Web\n\n1. Without signing in, select the days of a period and choose **Continue**. You can skip the dates to explore first.\n2. Use **Home** to edit marked dates. Open **Details** to compare entries and see their duration.\n3. In the menu, **Export config** downloads a JSON copy. Keep this file private. It contains the dates you recorded.\n\n## Data and limits\n\nGuest records stay in this browser and are separate from signed-in records. Clearing site data can remove them. A PC backup requires you to sign in, connect your Nimi PC and choose to back up. If Peri cannot identify the account, signed-in edits last only for that session.\n\nOptional Wellness requests require a local model on your Nimi PC. Review the preview and any note before submitting. The default summary omits exact dates. Peri provides personal records and estimates only. Do not use them for diagnosis, treatment, contraception or fertility decisions.\n\n## Help\n\n[Report an issue](https://github.com/nimiplatform/peri/issues) · [Upstream project](https://github.com/IraSoro/peri)\n",
-        "tagline": "A calendar for your period history.",
         "highlights": [
           {
             "id": "details",
@@ -179,9 +176,9 @@
       },
       "zh": {
         "display_name": "Peri 经期记录",
+        "tagline": "用一页日历记下每次经期。",
         "summary": "在日历上标记经期，回看每次记录持续了几天。访客记录保存在当前浏览器中，可以自行导出副本。",
         "introduction_markdown": "# Peri 经期记录\n\n在日历上标记经期，回看每次记录持续了几天。访客记录保存在当前浏览器中，可以自行导出副本。\n\n## 开始使用网页版\n\n1. 无需登录，选中一次经期的日期，点击 **Continue**。也可先跳过日期，浏览日历。\n2. 在 **Home** 修改标记日期，在 **Details** 对照各条记录及持续天数。\n3. 从菜单选择 **Export config** 下载 JSON 副本。文件包含你记录的日期，请妥善保管。\n\n## 数据与使用限制\n\n访客记录保存在当前浏览器，与登录后的记录分开。清除站点数据可能会删除访客记录。备份到电脑需要登录、连接 Nimi 电脑并主动选择备份。若无法识别账户，登录后所作的修改只会保留到本次会话结束。\n\n可选的 Wellness 功能仅可使用 Nimi 电脑上的本地模型。提交前请核对预览和备注，默认摘要省略具体日期。Peri 仅用于个人记录和估算，请勿用于诊断、治疗、避孕或生育决策。\n\n## 获取帮助\n\n[反馈问题](https://github.com/nimiplatform/peri/issues) · [上游项目](https://github.com/IraSoro/peri)\n",
-        "tagline": "用一页日历记下每次经期。",
         "highlights": [
           {
             "id": "details",
@@ -194,65 +191,69 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.peri/d690f1f2bfcfaf40e5aa52a9012e66e154ea1d91ba76724af569633389292f65.png"
-        },
         "alt": {
           "en": "Peri",
           "zh": "Peri 经期记录"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.peri/d690f1f2bfcfaf40e5aa52a9012e66e154ea1d91ba76724af569633389292f65.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "Peri beside a crescent moon, stars and a lavender ring of dots.",
+          "zh": "Peri 字标旁的弯月、星星和一圈浅紫色圆点。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w960.webp"
           }
-        },
-        "alt": {
-          "en": "Peri beside a crescent moon, stars and a lavender ring of dots.",
-          "zh": "Peri 字标旁的弯月、星星和一圈浅紫色圆点。"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "Peri beside a crescent moon, stars and a lavender ring of dots.",
+          "zh": "Peri 字标旁的弯月、星星和一圈浅紫色圆点。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.peri/acc8150b47424bf639ff7e9b3a13f5295781af6a447c47ddea0bfe3559dc040f.w960.webp"
           }
-        },
-        "alt": {
-          "en": "Peri beside a crescent moon, stars and a lavender ring of dots.",
-          "zh": "Peri 字标旁的弯月、星星和一圈浅紫色圆点。"
         }
       },
       "showcase": [
         {
-          "id": "dates",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Three dates are circled on the December calendar above Continue.",
+            "zh": "12 月日历中连续三天被圈选，下方有继续按钮。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.peri/972845dd8c3d1ba61cf43d9ef88286076e9993541e593bf7ca3a5ef7155dc4a0.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.peri/972845dd8c3d1ba61cf43d9ef88286076e9993541e593bf7ca3a5ef7155dc4a0.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.peri/972845dd8c3d1ba61cf43d9ef88286076e9993541e593bf7ca3a5ef7155dc4a0.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.peri/972845dd8c3d1ba61cf43d9ef88286076e9993541e593bf7ca3a5ef7155dc4a0.w960.webp"
             }
           },
+          "id": "dates",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Mark the days",
             "zh": "标记日期"
@@ -260,27 +261,27 @@
           "caption": {
             "en": "This fictional example selects December 5 through 7 on the welcome calendar.",
             "zh": "虚构示例在初始日历上选中了 12 月 5 日至 7 日。"
-          },
-          "alt": {
-            "en": "Three dates are circled on the December calendar above Continue.",
-            "zh": "12 月日历中连续三天被圈选，下方有继续按钮。"
           }
         },
         {
-          "id": "details",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "The Details tab shows a period length of 3 days and a December 5 start date.",
+            "zh": "详情页显示经期长度为 3 天，开始日期为 12 月 5 日。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.peri/652bd966bcc86feed932ff9132883f6e1b3623d1c1107803fc5e65b4811237c0.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.peri/652bd966bcc86feed932ff9132883f6e1b3623d1c1107803fc5e65b4811237c0.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.peri/652bd966bcc86feed932ff9132883f6e1b3623d1c1107803fc5e65b4811237c0.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.peri/652bd966bcc86feed932ff9132883f6e1b3623d1c1107803fc5e65b4811237c0.w960.webp"
             }
           },
+          "id": "details",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Review the entry",
             "zh": "回看经期长度"
@@ -288,17 +289,10 @@
           "caption": {
             "en": "Details shows a three-day period for the fictional entry starting December 5.",
             "zh": "详情页显示这条虚构记录从 12 月 5 日开始，经期持续 3 天。"
-          },
-          "alt": {
-            "en": "The Details tab shows a period length of 3 days and a December 5 start date.",
-            "zh": "详情页显示经期长度为 3 天，开始日期为 12 月 5 日。"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#5841B5",
-    "surface_tone": "light"
+    }
   },
   "technical": null
 }

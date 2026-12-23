@@ -130,6 +130,9 @@ const manifest = {
     nodeVersion: process.version,
   },
   engineeringBasis: {
+    handoffSchema: baseline.schema || 1,
+    handoffSnapshotId: baseline.snapshotId || null,
+    handoffDomainDigests: baseline.domains || null,
     homeVersion: baseline.home,
     channel: baseline.channel,
     productSourceRevision: baseline.sourceRevision,
@@ -148,6 +151,10 @@ const manifest = {
   },
   manuscripts: {
     revision: manuscripts.revision,
+    sourceSnapshot: manuscripts.sourceSnapshot || null,
+    sourceRevision: manuscripts.sourceRevision || null,
+    domainDigest: manuscripts.domainDigest || null,
+    motherPaths: manuscripts.motherPaths || null,
     sha256: manuscripts.sha256,
     distPaths: [
       '/texts/zh/philosophy.md',

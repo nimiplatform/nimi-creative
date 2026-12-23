@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.ai-pose-gallery-zh",
   "slug": "io-github-nimiplatform-ai-pose-gallery-zh",
   "publisher_id": "nimi-official",
@@ -39,57 +38,105 @@
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "2.0.2",
+  "web": {
+    "url": "https://io-github-nimiplatform-ai-pose-gallery-zh.nimi.xyz/",
+    "version": "2.0.3",
+    "client_id": "io.github.nimiplatform.ai-pose-gallery-zh.web",
+    "safety_profile": {
+      "intended_audience": "adult",
+      "content_descriptors": [
+        "sexual-content"
+      ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [
+          "realistic-face-manipulation"
+        ],
+        "outputs": [
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    }
+  },
   "capabilities": [
     "image.generate"
   ],
-  "primary_genre": "creative-studio",
   "secondary_genres": [],
   "tag_ids": [
     "image",
     "editing"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T19:47:40.903Z",
+  "updated_at": "2026-12-14T19:47:40.903Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/ai-pose-gallery-zh",
+  "safety_summary": {
+    "version": "2.0.2",
+    "declared": true
+  },
+  "primary_genre": "creative-studio",
   "accent_color": "#285E52",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T19:47:40.903Z",
-  "published_at": "2026-12-14T19:47:40.903Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/a68298794529ea716aa02c6884d62fd85c905490a523d82c6aa11430cae53a93.png"
-      },
       "alt": {
         "en": "Pose & Character Atlas",
         "zh": "AI 角色参考与合成工作台"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/a68298794529ea716aa02c6884d62fd85c905490a523d82c6aa11430cae53a93.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "zh": "深色背景上的三张彩色角色参考卡",
+        "en": "Three colored character reference cards on a dark background"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/74bfee567a55f8c042f4956d94abd283f78e72d8aadf51e81301fc331043991b.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/74bfee567a55f8c042f4956d94abd283f78e72d8aadf51e81301fc331043991b.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/74bfee567a55f8c042f4956d94abd283f78e72d8aadf51e81301fc331043991b.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/74bfee567a55f8c042f4956d94abd283f78e72d8aadf51e81301fc331043991b.w960.webp"
         }
-      },
-      "alt": {
-        "zh": "深色背景上的三张彩色角色参考卡",
-        "en": "Three colored character reference cards on a dark background"
       }
     },
     "hero_banner": {
+      "alt": {
+        "zh": "姿势、服装与人像卡片并排叠放",
+        "en": "Layered pose, outfit and portrait reference cards"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/c1547f9c362320dd4f1a2802458b2d676cffbf2c96893e0c3b3b6e17b30f7684.webp",
         "width": 1600,
         "height": 686,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/c1547f9c362320dd4f1a2802458b2d676cffbf2c96893e0c3b3b6e17b30f7684.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/c1547f9c362320dd4f1a2802458b2d676cffbf2c96893e0c3b3b6e17b30f7684.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/c1547f9c362320dd4f1a2802458b2d676cffbf2c96893e0c3b3b6e17b30f7684.w960.webp"
@@ -98,65 +145,13 @@
       "focal_point": {
         "x": 0.76,
         "y": 0.5
-      },
-      "alt": {
-        "zh": "姿势、服装与人像卡片并排叠放",
-        "en": "Layered pose, outfit and portrait reference cards"
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/ai-pose-gallery-zh",
-  "safety_summary": {
-    "version": "2.0.2",
-    "declared": true
-  },
-  "displayed_version": "2.0.2",
-  "web": {
-    "url": "https://io-github-nimiplatform-ai-pose-gallery-zh.nimi.xyz/",
-    "version": "2.0.3",
-    "client_id": "io.github.nimiplatform.ai-pose-gallery-zh.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [
-          "realistic-face-manipulation"
-        ],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [
-        "sexual-content"
-      ],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "adult"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -167,11 +162,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.ai-pose-gallery-zh",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "creative-studio",
     "secondary_genres": [],
@@ -179,12 +174,14 @@
       "image",
       "editing"
     ],
+    "accent_color": "#285E52",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "Pose & Character Atlas",
+        "tagline": "Build a character from visual references.",
         "summary": "Combine poses, outfits and portraits from your PC library, preview the sheet and generate a character. The browser connects to that same workspace.",
         "introduction_markdown": "# Pose & Character Atlas\n\nChoose a pose, costume and portrait for a character, compare the references on a single sheet, and generate an image. You can also upload your own references or start from a written prompt. Results remain in the gallery on your computer.\n\n## Get started\n\n1. Install and open Nimi Home and the gallery desktop App on your computer. To use the Web workspace, sign in with the same Nimi account and connect to that computer. In Home, allow the Web App to use **Pose Atlas · 桌面图库** under Integrations.\n2. Use the Nimi button at the edge of the window to select an image model. For reference-based generation, choose one that supports the number of inputs you want to use. A local model runs on the PC. A cloud model sends your prompt and selected references to that service and may incur charges.\n3. Pick references and enter a prompt. Preview the sheet and set the aspect ratio. In the generation options you can describe what to avoid or reuse a seed. Leave these fields blank to use the model defaults, then generate the image. You can save a recipe to the desktop gallery and download a result to your current device.\n\nKeep the desktop App running while using the browser. The PC stores the bundled poses, realistic costumes, Shisei costumes and portraits. CharaDB and Gia anime costumes use their original online image sources. Consult the [upstream credits and media terms](https://github.com/anhao/ai-pose-gallery-zh#license) before redistributing assets. Records made in an older Web version remain in their original browser and can be exported from the page footer.\n\nVisit [gallery support](https://github.com/nimiplatform/ai-pose-gallery-zh/issues) if a step fails.\n",
-        "tagline": "Build a character from visual references.",
         "highlights": [
           {
             "id": "references",
@@ -202,9 +199,9 @@
       },
       "zh": {
         "display_name": "AI 角色参考与合成工作台",
+        "tagline": "从一组参考，画出你的角色。",
         "summary": "在电脑图库中搭配姿势、服装和人像，查看拼图，再用所选模型生成图像。浏览器可连接同一个工作台。",
         "introduction_markdown": "# AI 角色参考与合成工作台\n\n从姿势、服装和人像图库挑选参考，预览拼图，再生成角色图。可以上传自己的图片，或只写提示词生成。生成历史保存在运行图库的电脑上。\n\n## 第一次使用\n\n1. 在电脑安装并打开 Nimi Home 和图库桌面 App。使用网页时，以同一 Nimi 账号登录并连接这台电脑，首次在 Home 的「集成」里允许网页访问「Pose Atlas · 桌面图库」。\n2. 点击窗口边缘的 Nimi 按钮选择图像模型。使用参考图时，模型需要支持你选择的图片数量。选择本机模型可在电脑处理；选择云端模型时，提示词和选定的参考会发给对应服务，可能产生费用。\n3. 挑选参考图，在合成台写下提示词。点「预览拼图」检查构图。需要时可调整输出比例、填写不希望出现的内容或指定随机种子。留空会使用模型默认值。点「生成角色图」查看结果。网页可将当前配方和提示词保存到电脑，也能把结果下载到正在使用的设备。\n\n使用网页时请保持桌面 App 在线。内置姿势、写实服装、Shisei 服装与人像素材保存在电脑上。CharaDB 和ギア动漫服装需要电脑联网读取对应来源。素材各有使用条件，请在使用或分享前查阅[原项目的来源与许可](https://github.com/anhao/ai-pose-gallery-zh#license)。旧版网页的记录仍保存在原浏览器，可以从页面底部导出备份。\n\n遇到问题时，可在[图库支持页](https://github.com/nimiplatform/ai-pose-gallery-zh/issues)反馈失败的步骤。\n",
-        "tagline": "从一组参考，画出你的角色。",
         "highlights": [
           {
             "id": "references",
@@ -223,39 +220,43 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/a68298794529ea716aa02c6884d62fd85c905490a523d82c6aa11430cae53a93.png"
-        },
         "alt": {
           "en": "Pose & Character Atlas",
           "zh": "AI 角色参考与合成工作台"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/a68298794529ea716aa02c6884d62fd85c905490a523d82c6aa11430cae53a93.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "zh": "深色背景上的三张彩色角色参考卡",
+          "en": "Three colored character reference cards on a dark background"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/74bfee567a55f8c042f4956d94abd283f78e72d8aadf51e81301fc331043991b.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/74bfee567a55f8c042f4956d94abd283f78e72d8aadf51e81301fc331043991b.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/74bfee567a55f8c042f4956d94abd283f78e72d8aadf51e81301fc331043991b.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/74bfee567a55f8c042f4956d94abd283f78e72d8aadf51e81301fc331043991b.w960.webp"
           }
-        },
-        "alt": {
-          "zh": "深色背景上的三张彩色角色参考卡",
-          "en": "Three colored character reference cards on a dark background"
         }
       },
       "hero_banner": {
+        "alt": {
+          "zh": "姿势、服装与人像卡片并排叠放",
+          "en": "Layered pose, outfit and portrait reference cards"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/c1547f9c362320dd4f1a2802458b2d676cffbf2c96893e0c3b3b6e17b30f7684.webp",
           "width": 1600,
           "height": 686,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/c1547f9c362320dd4f1a2802458b2d676cffbf2c96893e0c3b3b6e17b30f7684.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/c1547f9c362320dd4f1a2802458b2d676cffbf2c96893e0c3b3b6e17b30f7684.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/c1547f9c362320dd4f1a2802458b2d676cffbf2c96893e0c3b3b6e17b30f7684.w960.webp"
@@ -264,28 +265,28 @@
         "focal_point": {
           "x": 0.76,
           "y": 0.5
-        },
-        "alt": {
-          "zh": "姿势、服装与人像卡片并排叠放",
-          "en": "Layered pose, outfit and portrait reference cards"
         }
       },
       "showcase": [
         {
-          "id": "reference-sheet",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "zh": "角色合成台列出红圆和蓝三角两张附件，提示词下方有「预览拼图」按钮。",
+            "en": "The browser lists red-circle.png and blue-triangle.png above the prompt and the preview button."
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/7ed8ac7f18c7996460655e66efaf1251c9ccd8d4542daa2c8a77a31825b5ee87.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/7ed8ac7f18c7996460655e66efaf1251c9ccd8d4542daa2c8a77a31825b5ee87.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/7ed8ac7f18c7996460655e66efaf1251c9ccd8d4542daa2c8a77a31825b5ee87.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/7ed8ac7f18c7996460655e66efaf1251c9ccd8d4542daa2c8a77a31825b5ee87.w960.webp"
             }
           },
+          "id": "reference-sheet",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "zh": "预览前检查参考图",
             "en": "Check the references before previewing"
@@ -293,27 +294,27 @@
           "caption": {
             "zh": "在网页合成台核对两张附加参考图和自动生成的提示词，再点「预览拼图」。",
             "en": "Review the two attached references and the automatic prompt in the browser before previewing the sheet."
-          },
-          "alt": {
-            "zh": "角色合成台列出红圆和蓝三角两张附件，提示词下方有「预览拼图」按钮。",
-            "en": "The browser lists red-circle.png and blue-triangle.png above the prompt and the preview button."
           }
         },
         {
-          "id": "generated-character",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
+          "alt": {
+            "zh": "自制红色平面圆与生成的红球和青色方块并排展示。",
+            "en": "An original red circle alongside the generated sphere and teal cube."
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/4ecbb1463fbcb73285a3d5cdf76b1112381ec482b9efe59ac591ee15bfa68529.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/4ecbb1463fbcb73285a3d5cdf76b1112381ec482b9efe59ac591ee15bfa68529.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/4ecbb1463fbcb73285a3d5cdf76b1112381ec482b9efe59ac591ee15bfa68529.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.ai-pose-gallery-zh/4ecbb1463fbcb73285a3d5cdf76b1112381ec482b9efe59ac591ee15bfa68529.w960.webp"
             }
           },
+          "id": "generated-character",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "title": {
             "zh": "从平面圆到立体静物",
             "en": "From a flat circle to a still life"
@@ -321,92 +322,64 @@
           "caption": {
             "zh": "在桌面对比自制平面圆与根据它生成的立体静物。",
             "en": "The desktop comparison shows an original flat circle and the still life generated from it."
-          },
-          "alt": {
-            "zh": "自制红色平面圆与生成的红球和青色方块并排展示。",
-            "en": "An original red circle alongside the generated sphere and teal cube."
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#285E52",
-    "surface_tone": "dark"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "io.github.nimiplatform.ai-pose-gallery-zh",
     "version": "2.0.2",
-    "display_name": "Pose & Character Atlas",
-    "summary": "Combine poses, outfits and portraits from your PC library, preview the sheet and generate a character. The browser connects to that same workspace.",
     "readme_markdown": "# Pose & Character Atlas\n\nChoose a pose, costume and portrait for a character, compare the references on a single sheet, and generate an image. You can also upload your own references or start from a written prompt. Results remain in the gallery on your computer.\n\n## Get started\n\n1. Install and open Nimi Home and the gallery desktop App on your computer. To use the Web workspace, sign in with the same Nimi account and connect to that computer. In Home, allow the Web App to use **Pose Atlas · 桌面图库** under Integrations.\n2. Use the Nimi button at the edge of the window to select an image model. For reference-based generation, choose one that supports the number of inputs you want to use. A local model runs on the PC. A cloud model sends your prompt and selected references to that service and may incur charges.\n3. Pick references and enter a prompt. Preview the sheet and set the aspect ratio. In the generation options you can describe what to avoid or reuse a seed. Leave these fields blank to use the model defaults, then generate the image. You can save a recipe to the desktop gallery and download a result to your current device.\n\nKeep the desktop App running while using the browser. The PC stores the bundled poses, realistic costumes, Shisei costumes and portraits. CharaDB and Gia anime costumes use their original online image sources. Consult the [upstream credits and media terms](https://github.com/anhao/ai-pose-gallery-zh#license) before redistributing assets. Records made in an older Web version remain in their original browser and can be exported from the page footer.\n\nVisit [gallery support](https://github.com/nimiplatform/ai-pose-gallery-zh/issues) if a step fails.\n",
     "release_notes_markdown": "# Pose & Character Atlas 2.0.2 for Nimi\n\n- On Windows, open the gallery with its included desktop runtime and reference library.\n- Choose a model in Nimi Center from the desktop or Web gallery.\n- Keep unsent drafts within the authorized browser session.\n- Follow the gallery theme when opening model settings.\n- Safe mode hides adult reference categories by default. The bundled gallery images and source data have separate noncommercial terms. See LICENSE for details.\n",
+    "author": "",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 Anhao\n\n--- 适用范围说明 / Scope ---\n\n本协议仅适用于本仓库中的源代码（index.html、scripts/ 下的 Python 脚本、\n_headers 等构建/说明文件）。\n\n本仓库 img/、thumbs/ 目录下的全部图片，以及 data/ 目录下的原始数据\n（pose.json、meta.json）著作权归原作者所有，来源：\n    原始站点 https://ai-pose-gallery.pages.dev/\n    原作者   https://x.com/giaaibusi\n上述素材不适用本 MIT 协议，不得用于商业用途，如权利人提出异议将立即移除。\n\n--- MIT License Text ---\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "author": "",
-    "homepage_url": "https://github.com/nimiplatform/ai-pose-gallery-zh",
-    "support_url": "https://github.com/nimiplatform/ai-pose-gallery-zh/issues",
-    "carriers": [
-      "native",
-      "web"
-    ],
-    "surface_tone": "auto",
-    "access_mode": "auth-required",
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "app_access": [
       "runtime.consume",
       "integration.provide",
       "integration.consume"
     ],
-    "ai_slots": [
-      {
-        "capability_contract": "image.generate",
-        "description": "Generate character reference artwork from prompts and selected reference images.",
-        "label": "Image Model",
-        "required": true,
-        "slot_id": "main"
-      }
-    ],
     "capability_contract_refs": [
       "image.generate"
     ],
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
     "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [
-          "realistic-face-manipulation"
-        ],
-        "subject_notice": "not-applicable"
-      },
+      "intended_audience": "adult",
       "content_descriptors": [
         "sexual-content"
       ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [
+          "realistic-face-manipulation"
+        ],
+        "outputs": [
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "adult"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -414,24 +387,28 @@
       "locales": {
         "en": {
           "display_name": "Pose & Character Atlas",
-          "introduction_markdown": "# Pose & Character Atlas\n\nChoose a pose, costume and portrait for a character, compare the references on a single sheet, and generate an image. You can also upload your own references or start from a written prompt. Results remain in the gallery on your computer.\n\n## Get started\n\n1. Install and open Nimi Home and the gallery desktop App on your computer. To use the Web workspace, sign in with the same Nimi account and connect to that computer. In Home, allow the Web App to use **Pose Atlas · 桌面图库** under Integrations.\n2. Use the Nimi button at the edge of the window to select an image model. For reference-based generation, choose one that supports the number of inputs you want to use. A local model runs on the PC. A cloud model sends your prompt and selected references to that service and may incur charges.\n3. Pick references and enter a prompt. Preview the sheet and set the aspect ratio. In the generation options you can describe what to avoid or reuse a seed. Leave these fields blank to use the model defaults, then generate the image. You can save a recipe to the desktop gallery and download a result to your current device.\n\nKeep the desktop App running while using the browser. The PC stores the bundled poses, realistic costumes, Shisei costumes and portraits. CharaDB and Gia anime costumes use their original online image sources. Consult the [upstream credits and media terms](https://github.com/anhao/ai-pose-gallery-zh#license) before redistributing assets. Records made in an older Web version remain in their original browser and can be exported from the page footer.\n\nVisit [gallery support](https://github.com/nimiplatform/ai-pose-gallery-zh/issues) if a step fails.\n",
-          "summary": "Combine poses, outfits and portraits from your PC library, preview the sheet and generate a character. The browser connects to that same workspace."
+          "summary": "Combine poses, outfits and portraits from your PC library, preview the sheet and generate a character. The browser connects to that same workspace.",
+          "introduction_markdown": "# Pose & Character Atlas\n\nChoose a pose, costume and portrait for a character, compare the references on a single sheet, and generate an image. You can also upload your own references or start from a written prompt. Results remain in the gallery on your computer.\n\n## Get started\n\n1. Install and open Nimi Home and the gallery desktop App on your computer. To use the Web workspace, sign in with the same Nimi account and connect to that computer. In Home, allow the Web App to use **Pose Atlas · 桌面图库** under Integrations.\n2. Use the Nimi button at the edge of the window to select an image model. For reference-based generation, choose one that supports the number of inputs you want to use. A local model runs on the PC. A cloud model sends your prompt and selected references to that service and may incur charges.\n3. Pick references and enter a prompt. Preview the sheet and set the aspect ratio. In the generation options you can describe what to avoid or reuse a seed. Leave these fields blank to use the model defaults, then generate the image. You can save a recipe to the desktop gallery and download a result to your current device.\n\nKeep the desktop App running while using the browser. The PC stores the bundled poses, realistic costumes, Shisei costumes and portraits. CharaDB and Gia anime costumes use their original online image sources. Consult the [upstream credits and media terms](https://github.com/anhao/ai-pose-gallery-zh#license) before redistributing assets. Records made in an older Web version remain in their original browser and can be exported from the page footer.\n\nVisit [gallery support](https://github.com/nimiplatform/ai-pose-gallery-zh/issues) if a step fails.\n"
         },
         "zh": {
           "display_name": "AI 角色参考与合成工作台",
-          "introduction_markdown": "# AI 角色参考与合成工作台\n\n从姿势、服装和人像图库挑选参考，预览拼图，再生成角色图。可以上传自己的图片，或只写提示词生成。生成历史保存在运行图库的电脑上。\n\n## 第一次使用\n\n1. 在电脑安装并打开 Nimi Home 和图库桌面 App。使用网页时，以同一 Nimi 账号登录并连接这台电脑，首次在 Home 的「集成」里允许网页访问「Pose Atlas · 桌面图库」。\n2. 点击窗口边缘的 Nimi 按钮选择图像模型。使用参考图时，模型需要支持你选择的图片数量。选择本机模型可在电脑处理；选择云端模型时，提示词和选定的参考会发给对应服务，可能产生费用。\n3. 挑选参考图，在合成台写下提示词。点「预览拼图」检查构图。需要时可调整输出比例、填写不希望出现的内容或指定随机种子。留空会使用模型默认值。点「生成角色图」查看结果。网页可将当前配方和提示词保存到电脑，也能把结果下载到正在使用的设备。\n\n使用网页时请保持桌面 App 在线。内置姿势、写实服装、Shisei 服装与人像素材保存在电脑上。CharaDB 和ギア动漫服装需要电脑联网读取对应来源。素材各有使用条件，请在使用或分享前查阅[原项目的来源与许可](https://github.com/anhao/ai-pose-gallery-zh#license)。旧版网页的记录仍保存在原浏览器，可以从页面底部导出备份。\n\n遇到问题时，可在[图库支持页](https://github.com/nimiplatform/ai-pose-gallery-zh/issues)反馈失败的步骤。\n",
-          "summary": "在电脑图库中搭配姿势、服装和人像，查看拼图，再用所选模型生成图像。浏览器可连接同一个工作台。"
+          "summary": "在电脑图库中搭配姿势、服装和人像，查看拼图，再用所选模型生成图像。浏览器可连接同一个工作台。",
+          "introduction_markdown": "# AI 角色参考与合成工作台\n\n从姿势、服装和人像图库挑选参考，预览拼图，再生成角色图。可以上传自己的图片，或只写提示词生成。生成历史保存在运行图库的电脑上。\n\n## 第一次使用\n\n1. 在电脑安装并打开 Nimi Home 和图库桌面 App。使用网页时，以同一 Nimi 账号登录并连接这台电脑，首次在 Home 的「集成」里允许网页访问「Pose Atlas · 桌面图库」。\n2. 点击窗口边缘的 Nimi 按钮选择图像模型。使用参考图时，模型需要支持你选择的图片数量。选择本机模型可在电脑处理；选择云端模型时，提示词和选定的参考会发给对应服务，可能产生费用。\n3. 挑选参考图，在合成台写下提示词。点「预览拼图」检查构图。需要时可调整输出比例、填写不希望出现的内容或指定随机种子。留空会使用模型默认值。点「生成角色图」查看结果。网页可将当前配方和提示词保存到电脑，也能把结果下载到正在使用的设备。\n\n使用网页时请保持桌面 App 在线。内置姿势、写实服装、Shisei 服装与人像素材保存在电脑上。CharaDB 和ギア动漫服装需要电脑联网读取对应来源。素材各有使用条件，请在使用或分享前查阅[原项目的来源与许可](https://github.com/anhao/ai-pose-gallery-zh#license)。旧版网页的记录仍保存在原浏览器，可以从页面底部导出备份。\n\n遇到问题时，可在[图库支持页](https://github.com/nimiplatform/ai-pose-gallery-zh/issues)反馈失败的步骤。\n"
         }
       }
     },
-    "pc_target_releases": {
-      "windows-x86_64": {
-        "version": "2.0.2",
-        "size": 1350244553,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "main",
+        "capability_contract": "image.generate",
+        "required": true,
+        "label": "Image Model"
       }
-    }
+    ],
+    "carriers": [
+      "native",
+      "web"
+    ],
+    "access_mode": "auth-required"
   }
 }

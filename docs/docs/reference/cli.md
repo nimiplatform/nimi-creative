@@ -21,7 +21,7 @@ Use `pnpm exec nimi-app <command>` inside a project with `@nimiplatform/app-tool
 
 ## AI lifecycle skill & Nimi Coding boundary {#ai-guidance}
 
-- **Discovering the packaged Skill before `init`**: Running `nimi-app --help` (including via `pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app --help`) prints the exact local path to the packaged 15-file `nimi-app-lifecycle` Skill (`SKILL.md` + `references/*.md`). AI coding agents should read that guide **before** running `create` or `init --adopt`. See [AI Coding Agent Bootstrap](/agent) and [Develop a Nimi App with AI](/start/develop-with-ai).
+- **Discovering the packaged Skill before `init`**: Running `nimi-app --help` (including via `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help`) prints the exact local path to the packaged 15-file `nimi-app-lifecycle` Skill (`SKILL.md` + `references/*.md`). AI coding agents should read that guide **before** running `create` or `init --adopt`. See [AI Coding Agent Bootstrap](/agent) and [Develop a Nimi App with AI](/start/develop-with-ai).
 - **What `init` and `sync` write**: Both commands materialize `.agents/skills/nimi-app-lifecycle/` and the marked App Tools guidance block inside `AGENTS.md`. Keep your own App-specific instructions outside those managed sections so future `sync` runs preserve them.
 - **Role of `@nimiplatform/nimi-coding`**: `@nimiplatform/nimi-coding` is a small project-engineering dependency invoked automatically by App Tools during `init`, `sync`, and `check` (`nimicoding sync --apply` / `--check`) to keep managed guidance consistent. It is **not** a replacement for your AI coding agent (Claude Code, Codex, Cursor, Antigravity, etc.), and App developers do not need to run `nimicoding` manually.
 
@@ -30,7 +30,7 @@ Use `pnpm exec nimi-app <command>` inside a project with `@nimiplatform/app-tool
 ### `nimi-app create`
 
 ```bash
-pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app create \
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
   [--dir <path>] [--profile standalone] \
   [--carrier managed-web|native|web[,...]] \
   [--app-id <dotted.id>] [--version <semver>] [--title <title>] \
@@ -96,7 +96,7 @@ When testing unpublished builds of Nimi packages in a standalone project, point 
 packages:
   - .
 overrides:
-  '@nimiplatform/app-tools': file:../nimi-packages/nimiplatform-app-tools-0.18.1.tgz
+  '@nimiplatform/app-tools': file:../nimi-packages/nimiplatform-app-tools-0.18.3.tgz
   '@nimiplatform/app-shell': file:../nimi-packages/nimiplatform-app-shell-0.28.0.tgz
   '@nimiplatform/sdk': file:../nimi-packages/nimiplatform-sdk-0.27.1.tgz
 ```

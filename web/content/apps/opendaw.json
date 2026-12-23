@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.opendaw",
   "slug": "opendaw",
   "publisher_id": "nimi-official",
@@ -28,132 +27,128 @@
   "bundled_target": null,
   "pc_targets": [],
   "pc_target_releases": {},
-  "capabilities": [
-    "audio.separate",
-    "music.generate",
-    "text.generate"
-  ],
-  "primary_genre": "audio-music",
-  "secondary_genres": [],
-  "tag_ids": [
-    "audio",
-    "editing",
-    "creativity"
-  ],
-  "accent_color": "#35D6C5",
-  "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-23T07:18:12.682Z",
-  "published_at": "2026-12-23T07:18:12.682Z",
-  "blocked": false,
-  "media": {
-    "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/a17343adc03431943e955d08a216738aa1040e0d0673d66d477d016cc1c255be.png"
-      },
-      "alt": {
-        "en": "openDAW Studio",
-        "zh": "openDAW 音乐工作站"
-      }
-    },
-    "capsule_wide": {
-      "default": {
-        "width": 1600,
-        "height": 900,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.png",
-        "variants": {
-          "w480": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w480.webp",
-          "w960": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w960.webp"
-        }
-      },
-      "alt": {
-        "en": "openDAW lettering, three faders and a cyan and amber waveform.",
-        "zh": "openDAW 字标与三支推子，背景是青色和橙色波形。"
-      }
-    },
-    "hero_banner": {
-      "default": {
-        "width": 1600,
-        "height": 900,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.png",
-        "variants": {
-          "w480": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w480.webp",
-          "w960": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w960.webp"
-        }
-      },
-      "alt": {
-        "en": "openDAW lettering, three faders and a cyan and amber waveform.",
-        "zh": "openDAW 字标与三支推子，背景是青色和橙色波形。"
-      }
-    }
-  },
-  "license": "AGPL-3.0-or-later",
-  "repository": "https://github.com/nimiplatform/openDAW",
-  "safety_summary": {
-    "version": "0.5.2",
-    "declared": true
-  },
   "displayed_version": null,
   "web": {
     "url": "https://opendaw.nimi.xyz/",
     "version": "0.5.2",
     "client_id": "io.github.nimiplatform.opendaw.web",
     "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "present",
-        "outputs": [
-          {
-            "export_visible_marking": "not-applicable",
-            "exposure": "in-app-only",
-            "in_product_notice": "present",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "user-confirmed"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
+      "intended_audience": "general",
       "content_descriptors": [
         "unmoderated-shared-content"
       ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "in-app-only",
+            "in_product_notice": "present",
+            "export_visible_marking": "not-applicable",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          }
+        ]
+      },
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [
           "crash-diagnostics",
           "usage-analytics"
         ],
+        "commercial_features": [],
         "third_party_account": "optional",
         "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     }
   },
+  "capabilities": [
+    "audio.separate",
+    "music.generate",
+    "text.generate"
+  ],
+  "secondary_genres": [],
+  "tag_ids": [
+    "audio",
+    "editing",
+    "creativity"
+  ],
+  "active_revision": 1,
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/nimiplatform/openDAW",
+  "safety_summary": {
+    "version": "0.5.2",
+    "declared": true
+  },
+  "primary_genre": "audio-music",
+  "accent_color": "#35D6C5",
+  "surface_tone": "dark",
+  "media": {
+    "icon": {
+      "alt": {
+        "en": "openDAW Studio",
+        "zh": "openDAW 音乐工作站"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/a17343adc03431943e955d08a216738aa1040e0d0673d66d477d016cc1c255be.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
+      }
+    },
+    "capsule_wide": {
+      "alt": {
+        "en": "openDAW lettering, three faders and a cyan and amber waveform.",
+        "zh": "openDAW 字标与三支推子，背景是青色和橙色波形。"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.png",
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w960.webp"
+        }
+      }
+    },
+    "hero_banner": {
+      "alt": {
+        "en": "openDAW lettering, three faders and a cyan and amber waveform.",
+        "zh": "openDAW 字标与三支推子，背景是青色和橙色波形。"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.png",
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w960.webp"
+        }
+      }
+    }
+  },
+  "schema_version": 2,
   "detail_status": "storefront_only",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -164,11 +159,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.opendaw",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "audio-music",
     "secondary_genres": [],
@@ -177,12 +172,14 @@
       "editing",
       "creativity"
     ],
+    "accent_color": "#35D6C5",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "openDAW Studio",
+        "tagline": "From a handful of clips to a stereo mix.",
         "summary": "Arrange audio clips on a browser timeline, adjust the mix and export a WAV. Save a project here to pick up the session later.",
         "introduction_markdown": "# openDAW Studio\n\nArrange audio clips on a browser timeline, adjust the mix and export a WAV. Save a project here to pick up the session later.\n\n## Try it on Hosted Web\n\n1. Choose **New Project**. Drag a WAV file onto the timeline to create an audio track. Add another clip to hear the two together.\n2. Play the arrangement and adjust a fader. Use **Save As** to name the project and reopen it from the dashboard.\n3. Choose **Export** → **Mixdown**. Check the range and audio settings, then export and save the WAV.\n\n## Data and limits\n\nEditing works without sign-in in a browser that supports cross-origin isolation, AudioWorklet and WebAssembly. Audio latency depends on your setup. External WebCLAP interfaces that require a service worker are unavailable here.\n\nLocal projects and samples use browser storage. Keep a separate .odb project bundle before clearing site data. A WAV contains the mix, not the editable tracks. Online sound libraries use external services. The app may collect usage and crash diagnostics. Optional PC archives and AI tools require sign-in and a connected Nimi PC. Model actions also need a compatible model.\n\n## Help\n\n[Report an issue](https://github.com/nimiplatform/openDAW/issues) · [Upstream project](https://github.com/andremichelle/openDAW)\n",
-        "tagline": "From a handful of clips to a stereo mix.",
         "highlights": [
           {
             "id": "render",
@@ -194,9 +191,9 @@
       },
       "zh": {
         "display_name": "openDAW 音乐工作站",
+        "tagline": "把几段音频混成一首立体声作品。",
         "summary": "在浏览器的多轨时间线上编排音频，调节音量并混音导出 WAV。工程可以保存在本机，方便下次接着制作。",
         "introduction_markdown": "# openDAW 音乐工作站\n\n在浏览器的多轨时间线上编排音频，调节音量并混音导出 WAV。工程可以保存在本机，方便下次接着制作。\n\n## 开始使用网页版\n\n1. 选择 **New Project**，将 WAV 文件拖到时间线上建立音轨。再添加一段音频，就能一起试听。\n2. 播放工程，拖动推子调节音量。用 **Save As** 给工程取名，之后可从首页重新打开。\n3. 依次选择 **Export** 和 **Mixdown**。确认范围与音频参数，导出并保存 WAV。\n\n## 数据与使用限制\n\n无需登录即可编辑。浏览器需要支持跨源隔离、AudioWorklet 和 WebAssembly。音频延迟取决于设备和浏览器。依赖 Service Worker 的外部 WebCLAP 插件界面在此不可用。\n\n本地工程和采样使用浏览器存储。清除站点数据前，请另存一份 .odb 工程包。WAV 只保留混音结果，无法还原独立音轨。在线音色库会访问外部服务，应用可能收集使用统计和崩溃诊断信息。可选的电脑归档和 AI 工具需要登录并连接 Nimi 电脑，模型操作还需配置兼容模型。\n\n## 获取帮助\n\n[反馈问题](https://github.com/nimiplatform/openDAW/issues) · [上游项目](https://github.com/andremichelle/openDAW)\n",
-        "tagline": "把几段音频混成一首立体声作品。",
         "highlights": [
           {
             "id": "render",
@@ -209,65 +206,69 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/a17343adc03431943e955d08a216738aa1040e0d0673d66d477d016cc1c255be.png"
-        },
         "alt": {
           "en": "openDAW Studio",
           "zh": "openDAW 音乐工作站"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/a17343adc03431943e955d08a216738aa1040e0d0673d66d477d016cc1c255be.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "openDAW lettering, three faders and a cyan and amber waveform.",
+          "zh": "openDAW 字标与三支推子，背景是青色和橙色波形。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w960.webp"
           }
-        },
-        "alt": {
-          "en": "openDAW lettering, three faders and a cyan and amber waveform.",
-          "zh": "openDAW 字标与三支推子，背景是青色和橙色波形。"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "openDAW lettering, three faders and a cyan and amber waveform.",
+          "zh": "openDAW 字标与三支推子，背景是青色和橙色波形。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.opendaw/f7130361b0145e0418992225b9eb7241be36c466d6562d17a9507964d16730eb.w960.webp"
           }
-        },
-        "alt": {
-          "en": "openDAW lettering, three faders and a cyan and amber waveform.",
-          "zh": "openDAW 字标与三支推子，背景是青色和橙色波形。"
         }
       },
       "showcase": [
         {
-          "id": "tracks",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Bluebell, Ember and Glass waveforms aligned on the openDAW timeline.",
+            "zh": "openDAW 时间线上对齐的 Bluebell、Ember 和 Glass 波形。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/1f5927f01afed96460b898efd88b81a037e6d117546d4a4209f54461c974da3c.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/1f5927f01afed96460b898efd88b81a037e6d117546d4a4209f54461c974da3c.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.opendaw/1f5927f01afed96460b898efd88b81a037e6d117546d4a4209f54461c974da3c.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.opendaw/1f5927f01afed96460b898efd88b81a037e6d117546d4a4209f54461c974da3c.w960.webp"
             }
           },
+          "id": "tracks",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Arrange three tracks",
             "zh": "编排三条音轨"
@@ -275,27 +276,27 @@
           "caption": {
             "en": "Three locally created clips share the same starting beat. Follow the playhead across their waveforms.",
             "zh": "三段本地制作的示例音频从同一拍开始，播放指针沿波形前进。"
-          },
-          "alt": {
-            "en": "Bluebell, Ember and Glass waveforms aligned on the openDAW timeline.",
-            "zh": "openDAW 时间线上对齐的 Bluebell、Ember 和 Glass 波形。"
           }
         },
         {
-          "id": "render",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "The Export Mixdown dialog shows WAV and stereo settings over three audio tracks.",
+            "zh": "三条音轨上方的混音导出窗口显示 WAV 和立体声设置。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/1b4ec0d7110279d31a94debfd00ddec6a9059263cc5bc09c3771eee08524afa2.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.opendaw/1b4ec0d7110279d31a94debfd00ddec6a9059263cc5bc09c3771eee08524afa2.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.opendaw/1b4ec0d7110279d31a94debfd00ddec6a9059263cc5bc09c3771eee08524afa2.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.opendaw/1b4ec0d7110279d31a94debfd00ddec6a9059263cc5bc09c3771eee08524afa2.w960.webp"
             }
           },
+          "id": "render",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Export a stereo WAV",
             "zh": "导出立体声 WAV"
@@ -303,17 +304,10 @@
           "caption": {
             "en": "Open Export Mixdown and choose a range, channel layout and sample rate for the file.",
             "zh": "在 Export Mixdown 窗口里设置导出范围、声道和采样率。"
-          },
-          "alt": {
-            "en": "The Export Mixdown dialog shows WAV and stereo settings over three audio tracks.",
-            "zh": "三条音轨上方的混音导出窗口显示 WAV 和立体声设置。"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#35D6C5",
-    "surface_tone": "dark"
+    }
   },
   "technical": null
 }

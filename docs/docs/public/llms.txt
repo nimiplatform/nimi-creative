@@ -14,7 +14,7 @@
 Confirm the user's requested scope first (read-only audit vs. implementation/fix/upgrade/release — repository state never authorizes modifying files or installing packages on its own). Separate project adoption state (empty directory / existing non-Nimi repo / partially initialized `nimi.app.yaml` without local Skill / initialized Nimi App, where a fresh clone only needs `pnpm install` rather than re-init) from local environment readiness, then use the applicable source for `nimi-app-lifecycle`.
 1. Project-local `.agents/skills/nimi-app-lifecycle/SKILL.md` (when present)
 2. Installed project CLI: `pnpm exec nimi-app --help` (prints exact local path to `SKILL.md`; task guides live under sibling `references/`)
-3. Only for authorized creation or adoption without a local Skill, fetch the pinned package: `pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app --help`
+3. Only for authorized creation or adoption without a local Skill, fetch the pinned package: `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help`
 4. For read-only audits without a local Skill or installed CLI, skip `pnpm dlx` and read the public files directly. No installation or Nimi Home is needed.
    - `https://raw.githubusercontent.com/nimiplatform/nimi/main/app-tools/skills/nimi-app-lifecycle/SKILL.md`
    - `https://raw.githubusercontent.com/nimiplatform/nimi/main/app-tools/skills/nimi-app-lifecycle/references/audit.md`
@@ -28,8 +28,8 @@ These are published versions. New projects use the ranges and lockfile from thei
 
 - Nimi Home Public Beta: `0.4.0` (`0.3.0-rc.1+` required for v2 desktop dev)
 - Node.js `>=24.24.0 <25.0.0`, pnpm `10.34.9`
-- `@nimiplatform/app-tools@0.18.1`
-- `@nimiplatform/sdk@0.27.1`, `@nimiplatform/app-shell@0.28.0`, `@nimiplatform/kit@0.27.0`
+- `@nimiplatform/app-tools@0.18.3`
+- `@nimiplatform/sdk@0.27.1`, `@nimiplatform/app-shell@0.28.0`, `@nimiplatform/kit@0.27.1`
 - `@nimiplatform/nimi-coding@0.7.1` (invoked internally by App Tools during `init` / `sync` / `check`, not a substitute for an AI coding agent)
 - `@nimiplatform/sdk-adapter-vercel-ai@0.11.0`
 

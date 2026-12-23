@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.nextchat",
   "slug": "nextchat",
   "publisher_id": "nimi-official",
@@ -47,13 +46,63 @@
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "2.16.2",
+  "web": {
+    "url": "https://nextchat.nimi.xyz/",
+    "version": "2.16.5",
+    "client_id": "io.github.nimiplatform.nextchat.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          },
+          {
+            "modality": "image",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      }
+    }
+  },
   "capabilities": [
     "audio.synthesize",
     "image.generate",
     "realtime.interact",
     "text.generate"
   ],
-  "primary_genre": "companions-chat",
   "secondary_genres": [
     "creative-studio"
   ],
@@ -62,48 +111,58 @@
     "creativity",
     "voice"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T18:38:48.218Z",
+  "updated_at": "2026-12-14T18:38:48.218Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/NextChat",
+  "safety_summary": {
+    "version": "2.16.2",
+    "declared": true
+  },
+  "primary_genre": "companions-chat",
   "accent_color": "#2195A8",
   "surface_tone": "light",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T18:38:48.218Z",
-  "published_at": "2026-12-14T18:38:48.218Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/82a1d6f22aa31d5f42977d7bd8b7f1aa5743c7888379dda143cd5e0c96d9d20e.png"
-      },
       "alt": {
         "en": "NextChat",
         "zh": "NextChat"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/82a1d6f22aa31d5f42977d7bd8b7f1aa5743c7888379dda143cd5e0c96d9d20e.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "NextChat beside a watercolor of a celadon teacup",
+        "zh": "NextChat 图标与水彩青瓷茶杯"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/141f27603858d0941d4daca1b30aa829957bcb6525d2e641187770de9076785a.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/141f27603858d0941d4daca1b30aa829957bcb6525d2e641187770de9076785a.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.nextchat/141f27603858d0941d4daca1b30aa829957bcb6525d2e641187770de9076785a.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.nextchat/141f27603858d0941d4daca1b30aa829957bcb6525d2e641187770de9076785a.w960.webp"
         }
-      },
-      "alt": {
-        "en": "NextChat beside a watercolor of a celadon teacup",
-        "zh": "NextChat 图标与水彩青瓷茶杯"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "Sunlight falling across a teacup drawn in NextChat",
+        "zh": "NextChat 生成的茶杯画面，阳光落在杯沿"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/7ac331f710f38ba95067d795916bd76841461ddfd8ae3a3d7cc403038af1d360.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/7ac331f710f38ba95067d795916bd76841461ddfd8ae3a3d7cc403038af1d360.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.nextchat/7ac331f710f38ba95067d795916bd76841461ddfd8ae3a3d7cc403038af1d360.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.nextchat/7ac331f710f38ba95067d795916bd76841461ddfd8ae3a3d7cc403038af1d360.w960.webp"
@@ -112,77 +171,13 @@
       "focal_point": {
         "x": 0.7,
         "y": 0.51
-      },
-      "alt": {
-        "en": "Sunlight falling across a teacup drawn in NextChat",
-        "zh": "NextChat 生成的茶杯画面，阳光落在杯沿"
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/NextChat",
-  "safety_summary": {
-    "version": "2.16.2",
-    "declared": true
-  },
-  "displayed_version": "2.16.2",
-  "web": {
-    "url": "https://nextchat.nimi.xyz/",
-    "version": "2.16.5",
-    "client_id": "io.github.nimiplatform.nextchat.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "user-confirmed"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "user-confirmed"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -193,11 +188,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.nextchat",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "companions-chat",
     "secondary_genres": [
@@ -208,12 +203,14 @@
       "creativity",
       "voice"
     ],
+    "accent_color": "#2195A8",
+    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "NextChat",
+        "tagline": "Chat with a picture, sketch an idea or think aloud.",
         "summary": "Chat with AI, reuse prompt masks, generate images and revisit conversations.",
         "introduction_markdown": "# NextChat\n\nStart a conversation, attach an image or pick a prompt mask to give the assistant a role. Search past conversations, edit messages and export a transcript from the chat menu.\n\n## First conversation\n\nSign in to Nimi and connect to your computer. Use the **Nimi** button at the edge of the window to choose a chat model. Start a new chat, type your question and send it. Image generation, read-aloud and live voice each need a model configured for that task. For image attachments, select a model that accepts images. Live voice needs a compatible realtime model and microphone access. Turn the microphone off to stop capture or close the voice panel to end the session.\n\n## Your data\n\nNextChat keeps chat history, masks and settings in this browser or desktop profile. An unfinished message can also be saved in local storage. Development and installed desktop copies use separate profiles. Use Settings to export a backup before moving to another profile or clearing site data. A workspace backup includes conversations, prompts, masks and settings. Review its contents before sharing it.\n\nSending a message sends its context and selected attachments to the model configured in Nimi. A cloud model receives the content it processes. Plugins send their arguments to the service you enable. Local MCP tools run on the computer hosting NextChat. Only enable commands and plugins you trust. Set up local servers on the desktop MCP page, then enable MCP in Settings to make the tools available in chat. WebDAV and Upstash backups, and sharing conversations with ShareGPT, transfer the selected content to those services.\n\n## Help and license\n\nFor connection or model setup, open Nimi Home. Report NextChat issues at [the project repository](https://github.com/nimiplatform/NextChat/issues). NextChat is distributed under the MIT license, copyright NextChat, with contributions from Yidadaa and the upstream community.\n",
-        "tagline": "Chat with a picture, sketch an idea or think aloud.",
         "highlights": [
           {
             "id": "vision",
@@ -236,9 +233,9 @@
       },
       "zh": {
         "display_name": "NextChat",
+        "tagline": "带图提问，用文字绘图，也可以开口交流。",
         "summary": "在同一处保存对话、角色面具和绘画记录。让助手朗读回答，进行实时语音对话，或导出聊天记录，稍后继续。",
         "introduction_markdown": "# NextChat\n\n从一条消息开始对话，也可以附上图片，或选择「面具」，让助手按预设角色回答。在聊天菜单中可以搜索历史、编辑消息和导出对话。\n\n## 第一次使用\n\n登录 Nimi 并连接到你的主电脑。点击窗口边缘的 **Nimi** 按钮，选择聊天模型。新建对话，输入问题并发送。绘图、朗读和实时语音需要分别配置对应能力。看图提问需要支持图片输入的模型。实时语音需要兼容的模型和麦克风权限。关闭麦克风会停止采集，关闭语音面板会结束会话。\n\n## 数据保存在哪里\n\n对话、面具和设置保存在当前浏览器或桌面应用的存储空间，未发送的草稿也可能保存在本地。开发版与安装版各有独立数据。更换环境或清理站点数据前，请先在设置中导出备份。工作区备份包含对话、提示词、面具与设置，分享文件前请先检查内容。\n\n发送消息时，相关上下文和选中的附件会交给 Nimi 中配置的模型处理。使用云模型时，这些内容会发送给云服务。启用插件后，工具参数会发送给所选服务。本地 MCP 工具在运行 NextChat 的电脑上执行，请只启用信任的命令和插件。在桌面 MCP 页面设置本地服务器后，还须在设置中打开 MCP，才能在聊天中调用工具。使用 WebDAV、Upstash 备份或 ShareGPT 分享时，所选内容会传到对应服务。\n\n## 帮助与许可\n\n连接和模型问题可在 Nimi Home 中查看。应用问题可提交到 [NextChat 项目](https://github.com/nimiplatform/NextChat/issues)。本应用沿用 NextChat 的 MIT 许可证及原作者署名，由 Yidadaa 和上游社区共同开发。\n",
-        "tagline": "带图提问，用文字绘图，也可以开口交流。",
         "highlights": [
           {
             "id": "vision",
@@ -262,39 +259,43 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/82a1d6f22aa31d5f42977d7bd8b7f1aa5743c7888379dda143cd5e0c96d9d20e.png"
-        },
         "alt": {
           "en": "NextChat",
           "zh": "NextChat"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/82a1d6f22aa31d5f42977d7bd8b7f1aa5743c7888379dda143cd5e0c96d9d20e.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "NextChat beside a watercolor of a celadon teacup",
+          "zh": "NextChat 图标与水彩青瓷茶杯"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/141f27603858d0941d4daca1b30aa829957bcb6525d2e641187770de9076785a.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/141f27603858d0941d4daca1b30aa829957bcb6525d2e641187770de9076785a.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.nextchat/141f27603858d0941d4daca1b30aa829957bcb6525d2e641187770de9076785a.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.nextchat/141f27603858d0941d4daca1b30aa829957bcb6525d2e641187770de9076785a.w960.webp"
           }
-        },
-        "alt": {
-          "en": "NextChat beside a watercolor of a celadon teacup",
-          "zh": "NextChat 图标与水彩青瓷茶杯"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "Sunlight falling across a teacup drawn in NextChat",
+          "zh": "NextChat 生成的茶杯画面，阳光落在杯沿"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/7ac331f710f38ba95067d795916bd76841461ddfd8ae3a3d7cc403038af1d360.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/7ac331f710f38ba95067d795916bd76841461ddfd8ae3a3d7cc403038af1d360.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.nextchat/7ac331f710f38ba95067d795916bd76841461ddfd8ae3a3d7cc403038af1d360.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.nextchat/7ac331f710f38ba95067d795916bd76841461ddfd8ae3a3d7cc403038af1d360.w960.webp"
@@ -303,26 +304,26 @@
         "focal_point": {
           "x": 0.7,
           "y": 0.51
-        },
-        "alt": {
-          "en": "Sunlight falling across a teacup drawn in NextChat",
-          "zh": "NextChat 生成的茶杯画面，阳光落在杯沿"
         }
       },
       "showcase": [
         {
-          "id": "caption-chat",
-          "kind": "poster",
+          "alt": {
+            "en": "NextChat showing a Chinese writing prompt and the response about rain-washed steps and fallen leaves",
+            "zh": "NextChat 对话显示庭院配文请求和描写青石阶、落叶的回答"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/08cfec334a62e35e5ca654a7aa801cafa2bb18c2b3c7a137dc6b6aef53c59ba6.png",
             "width": 1344,
             "height": 756,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/08cfec334a62e35e5ca654a7aa801cafa2bb18c2b3c7a137dc6b6aef53c59ba6.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.nextchat/08cfec334a62e35e5ca654a7aa801cafa2bb18c2b3c7a137dc6b6aef53c59ba6.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.nextchat/08cfec334a62e35e5ca654a7aa801cafa2bb18c2b3c7a137dc6b6aef53c59ba6.w960.webp"
             }
           },
+          "id": "caption-chat",
+          "kind": "poster",
           "target_carrier": "hosted-web",
           "is_fictional_sample": true,
           "title": {
@@ -332,25 +333,25 @@
           "caption": {
             "en": "Ask for a garden caption and read the reply alongside your prompt.",
             "zh": "描述雨后的庭院，让助手围绕石阶和落叶写一段配文。"
-          },
-          "alt": {
-            "en": "NextChat showing a Chinese writing prompt and the response about rain-washed steps and fallen leaves",
-            "zh": "NextChat 对话显示庭院配文请求和描写青石阶、落叶的回答"
           }
         },
         {
-          "id": "visual-chat",
-          "kind": "poster",
+          "alt": {
+            "en": "NextChat desktop showing the attached teacup and its Chinese description",
+            "zh": "桌面聊天界面中显示茶杯图片和中文描述"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/e323febbca8c118ebe467d939ec051a3c7fa5097b3e8ac8837a743e9aafbc784.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/e323febbca8c118ebe467d939ec051a3c7fa5097b3e8ac8837a743e9aafbc784.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.nextchat/e323febbca8c118ebe467d939ec051a3c7fa5097b3e8ac8837a743e9aafbc784.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.nextchat/e323febbca8c118ebe467d939ec051a3c7fa5097b3e8ac8837a743e9aafbc784.w960.webp"
             }
           },
+          "id": "visual-chat",
+          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": true,
           "title": {
@@ -360,25 +361,25 @@
           "caption": {
             "en": "The desktop chat describes the teacup from a generated watercolor.",
             "zh": "在桌面对话中附上生成的水彩画，让助手描述杯子和光线。"
-          },
-          "alt": {
-            "en": "NextChat desktop showing the attached teacup and its Chinese description",
-            "zh": "桌面聊天界面中显示茶杯图片和中文描述"
           }
         },
         {
-          "id": "prompt-masks",
-          "kind": "poster",
+          "alt": {
+            "en": "Desktop role picker with writing and learning masks",
+            "zh": "桌面端角色选择页中的写作与学习面具"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/95a559aa6675016769a676fc8c3ae0a142fd7370ab7633dfe9fc3c4bd319c955.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.nextchat/95a559aa6675016769a676fc8c3ae0a142fd7370ab7633dfe9fc3c4bd319c955.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.nextchat/95a559aa6675016769a676fc8c3ae0a142fd7370ab7633dfe9fc3c4bd319c955.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.nextchat/95a559aa6675016769a676fc8c3ae0a142fd7370ab7633dfe9fc3c4bd319c955.w960.webp"
             }
           },
+          "id": "prompt-masks",
+          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": false,
           "title": {
@@ -388,80 +389,20 @@
           "caption": {
             "en": "Choose a saved role before starting a conversation.",
             "zh": "从角色面具开始一段新的对话。"
-          },
-          "alt": {
-            "en": "Desktop role picker with writing and learning masks",
-            "zh": "桌面端角色选择页中的写作与学习面具"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#2195A8",
-    "surface_tone": "light"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "io.github.nimiplatform.nextchat",
     "version": "2.16.2",
-    "display_name": "NextChat",
-    "summary": "Chat with AI, reuse prompt masks, generate images and revisit conversations.",
     "readme_markdown": "# NextChat\n\nStart a conversation, attach an image or pick a prompt mask to give the assistant a role. Search past conversations, edit messages and export a transcript from the chat menu.\n\n## First conversation\n\nSign in to Nimi and connect to your computer. Use the **Nimi** button at the edge of the window to choose a chat model. Start a new chat, type your question and send it. Image generation, read-aloud and live voice each need a model configured for that task. For image attachments, select a model that accepts images. Live voice needs a compatible realtime model and microphone access. Turn the microphone off to stop capture or close the voice panel to end the session.\n\n## Your data\n\nNextChat keeps chat history, masks and settings in this browser or desktop profile. An unfinished message can also be saved in local storage. Development and installed desktop copies use separate profiles. Use Settings to export a backup before moving to another profile or clearing site data. A workspace backup includes conversations, prompts, masks and settings. Review its contents before sharing it.\n\nSending a message sends its context and selected attachments to the model configured in Nimi. A cloud model receives the content it processes. Plugins send their arguments to the service you enable. Local MCP tools run on the computer hosting NextChat. Only enable commands and plugins you trust. Set up local servers on the desktop MCP page, then enable MCP in Settings to make the tools available in chat. WebDAV and Upstash backups, and sharing conversations with ShareGPT, transfer the selected content to those services.\n\n## Help and license\n\nFor connection or model setup, open Nimi Home. Report NextChat issues at [the project repository](https://github.com/nimiplatform/NextChat/issues). NextChat is distributed under the MIT license, copyright NextChat, with contributions from Yidadaa and the upstream community.\n",
     "release_notes_markdown": "# NextChat 2.16.2 for Nimi\n\n- Choose chat models in Nimi Center and adjust conversation settings in NextChat.\n- Keep local history and unsent drafts separate for each authorized Web session.\n- Stream attachments to the Runtime and keep the selected conversation in view.\n\nThis fork adapts the NextChat workspace for Nimi Desktop and Hosted Web. Its upstream baseline is NextChat commit `1d3dc331512929a4b1d3e82354e72acce33b5c7a`.\n",
+    "author": "Yidadaa and NextChat contributors",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2023-2025 NextChat\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "author": "Yidadaa and NextChat contributors",
-    "homepage_url": "https://github.com/nimiplatform/NextChat",
-    "support_url": "https://github.com/nimiplatform/NextChat/issues",
-    "carriers": [
-      "native",
-      "web"
-    ],
-    "surface_tone": "auto",
-    "access_mode": "auth-required",
-    "app_access": [
-      "runtime.consume",
-      "integration.provide",
-      "integration.consume"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "text.generate",
-        "description": "Primary conversation, prompt mask, and vision chat model.",
-        "label": "Chat Model",
-        "required": true,
-        "slot_id": "main"
-      },
-      {
-        "capability_contract": "image.generate",
-        "description": "Optional model for generating images from prompts or tools.",
-        "label": "Image Generation",
-        "required": false,
-        "slot_id": "image"
-      },
-      {
-        "capability_contract": "audio.synthesize",
-        "description": "Optional speech synthesis model for reading replies aloud.",
-        "label": "Read-Aloud Speech",
-        "required": false,
-        "slot_id": "speech"
-      },
-      {
-        "capability_contract": "realtime.interact",
-        "description": "Optional realtime voice model for live microphone conversations.",
-        "label": "Realtime Voice",
-        "required": false,
-        "slot_id": "realtime"
-      }
-    ],
-    "capability_contract_refs": [
-      "text.generate",
-      "image.generate",
-      "audio.synthesize",
-      "realtime.interact"
-    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -472,50 +413,61 @@
         }
       ]
     },
+    "app_access": [
+      "runtime.consume",
+      "integration.provide",
+      "integration.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "image.generate",
+      "audio.synthesize",
+      "realtime.interact"
+    ],
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
         "outputs": [
           {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
             "modality": "text",
-            "publication_control": "user-confirmed"
-          },
-          {
-            "export_visible_marking": "absent",
             "exposure": "publishable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "image",
             "publication_control": "user-confirmed"
           },
           {
+            "modality": "image",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
             "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          },
+          {
+            "modality": "audio",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "audio",
             "publication_control": "not-applicable"
           }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "optional",
         "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -523,31 +475,46 @@
       "locales": {
         "en": {
           "display_name": "NextChat",
-          "introduction_markdown": "# NextChat\n\nStart a conversation, attach an image or pick a prompt mask to give the assistant a role. Search past conversations, edit messages and export a transcript from the chat menu.\n\n## First conversation\n\nSign in to Nimi and connect to your computer. Use the **Nimi** button at the edge of the window to choose a chat model. Start a new chat, type your question and send it. Image generation, read-aloud and live voice each need a model configured for that task. For image attachments, select a model that accepts images. Live voice needs a compatible realtime model and microphone access. Turn the microphone off to stop capture or close the voice panel to end the session.\n\n## Your data\n\nNextChat keeps chat history, masks and settings in this browser or desktop profile. An unfinished message can also be saved in local storage. Development and installed desktop copies use separate profiles. Use Settings to export a backup before moving to another profile or clearing site data. A workspace backup includes conversations, prompts, masks and settings. Review its contents before sharing it.\n\nSending a message sends its context and selected attachments to the model configured in Nimi. A cloud model receives the content it processes. Plugins send their arguments to the service you enable. Local MCP tools run on the computer hosting NextChat. Only enable commands and plugins you trust. Set up local servers on the desktop MCP page, then enable MCP in Settings to make the tools available in chat. WebDAV and Upstash backups, and sharing conversations with ShareGPT, transfer the selected content to those services.\n\n## Help and license\n\nFor connection or model setup, open Nimi Home. Report NextChat issues at [the project repository](https://github.com/nimiplatform/NextChat/issues). NextChat is distributed under the MIT license, copyright NextChat, with contributions from Yidadaa and the upstream community.\n",
-          "summary": "Chat with AI, reuse prompt masks, generate images and revisit conversations."
+          "summary": "Chat with AI, reuse prompt masks, generate images and revisit conversations.",
+          "introduction_markdown": "# NextChat\n\nStart a conversation, attach an image or pick a prompt mask to give the assistant a role. Search past conversations, edit messages and export a transcript from the chat menu.\n\n## First conversation\n\nSign in to Nimi and connect to your computer. Use the **Nimi** button at the edge of the window to choose a chat model. Start a new chat, type your question and send it. Image generation, read-aloud and live voice each need a model configured for that task. For image attachments, select a model that accepts images. Live voice needs a compatible realtime model and microphone access. Turn the microphone off to stop capture or close the voice panel to end the session.\n\n## Your data\n\nNextChat keeps chat history, masks and settings in this browser or desktop profile. An unfinished message can also be saved in local storage. Development and installed desktop copies use separate profiles. Use Settings to export a backup before moving to another profile or clearing site data. A workspace backup includes conversations, prompts, masks and settings. Review its contents before sharing it.\n\nSending a message sends its context and selected attachments to the model configured in Nimi. A cloud model receives the content it processes. Plugins send their arguments to the service you enable. Local MCP tools run on the computer hosting NextChat. Only enable commands and plugins you trust. Set up local servers on the desktop MCP page, then enable MCP in Settings to make the tools available in chat. WebDAV and Upstash backups, and sharing conversations with ShareGPT, transfer the selected content to those services.\n\n## Help and license\n\nFor connection or model setup, open Nimi Home. Report NextChat issues at [the project repository](https://github.com/nimiplatform/NextChat/issues). NextChat is distributed under the MIT license, copyright NextChat, with contributions from Yidadaa and the upstream community.\n"
         },
         "zh": {
           "display_name": "NextChat",
-          "introduction_markdown": "# NextChat\n\n从一条消息开始对话，也可以附上图片，或选择「面具」，让助手按预设角色回答。在聊天菜单中可以搜索历史、编辑消息和导出对话。\n\n## 第一次使用\n\n登录 Nimi 并连接到你的主电脑。点击窗口边缘的 **Nimi** 按钮，选择聊天模型。新建对话，输入问题并发送。绘图、朗读和实时语音需要分别配置对应能力。看图提问需要支持图片输入的模型。实时语音需要兼容的模型和麦克风权限。关闭麦克风会停止采集，关闭语音面板会结束会话。\n\n## 数据保存在哪里\n\n对话、面具和设置保存在当前浏览器或桌面应用的存储空间，未发送的草稿也可能保存在本地。开发版与安装版各有独立数据。更换环境或清理站点数据前，请先在设置中导出备份。工作区备份包含对话、提示词、面具与设置，分享文件前请先检查内容。\n\n发送消息时，相关上下文和选中的附件会交给 Nimi 中配置的模型处理。使用云模型时，这些内容会发送给云服务。启用插件后，工具参数会发送给所选服务。本地 MCP 工具在运行 NextChat 的电脑上执行，请只启用信任的命令和插件。在桌面 MCP 页面设置本地服务器后，还须在设置中打开 MCP，才能在聊天中调用工具。使用 WebDAV、Upstash 备份或 ShareGPT 分享时，所选内容会传到对应服务。\n\n## 帮助与许可\n\n连接和模型问题可在 Nimi Home 中查看。应用问题可提交到 [NextChat 项目](https://github.com/nimiplatform/NextChat/issues)。本应用沿用 NextChat 的 MIT 许可证及原作者署名，由 Yidadaa 和上游社区共同开发。\n",
-          "summary": "在同一处保存对话、角色面具和绘画记录。让助手朗读回答，进行实时语音对话，或导出聊天记录，稍后继续。"
+          "summary": "在同一处保存对话、角色面具和绘画记录。让助手朗读回答，进行实时语音对话，或导出聊天记录，稍后继续。",
+          "introduction_markdown": "# NextChat\n\n从一条消息开始对话，也可以附上图片，或选择「面具」，让助手按预设角色回答。在聊天菜单中可以搜索历史、编辑消息和导出对话。\n\n## 第一次使用\n\n登录 Nimi 并连接到你的主电脑。点击窗口边缘的 **Nimi** 按钮，选择聊天模型。新建对话，输入问题并发送。绘图、朗读和实时语音需要分别配置对应能力。看图提问需要支持图片输入的模型。实时语音需要兼容的模型和麦克风权限。关闭麦克风会停止采集，关闭语音面板会结束会话。\n\n## 数据保存在哪里\n\n对话、面具和设置保存在当前浏览器或桌面应用的存储空间，未发送的草稿也可能保存在本地。开发版与安装版各有独立数据。更换环境或清理站点数据前，请先在设置中导出备份。工作区备份包含对话、提示词、面具与设置，分享文件前请先检查内容。\n\n发送消息时，相关上下文和选中的附件会交给 Nimi 中配置的模型处理。使用云模型时，这些内容会发送给云服务。启用插件后，工具参数会发送给所选服务。本地 MCP 工具在运行 NextChat 的电脑上执行，请只启用信任的命令和插件。在桌面 MCP 页面设置本地服务器后，还须在设置中打开 MCP，才能在聊天中调用工具。使用 WebDAV、Upstash 备份或 ShareGPT 分享时，所选内容会传到对应服务。\n\n## 帮助与许可\n\n连接和模型问题可在 Nimi Home 中查看。应用问题可提交到 [NextChat 项目](https://github.com/nimiplatform/NextChat/issues)。本应用沿用 NextChat 的 MIT 许可证及原作者署名，由 Yidadaa 和上游社区共同开发。\n"
         }
       }
     },
-    "pc_target_releases": {
-      "macos-aarch64": {
-        "version": "2.16.2",
-        "size": 134720489,
-        "os": "macos",
-        "arch": "arm64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Chat Model"
       },
-      "windows-x86_64": {
-        "version": "2.16.2",
-        "size": 172967132,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+      {
+        "slot_id": "image",
+        "capability_contract": "image.generate",
+        "required": false,
+        "label": "Image Generation"
+      },
+      {
+        "slot_id": "speech",
+        "capability_contract": "audio.synthesize",
+        "required": false,
+        "label": "Read-Aloud Speech"
+      },
+      {
+        "slot_id": "realtime",
+        "capability_contract": "realtime.interact",
+        "required": false,
+        "label": "Realtime Voice"
       }
-    }
+    ],
+    "carriers": [
+      "native",
+      "web"
+    ],
+    "access_mode": "auth-required"
   }
 }

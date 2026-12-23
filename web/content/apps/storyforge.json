@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "storyforge.novel",
   "slug": "storyforge",
   "publisher_id": "nimi-official",
@@ -28,11 +27,45 @@
   "bundled_target": null,
   "pc_targets": [],
   "pc_target_releases": {},
+  "displayed_version": null,
+  "web": {
+    "url": "https://storyforge.nimi.xyz/",
+    "version": "4.0.13",
+    "client_id": "storyforge.novel.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "private"
+      }
+    }
+  },
   "capabilities": [
     "text.embed",
     "text.generate"
   ],
-  "primary_genre": "creative-studio",
   "secondary_genres": [],
   "tag_ids": [
     "creativity",
@@ -40,107 +73,69 @@
     "editing",
     "local-first"
   ],
-  "accent_color": "#D77C54",
-  "surface_tone": "dark",
-  "has_storefront": true,
   "active_revision": 1,
-  "updated_at": "2026-12-23T07:18:12.682Z",
   "published_at": "2026-12-23T07:18:12.682Z",
+  "updated_at": "2026-12-23T07:18:12.682Z",
   "blocked": false,
-  "media": {
-    "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/storyforge.novel/13127ecc9472e3c40c08895f84f72558c5736e9a206422569a418fabf1538812.png"
-      },
-      "alt": {
-        "en": "StoryForge Novel",
-        "zh": "StoryForge 故事熔炉（小说工作台）"
-      }
-    },
-    "capsule_wide": {
-      "default": {
-        "width": 1600,
-        "height": 900,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.png",
-        "variants": {
-          "w480": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w480.webp",
-          "w960": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w960.webp"
-        }
-      },
-      "alt": {
-        "en": "StoryForge Novel lettering beside a copper pen nib above an open book.",
-        "zh": "StoryForge Novel 字标旁，铜色钢笔尖悬在翻开的书上方。"
-      }
-    },
-    "hero_banner": {
-      "default": {
-        "width": 1600,
-        "height": 900,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.png",
-        "variants": {
-          "w480": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w480.webp",
-          "w960": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w960.webp"
-        }
-      },
-      "alt": {
-        "en": "StoryForge Novel lettering beside a copper pen nib above an open book.",
-        "zh": "StoryForge Novel 字标旁，铜色钢笔尖悬在翻开的书上方。"
-      }
-    }
-  },
   "license": "MIT",
   "repository": "https://github.com/nimiplatform/storyforge",
   "safety_summary": {
     "version": "4.0.13",
     "declared": true
   },
-  "displayed_version": null,
-  "web": {
-    "url": "https://storyforge.nimi.xyz/",
-    "version": "4.0.13",
-    "client_id": "storyforge.novel.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+  "primary_genre": "creative-studio",
+  "accent_color": "#D77C54",
+  "surface_tone": "dark",
+  "media": {
+    "icon": {
+      "alt": {
+        "en": "StoryForge Novel",
+        "zh": "StoryForge 故事熔炉（小说工作台）"
       },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "private"
+      "default": {
+        "url": "https://media.nimi.ai/storyforge.novel/13127ecc9472e3c40c08895f84f72558c5736e9a206422569a418fabf1538812.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
+      }
+    },
+    "capsule_wide": {
+      "alt": {
+        "en": "StoryForge Novel lettering beside a copper pen nib above an open book.",
+        "zh": "StoryForge Novel 字标旁，铜色钢笔尖悬在翻开的书上方。"
       },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      "default": {
+        "url": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.png",
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "variants": {
+          "w480": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w480.webp",
+          "w960": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w960.webp"
+        }
+      }
+    },
+    "hero_banner": {
+      "alt": {
+        "en": "StoryForge Novel lettering beside a copper pen nib above an open book.",
+        "zh": "StoryForge Novel 字标旁，铜色钢笔尖悬在翻开的书上方。"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.png",
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "variants": {
+          "w480": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w480.webp",
+          "w960": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w960.webp"
+        }
+      }
     }
   },
+  "schema_version": 2,
   "detail_status": "storefront_only",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -151,11 +146,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "storyforge.novel",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "creative-studio",
     "secondary_genres": [],
@@ -165,12 +160,14 @@
       "editing",
       "local-first"
     ],
+    "accent_color": "#D77C54",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "StoryForge Novel",
+        "tagline": "Keep the cast connected to the manuscript.",
         "summary": "Write a novel chapter by chapter. Create character profiles, link them to names in the manuscript and export a project backup that keeps those references intact.",
         "introduction_markdown": "# StoryForge Novel\n\nWrite a novel chapter by chapter. Create character profiles, link them to names in the manuscript and export a project backup that keeps those references intact.\n\n## Try it on Hosted Web\n\n1. Open **Source-work** and choose **Create sample copy**. Work on this copy as a guest without signing in.\n2. In **Characters and relationships**, create a character, choose a role and enter a name. In **Prose**, type @ followed by the first letters of that name, then select the matching entry.\n3. Under **Versions and export**, choose **Export and backup** and **Export JSON**. Import the file to open a separate copy with its own character references.\n\n## Data and limits\n\nThis edition focuses on novels. Guest drafts live in this browser. Keep a private JSON backup before clearing site data. When connecting an account, review the choice to import or discard guest drafts.\n\nPC library actions and optional writing assistance require sign-in and a connected Nimi PC. A model is required for generation. Check which manuscript passages you share. If a save is marked uncommitted, keep the page open and confirm the save after reconnecting.\n\n## Help\n\n[Report an issue](https://github.com/yuanbw2025/storyforge/issues) · [Upstream project](https://github.com/yuanbw2025/storyforge)\n",
-        "tagline": "Keep the cast connected to the manuscript.",
         "highlights": [
           {
             "id": "prose",
@@ -182,9 +179,9 @@
       },
       "zh": {
         "display_name": "StoryForge 故事熔炉（小说工作台）",
+        "tagline": "让正文里的名字连回角色档案。",
         "summary": "按章节写小说，给角色建档，在正文里插入关联姓名。导出项目备份再重新导入后，仍可沿用人物引用。",
         "introduction_markdown": "# StoryForge 故事熔炉（小说工作台）\n\n按章节写小说，给角色建档，在正文里插入关联姓名。导出项目备份再重新导入后，仍可沿用人物引用。\n\n## 开始使用网页版\n\n1. 打开原作入口，选择 **Create sample copy**，在示例副本里试写，无需登录。\n2. 在 **Characters and relationships** 中新建角色，选择角色定位并填写姓名。切到 **Prose**，输入 @ 和姓名开头，再选中匹配的角色。\n3. 进入 **Versions and export** 下的 **Export and backup**，选择 **Export JSON**。导入该文件即可打开独立副本，正文中的引用会关联到副本内的角色。\n\n## 数据与使用限制\n\n此版本专注小说创作。访客草稿保存在当前浏览器中，清除站点数据前请妥善保存 JSON 备份。连接账户时，请留意导入或舍弃访客草稿的选项。\n\n使用电脑书库和可选的写作辅助需要登录并连接 Nimi 电脑。生成内容还需配置模型，请核对将要提供的手稿片段。如果保存状态显示尚未提交，请保留当前页面，重新连接后确认是否保存成功。\n\n## 获取帮助\n\n[反馈问题](https://github.com/yuanbw2025/storyforge/issues) · [上游项目](https://github.com/yuanbw2025/storyforge)\n",
-        "tagline": "让正文里的名字连回角色档案。",
         "highlights": [
           {
             "id": "prose",
@@ -197,65 +194,69 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/storyforge.novel/13127ecc9472e3c40c08895f84f72558c5736e9a206422569a418fabf1538812.png"
-        },
         "alt": {
           "en": "StoryForge Novel",
           "zh": "StoryForge 故事熔炉（小说工作台）"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/storyforge.novel/13127ecc9472e3c40c08895f84f72558c5736e9a206422569a418fabf1538812.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "StoryForge Novel lettering beside a copper pen nib above an open book.",
+          "zh": "StoryForge Novel 字标旁，铜色钢笔尖悬在翻开的书上方。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.png",
           "variants": {
             "w480": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w480.webp",
             "w960": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w960.webp"
           }
-        },
-        "alt": {
-          "en": "StoryForge Novel lettering beside a copper pen nib above an open book.",
-          "zh": "StoryForge Novel 字标旁，铜色钢笔尖悬在翻开的书上方。"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "StoryForge Novel lettering beside a copper pen nib above an open book.",
+          "zh": "StoryForge Novel 字标旁，铜色钢笔尖悬在翻开的书上方。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.png",
           "variants": {
             "w480": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w480.webp",
             "w960": "https://media.nimi.ai/storyforge.novel/50822d1728b96e83119138c6a8e454e0178142cadc8d5b3e864d4b638abe1637.w960.webp"
           }
-        },
-        "alt": {
-          "en": "StoryForge Novel lettering beside a copper pen nib above an open book.",
-          "zh": "StoryForge Novel 字标旁，铜色钢笔尖悬在翻开的书上方。"
         }
       },
       "showcase": [
         {
-          "id": "character",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "The character editor shows Bluebell with Main and Neutral good selected.",
+            "zh": "角色编辑页显示 Bluebell 的主要角色身份和中立善良阵营。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/storyforge.novel/a920beb2c5207f8c1fbfa4e3bf73a3739ac040486bb7524c08241864ca3bd79a.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/storyforge.novel/a920beb2c5207f8c1fbfa4e3bf73a3739ac040486bb7524c08241864ca3bd79a.png",
             "variants": {
               "w480": "https://media.nimi.ai/storyforge.novel/a920beb2c5207f8c1fbfa4e3bf73a3739ac040486bb7524c08241864ca3bd79a.w480.webp",
               "w960": "https://media.nimi.ai/storyforge.novel/a920beb2c5207f8c1fbfa4e3bf73a3739ac040486bb7524c08241864ca3bd79a.w960.webp"
             }
           },
+          "id": "character",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Introduce a character",
             "zh": "创建角色档案"
@@ -263,27 +264,27 @@
           "caption": {
             "en": "In a copy of the sample novel, Bluebell joins the main cast with a role and alignment.",
             "zh": "在示例小说副本中，新角色 Bluebell 被设为主要角色，并选定了阵营。"
-          },
-          "alt": {
-            "en": "The character editor shows Bluebell with Main and Neutral good selected.",
-            "zh": "角色编辑页显示 Bluebell 的主要角色身份和中立善良阵营。"
           }
         },
         {
-          "id": "prose",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Prose editor with a linked Bluebell mention in the last line of the sample chapter.",
+            "zh": "示例章节编辑器末行出现已关联的角色名 Bluebell。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/storyforge.novel/15a5dd80ee7f5eb7d7f2558f2ddc8de6c2fc99e10d47f84c4d0f9fb516e59466.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/storyforge.novel/15a5dd80ee7f5eb7d7f2558f2ddc8de6c2fc99e10d47f84c4d0f9fb516e59466.png",
             "variants": {
               "w480": "https://media.nimi.ai/storyforge.novel/15a5dd80ee7f5eb7d7f2558f2ddc8de6c2fc99e10d47f84c4d0f9fb516e59466.w480.webp",
               "w960": "https://media.nimi.ai/storyforge.novel/15a5dd80ee7f5eb7d7f2558f2ddc8de6c2fc99e10d47f84c4d0f9fb516e59466.w960.webp"
             }
           },
+          "id": "prose",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Link a name in the chapter",
             "zh": "在正文中引用角色"
@@ -291,17 +292,10 @@
           "caption": {
             "en": "Select Bluebell from the suggestions, then finish the sentence about finding a brass key.",
             "zh": "从候选项中选择 Bluebell，接着写下在潮池里找到黄铜钥匙的情节。"
-          },
-          "alt": {
-            "en": "Prose editor with a linked Bluebell mention in the last line of the sample chapter.",
-            "zh": "示例章节编辑器末行出现已关联的角色名 Bluebell。"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#D77C54",
-    "surface_tone": "dark"
+    }
   },
   "technical": null
 }

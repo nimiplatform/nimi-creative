@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.deer-flow",
   "slug": "deer-flow",
   "publisher_id": "nimi-official",
@@ -39,6 +38,67 @@
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "2.3.0",
+  "web": {
+    "url": "https://deer-flow.nimi.xyz/",
+    "version": "2.3.1",
+    "client_id": "io.github.nimiplatform.deer-flow.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          },
+          {
+            "modality": "image",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          },
+          {
+            "modality": "audio",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          },
+          {
+            "modality": "video",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      }
+    }
+  },
   "capabilities": [
     "audio.synthesize",
     "audio.transcribe",
@@ -47,7 +107,6 @@
     "text.generate",
     "video.generate"
   ],
-  "primary_genre": "ai-agents",
   "secondary_genres": [
     "research-learning"
   ],
@@ -57,56 +116,62 @@
     "text",
     "local-first"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T19:49:54.161Z",
+  "updated_at": "2026-12-14T19:49:54.161Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/deer-flow",
+  "safety_summary": {
+    "version": "2.3.0",
+    "declared": true
+  },
+  "primary_genre": "ai-agents",
   "accent_color": "#506451",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T19:49:54.161Z",
-  "published_at": "2026-12-14T19:49:54.161Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/154ebf2668a435c70e122dac592453ab8871f32a2b2af051a0b0781288a179c5.png"
-      },
       "alt": {
         "en": "DeerFlow",
         "zh": "DeerFlow"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/154ebf2668a435c70e122dac592453ab8871f32a2b2af051a0b0781288a179c5.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "DeerFlow wordmark and deer silhouette",
+        "zh": "DeerFlow 名称与鹿形标志"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/22d2d77d637e39a918769d3c7385ccfabd41f246b7b9a8bdf1228452270dca8f.webp",
         "width": 1280,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/22d2d77d637e39a918769d3c7385ccfabd41f246b7b9a8bdf1228452270dca8f.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/22d2d77d637e39a918769d3c7385ccfabd41f246b7b9a8bdf1228452270dca8f.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/22d2d77d637e39a918769d3c7385ccfabd41f246b7b9a8bdf1228452270dca8f.w960.webp"
         }
-      },
-      "alt": {
-        "en": "DeerFlow wordmark and deer silhouette",
-        "zh": "DeerFlow 名称与鹿形标志"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "Pale deer silhouette on a deep green field",
+        "zh": "深绿色背景右侧的浅色鹿形轮廓"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/2893f9b081042758223c8d84812aa801668f74d10582c937f1cf59b76de9a0b3.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/2893f9b081042758223c8d84812aa801668f74d10582c937f1cf59b76de9a0b3.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/2893f9b081042758223c8d84812aa801668f74d10582c937f1cf59b76de9a0b3.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/2893f9b081042758223c8d84812aa801668f74d10582c937f1cf59b76de9a0b3.w960.webp"
         }
-      },
-      "alt": {
-        "en": "Pale deer silhouette on a deep green field",
-        "zh": "深绿色背景右侧的浅色鹿形轮廓"
       },
       "focal_point": {
         "x": 0.78,
@@ -114,80 +179,10 @@
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/deer-flow",
-  "safety_summary": {
-    "version": "2.3.0",
-    "declared": true
-  },
-  "displayed_version": "2.3.0",
-  "web": {
-    "url": "https://deer-flow.nimi.xyz/",
-    "version": "2.3.1",
-    "client_id": "io.github.nimiplatform.deer-flow.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "automatic"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "automatic"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "automatic"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "video",
-            "publication_control": "automatic"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [
-        "unmoderated-shared-content"
-      ],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -198,11 +193,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.deer-flow",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "ai-agents",
     "secondary_genres": [
@@ -214,12 +209,14 @@
       "text",
       "local-first"
     ],
+    "accent_color": "#506451",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "DeerFlow",
+        "tagline": "A research workspace for conversations and files",
         "summary": "Ask questions, organize research in projects and open files prepared by your agent on the primary PC.",
         "introduction_markdown": "# DeerFlow\n\nUse DeerFlow to research a question, organize sources in projects, and produce files you can open alongside the conversation. Try uploading a short document and asking DeerFlow to read it. The workspace shows the tools it used and the files it produced.\n\n## Get started on your PC\n\n1. Open the DeerFlow workspace and sign in to DeerFlow. A new workspace first asks you to create its administrator.\n2. In DeerFlow, open **Settings → Account → Manage account link**. In the separate account window, choose **Link current Nimi account**.\n3. Choose **Configure models** in the chat box to open Nimi Center. Select a text model that supports tools. Configure image, video, music, speech or transcription separately when you need them.\n4. Start a conversation inside a project. Open a returned attachment to preview it. PowerPoint and podcast requests can produce downloadable files. For a named speaker, choose a voice offered by the configured speech model.\n\n## Continue in the browser\n\nKeep DeerFlow open on your primary PC and sign in to the web companion with the linked Nimi account. In Home, allow the project, conversation and message actions you want to use. Select a project or create one, then send a question. You can ask DeerFlow to write a report and read it back in the same conversation. Open the desktop workspace to preview or download the original file.\n\nUse the Nimi button at the side of the browser window to change models. A connection interruption keeps your unsent message on screen. Use the connection control to reconnect or sign out. Your saved projects and conversations remain on the primary PC.\n\n## Accounts, files and models\n\nDeerFlow keeps its accounts, projects, SQLite conversation history, uploads and outputs on the primary PC. Windows development and installed workspaces use separate directories under `%APPDATA%/DeerFlow/workspaces/`. The development workspace is `development` and the installed workspace is `installed`.\n\nLinking creates a revocable DeerFlow access token. The PC encrypts it with Windows credential protection before storing it in the Nimi account’s private App storage. **Unlink account** revokes the association. Your DeerFlow account and its files stay in the workspace.\n\nLocal model selections process requests on the PC. Cloud selections can send prompts, attachments or audio to the configured service and may incur charges. Review transcripts, calculations and generated files before using them. A first web connection requires the linked workspace and permission in Nimi Home.\n\nDeerFlow is distributed under the MIT License. Copyright Bytedance Ltd. and/or its affiliates and DeerFlow Authors. [Help and issue tracker](https://github.com/nimiplatform/deer-flow/issues)\n",
-        "tagline": "A research workspace for conversations and files",
         "highlights": [
           {
             "id": "follow-a-question",
@@ -237,9 +234,9 @@
       },
       "zh": {
         "display_name": "DeerFlow",
+        "tagline": "在同一处研究问题、追问和查看文件",
         "summary": "在主 PC 上按项目整理研究资料，通过会话追问，并直接打开智能体生成的文档。",
         "introduction_markdown": "# DeerFlow\n\n在项目里整理资料，围绕同一问题持续追问，并在对话旁检查生成的文件。可以先上传一份短文档，让 DeerFlow 读取内容。工作区会显示使用的工具和生成的附件。\n\n## 在主 PC 上开始使用\n\n1. 打开 DeerFlow 工作区，登录 DeerFlow。首次打开全新工作区时，先创建管理员。\n2. 在 DeerFlow 打开 **设置 → 账号 → 管理账号关联**，在单独打开的账号窗口中选择 **关联当前 Nimi 账号**。\n3. 在对话框点击 **配置模型**，在 Nimi Center 选择支持工具调用的文本模型。需要生成图片、视频、音乐、语音或做语音转写时，再配置对应模型。\n4. 在项目里新建对话。点击返回的文件即可预览，也可以生成演示文稿或播客。指定讲述声音时，请选用当前语音模型提供的声线。\n\n## 在浏览器中继续\n\n在主 PC 保持 DeerFlow 运行，在网页中用已关联的 Nimi 账号登录。在 Home 允许需要的项目、会话与消息操作后，选择或创建项目并提问。可以让 DeerFlow 写入报告，再在同一对话中读回。需要预览或下载原文件时，打开主 PC 上的 DeerFlow 工作区。\n\n点击网页侧边的 Nimi 按钮可以切换模型。连接暂时中断时，未发送的文字会留在当前页面；使用连接控件重新连接或退出。已保存的项目和对话保留在主 PC。\n\n## 账号、资料与模型\n\nDeerFlow 在主 PC 保存账号、项目、SQLite 会话记录、上传文件和生成的附件。Windows 开发版和安装版使用 `%APPDATA%/DeerFlow/workspaces/` 下的独立目录，分别为 `development` 和 `installed`。\n\n关联时，DeerFlow 签发可撤销的访问令牌。主 PC 使用 Windows 凭据保护加密，再写入当前 Nimi 账号的应用私有存储。选择 **解除关联** 会撤销授权，DeerFlow 账号及其工作区资料继续保留。\n\n本机模型在 PC 上处理请求。选择云端模型时，相关提示词、附件或音频可能发送给所选服务，并可能产生费用。使用前请核对转写、计算和生成文件。首次从网页连接时，主 PC 需已关联工作区并在 Nimi Home 中允许访问。\n\nDeerFlow 采用 MIT 许可，版权归 Bytedance Ltd. 及其关联方和 DeerFlow Authors 所有。[帮助与问题反馈](https://github.com/nimiplatform/deer-flow/issues)\n",
-        "tagline": "在同一处研究问题、追问和查看文件",
         "highlights": [
           {
             "id": "follow-a-question",
@@ -258,47 +255,47 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/154ebf2668a435c70e122dac592453ab8871f32a2b2af051a0b0781288a179c5.png"
-        },
         "alt": {
           "en": "DeerFlow",
           "zh": "DeerFlow"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/154ebf2668a435c70e122dac592453ab8871f32a2b2af051a0b0781288a179c5.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "DeerFlow wordmark and deer silhouette",
+          "zh": "DeerFlow 名称与鹿形标志"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/22d2d77d637e39a918769d3c7385ccfabd41f246b7b9a8bdf1228452270dca8f.webp",
           "width": 1280,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/22d2d77d637e39a918769d3c7385ccfabd41f246b7b9a8bdf1228452270dca8f.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/22d2d77d637e39a918769d3c7385ccfabd41f246b7b9a8bdf1228452270dca8f.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/22d2d77d637e39a918769d3c7385ccfabd41f246b7b9a8bdf1228452270dca8f.w960.webp"
           }
-        },
-        "alt": {
-          "en": "DeerFlow wordmark and deer silhouette",
-          "zh": "DeerFlow 名称与鹿形标志"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "Pale deer silhouette on a deep green field",
+          "zh": "深绿色背景右侧的浅色鹿形轮廓"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/2893f9b081042758223c8d84812aa801668f74d10582c937f1cf59b76de9a0b3.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/2893f9b081042758223c8d84812aa801668f74d10582c937f1cf59b76de9a0b3.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/2893f9b081042758223c8d84812aa801668f74d10582c937f1cf59b76de9a0b3.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/2893f9b081042758223c8d84812aa801668f74d10582c937f1cf59b76de9a0b3.w960.webp"
           }
-        },
-        "alt": {
-          "en": "Pale deer silhouette on a deep green field",
-          "zh": "深绿色背景右侧的浅色鹿形轮廓"
         },
         "focal_point": {
           "x": 0.78,
@@ -307,20 +304,24 @@
       },
       "showcase": [
         {
-          "id": "web-report",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "A DeerFlow project conversation showing 4,079 frontend tests, 297 Python tests, one host test, and a total of 4,377.",
+            "zh": "DeerFlow 项目对话显示前端 4079 项、Python 297 项、宿主 1 项，合计 4377 项。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/b1f4d328fb41207cd7e4ceaba9391dd41f189cb400018ea87ec353097f8be7b0.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/b1f4d328fb41207cd7e4ceaba9391dd41f189cb400018ea87ec353097f8be7b0.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/b1f4d328fb41207cd7e4ceaba9391dd41f189cb400018ea87ec353097f8be7b0.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/b1f4d328fb41207cd7e4ceaba9391dd41f189cb400018ea87ec353097f8be7b0.w960.webp"
             }
           },
+          "id": "web-report",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Read back a project report",
             "zh": "读回项目报告"
@@ -328,27 +329,27 @@
           "caption": {
             "en": "The browser conversation writes desktop-check.txt on the primary PC and reads back the four recorded test counts.",
             "zh": "网页对话在主 PC 生成 desktop-check.txt，再从文件读回四项测试统计。"
-          },
-          "alt": {
-            "en": "A DeerFlow project conversation showing 4,079 frontend tests, 297 Python tests, one host test, and a total of 4,377.",
-            "zh": "DeerFlow 项目对话显示前端 4079 项、Python 297 项、宿主 1 项，合计 4377 项。"
           }
         },
         {
-          "id": "conversation",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Chat with a completed file-writing step and downloadable text attachment",
+            "zh": "对话中已执行的写入步骤和可下载的文本附件"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/a09d14e2c90df0fe7a619f8168ea3a597d8eae754e259517bc73bc1e0b99da08.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/a09d14e2c90df0fe7a619f8168ea3a597d8eae754e259517bc73bc1e0b99da08.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/a09d14e2c90df0fe7a619f8168ea3a597d8eae754e259517bc73bc1e0b99da08.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/a09d14e2c90df0fe7a619f8168ea3a597d8eae754e259517bc73bc1e0b99da08.w960.webp"
             }
           },
+          "id": "conversation",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "title": {
             "en": "Create a research note",
             "zh": "创建研究笔记"
@@ -356,27 +357,27 @@
           "caption": {
             "en": "A real DeerFlow run writes a note from a conversation about tree leaves.",
             "zh": "真实运行的 DeerFlow 根据树叶对话写入观察笔记。"
-          },
-          "alt": {
-            "en": "Chat with a completed file-writing step and downloadable text attachment",
-            "zh": "对话中已执行的写入步骤和可下载的文本附件"
           }
         },
         {
-          "id": "artifact",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "DeerFlow file preview showing pine and birch observations",
+            "zh": "DeerFlow 文件预览中的青松和白桦记录"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/993f4dbd09344efc92a1dd094eecb2598e099e706c38a3e44832a5897cf3e3a3.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/993f4dbd09344efc92a1dd094eecb2598e099e706c38a3e44832a5897cf3e3a3.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/993f4dbd09344efc92a1dd094eecb2598e099e706c38a3e44832a5897cf3e3a3.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.deer-flow/993f4dbd09344efc92a1dd094eecb2598e099e706c38a3e44832a5897cf3e3a3.w960.webp"
             }
           },
+          "id": "artifact",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "title": {
             "en": "Read the result",
             "zh": "查看文件内容"
@@ -384,96 +385,20 @@
           "caption": {
             "en": "The workspace previews both lines of the Chinese note beside the conversation.",
             "zh": "工作区在对话旁预览两行中文观察记录。"
-          },
-          "alt": {
-            "en": "DeerFlow file preview showing pine and birch observations",
-            "zh": "DeerFlow 文件预览中的青松和白桦记录"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#506451",
-    "surface_tone": "dark"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "io.github.nimiplatform.deer-flow",
     "version": "2.3.0",
-    "display_name": "DeerFlow",
-    "summary": "Ask questions, organize research in projects and open files prepared by your agent on the primary PC.",
     "readme_markdown": "# DeerFlow\n\nUse DeerFlow to research a question, organize sources in projects, and produce files you can open alongside the conversation. Try uploading a short document and asking DeerFlow to read it. The workspace shows the tools it used and the files it produced.\n\n## Get started on your PC\n\n1. Open the DeerFlow workspace and sign in to DeerFlow. A new workspace first asks you to create its administrator.\n2. In DeerFlow, open **Settings → Account → Manage account link**. In the separate account window, choose **Link current Nimi account**.\n3. Choose **Configure models** in the chat box to open Nimi Center. Select a text model that supports tools. Configure image, video, music, speech or transcription separately when you need them.\n4. Start a conversation inside a project. Open a returned attachment to preview it. PowerPoint and podcast requests can produce downloadable files. For a named speaker, choose a voice offered by the configured speech model.\n\n## Continue in the browser\n\nKeep DeerFlow open on your primary PC and sign in to the web companion with the linked Nimi account. In Home, allow the project, conversation and message actions you want to use. Select a project or create one, then send a question. You can ask DeerFlow to write a report and read it back in the same conversation. Open the desktop workspace to preview or download the original file.\n\nUse the Nimi button at the side of the browser window to change models. A connection interruption keeps your unsent message on screen. Use the connection control to reconnect or sign out. Your saved projects and conversations remain on the primary PC.\n\n## Accounts, files and models\n\nDeerFlow keeps its accounts, projects, SQLite conversation history, uploads and outputs on the primary PC. Windows development and installed workspaces use separate directories under `%APPDATA%/DeerFlow/workspaces/`. The development workspace is `development` and the installed workspace is `installed`.\n\nLinking creates a revocable DeerFlow access token. The PC encrypts it with Windows credential protection before storing it in the Nimi account’s private App storage. **Unlink account** revokes the association. Your DeerFlow account and its files stay in the workspace.\n\nLocal model selections process requests on the PC. Cloud selections can send prompts, attachments or audio to the configured service and may incur charges. Review transcripts, calculations and generated files before using them. A first web connection requires the linked workspace and permission in Nimi Home.\n\nDeerFlow is distributed under the MIT License. Copyright Bytedance Ltd. and/or its affiliates and DeerFlow Authors. [Help and issue tracker](https://github.com/nimiplatform/deer-flow/issues)\n",
     "release_notes_markdown": "# DeerFlow 2.3.0 for Nimi\n\n- Open the DeerFlow workspace on Windows and link your DeerFlow account to the current Nimi account.\n- Choose separate models for research, images, video, music, speech and transcription. Choose a text model with tool support for research.\n- Review files alongside their conversations. To access a project from the Web companion, grant access in Nimi Home on the linked PC.\n\nProjects, conversations and uploads belong to your DeerFlow user. Check the requested tools and the files you provide before starting a task.\n",
+    "author": "Bytedance Ltd. and/or its affiliates and DeerFlow Authors",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2025 Bytedance Ltd. and/or its affiliates\nCopyright (c) 2025-2026 DeerFlow Authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "author": "Bytedance Ltd. and/or its affiliates and DeerFlow Authors",
-    "homepage_url": "https://github.com/nimiplatform/deer-flow",
-    "support_url": "https://github.com/nimiplatform/deer-flow/issues",
-    "carriers": [
-      "native",
-      "web"
-    ],
-    "surface_tone": "auto",
-    "access_mode": "auth-required",
-    "app_access": [
-      "runtime.consume",
-      "integration.provide",
-      "integration.consume"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "text.generate",
-        "description": "Primary text generation model with tool support for research conversations.",
-        "label": "Chat & Agent",
-        "required": true,
-        "slot_id": "main"
-      },
-      {
-        "capability_contract": "image.generate",
-        "description": "Optional model for generating images in agent workflows.",
-        "label": "Image Generation",
-        "required": false,
-        "slot_id": "image"
-      },
-      {
-        "capability_contract": "video.generate",
-        "description": "Optional model for generating video clips in agent workflows.",
-        "label": "Video Generation",
-        "required": false,
-        "slot_id": "video"
-      },
-      {
-        "capability_contract": "music.generate",
-        "description": "Optional model for generating music tracks.",
-        "label": "Music Generation",
-        "required": false,
-        "slot_id": "music"
-      },
-      {
-        "capability_contract": "audio.synthesize",
-        "description": "Optional speech model and narrator voice for audio and podcast output.",
-        "label": "Speech Synthesis",
-        "required": false,
-        "slot_id": "speech"
-      },
-      {
-        "capability_contract": "audio.transcribe",
-        "description": "Optional model for transcribing voice input.",
-        "label": "Speech Transcription",
-        "required": false,
-        "slot_id": "transcribe"
-      }
-    ],
-    "capability_contract_refs": [
-      "text.generate",
-      "image.generate",
-      "video.generate",
-      "music.generate",
-      "audio.synthesize",
-      "audio.transcribe"
-    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -484,60 +409,73 @@
         }
       ]
     },
+    "app_access": [
+      "runtime.consume",
+      "integration.provide",
+      "integration.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "image.generate",
+      "video.generate",
+      "music.generate",
+      "audio.synthesize",
+      "audio.transcribe"
+    ],
     "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "automatic"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "automatic"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "automatic"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "video",
-            "publication_control": "automatic"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
+      "intended_audience": "general",
       "content_descriptors": [
         "unmoderated-shared-content"
       ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          },
+          {
+            "modality": "image",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          },
+          {
+            "modality": "audio",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          },
+          {
+            "modality": "video",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          }
+        ]
+      },
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "optional",
         "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -545,24 +483,58 @@
       "locales": {
         "en": {
           "display_name": "DeerFlow",
-          "introduction_markdown": "# DeerFlow\n\nUse DeerFlow to research a question, organize sources in projects, and produce files you can open alongside the conversation. Try uploading a short document and asking DeerFlow to read it. The workspace shows the tools it used and the files it produced.\n\n## Get started on your PC\n\n1. Open the DeerFlow workspace and sign in to DeerFlow. A new workspace first asks you to create its administrator.\n2. In DeerFlow, open **Settings → Account → Manage account link**. In the separate account window, choose **Link current Nimi account**.\n3. Choose **Configure models** in the chat box to open Nimi Center. Select a text model that supports tools. Configure image, video, music, speech or transcription separately when you need them.\n4. Start a conversation inside a project. Open a returned attachment to preview it. PowerPoint and podcast requests can produce downloadable files. For a named speaker, choose a voice offered by the configured speech model.\n\n## Continue in the browser\n\nKeep DeerFlow open on your primary PC and sign in to the web companion with the linked Nimi account. In Home, allow the project, conversation and message actions you want to use. Select a project or create one, then send a question. You can ask DeerFlow to write a report and read it back in the same conversation. Open the desktop workspace to preview or download the original file.\n\nUse the Nimi button at the side of the browser window to change models. A connection interruption keeps your unsent message on screen. Use the connection control to reconnect or sign out. Your saved projects and conversations remain on the primary PC.\n\n## Accounts, files and models\n\nDeerFlow keeps its accounts, projects, SQLite conversation history, uploads and outputs on the primary PC. Windows development and installed workspaces use separate directories under `%APPDATA%/DeerFlow/workspaces/`. The development workspace is `development` and the installed workspace is `installed`.\n\nLinking creates a revocable DeerFlow access token. The PC encrypts it with Windows credential protection before storing it in the Nimi account’s private App storage. **Unlink account** revokes the association. Your DeerFlow account and its files stay in the workspace.\n\nLocal model selections process requests on the PC. Cloud selections can send prompts, attachments or audio to the configured service and may incur charges. Review transcripts, calculations and generated files before using them. A first web connection requires the linked workspace and permission in Nimi Home.\n\nDeerFlow is distributed under the MIT License. Copyright Bytedance Ltd. and/or its affiliates and DeerFlow Authors. [Help and issue tracker](https://github.com/nimiplatform/deer-flow/issues)\n",
-          "summary": "Ask questions, organize research in projects and open files prepared by your agent on the primary PC."
+          "summary": "Ask questions, organize research in projects and open files prepared by your agent on the primary PC.",
+          "introduction_markdown": "# DeerFlow\n\nUse DeerFlow to research a question, organize sources in projects, and produce files you can open alongside the conversation. Try uploading a short document and asking DeerFlow to read it. The workspace shows the tools it used and the files it produced.\n\n## Get started on your PC\n\n1. Open the DeerFlow workspace and sign in to DeerFlow. A new workspace first asks you to create its administrator.\n2. In DeerFlow, open **Settings → Account → Manage account link**. In the separate account window, choose **Link current Nimi account**.\n3. Choose **Configure models** in the chat box to open Nimi Center. Select a text model that supports tools. Configure image, video, music, speech or transcription separately when you need them.\n4. Start a conversation inside a project. Open a returned attachment to preview it. PowerPoint and podcast requests can produce downloadable files. For a named speaker, choose a voice offered by the configured speech model.\n\n## Continue in the browser\n\nKeep DeerFlow open on your primary PC and sign in to the web companion with the linked Nimi account. In Home, allow the project, conversation and message actions you want to use. Select a project or create one, then send a question. You can ask DeerFlow to write a report and read it back in the same conversation. Open the desktop workspace to preview or download the original file.\n\nUse the Nimi button at the side of the browser window to change models. A connection interruption keeps your unsent message on screen. Use the connection control to reconnect or sign out. Your saved projects and conversations remain on the primary PC.\n\n## Accounts, files and models\n\nDeerFlow keeps its accounts, projects, SQLite conversation history, uploads and outputs on the primary PC. Windows development and installed workspaces use separate directories under `%APPDATA%/DeerFlow/workspaces/`. The development workspace is `development` and the installed workspace is `installed`.\n\nLinking creates a revocable DeerFlow access token. The PC encrypts it with Windows credential protection before storing it in the Nimi account’s private App storage. **Unlink account** revokes the association. Your DeerFlow account and its files stay in the workspace.\n\nLocal model selections process requests on the PC. Cloud selections can send prompts, attachments or audio to the configured service and may incur charges. Review transcripts, calculations and generated files before using them. A first web connection requires the linked workspace and permission in Nimi Home.\n\nDeerFlow is distributed under the MIT License. Copyright Bytedance Ltd. and/or its affiliates and DeerFlow Authors. [Help and issue tracker](https://github.com/nimiplatform/deer-flow/issues)\n"
         },
         "zh": {
           "display_name": "DeerFlow",
-          "introduction_markdown": "# DeerFlow\n\n在项目里整理资料，围绕同一问题持续追问，并在对话旁检查生成的文件。可以先上传一份短文档，让 DeerFlow 读取内容。工作区会显示使用的工具和生成的附件。\n\n## 在主 PC 上开始使用\n\n1. 打开 DeerFlow 工作区，登录 DeerFlow。首次打开全新工作区时，先创建管理员。\n2. 在 DeerFlow 打开 **设置 → 账号 → 管理账号关联**，在单独打开的账号窗口中选择 **关联当前 Nimi 账号**。\n3. 在对话框点击 **配置模型**，在 Nimi Center 选择支持工具调用的文本模型。需要生成图片、视频、音乐、语音或做语音转写时，再配置对应模型。\n4. 在项目里新建对话。点击返回的文件即可预览，也可以生成演示文稿或播客。指定讲述声音时，请选用当前语音模型提供的声线。\n\n## 在浏览器中继续\n\n在主 PC 保持 DeerFlow 运行，在网页中用已关联的 Nimi 账号登录。在 Home 允许需要的项目、会话与消息操作后，选择或创建项目并提问。可以让 DeerFlow 写入报告，再在同一对话中读回。需要预览或下载原文件时，打开主 PC 上的 DeerFlow 工作区。\n\n点击网页侧边的 Nimi 按钮可以切换模型。连接暂时中断时，未发送的文字会留在当前页面；使用连接控件重新连接或退出。已保存的项目和对话保留在主 PC。\n\n## 账号、资料与模型\n\nDeerFlow 在主 PC 保存账号、项目、SQLite 会话记录、上传文件和生成的附件。Windows 开发版和安装版使用 `%APPDATA%/DeerFlow/workspaces/` 下的独立目录，分别为 `development` 和 `installed`。\n\n关联时，DeerFlow 签发可撤销的访问令牌。主 PC 使用 Windows 凭据保护加密，再写入当前 Nimi 账号的应用私有存储。选择 **解除关联** 会撤销授权，DeerFlow 账号及其工作区资料继续保留。\n\n本机模型在 PC 上处理请求。选择云端模型时，相关提示词、附件或音频可能发送给所选服务，并可能产生费用。使用前请核对转写、计算和生成文件。首次从网页连接时，主 PC 需已关联工作区并在 Nimi Home 中允许访问。\n\nDeerFlow 采用 MIT 许可，版权归 Bytedance Ltd. 及其关联方和 DeerFlow Authors 所有。[帮助与问题反馈](https://github.com/nimiplatform/deer-flow/issues)\n",
-          "summary": "在主 PC 上按项目整理研究资料，通过会话追问，并直接打开智能体生成的文档。"
+          "summary": "在主 PC 上按项目整理研究资料，通过会话追问，并直接打开智能体生成的文档。",
+          "introduction_markdown": "# DeerFlow\n\n在项目里整理资料，围绕同一问题持续追问，并在对话旁检查生成的文件。可以先上传一份短文档，让 DeerFlow 读取内容。工作区会显示使用的工具和生成的附件。\n\n## 在主 PC 上开始使用\n\n1. 打开 DeerFlow 工作区，登录 DeerFlow。首次打开全新工作区时，先创建管理员。\n2. 在 DeerFlow 打开 **设置 → 账号 → 管理账号关联**，在单独打开的账号窗口中选择 **关联当前 Nimi 账号**。\n3. 在对话框点击 **配置模型**，在 Nimi Center 选择支持工具调用的文本模型。需要生成图片、视频、音乐、语音或做语音转写时，再配置对应模型。\n4. 在项目里新建对话。点击返回的文件即可预览，也可以生成演示文稿或播客。指定讲述声音时，请选用当前语音模型提供的声线。\n\n## 在浏览器中继续\n\n在主 PC 保持 DeerFlow 运行，在网页中用已关联的 Nimi 账号登录。在 Home 允许需要的项目、会话与消息操作后，选择或创建项目并提问。可以让 DeerFlow 写入报告，再在同一对话中读回。需要预览或下载原文件时，打开主 PC 上的 DeerFlow 工作区。\n\n点击网页侧边的 Nimi 按钮可以切换模型。连接暂时中断时，未发送的文字会留在当前页面；使用连接控件重新连接或退出。已保存的项目和对话保留在主 PC。\n\n## 账号、资料与模型\n\nDeerFlow 在主 PC 保存账号、项目、SQLite 会话记录、上传文件和生成的附件。Windows 开发版和安装版使用 `%APPDATA%/DeerFlow/workspaces/` 下的独立目录，分别为 `development` 和 `installed`。\n\n关联时，DeerFlow 签发可撤销的访问令牌。主 PC 使用 Windows 凭据保护加密，再写入当前 Nimi 账号的应用私有存储。选择 **解除关联** 会撤销授权，DeerFlow 账号及其工作区资料继续保留。\n\n本机模型在 PC 上处理请求。选择云端模型时，相关提示词、附件或音频可能发送给所选服务，并可能产生费用。使用前请核对转写、计算和生成文件。首次从网页连接时，主 PC 需已关联工作区并在 Nimi Home 中允许访问。\n\nDeerFlow 采用 MIT 许可，版权归 Bytedance Ltd. 及其关联方和 DeerFlow Authors 所有。[帮助与问题反馈](https://github.com/nimiplatform/deer-flow/issues)\n"
         }
       }
     },
-    "pc_target_releases": {
-      "windows-x86_64": {
-        "version": "2.3.0",
-        "size": 557608825,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Chat & Agent"
+      },
+      {
+        "slot_id": "image",
+        "capability_contract": "image.generate",
+        "required": false,
+        "label": "Image Generation"
+      },
+      {
+        "slot_id": "video",
+        "capability_contract": "video.generate",
+        "required": false,
+        "label": "Video Generation"
+      },
+      {
+        "slot_id": "music",
+        "capability_contract": "music.generate",
+        "required": false,
+        "label": "Music Generation"
+      },
+      {
+        "slot_id": "speech",
+        "capability_contract": "audio.synthesize",
+        "required": false,
+        "label": "Speech Synthesis"
+      },
+      {
+        "slot_id": "transcribe",
+        "capability_contract": "audio.transcribe",
+        "required": false,
+        "label": "Speech Transcription"
       }
-    }
+    ],
+    "carriers": [
+      "native",
+      "web"
+    ],
+    "access_mode": "auth-required"
   }
 }

@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "nimiplatform.voicestudio",
   "slug": "voicestudio",
   "publisher_id": "nimi-official",
@@ -31,13 +30,15 @@
   ],
   "pc_target_releases": {
     "windows-x86_64": {
-      "version": "0.5.11",
-      "size": 406545189,
+      "version": "0.5.12",
+      "size": 402013565,
       "os": "windows",
       "arch": "x86_64",
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "0.5.12",
+  "web": null,
   "capabilities": [
     "audio.separate",
     "audio.synthesize",
@@ -45,7 +46,6 @@
     "text.generate",
     "voice.create"
   ],
-  "primary_genre": "audio-music",
   "secondary_genres": [
     "video-media"
   ],
@@ -54,48 +54,58 @@
     "audio",
     "text"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T19:08:57.740Z",
+  "updated_at": "2026-12-14T19:08:57.740Z",
+  "blocked": false,
+  "license": "AGPL-3.0-only",
+  "repository": "https://github.com/nimiplatform/VoiceStudio",
+  "safety_summary": {
+    "version": "0.5.12",
+    "declared": true
+  },
+  "primary_genre": "audio-music",
   "accent_color": "#FA92B5",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T19:08:57.740Z",
-  "published_at": "2026-12-14T19:08:57.740Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/nimiplatform.voicestudio/410e52c6181af589fc702e6e091cb4ddaba1866ba667b82e2241e9e95b05ed1d.png"
-      },
       "alt": {
         "en": "VoiceStudio",
         "zh": "VoiceStudio"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/nimiplatform.voicestudio/410e52c6181af589fc702e6e091cb4ddaba1866ba667b82e2241e9e95b05ed1d.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "VoiceStudio waveform icon beside a pink audio signal.",
+        "zh": "VoiceStudio 声波图标与粉色音频波形。"
+      },
       "default": {
+        "url": "https://media.nimi.ai/nimiplatform.voicestudio/c16c706353084e82225a95236383dcbbea886a09653262ac494f07886290e0f0.png",
         "width": 1280,
         "height": 720,
         "media_type": "image/png",
-        "url": "https://media.nimi.ai/nimiplatform.voicestudio/c16c706353084e82225a95236383dcbbea886a09653262ac494f07886290e0f0.png",
         "variants": {
           "w480": "https://media.nimi.ai/nimiplatform.voicestudio/c16c706353084e82225a95236383dcbbea886a09653262ac494f07886290e0f0.w480.webp",
           "w960": "https://media.nimi.ai/nimiplatform.voicestudio/c16c706353084e82225a95236383dcbbea886a09653262ac494f07886290e0f0.w960.webp"
         }
-      },
-      "alt": {
-        "en": "VoiceStudio waveform icon beside a pink audio signal.",
-        "zh": "VoiceStudio 声波图标与粉色音频波形。"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "A pink sound wave and its reflection on a dark background.",
+        "zh": "深色背景右侧的粉色声波及其倒影。"
+      },
       "default": {
+        "url": "https://media.nimi.ai/nimiplatform.voicestudio/e4d5dbed4f5e1bb88bcbff356328323de793c9bd98504b87faa695cc9c510388.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/nimiplatform.voicestudio/e4d5dbed4f5e1bb88bcbff356328323de793c9bd98504b87faa695cc9c510388.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimiplatform.voicestudio/e4d5dbed4f5e1bb88bcbff356328323de793c9bd98504b87faa695cc9c510388.w480.webp",
           "w960": "https://media.nimi.ai/nimiplatform.voicestudio/e4d5dbed4f5e1bb88bcbff356328323de793c9bd98504b87faa695cc9c510388.w960.webp"
@@ -104,28 +114,13 @@
       "focal_point": {
         "x": 0.78,
         "y": 0.49
-      },
-      "alt": {
-        "en": "A pink sound wave and its reflection on a dark background.",
-        "zh": "深色背景右侧的粉色声波及其倒影。"
       }
     }
   },
-  "license": "AGPL-3.0-only",
-  "repository": "https://github.com/nimiplatform/VoiceStudio",
-  "safety_summary": {
-    "version": "0.5.11",
-    "declared": true
-  },
-  "displayed_version": "0.5.11",
-  "web": null,
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -136,11 +131,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "nimiplatform.voicestudio",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "audio-music",
     "secondary_genres": [
@@ -151,12 +146,14 @@
       "audio",
       "text"
     ],
+    "accent_color": "#FA92B5",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "VoiceStudio",
+        "tagline": "Turn recordings into transcripts and scripts into speech.",
         "summary": "Work with voices, transcribe recordings, narrate chapters and dub video in a PC audio workspace. A connected browser can work with that same PC.",
         "introduction_markdown": "# VoiceStudio\n\nCreate reusable voice profiles, synthesize natural speech, produce multi-speaker stories and audiobooks, transcribe recordings, and dub video in your desktop workspace.\n\n## What you can do\n\n- **Voice cloning & speech synthesis**: Clone a voice from reference audio, save reusable profiles with speaking directions, and generate speech takes with waveform playback and local export.\n- **Stories & audiobooks**: Arrange multi-speaker dialogue and book chapters with emotion cues, voice assignments, and section-by-section rendering.\n- **Speech transcription & dictation**: Transcribe audio files or live microphone input with searchable history, waveform playback, and plain-text or SRT subtitle export.\n- **Video & audio dubbing**: Separate vocals, transcribe source dialogue, translate segments, review timing on the timeline, and generate dubbed audio tracks.\n\n## Getting started\n\n1. Open VoiceStudio on your Windows PC. Use the **Nimi** button at the edge of the window to choose a transcription model for recordings or a speech model for narration.\n2. Open **Transcribe**, choose **Upload audio** and select a recording. Review and edit the transcript, then export plain text. SRT export requires timestamps from the recognition model.\n3. To work in a connected browser, keep the desktop VoiceStudio workspace open. Sign in with the same Nimi account in your browser. If Home asks for permission, allow access to that workspace. Open Nimi to check which PC is connected.\n\nVoice cloning and narration with custom voices require compatible **Voice Create** and **Audio Synthesize** models. Available languages, timings and voice controls depend on your selections. Use reference recordings with permission and identify synthetic audio when sharing it.\n\n## Storage and access\n\nVoices, projects and generated audio belong to your PC workspace under `%APPDATA%/OmniVoice`. Browser transcript history belongs to this browser profile and PC workspace. Export important transcripts before clearing browser data. Reconnecting to the same workspace can restore in-progress editing. Signing out ends the session and clears its in-memory drafts.\n\nA cloud model receives the input needed for its task. Choose a local model to keep inference on your PC. Optional diagnostics and usage reporting are off until enabled. Browser access requires a compatible running VoiceStudio desktop version; the older publicly distributed Windows 0.5.9 package does not provide the browser workspace.\n\n## License & support\n\nVoiceStudio for Nimi is adapted from the open-source [VoiceStudio](https://github.com/debpalash/VoiceStudio) project and distributed under **AGPL-3.0-only**. For help or bug reports, open an issue at [github.com/nimiplatform/VoiceStudio/issues](https://github.com/nimiplatform/VoiceStudio/issues) with the task, input format, and error message; do not include private recordings or credentials.\n",
-        "tagline": "Turn recordings into transcripts and scripts into speech.",
         "highlights": [
           {
             "id": "transcription",
@@ -180,9 +177,9 @@
       },
       "zh": {
         "display_name": "VoiceStudio",
+        "tagline": "把录音转成文字，让脚本成为可以试听的旁白。",
         "summary": "在电脑上创建声线、转写录音、编排有声书或为视频配音。浏览器连接这台电脑后，也能使用同一个声音工作区。",
         "introduction_markdown": "# VoiceStudio\n\n用一段参考录音创建可重复使用的声音，为故事或有声书分配角色，校对转录文字，或给视频配音。\n\n## 核心功能\n\n- **声音克隆与语音合成**：基于参考音频克隆声线，保存可复用的声线档案与表达提示，试听波形并导出本地音频。\n- **故事与有声书制作**：编排多角色对白与长篇章节，支持角色声线分配、情绪标签提示与分段渲染。\n- **语音转写与听写**：支持导入音频文件或麦克风听写，提供历史记录检索、波形对照回放，以及纯文本（TXT）与 SRT 字幕导出。\n- **视频与音频配音**：串联人声分离、原声转写、分句翻译、时间轴校对与配音合成，保留完整配音工程以便反复调整。\n\n## 快速开始\n\n1. 在 Windows 电脑上打开 VoiceStudio。点击窗口边缘的 **Nimi** 按钮，选择用于转录的语音识别模型或用于旁白的语音合成模型。\n2. 打开 **转录**，点击 **上传音频** 选择录音。识别完成后可以校对文字并导出纯文本。所选识别模型提供时间戳时，也能导出 SRT 字幕。\n3. 使用浏览器时，请保持桌面 VoiceStudio 工作区打开。用同一 Nimi 账号登录网页。如果 Home 提示授权，请确认访问对应的工作区。点击 Nimi 按钮可以查看当前连接的电脑。\n\n克隆声线或使用自定义声音朗读，需要选择相互兼容的 **声音创建** 和 **语音合成** 模型。语种、字幕时间和声线控制取决于所选模型。请取得参考录音的使用许可，并在分享合成语音时标明来源。\n\n## 存储与连接\n\n声线、项目和生成音频保存在电脑的 `%APPDATA%/OmniVoice` 工作区。网页转写历史保存在当前浏览器中，并与对应电脑工作区关联。清理浏览器数据前，请先导出重要转写。重新连接同一个工作区可以恢复正在编辑的内容；退出应用会结束会话并清除内存中的草稿。\n\n选择云端模型后，任务所需的输入会发送到该服务；选择本机模型则在电脑上推理。诊断报告与使用统计默认关闭。网页访问要求电脑运行支持此功能的桌面版本，先前公开分发的 Windows 0.5.9 安装包未提供浏览器工作区。\n\n## 开源许可与获取帮助\n\nVoiceStudio for Nimi 基于开源项目 [VoiceStudio](https://github.com/debpalash/VoiceStudio) 适配，遵循 **AGPL-3.0-only** 许可证。如需帮助或反馈问题，请前往 [github.com/nimiplatform/VoiceStudio/issues](https://github.com/nimiplatform/VoiceStudio/issues) 提交任务类型、输入格式与报错信息，切勿附带私密录音或凭据。\n",
-        "tagline": "把录音转成文字，让脚本成为可以试听的旁白。",
         "highlights": [
           {
             "id": "transcription",
@@ -207,39 +204,43 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/nimiplatform.voicestudio/410e52c6181af589fc702e6e091cb4ddaba1866ba667b82e2241e9e95b05ed1d.png"
-        },
         "alt": {
           "en": "VoiceStudio",
           "zh": "VoiceStudio"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/nimiplatform.voicestudio/410e52c6181af589fc702e6e091cb4ddaba1866ba667b82e2241e9e95b05ed1d.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "VoiceStudio waveform icon beside a pink audio signal.",
+          "zh": "VoiceStudio 声波图标与粉色音频波形。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/nimiplatform.voicestudio/c16c706353084e82225a95236383dcbbea886a09653262ac494f07886290e0f0.png",
           "width": 1280,
           "height": 720,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/nimiplatform.voicestudio/c16c706353084e82225a95236383dcbbea886a09653262ac494f07886290e0f0.png",
           "variants": {
             "w480": "https://media.nimi.ai/nimiplatform.voicestudio/c16c706353084e82225a95236383dcbbea886a09653262ac494f07886290e0f0.w480.webp",
             "w960": "https://media.nimi.ai/nimiplatform.voicestudio/c16c706353084e82225a95236383dcbbea886a09653262ac494f07886290e0f0.w960.webp"
           }
-        },
-        "alt": {
-          "en": "VoiceStudio waveform icon beside a pink audio signal.",
-          "zh": "VoiceStudio 声波图标与粉色音频波形。"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "A pink sound wave and its reflection on a dark background.",
+          "zh": "深色背景右侧的粉色声波及其倒影。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/nimiplatform.voicestudio/e4d5dbed4f5e1bb88bcbff356328323de793c9bd98504b87faa695cc9c510388.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/nimiplatform.voicestudio/e4d5dbed4f5e1bb88bcbff356328323de793c9bd98504b87faa695cc9c510388.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimiplatform.voicestudio/e4d5dbed4f5e1bb88bcbff356328323de793c9bd98504b87faa695cc9c510388.w480.webp",
             "w960": "https://media.nimi.ai/nimiplatform.voicestudio/e4d5dbed4f5e1bb88bcbff356328323de793c9bd98504b87faa695cc9c510388.w960.webp"
@@ -248,28 +249,28 @@
         "focal_point": {
           "x": 0.78,
           "y": 0.49
-        },
-        "alt": {
-          "en": "A pink sound wave and its reflection on a dark background.",
-          "zh": "深色背景右侧的粉色声波及其倒影。"
         }
       },
       "showcase": [
         {
-          "id": "web-transcript",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Web transcription workspace displaying the Tuesday meeting reminder and its audio duration.",
+            "zh": "网页转写工作区展示周二的会议提醒和录音时长。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/nimiplatform.voicestudio/3c317ab4ea240c70db327a4c56485b4889e5660fa02816113df4690a68d913b4.png",
             "width": 1280,
             "height": 720,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/nimiplatform.voicestudio/3c317ab4ea240c70db327a4c56485b4889e5660fa02816113df4690a68d913b4.png",
             "variants": {
               "w480": "https://media.nimi.ai/nimiplatform.voicestudio/3c317ab4ea240c70db327a4c56485b4889e5660fa02816113df4690a68d913b4.w480.webp",
               "w960": "https://media.nimi.ai/nimiplatform.voicestudio/3c317ab4ea240c70db327a4c56485b4889e5660fa02816113df4690a68d913b4.w960.webp"
             }
           },
+          "id": "web-transcript",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "From recording to transcript",
             "zh": "从录音到文字"
@@ -277,22 +278,18 @@
           "caption": {
             "en": "A five-second sample recording becomes an editable meeting reminder in the connected browser workspace.",
             "zh": "在已连接电脑的浏览器中，一段五秒录音被转写为可校对的会议提醒。"
-          },
-          "alt": {
-            "en": "Web transcription workspace displaying the Tuesday meeting reminder and its audio duration.",
-            "zh": "网页转写工作区展示周二的会议提醒和录音时长。"
           }
         },
         {
-          "id": "speech-studio",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "A narration script with a saved voice and a playback waveform.",
+            "zh": "旁白脚本、已保存的声线与播放波形。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/nimiplatform.voicestudio/e16f525eafb633b0380cde8feaad36c852a730b637142b5a7d16d9d45459ab0f.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/nimiplatform.voicestudio/e16f525eafb633b0380cde8feaad36c852a730b637142b5a7d16d9d45459ab0f.webp",
             "variants": {
               "w480": "https://media.nimi.ai/nimiplatform.voicestudio/e16f525eafb633b0380cde8feaad36c852a730b637142b5a7d16d9d45459ab0f.w480.webp",
               "w960": "https://media.nimi.ai/nimiplatform.voicestudio/e16f525eafb633b0380cde8feaad36c852a730b637142b5a7d16d9d45459ab0f.w960.webp"
@@ -300,16 +297,20 @@
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/nimiplatform.voicestudio/4f49de7065209084a4caeeb99b4c2ffb15d7cea626c4f2a4153b06b619a0954e.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/nimiplatform.voicestudio/4f49de7065209084a4caeeb99b4c2ffb15d7cea626c4f2a4153b06b619a0954e.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/nimiplatform.voicestudio/4f49de7065209084a4caeeb99b4c2ffb15d7cea626c4f2a4153b06b619a0954e.w480.webp",
                 "w960": "https://media.nimi.ai/nimiplatform.voicestudio/4f49de7065209084a4caeeb99b4c2ffb15d7cea626c4f2a4153b06b619a0954e.w960.webp"
               }
             }
           },
+          "id": "speech-studio",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "title": {
             "en": "A voice for your script",
             "zh": "为脚本选一个声音"
@@ -317,22 +318,18 @@
           "caption": {
             "en": "Edit the narration and audition a take with the selected voice.",
             "zh": "编辑旁白脚本，用选定的声线试听生成的片段。"
-          },
-          "alt": {
-            "en": "A narration script with a saved voice and a playback waveform.",
-            "zh": "旁白脚本、已保存的声线与播放波形。"
           }
         },
         {
-          "id": "audiobook",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Audiobook workspace with a chapter list and the selected chapter's text.",
+            "zh": "有声书工作区中的章节列表和当前章节正文。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/nimiplatform.voicestudio/0165d4d2e65857e70435b61510998f8c66e1dcfb26d28c5f3d04a08daab840cd.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/nimiplatform.voicestudio/0165d4d2e65857e70435b61510998f8c66e1dcfb26d28c5f3d04a08daab840cd.webp",
             "variants": {
               "w480": "https://media.nimi.ai/nimiplatform.voicestudio/0165d4d2e65857e70435b61510998f8c66e1dcfb26d28c5f3d04a08daab840cd.w480.webp",
               "w960": "https://media.nimi.ai/nimiplatform.voicestudio/0165d4d2e65857e70435b61510998f8c66e1dcfb26d28c5f3d04a08daab840cd.w960.webp"
@@ -340,16 +337,20 @@
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/nimiplatform.voicestudio/5fa088e3da24eb6e0f6b735c8330ddc93d80d97260a7dea660e8f0bce26c3876.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/nimiplatform.voicestudio/5fa088e3da24eb6e0f6b735c8330ddc93d80d97260a7dea660e8f0bce26c3876.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/nimiplatform.voicestudio/5fa088e3da24eb6e0f6b735c8330ddc93d80d97260a7dea660e8f0bce26c3876.w480.webp",
                 "w960": "https://media.nimi.ai/nimiplatform.voicestudio/5fa088e3da24eb6e0f6b735c8330ddc93d80d97260a7dea660e8f0bce26c3876.w960.webp"
               }
             }
           },
+          "id": "audiobook",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "title": {
             "en": "Build a book chapter by chapter",
             "zh": "按章节制作有声书"
@@ -357,88 +358,20 @@
           "caption": {
             "en": "Organize manuscript sections and prepare each chapter for narration.",
             "zh": "整理书稿段落，逐章准备朗读内容。"
-          },
-          "alt": {
-            "en": "Audiobook workspace with a chapter list and the selected chapter's text.",
-            "zh": "有声书工作区中的章节列表和当前章节正文。"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#FA92B5",
-    "surface_tone": "dark"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "nimiplatform.voicestudio",
-    "version": "0.5.11",
-    "display_name": "VoiceStudio",
-    "summary": "Work with voices, transcribe recordings, narrate chapters and dub video in a PC audio workspace. A connected browser can work with that same PC.",
+    "version": "0.5.12",
     "readme_markdown": "# VoiceStudio\n\nCreate reusable voice profiles, synthesize natural speech, produce multi-speaker stories and audiobooks, transcribe recordings, and dub video in your desktop workspace.\n\n## What you can do\n\n- **Voice cloning & speech synthesis**: Clone a voice from reference audio, save reusable profiles with speaking directions, and generate speech takes with waveform playback and local export.\n- **Stories & audiobooks**: Arrange multi-speaker dialogue and book chapters with emotion cues, voice assignments, and section-by-section rendering.\n- **Speech transcription & dictation**: Transcribe audio files or live microphone input with searchable history, waveform playback, and plain-text or SRT subtitle export.\n- **Video & audio dubbing**: Separate vocals, transcribe source dialogue, translate segments, review timing on the timeline, and generate dubbed audio tracks.\n\n## Getting started\n\n1. Open VoiceStudio on your Windows PC. Use the **Nimi** button at the edge of the window to choose a transcription model for recordings or a speech model for narration.\n2. Open **Transcribe**, choose **Upload audio** and select a recording. Review and edit the transcript, then export plain text. SRT export requires timestamps from the recognition model.\n3. To work in a connected browser, keep the desktop VoiceStudio workspace open. Sign in with the same Nimi account in your browser. If Home asks for permission, allow access to that workspace. Open Nimi to check which PC is connected.\n\nVoice cloning and narration with custom voices require compatible **Voice Create** and **Audio Synthesize** models. Available languages, timings and voice controls depend on your selections. Use reference recordings with permission and identify synthetic audio when sharing it.\n\n## Storage and access\n\nVoices, projects and generated audio belong to your PC workspace under `%APPDATA%/OmniVoice`. Browser transcript history belongs to this browser profile and PC workspace. Export important transcripts before clearing browser data. Reconnecting to the same workspace can restore in-progress editing. Signing out ends the session and clears its in-memory drafts.\n\nA cloud model receives the input needed for its task. Choose a local model to keep inference on your PC. Optional diagnostics and usage reporting are off until enabled. Browser access requires a compatible running VoiceStudio desktop version; the older publicly distributed Windows 0.5.9 package does not provide the browser workspace.\n\n## License & support\n\nVoiceStudio for Nimi is adapted from the open-source [VoiceStudio](https://github.com/debpalash/VoiceStudio) project and distributed under **AGPL-3.0-only**. For help or bug reports, open an issue at [github.com/nimiplatform/VoiceStudio/issues](https://github.com/nimiplatform/VoiceStudio/issues) with the task, input format, and error message; do not include private recordings or credentials.\n",
-    "release_notes_markdown": "# VoiceStudio 0.5.11 for Nimi\n\n- Choose models for transcription, dictation and voice tools in Nimi Center.\n- Refresh engine status when a selection changes.\n- Connect the Web client to the same Nimi account and PC workspace.\n\n# VoiceStudio 0.5.9 for Nimi\n\nWindows x86_64 edition using published Nimi SDK 0.21 and Kit/native 0.19.3.\n\n- Create and reuse voice profiles, transcribe audio, dub video and produce audiobooks through Nimi-managed AI resources.\n- Preserve complete voice descriptions and saved instructions across creation and restoration.\n- Prepare canonical audio for separation while preserving source media and original timing.\n- Retain existing voices, projects and recordings in VoiceStudio's business storage.\n- Supply the portable release notes required for Registry admission. Version 0.5.8 remains immutable; it lacked this information field.\n\nWindows typechecks, 542 Electron tests, 563 business tests, the installed-scheme protocol regression and 30 native bridge tests passed before this metadata correction. Fresh packaged business/Catalog acceptance is pending; earlier development acceptance is documented separately in README.md. macOS/Linux are not declared release targets. Retired Qwen voice-design models are not a supported creation path; existing voice assets are retained.\n",
+    "release_notes_markdown": "# VoiceStudio 0.5.12 for Nimi\n\n- Media requests started before a workspace is available cannot carry over to the next account. Media from an expired session stops loading.\n\n# VoiceStudio 0.5.11 for Nimi\n\n- Choose models for transcription, dictation and voice tools in Nimi Center.\n- Refresh engine status when a selection changes.\n- Connect the Web client to the same Nimi account and PC workspace.\n\n# VoiceStudio 0.5.9 for Nimi\n\nWindows x86_64 edition using published Nimi SDK 0.21 and Kit/native 0.19.3.\n\n- Create and reuse voice profiles, transcribe audio, dub video and produce audiobooks through Nimi-managed AI resources.\n- Preserve complete voice descriptions and saved instructions across creation and restoration.\n- Prepare canonical audio for separation while preserving source media and original timing.\n- Retain existing voices, projects and recordings in VoiceStudio's business storage.\n- Supply the portable release notes required for Registry admission. Version 0.5.8 remains immutable; it lacked this information field.\n\nWindows typechecks, 542 Electron tests, 563 business tests, the installed-scheme protocol regression and 30 native bridge tests passed before this metadata correction. Fresh packaged business/Catalog acceptance is pending; earlier development acceptance is documented separately in README.md. macOS/Linux are not declared release targets. Retired Qwen voice-design models are not a supported creation path; existing voice assets are retained.\n",
+    "author": "VoiceStudio contributors",
     "license": {
       "identifier": "AGPL-3.0-only",
       "text": "                    GNU AFFERO GENERAL PUBLIC LICENSE\n                       Version 3, 19 November 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but changing it is not allowed.\n\n                            Preamble\n\n  The GNU Affero General Public License is a free, copyleft license for\nsoftware and other kinds of works, specifically designed to ensure\ncooperation with the community in the case of network server software.\n\n  The licenses for most software and other practical works are designed\nto take away your freedom to share and change the works.  By contrast,\nour General Public Licenses are intended to guarantee your freedom to\nshare and change all versions of a program--to make sure it remains free\nsoftware for all its users.\n\n  When we speak of free software, we are referring to freedom, not\nprice.  Our General Public Licenses are designed to make sure that you\nhave the freedom to distribute copies of free software (and charge for\nthem if you wish), that you receive source code or can get it if you\nwant it, that you can change the software or use pieces of it in new\nfree programs, and that you know you can do these things.\n\n  Developers that use our General Public Licenses protect your rights\nwith two steps: (1) assert copyright on the software, and (2) offer\nyou this License which gives you legal permission to copy, distribute\nand/or modify the software.\n\n  A secondary benefit of defending all users' freedom is that\nimprovements made in alternate versions of the program, if they\nreceive widespread use, become available for other developers to\nincorporate.  Many developers of free software are heartened and\nencouraged by the resulting cooperation.  However, in the case of\nsoftware used on network servers, this result may fail to come about.\nThe GNU General Public License permits making a modified version and\nletting the public access it on a server without ever releasing its\nsource code to the public.\n\n  The GNU Affero General Public License is designed specifically to\nensure that, in such cases, the modified source code becomes available\nto the community.  It requires the operator of a network server to\nprovide the source code of the modified version running there to the\nusers of that server.  Therefore, public use of a modified version, on\na publicly accessible server, gives the public access to the source\ncode of the modified version.\n\n  An older license, called the Affero General Public License and\npublished by Affero, was designed to accomplish similar goals.  This is\na different license, not a version of the Affero GPL, but Affero has\nreleased a new version of the Affero GPL which permits relicensing under\nthis license.\n\n  The precise terms and conditions for copying, distribution and\nmodification follow.\n\n                       TERMS AND CONDITIONS\n\n  0. Definitions.\n\n  \"This License\" refers to version 3 of the GNU Affero General Public License.\n\n  \"Copyright\" also means copyright-like laws that apply to other kinds of\nworks, such as semiconductor masks.\n\n  \"The Program\" refers to any copyrightable work licensed under this\nLicense.  Each licensee is addressed as \"you\".  \"Licensees\" and\n\"recipients\" may be individuals or organizations.\n\n  To \"modify\" a work means to copy from or adapt all or part of the work\nin a fashion requiring copyright permission, other than the making of an\nexact copy.  The resulting work is called a \"modified version\" of the\nearlier work or a work \"based on\" the earlier work.\n\n  A \"covered work\" means either the unmodified Program or a work based\non the Program.\n\n  To \"propagate\" a work means to do anything with it that, without\npermission, would make you directly or secondarily liable for\ninfringement under applicable copyright law, except executing it on a\ncomputer or modifying a private copy.  Propagation includes copying,\ndistribution (with or without modification), making available to the\npublic, and in some countries other activities as well.\n\n  To \"convey\" a work means any kind of propagation that enables other\nparties to make or receive copies.  Mere interaction with a user through\na computer network, with no transfer of a copy, is not conveying.\n\n  An interactive user interface displays \"Appropriate Legal Notices\"\nto the extent that it includes a convenient and prominently visible\nfeature that (1) displays an appropriate copyright notice, and (2)\ntells the user that there is no warranty for the work (except to the\nextent that warranties are provided), that licensees may convey the\nwork under this License, and how to view a copy of this License.  If\nthe interface presents a list of user commands or options, such as a\nmenu, a prominent item in the list meets this criterion.\n\n  1. Source Code.\n\n  The \"source code\" for a work means the preferred form of the work\nfor making modifications to it.  \"Object code\" means any non-source\nform of a work.\n\n  A \"Standard Interface\" means an interface that either is an official\nstandard defined by a recognized standards body, or, in the case of\ninterfaces specified for a particular programming language, one that\nis widely used among developers working in that language.\n\n  The \"System Libraries\" of an executable work include anything, other\nthan the work as a whole, that (a) is included in the normal form of\npackaging a Major Component, but which is not part of that Major\nComponent, and (b) serves only to enable use of the work with that\nMajor Component, or to implement a Standard Interface for which an\nimplementation is available to the public in source code form.  A\n\"Major Component\", in this context, means a major essential component\n(kernel, window system, and so on) of the specific operating system\n(if any) on which the executable work runs, or a compiler used to\nproduce the work, or an object code interpreter used to run it.\n\n  The \"Corresponding Source\" for a work in object code form means all\nthe source code needed to generate, install, and (for an executable\nwork) run the object code and to modify the work, including scripts to\ncontrol those activities.  However, it does not include the work's\nSystem Libraries, or general-purpose tools or generally available free\nprograms which are used unmodified in performing those activities but\nwhich are not part of the work.  For example, Corresponding Source\nincludes interface definition files associated with source files for\nthe work, and the source code for shared libraries and dynamically\nlinked subprograms that the work is specifically designed to require,\nsuch as by intimate data communication or control flow between those\nsubprograms and other parts of the work.\n\n  The Corresponding Source need not include anything that users\ncan regenerate automatically from other parts of the Corresponding\nSource.\n\n  The Corresponding Source for a work in source code form is that\nsame work.\n\n  2. Basic Permissions.\n\n  All rights granted under this License are granted for the term of\ncopyright on the Program, and are irrevocable provided the stated\nconditions are met.  This License explicitly affirms your unlimited\npermission to run the unmodified Program.  The output from running a\ncovered work is covered by this License only if the output, given its\ncontent, constitutes a covered work.  This License acknowledges your\nrights of fair use or other equivalent, as provided by copyright law.\n\n  You may make, run and propagate covered works that you do not\nconvey, without conditions so long as your license otherwise remains\nin force.  You may convey covered works to others for the sole purpose\nof having them make modifications exclusively for you, or provide you\nwith facilities for running those works, provided that you comply with\nthe terms of this License in conveying all material for which you do\nnot control copyright.  Those thus making or running the covered works\nfor you must do so exclusively on your behalf, under your direction\nand control, on terms that prohibit them from making any copies of\nyour copyrighted material outside their relationship with you.\n\n  Conveying under any other circumstances is permitted solely under\nthe conditions stated below.  Sublicensing is not allowed; section 10\nmakes it unnecessary.\n\n  3. Protecting Users' Legal Rights From Anti-Circumvention Law.\n\n  No covered work shall be deemed part of an effective technological\nmeasure under any applicable law fulfilling obligations under article\n11 of the WIPO copyright treaty adopted on 20 December 1996, or\nsimilar laws prohibiting or restricting circumvention of such\nmeasures.\n\n  When you convey a covered work, you waive any legal power to forbid\ncircumvention of technological measures to the extent such circumvention\nis effected by exercising rights under this License with respect to\nthe covered work, and you disclaim any intention to limit operation or\nmodification of the work as a means of enforcing, against the work's\nusers, your or third parties' legal rights to forbid circumvention of\ntechnological measures.\n\n  4. Conveying Verbatim Copies.\n\n  You may convey verbatim copies of the Program's source code as you\nreceive it, in any medium, provided that you conspicuously and\nappropriately publish on each copy an appropriate copyright notice;\nkeep intact all notices stating that this License and any\nnon-permissive terms added in accord with section 7 apply to the code;\nkeep intact all notices of the absence of any warranty; and give all\nrecipients a copy of this License along with the Program.\n\n  You may charge any price or no price for each copy that you convey,\nand you may offer support or warranty protection for a fee.\n\n  5. Conveying Modified Source Versions.\n\n  You may convey a work based on the Program, or the modifications to\nproduce it from the Program, in the form of source code under the\nterms of section 4, provided that you also meet all of these conditions:\n\n    a) The work must carry prominent notices stating that you modified\n    it, and giving a relevant date.\n\n    b) The work must carry prominent notices stating that it is\n    released under this License and any conditions added under section\n    7.  This requirement modifies the requirement in section 4 to\n    \"keep intact all notices\".\n\n    c) You must license the entire work, as a whole, under this\n    License to anyone who comes into possession of a copy.  This\n    License will therefore apply, along with any applicable section 7\n    additional terms, to the whole of the work, and all its parts,\n    regardless of how they are packaged.  This License gives no\n    permission to license the work in any other way, but it does not\n    invalidate such permission if you have separately received it.\n\n    d) If the work has interactive user interfaces, each must display\n    Appropriate Legal Notices; however, if the Program has interactive\n    interfaces that do not display Appropriate Legal Notices, your\n    work need not make them do so.\n\n  A compilation of a covered work with other separate and independent\nworks, which are not by their nature extensions of the covered work,\nand which are not combined with it such as to form a larger program,\nin or on a volume of a storage or distribution medium, is called an\n\"aggregate\" if the compilation and its resulting copyright are not\nused to limit the access or legal rights of the compilation's users\nbeyond what the individual works permit.  Inclusion of a covered work\nin an aggregate does not cause this License to apply to the other\nparts of the aggregate.\n\n  6. Conveying Non-Source Forms.\n\n  You may convey a covered work in object code form under the terms\nof sections 4 and 5, provided that you also convey the\nmachine-readable Corresponding Source under the terms of this License,\nin one of these ways:\n\n    a) Convey the object code in, or embodied in, a physical product\n    (including a physical distribution medium), accompanied by the\n    Corresponding Source fixed on a durable physical medium\n    customarily used for software interchange.\n\n    b) Convey the object code in, or embodied in, a physical product\n    (including a physical distribution medium), accompanied by a\n    written offer, valid for at least three years and valid for as\n    long as you offer spare parts or customer support for that product\n    model, to give anyone who possesses the object code either (1) a\n    copy of the Corresponding Source for all the software in the\n    product that is covered by this License, on a durable physical\n    medium customarily used for software interchange, for a price no\n    more than your reasonable cost of physically performing this\n    conveying of source, or (2) access to copy the\n    Corresponding Source from a network server at no charge.\n\n    c) Convey individual copies of the object code with a copy of the\n    written offer to provide the Corresponding Source.  This\n    alternative is allowed only occasionally and noncommercially, and\n    only if you received the object code with such an offer, in accord\n    with subsection 6b.\n\n    d) Convey the object code by offering access from a designated\n    place (gratis or for a charge), and offer equivalent access to the\n    Corresponding Source in the same way through the same place at no\n    further charge.  You need not require recipients to copy the\n    Corresponding Source along with the object code.  If the place to\n    copy the object code is a network server, the Corresponding Source\n    may be on a different server (operated by you or a third party)\n    that supports equivalent copying facilities, provided you maintain\n    clear directions next to the object code saying where to find the\n    Corresponding Source.  Regardless of what server hosts the\n    Corresponding Source, you remain obligated to ensure that it is\n    available for as long as needed to satisfy these requirements.\n\n    e) Convey the object code using peer-to-peer transmission, provided\n    you inform other peers where the object code and Corresponding\n    Source of the work are being offered to the general public at no\n    charge under subsection 6d.\n\n  A separable portion of the object code, whose source code is excluded\nfrom the Corresponding Source as a System Library, need not be\nincluded in conveying the object code work.\n\n  A \"User Product\" is either (1) a \"consumer product\", which means any\ntangible personal property which is normally used for personal, family,\nor household purposes, or (2) anything designed or sold for incorporation\ninto a dwelling.  In determining whether a product is a consumer product,\ndoubtful cases shall be resolved in favor of coverage.  For a particular\nproduct received by a particular user, \"normally used\" refers to a\ntypical or common use of that class of product, regardless of the status\nof the particular user or of the way in which the particular user\nactually uses, or expects or is expected to use, the product.  A product\nis a consumer product regardless of whether the product has substantial\ncommercial, industrial or non-consumer uses, unless such uses represent\nthe only significant mode of use of the product.\n\n  \"Installation Information\" for a User Product means any methods,\nprocedures, authorization keys, or other information required to install\nand execute modified versions of a covered work in that User Product from\na modified version of its Corresponding Source.  The information must\nsuffice to ensure that the continued functioning of the modified object\ncode is in no case prevented or interfered with solely because\nmodification has been made.\n\n  If you convey an object code work under this section in, or with, or\nspecifically for use in, a User Product, and the conveying occurs as\npart of a transaction in which the right of possession and use of the\nUser Product is transferred to the recipient in perpetuity or for a\nfixed term (regardless of how the transaction is characterized), the\nCorresponding Source conveyed under this section must be accompanied\nby the Installation Information.  But this requirement does not apply\nif neither you nor any third party retains the ability to install\nmodified object code on the User Product (for example, the work has\nbeen installed in ROM).\n\n  The requirement to provide Installation Information does not include a\nrequirement to continue to provide support service, warranty, or updates\nfor a work that has been modified or installed by the recipient, or for\nthe User Product in which it has been modified or installed.  Access to a\nnetwork may be denied when the modification itself materially and\nadversely affects the operation of the network or violates the rules and\nprotocols for communication across the network.\n\n  Corresponding Source conveyed, and Installation Information provided,\nin accord with this section must be in a format that is publicly\ndocumented (and with an implementation available to the public in\nsource code form), and must require no special password or key for\nunpacking, reading or copying.\n\n  7. Additional Terms.\n\n  \"Additional permissions\" are terms that supplement the terms of this\nLicense by making exceptions from one or more of its conditions.\nAdditional permissions that are applicable to the entire Program shall\nbe treated as though they were included in this License, to the extent\nthat they are valid under applicable law.  If additional permissions\napply only to part of the Program, that part may be used separately\nunder those permissions, but the entire Program remains governed by\nthis License without regard to the additional permissions.\n\n  When you convey a copy of a covered work, you may at your option\nremove any additional permissions from that copy, or from any part of\nit.  (Additional permissions may be written to require their own\nremoval in certain cases when you modify the work.)  You may place\nadditional permissions on material, added by you to a covered work,\nfor which you have or can give appropriate copyright permission.\n\n  Notwithstanding any other provision of this License, for material you\nadd to a covered work, you may (if authorized by the copyright holders of\nthat material) supplement the terms of this License with terms:\n\n    a) Disclaiming warranty or limiting liability differently from the\n    terms of sections 15 and 16 of this License; or\n\n    b) Requiring preservation of specified reasonable legal notices or\n    author attributions in that material or in the Appropriate Legal\n    Notices displayed by works containing it; or\n\n    c) Prohibiting misrepresentation of the origin of that material, or\n    requiring that modified versions of such material be marked in\n    reasonable ways as different from the original version; or\n\n    d) Limiting the use for publicity purposes of names of licensors or\n    authors of the material; or\n\n    e) Declining to grant rights under trademark law for use of some\n    trade names, trademarks, or service marks; or\n\n    f) Requiring indemnification of licensors and authors of that\n    material by anyone who conveys the material (or modified versions of\n    it) with contractual assumptions of liability to the recipient, for\n    any liability that these contractual assumptions directly impose on\n    those licensors and authors.\n\n  All other non-permissive additional terms are considered \"further\nrestrictions\" within the meaning of section 10.  If the Program as you\nreceived it, or any part of it, contains a notice stating that it is\ngoverned by this License along with a term that is a further\nrestriction, you may remove that term.  If a license document contains\na further restriction but permits relicensing or conveying under this\nLicense, you may add to a covered work material governed by the terms\nof that license document, provided that the further restriction does\nnot survive such relicensing or conveying.\n\n  If you add terms to a covered work in accord with this section, you\nmust place, in the relevant source files, a statement of the\nadditional terms that apply to those files, or a notice indicating\nwhere to find the applicable terms.\n\n  Additional terms, permissive or non-permissive, may be stated in the\nform of a separately written license, or stated as exceptions;\nthe above requirements apply either way.\n\n  8. Termination.\n\n  You may not propagate or modify a covered work except as expressly\nprovided under this License.  Any attempt otherwise to propagate or\nmodify it is void, and will automatically terminate your rights under\nthis License (including any patent licenses granted under the third\nparagraph of section 11).\n\n  However, if you cease all violation of this License, then your\nlicense from a particular copyright holder is reinstated (a)\nprovisionally, unless and until the copyright holder explicitly and\nfinally terminates your license, and (b) permanently, if the copyright\nholder fails to notify you of the violation by some reasonable means\nprior to 60 days after the cessation.\n\n  Moreover, your license from a particular copyright holder is\nreinstated permanently if the copyright holder notifies you of the\nviolation by some reasonable means, this is the first time you have\nreceived notice of violation of this License (for any work) from that\ncopyright holder, and you cure the violation prior to 30 days after\nyour receipt of the notice.\n\n  Termination of your rights under this section does not terminate the\nlicenses of parties who have received copies or rights from you under\nthis License.  If your rights have been terminated and not permanently\nreinstated, you do not qualify to receive new licenses for the same\nmaterial under section 10.\n\n  9. Acceptance Not Required for Having Copies.\n\n  You are not required to accept this License in order to receive or\nrun a copy of the Program.  Ancillary propagation of a covered work\noccurring solely as a consequence of using peer-to-peer transmission\nto receive a copy likewise does not require acceptance.  However,\nnothing other than this License grants you permission to propagate or\nmodify any covered work.  These actions infringe copyright if you do\nnot accept this License.  Therefore, by modifying or propagating a\ncovered work, you indicate your acceptance of this License to do so.\n\n  10. Automatic Licensing of Downstream Recipients.\n\n  Each time you convey a covered work, the recipient automatically\nreceives a license from the original licensors, to run, modify and\npropagate that work, subject to this License.  You are not responsible\nfor enforcing compliance by third parties with this License.\n\n  An \"entity transaction\" is a transaction transferring control of an\norganization, or substantially all assets of one, or subdividing an\norganization, or merging organizations.  If propagation of a covered\nwork results from an entity transaction, each party to that\ntransaction who receives a copy of the work also receives whatever\nlicenses to the work the party's predecessor in interest had or could\ngive under the previous paragraph, plus a right to possession of the\nCorresponding Source of the work from the predecessor in interest, if\nthe predecessor has it or can get it with reasonable efforts.\n\n  You may not impose any further restrictions on the exercise of the\nrights granted or affirmed under this License.  For example, you may\nnot impose a license fee, royalty, or other charge for exercise of\nrights granted under this License, and you may not initiate litigation\n(including a cross-claim or counterclaim in a lawsuit) alleging that\nany patent claim is infringed by making, using, selling, offering for\nsale, or importing the Program or any portion of it.\n\n  11. Patents.\n\n  A \"contributor\" is a copyright holder who authorizes use under this\nLicense of the Program or a work on which the Program is based.  The\nwork thus licensed is called the contributor's \"contributor version\".\n\n  A contributor's \"essential patent claims\" are all patent claims\nowned or controlled by the contributor, whether already acquired or\nhereafter acquired, that would be infringed by some manner, permitted\nby this License, of making, using, or selling its contributor version,\nbut do not include claims that would be infringed only as a\nconsequence of further modification of the contributor version.  For\npurposes of this definition, \"control\" includes the right to grant\npatent sublicenses in a manner consistent with the requirements of\nthis License.\n\n  Each contributor grants you a non-exclusive, worldwide, royalty-free\npatent license under the contributor's essential patent claims, to\nmake, use, sell, offer for sale, import and otherwise run, modify and\npropagate the contents of its contributor version.\n\n  In the following three paragraphs, a \"patent license\" is any express\nagreement or commitment, however denominated, not to enforce a patent\n(such as an express permission to practice a patent or covenant not to\nsue for patent infringement).  To \"grant\" such a patent license to a\nparty means to make such an agreement or commitment not to enforce a\npatent against the party.\n\n  If you convey a covered work, knowingly relying on a patent license,\nand the Corresponding Source of the work is not available for anyone\nto copy, free of charge and under the terms of this License, through a\npublicly available network server or other readily accessible means,\nthen you must either (1) cause the Corresponding Source to be so\navailable, or (2) arrange to deprive yourself of the benefit of the\npatent license for this particular work, or (3) arrange, in a manner\nconsistent with the requirements of this License, to extend the patent\nlicense to downstream recipients.  \"Knowingly relying\" means you have\nactual knowledge that, but for the patent license, your conveying the\ncovered work in a country, or your recipient's use of the covered work\nin a country, would infringe one or more identifiable patents in that\ncountry that you have reason to believe are valid.\n\n  If, pursuant to or in connection with a single transaction or\narrangement, you convey, or propagate by procuring conveyance of, a\ncovered work, and grant a patent license to some of the parties\nreceiving the covered work authorizing them to use, propagate, modify\nor convey a specific copy of the covered work, then the patent license\nyou grant is automatically extended to all recipients of the covered\nwork and works based on it.\n\n  A patent license is \"discriminatory\" if it does not include within\nthe scope of its coverage, prohibits the exercise of, or is\nconditioned on the non-exercise of one or more of the rights that are\nspecifically granted under this License.  You may not convey a covered\nwork if you are a party to an arrangement with a third party that is\nin the business of distributing software, under which you make payment\nto the third party based on the extent of your activity of conveying\nthe work, and under which the third party grants, to any of the\nparties who would receive the covered work from you, a discriminatory\npatent license (a) in connection with copies of the covered work\nconveyed by you (or copies made from those copies), or (b) primarily\nfor and in connection with specific products or compilations that\ncontain the covered work, unless you entered into that arrangement,\nor that patent license was granted, prior to 28 March 2007.\n\n  Nothing in this License shall be construed as excluding or limiting\nany implied license or other defenses to infringement that may\notherwise be available to you under applicable patent law.\n\n  12. No Surrender of Others' Freedom.\n\n  If conditions are imposed on you (whether by court order, agreement or\notherwise) that contradict the conditions of this License, they do not\nexcuse you from the conditions of this License.  If you cannot convey a\ncovered work so as to satisfy simultaneously your obligations under this\nLicense and any other pertinent obligations, then as a consequence you may\nnot convey it at all.  For example, if you agree to terms that obligate you\nto collect a royalty for further conveying from those to whom you convey\nthe Program, the only way you could satisfy both those terms and this\nLicense would be to refrain entirely from conveying the Program.\n\n  13. Remote Network Interaction; Use with the GNU General Public License.\n\n  Notwithstanding any other provision of this License, if you modify the\nProgram, your modified version must prominently offer all users\ninteracting with it remotely through a computer network (if your version\nsupports such interaction) an opportunity to receive the Corresponding\nSource of your version by providing access to the Corresponding Source\nfrom a network server at no charge, through some standard or customary\nmeans of facilitating copying of software.  This Corresponding Source\nshall include the Corresponding Source for any work covered by version 3\nof the GNU General Public License that is incorporated pursuant to the\nfollowing paragraph.\n\n  Notwithstanding any other provision of this License, you have\npermission to link or combine any covered work with a work licensed\nunder version 3 of the GNU General Public License into a single\ncombined work, and to convey the resulting work.  The terms of this\nLicense will continue to apply to the part which is the covered work,\nbut the work with which it is combined will remain governed by version\n3 of the GNU General Public License.\n\n  14. Revised Versions of this License.\n\n  The Free Software Foundation may publish revised and/or new versions of\nthe GNU Affero General Public License from time to time.  Such new versions\nwill be similar in spirit to the present version, but may differ in detail to\naddress new problems or concerns.\n\n  Each version is given a distinguishing version number.  If the\nProgram specifies that a certain numbered version of the GNU Affero General\nPublic License \"or any later version\" applies to it, you have the\noption of following the terms and conditions either of that numbered\nversion or of any later version published by the Free Software\nFoundation.  If the Program does not specify a version number of the\nGNU Affero General Public License, you may choose any version ever published\nby the Free Software Foundation.\n\n  If the Program specifies that a proxy can decide which future\nversions of the GNU Affero General Public License can be used, that proxy's\npublic statement of acceptance of a version permanently authorizes you\nto choose that version for the Program.\n\n  Later license versions may give you additional or different\npermissions.  However, no additional obligations are imposed on any\nauthor or copyright holder as a result of your choosing to follow a\nlater version.\n\n  15. Disclaimer of Warranty.\n\n  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY\nAPPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT\nHOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM \"AS IS\" WITHOUT WARRANTY\nOF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,\nTHE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR\nPURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM\nIS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF\nALL NECESSARY SERVICING, REPAIR OR CORRECTION.\n\n  16. Limitation of Liability.\n\n  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING\nWILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS\nTHE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY\nGENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE\nUSE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF\nDATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD\nPARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),\nEVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF\nSUCH DAMAGES.\n\n  17. Interpretation of Sections 15 and 16.\n\n  If the disclaimer of warranty and limitation of liability provided\nabove cannot be given local legal effect according to their terms,\nreviewing courts shall apply local law that most closely approximates\nan absolute waiver of all civil liability in connection with the\nProgram, unless a warranty or assumption of liability accompanies a\ncopy of the Program in return for a fee.\n\n                     END OF TERMS AND CONDITIONS\n\n            How to Apply These Terms to Your New Programs\n\n  If you develop a new program, and you want it to be of the greatest\npossible use to the public, the best way to achieve this is to make it\nfree software which everyone can redistribute and change under these terms.\n\n  To do so, attach the following notices to the program.  It is safest\nto attach them to the start of each source file to most effectively\nstate the exclusion of warranty; and each file should have at least\nthe \"copyright\" line and a pointer to where the full notice is found.\n\n    <one line to give the program's name and a brief idea of what it does.>\n    Copyright (C) <year>  <name of author>\n\n    This program is free software: you can redistribute it and/or modify\n    it under the terms of the GNU Affero General Public License as published by\n    the Free Software Foundation, either version 3 of the License, or\n    (at your option) any later version.\n\n    This program is distributed in the hope that it will be useful,\n    but WITHOUT ANY WARRANTY; without even the implied warranty of\n    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n    GNU Affero General Public License for more details.\n\n    You should have received a copy of the GNU Affero General Public License\n    along with this program.  If not, see <https://www.gnu.org/licenses/>.\n\nAlso add information on how to contact you by electronic and paper mail.\n\n  If your software can interact with users remotely through a computer\nnetwork, you should also make sure that it provides a way for users to\nget its source.  For example, if your program is a web application, its\ninterface could display a \"Source\" link that leads users to an archive\nof the code.  There are many ways you could offer source, and different\nsolutions will be better for different programs; see section 13 for the\nspecific requirements.\n\n  You should also get your employer (if you work as a programmer) or school,\nif any, to sign a \"copyright disclaimer\" for the program, if necessary.\nFor more information on this, and how to apply and follow the GNU AGPL, see\n<https://www.gnu.org/licenses/>.\n"
     },
-    "author": "VoiceStudio contributors",
-    "homepage_url": "https://github.com/nimiplatform/VoiceStudio",
-    "support_url": "https://github.com/nimiplatform/VoiceStudio/issues",
-    "carriers": [
-      "native",
-      "web",
-      "mobile"
-    ],
-    "surface_tone": "auto",
-    "access_mode": "auth-required",
-    "app_access": [
-      "runtime.consume",
-      "remote.tunnel"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "audio.synthesize",
-        "description": "Generate voice narration, dialogue takes, and audiobook audio.",
-        "label": "Speech synthesis",
-        "required": true,
-        "slot_id": "speech"
-      },
-      {
-        "capability_contract": "audio.transcribe",
-        "description": "Transcribe recordings, live dictation, and dubbing tracks.",
-        "label": "Speech transcription",
-        "required": false,
-        "slot_id": "transcribe"
-      },
-      {
-        "capability_contract": "voice.create",
-        "description": "Create cloned and designed voice assets from reference clips.",
-        "label": "Voice cloning",
-        "required": false,
-        "slot_id": "voice"
-      },
-      {
-        "capability_contract": "text.generate",
-        "description": "Translate subtitles, refine dictation, and fit dubbing scripts.",
-        "label": "Translation and script editing",
-        "required": false,
-        "slot_id": "text"
-      },
-      {
-        "capability_contract": "audio.separate",
-        "description": "Separate vocals and background stems for video dubbing and cleanup.",
-        "label": "Audio separation",
-        "required": false,
-        "slot_id": "separate"
-      }
-    ],
-    "capability_contract_refs": [
-      "audio.synthesize",
-      "audio.transcribe",
-      "voice.create",
-      "text.generate",
-      "audio.separate"
-    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -449,54 +382,65 @@
         }
       ]
     },
+    "app_access": [
+      "runtime.consume",
+      "remote.tunnel"
+    ],
+    "capability_contract_refs": [
+      "audio.synthesize",
+      "audio.transcribe",
+      "voice.create",
+      "text.generate",
+      "audio.separate"
+    ],
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "video",
-            "publication_control": "not-applicable"
-          }
-        ],
+        "subject_notice": "not-applicable",
         "risk_features": [
           "realistic-voice-replication"
         ],
-        "subject_notice": "not-applicable"
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "video",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [
           "usage-analytics"
         ],
+        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -504,24 +448,53 @@
       "locales": {
         "en": {
           "display_name": "VoiceStudio",
-          "introduction_markdown": "# VoiceStudio\n\nCreate reusable voice profiles, synthesize natural speech, produce multi-speaker stories and audiobooks, transcribe recordings, and dub video in your desktop workspace.\n\n## What you can do\n\n- **Voice cloning & speech synthesis**: Clone a voice from reference audio, save reusable profiles with speaking directions, and generate speech takes with waveform playback and local export.\n- **Stories & audiobooks**: Arrange multi-speaker dialogue and book chapters with emotion cues, voice assignments, and section-by-section rendering.\n- **Speech transcription & dictation**: Transcribe audio files or live microphone input with searchable history, waveform playback, and plain-text or SRT subtitle export.\n- **Video & audio dubbing**: Separate vocals, transcribe source dialogue, translate segments, review timing on the timeline, and generate dubbed audio tracks.\n\n## Getting started\n\n1. Open VoiceStudio on your Windows PC. Use the **Nimi** button at the edge of the window to choose a transcription model for recordings or a speech model for narration.\n2. Open **Transcribe**, choose **Upload audio** and select a recording. Review and edit the transcript, then export plain text. SRT export requires timestamps from the recognition model.\n3. To work in a connected browser, keep the desktop VoiceStudio workspace open. Sign in with the same Nimi account in your browser. If Home asks for permission, allow access to that workspace. Open Nimi to check which PC is connected.\n\nVoice cloning and narration with custom voices require compatible **Voice Create** and **Audio Synthesize** models. Available languages, timings and voice controls depend on your selections. Use reference recordings with permission and identify synthetic audio when sharing it.\n\n## Storage and access\n\nVoices, projects and generated audio belong to your PC workspace under `%APPDATA%/OmniVoice`. Browser transcript history belongs to this browser profile and PC workspace. Export important transcripts before clearing browser data. Reconnecting to the same workspace can restore in-progress editing. Signing out ends the session and clears its in-memory drafts.\n\nA cloud model receives the input needed for its task. Choose a local model to keep inference on your PC. Optional diagnostics and usage reporting are off until enabled. Browser access requires a compatible running VoiceStudio desktop version; the older publicly distributed Windows 0.5.9 package does not provide the browser workspace.\n\n## License & support\n\nVoiceStudio for Nimi is adapted from the open-source [VoiceStudio](https://github.com/debpalash/VoiceStudio) project and distributed under **AGPL-3.0-only**. For help or bug reports, open an issue at [github.com/nimiplatform/VoiceStudio/issues](https://github.com/nimiplatform/VoiceStudio/issues) with the task, input format, and error message; do not include private recordings or credentials.\n",
-          "summary": "Work with voices, transcribe recordings, narrate chapters and dub video in a PC audio workspace. A connected browser can work with that same PC."
+          "summary": "Work with voices, transcribe recordings, narrate chapters and dub video in a PC audio workspace. A connected browser can work with that same PC.",
+          "introduction_markdown": "# VoiceStudio\n\nCreate reusable voice profiles, synthesize natural speech, produce multi-speaker stories and audiobooks, transcribe recordings, and dub video in your desktop workspace.\n\n## What you can do\n\n- **Voice cloning & speech synthesis**: Clone a voice from reference audio, save reusable profiles with speaking directions, and generate speech takes with waveform playback and local export.\n- **Stories & audiobooks**: Arrange multi-speaker dialogue and book chapters with emotion cues, voice assignments, and section-by-section rendering.\n- **Speech transcription & dictation**: Transcribe audio files or live microphone input with searchable history, waveform playback, and plain-text or SRT subtitle export.\n- **Video & audio dubbing**: Separate vocals, transcribe source dialogue, translate segments, review timing on the timeline, and generate dubbed audio tracks.\n\n## Getting started\n\n1. Open VoiceStudio on your Windows PC. Use the **Nimi** button at the edge of the window to choose a transcription model for recordings or a speech model for narration.\n2. Open **Transcribe**, choose **Upload audio** and select a recording. Review and edit the transcript, then export plain text. SRT export requires timestamps from the recognition model.\n3. To work in a connected browser, keep the desktop VoiceStudio workspace open. Sign in with the same Nimi account in your browser. If Home asks for permission, allow access to that workspace. Open Nimi to check which PC is connected.\n\nVoice cloning and narration with custom voices require compatible **Voice Create** and **Audio Synthesize** models. Available languages, timings and voice controls depend on your selections. Use reference recordings with permission and identify synthetic audio when sharing it.\n\n## Storage and access\n\nVoices, projects and generated audio belong to your PC workspace under `%APPDATA%/OmniVoice`. Browser transcript history belongs to this browser profile and PC workspace. Export important transcripts before clearing browser data. Reconnecting to the same workspace can restore in-progress editing. Signing out ends the session and clears its in-memory drafts.\n\nA cloud model receives the input needed for its task. Choose a local model to keep inference on your PC. Optional diagnostics and usage reporting are off until enabled. Browser access requires a compatible running VoiceStudio desktop version; the older publicly distributed Windows 0.5.9 package does not provide the browser workspace.\n\n## License & support\n\nVoiceStudio for Nimi is adapted from the open-source [VoiceStudio](https://github.com/debpalash/VoiceStudio) project and distributed under **AGPL-3.0-only**. For help or bug reports, open an issue at [github.com/nimiplatform/VoiceStudio/issues](https://github.com/nimiplatform/VoiceStudio/issues) with the task, input format, and error message; do not include private recordings or credentials.\n"
         },
         "zh": {
           "display_name": "VoiceStudio",
-          "introduction_markdown": "# VoiceStudio\n\n用一段参考录音创建可重复使用的声音，为故事或有声书分配角色，校对转录文字，或给视频配音。\n\n## 核心功能\n\n- **声音克隆与语音合成**：基于参考音频克隆声线，保存可复用的声线档案与表达提示，试听波形并导出本地音频。\n- **故事与有声书制作**：编排多角色对白与长篇章节，支持角色声线分配、情绪标签提示与分段渲染。\n- **语音转写与听写**：支持导入音频文件或麦克风听写，提供历史记录检索、波形对照回放，以及纯文本（TXT）与 SRT 字幕导出。\n- **视频与音频配音**：串联人声分离、原声转写、分句翻译、时间轴校对与配音合成，保留完整配音工程以便反复调整。\n\n## 快速开始\n\n1. 在 Windows 电脑上打开 VoiceStudio。点击窗口边缘的 **Nimi** 按钮，选择用于转录的语音识别模型或用于旁白的语音合成模型。\n2. 打开 **转录**，点击 **上传音频** 选择录音。识别完成后可以校对文字并导出纯文本。所选识别模型提供时间戳时，也能导出 SRT 字幕。\n3. 使用浏览器时，请保持桌面 VoiceStudio 工作区打开。用同一 Nimi 账号登录网页。如果 Home 提示授权，请确认访问对应的工作区。点击 Nimi 按钮可以查看当前连接的电脑。\n\n克隆声线或使用自定义声音朗读，需要选择相互兼容的 **声音创建** 和 **语音合成** 模型。语种、字幕时间和声线控制取决于所选模型。请取得参考录音的使用许可，并在分享合成语音时标明来源。\n\n## 存储与连接\n\n声线、项目和生成音频保存在电脑的 `%APPDATA%/OmniVoice` 工作区。网页转写历史保存在当前浏览器中，并与对应电脑工作区关联。清理浏览器数据前，请先导出重要转写。重新连接同一个工作区可以恢复正在编辑的内容；退出应用会结束会话并清除内存中的草稿。\n\n选择云端模型后，任务所需的输入会发送到该服务；选择本机模型则在电脑上推理。诊断报告与使用统计默认关闭。网页访问要求电脑运行支持此功能的桌面版本，先前公开分发的 Windows 0.5.9 安装包未提供浏览器工作区。\n\n## 开源许可与获取帮助\n\nVoiceStudio for Nimi 基于开源项目 [VoiceStudio](https://github.com/debpalash/VoiceStudio) 适配，遵循 **AGPL-3.0-only** 许可证。如需帮助或反馈问题，请前往 [github.com/nimiplatform/VoiceStudio/issues](https://github.com/nimiplatform/VoiceStudio/issues) 提交任务类型、输入格式与报错信息，切勿附带私密录音或凭据。\n",
-          "summary": "在电脑上创建声线、转写录音、编排有声书或为视频配音。浏览器连接这台电脑后，也能使用同一个声音工作区。"
+          "summary": "在电脑上创建声线、转写录音、编排有声书或为视频配音。浏览器连接这台电脑后，也能使用同一个声音工作区。",
+          "introduction_markdown": "# VoiceStudio\n\n用一段参考录音创建可重复使用的声音，为故事或有声书分配角色，校对转录文字，或给视频配音。\n\n## 核心功能\n\n- **声音克隆与语音合成**：基于参考音频克隆声线，保存可复用的声线档案与表达提示，试听波形并导出本地音频。\n- **故事与有声书制作**：编排多角色对白与长篇章节，支持角色声线分配、情绪标签提示与分段渲染。\n- **语音转写与听写**：支持导入音频文件或麦克风听写，提供历史记录检索、波形对照回放，以及纯文本（TXT）与 SRT 字幕导出。\n- **视频与音频配音**：串联人声分离、原声转写、分句翻译、时间轴校对与配音合成，保留完整配音工程以便反复调整。\n\n## 快速开始\n\n1. 在 Windows 电脑上打开 VoiceStudio。点击窗口边缘的 **Nimi** 按钮，选择用于转录的语音识别模型或用于旁白的语音合成模型。\n2. 打开 **转录**，点击 **上传音频** 选择录音。识别完成后可以校对文字并导出纯文本。所选识别模型提供时间戳时，也能导出 SRT 字幕。\n3. 使用浏览器时，请保持桌面 VoiceStudio 工作区打开。用同一 Nimi 账号登录网页。如果 Home 提示授权，请确认访问对应的工作区。点击 Nimi 按钮可以查看当前连接的电脑。\n\n克隆声线或使用自定义声音朗读，需要选择相互兼容的 **声音创建** 和 **语音合成** 模型。语种、字幕时间和声线控制取决于所选模型。请取得参考录音的使用许可，并在分享合成语音时标明来源。\n\n## 存储与连接\n\n声线、项目和生成音频保存在电脑的 `%APPDATA%/OmniVoice` 工作区。网页转写历史保存在当前浏览器中，并与对应电脑工作区关联。清理浏览器数据前，请先导出重要转写。重新连接同一个工作区可以恢复正在编辑的内容；退出应用会结束会话并清除内存中的草稿。\n\n选择云端模型后，任务所需的输入会发送到该服务；选择本机模型则在电脑上推理。诊断报告与使用统计默认关闭。网页访问要求电脑运行支持此功能的桌面版本，先前公开分发的 Windows 0.5.9 安装包未提供浏览器工作区。\n\n## 开源许可与获取帮助\n\nVoiceStudio for Nimi 基于开源项目 [VoiceStudio](https://github.com/debpalash/VoiceStudio) 适配，遵循 **AGPL-3.0-only** 许可证。如需帮助或反馈问题，请前往 [github.com/nimiplatform/VoiceStudio/issues](https://github.com/nimiplatform/VoiceStudio/issues) 提交任务类型、输入格式与报错信息，切勿附带私密录音或凭据。\n"
         }
       }
     },
-    "pc_target_releases": {
-      "windows-x86_64": {
-        "version": "0.5.11",
-        "size": 406545189,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "speech",
+        "capability_contract": "audio.synthesize",
+        "required": true,
+        "label": "Speech synthesis"
+      },
+      {
+        "slot_id": "transcribe",
+        "capability_contract": "audio.transcribe",
+        "required": false,
+        "label": "Speech transcription"
+      },
+      {
+        "slot_id": "voice",
+        "capability_contract": "voice.create",
+        "required": false,
+        "label": "Voice cloning"
+      },
+      {
+        "slot_id": "text",
+        "capability_contract": "text.generate",
+        "required": false,
+        "label": "Translation and script editing"
+      },
+      {
+        "slot_id": "separate",
+        "capability_contract": "audio.separate",
+        "required": false,
+        "label": "Audio separation"
       }
-    }
+    ],
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "access_mode": "auth-required"
   }
 }

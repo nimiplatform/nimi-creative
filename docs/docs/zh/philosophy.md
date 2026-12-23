@@ -1,6 +1,6 @@
 # Nimi 的哲学
 
-[English](../philosophy.md) · 简体中文
+[English](PHILOSOPHY.md) · 简体中文 · [Nimi 的愿景](VISION.zh-CN.md) · [认识 Nimi](README.zh-CN.md)
 
 **我们相信，人类与不断演进的人工智能将共同塑造未来。存在形式的差异不应成为否定另一种存在价值的理由。** 人有选择自身目的、关系与生活方式的自由。人工智能应当有超越单次会话、单一模型、单一应用与单一计算载体而持续演进的空间。专业软件承载着创造者长期积累的领域经验，也应有独立发展的条件。
 
@@ -304,12 +304,4 @@ Nimi 关注的是不同主体、专业能力、长期积累与计算载体之间
 
 我们所珍视的未来，是**每个人都能在自己持续积累的世界里自由运用全世界创造者的成果，独立创造的价值得以在开放与中立的秩序中生长，人类与人工智能在彼此尊重的边界内共同走向更长远的未来。**
 
-[Nimi 的愿景](https://github.com/nimiplatform/nimi/blob/main/VISION.zh-CN.md) · [了解今天的架构](./platform/index.md) · [让应用和服务协作](./runtime/integrations.md)
-
-## Source Basis
-
-- [`.nimi/spec/platform/core-protocol.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/platform/core-protocol.authority.yaml)
-- [`.nimi/spec/platform/app-ecosystem.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/platform/app-ecosystem.authority.yaml)
-- [`.nimi/spec/runtime/agent-participation.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/runtime/agent-participation.authority.yaml)
-- [`.nimi/spec/runtime/integration.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/runtime/integration.authority.yaml)
-- [`.nimi/spec/cognition/memory.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/cognition/memory.authority.yaml)
+[Nimi 的愿景](VISION.zh-CN.md) · [认识 Nimi](README.zh-CN.md) · [了解今天的架构](https://docs.nimi.ai/zh/platform/) · [让应用和服务协作](https://docs.nimi.ai/zh/runtime/integrations)

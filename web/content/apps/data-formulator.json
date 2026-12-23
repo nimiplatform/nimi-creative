@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.data-formulator",
   "slug": "data-formulator",
   "publisher_id": "nimi-official",
@@ -47,10 +46,44 @@
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "0.1.2",
+  "web": {
+    "url": "https://data-formulator.nimi.xyz/",
+    "version": "0.1.2",
+    "client_id": "io.github.nimiplatform.data-formulator.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "none"
+      }
+    }
+  },
   "capabilities": [
     "text.generate"
   ],
-  "primary_genre": "research-learning",
   "secondary_genres": [
     "ai-agents"
   ],
@@ -59,48 +92,58 @@
     "diagrams",
     "local-first"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T19:48:42.972Z",
+  "updated_at": "2026-12-14T19:48:42.972Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/data-formulator",
+  "safety_summary": {
+    "version": "0.1.2",
+    "declared": true
+  },
+  "primary_genre": "research-learning",
   "accent_color": "#206884",
   "surface_tone": "light",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T19:48:42.972Z",
-  "published_at": "2026-12-14T19:48:42.972Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/8736fed26b427f7992e29b08a5f17848083c3ed8477290cb208242be2ca3f833.png"
-      },
       "alt": {
         "en": "Data Formulator",
         "zh": "Data Formulator"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/8736fed26b427f7992e29b08a5f17848083c3ed8477290cb208242be2ca3f833.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "Data Formulator with a movie genre analysis",
+        "zh": "Data Formulator 电影类型分析界面"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/0d3b778f19f11ac623ede31147d2066e14c4676d2b777dbbb113498662ff043d.png",
         "width": 1280,
         "height": 720,
         "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/0d3b778f19f11ac623ede31147d2066e14c4676d2b777dbbb113498662ff043d.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/0d3b778f19f11ac623ede31147d2066e14c4676d2b777dbbb113498662ff043d.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/0d3b778f19f11ac623ede31147d2066e14c4676d2b777dbbb113498662ff043d.w960.webp"
         }
-      },
-      "alt": {
-        "en": "Data Formulator with a movie genre analysis",
-        "zh": "Data Formulator 电影类型分析界面"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "Teal glass columns and copper threads beside an amber flame",
+        "zh": "深色背景上的青绿色柱列、铜色连线与琥珀色火焰"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/df1c581eec2981311e2e6fd20a64d74c950b8f42287d7d8fbef2f94265afc976.png",
         "width": 1680,
         "height": 720,
         "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/df1c581eec2981311e2e6fd20a64d74c950b8f42287d7d8fbef2f94265afc976.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/df1c581eec2981311e2e6fd20a64d74c950b8f42287d7d8fbef2f94265afc976.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/df1c581eec2981311e2e6fd20a64d74c950b8f42287d7d8fbef2f94265afc976.w960.webp"
@@ -109,61 +152,13 @@
       "focal_point": {
         "x": 0.76,
         "y": 0.52
-      },
-      "alt": {
-        "en": "Teal glass columns and copper threads beside an amber flame",
-        "zh": "深色背景上的青绿色柱列、铜色连线与琥珀色火焰"
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/data-formulator",
-  "safety_summary": {
-    "version": "0.1.2",
-    "declared": true
-  },
-  "displayed_version": "0.1.2",
-  "web": {
-    "url": "https://data-formulator.nimi.xyz/",
-    "version": "0.1.2",
-    "client_id": "io.github.nimiplatform.data-formulator.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -174,11 +169,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.data-formulator",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "research-learning",
     "secondary_genres": [
@@ -189,12 +184,14 @@
       "diagrams",
       "local-first"
     ],
+    "accent_color": "#206884",
+    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Data Formulator",
+        "tagline": "Ask questions of a table and compare the answers visually.",
         "summary": "Import data, explore it with an AI analyst, and follow the charts and calculations in a branching Data Thread.",
         "introduction_markdown": "# Data Formulator\n\nExplore a table by asking a question, comparing charts and following up in a Data Thread. Start with the built-in movies dataset, choose the fields you want to compare, then ask how their values differ across groups. Open a previous chart to branch your analysis or assemble a report.\n\nOn the web, sign in with Nimi and connect to the PC running Data Formulator. Use the Nimi button at the edge of the window to choose an analysis model. You can import and explore data before choosing one. The web and desktop apps share your Data Formulator model settings. Your PC runs the analysis and saves the results in the workspace.\n\n## Models and data\n\nSelect a text model that supports tools in Nimi. To work from a screenshot, select a model that also accepts images. The model receives the question and relevant data samples, chart context or images. A cloud model sends that input to its configured service. Check generated calculations and labels against the source before exporting.\n\nThe desktop workspace stores imported tables and saved sessions under `~/Library/Application Support/Data Formulator/workspaces/` on macOS or `%APPDATA%/Data Formulator/workspaces/` on Windows. Each workspace has its own directory. Browser drafts use the current browser profile. Development and installed Desktop profiles are separate. Export a session when moving between profiles. Database and cloud storage connectors can require an account with the source service. Configure these connections on the PC. The Web app connects to your running PC workspace over Nimi's private peer tunnel.\n\nData Formulator was created by Chenglong Wang, Dan Marshall and contributors at Microsoft Research and is distributed under the MIT license. Report problems at [Data Formulator support](https://github.com/nimiplatform/data-formulator/issues).\n",
-        "tagline": "Ask questions of a table and compare the answers visually.",
         "highlights": [
           {
             "id": "chart",
@@ -212,9 +209,9 @@
       },
       "zh": {
         "display_name": "Data Formulator",
+        "tagline": "从一张表开始提问，用图表比较答案。",
         "summary": "导入数据，与 AI 分析助手共同探索。在分析线程中回看图表、核对计算，并从已有结果继续追问。",
         "introduction_markdown": "# Data Formulator\n\n从一张表开始提问、比较图表，并沿着分析记录追问。首次使用可以打开内置电影数据，选择要比较的字段，再询问各组数据的差异。打开之前的图表可以从该处继续探索，也可以把结果整理成报告。\n\n在网页端，使用 Nimi 账号登录并连接运行 Data Formulator 的主电脑。网页和桌面端共用此账号为 Data Formulator 保存的模型配置。可直接导入和浏览表格。提问前，点击窗口侧边的 Nimi 按钮选择分析模型。影片统计等分析在主电脑上执行，生成的结果可在同一会话中重开。\n\n## 模型和数据\n\n在 Nimi 中选择支持工具调用的文本模型。如果要从截图提取表格，还需要模型支持图片输入。模型会收到问题和相关的数据样本、图表上下文或图片。选择云端模型时，这些内容会发送给已配置的模型服务。导出前请对照原始数据核对计算结果和图例。\n\n桌面工作区按目录分别保存导入的表和已保存的会话。macOS 的数据目录是 `~/Library/Application Support/Data Formulator/workspaces/`，Windows 的数据目录是 `%APPDATA%/Data Formulator/workspaces/`。网页草稿使用当前浏览器的存储空间。桌面开发版和安装版使用各自的配置目录，跨配置迁移时请导出会话。请在主 PC 配置数据库和云存储连接，部分数据服务需要登录。网页端通过 Nimi 私有隧道连接你主 PC 上运行的 Data Formulator 工作区。\n\nData Formulator 由微软研究院的 Chenglong Wang、Dan Marshall 和其他贡献者开发，采用 MIT 许可证。遇到问题可以联系[项目支持](https://github.com/nimiplatform/data-formulator/issues)。\n",
-        "tagline": "从一张表开始提问，用图表比较答案。",
         "highlights": [
           {
             "id": "chart",
@@ -233,39 +230,43 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/8736fed26b427f7992e29b08a5f17848083c3ed8477290cb208242be2ca3f833.png"
-        },
         "alt": {
           "en": "Data Formulator",
           "zh": "Data Formulator"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/8736fed26b427f7992e29b08a5f17848083c3ed8477290cb208242be2ca3f833.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "Data Formulator with a movie genre analysis",
+          "zh": "Data Formulator 电影类型分析界面"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/0d3b778f19f11ac623ede31147d2066e14c4676d2b777dbbb113498662ff043d.png",
           "width": 1280,
           "height": 720,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/0d3b778f19f11ac623ede31147d2066e14c4676d2b777dbbb113498662ff043d.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/0d3b778f19f11ac623ede31147d2066e14c4676d2b777dbbb113498662ff043d.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/0d3b778f19f11ac623ede31147d2066e14c4676d2b777dbbb113498662ff043d.w960.webp"
           }
-        },
-        "alt": {
-          "en": "Data Formulator with a movie genre analysis",
-          "zh": "Data Formulator 电影类型分析界面"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "Teal glass columns and copper threads beside an amber flame",
+          "zh": "深色背景上的青绿色柱列、铜色连线与琥珀色火焰"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/df1c581eec2981311e2e6fd20a64d74c950b8f42287d7d8fbef2f94265afc976.png",
           "width": 1680,
           "height": 720,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/df1c581eec2981311e2e6fd20a64d74c950b8f42287d7d8fbef2f94265afc976.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/df1c581eec2981311e2e6fd20a64d74c950b8f42287d7d8fbef2f94265afc976.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/df1c581eec2981311e2e6fd20a64d74c950b8f42287d7d8fbef2f94265afc976.w960.webp"
@@ -274,14 +275,24 @@
         "focal_point": {
           "x": 0.76,
           "y": 0.52
-        },
-        "alt": {
-          "en": "Teal glass columns and copper threads beside an amber flame",
-          "zh": "深色背景上的青绿色柱列、铜色连线与琥珀色火焰"
         }
       },
       "showcase": [
         {
+          "alt": {
+            "en": "The Movies analysis thread beside a chart and a seven-row rating table.",
+            "zh": "电影分析线程右侧显示分级统计柱状图及七行结果表。"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/87e1862b586962a77b2f29aa2840e5d95b3ff621586855e1574f6722b3656b31.png",
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/87e1862b586962a77b2f29aa2840e5d95b3ff621586855e1574f6722b3656b31.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/87e1862b586962a77b2f29aa2840e5d95b3ff621586855e1574f6722b3656b31.w960.webp"
+            }
+          },
           "id": "ratings",
           "kind": "poster",
           "target_carrier": "hosted-web",
@@ -293,23 +304,23 @@
           "caption": {
             "en": "A browser analysis of the Movies sample shows the rating counts in a chart and a table.",
             "zh": "在浏览器分析电影示例，查看各分级的影片数量，并用结果表核对柱状图。"
-          },
-          "default": {
-            "width": 1440,
-            "height": 810,
-            "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/87e1862b586962a77b2f29aa2840e5d95b3ff621586855e1574f6722b3656b31.png",
-            "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/87e1862b586962a77b2f29aa2840e5d95b3ff621586855e1574f6722b3656b31.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/87e1862b586962a77b2f29aa2840e5d95b3ff621586855e1574f6722b3656b31.w960.webp"
-            }
-          },
-          "alt": {
-            "en": "The Movies analysis thread beside a chart and a seven-row rating table.",
-            "zh": "电影分析线程右侧显示分级统计柱状图及七行结果表。"
           }
         },
         {
+          "alt": {
+            "en": "Genre counts and the analyst's answer beside the Data Thread",
+            "zh": "数据线程旁显示各电影类型数量和分析回答"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/b8b2be50c2612a27d3b02781388823dc75652d65d9597aed5013a8db9800a4f7.png",
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/b8b2be50c2612a27d3b02781388823dc75652d65d9597aed5013a8db9800a4f7.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/b8b2be50c2612a27d3b02781388823dc75652d65d9597aed5013a8db9800a4f7.w960.webp"
+            }
+          },
           "id": "analysis",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -321,23 +332,23 @@
           "caption": {
             "en": "A question in Chinese produced a bar chart and a count table for the built-in movies dataset.",
             "zh": "对内置电影数据提出中文问题后生成的柱状图和计数表。"
-          },
-          "default": {
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/b8b2be50c2612a27d3b02781388823dc75652d65d9597aed5013a8db9800a4f7.png",
-            "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/b8b2be50c2612a27d3b02781388823dc75652d65d9597aed5013a8db9800a4f7.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/b8b2be50c2612a27d3b02781388823dc75652d65d9597aed5013a8db9800a4f7.w960.webp"
-            }
-          },
-          "alt": {
-            "en": "Genre counts and the analyst's answer beside the Data Thread",
-            "zh": "数据线程旁显示各电影类型数量和分析回答"
           }
         },
         {
+          "alt": {
+            "en": "Movie analysis threads with an open report",
+            "zh": "电影分析线程和已打开的报告"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/ea4a520e494e2c19e0fec8fab9df885b093351b5305f122ef4e89a5b866e7c78.png",
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/ea4a520e494e2c19e0fec8fab9df885b093351b5305f122ef4e89a5b866e7c78.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/ea4a520e494e2c19e0fec8fab9df885b093351b5305f122ef4e89a5b866e7c78.w960.webp"
+            }
+          },
           "id": "threads",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -349,65 +360,20 @@
           "caption": {
             "en": "The built-in Movies workspace opens with saved charts and an editable report.",
             "zh": "打开内置电影工作区可查看已保存的图表和可编辑报告。"
-          },
-          "default": {
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/ea4a520e494e2c19e0fec8fab9df885b093351b5305f122ef4e89a5b866e7c78.png",
-            "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/ea4a520e494e2c19e0fec8fab9df885b093351b5305f122ef4e89a5b866e7c78.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.data-formulator/ea4a520e494e2c19e0fec8fab9df885b093351b5305f122ef4e89a5b866e7c78.w960.webp"
-            }
-          },
-          "alt": {
-            "en": "Movie analysis threads with an open report",
-            "zh": "电影分析线程和已打开的报告"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#206884",
-    "surface_tone": "light"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "io.github.nimiplatform.data-formulator",
     "version": "0.1.2",
-    "display_name": "Data Formulator",
-    "summary": "Import data, explore it with an AI analyst, and follow the charts and calculations in a branching Data Thread.",
     "readme_markdown": "# Data Formulator\n\nExplore a table by asking a question, comparing charts and following up in a Data Thread. Start with the built-in movies dataset, choose the fields you want to compare, then ask how their values differ across groups. Open a previous chart to branch your analysis or assemble a report.\n\nOn the web, sign in with Nimi and connect to the PC running Data Formulator. Use the Nimi button at the edge of the window to choose an analysis model. You can import and explore data before choosing one. The web and desktop apps share your Data Formulator model settings. Your PC runs the analysis and saves the results in the workspace.\n\n## Models and data\n\nSelect a text model that supports tools in Nimi. To work from a screenshot, select a model that also accepts images. The model receives the question and relevant data samples, chart context or images. A cloud model sends that input to its configured service. Check generated calculations and labels against the source before exporting.\n\nThe desktop workspace stores imported tables and saved sessions under `~/Library/Application Support/Data Formulator/workspaces/` on macOS or `%APPDATA%/Data Formulator/workspaces/` on Windows. Each workspace has its own directory. Browser drafts use the current browser profile. Development and installed Desktop profiles are separate. Export a session when moving between profiles. Database and cloud storage connectors can require an account with the source service. Configure these connections on the PC. The Web app connects to your running PC workspace over Nimi's private peer tunnel.\n\nData Formulator was created by Chenglong Wang, Dan Marshall and contributors at Microsoft Research and is distributed under the MIT license. Report problems at [Data Formulator support](https://github.com/nimiplatform/data-formulator/issues).\n",
     "release_notes_markdown": "# Data Formulator 0.1.2 for Nimi\n\n- Keep the bundled Python environment together when the macOS app moves between folders.\n- Explore a table and compare charts before choosing an AI model. Choose an analysis model in Nimi Center when you want help with a calculation.\n- Branch a Data Thread to try another analysis. Export a session to move your work between desktop profiles.\n- Connect the Web app to the PC running your workspace. Model changes preserve your current question.\n\nA cloud model receives the samples, questions and chart context you submit. Check generated calculations against your source data before exporting.\n",
+    "author": "Chenglong Wang, Dan Marshall and Microsoft Research contributors",
     "license": {
       "identifier": "MIT",
       "text": "    MIT License\n\n    Copyright (c) Microsoft Corporation.\n\n    Permission is hereby granted, free of charge, to any person obtaining a copy\n    of this software and associated documentation files (the \"Software\"), to deal\n    in the Software without restriction, including without limitation the rights\n    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n    copies of the Software, and to permit persons to whom the Software is\n    furnished to do so, subject to the following conditions:\n\n    The above copyright notice and this permission notice shall be included in all\n    copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n    SOFTWARE\n"
     },
-    "author": "Chenglong Wang, Dan Marshall and Microsoft Research contributors",
-    "homepage_url": "https://github.com/nimiplatform/data-formulator",
-    "support_url": "https://github.com/nimiplatform/data-formulator/issues",
-    "carriers": [
-      "native",
-      "web"
-    ],
-    "surface_tone": "light",
-    "access_mode": "auth-required",
-    "app_access": [
-      "runtime.consume",
-      "remote.tunnel"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "text.generate",
-        "description": "Primary AI analyst model for table exploration, code generation, and chart recommendations.",
-        "label": "Analysis Model",
-        "required": true,
-        "slot_id": "main"
-      }
-    ],
-    "capability_contract_refs": [
-      "text.generate"
-    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -423,34 +389,41 @@
         }
       ]
     },
+    "app_access": [
+      "runtime.consume",
+      "remote.tunnel"
+    ],
+    "capability_contract_refs": [
+      "text.generate"
+    ],
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
         "outputs": [
           {
-            "export_visible_marking": "absent",
+            "modality": "text",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "text",
             "publication_control": "not-applicable"
           }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "optional",
         "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -458,31 +431,28 @@
       "locales": {
         "en": {
           "display_name": "Data Formulator",
-          "introduction_markdown": "# Data Formulator\n\nExplore a table by asking a question, comparing charts and following up in a Data Thread. Start with the built-in movies dataset, choose the fields you want to compare, then ask how their values differ across groups. Open a previous chart to branch your analysis or assemble a report.\n\nOn the web, sign in with Nimi and connect to the PC running Data Formulator. Use the Nimi button at the edge of the window to choose an analysis model. You can import and explore data before choosing one. The web and desktop apps share your Data Formulator model settings. Your PC runs the analysis and saves the results in the workspace.\n\n## Models and data\n\nSelect a text model that supports tools in Nimi. To work from a screenshot, select a model that also accepts images. The model receives the question and relevant data samples, chart context or images. A cloud model sends that input to its configured service. Check generated calculations and labels against the source before exporting.\n\nThe desktop workspace stores imported tables and saved sessions under `~/Library/Application Support/Data Formulator/workspaces/` on macOS or `%APPDATA%/Data Formulator/workspaces/` on Windows. Each workspace has its own directory. Browser drafts use the current browser profile. Development and installed Desktop profiles are separate. Export a session when moving between profiles. Database and cloud storage connectors can require an account with the source service. Configure these connections on the PC. The Web app connects to your running PC workspace over Nimi's private peer tunnel.\n\nData Formulator was created by Chenglong Wang, Dan Marshall and contributors at Microsoft Research and is distributed under the MIT license. Report problems at [Data Formulator support](https://github.com/nimiplatform/data-formulator/issues).\n",
-          "summary": "Import data, explore it with an AI analyst, and follow the charts and calculations in a branching Data Thread."
+          "summary": "Import data, explore it with an AI analyst, and follow the charts and calculations in a branching Data Thread.",
+          "introduction_markdown": "# Data Formulator\n\nExplore a table by asking a question, comparing charts and following up in a Data Thread. Start with the built-in movies dataset, choose the fields you want to compare, then ask how their values differ across groups. Open a previous chart to branch your analysis or assemble a report.\n\nOn the web, sign in with Nimi and connect to the PC running Data Formulator. Use the Nimi button at the edge of the window to choose an analysis model. You can import and explore data before choosing one. The web and desktop apps share your Data Formulator model settings. Your PC runs the analysis and saves the results in the workspace.\n\n## Models and data\n\nSelect a text model that supports tools in Nimi. To work from a screenshot, select a model that also accepts images. The model receives the question and relevant data samples, chart context or images. A cloud model sends that input to its configured service. Check generated calculations and labels against the source before exporting.\n\nThe desktop workspace stores imported tables and saved sessions under `~/Library/Application Support/Data Formulator/workspaces/` on macOS or `%APPDATA%/Data Formulator/workspaces/` on Windows. Each workspace has its own directory. Browser drafts use the current browser profile. Development and installed Desktop profiles are separate. Export a session when moving between profiles. Database and cloud storage connectors can require an account with the source service. Configure these connections on the PC. The Web app connects to your running PC workspace over Nimi's private peer tunnel.\n\nData Formulator was created by Chenglong Wang, Dan Marshall and contributors at Microsoft Research and is distributed under the MIT license. Report problems at [Data Formulator support](https://github.com/nimiplatform/data-formulator/issues).\n"
         },
         "zh": {
           "display_name": "Data Formulator",
-          "introduction_markdown": "# Data Formulator\n\n从一张表开始提问、比较图表，并沿着分析记录追问。首次使用可以打开内置电影数据，选择要比较的字段，再询问各组数据的差异。打开之前的图表可以从该处继续探索，也可以把结果整理成报告。\n\n在网页端，使用 Nimi 账号登录并连接运行 Data Formulator 的主电脑。网页和桌面端共用此账号为 Data Formulator 保存的模型配置。可直接导入和浏览表格。提问前，点击窗口侧边的 Nimi 按钮选择分析模型。影片统计等分析在主电脑上执行，生成的结果可在同一会话中重开。\n\n## 模型和数据\n\n在 Nimi 中选择支持工具调用的文本模型。如果要从截图提取表格，还需要模型支持图片输入。模型会收到问题和相关的数据样本、图表上下文或图片。选择云端模型时，这些内容会发送给已配置的模型服务。导出前请对照原始数据核对计算结果和图例。\n\n桌面工作区按目录分别保存导入的表和已保存的会话。macOS 的数据目录是 `~/Library/Application Support/Data Formulator/workspaces/`，Windows 的数据目录是 `%APPDATA%/Data Formulator/workspaces/`。网页草稿使用当前浏览器的存储空间。桌面开发版和安装版使用各自的配置目录，跨配置迁移时请导出会话。请在主 PC 配置数据库和云存储连接，部分数据服务需要登录。网页端通过 Nimi 私有隧道连接你主 PC 上运行的 Data Formulator 工作区。\n\nData Formulator 由微软研究院的 Chenglong Wang、Dan Marshall 和其他贡献者开发，采用 MIT 许可证。遇到问题可以联系[项目支持](https://github.com/nimiplatform/data-formulator/issues)。\n",
-          "summary": "导入数据，与 AI 分析助手共同探索。在分析线程中回看图表、核对计算，并从已有结果继续追问。"
+          "summary": "导入数据，与 AI 分析助手共同探索。在分析线程中回看图表、核对计算，并从已有结果继续追问。",
+          "introduction_markdown": "# Data Formulator\n\n从一张表开始提问、比较图表，并沿着分析记录追问。首次使用可以打开内置电影数据，选择要比较的字段，再询问各组数据的差异。打开之前的图表可以从该处继续探索，也可以把结果整理成报告。\n\n在网页端，使用 Nimi 账号登录并连接运行 Data Formulator 的主电脑。网页和桌面端共用此账号为 Data Formulator 保存的模型配置。可直接导入和浏览表格。提问前，点击窗口侧边的 Nimi 按钮选择分析模型。影片统计等分析在主电脑上执行，生成的结果可在同一会话中重开。\n\n## 模型和数据\n\n在 Nimi 中选择支持工具调用的文本模型。如果要从截图提取表格，还需要模型支持图片输入。模型会收到问题和相关的数据样本、图表上下文或图片。选择云端模型时，这些内容会发送给已配置的模型服务。导出前请对照原始数据核对计算结果和图例。\n\n桌面工作区按目录分别保存导入的表和已保存的会话。macOS 的数据目录是 `~/Library/Application Support/Data Formulator/workspaces/`，Windows 的数据目录是 `%APPDATA%/Data Formulator/workspaces/`。网页草稿使用当前浏览器的存储空间。桌面开发版和安装版使用各自的配置目录，跨配置迁移时请导出会话。请在主 PC 配置数据库和云存储连接，部分数据服务需要登录。网页端通过 Nimi 私有隧道连接你主 PC 上运行的 Data Formulator 工作区。\n\nData Formulator 由微软研究院的 Chenglong Wang、Dan Marshall 和其他贡献者开发，采用 MIT 许可证。遇到问题可以联系[项目支持](https://github.com/nimiplatform/data-formulator/issues)。\n"
         }
       }
     },
-    "pc_target_releases": {
-      "macos-aarch64": {
-        "version": "0.1.2",
-        "size": 339327398,
-        "os": "macos",
-        "arch": "arm64",
-        "runtime_kind": "native"
-      },
-      "windows-x86_64": {
-        "version": "0.1.2",
-        "size": 390801634,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Analysis Model"
       }
-    }
+    ],
+    "carriers": [
+      "native",
+      "web"
+    ],
+    "access_mode": "auth-required"
   }
 }

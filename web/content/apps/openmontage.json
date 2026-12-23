@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "openmontage.studio",
   "slug": "openmontage",
   "publisher_id": "nimi-official",
@@ -47,6 +46,65 @@
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "0.1.5",
+  "web": {
+    "url": "https://openmontage.nimi.xyz/",
+    "version": "0.1.5",
+    "client_id": "openmontage.studio.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "video",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    }
+  },
   "capabilities": [
     "audio.synthesize",
     "audio.transcribe",
@@ -55,7 +113,6 @@
     "text.generate",
     "video.generate"
   ],
-  "primary_genre": "video-media",
   "secondary_genres": [
     "creative-studio"
   ],
@@ -64,56 +121,62 @@
     "audio",
     "editing"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T19:53:06.698Z",
+  "updated_at": "2026-12-14T19:53:06.698Z",
+  "blocked": false,
+  "license": "AGPL-3.0-only",
+  "repository": "https://github.com/nimiplatform/OpenMontage",
+  "safety_summary": {
+    "version": "0.1.5",
+    "declared": true
+  },
+  "primary_genre": "video-media",
   "accent_color": "#EFAE45",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T19:53:06.698Z",
-  "published_at": "2026-12-14T19:53:06.698Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/openmontage.studio/2463d7cdf321cef450e8271c2b142ccb6933634bbe28ed4850946817170031db.png"
-      },
       "alt": {
         "en": "OpenMontage",
         "zh": "OpenMontage"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/openmontage.studio/2463d7cdf321cef450e8271c2b142ccb6933634bbe28ed4850946817170031db.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "A metal editing reel on an amber-lit cutting table.",
+        "zh": "暖色剪辑台上的金属胶片卷。"
+      },
       "default": {
+        "url": "https://media.nimi.ai/openmontage.studio/7f9400eaf75303a9a57013de9123ee62c7067d2000472669441d57d68ed9d90a.webp",
         "width": 1280,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/openmontage.studio/7f9400eaf75303a9a57013de9123ee62c7067d2000472669441d57d68ed9d90a.webp",
         "variants": {
           "w480": "https://media.nimi.ai/openmontage.studio/7f9400eaf75303a9a57013de9123ee62c7067d2000472669441d57d68ed9d90a.w480.webp",
           "w960": "https://media.nimi.ai/openmontage.studio/7f9400eaf75303a9a57013de9123ee62c7067d2000472669441d57d68ed9d90a.w960.webp"
         }
-      },
-      "alt": {
-        "en": "A metal editing reel on an amber-lit cutting table.",
-        "zh": "暖色剪辑台上的金属胶片卷。"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "A strip of film curls past a reel on the right of a dark editing table.",
+        "zh": "深色剪辑台右侧，胶片从金属卷盘上舒展开来。"
+      },
       "default": {
+        "url": "https://media.nimi.ai/openmontage.studio/0a6d70c73e062980baa6d0b6e779b7b8e539a112b7c9f83a533a73e5ac814e2b.webp",
         "width": 1960,
         "height": 840,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/openmontage.studio/0a6d70c73e062980baa6d0b6e779b7b8e539a112b7c9f83a533a73e5ac814e2b.webp",
         "variants": {
           "w480": "https://media.nimi.ai/openmontage.studio/0a6d70c73e062980baa6d0b6e779b7b8e539a112b7c9f83a533a73e5ac814e2b.w480.webp",
           "w960": "https://media.nimi.ai/openmontage.studio/0a6d70c73e062980baa6d0b6e779b7b8e539a112b7c9f83a533a73e5ac814e2b.w960.webp"
         }
-      },
-      "alt": {
-        "en": "A strip of film curls past a reel on the right of a dark editing table.",
-        "zh": "深色剪辑台右侧，胶片从金属卷盘上舒展开来。"
       },
       "focal_point": {
         "x": 0.7,
@@ -121,78 +184,10 @@
       }
     }
   },
-  "license": "AGPL-3.0-only",
-  "repository": "https://github.com/nimiplatform/OpenMontage",
-  "safety_summary": {
-    "version": "0.1.5",
-    "declared": true
-  },
-  "displayed_version": "0.1.5",
-  "web": {
-    "url": "https://openmontage.nimi.xyz/",
-    "version": "0.1.5",
-    "client_id": "openmontage.studio.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "video",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": false,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -203,11 +198,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "openmontage.studio",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "video-media",
     "secondary_genres": [
@@ -218,12 +213,14 @@
       "audio",
       "editing"
     ],
+    "accent_color": "#EFAE45",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "OpenMontage",
+        "tagline": "Turn a brief into a narrated film, one scene at a time.",
         "summary": "Produce narrated videos from source footage and generated media, with transcription, subtitles and local rendering powered by Nimi.",
         "introduction_markdown": "# OpenMontage\n\nMake a 720p video from your own footage, narration or notes. Review the shots, listen to the audio and check subtitle timing before you save the finished MP4.\n\n## Start a production\n\nLaunch OpenMontage from Nimi Home and select **新建制作** in Backlot. The studio uses Simplified Chinese. Open **Nimi Center** from the side of the studio to choose models. When a task needs a model, its selection button opens the corresponding setting directly.\n\n- **自备材料快速解说** creates an illustrated explainer. Enter a brief for a proposed script, or paste your own narration with blank lines between scenes. Add an image description to each scene. Approve the plan to generate missing images and speech. Review or redo individual assets before rendering.\n- **混合素材制作** combines imported pictures, video and audio with generated media. You can transcribe a source range, revise the text, set source trims and playback speed, and add music. For instrumental music, leave lyrics blank and select a model that supports it.\n- **出镜口播** keeps the picture and voice from one MP4 or WebM recording up to 64 MiB. Choose a range of at least one second. Select a speech recognition model that returns word times, then click **转写此范围**. Check the transcript in **剧本**. Confirm the cut and speed to align captions with the original speech. This workflow needs no generated visuals or replacement voice.\n\nUse **字幕** to adjust text, timing, placement and font size. Export SRT or VTT separately, or apply the captions and render again. In **成片**, check the picture and sound and download the MP4. Project export does not post to a social account.\n\n## Work from another device\n\nKeep Nimi Home and OpenMontage running on your PC. Open the [web companion](https://nimi.ai/apps/openmontage) under the same account and allow the media operations you need. The PC processes and renders the media. Desktop, browser and Android registrations have separate project libraries.\n\nAfter a disconnect, reconnect and select **读取原合成结果** to retrieve the original render. Keep the PC app open until the result is saved. On Android, stay in the app while choosing where to save files.\n\n## Data, costs and limits\n\nFiles, drafts and job references are stored in the app workspace on your PC. A cloud model receives the material needed for its task and may incur charges. The studio has no price quote. Check an uncertain submission before starting another job.\n\nThe desktop app targets Windows x64 and Apple Silicon Macs. Rendering uses a horizontal 1280 × 720 canvas. A source or preview can be up to 128 MiB. All inputs for a single render must fit in 64 MiB. The other workflow descriptions in the catalogue depend on additional tools. Automated dubbing, avatars, stock retrieval, layered effects and word-by-word highlighting are unavailable here.\n\nOpenMontage for Nimi is adapted from [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) under the AGPL-3.0-only license. [Report a problem](https://github.com/nimiplatform/OpenMontage/issues) with the app version and the step that failed. Keep credentials and private footage out of the report.\n",
-        "tagline": "Turn a brief into a narrated film, one scene at a time.",
         "highlights": [
           {
             "id": "write",
@@ -247,9 +244,9 @@
       },
       "zh": {
         "display_name": "OpenMontage",
+        "tagline": "把一段材料做成有画面、有旁白的短片。",
         "summary": "先改剧本、审阅每个分镜和配图，试听旁白后再交给主电脑合成 720p 视频。",
         "introduction_markdown": "# OpenMontage\n\n用已有的实拍视频、旁白或文字提纲制作 720p 短片。可以逐步确认分镜、检查原声或配音、校对字幕，最后下载 MP4。\n\n## 新建制作\n\n从 Nimi Home 打开 OpenMontage，在 Backlot 项目库点 **新建制作**。需要模型时，点侧边的 **Nimi** 按钮选择。\n\n- **自备材料快速解说**适合图文解说。可以输入要点起草剧本，或直接粘贴旁白，用空行分隔场景。逐项填写画面描述，确认分镜后再生成配图和旁白。合成前可以单独重做某一项。\n- **混合素材制作**可以把导入的图片、视频和音频与生成素材编排到一起。选取音视频片段转写，校对文字，再安排镜头、裁切区间、播放速度和配乐。制作纯音乐时，请选择支持纯音乐的模型并留空歌词。\n- **出镜口播**保留一段实拍视频的原始画面与声音。导入不超过 64 MiB 的 MP4 或 WebM，选定至少一秒的范围，选择支持词语时间戳的转写模型，点 **转写此范围**。到「剧本」里逐句校对文字。确认剪辑范围和速度后，字幕会按原声重新排列。此流程无需生成画面或另行配音。\n\n在「字幕」里修改字幕的文字、时间、位置和字号。可以单独导出 SRT 或 VTT，也可以应用字幕后重新合成。在「成片」中核对画面和声音，下载 MP4。导出到项目不会发布到社交平台。\n\n## 从其他设备制作\n\n在电脑上保持 Nimi Home 和 OpenMontage 运行。使用同一账号登录[网页版](https://nimi.ai/apps/openmontage)，在电脑上允许需要的媒体操作。素材处理和合成由电脑执行。桌面、浏览器与 Android 登记的项目库彼此独立。\n\n合成时断线，重连后点 **读取原合成结果**。结果保存前请保持电脑端应用运行。在 Android 上选择文件保存位置时请勿退出应用。\n\n## 资料、费用和限制\n\n素材、草稿和任务记录保存在电脑的应用工作区。云端模型会收到所选任务需要的内容，可能产生费用。界面暂不提供报价。若提交结果不明确，请先核对原任务，再决定是否重做。\n\n桌面端支持 Windows x64 和 Apple 芯片 Mac。成片为横向 1280 × 720。单个源文件或预览文件最大 128 MiB，一次合成的输入总量最大 64 MiB。目录中其余流程依赖额外工具，暂不提供自动译配、数字人、库存素材检索、多层特效和逐词高亮。\n\n本应用基于 [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) 适配，沿用 AGPL-3.0-only 许可。[反馈问题](https://github.com/nimiplatform/OpenMontage/issues)时请附上应用版本和出错步骤，并去掉凭据和私人素材。\n",
-        "tagline": "把一段材料做成有画面、有旁白的短片。",
         "highlights": [
           {
             "id": "write",
@@ -274,47 +271,47 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/openmontage.studio/2463d7cdf321cef450e8271c2b142ccb6933634bbe28ed4850946817170031db.png"
-        },
         "alt": {
           "en": "OpenMontage",
           "zh": "OpenMontage"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/openmontage.studio/2463d7cdf321cef450e8271c2b142ccb6933634bbe28ed4850946817170031db.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "A metal editing reel on an amber-lit cutting table.",
+          "zh": "暖色剪辑台上的金属胶片卷。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/openmontage.studio/7f9400eaf75303a9a57013de9123ee62c7067d2000472669441d57d68ed9d90a.webp",
           "width": 1280,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/openmontage.studio/7f9400eaf75303a9a57013de9123ee62c7067d2000472669441d57d68ed9d90a.webp",
           "variants": {
             "w480": "https://media.nimi.ai/openmontage.studio/7f9400eaf75303a9a57013de9123ee62c7067d2000472669441d57d68ed9d90a.w480.webp",
             "w960": "https://media.nimi.ai/openmontage.studio/7f9400eaf75303a9a57013de9123ee62c7067d2000472669441d57d68ed9d90a.w960.webp"
           }
-        },
-        "alt": {
-          "en": "A metal editing reel on an amber-lit cutting table.",
-          "zh": "暖色剪辑台上的金属胶片卷。"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "A strip of film curls past a reel on the right of a dark editing table.",
+          "zh": "深色剪辑台右侧，胶片从金属卷盘上舒展开来。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/openmontage.studio/0a6d70c73e062980baa6d0b6e779b7b8e539a112b7c9f83a533a73e5ac814e2b.webp",
           "width": 1960,
           "height": 840,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/openmontage.studio/0a6d70c73e062980baa6d0b6e779b7b8e539a112b7c9f83a533a73e5ac814e2b.webp",
           "variants": {
             "w480": "https://media.nimi.ai/openmontage.studio/0a6d70c73e062980baa6d0b6e779b7b8e539a112b7c9f83a533a73e5ac814e2b.w480.webp",
             "w960": "https://media.nimi.ai/openmontage.studio/0a6d70c73e062980baa6d0b6e779b7b8e539a112b7c9f83a533a73e5ac814e2b.w960.webp"
           }
-        },
-        "alt": {
-          "en": "A strip of film curls past a reel on the right of a dark editing table.",
-          "zh": "深色剪辑台右侧，胶片从金属卷盘上舒展开来。"
         },
         "focal_point": {
           "x": 0.7,
@@ -323,6 +320,20 @@
       },
       "showcase": [
         {
+          "alt": {
+            "en": "Web studio preview of the red paper-plane film.",
+            "zh": "网页制片台中红色纸飞机的成片预览。"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/openmontage.studio/0b3991df0ec996dd877d9aba578f46ddff02052ed47b90e236daf7735cf6fd63.webp",
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/openmontage.studio/0b3991df0ec996dd877d9aba578f46ddff02052ed47b90e236daf7735cf6fd63.w480.webp",
+              "w960": "https://media.nimi.ai/openmontage.studio/0b3991df0ec996dd877d9aba578f46ddff02052ed47b90e236daf7735cf6fd63.w960.webp"
+            }
+          },
           "id": "render",
           "kind": "poster",
           "target_carrier": "hosted-web",
@@ -334,23 +345,23 @@
           "caption": {
             "en": "The Web studio receives the rendered paper-plane film from the primary PC.",
             "zh": "主电脑完成《纸飞机的滑翔》后，可在网页制片台直接播放。"
-          },
-          "default": {
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/webp",
-            "url": "https://media.nimi.ai/openmontage.studio/0b3991df0ec996dd877d9aba578f46ddff02052ed47b90e236daf7735cf6fd63.webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/openmontage.studio/0b3991df0ec996dd877d9aba578f46ddff02052ed47b90e236daf7735cf6fd63.w480.webp",
-              "w960": "https://media.nimi.ai/openmontage.studio/0b3991df0ec996dd877d9aba578f46ddff02052ed47b90e236daf7735cf6fd63.w960.webp"
-            }
-          },
-          "alt": {
-            "en": "Web studio preview of the red paper-plane film.",
-            "zh": "网页制片台中红色纸飞机的成片预览。"
           }
         },
         {
+          "alt": {
+            "en": "Scene inspector with an illustration and its editable narration.",
+            "zh": "场景审阅面板展示配图与可修改的旁白。"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/openmontage.studio/1d940859c7a93bfa711b663f858430ca36e523e4064532bd6f4afc00e087f419.webp",
+            "width": 1680,
+            "height": 945,
+            "media_type": "image/webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/openmontage.studio/1d940859c7a93bfa711b663f858430ca36e523e4064532bd6f4afc00e087f419.w480.webp",
+              "w960": "https://media.nimi.ai/openmontage.studio/1d940859c7a93bfa711b663f858430ca36e523e4064532bd6f4afc00e087f419.w960.webp"
+            }
+          },
           "id": "storyboard",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -362,23 +373,23 @@
           "caption": {
             "en": "Open a scene to edit its script, inspect the picture, and review the narration.",
             "zh": "打开分镜，校对剧本、检查配图并试听旁白。"
-          },
-          "default": {
-            "width": 1680,
-            "height": 945,
-            "media_type": "image/webp",
-            "url": "https://media.nimi.ai/openmontage.studio/1d940859c7a93bfa711b663f858430ca36e523e4064532bd6f4afc00e087f419.webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/openmontage.studio/1d940859c7a93bfa711b663f858430ca36e523e4064532bd6f4afc00e087f419.w480.webp",
-              "w960": "https://media.nimi.ai/openmontage.studio/1d940859c7a93bfa711b663f858430ca36e523e4064532bd6f4afc00e087f419.w960.webp"
-            }
-          },
-          "alt": {
-            "en": "Scene inspector with an illustration and its editable narration.",
-            "zh": "场景审阅面板展示配图与可修改的旁白。"
           }
         },
         {
+          "alt": {
+            "en": "Subtitle editor with cue times and placement options.",
+            "zh": "字幕编辑器中的起止时间与位置设置。"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/openmontage.studio/425259065fd22b93f9cb9a238df4b69c0046a00112fe6561893d8403669853e7.webp",
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/openmontage.studio/425259065fd22b93f9cb9a238df4b69c0046a00112fe6561893d8403669853e7.w480.webp",
+              "w960": "https://media.nimi.ai/openmontage.studio/425259065fd22b93f9cb9a238df4b69c0046a00112fe6561893d8403669853e7.w960.webp"
+            }
+          },
           "id": "captions",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -390,97 +401,27 @@
           "caption": {
             "en": "Match subtitle timings to the recorded narration and choose the on-screen placement.",
             "zh": "对照旁白修改每条字幕的时间和显示位置。"
-          },
-          "default": {
-            "width": 1440,
-            "height": 810,
-            "media_type": "image/webp",
-            "url": "https://media.nimi.ai/openmontage.studio/425259065fd22b93f9cb9a238df4b69c0046a00112fe6561893d8403669853e7.webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/openmontage.studio/425259065fd22b93f9cb9a238df4b69c0046a00112fe6561893d8403669853e7.w480.webp",
-              "w960": "https://media.nimi.ai/openmontage.studio/425259065fd22b93f9cb9a238df4b69c0046a00112fe6561893d8403669853e7.w960.webp"
-            }
-          },
-          "alt": {
-            "en": "Subtitle editor with cue times and placement options.",
-            "zh": "字幕编辑器中的起止时间与位置设置。"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#EFAE45",
-    "surface_tone": "dark"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "openmontage.studio",
     "version": "0.1.5",
-    "display_name": "OpenMontage",
-    "summary": "Produce narrated videos from source footage and generated media, with transcription, subtitles and local rendering powered by Nimi.",
     "readme_markdown": "# OpenMontage\n\nMake a 720p video from your own footage, narration or notes. Review the shots, listen to the audio and check subtitle timing before you save the finished MP4.\n\n## Start a production\n\nLaunch OpenMontage from Nimi Home and select **新建制作** in Backlot. The studio uses Simplified Chinese. Open **Nimi Center** from the side of the studio to choose models. When a task needs a model, its selection button opens the corresponding setting directly.\n\n- **自备材料快速解说** creates an illustrated explainer. Enter a brief for a proposed script, or paste your own narration with blank lines between scenes. Add an image description to each scene. Approve the plan to generate missing images and speech. Review or redo individual assets before rendering.\n- **混合素材制作** combines imported pictures, video and audio with generated media. You can transcribe a source range, revise the text, set source trims and playback speed, and add music. For instrumental music, leave lyrics blank and select a model that supports it.\n- **出镜口播** keeps the picture and voice from one MP4 or WebM recording up to 64 MiB. Choose a range of at least one second. Select a speech recognition model that returns word times, then click **转写此范围**. Check the transcript in **剧本**. Confirm the cut and speed to align captions with the original speech. This workflow needs no generated visuals or replacement voice.\n\nUse **字幕** to adjust text, timing, placement and font size. Export SRT or VTT separately, or apply the captions and render again. In **成片**, check the picture and sound and download the MP4. Project export does not post to a social account.\n\n## Work from another device\n\nKeep Nimi Home and OpenMontage running on your PC. Open the [web companion](https://nimi.ai/apps/openmontage) under the same account and allow the media operations you need. The PC processes and renders the media. Desktop, browser and Android registrations have separate project libraries.\n\nAfter a disconnect, reconnect and select **读取原合成结果** to retrieve the original render. Keep the PC app open until the result is saved. On Android, stay in the app while choosing where to save files.\n\n## Data, costs and limits\n\nFiles, drafts and job references are stored in the app workspace on your PC. A cloud model receives the material needed for its task and may incur charges. The studio has no price quote. Check an uncertain submission before starting another job.\n\nThe desktop app targets Windows x64 and Apple Silicon Macs. Rendering uses a horizontal 1280 × 720 canvas. A source or preview can be up to 128 MiB. All inputs for a single render must fit in 64 MiB. The other workflow descriptions in the catalogue depend on additional tools. Automated dubbing, avatars, stock retrieval, layered effects and word-by-word highlighting are unavailable here.\n\nOpenMontage for Nimi is adapted from [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) under the AGPL-3.0-only license. [Report a problem](https://github.com/nimiplatform/OpenMontage/issues) with the app version and the step that failed. Keep credentials and private footage out of the report.\n",
     "release_notes_markdown": "# 0.1.5 — Edit a talking-head video with its original audio\n\n- When a request times out, check its status and charges before submitting again. OpenMontage now distinguishes a cancellation from an unconfirmed result.\n- Select a range from an MP4 or WebM recording, review the transcript and adjust the cut and speed. Captions follow the original speech.\n- After a disconnection, reconnect to the same PC to retrieve the original render from your project.\n\n# 0.1.4 — Bilingual storefront and fresh Desktop storage fix\n\n- Adds bilingual (English and Simplified Chinese) Nimi App storefront metadata, user introductions (`NIMI_APP.md`, `NIMI_APP.zh.md`), highlights, tags, and 16:9 Backlot studio cover and screenshots for Nimi Home and nimi.ai.\n- Upgrades to `@nimiplatform/sdk` `0.24.0-rc.11`, `@nimiplatform/kit` `0.24.0-rc.18`, and `@nimiplatform/app-tools` `0.16.0-rc.15`, bundles the Electron main process as a pure single-file module without redundant root `node_modules` staging, and packs `.nimiapp` with deterministic bounded Deflate compression alongside the shared `storefront-media.zip`.\n- Fixes fresh Desktop registrations treating the protected shell carrier's `not-found` and `already-exists` storage responses consistently alongside remote Runtime codes.\n\n# 0.1.3 — Web access to PC video composition\n\nKeep OpenMontage 0.1.3 running on your primary PC to compose video from the hosted Web client. Review the scene materials before rendering, then preview and download the finished video. After a connection loss, reopen the same Web project and check its original composition task before starting another render. PC and Web projects are stored separately.\n\n# 0.1.2 — Windows media production\n\nMigrates to public SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.2 and Nimi Coding 0.6.5. Reasoning summaries no longer end a text artifact, Job submission uses the current contract, and transcription passes binary bytes. Image source geometry follows the selected Nimi model; the final composition remains 1280×720. Windows supervised Qwen text, Qwen Image 3 Pro and Qwen3 TTS/Cherry produced a real 34.624-second H.264/AAC MP4 which exported and fully decoded. Existing unintegrated workflows retain their earlier limits; this does not claim all twelve pipelines or Catalog installation passed.\n\n# OpenMontage for Nimi 0.1.1\n\nAdds the publisher declaration for audience, AI text/image/audio/video outputs and current data practices. Keeps the supported SDK 0.12 / Kit 0.8 pairing and the existing integration limits below; no new workflow, launch gate or safety certification is introduced. Publication, Registry admission and installed acceptance remain separate steps.\n\n# OpenMontage for Nimi 0.1.0\n\nNimi provides the platform account, App Access, AI configuration and AI execution. OpenMontage retains production workflows, editorial choices and approvals.\n\n- Work in the Backlot project library, screenplay, stage rail, filmstrip and results views.\n- Produce narrated image explainers and the connected basic original hybrid workflow, mixing source footage, generated video and images.\n- Review and revise stages, trim source video, apply supported scaling/motion, and retain completed media when retrying.\n- Transcribe a source audio/video range through Nimi, correct the recognized text and export TXT. A failed replacement request preserves the last successful result.\n- Create paragraph subtitles from actual narration timing or enter cues manually; edit and export SRT/VTT, burn captions into the video, or remove them by recomposing.\n- Preserve projects, checkpoints, decisions, job references and media in Nimi storage.\n- Render and preview 720p video locally; export MP4 and workflow delivery metadata.\n- Build Windows x86_64 and macOS Apple Silicon Apps with Python, Node, Remotion, Chrome Headless Shell and FFmpeg through official app-tools.\n\nThe original 12 workflows remain the migration baseline. This candidate does not complete their integration. Automatic word alignment, multilingual dubbing, retrieval, richer composition, avatars and other specialized tasks remain unfinished; reference-image video and music AI generation have not passed real acceptance. Catalogue entries do not imply executable coverage. Formal Catalog installation/update and installed Runtime compatibility are still unverified. Catalog admission is a separate administrator decision; this release does not claim completion of all original workflows.\n\nThis version uses public SDK 0.12.0, Kit/native 0.8.0 and App Tools 0.5.3. Both native targets run real packaged media tests. macOS media rendering preserves the package signature, and cancellation cleans up detached browser processes. Optional unconfigured narration does not block text-only planning. Known composer dependency advisories were addressed before publication.\n",
+    "author": "OpenMontage contributors",
     "license": {
       "identifier": "AGPL-3.0-only",
       "text": "                    GNU AFFERO GENERAL PUBLIC LICENSE\n                       Version 3, 19 November 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but changing it is not allowed.\n\n                            Preamble\n\n  The GNU Affero General Public License is a free, copyleft license for\nsoftware and other kinds of works, specifically designed to ensure\ncooperation with the community in the case of network server software.\n\n  The licenses for most software and other practical works are designed\nto take away your freedom to share and change the works.  By contrast,\nour General Public Licenses are intended to guarantee your freedom to\nshare and change all versions of a program--to make sure it remains free\nsoftware for all its users.\n\n  When we speak of free software, we are referring to freedom, not\nprice.  Our General Public Licenses are designed to make sure that you\nhave the freedom to distribute copies of free software (and charge for\nthem if you wish), that you receive source code or can get it if you\nwant it, that you can change the software or use pieces of it in new\nfree programs, and that you know you can do these things.\n\n  Developers that use our General Public Licenses protect your rights\nwith two steps: (1) assert copyright on the software, and (2) offer\nyou this License which gives you legal permission to copy, distribute\nand/or modify the software.\n\n  A secondary benefit of defending all users' freedom is that\nimprovements made in alternate versions of the program, if they\nreceive widespread use, become available for other developers to\nincorporate.  Many developers of free software are heartened and\nencouraged by the resulting cooperation.  However, in the case of\nsoftware used on network servers, this result may fail to come about.\nThe GNU General Public License permits making a modified version and\nletting the public access it on a server without ever releasing its\nsource code to the public.\n\n  The GNU Affero General Public License is designed specifically to\nensure that, in such cases, the modified source code becomes available\nto the community.  It requires the operator of a network server to\nprovide the source code of the modified version running there to the\nusers of that server.  Therefore, public use of a modified version, on\na publicly accessible server, gives the public access to the source\ncode of the modified version.\n\n  An older license, called the Affero General Public License and\npublished by Affero, was designed to accomplish similar goals.  This is\na different license, not a version of the Affero GPL, but Affero has\nreleased a new version of the Affero GPL which permits relicensing under\nthis license.\n\n  The precise terms and conditions for copying, distribution and\nmodification follow.\n\n                       TERMS AND CONDITIONS\n\n  0. Definitions.\n\n  \"This License\" refers to version 3 of the GNU Affero General Public License.\n\n  \"Copyright\" also means copyright-like laws that apply to other kinds of\nworks, such as semiconductor masks.\n\n  \"The Program\" refers to any copyrightable work licensed under this\nLicense.  Each licensee is addressed as \"you\".  \"Licensees\" and\n\"recipients\" may be individuals or organizations.\n\n  To \"modify\" a work means to copy from or adapt all or part of the work\nin a fashion requiring copyright permission, other than the making of an\nexact copy.  The resulting work is called a \"modified version\" of the\nearlier work or a work \"based on\" the earlier work.\n\n  A \"covered work\" means either the unmodified Program or a work based\non the Program.\n\n  To \"propagate\" a work means to do anything with it that, without\npermission, would make you directly or secondarily liable for\ninfringement under applicable copyright law, except executing it on a\ncomputer or modifying a private copy.  Propagation includes copying,\ndistribution (with or without modification), making available to the\npublic, and in some countries other activities as well.\n\n  To \"convey\" a work means any kind of propagation that enables other\nparties to make or receive copies.  Mere interaction with a user through\na computer network, with no transfer of a copy, is not conveying.\n\n  An interactive user interface displays \"Appropriate Legal Notices\"\nto the extent that it includes a convenient and prominently visible\nfeature that (1) displays an appropriate copyright notice, and (2)\ntells the user that there is no warranty for the work (except to the\nextent that warranties are provided), that licensees may convey the\nwork under this License, and how to view a copy of this License.  If\nthe interface presents a list of user commands or options, such as a\nmenu, a prominent item in the list meets this criterion.\n\n  1. Source Code.\n\n  The \"source code\" for a work means the preferred form of the work\nfor making modifications to it.  \"Object code\" means any non-source\nform of a work.\n\n  A \"Standard Interface\" means an interface that either is an official\nstandard defined by a recognized standards body, or, in the case of\ninterfaces specified for a particular programming language, one that\nis widely used among developers working in that language.\n\n  The \"System Libraries\" of an executable work include anything, other\nthan the work as a whole, that (a) is included in the normal form of\npackaging a Major Component, but which is not part of that Major\nComponent, and (b) serves only to enable use of the work with that\nMajor Component, or to implement a Standard Interface for which an\nimplementation is available to the public in source code form.  A\n\"Major Component\", in this context, means a major essential component\n(kernel, window system, and so on) of the specific operating system\n(if any) on which the executable work runs, or a compiler used to\nproduce the work, or an object code interpreter used to run it.\n\n  The \"Corresponding Source\" for a work in object code form means all\nthe source code needed to generate, install, and (for an executable\nwork) run the object code and to modify the work, including scripts to\ncontrol those activities.  However, it does not include the work's\nSystem Libraries, or general-purpose tools or generally available free\nprograms which are used unmodified in performing those activities but\nwhich are not part of the work.  For example, Corresponding Source\nincludes interface definition files associated with source files for\nthe work, and the source code for shared libraries and dynamically\nlinked subprograms that the work is specifically designed to require,\nsuch as by intimate data communication or control flow between those\nsubprograms and other parts of the work.\n\n  The Corresponding Source need not include anything that users\ncan regenerate automatically from other parts of the Corresponding\nSource.\n\n  The Corresponding Source for a work in source code form is that\nsame work.\n\n  2. Basic Permissions.\n\n  All rights granted under this License are granted for the term of\ncopyright on the Program, and are irrevocable provided the stated\nconditions are met.  This License explicitly affirms your unlimited\npermission to run the unmodified Program.  The output from running a\ncovered work is covered by this License only if the output, given its\ncontent, constitutes a covered work.  This License acknowledges your\nrights of fair use or other equivalent, as provided by copyright law.\n\n  You may make, run and propagate covered works that you do not\nconvey, without conditions so long as your license otherwise remains\nin force.  You may convey covered works to others for the sole purpose\nof having them make modifications exclusively for you, or provide you\nwith facilities for running those works, provided that you comply with\nthe terms of this License in conveying all material for which you do\nnot control copyright.  Those thus making or running the covered works\nfor you must do so exclusively on your behalf, under your direction\nand control, on terms that prohibit them from making any copies of\nyour copyrighted material outside their relationship with you.\n\n  Conveying under any other circumstances is permitted solely under\nthe conditions stated below.  Sublicensing is not allowed; section 10\nmakes it unnecessary.\n\n  3. Protecting Users' Legal Rights From Anti-Circumvention Law.\n\n  No covered work shall be deemed part of an effective technological\nmeasure under any applicable law fulfilling obligations under article\n11 of the WIPO copyright treaty adopted on 20 December 1996, or\nsimilar laws prohibiting or restricting circumvention of such\nmeasures.\n\n  When you convey a covered work, you waive any legal power to forbid\ncircumvention of technological measures to the extent such circumvention\nis effected by exercising rights under this License with respect to\nthe covered work, and you disclaim any intention to limit operation or\nmodification of the work as a means of enforcing, against the work's\nusers, your or third parties' legal rights to forbid circumvention of\ntechnological measures.\n\n  4. Conveying Verbatim Copies.\n\n  You may convey verbatim copies of the Program's source code as you\nreceive it, in any medium, provided that you conspicuously and\nappropriately publish on each copy an appropriate copyright notice;\nkeep intact all notices stating that this License and any\nnon-permissive terms added in accord with section 7 apply to the code;\nkeep intact all notices of the absence of any warranty; and give all\nrecipients a copy of this License along with the Program.\n\n  You may charge any price or no price for each copy that you convey,\nand you may offer support or warranty protection for a fee.\n\n  5. Conveying Modified Source Versions.\n\n  You may convey a work based on the Program, or the modifications to\nproduce it from the Program, in the form of source code under the\nterms of section 4, provided that you also meet all of these conditions:\n\n    a) The work must carry prominent notices stating that you modified\n    it, and giving a relevant date.\n\n    b) The work must carry prominent notices stating that it is\n    released under this License and any conditions added under section\n    7.  This requirement modifies the requirement in section 4 to\n    \"keep intact all notices\".\n\n    c) You must license the entire work, as a whole, under this\n    License to anyone who comes into possession of a copy.  This\n    License will therefore apply, along with any applicable section 7\n    additional terms, to the whole of the work, and all its parts,\n    regardless of how they are packaged.  This License gives no\n    permission to license the work in any other way, but it does not\n    invalidate such permission if you have separately received it.\n\n    d) If the work has interactive user interfaces, each must display\n    Appropriate Legal Notices; however, if the Program has interactive\n    interfaces that do not display Appropriate Legal Notices, your\n    work need not make them do so.\n\n  A compilation of a covered work with other separate and independent\nworks, which are not by their nature extensions of the covered work,\nand which are not combined with it such as to form a larger program,\nin or on a volume of a storage or distribution medium, is called an\n\"aggregate\" if the compilation and its resulting copyright are not\nused to limit the access or legal rights of the compilation's users\nbeyond what the individual works permit.  Inclusion of a covered work\nin an aggregate does not cause this License to apply to the other\nparts of the aggregate.\n\n  6. Conveying Non-Source Forms.\n\n  You may convey a covered work in object code form under the terms\nof sections 4 and 5, provided that you also convey the\nmachine-readable Corresponding Source under the terms of this License,\nin one of these ways:\n\n    a) Convey the object code in, or embodied in, a physical product\n    (including a physical distribution medium), accompanied by the\n    Corresponding Source fixed on a durable physical medium\n    customarily used for software interchange.\n\n    b) Convey the object code in, or embodied in, a physical product\n    (including a physical distribution medium), accompanied by a\n    written offer, valid for at least three years and valid for as\n    long as you offer spare parts or customer support for that product\n    model, to give anyone who possesses the object code either (1) a\n    copy of the Corresponding Source for all the software in the\n    product that is covered by this License, on a durable physical\n    medium customarily used for software interchange, for a price no\n    more than your reasonable cost of physically performing this\n    conveying of source, or (2) access to copy the\n    Corresponding Source from a network server at no charge.\n\n    c) Convey individual copies of the object code with a copy of the\n    written offer to provide the Corresponding Source.  This\n    alternative is allowed only occasionally and noncommercially, and\n    only if you received the object code with such an offer, in accord\n    with subsection 6b.\n\n    d) Convey the object code by offering access from a designated\n    place (gratis or for a charge), and offer equivalent access to the\n    Corresponding Source in the same way through the same place at no\n    further charge.  You need not require recipients to copy the\n    Corresponding Source along with the object code.  If the place to\n    copy the object code is a network server, the Corresponding Source\n    may be on a different server (operated by you or a third party)\n    that supports equivalent copying facilities, provided you maintain\n    clear directions next to the object code saying where to find the\n    Corresponding Source.  Regardless of what server hosts the\n    Corresponding Source, you remain obligated to ensure that it is\n    available for as long as needed to satisfy these requirements.\n\n    e) Convey the object code using peer-to-peer transmission, provided\n    you inform other peers where the object code and Corresponding\n    Source of the work are being offered to the general public at no\n    charge under subsection 6d.\n\n  A separable portion of the object code, whose source code is excluded\nfrom the Corresponding Source as a System Library, need not be\nincluded in conveying the object code work.\n\n  A \"User Product\" is either (1) a \"consumer product\", which means any\ntangible personal property which is normally used for personal, family,\nor household purposes, or (2) anything designed or sold for incorporation\ninto a dwelling.  In determining whether a product is a consumer product,\ndoubtful cases shall be resolved in favor of coverage.  For a particular\nproduct received by a particular user, \"normally used\" refers to a\ntypical or common use of that class of product, regardless of the status\nof the particular user or of the way in which the particular user\nactually uses, or expects or is expected to use, the product.  A product\nis a consumer product regardless of whether the product has substantial\ncommercial, industrial or non-consumer uses, unless such uses represent\nthe only significant mode of use of the product.\n\n  \"Installation Information\" for a User Product means any methods,\nprocedures, authorization keys, or other information required to install\nand execute modified versions of a covered work in that User Product from\na modified version of its Corresponding Source.  The information must\nsuffice to ensure that the continued functioning of the modified object\ncode is in no case prevented or interfered with solely because\nmodification has been made.\n\n  If you convey an object code work under this section in, or with, or\nspecifically for use in, a User Product, and the conveying occurs as\npart of a transaction in which the right of possession and use of the\nUser Product is transferred to the recipient in perpetuity or for a\nfixed term (regardless of how the transaction is characterized), the\nCorresponding Source conveyed under this section must be accompanied\nby the Installation Information.  But this requirement does not apply\nif neither you nor any third party retains the ability to install\nmodified object code on the User Product (for example, the work has\nbeen installed in ROM).\n\n  The requirement to provide Installation Information does not include a\nrequirement to continue to provide support service, warranty, or updates\nfor a work that has been modified or installed by the recipient, or for\nthe User Product in which it has been modified or installed.  Access to a\nnetwork may be denied when the modification itself materially and\nadversely affects the operation of the network or violates the rules and\nprotocols for communication across the network.\n\n  Corresponding Source conveyed, and Installation Information provided,\nin accord with this section must be in a format that is publicly\ndocumented (and with an implementation available to the public in\nsource code form), and must require no special password or key for\nunpacking, reading or copying.\n\n  7. Additional Terms.\n\n  \"Additional permissions\" are terms that supplement the terms of this\nLicense by making exceptions from one or more of its conditions.\nAdditional permissions that are applicable to the entire Program shall\nbe treated as though they were included in this License, to the extent\nthat they are valid under applicable law.  If additional permissions\napply only to part of the Program, that part may be used separately\nunder those permissions, but the entire Program remains governed by\nthis License without regard to the additional permissions.\n\n  When you convey a copy of a covered work, you may at your option\nremove any additional permissions from that copy, or from any part of\nit.  (Additional permissions may be written to require their own\nremoval in certain cases when you modify the work.)  You may place\nadditional permissions on material, added by you to a covered work,\nfor which you have or can give appropriate copyright permission.\n\n  Notwithstanding any other provision of this License, for material you\nadd to a covered work, you may (if authorized by the copyright holders of\nthat material) supplement the terms of this License with terms:\n\n    a) Disclaiming warranty or limiting liability differently from the\n    terms of sections 15 and 16 of this License; or\n\n    b) Requiring preservation of specified reasonable legal notices or\n    author attributions in that material or in the Appropriate Legal\n    Notices displayed by works containing it; or\n\n    c) Prohibiting misrepresentation of the origin of that material, or\n    requiring that modified versions of such material be marked in\n    reasonable ways as different from the original version; or\n\n    d) Limiting the use for publicity purposes of names of licensors or\n    authors of the material; or\n\n    e) Declining to grant rights under trademark law for use of some\n    trade names, trademarks, or service marks; or\n\n    f) Requiring indemnification of licensors and authors of that\n    material by anyone who conveys the material (or modified versions of\n    it) with contractual assumptions of liability to the recipient, for\n    any liability that these contractual assumptions directly impose on\n    those licensors and authors.\n\n  All other non-permissive additional terms are considered \"further\nrestrictions\" within the meaning of section 10.  If the Program as you\nreceived it, or any part of it, contains a notice stating that it is\ngoverned by this License along with a term that is a further\nrestriction, you may remove that term.  If a license document contains\na further restriction but permits relicensing or conveying under this\nLicense, you may add to a covered work material governed by the terms\nof that license document, provided that the further restriction does\nnot survive such relicensing or conveying.\n\n  If you add terms to a covered work in accord with this section, you\nmust place, in the relevant source files, a statement of the\nadditional terms that apply to those files, or a notice indicating\nwhere to find the applicable terms.\n\n  Additional terms, permissive or non-permissive, may be stated in the\nform of a separately written license, or stated as exceptions;\nthe above requirements apply either way.\n\n  8. Termination.\n\n  You may not propagate or modify a covered work except as expressly\nprovided under this License.  Any attempt otherwise to propagate or\nmodify it is void, and will automatically terminate your rights under\nthis License (including any patent licenses granted under the third\nparagraph of section 11).\n\n  However, if you cease all violation of this License, then your\nlicense from a particular copyright holder is reinstated (a)\nprovisionally, unless and until the copyright holder explicitly and\nfinally terminates your license, and (b) permanently, if the copyright\nholder fails to notify you of the violation by some reasonable means\nprior to 60 days after the cessation.\n\n  Moreover, your license from a particular copyright holder is\nreinstated permanently if the copyright holder notifies you of the\nviolation by some reasonable means, this is the first time you have\nreceived notice of violation of this License (for any work) from that\ncopyright holder, and you cure the violation prior to 30 days after\nyour receipt of the notice.\n\n  Termination of your rights under this section does not terminate the\nlicenses of parties who have received copies or rights from you under\nthis License.  If your rights have been terminated and not permanently\nreinstated, you do not qualify to receive new licenses for the same\nmaterial under section 10.\n\n  9. Acceptance Not Required for Having Copies.\n\n  You are not required to accept this License in order to receive or\nrun a copy of the Program.  Ancillary propagation of a covered work\noccurring solely as a consequence of using peer-to-peer transmission\nto receive a copy likewise does not require acceptance.  However,\nnothing other than this License grants you permission to propagate or\nmodify any covered work.  These actions infringe copyright if you do\nnot accept this License.  Therefore, by modifying or propagating a\ncovered work, you indicate your acceptance of this License to do so.\n\n  10. Automatic Licensing of Downstream Recipients.\n\n  Each time you convey a covered work, the recipient automatically\nreceives a license from the original licensors, to run, modify and\npropagate that work, subject to this License.  You are not responsible\nfor enforcing compliance by third parties with this License.\n\n  An \"entity transaction\" is a transaction transferring control of an\norganization, or substantially all assets of one, or subdividing an\norganization, or merging organizations.  If propagation of a covered\nwork results from an entity transaction, each party to that\ntransaction who receives a copy of the work also receives whatever\nlicenses to the work the party's predecessor in interest had or could\ngive under the previous paragraph, plus a right to possession of the\nCorresponding Source of the work from the predecessor in interest, if\nthe predecessor has it or can get it with reasonable efforts.\n\n  You may not impose any further restrictions on the exercise of the\nrights granted or affirmed under this License.  For example, you may\nnot impose a license fee, royalty, or other charge for exercise of\nrights granted under this License, and you may not initiate litigation\n(including a cross-claim or counterclaim in a lawsuit) alleging that\nany patent claim is infringed by making, using, selling, offering for\nsale, or importing the Program or any portion of it.\n\n  11. Patents.\n\n  A \"contributor\" is a copyright holder who authorizes use under this\nLicense of the Program or a work on which the Program is based.  The\nwork thus licensed is called the contributor's \"contributor version\".\n\n  A contributor's \"essential patent claims\" are all patent claims\nowned or controlled by the contributor, whether already acquired or\nhereafter acquired, that would be infringed by some manner, permitted\nby this License, of making, using, or selling its contributor version,\nbut do not include claims that would be infringed only as a\nconsequence of further modification of the contributor version.  For\npurposes of this definition, \"control\" includes the right to grant\npatent sublicenses in a manner consistent with the requirements of\nthis License.\n\n  Each contributor grants you a non-exclusive, worldwide, royalty-free\npatent license under the contributor's essential patent claims, to\nmake, use, sell, offer for sale, import and otherwise run, modify and\npropagate the contents of its contributor version.\n\n  In the following three paragraphs, a \"patent license\" is any express\nagreement or commitment, however denominated, not to enforce a patent\n(such as an express permission to practice a patent or covenant not to\nsue for patent infringement).  To \"grant\" such a patent license to a\nparty means to make such an agreement or commitment not to enforce a\npatent against the party.\n\n  If you convey a covered work, knowingly relying on a patent license,\nand the Corresponding Source of the work is not available for anyone\nto copy, free of charge and under the terms of this License, through a\npublicly available network server or other readily accessible means,\nthen you must either (1) cause the Corresponding Source to be so\navailable, or (2) arrange to deprive yourself of the benefit of the\npatent license for this particular work, or (3) arrange, in a manner\nconsistent with the requirements of this License, to extend the patent\nlicense to downstream recipients.  \"Knowingly relying\" means you have\nactual knowledge that, but for the patent license, your conveying the\ncovered work in a country, or your recipient's use of the covered work\nin a country, would infringe one or more identifiable patents in that\ncountry that you have reason to believe are valid.\n\n  If, pursuant to or in connection with a single transaction or\narrangement, you convey, or propagate by procuring conveyance of, a\ncovered work, and grant a patent license to some of the parties\nreceiving the covered work authorizing them to use, propagate, modify\nor convey a specific copy of the covered work, then the patent license\nyou grant is automatically extended to all recipients of the covered\nwork and works based on it.\n\n  A patent license is \"discriminatory\" if it does not include within\nthe scope of its coverage, prohibits the exercise of, or is\nconditioned on the non-exercise of one or more of the rights that are\nspecifically granted under this License.  You may not convey a covered\nwork if you are a party to an arrangement with a third party that is\nin the business of distributing software, under which you make payment\nto the third party based on the extent of your activity of conveying\nthe work, and under which the third party grants, to any of the\nparties who would receive the covered work from you, a discriminatory\npatent license (a) in connection with copies of the covered work\nconveyed by you (or copies made from those copies), or (b) primarily\nfor and in connection with specific products or compilations that\ncontain the covered work, unless you entered into that arrangement,\nor that patent license was granted, prior to 28 March 2007.\n\n  Nothing in this License shall be construed as excluding or limiting\nany implied license or other defenses to infringement that may\notherwise be available to you under applicable patent law.\n\n  12. No Surrender of Others' Freedom.\n\n  If conditions are imposed on you (whether by court order, agreement or\notherwise) that contradict the conditions of this License, they do not\nexcuse you from the conditions of this License.  If you cannot convey a\ncovered work so as to satisfy simultaneously your obligations under this\nLicense and any other pertinent obligations, then as a consequence you may\nnot convey it at all.  For example, if you agree to terms that obligate you\nto collect a royalty for further conveying from those to whom you convey\nthe Program, the only way you could satisfy both those terms and this\nLicense would be to refrain entirely from conveying the Program.\n\n  13. Remote Network Interaction; Use with the GNU General Public License.\n\n  Notwithstanding any other provision of this License, if you modify the\nProgram, your modified version must prominently offer all users\ninteracting with it remotely through a computer network (if your version\nsupports such interaction) an opportunity to receive the Corresponding\nSource of your version by providing access to the Corresponding Source\nfrom a network server at no charge, through some standard or customary\nmeans of facilitating copying of software.  This Corresponding Source\nshall include the Corresponding Source for any work covered by version 3\nof the GNU General Public License that is incorporated pursuant to the\nfollowing paragraph.\n\n  Notwithstanding any other provision of this License, you have\npermission to link or combine any covered work with a work licensed\nunder version 3 of the GNU General Public License into a single\ncombined work, and to convey the resulting work.  The terms of this\nLicense will continue to apply to the part which is the covered work,\nbut the work with which it is combined will remain governed by version\n3 of the GNU General Public License.\n\n  14. Revised Versions of this License.\n\n  The Free Software Foundation may publish revised and/or new versions of\nthe GNU Affero General Public License from time to time.  Such new versions\nwill be similar in spirit to the present version, but may differ in detail to\naddress new problems or concerns.\n\n  Each version is given a distinguishing version number.  If the\nProgram specifies that a certain numbered version of the GNU Affero General\nPublic License \"or any later version\" applies to it, you have the\noption of following the terms and conditions either of that numbered\nversion or of any later version published by the Free Software\nFoundation.  If the Program does not specify a version number of the\nGNU Affero General Public License, you may choose any version ever published\nby the Free Software Foundation.\n\n  If the Program specifies that a proxy can decide which future\nversions of the GNU Affero General Public License can be used, that proxy's\npublic statement of acceptance of a version permanently authorizes you\nto choose that version for the Program.\n\n  Later license versions may give you additional or different\npermissions.  However, no additional obligations are imposed on any\nauthor or copyright holder as a result of your choosing to follow a\nlater version.\n\n  15. Disclaimer of Warranty.\n\n  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY\nAPPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT\nHOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM \"AS IS\" WITHOUT WARRANTY\nOF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,\nTHE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR\nPURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM\nIS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF\nALL NECESSARY SERVICING, REPAIR OR CORRECTION.\n\n  16. Limitation of Liability.\n\n  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING\nWILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS\nTHE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY\nGENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE\nUSE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF\nDATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD\nPARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),\nEVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF\nSUCH DAMAGES.\n\n  17. Interpretation of Sections 15 and 16.\n\n  If the disclaimer of warranty and limitation of liability provided\nabove cannot be given local legal effect according to their terms,\nreviewing courts shall apply local law that most closely approximates\nan absolute waiver of all civil liability in connection with the\nProgram, unless a warranty or assumption of liability accompanies a\ncopy of the Program in return for a fee.\n\n                     END OF TERMS AND CONDITIONS\n\n            How to Apply These Terms to Your New Programs\n\n  If you develop a new program, and you want it to be of the greatest\npossible use to the public, the best way to achieve this is to make it\nfree software which everyone can redistribute and change under these terms.\n\n  To do so, attach the following notices to the program.  It is safest\nto attach them to the start of each source file to most effectively\nstate the exclusion of warranty; and each file should have at least\nthe \"copyright\" line and a pointer to where the full notice is found.\n\n    <one line to give the program's name and a brief idea of what it does.>\n    Copyright (C) <year>  <name of author>\n\n    This program is free software: you can redistribute it and/or modify\n    it under the terms of the GNU Affero General Public License as published by\n    the Free Software Foundation, either version 3 of the License, or\n    (at your option) any later version.\n\n    This program is distributed in the hope that it will be useful,\n    but WITHOUT ANY WARRANTY; without even the implied warranty of\n    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n    GNU Affero General Public License for more details.\n\n    You should have received a copy of the GNU Affero General Public License\n    along with this program.  If not, see <https://www.gnu.org/licenses/>.\n\nAlso add information on how to contact you by electronic and paper mail.\n\n  If your software can interact with users remotely through a computer\nnetwork, you should also make sure that it provides a way for users to\nget its source.  For example, if your program is a web application, its\ninterface could display a \"Source\" link that leads users to an archive\nof the code.  There are many ways you could offer source, and different\nsolutions will be better for different programs; see section 13 for the\nspecific requirements.\n\n  You should also get your employer (if you work as a programmer) or school,\nif any, to sign a \"copyright disclaimer\" for the program, if necessary.\nFor more information on this, and how to apply and follow the GNU AGPL, see\n<https://www.gnu.org/licenses/>.\n"
     },
-    "author": "OpenMontage contributors",
-    "homepage_url": "https://github.com/nimiplatform/OpenMontage",
-    "support_url": "https://github.com/nimiplatform/OpenMontage/issues",
-    "carriers": [
-      "native",
-      "web",
-      "mobile"
-    ],
-    "surface_tone": "dark",
-    "access_mode": "auth-required",
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "app_access": [
       "runtime.consume",
       "remote.tunnel"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "text.generate",
-        "description": "Writes and revises scripts, scene plans, and production stage artifacts.",
-        "label": "Script & Scene Planning",
-        "required": true,
-        "slot_id": "main"
-      },
-      {
-        "capability_contract": "image.generate",
-        "description": "Generates scene illustrations for storyboard review cards.",
-        "label": "Storyboard Visuals",
-        "required": false,
-        "slot_id": "image"
-      },
-      {
-        "capability_contract": "audio.synthesize",
-        "description": "Synthesizes voiceover audio for each scene.",
-        "label": "Scene Narration",
-        "required": false,
-        "slot_id": "narration"
-      },
-      {
-        "capability_contract": "audio.transcribe",
-        "description": "Transcribes imported video and audio footage for production planning.",
-        "label": "Source Transcription",
-        "required": false,
-        "slot_id": "transcribe"
-      },
-      {
-        "capability_contract": "video.generate",
-        "description": "Generates video clips from scene prompts or first-frame images.",
-        "label": "Scene Video Generation",
-        "required": false,
-        "slot_id": "video"
-      },
-      {
-        "capability_contract": "music.generate",
-        "description": "Generates background music tracks for the finished film.",
-        "label": "Soundtrack Generation",
-        "required": false,
-        "slot_id": "music"
-      }
     ],
     "capability_contract_refs": [
       "text.generate",
@@ -490,62 +431,58 @@
       "video.generate",
       "music.generate"
     ],
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
         "outputs": [
           {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
             "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
             "publication_control": "not-applicable"
           },
           {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
             "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
             "publication_control": "not-applicable"
           },
           {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
             "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
             "publication_control": "not-applicable"
           },
           {
-            "export_visible_marking": "absent",
+            "modality": "video",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "video",
             "publication_control": "not-applicable"
           }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": false,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -553,31 +490,59 @@
       "locales": {
         "en": {
           "display_name": "OpenMontage",
-          "introduction_markdown": "# OpenMontage\n\nMake a 720p video from your own footage, narration or notes. Review the shots, listen to the audio and check subtitle timing before you save the finished MP4.\n\n## Start a production\n\nLaunch OpenMontage from Nimi Home and select **新建制作** in Backlot. The studio uses Simplified Chinese. Open **Nimi Center** from the side of the studio to choose models. When a task needs a model, its selection button opens the corresponding setting directly.\n\n- **自备材料快速解说** creates an illustrated explainer. Enter a brief for a proposed script, or paste your own narration with blank lines between scenes. Add an image description to each scene. Approve the plan to generate missing images and speech. Review or redo individual assets before rendering.\n- **混合素材制作** combines imported pictures, video and audio with generated media. You can transcribe a source range, revise the text, set source trims and playback speed, and add music. For instrumental music, leave lyrics blank and select a model that supports it.\n- **出镜口播** keeps the picture and voice from one MP4 or WebM recording up to 64 MiB. Choose a range of at least one second. Select a speech recognition model that returns word times, then click **转写此范围**. Check the transcript in **剧本**. Confirm the cut and speed to align captions with the original speech. This workflow needs no generated visuals or replacement voice.\n\nUse **字幕** to adjust text, timing, placement and font size. Export SRT or VTT separately, or apply the captions and render again. In **成片**, check the picture and sound and download the MP4. Project export does not post to a social account.\n\n## Work from another device\n\nKeep Nimi Home and OpenMontage running on your PC. Open the [web companion](https://nimi.ai/apps/openmontage) under the same account and allow the media operations you need. The PC processes and renders the media. Desktop, browser and Android registrations have separate project libraries.\n\nAfter a disconnect, reconnect and select **读取原合成结果** to retrieve the original render. Keep the PC app open until the result is saved. On Android, stay in the app while choosing where to save files.\n\n## Data, costs and limits\n\nFiles, drafts and job references are stored in the app workspace on your PC. A cloud model receives the material needed for its task and may incur charges. The studio has no price quote. Check an uncertain submission before starting another job.\n\nThe desktop app targets Windows x64 and Apple Silicon Macs. Rendering uses a horizontal 1280 × 720 canvas. A source or preview can be up to 128 MiB. All inputs for a single render must fit in 64 MiB. The other workflow descriptions in the catalogue depend on additional tools. Automated dubbing, avatars, stock retrieval, layered effects and word-by-word highlighting are unavailable here.\n\nOpenMontage for Nimi is adapted from [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) under the AGPL-3.0-only license. [Report a problem](https://github.com/nimiplatform/OpenMontage/issues) with the app version and the step that failed. Keep credentials and private footage out of the report.\n",
-          "summary": "Produce narrated videos from source footage and generated media, with transcription, subtitles and local rendering powered by Nimi."
+          "summary": "Produce narrated videos from source footage and generated media, with transcription, subtitles and local rendering powered by Nimi.",
+          "introduction_markdown": "# OpenMontage\n\nMake a 720p video from your own footage, narration or notes. Review the shots, listen to the audio and check subtitle timing before you save the finished MP4.\n\n## Start a production\n\nLaunch OpenMontage from Nimi Home and select **新建制作** in Backlot. The studio uses Simplified Chinese. Open **Nimi Center** from the side of the studio to choose models. When a task needs a model, its selection button opens the corresponding setting directly.\n\n- **自备材料快速解说** creates an illustrated explainer. Enter a brief for a proposed script, or paste your own narration with blank lines between scenes. Add an image description to each scene. Approve the plan to generate missing images and speech. Review or redo individual assets before rendering.\n- **混合素材制作** combines imported pictures, video and audio with generated media. You can transcribe a source range, revise the text, set source trims and playback speed, and add music. For instrumental music, leave lyrics blank and select a model that supports it.\n- **出镜口播** keeps the picture and voice from one MP4 or WebM recording up to 64 MiB. Choose a range of at least one second. Select a speech recognition model that returns word times, then click **转写此范围**. Check the transcript in **剧本**. Confirm the cut and speed to align captions with the original speech. This workflow needs no generated visuals or replacement voice.\n\nUse **字幕** to adjust text, timing, placement and font size. Export SRT or VTT separately, or apply the captions and render again. In **成片**, check the picture and sound and download the MP4. Project export does not post to a social account.\n\n## Work from another device\n\nKeep Nimi Home and OpenMontage running on your PC. Open the [web companion](https://nimi.ai/apps/openmontage) under the same account and allow the media operations you need. The PC processes and renders the media. Desktop, browser and Android registrations have separate project libraries.\n\nAfter a disconnect, reconnect and select **读取原合成结果** to retrieve the original render. Keep the PC app open until the result is saved. On Android, stay in the app while choosing where to save files.\n\n## Data, costs and limits\n\nFiles, drafts and job references are stored in the app workspace on your PC. A cloud model receives the material needed for its task and may incur charges. The studio has no price quote. Check an uncertain submission before starting another job.\n\nThe desktop app targets Windows x64 and Apple Silicon Macs. Rendering uses a horizontal 1280 × 720 canvas. A source or preview can be up to 128 MiB. All inputs for a single render must fit in 64 MiB. The other workflow descriptions in the catalogue depend on additional tools. Automated dubbing, avatars, stock retrieval, layered effects and word-by-word highlighting are unavailable here.\n\nOpenMontage for Nimi is adapted from [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) under the AGPL-3.0-only license. [Report a problem](https://github.com/nimiplatform/OpenMontage/issues) with the app version and the step that failed. Keep credentials and private footage out of the report.\n"
         },
         "zh": {
           "display_name": "OpenMontage",
-          "introduction_markdown": "# OpenMontage\n\n用已有的实拍视频、旁白或文字提纲制作 720p 短片。可以逐步确认分镜、检查原声或配音、校对字幕，最后下载 MP4。\n\n## 新建制作\n\n从 Nimi Home 打开 OpenMontage，在 Backlot 项目库点 **新建制作**。需要模型时，点侧边的 **Nimi** 按钮选择。\n\n- **自备材料快速解说**适合图文解说。可以输入要点起草剧本，或直接粘贴旁白，用空行分隔场景。逐项填写画面描述，确认分镜后再生成配图和旁白。合成前可以单独重做某一项。\n- **混合素材制作**可以把导入的图片、视频和音频与生成素材编排到一起。选取音视频片段转写，校对文字，再安排镜头、裁切区间、播放速度和配乐。制作纯音乐时，请选择支持纯音乐的模型并留空歌词。\n- **出镜口播**保留一段实拍视频的原始画面与声音。导入不超过 64 MiB 的 MP4 或 WebM，选定至少一秒的范围，选择支持词语时间戳的转写模型，点 **转写此范围**。到「剧本」里逐句校对文字。确认剪辑范围和速度后，字幕会按原声重新排列。此流程无需生成画面或另行配音。\n\n在「字幕」里修改字幕的文字、时间、位置和字号。可以单独导出 SRT 或 VTT，也可以应用字幕后重新合成。在「成片」中核对画面和声音，下载 MP4。导出到项目不会发布到社交平台。\n\n## 从其他设备制作\n\n在电脑上保持 Nimi Home 和 OpenMontage 运行。使用同一账号登录[网页版](https://nimi.ai/apps/openmontage)，在电脑上允许需要的媒体操作。素材处理和合成由电脑执行。桌面、浏览器与 Android 登记的项目库彼此独立。\n\n合成时断线，重连后点 **读取原合成结果**。结果保存前请保持电脑端应用运行。在 Android 上选择文件保存位置时请勿退出应用。\n\n## 资料、费用和限制\n\n素材、草稿和任务记录保存在电脑的应用工作区。云端模型会收到所选任务需要的内容，可能产生费用。界面暂不提供报价。若提交结果不明确，请先核对原任务，再决定是否重做。\n\n桌面端支持 Windows x64 和 Apple 芯片 Mac。成片为横向 1280 × 720。单个源文件或预览文件最大 128 MiB，一次合成的输入总量最大 64 MiB。目录中其余流程依赖额外工具，暂不提供自动译配、数字人、库存素材检索、多层特效和逐词高亮。\n\n本应用基于 [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) 适配，沿用 AGPL-3.0-only 许可。[反馈问题](https://github.com/nimiplatform/OpenMontage/issues)时请附上应用版本和出错步骤，并去掉凭据和私人素材。\n",
-          "summary": "先改剧本、审阅每个分镜和配图，试听旁白后再交给主电脑合成 720p 视频。"
+          "summary": "先改剧本、审阅每个分镜和配图，试听旁白后再交给主电脑合成 720p 视频。",
+          "introduction_markdown": "# OpenMontage\n\n用已有的实拍视频、旁白或文字提纲制作 720p 短片。可以逐步确认分镜、检查原声或配音、校对字幕，最后下载 MP4。\n\n## 新建制作\n\n从 Nimi Home 打开 OpenMontage，在 Backlot 项目库点 **新建制作**。需要模型时，点侧边的 **Nimi** 按钮选择。\n\n- **自备材料快速解说**适合图文解说。可以输入要点起草剧本，或直接粘贴旁白，用空行分隔场景。逐项填写画面描述，确认分镜后再生成配图和旁白。合成前可以单独重做某一项。\n- **混合素材制作**可以把导入的图片、视频和音频与生成素材编排到一起。选取音视频片段转写，校对文字，再安排镜头、裁切区间、播放速度和配乐。制作纯音乐时，请选择支持纯音乐的模型并留空歌词。\n- **出镜口播**保留一段实拍视频的原始画面与声音。导入不超过 64 MiB 的 MP4 或 WebM，选定至少一秒的范围，选择支持词语时间戳的转写模型，点 **转写此范围**。到「剧本」里逐句校对文字。确认剪辑范围和速度后，字幕会按原声重新排列。此流程无需生成画面或另行配音。\n\n在「字幕」里修改字幕的文字、时间、位置和字号。可以单独导出 SRT 或 VTT，也可以应用字幕后重新合成。在「成片」中核对画面和声音，下载 MP4。导出到项目不会发布到社交平台。\n\n## 从其他设备制作\n\n在电脑上保持 Nimi Home 和 OpenMontage 运行。使用同一账号登录[网页版](https://nimi.ai/apps/openmontage)，在电脑上允许需要的媒体操作。素材处理和合成由电脑执行。桌面、浏览器与 Android 登记的项目库彼此独立。\n\n合成时断线，重连后点 **读取原合成结果**。结果保存前请保持电脑端应用运行。在 Android 上选择文件保存位置时请勿退出应用。\n\n## 资料、费用和限制\n\n素材、草稿和任务记录保存在电脑的应用工作区。云端模型会收到所选任务需要的内容，可能产生费用。界面暂不提供报价。若提交结果不明确，请先核对原任务，再决定是否重做。\n\n桌面端支持 Windows x64 和 Apple 芯片 Mac。成片为横向 1280 × 720。单个源文件或预览文件最大 128 MiB，一次合成的输入总量最大 64 MiB。目录中其余流程依赖额外工具，暂不提供自动译配、数字人、库存素材检索、多层特效和逐词高亮。\n\n本应用基于 [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) 适配，沿用 AGPL-3.0-only 许可。[反馈问题](https://github.com/nimiplatform/OpenMontage/issues)时请附上应用版本和出错步骤，并去掉凭据和私人素材。\n"
         }
       }
     },
-    "pc_target_releases": {
-      "macos-aarch64": {
-        "version": "0.1.5",
-        "size": 452332391,
-        "os": "macos",
-        "arch": "arm64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Script & Scene Planning"
       },
-      "windows-x86_64": {
-        "version": "0.1.5",
-        "size": 520404692,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+      {
+        "slot_id": "image",
+        "capability_contract": "image.generate",
+        "required": false,
+        "label": "Storyboard Visuals"
+      },
+      {
+        "slot_id": "narration",
+        "capability_contract": "audio.synthesize",
+        "required": false,
+        "label": "Scene Narration"
+      },
+      {
+        "slot_id": "transcribe",
+        "capability_contract": "audio.transcribe",
+        "required": false,
+        "label": "Source Transcription"
+      },
+      {
+        "slot_id": "video",
+        "capability_contract": "video.generate",
+        "required": false,
+        "label": "Scene Video Generation"
+      },
+      {
+        "slot_id": "music",
+        "capability_contract": "music.generate",
+        "required": false,
+        "label": "Soundtrack Generation"
       }
-    }
+    ],
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "access_mode": "auth-required"
   }
 }

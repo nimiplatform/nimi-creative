@@ -14,7 +14,7 @@
 先[准备开发环境](/zh/start/install)。创建时核对预览并输入 `y`。
 
 ```bash
-pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app create \
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
   --dir my-web-app \
   --carrier managed-web,web \
   --app-id com.example.studio \

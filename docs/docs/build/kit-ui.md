@@ -11,7 +11,7 @@ If you only need Nimi sign-in and model selection, use [App Shell](/build/app-sh
 Install **Tailwind CSS v4** (for example `tailwindcss` and `@tailwindcss/vite`) and a [compatible Kit version](/start/install#packages) in a React 19 project. Check that `react` and `react-dom` satisfy `^19.0.0`.
 
 ```bash
-pnpm add @nimiplatform/kit@0.27.0
+pnpm add @nimiplatform/kit@0.27.1
 ```
 
 Import Tailwind CSS v4 before Kit's stylesheet and base theme files at your CSS entry point:

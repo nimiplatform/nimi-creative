@@ -123,7 +123,7 @@ function verifyOfflineArtifact() {
     ['zh/philosophy.html', 'https://nimi.ai/zh/vision/'],
   ]) {
     const html = fs.readFileSync(path.join(dist, rel), 'utf8');
-    for (const anchor of ['id="p5"', 'id="p8"', 'id="source-basis"', visionUrl]) {
+    for (const anchor of ['id="thesis"', 'id="p5"', 'id="p8"', 'id="self-test"', visionUrl]) {
       assert.ok(html.includes(anchor), `${rel} missing ${anchor}`);
     }
   }

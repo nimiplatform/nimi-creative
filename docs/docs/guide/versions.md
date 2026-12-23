@@ -10,11 +10,11 @@ This is a reproducible starting point for Home 0.4.0 Beta. Check your project lo
 | Tool | Fresh scaffold, resolved | Explicit Shell upgrade |
 | --- | --- | --- |
 | Node.js / pnpm | 24.24.0 / 10.34.9 | Same |
-| App Tools / Nimi Coding | 0.18.1 / 0.7.1 | Same |
+| App Tools / Nimi Coding | 0.18.3 / 0.7.1 | Same |
 | SDK | 0.27.1 | 0.27.1 |
 | App Shell | 0.27.0 | 0.28.0 |
 
-The generated `^0.27.0` range does not select 0.28.0. Shell 0.28.0 requires SDK `^0.27.1`. A hosted shell may update independently. Kit 0.27.0 and the Vercel AI adapter 0.11.0 have separate releases. The adapter also expects ai 7 and @ai-sdk/provider 4.
+The generated `^0.27.0` range does not select 0.28.0. Shell 0.28.0 requires SDK `^0.27.1`. A hosted shell may update independently. Kit 0.27.1 and the Vercel AI adapter 0.11.0 have separate releases. The adapter also expects ai 7 and @ai-sdk/provider 4.
 
 ## What each tool verifies {#proof}
 

@@ -14,7 +14,7 @@ The [first app](/start/create-an-app) already includes `web`. If you started the
 [Prepare the environment](/start/install), review the CLI preview and confirm with `y`.
 
 ```bash
-pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app create \
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
   --dir my-web-app \
   --carrier managed-web,web \
   --app-id com.example.studio \

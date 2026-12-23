@@ -10,11 +10,11 @@ description: "选择工具链版本。Nimi Home 0.4.0 Beta 使用指南。"
 | 工具 | 新建项目的实装版本 | 显式升级 Shell |
 | --- | --- | --- |
 | Node.js / pnpm | 24.24.0 / 10.34.9 | 相同 |
-| App Tools / Nimi Coding | 0.18.1 / 0.7.1 | 相同 |
+| App Tools / Nimi Coding | 0.18.3 / 0.7.1 | 相同 |
 | SDK | 0.27.1 | 0.27.1 |
 | App Shell | 0.27.0 | 0.28.0 |
 
-脚手架写入的 `^0.27.0` 不会自动选择 0.28.0。App Shell 0.28.0 要求 SDK `^0.27.1`。托管网页加载的 Shell 也可能独立更新。Kit 0.27.0 与 Vercel AI 适配器 0.11.0 是独立包，后者还需要 ai 7 和 @ai-sdk/provider 4。
+脚手架写入的 `^0.27.0` 不会自动选择 0.28.0。App Shell 0.28.0 要求 SDK `^0.27.1`。托管网页加载的 Shell 也可能独立更新。Kit 0.27.1 与 Vercel AI 适配器 0.11.0 是独立包，后者还需要 ai 7 和 @ai-sdk/provider 4。
 
 ## 一次只核实一件事 {#proof}
 

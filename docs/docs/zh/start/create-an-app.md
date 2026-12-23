@@ -15,7 +15,7 @@
 打开交互式终端，进入一个可以新建文件夹的目录。
 
 ```bash
-pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app create --dir hello-nimi --carrier managed-web,web
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create --dir hello-nimi --carrier managed-web,web
 ```
 
 向导会询问应用 ID、初始版本、显示名称、包名和作者。在本地试用时可接受建议值，也可以自行填写。核对预览内容，在 **Create this App?** 处输入 **`y`** 确认写入。（注：`create --version` 设置的是**应用自身的版本**，CLI 工具版本在 `--package` 参数中指定。）

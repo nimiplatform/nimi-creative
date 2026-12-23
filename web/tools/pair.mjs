@@ -146,7 +146,8 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
         assert.match(await p.evaluate(() => window.received), /without editing/)
         await press('#adapt a[href$="/agent"]')
         await p.waitForURL(docs + '/agent')
-        assert.match(await first('.vp-doc').innerText(), /0.18.1/)
+        const expectedAppTools = JSON.parse(fs.readFileSync('content/baseline.json', 'utf8')).tools['app-tools']
+        assert.ok((await first('.vp-doc').innerText()).includes(expectedAppTools))
         await go(docs + '/zh/start/develop-with-ai#audit')
         await press('#audit ~ .nimi-prompt-box .nimi-prompt-copy')
         await p.waitForFunction(() => window.received?.includes('agent'))

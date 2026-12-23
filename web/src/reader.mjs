@@ -6,8 +6,9 @@ function rewrite(href) {
   href = href.replace(/^docs-site\//, '')
   if (href === 'examples/') return url('examples')
   if (href.includes('docs.chatboxai.app/')) return 'https://docs.chatboxai.app/en/'
-  if (href.includes('/blob/main/VISION.') || /^VISION(\.zh-CN)?\.md$/.test(href)) return url('vision')
-  if (href.endsWith('philosophy.md')) return url('philosophy')
+  if (href.includes('/blob/main/VISION.') || /^(?:\.\/)?VISION(\.zh-CN)?\.md$/.test(href)) return url('vision')
+  if (href.includes('/blob/main/PHILOSOPHY') || /^(?:\.\/)?PHILOSOPHY(\.zh-CN)?\.md$/.test(href) || href.endsWith('philosophy.md'))
+    return url('philosophy')
   if (/^README/.test(href)) return homeRepo + '/blob/main/' + href
   if (href.includes('platform/index.md')) return url('platform')
   if (href.includes('runtime/integrations.md')) return url('platform#permission')
@@ -74,16 +75,27 @@ function headingId(id, level, name, explicit) {
 
 // These are repository references in the original. Keep the .md files verbatim.
 function manuscriptLink(href, id) {
+  const clean = href.replace(/^\.\//, '')
   if (
-    (id === 'philosophy' && href === t('../philosophy.md', './zh/philosophy.md')) ||
-    (id === 'vision' && href === t('VISION.md', 'VISION.zh-CN.md'))
+    (id === 'philosophy' &&
+      (clean === t('PHILOSOPHY.md', 'PHILOSOPHY.zh-CN.md') ||
+        href === t('../philosophy.md', './zh/philosophy.md'))) ||
+    (id === 'vision' && clean === t('VISION.md', 'VISION.zh-CN.md'))
   )
     return translate(id, alt)
-  if (href === homeRepo + '/blob/main/' + t('VISION.zh-CN.md', 'VISION.md')) return url('vision')
-  if (href === t('docs/zh/philosophy.md', 'docs/philosophy.md')) return url('philosophy')
-  if (href === t('README.zh-CN.md', 'README.md')) return homeRepo + '/blob/main/' + href
-  if (['.nimi/spec/', 'apps/harness/', 'examples/'].includes(href))
-    return homeRepo + '/tree/main/' + href.slice(0, -1)
+  if (
+    clean === t('VISION.zh-CN.md', 'VISION.md') ||
+    href === homeRepo + '/blob/main/' + t('VISION.zh-CN.md', 'VISION.md')
+  )
+    return url('vision')
+  if (
+    clean === t('PHILOSOPHY.zh-CN.md', 'PHILOSOPHY.md') ||
+    href === t('docs/zh/philosophy.md', 'docs/philosophy.md')
+  )
+    return url('philosophy')
+  if (clean === t('README.zh-CN.md', 'README.md')) return homeRepo + '/blob/main/' + clean
+  if (['.nimi/spec/', 'apps/harness/', 'examples/'].includes(clean))
+    return homeRepo + '/tree/main/' + clean.slice(0, -1)
   const prefix = id === 'philosophy' ? './' : t('docs/zh/', 'docs/')
   if (href === prefix + 'platform/index.md') return docs + 'platform/'
   if (href === prefix + 'build/index.md') return docs + 'build/'

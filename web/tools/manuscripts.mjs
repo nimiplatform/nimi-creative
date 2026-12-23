@@ -153,10 +153,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit, firefox })) {
               assert(check.links.includes(git + path), path)
             assert(check.links.includes(webURL(l, 'philosophy')))
           } else {
-            assert.deepEqual(Object.keys(check.heads), [
-              ...oldPhilosophy,
-              manual ? 'source-basis' : 'chapter-1',
-            ])
+            assert.deepEqual(Object.keys(check.heads), oldPhilosophy)
             assert.match(check.heads.principles, /八项|Eight principles/)
             assert(check.links.includes((manual ? 'https://nimi.ai' : web) + '/' + l + '/vision/'))
           }

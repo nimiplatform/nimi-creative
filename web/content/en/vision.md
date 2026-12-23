@@ -1,6 +1,6 @@
 # Nimi’s Vision
 
-English · [简体中文](VISION.zh-CN.md) · [Philosophy of Nimi](docs/philosophy.md) · [Meet Nimi](README.md)
+English · [简体中文](VISION.zh-CN.md) · [Philosophy of Nimi](PHILOSOPHY.md) · [Meet Nimi](README.md)
 
 Many AI systems already remember our preferences and take part in projects that last for months. A change of application, device or provider can bring three questions into focus. Can I keep the work I finished? Can I pick up the project I was still editing? And what becomes of the understanding my AI companion and I have built up over years?
 
@@ -10,7 +10,7 @@ In that world, **software brings specialist skills to a task, devices extend our
 
 A professional application, a robot, a virtual city and a game may seem to have little in common. Yet for a person or an AI, a skill learned, a friend made or a piece of unfinished work in one setting can lead to a new experience in another. We want participants to be able to choose what to take with them and what to keep within a particular relationship.
 
-The [Philosophy of Nimi](docs/philosophy.md) sets out our reasons. We want Nimi to be the open, neutral AI foundation people control across their devices. We also want to build applications, devices and experiences of our own. **Today, we start with a personal computer.**
+The [Philosophy of Nimi](PHILOSOPHY.md) sets out our reasons. We want Nimi to be the open, neutral AI foundation people control across their devices. We also want to build applications, devices and experiences of our own. **Today, we start with a personal computer.**
 
 ---
 
@@ -111,7 +111,7 @@ We build applications of our own alongside the shared foundation. Having to hand
 
 Independent developers, open-source communities, hardware makers, artists and world builders will ask different things of this foundation. We want them to keep control of their creations, customer relationships, services and sources of income, and to decide which capabilities to offer. Native applications and third-party adaptations distributed through the public catalog must be open source. External software and commercial services can participate on the terms their providers allow.
 
-The [principles of public coordination](docs/philosophy.md) come into play in concrete choices. Our own applications should participate on the same terms as independent ones. People should be able to choose another provider without losing their work. Even when we have good reason to close a public point of access, we must ask whether people who already have a copy or are working independently can carry on.
+The [principles of public coordination](PHILOSOPHY.md) come into play in concrete choices. Our own applications should participate on the same terms as independent ones. People should be able to choose another provider without losing their work. Even when we have good reason to close a public point of access, we must ask whether people who already have a copy or are working independently can carry on.
 
 ---
 
@@ -131,7 +131,7 @@ In Nimi’s [architecture specification](.nimi/spec/), **Nimi Home** is a replac
 
 Visitors can discover applications in the public site’s directory. The web version of Home provides account management and other features after sign-in. Independently published web applications can offer guest experiences. Guest access grants no permission to use a personal Runtime. Approved web and Android clients need authentication, authorization and a direct connection to the primary PC bound to the account. There is no relay. If a direct connection fails, the capabilities that depend on it are unavailable. Multiple devices access the same Runtime. The connection does not synchronize separate Runtimes. Availability on each device depends on what the application’s author has released.
 
-The current [integration interfaces](docs/runtime/integrations.md) let authorized applications call specific operations offered by a running application on the PC. The [Harness](apps/harness/) project in this repository explores collaboration in a workspace. It can discover authorized tools, expose session operations to other applications and receive PC tasks the user has confirmed for it. Choosing another recipient affects future tasks only. Letting people resume work on the same editable project in two applications never adapted to each other remains an ambition.
+The current [integration interfaces](https://docs.nimi.ai/runtime/integrations) let authorized applications call specific operations offered by a running application on the PC. The [Harness](apps/harness/) project in this repository explores collaboration in a workspace. It can discover authorized tools, expose session operations to other applications and receive PC tasks the user has confirmed for it. Choosing another recipient affects future tasks only. Letting people resume work on the same editable project in two applications never adapted to each other remains an ambition.
 
 ### What comes next
 
@@ -153,6 +153,6 @@ A wider range of mobile devices and physical bodies, long-term autonomous develo
 
 Starting with that first personal computer, we hope to work with independent developers, creators, researchers and users so that a project or a relationship begun today has a chance to keep developing for years.
 
-[Product overview and licensing](README.md) · [Philosophy of Nimi](docs/philosophy.md) · [Explore the architecture](docs/platform/index.md) · [See examples](examples/)
+[Product overview and licensing](README.md) · [Philosophy of Nimi](PHILOSOPHY.md) · [Explore the architecture](https://docs.nimi.ai/platform/) · [See examples](examples/)
 
-[Connect your project](docs/build/index.md) · [Join the discussion](https://discord.gg/BQwHJvPn)
+[Connect your project](https://docs.nimi.ai/build/) · [Join the discussion](https://discord.gg/BQwHJvPn)

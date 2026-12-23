@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.trek",
   "slug": "trek",
   "publisher_id": "nimi-official",
@@ -28,118 +27,114 @@
   "bundled_target": null,
   "pc_targets": [],
   "pc_target_releases": {},
-  "capabilities": [
-    "text.generate"
-  ],
-  "primary_genre": "lifestyle",
-  "secondary_genres": [],
-  "tag_ids": [
-    "local-first"
-  ],
-  "accent_color": "#246575",
-  "surface_tone": "light",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-23T07:18:12.682Z",
-  "published_at": "2026-12-23T07:18:12.682Z",
-  "blocked": false,
-  "media": {
-    "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.trek/aee3c475fc7e4ca7c854c98813abfc4320df6e9ae4c87f82ea06e870c2adbad0.png"
-      },
-      "alt": {
-        "en": "TREK",
-        "zh": "TREK"
-      }
-    },
-    "capsule_wide": {
-      "default": {
-        "width": 1600,
-        "height": 900,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.png",
-        "variants": {
-          "w480": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w480.webp",
-          "w960": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w960.webp"
-        }
-      },
-      "alt": {
-        "en": "TREK above a mountain trail with a dashed route and a destination pin.",
-        "zh": "TREK 字标与群山间的虚线路线和目的地图钉。"
-      }
-    },
-    "hero_banner": {
-      "default": {
-        "width": 1600,
-        "height": 900,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.png",
-        "variants": {
-          "w480": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w480.webp",
-          "w960": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w960.webp"
-        }
-      },
-      "alt": {
-        "en": "TREK above a mountain trail with a dashed route and a destination pin.",
-        "zh": "TREK 字标与群山间的虚线路线和目的地图钉。"
-      }
-    }
-  },
-  "license": "AGPL-3.0-only",
-  "repository": "https://github.com/nimiplatform/TREK",
-  "safety_summary": {
-    "version": "5.3.1",
-    "declared": true
-  },
   "displayed_version": null,
   "web": {
     "url": "https://trek.nimi.xyz/",
     "version": "5.3.1",
     "client_id": "io.github.nimiplatform.trek.web",
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
         "outputs": [
           {
-            "export_visible_marking": "absent",
+            "modality": "text",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "text",
             "publication_control": "not-applicable"
           }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [
           "precise-location",
           "financial"
         ],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     }
   },
+  "capabilities": [
+    "text.generate"
+  ],
+  "secondary_genres": [],
+  "tag_ids": [
+    "local-first"
+  ],
+  "active_revision": 1,
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
+  "license": "AGPL-3.0-only",
+  "repository": "https://github.com/nimiplatform/TREK",
+  "safety_summary": {
+    "version": "5.3.1",
+    "declared": true
+  },
+  "primary_genre": "lifestyle",
+  "accent_color": "#246575",
+  "surface_tone": "light",
+  "media": {
+    "icon": {
+      "alt": {
+        "en": "TREK",
+        "zh": "TREK"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.trek/aee3c475fc7e4ca7c854c98813abfc4320df6e9ae4c87f82ea06e870c2adbad0.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
+      }
+    },
+    "capsule_wide": {
+      "alt": {
+        "en": "TREK above a mountain trail with a dashed route and a destination pin.",
+        "zh": "TREK 字标与群山间的虚线路线和目的地图钉。"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.png",
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w960.webp"
+        }
+      }
+    },
+    "hero_banner": {
+      "alt": {
+        "en": "TREK above a mountain trail with a dashed route and a destination pin.",
+        "zh": "TREK 字标与群山间的虚线路线和目的地图钉。"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.png",
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w960.webp"
+        }
+      }
+    }
+  },
+  "schema_version": 2,
   "detail_status": "storefront_only",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -150,23 +145,25 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.trek",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "lifestyle",
     "secondary_genres": [],
     "tag_ids": [
       "local-first"
     ],
+    "accent_color": "#246575",
+    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "TREK",
+        "tagline": "Plan the stops, pack the bag and follow the budget.",
         "summary": "Plan daily stops, check what is packed and track trip costs in your browser. Explore the sample itinerary for Kyoto and Osaka before building your own.",
         "introduction_markdown": "# TREK\n\nPlan daily stops, check what is packed and track trip costs in your browser. Explore the sample itinerary for Kyoto and Osaka before building your own.\n\n## Try it on Hosted Web\n\n1. Open **Kyoto & Osaka Autumn Trip** without signing in. Under **Plan**, move a stop up the list. If the stop has a fixed time, confirm whether to remove it.\n2. Open **Lists** to review the packing checklist. Switch to **Costs**, edit an expense and save it to update the total.\n3. Use **Export** to keep a KML copy of the places in itinerary order. This file contains location data.\n\n## Data and limits\n\nTrips and expenses stay in this browser. Keep copies of important information before clearing site data. Review location and financial details before sharing exports. Online maps and exchange rates depend on external providers. This personal planner does not make reservations or provide live group editing.\n\nThe optional trip assistant requires sign-in, a connected Nimi PC and a configured model. Its request includes your prompt and a summary of the active trip.\n\n## Help\n\n[Report an issue](https://github.com/nimiplatform/TREK/issues) · [Upstream project](https://github.com/liketrek/TREK)\n",
-        "tagline": "Plan the stops, pack the bag and follow the budget.",
         "highlights": [
           {
             "id": "total",
@@ -178,9 +175,9 @@
       },
       "zh": {
         "display_name": "TREK",
+        "tagline": "从每天去哪儿，到行李带什么、旅费花多少。",
         "summary": "按天安排停靠地点，核对行李，记录旅费。可以先试用京都和大阪的示例行程，再着手规划自己的旅行。",
         "introduction_markdown": "# TREK\n\n按天安排停靠地点，核对行李，记录旅费。可以先试用京都和大阪的示例行程，再着手规划自己的旅行。\n\n## 开始使用网页版\n\n1. 无需登录即可打开 **Kyoto & Osaka Autumn Trip**。在 **Plan** 中将一个地点上移。如果该地点已设固定时间，移动时请确认是否移除时间。\n2. 进入 **Lists** 核对行李清单。切到 **Costs**，修改并保存一笔支出，查看更新后的总额。\n3. 选择 **Export**，可以按行程顺序将地点导出为 KML 文件。文件包含位置数据，请注意保管。\n\n## 数据与使用限制\n\n行程和费用保存在当前浏览器中。清除站点数据前请另存重要信息，分享导出文件前核对位置和财务信息。在线地图和汇率依赖外部服务。此个人规划工具不代为预订，也不支持多人实时协作。\n\n可选的行程助手需要登录、连接 Nimi 电脑并配置模型。请求会包含你的输入和当前行程摘要。\n\n## 获取帮助\n\n[反馈问题](https://github.com/nimiplatform/TREK/issues) · [上游项目](https://github.com/liketrek/TREK)\n",
-        "tagline": "从每天去哪儿，到行李带什么、旅费花多少。",
         "highlights": [
           {
             "id": "total",
@@ -193,65 +190,69 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.trek/aee3c475fc7e4ca7c854c98813abfc4320df6e9ae4c87f82ea06e870c2adbad0.png"
-        },
         "alt": {
           "en": "TREK",
           "zh": "TREK"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.trek/aee3c475fc7e4ca7c854c98813abfc4320df6e9ae4c87f82ea06e870c2adbad0.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "TREK above a mountain trail with a dashed route and a destination pin.",
+          "zh": "TREK 字标与群山间的虚线路线和目的地图钉。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w960.webp"
           }
-        },
-        "alt": {
-          "en": "TREK above a mountain trail with a dashed route and a destination pin.",
-          "zh": "TREK 字标与群山间的虚线路线和目的地图钉。"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "TREK above a mountain trail with a dashed route and a destination pin.",
+          "zh": "TREK 字标与群山间的虚线路线和目的地图钉。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.trek/b212126e329d57821184c4f75c474ea142c41406f4ca8b65a977a57660e9feee.w960.webp"
           }
-        },
-        "alt": {
-          "en": "TREK above a mountain trail with a dashed route and a destination pin.",
-          "zh": "TREK 字标与群山间的虚线路线和目的地图钉。"
         }
       },
       "showcase": [
         {
-          "id": "packing",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Packing list with documents, clothing, essentials and electronics in separate groups.",
+            "zh": "行李清单分成证件、衣物、必需品和电子用品四组。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.trek/76eb327ed7cb9473106bc1b452d6bb7d2124eb61c409ea3712b30c9b597c4e8b.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.trek/76eb327ed7cb9473106bc1b452d6bb7d2124eb61c409ea3712b30c9b597c4e8b.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.trek/76eb327ed7cb9473106bc1b452d6bb7d2124eb61c409ea3712b30c9b597c4e8b.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.trek/76eb327ed7cb9473106bc1b452d6bb7d2124eb61c409ea3712b30c9b597c4e8b.w960.webp"
             }
           },
+          "id": "packing",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Check the packing list",
             "zh": "核对行李清单"
@@ -259,27 +260,27 @@
           "caption": {
             "en": "The Kyoto and Osaka sample groups eight items by category, with two already packed.",
             "zh": "京都和大阪示例行程的 8 件物品按类别分组，已有 2 件勾选为已打包。"
-          },
-          "alt": {
-            "en": "Packing list with documents, clothing, essentials and electronics in separate groups.",
-            "zh": "行李清单分成证件、衣物、必需品和电子用品四组。"
           }
         },
         {
-          "id": "total",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
+          "alt": {
+            "en": "Costs shows five sample expenses and a category breakdown in Japanese yen.",
+            "zh": "费用页列出 5 笔示例支出和按类别统计的日元金额。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.trek/6aeaf9cc2c591085979e7548b2ed6200808693699b424faf3424bf9b0c4a6939.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.trek/6aeaf9cc2c591085979e7548b2ed6200808693699b424faf3424bf9b0c4a6939.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.trek/6aeaf9cc2c591085979e7548b2ed6200808693699b424faf3424bf9b0c4a6939.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.trek/6aeaf9cc2c591085979e7548b2ed6200808693699b424faf3424bf9b0c4a6939.w960.webp"
             }
           },
+          "id": "total",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "title": {
             "en": "Review trip costs",
             "zh": "核对旅行费用"
@@ -287,17 +288,10 @@
           "caption": {
             "en": "Editing the sample souvenir expense to ¥8,800 brings the trip total to ¥111,500.",
             "zh": "将示例中的纪念品支出改为 8,800 日元后，行程总费用变为 111,500 日元。"
-          },
-          "alt": {
-            "en": "Costs shows five sample expenses and a category breakdown in Japanese yen.",
-            "zh": "费用页列出 5 笔示例支出和按类别统计的日元金额。"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#246575",
-    "surface_tone": "light"
+    }
   },
   "technical": null
 }

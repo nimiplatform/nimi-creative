@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "nimi.odd-bureau",
   "slug": "odd-bureau",
   "publisher_id": "nimi-official",
@@ -29,11 +28,54 @@
   ],
   "pc_target_releases": {
     "desktop-universal": {
-      "version": "0.1.6",
-      "size": 7940685,
+      "version": "0.1.7",
+      "size": 7942117,
       "os": "any",
       "arch": "any",
       "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "0.1.7",
+  "web": {
+    "url": "https://odd-bureau.nimi.xyz/",
+    "version": "0.1.7",
+    "client_id": "nimi.odd-bureau.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
     }
   },
   "capabilities": [
@@ -41,7 +83,6 @@
     "text.generate",
     "vision.locate"
   ],
-  "primary_genre": "ai-games",
   "secondary_genres": [
     "audio-music"
   ],
@@ -51,63 +92,58 @@
     "image",
     "audio"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T18:24:10.390Z",
+  "updated_at": "2026-12-14T18:24:10.390Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/nimiapp-odd-bureau",
+  "safety_summary": {
+    "version": "0.1.7",
+    "declared": true
+  },
+  "primary_genre": "ai-games",
   "accent_color": "#573B80",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T18:24:10.390Z",
-  "published_at": "2026-12-14T18:24:10.390Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/nimi.odd-bureau/47cff636a1625ccaa55d97c21e94530ee539b343428437ec2e8168cc7e56614c.png"
-      },
       "alt": {
         "en": "Odd Bureau",
         "zh": "奇物局"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/nimi.odd-bureau/47cff636a1625ccaa55d97c21e94530ee539b343428437ec2e8168cc7e56614c.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "zh": "台灯照着斜靠的蓝杯和压在红书下的铜钥匙",
+        "en": "A lamp shines on a tilted blue mug and a brass key caught under a red book"
+      },
       "default": {
+        "url": "https://media.nimi.ai/nimi.odd-bureau/dcd5d545ee45bdb745da03b12132308eff14e7b0d05f9beb73d8ecb05021ef29.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/nimi.odd-bureau/dcd5d545ee45bdb745da03b12132308eff14e7b0d05f9beb73d8ecb05021ef29.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimi.odd-bureau/dcd5d545ee45bdb745da03b12132308eff14e7b0d05f9beb73d8ecb05021ef29.w480.webp",
           "w960": "https://media.nimi.ai/nimi.odd-bureau/dcd5d545ee45bdb745da03b12132308eff14e7b0d05f9beb73d8ecb05021ef29.w960.webp"
         }
-      },
-      "alt": {
-        "zh": "台灯照着斜靠的蓝杯和压在红书下的铜钥匙",
-        "en": "A lamp shines on a tilted blue mug and a brass key caught under a red book"
-      }
-    },
-    "capsule_portrait": {
-      "default": {
-        "width": 960,
-        "height": 1280,
-        "media_type": "image/webp",
-        "url": "https://media.nimi.ai/nimi.odd-bureau/5416353af1edad81e81c844d8ec0c62746f836a0b6a430eebf1d68fe7f4719a2.webp",
-        "variants": {
-          "w480": "https://media.nimi.ai/nimi.odd-bureau/5416353af1edad81e81c844d8ec0c62746f836a0b6a430eebf1d68fe7f4719a2.w480.webp"
-        }
-      },
-      "alt": {
-        "zh": "黄色闹钟斜立在蓝色咖啡杯上",
-        "en": "A yellow alarm clock balances on a blue coffee mug"
       }
     },
     "hero_banner": {
+      "alt": {
+        "zh": "暮色里的一桌奇物围住灯下的线索",
+        "en": "The breakfast cast gathers around a clue under the desk lamp"
+      },
       "default": {
+        "url": "https://media.nimi.ai/nimi.odd-bureau/82c92f2c4254de83f7f0652da76dc3468ceee20261a7e335d488040c5e7efaeb.webp",
         "width": 1792,
         "height": 768,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/nimi.odd-bureau/82c92f2c4254de83f7f0652da76dc3468ceee20261a7e335d488040c5e7efaeb.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimi.odd-bureau/82c92f2c4254de83f7f0652da76dc3468ceee20261a7e335d488040c5e7efaeb.w480.webp",
           "w960": "https://media.nimi.ai/nimi.odd-bureau/82c92f2c4254de83f7f0652da76dc3468ceee20261a7e335d488040c5e7efaeb.w960.webp"
@@ -116,89 +152,48 @@
       "focal_point": {
         "x": 0.68,
         "y": 0.52
-      },
+      }
+    },
+    "capsule_portrait": {
       "alt": {
-        "zh": "暮色里的一桌奇物围住灯下的线索",
-        "en": "The breakfast cast gathers around a clue under the desk lamp"
+        "zh": "黄色闹钟斜立在蓝色咖啡杯上",
+        "en": "A yellow alarm clock balances on a blue coffee mug"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/nimi.odd-bureau/5416353af1edad81e81c844d8ec0c62746f836a0b6a430eebf1d68fe7f4719a2.webp",
+        "width": 960,
+        "height": 1280,
+        "media_type": "image/webp",
+        "variants": {
+          "w480": "https://media.nimi.ai/nimi.odd-bureau/5416353af1edad81e81c844d8ec0c62746f836a0b6a430eebf1d68fe7f4719a2.w480.webp"
+        }
       }
     },
     "logo_mark": {
-      "default": {
-        "width": 866,
-        "height": 182,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/nimi.odd-bureau/ffb5830662b5ba741b135a8d28a679b2c7ee43e491f7e5345a6c479a10b35e56.png"
-      },
-      "locales": {
-        "zh": {
-          "width": 584,
-          "height": 212,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/nimi.odd-bureau/f92911715b227704f502e29d7786e5b570a0f20fcd20b2ab91a1c4fe68357527.png"
-        }
-      },
       "alt": {
         "zh": "奇物局中文字标",
         "en": "Odd Bureau wordmark"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/nimi.odd-bureau/ffb5830662b5ba741b135a8d28a679b2c7ee43e491f7e5345a6c479a10b35e56.png",
+        "width": 866,
+        "height": 182,
+        "media_type": "image/png"
+      },
+      "locales": {
+        "zh": {
+          "url": "https://media.nimi.ai/nimi.odd-bureau/f92911715b227704f502e29d7786e5b570a0f20fcd20b2ab91a1c4fe68357527.png",
+          "width": 584,
+          "height": 212,
+          "media_type": "image/png"
+        }
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/nimiapp-odd-bureau",
-  "safety_summary": {
-    "version": "0.1.6",
-    "declared": true
-  },
-  "displayed_version": "0.1.6",
-  "web": {
-    "url": "https://odd-bureau.nimi.xyz/",
-    "version": "0.1.7",
-    "client_id": "nimi.odd-bureau.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "present",
-        "outputs": [
-          {
-            "export_visible_marking": "not-applicable",
-            "exposure": "in-app-only",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "not-applicable",
-            "exposure": "in-app-only",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": false,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -209,11 +204,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "nimi.odd-bureau",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "ai-games",
     "secondary_genres": [
@@ -225,12 +220,14 @@
       "image",
       "audio"
     ],
+    "accent_color": "#573B80",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "Odd Bureau",
+        "tagline": "What is the breakfast table plotting today?",
         "summary": "Play with the included breakfast scene or a photo of your own. Everyday objects become witnesses, musical contraptions and actors with demands.",
         "introduction_markdown": "# Odd Bureau User Guide\n\nPhotograph a table or choose a sample photo. Connect the objects to make a musical chain, negotiate with them to stage a show, or question them about a mystery.\n\n---\n\n## Three Core Game Modes\n\n### 1. Odd Machine (Sound Contraption)\n- **Start with a tabletop photo**—use the built-in AI-created sample scene (\"After breakfast\") or upload your own JPG, PNG, or WebP photo (up to 32 MB, ideally with at least 3 clearly separated objects).\n- Vision localization finds real objects in the photo, and AI assigns each object a fixed acoustic rule for the round (`Source`, `Echo`, `Reverse`, `Raise`, `Slow`, or `Store`).\n- Click or drag objects to wire a sound circuit (for example: Clock → Book → Fruit → Cup) within the wire budget to match the target melody, then store notes inside containers and pour them out to listen.\n\n### 2. Strike Negotiation & Three-Act Story Show\n- The objects on your table have gone on strike and laid out their demands. You have **1 leave slot** and **1 credit slot**, plus three roles to fill: **Write the story**, **Read aloud**, and **Set the stage**.\n- Select each object to inspect its terms—or type a natural-language proposal for the table steward to organize and preview. Review impacts carefully: once confirmed, promises lock in and constrain every remaining choice.\n- Once all terms are satisfied, the cast performs an original three-act fairy tale that strictly honors every promise you made.\n\n### 3. Photo Mystery\n\nTo start a case, select a text model that supports structured output in capability settings. A regular text model can question witnesses in a saved case.\n- Select **Photo mystery** from the top-right header and choose a case style (**Odd theft**, **Collective strike**, or **Secret party**).\n- Click detected hotspots in the photo to question objects, record key testimonies into your Clue notebook, ask free-form follow-up questions, and name your suspect once you have collected at least 2 testimonies.\n\n---\n\n## Language Switching\n\nOdd Bureau automatically follows your system or browser language at launch:\n- **Chinese locale**: Launches as **奇物局** with Simplified Chinese UI, rules, and character dialogue.\n- **Other locales**: Launches as **Odd Bureau** with English UI, narration, and character dialogue.\n- After changing your system or browser language, restart the app (or reload the page) for the switch to take effect.\n- Existing saves are scoped to their creation language and are not auto-translated; as long as you do not overwrite a mode's save in another language, switching back restores your prior round.\n- Starting and saving a new round replaces the previous save in that slot (**Odd machine** and **Strike negotiation** share one playground save; **Photo mystery** keeps its own case save).\n\n---\n\n## Getting Started & AI Capabilities\n\nInstall and launch Odd Bureau from Nimi Home on desktop, or play the hosted Web edition via the [Odd Bureau App Page](https://nimi.ai/apps/odd-bureau) or [odd-bureau.nimi.xyz](https://odd-bureau.nimi.xyz/). Use the **Nimi** button on the side to choose capabilities for Odd Bureau (model installation and cloud provider connections are managed centrally in Nimi Home):\n1. **Object Vision** *(Required)*: Detects real object boundaries in your photo; detected objects determine the cast.\n2. **Story & Play** *(Required)*: Generates character rules, strike conditions, mystery testimonies, interrogation replies, and three-act stories.\n3. **Object Voice** *(Optional)*: Reads witness lines and story acts aloud; requires a speech model supporting the active language.\n\n---\n\n## Data, Connections & Limitations\n\n- **Host PC Storage**: Saved photos, mystery cases, conversations, sound circuits, and story shows are stored in Nimi App managed storage on your host PC. Reconnecting to the same account and storage restores saved rounds; unsaved edits and in-flight generations do not auto-resume. Non-sensitive UI preferences stored in the managed desktop container's browser storage may remain after uninstall.\n- **Desktop & Web Connections**: Desktop runs inside Nimi's shared managed desktop carrier and follows your local Nimi Home session. The hosted Web edition signs in through the official Nimi login page with no separate Odd Bureau account; your primary PC's Nimi Home and Runtime must remain running with remote access enabled, and first-time Web access requires source confirmation in PC Home. During a brief disconnection, keep drafting your question or negotiation offer on the page. Reconnect before submitting. Use the Nimi button on the side to check the connection, reconnect or sign out. Signing out closes the workspace. Sign in with the same account to reopen saved progress. Unsent text lasts until you leave the page.\n- **On-Demand AI & Rule Honesty**: Running new object detection, text generation, or speech synthesis requires the selected Local or Cloud model to be ready. Cloud routes send only the photo and text needed for that request, and the app never accesses third-party API keys. If fewer than 3 distinct objects are located or a model fails to return valid output, the app reports the failure instead of fabricating detections or faking success. All character stories, testimonies, and tales are AI-generated fiction.\n- **Support & Feedback**: Report bugs or share feedback at [Odd Bureau Issues](https://github.com/nimiplatform/nimiapp-odd-bureau/issues).\n",
-        "tagline": "What is the breakfast table plotting today?",
         "highlights": [
           {
             "id": "photo-stage",
@@ -254,9 +251,9 @@
       },
       "zh": {
         "display_name": "奇物局",
+        "tagline": "你的早餐桌，今天上演哪出戏？",
         "summary": "用自带的「早餐之后」或拍一张自己的照片，把桌上的物件变成证人、会发声的器件和有条件要谈的演员。",
         "introduction_markdown": "# 奇物局 · Odd Bureau 玩法指南\n\n拍一张桌面的照片，或选一张示例图。让马克杯、闹钟和书本接力演奏，和罢工的物件谈妥一场演出，或者请它们当证人，查清一桩离奇失窃案。\n\n---\n\n## 三大核心玩法\n\n### 1. 怪机器（声音机关）\n- **准备或选择一张桌面照片**（也可直接使用内置的 AI 试玩照片「早餐之后」；支持 JPG、PNG、WebP，单张不超过 32 MB，建议至少包含 3 件彼此分开的独立物品）。\n- 应用先定位照片中的关键物品，再由 AI 为每件物品生成本轮固定的声响变化规则（发声、回声、倒放、变亮、慢长、装起来）。\n- 点选或拖拽物品连成声响反应链（例如：时钟 → 书本 → 水果 → 杯子），在限定线长预算内达成目标旋律，并可将声音存进容器随时倒出重听。\n\n### 2. 罢工谈判与三幕故事会\n- 物件们罢工了，纷纷开出自己的复工条件。你手头只有 **1 个休假名额**和 **1 个署名名额**，还需要敲定谁来负责**写故事、朗读与布置现场**。\n- 可直接点击角色条件，也可以用自然语言提出安排交由管家整理预览。先看清各方条件再作确认：一旦承诺，便会锁定并约束后续选择。\n- 达成可行分工后，物件们会登台上演三幕童话，严格遵循商定的安排，不会悄悄改写你此前的承诺。\n\n### 3. 照片探案（奇物谜案）\n\n开案时，「创作玩法」需要支持结构化输出的文字模型。盘问已保存的案件可以使用普通文字模型。\n- 在主界面右上角点击「照片探案」进入探案模式，从「离奇失窃」「集体罢工」「秘密派对」中选择案件风格并开案。\n- 点击照片里的物品热点听它们说话、自由盘问并收集关键证词记入线索本；集齐至少 2 份证词后即可指认嫌疑物，揭晓案件真相。\n\n---\n\n## 游戏语言切换\n\n奇物局在启动时会跟随当前系统或浏览器提供的语言设置：\n- **中文环境**：界面、规则说明与角色对话自动使用简体中文（奇物局）。\n- **其他语言环境**：界面、叙事与对话自动使用英文（Odd Bureau）。\n- 切换系统或浏览器语言后，重启应用或刷新页面即可生效。\n- 旧进度不会自动翻译，也不会在另一种语言下恢复。只要尚未保存对应玩法的新一轮进度，切回原语言后仍可继续。\n- 保存新一轮会替换对应的旧进度；「怪机器」与「罢工谈判」共用一份游乐场进度，「照片探案」单独保存案卷进度。\n\n---\n\n## 如何开始与模型能力配置\n\n在 Nimi Home 安装并启动桌面版，或通过 [奇物局官方应用页](https://nimi.ai/apps/odd-bureau) / [奇物局网页版](https://odd-bureau.nimi.xyz/) 直接游玩。点侧边的 **Nimi** 按钮，为此 App 选择以下能力（模型安装和云端服务连接统一在 Nimi Home 管理）：\n1. **看见物品** *（必需）*：识别照片中各个物品的真实边界与位置；实际定位结果决定本局登场物件。\n2. **创作玩法** *（必需）*：生成器件对话、罢工诉求、案件线索、自由盘问回复与三幕童话。\n3. **让物品开口** *（可选）*：为证词与三幕故事会开启语音朗读，需要所选语音模型支持当前语言。\n\n---\n\n## 数据、连接与当前限制\n\n- **Runtime 存档**：保存成功的照片、案件进度、对话记录、声音机关与故事会存档通过 Nimi App 托管存储保存在提供服务的 PC 上。重新连接到对应账号和应用存储后，可继续已保存的进度；未保存的编辑和实时生成不会自动续接。桌面受管容器技术目录中的非敏感界面偏好（浏览器本地存储）在卸载应用后可能保留。\n- **桌面端与网页端连接**：桌面版运行于 Nimi 共享受管桌面容器，自动跟随本机 Nimi Home 的账号与 Runtime。网页版使用 Nimi 官方登录页，无需另建奇物局账号；游玩时需保持主 PC 的 Nimi Home 与 Runtime 运行并开启远程接入，首次接入该来源需在 PC Home 确认。连接短暂中断时，可在当前页面继续写盘问或谈判草稿，重连后再提交。点侧边的 Nimi 按钮可查看状态、重连或退出此应用。退出会关闭当前工作区；再次登录同一账号可打开已保存的进度。未发送的文字只保留到离开当前页面。\n- **按需调用与规则边界**：发起新的物品定位、对话生成或语音合成时，需要对应能力处于可用状态。使用云端模型时，仅发送当次推理所必需的照片与文本，应用本身不接触任何第三方 API 密钥。若照片中识别到的独立物品少于 3 件或模型未返回有效结果，应用会明确报错提示，不会伪造定位或假装成功；所有角色故事、证词与童话均为 AI 创作的虚构内容。\n- **帮助与反馈**：如遇异常或需要反馈，请前往 [Odd Bureau Issues](https://github.com/nimiplatform/nimiapp-odd-bureau/issues)。\n",
-        "tagline": "你的早餐桌，今天上演哪出戏？",
         "highlights": [
           {
             "id": "photo-stage",
@@ -281,54 +278,43 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/nimi.odd-bureau/47cff636a1625ccaa55d97c21e94530ee539b343428437ec2e8168cc7e56614c.png"
-        },
         "alt": {
           "en": "Odd Bureau",
           "zh": "奇物局"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/nimi.odd-bureau/47cff636a1625ccaa55d97c21e94530ee539b343428437ec2e8168cc7e56614c.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "zh": "台灯照着斜靠的蓝杯和压在红书下的铜钥匙",
+          "en": "A lamp shines on a tilted blue mug and a brass key caught under a red book"
+        },
         "default": {
+          "url": "https://media.nimi.ai/nimi.odd-bureau/dcd5d545ee45bdb745da03b12132308eff14e7b0d05f9beb73d8ecb05021ef29.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/nimi.odd-bureau/dcd5d545ee45bdb745da03b12132308eff14e7b0d05f9beb73d8ecb05021ef29.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimi.odd-bureau/dcd5d545ee45bdb745da03b12132308eff14e7b0d05f9beb73d8ecb05021ef29.w480.webp",
             "w960": "https://media.nimi.ai/nimi.odd-bureau/dcd5d545ee45bdb745da03b12132308eff14e7b0d05f9beb73d8ecb05021ef29.w960.webp"
           }
-        },
-        "alt": {
-          "zh": "台灯照着斜靠的蓝杯和压在红书下的铜钥匙",
-          "en": "A lamp shines on a tilted blue mug and a brass key caught under a red book"
-        }
-      },
-      "capsule_portrait": {
-        "default": {
-          "width": 960,
-          "height": 1280,
-          "media_type": "image/webp",
-          "url": "https://media.nimi.ai/nimi.odd-bureau/5416353af1edad81e81c844d8ec0c62746f836a0b6a430eebf1d68fe7f4719a2.webp",
-          "variants": {
-            "w480": "https://media.nimi.ai/nimi.odd-bureau/5416353af1edad81e81c844d8ec0c62746f836a0b6a430eebf1d68fe7f4719a2.w480.webp"
-          }
-        },
-        "alt": {
-          "zh": "黄色闹钟斜立在蓝色咖啡杯上",
-          "en": "A yellow alarm clock balances on a blue coffee mug"
         }
       },
       "hero_banner": {
+        "alt": {
+          "zh": "暮色里的一桌奇物围住灯下的线索",
+          "en": "The breakfast cast gathers around a clue under the desk lamp"
+        },
         "default": {
+          "url": "https://media.nimi.ai/nimi.odd-bureau/82c92f2c4254de83f7f0652da76dc3468ceee20261a7e335d488040c5e7efaeb.webp",
           "width": 1792,
           "height": 768,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/nimi.odd-bureau/82c92f2c4254de83f7f0652da76dc3468ceee20261a7e335d488040c5e7efaeb.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimi.odd-bureau/82c92f2c4254de83f7f0652da76dc3468ceee20261a7e335d488040c5e7efaeb.w480.webp",
             "w960": "https://media.nimi.ai/nimi.odd-bureau/82c92f2c4254de83f7f0652da76dc3468ceee20261a7e335d488040c5e7efaeb.w960.webp"
@@ -337,34 +323,71 @@
         "focal_point": {
           "x": 0.68,
           "y": 0.52
-        },
+        }
+      },
+      "capsule_portrait": {
         "alt": {
-          "zh": "暮色里的一桌奇物围住灯下的线索",
-          "en": "The breakfast cast gathers around a clue under the desk lamp"
+          "zh": "黄色闹钟斜立在蓝色咖啡杯上",
+          "en": "A yellow alarm clock balances on a blue coffee mug"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/nimi.odd-bureau/5416353af1edad81e81c844d8ec0c62746f836a0b6a430eebf1d68fe7f4719a2.webp",
+          "width": 960,
+          "height": 1280,
+          "media_type": "image/webp",
+          "variants": {
+            "w480": "https://media.nimi.ai/nimi.odd-bureau/5416353af1edad81e81c844d8ec0c62746f836a0b6a430eebf1d68fe7f4719a2.w480.webp"
+          }
         }
       },
       "logo_mark": {
-        "default": {
-          "width": 866,
-          "height": 182,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/nimi.odd-bureau/ffb5830662b5ba741b135a8d28a679b2c7ee43e491f7e5345a6c479a10b35e56.png"
-        },
-        "locales": {
-          "zh": {
-            "width": 584,
-            "height": 212,
-            "media_type": "image/png",
-            "url": "https://media.nimi.ai/nimi.odd-bureau/f92911715b227704f502e29d7786e5b570a0f20fcd20b2ab91a1c4fe68357527.png"
-          }
-        },
         "alt": {
           "zh": "奇物局中文字标",
           "en": "Odd Bureau wordmark"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/nimi.odd-bureau/ffb5830662b5ba741b135a8d28a679b2c7ee43e491f7e5345a6c479a10b35e56.png",
+          "width": 866,
+          "height": 182,
+          "media_type": "image/png"
+        },
+        "locales": {
+          "zh": {
+            "url": "https://media.nimi.ai/nimi.odd-bureau/f92911715b227704f502e29d7786e5b570a0f20fcd20b2ab91a1c4fe68357527.png",
+            "width": 584,
+            "height": 212,
+            "media_type": "image/png"
+          }
         }
       },
       "showcase": [
         {
+          "alt": {
+            "zh": "「早餐之后」试玩桌面上的蓝杯、书、时钟和橘子",
+            "en": "The game’s breakfast photo with a blue mug, a book, a clock and an orange"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/nimi.odd-bureau/7964f3fe777b1d8aafbacab23fb4ff07078698538a1eef07c41f23525cda44e3.webp",
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.odd-bureau/7964f3fe777b1d8aafbacab23fb4ff07078698538a1eef07c41f23525cda44e3.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.odd-bureau/7964f3fe777b1d8aafbacab23fb4ff07078698538a1eef07c41f23525cda44e3.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "url": "https://media.nimi.ai/nimi.odd-bureau/df2bb26880b704b28ec9ccba8e7ad07edbca98649e648849b6a413b231275c83.webp",
+              "width": 1600,
+              "height": 900,
+              "media_type": "image/webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.odd-bureau/df2bb26880b704b28ec9ccba8e7ad07edbca98649e648849b6a413b231275c83.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.odd-bureau/df2bb26880b704b28ec9ccba8e7ad07edbca98649e648849b6a413b231275c83.w960.webp"
+              }
+            }
+          },
           "id": "breakfast",
           "kind": "poster",
           "target_carrier": "all",
@@ -376,35 +399,23 @@
           "caption": {
             "zh": "这是游戏自带的试玩照片。杯子、时钟和书可以成为不同玩法里的登场角色。",
             "en": "This is the sample photo included in the game. Its mug, clock and book can take different roles in each activity."
-          },
-          "alt": {
-            "zh": "「早餐之后」试玩桌面上的蓝杯、书、时钟和橘子",
-            "en": "The game’s breakfast photo with a blue mug, a book, a clock and an orange"
-          },
-          "default": {
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/webp",
-            "url": "https://media.nimi.ai/nimi.odd-bureau/7964f3fe777b1d8aafbacab23fb4ff07078698538a1eef07c41f23525cda44e3.webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/nimi.odd-bureau/7964f3fe777b1d8aafbacab23fb4ff07078698538a1eef07c41f23525cda44e3.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.odd-bureau/7964f3fe777b1d8aafbacab23fb4ff07078698538a1eef07c41f23525cda44e3.w960.webp"
-            }
-          },
-          "locales": {
-            "zh": {
-              "width": 1600,
-              "height": 900,
-              "media_type": "image/webp",
-              "url": "https://media.nimi.ai/nimi.odd-bureau/df2bb26880b704b28ec9ccba8e7ad07edbca98649e648849b6a413b231275c83.webp",
-              "variants": {
-                "w480": "https://media.nimi.ai/nimi.odd-bureau/df2bb26880b704b28ec9ccba8e7ad07edbca98649e648849b6a413b231275c83.w480.webp",
-                "w960": "https://media.nimi.ai/nimi.odd-bureau/df2bb26880b704b28ec9ccba8e7ad07edbca98649e648849b6a413b231275c83.w960.webp"
-              }
-            }
           }
         },
         {
+          "alt": {
+            "zh": "网页版探案界面，照片中的蓝色杯子被圈出，右侧显示它对水果失踪案的回答。",
+            "en": "The browser game highlights a blue mug on the table. Beside it, a Chinese conversation records its answer about the missing fruit."
+          },
+          "default": {
+            "url": "https://media.nimi.ai/nimi.odd-bureau/810c063e4a148e98a3f5c6cb7c5999b172306f9a06d26b67511de1a33cd9fcd3.webp",
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.odd-bureau/810c063e4a148e98a3f5c6cb7c5999b172306f9a06d26b67511de1a33cd9fcd3.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.odd-bureau/810c063e4a148e98a3f5c6cb7c5999b172306f9a06d26b67511de1a33cd9fcd3.w960.webp"
+            }
+          },
           "id": "web-case",
           "kind": "poster",
           "target_carrier": "hosted-web",
@@ -416,23 +427,35 @@
           "caption": {
             "zh": "这局「消失的水果甜点案」来自游戏自带的早餐照片。在网页版盘问蓝杯，它说自己没碰水果，连水面都没泛起涟漪。",
             "en": "In this browser case, someone stole the fruit from the breakfast table. The blue mug insists it stayed still enough to leave the water undisturbed."
-          },
-          "alt": {
-            "zh": "网页版探案界面，照片中的蓝色杯子被圈出，右侧显示它对水果失踪案的回答。",
-            "en": "The browser game highlights a blue mug on the table. Beside it, a Chinese conversation records its answer about the missing fruit."
-          },
-          "default": {
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/webp",
-            "url": "https://media.nimi.ai/nimi.odd-bureau/810c063e4a148e98a3f5c6cb7c5999b172306f9a06d26b67511de1a33cd9fcd3.webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/nimi.odd-bureau/810c063e4a148e98a3f5c6cb7c5999b172306f9a06d26b67511de1a33cd9fcd3.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.odd-bureau/810c063e4a148e98a3f5c6cb7c5999b172306f9a06d26b67511de1a33cd9fcd3.w960.webp"
-            }
           }
         },
         {
+          "alt": {
+            "zh": "游戏桌上的物件用声音连线按先后顺序连接",
+            "en": "Objects on the game table linked in sequence as a playable sound machine"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/nimi.odd-bureau/330d70b983b904a1a267e068d05e657f501f5f3f0c1bf646c77ec2d7207ca6ff.webp",
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.odd-bureau/330d70b983b904a1a267e068d05e657f501f5f3f0c1bf646c77ec2d7207ca6ff.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.odd-bureau/330d70b983b904a1a267e068d05e657f501f5f3f0c1bf646c77ec2d7207ca6ff.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "url": "https://media.nimi.ai/nimi.odd-bureau/0683e05e0e01ec692669875b7694347422114f452b1a54b182456fec807f1603.webp",
+              "width": 1600,
+              "height": 900,
+              "media_type": "image/webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.odd-bureau/0683e05e0e01ec692669875b7694347422114f452b1a54b182456fec807f1603.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.odd-bureau/0683e05e0e01ec692669875b7694347422114f452b1a54b182456fec807f1603.w960.webp"
+              }
+            }
+          },
           "id": "sound-chain",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -444,132 +467,68 @@
           "caption": {
             "zh": "在桌面版这局「怪机器」里，把时钟、书本、盆栽和杯子依次连起来。线长刚好九格，六个音都装进了杯子。",
             "en": "In this desktop round, the clock, book, plant and mug finish a nine-unit circuit. All six notes land in the mug."
-          },
-          "alt": {
-            "zh": "游戏桌上的物件用声音连线按先后顺序连接",
-            "en": "Objects on the game table linked in sequence as a playable sound machine"
-          },
-          "default": {
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/webp",
-            "url": "https://media.nimi.ai/nimi.odd-bureau/330d70b983b904a1a267e068d05e657f501f5f3f0c1bf646c77ec2d7207ca6ff.webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/nimi.odd-bureau/330d70b983b904a1a267e068d05e657f501f5f3f0c1bf646c77ec2d7207ca6ff.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.odd-bureau/330d70b983b904a1a267e068d05e657f501f5f3f0c1bf646c77ec2d7207ca6ff.w960.webp"
-            }
-          },
-          "locales": {
-            "zh": {
-              "width": 1600,
-              "height": 900,
-              "media_type": "image/webp",
-              "url": "https://media.nimi.ai/nimi.odd-bureau/0683e05e0e01ec692669875b7694347422114f452b1a54b182456fec807f1603.webp",
-              "variants": {
-                "w480": "https://media.nimi.ai/nimi.odd-bureau/0683e05e0e01ec692669875b7694347422114f452b1a54b182456fec807f1603.w480.webp",
-                "w960": "https://media.nimi.ai/nimi.odd-bureau/0683e05e0e01ec692669875b7694347422114f452b1a54b182456fec807f1603.w960.webp"
-              }
-            }
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#573B80",
-    "surface_tone": "dark"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "nimi.odd-bureau",
-    "version": "0.1.6",
-    "display_name": "Odd Bureau",
-    "summary": "Play with the included breakfast scene or a photo of your own. Everyday objects become witnesses, musical contraptions and actors with demands.",
+    "version": "0.1.7",
     "readme_markdown": "# Odd Bureau User Guide\n\nPhotograph a table or choose a sample photo. Connect the objects to make a musical chain, negotiate with them to stage a show, or question them about a mystery.\n\n---\n\n## Three Core Game Modes\n\n### 1. Odd Machine (Sound Contraption)\n- **Start with a tabletop photo**—use the built-in AI-created sample scene (\"After breakfast\") or upload your own JPG, PNG, or WebP photo (up to 32 MB, ideally with at least 3 clearly separated objects).\n- Vision localization finds real objects in the photo, and AI assigns each object a fixed acoustic rule for the round (`Source`, `Echo`, `Reverse`, `Raise`, `Slow`, or `Store`).\n- Click or drag objects to wire a sound circuit (for example: Clock → Book → Fruit → Cup) within the wire budget to match the target melody, then store notes inside containers and pour them out to listen.\n\n### 2. Strike Negotiation & Three-Act Story Show\n- The objects on your table have gone on strike and laid out their demands. You have **1 leave slot** and **1 credit slot**, plus three roles to fill: **Write the story**, **Read aloud**, and **Set the stage**.\n- Select each object to inspect its terms—or type a natural-language proposal for the table steward to organize and preview. Review impacts carefully: once confirmed, promises lock in and constrain every remaining choice.\n- Once all terms are satisfied, the cast performs an original three-act fairy tale that strictly honors every promise you made.\n\n### 3. Photo Mystery\n\nTo start a case, select a text model that supports structured output in capability settings. A regular text model can question witnesses in a saved case.\n- Select **Photo mystery** from the top-right header and choose a case style (**Odd theft**, **Collective strike**, or **Secret party**).\n- Click detected hotspots in the photo to question objects, record key testimonies into your Clue notebook, ask free-form follow-up questions, and name your suspect once you have collected at least 2 testimonies.\n\n---\n\n## Language Switching\n\nOdd Bureau automatically follows your system or browser language at launch:\n- **Chinese locale**: Launches as **奇物局** with Simplified Chinese UI, rules, and character dialogue.\n- **Other locales**: Launches as **Odd Bureau** with English UI, narration, and character dialogue.\n- After changing your system or browser language, restart the app (or reload the page) for the switch to take effect.\n- Existing saves are scoped to their creation language and are not auto-translated; as long as you do not overwrite a mode's save in another language, switching back restores your prior round.\n- Starting and saving a new round replaces the previous save in that slot (**Odd machine** and **Strike negotiation** share one playground save; **Photo mystery** keeps its own case save).\n\n---\n\n## Getting Started & AI Capabilities\n\nInstall and launch Odd Bureau from Nimi Home on desktop, or play the hosted Web edition via the [Odd Bureau App Page](https://nimi.ai/apps/odd-bureau) or [odd-bureau.nimi.xyz](https://odd-bureau.nimi.xyz/). Use the **Nimi** button on the side to choose capabilities for Odd Bureau (model installation and cloud provider connections are managed centrally in Nimi Home):\n1. **Object Vision** *(Required)*: Detects real object boundaries in your photo; detected objects determine the cast.\n2. **Story & Play** *(Required)*: Generates character rules, strike conditions, mystery testimonies, interrogation replies, and three-act stories.\n3. **Object Voice** *(Optional)*: Reads witness lines and story acts aloud; requires a speech model supporting the active language.\n\n---\n\n## Data, Connections & Limitations\n\n- **Host PC Storage**: Saved photos, mystery cases, conversations, sound circuits, and story shows are stored in Nimi App managed storage on your host PC. Reconnecting to the same account and storage restores saved rounds; unsaved edits and in-flight generations do not auto-resume. Non-sensitive UI preferences stored in the managed desktop container's browser storage may remain after uninstall.\n- **Desktop & Web Connections**: Desktop runs inside Nimi's shared managed desktop carrier and follows your local Nimi Home session. The hosted Web edition signs in through the official Nimi login page with no separate Odd Bureau account; your primary PC's Nimi Home and Runtime must remain running with remote access enabled, and first-time Web access requires source confirmation in PC Home. During a brief disconnection, keep drafting your question or negotiation offer on the page. Reconnect before submitting. Use the Nimi button on the side to check the connection, reconnect or sign out. Signing out closes the workspace. Sign in with the same account to reopen saved progress. Unsent text lasts until you leave the page.\n- **On-Demand AI & Rule Honesty**: Running new object detection, text generation, or speech synthesis requires the selected Local or Cloud model to be ready. Cloud routes send only the photo and text needed for that request, and the app never accesses third-party API keys. If fewer than 3 distinct objects are located or a model fails to return valid output, the app reports the failure instead of fabricating detections or faking success. All character stories, testimonies, and tales are AI-generated fiction.\n- **Support & Feedback**: Report bugs or share feedback at [Odd Bureau Issues](https://github.com/nimiplatform/nimiapp-odd-bureau/issues).\n",
-    "release_notes_markdown": "# 0.1.6\n\n- 在照片探案、故事和语音播放中，缺少模型时可以直接打开 Nimi 中心对应的设置。切换语音后继续当前游戏。\n- 在 Nimi 应用库查看奇物局封面、双语玩法介绍和「早餐之后」体验图。\n\n# 0.1.5\n\n- 补全 Nimi App Storefront 展示资料：归入「伙伴与世界（companions-worlds）」分类，提供中英双语产品介绍（`NIMI_APP.md` / `NIMI_APP.en.md`）、标签、核心亮点与 5 组 16:9 真实界面双语素材（游乐场封面、怪机器、罢工谈判、三幕故事会、照片探案）。\n- 展示媒体通过聚合媒体包与桌面通用安装包分离分发，不增加本机安装包体积。\n\n# 0.1.4\n\n- 迁移桌面端至 Nimi 共享受管桌面容器（`managed-web` / `desktop-universal` 通用包），保留奇物谜案、怪机器与罢工谈判全部玩法及 Nimi 托管存储存档。\n\n# 0.1.2\n\n升级至公开 npm 的 Nimi SDK `0.24.0-rc.10`、Kit `0.24.0-rc.16` 与 App Tools `0.16.0-rc.10`，接入 Nimi 托管网页入口（`public_slug: odd-bureau`）与受管会话连接，保留桌面端与网页端共享的奇物谜案、声音机关和罢工谈判玩法及 Runtime 存档，并修正声音机关规则补全提示与托管版本化试玩图资源路径。\n\n# 0.1.1\n\n补齐 Windows 生产包作者字段；保持实际照片定位、文本生成、玩法规则与本地进度保存。\n\n## 0.1.0 · Published platform dependencies\n\nUses public npm SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.1 and nimi-coding 0.6.5 with frozen registry lockfiles. Local Nimi tarball overrides are removed; Desktop-supervised development and installed Apps use the same published carrier.\n\n# 0.1.0\n\n首次独立发布奇物局。通过 Nimi 公开的照片物件定位、文本生成和语音合成接口完成谜案、音乐机关与物件戏剧；局内照片、线索和进度保存在 App 的托管本地存储。使用发布版 SDK 0.21、Kit 0.19.3 与 App Tools 0.12.1。\n",
+    "release_notes_markdown": "# 0.1.7\n\n- 网页连接短暂中断时，保留当前照片、已选物件和还没发出的谈判草稿。重连后可继续编辑，再由你决定何时发送。\n- 退出、切换账号或失去访问权限时，关闭旧局面并释放照片。上一局尚未完成的保存不会写入新账号。\n\n# 0.1.6\n\n- 在照片探案、故事和语音播放中，缺少模型时可以直接打开 Nimi 中心对应的设置。切换语音后继续当前游戏。\n- 在 Nimi 应用库查看奇物局封面、双语玩法介绍和「早餐之后」体验图。\n\n# 0.1.5\n\n- 补全 Nimi App Storefront 展示资料：归入「伙伴与世界（companions-worlds）」分类，提供中英双语产品介绍（`NIMI_APP.md` / `NIMI_APP.en.md`）、标签、核心亮点与 5 组 16:9 真实界面双语素材（游乐场封面、怪机器、罢工谈判、三幕故事会、照片探案）。\n- 展示媒体通过聚合媒体包与桌面通用安装包分离分发，不增加本机安装包体积。\n\n# 0.1.4\n\n- 迁移桌面端至 Nimi 共享受管桌面容器（`managed-web` / `desktop-universal` 通用包），保留奇物谜案、怪机器与罢工谈判全部玩法及 Nimi 托管存储存档。\n\n# 0.1.2\n\n升级至公开 npm 的 Nimi SDK `0.24.0-rc.10`、Kit `0.24.0-rc.16` 与 App Tools `0.16.0-rc.10`，接入 Nimi 托管网页入口（`public_slug: odd-bureau`）与受管会话连接，保留桌面端与网页端共享的奇物谜案、声音机关和罢工谈判玩法及 Runtime 存档，并修正声音机关规则补全提示与托管版本化试玩图资源路径。\n\n# 0.1.1\n\n补齐 Windows 生产包作者字段；保持实际照片定位、文本生成、玩法规则与本地进度保存。\n\n## 0.1.0 · Published platform dependencies\n\nUses public npm SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.1 and nimi-coding 0.6.5 with frozen registry lockfiles. Local Nimi tarball overrides are removed; Desktop-supervised development and installed Apps use the same published carrier.\n\n# 0.1.0\n\n首次独立发布奇物局。通过 Nimi 公开的照片物件定位、文本生成和语音合成接口完成谜案、音乐机关与物件戏剧；局内照片、线索和进度保存在 App 的托管本地存储。使用发布版 SDK 0.21、Kit 0.19.3 与 App Tools 0.12.1。\n",
+    "author": "Nimi Team",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 Nimi Network Limited\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "author": "Nimi Team",
-    "homepage_url": "https://github.com/nimiplatform/nimiapp-odd-bureau",
-    "support_url": "https://github.com/nimiplatform/nimiapp-odd-bureau/issues",
-    "carriers": [
-      "managed-web",
-      "web"
-    ],
-    "surface_tone": "auto",
-    "access_mode": "auth-required",
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "app_access": [
       "runtime.consume"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "vision.locate",
-        "description": "Find objects and their positions in the photo",
-        "label": "Object Vision",
-        "required": true,
-        "slot_id": "vision"
-      },
-      {
-        "capability_contract": "text.generate",
-        "description": "Create contraption rules, actor demands, mysteries, and dialogue",
-        "label": "Story & Play",
-        "required": true,
-        "slot_id": "main"
-      },
-      {
-        "capability_contract": "audio.synthesize",
-        "description": "Read object testimonies and dialogue aloud",
-        "label": "Object Voice",
-        "required": false,
-        "slot_id": "voice"
-      }
     ],
     "capability_contract_refs": [
       "vision.locate",
       "text.generate",
       "audio.synthesize"
     ],
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
         "outputs": [
           {
-            "export_visible_marking": "not-applicable",
+            "modality": "text",
             "exposure": "in-app-only",
             "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
             "machine_readable_marking": "absent",
-            "modality": "text",
             "publication_control": "not-applicable"
           },
           {
-            "export_visible_marking": "not-applicable",
+            "modality": "audio",
             "exposure": "in-app-only",
             "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
             "machine_readable_marking": "absent",
-            "modality": "audio",
             "publication_control": "not-applicable"
           }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": false,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -577,24 +536,40 @@
       "locales": {
         "en": {
           "display_name": "Odd Bureau",
-          "introduction_markdown": "# Odd Bureau User Guide\n\nPhotograph a table or choose a sample photo. Connect the objects to make a musical chain, negotiate with them to stage a show, or question them about a mystery.\n\n---\n\n## Three Core Game Modes\n\n### 1. Odd Machine (Sound Contraption)\n- **Start with a tabletop photo**—use the built-in AI-created sample scene (\"After breakfast\") or upload your own JPG, PNG, or WebP photo (up to 32 MB, ideally with at least 3 clearly separated objects).\n- Vision localization finds real objects in the photo, and AI assigns each object a fixed acoustic rule for the round (`Source`, `Echo`, `Reverse`, `Raise`, `Slow`, or `Store`).\n- Click or drag objects to wire a sound circuit (for example: Clock → Book → Fruit → Cup) within the wire budget to match the target melody, then store notes inside containers and pour them out to listen.\n\n### 2. Strike Negotiation & Three-Act Story Show\n- The objects on your table have gone on strike and laid out their demands. You have **1 leave slot** and **1 credit slot**, plus three roles to fill: **Write the story**, **Read aloud**, and **Set the stage**.\n- Select each object to inspect its terms—or type a natural-language proposal for the table steward to organize and preview. Review impacts carefully: once confirmed, promises lock in and constrain every remaining choice.\n- Once all terms are satisfied, the cast performs an original three-act fairy tale that strictly honors every promise you made.\n\n### 3. Photo Mystery\n\nTo start a case, select a text model that supports structured output in capability settings. A regular text model can question witnesses in a saved case.\n- Select **Photo mystery** from the top-right header and choose a case style (**Odd theft**, **Collective strike**, or **Secret party**).\n- Click detected hotspots in the photo to question objects, record key testimonies into your Clue notebook, ask free-form follow-up questions, and name your suspect once you have collected at least 2 testimonies.\n\n---\n\n## Language Switching\n\nOdd Bureau automatically follows your system or browser language at launch:\n- **Chinese locale**: Launches as **奇物局** with Simplified Chinese UI, rules, and character dialogue.\n- **Other locales**: Launches as **Odd Bureau** with English UI, narration, and character dialogue.\n- After changing your system or browser language, restart the app (or reload the page) for the switch to take effect.\n- Existing saves are scoped to their creation language and are not auto-translated; as long as you do not overwrite a mode's save in another language, switching back restores your prior round.\n- Starting and saving a new round replaces the previous save in that slot (**Odd machine** and **Strike negotiation** share one playground save; **Photo mystery** keeps its own case save).\n\n---\n\n## Getting Started & AI Capabilities\n\nInstall and launch Odd Bureau from Nimi Home on desktop, or play the hosted Web edition via the [Odd Bureau App Page](https://nimi.ai/apps/odd-bureau) or [odd-bureau.nimi.xyz](https://odd-bureau.nimi.xyz/). Use the **Nimi** button on the side to choose capabilities for Odd Bureau (model installation and cloud provider connections are managed centrally in Nimi Home):\n1. **Object Vision** *(Required)*: Detects real object boundaries in your photo; detected objects determine the cast.\n2. **Story & Play** *(Required)*: Generates character rules, strike conditions, mystery testimonies, interrogation replies, and three-act stories.\n3. **Object Voice** *(Optional)*: Reads witness lines and story acts aloud; requires a speech model supporting the active language.\n\n---\n\n## Data, Connections & Limitations\n\n- **Host PC Storage**: Saved photos, mystery cases, conversations, sound circuits, and story shows are stored in Nimi App managed storage on your host PC. Reconnecting to the same account and storage restores saved rounds; unsaved edits and in-flight generations do not auto-resume. Non-sensitive UI preferences stored in the managed desktop container's browser storage may remain after uninstall.\n- **Desktop & Web Connections**: Desktop runs inside Nimi's shared managed desktop carrier and follows your local Nimi Home session. The hosted Web edition signs in through the official Nimi login page with no separate Odd Bureau account; your primary PC's Nimi Home and Runtime must remain running with remote access enabled, and first-time Web access requires source confirmation in PC Home. During a brief disconnection, keep drafting your question or negotiation offer on the page. Reconnect before submitting. Use the Nimi button on the side to check the connection, reconnect or sign out. Signing out closes the workspace. Sign in with the same account to reopen saved progress. Unsent text lasts until you leave the page.\n- **On-Demand AI & Rule Honesty**: Running new object detection, text generation, or speech synthesis requires the selected Local or Cloud model to be ready. Cloud routes send only the photo and text needed for that request, and the app never accesses third-party API keys. If fewer than 3 distinct objects are located or a model fails to return valid output, the app reports the failure instead of fabricating detections or faking success. All character stories, testimonies, and tales are AI-generated fiction.\n- **Support & Feedback**: Report bugs or share feedback at [Odd Bureau Issues](https://github.com/nimiplatform/nimiapp-odd-bureau/issues).\n",
-          "summary": "Play with the included breakfast scene or a photo of your own. Everyday objects become witnesses, musical contraptions and actors with demands."
+          "summary": "Play with the included breakfast scene or a photo of your own. Everyday objects become witnesses, musical contraptions and actors with demands.",
+          "introduction_markdown": "# Odd Bureau User Guide\n\nPhotograph a table or choose a sample photo. Connect the objects to make a musical chain, negotiate with them to stage a show, or question them about a mystery.\n\n---\n\n## Three Core Game Modes\n\n### 1. Odd Machine (Sound Contraption)\n- **Start with a tabletop photo**—use the built-in AI-created sample scene (\"After breakfast\") or upload your own JPG, PNG, or WebP photo (up to 32 MB, ideally with at least 3 clearly separated objects).\n- Vision localization finds real objects in the photo, and AI assigns each object a fixed acoustic rule for the round (`Source`, `Echo`, `Reverse`, `Raise`, `Slow`, or `Store`).\n- Click or drag objects to wire a sound circuit (for example: Clock → Book → Fruit → Cup) within the wire budget to match the target melody, then store notes inside containers and pour them out to listen.\n\n### 2. Strike Negotiation & Three-Act Story Show\n- The objects on your table have gone on strike and laid out their demands. You have **1 leave slot** and **1 credit slot**, plus three roles to fill: **Write the story**, **Read aloud**, and **Set the stage**.\n- Select each object to inspect its terms—or type a natural-language proposal for the table steward to organize and preview. Review impacts carefully: once confirmed, promises lock in and constrain every remaining choice.\n- Once all terms are satisfied, the cast performs an original three-act fairy tale that strictly honors every promise you made.\n\n### 3. Photo Mystery\n\nTo start a case, select a text model that supports structured output in capability settings. A regular text model can question witnesses in a saved case.\n- Select **Photo mystery** from the top-right header and choose a case style (**Odd theft**, **Collective strike**, or **Secret party**).\n- Click detected hotspots in the photo to question objects, record key testimonies into your Clue notebook, ask free-form follow-up questions, and name your suspect once you have collected at least 2 testimonies.\n\n---\n\n## Language Switching\n\nOdd Bureau automatically follows your system or browser language at launch:\n- **Chinese locale**: Launches as **奇物局** with Simplified Chinese UI, rules, and character dialogue.\n- **Other locales**: Launches as **Odd Bureau** with English UI, narration, and character dialogue.\n- After changing your system or browser language, restart the app (or reload the page) for the switch to take effect.\n- Existing saves are scoped to their creation language and are not auto-translated; as long as you do not overwrite a mode's save in another language, switching back restores your prior round.\n- Starting and saving a new round replaces the previous save in that slot (**Odd machine** and **Strike negotiation** share one playground save; **Photo mystery** keeps its own case save).\n\n---\n\n## Getting Started & AI Capabilities\n\nInstall and launch Odd Bureau from Nimi Home on desktop, or play the hosted Web edition via the [Odd Bureau App Page](https://nimi.ai/apps/odd-bureau) or [odd-bureau.nimi.xyz](https://odd-bureau.nimi.xyz/). Use the **Nimi** button on the side to choose capabilities for Odd Bureau (model installation and cloud provider connections are managed centrally in Nimi Home):\n1. **Object Vision** *(Required)*: Detects real object boundaries in your photo; detected objects determine the cast.\n2. **Story & Play** *(Required)*: Generates character rules, strike conditions, mystery testimonies, interrogation replies, and three-act stories.\n3. **Object Voice** *(Optional)*: Reads witness lines and story acts aloud; requires a speech model supporting the active language.\n\n---\n\n## Data, Connections & Limitations\n\n- **Host PC Storage**: Saved photos, mystery cases, conversations, sound circuits, and story shows are stored in Nimi App managed storage on your host PC. Reconnecting to the same account and storage restores saved rounds; unsaved edits and in-flight generations do not auto-resume. Non-sensitive UI preferences stored in the managed desktop container's browser storage may remain after uninstall.\n- **Desktop & Web Connections**: Desktop runs inside Nimi's shared managed desktop carrier and follows your local Nimi Home session. The hosted Web edition signs in through the official Nimi login page with no separate Odd Bureau account; your primary PC's Nimi Home and Runtime must remain running with remote access enabled, and first-time Web access requires source confirmation in PC Home. During a brief disconnection, keep drafting your question or negotiation offer on the page. Reconnect before submitting. Use the Nimi button on the side to check the connection, reconnect or sign out. Signing out closes the workspace. Sign in with the same account to reopen saved progress. Unsent text lasts until you leave the page.\n- **On-Demand AI & Rule Honesty**: Running new object detection, text generation, or speech synthesis requires the selected Local or Cloud model to be ready. Cloud routes send only the photo and text needed for that request, and the app never accesses third-party API keys. If fewer than 3 distinct objects are located or a model fails to return valid output, the app reports the failure instead of fabricating detections or faking success. All character stories, testimonies, and tales are AI-generated fiction.\n- **Support & Feedback**: Report bugs or share feedback at [Odd Bureau Issues](https://github.com/nimiplatform/nimiapp-odd-bureau/issues).\n"
         },
         "zh": {
           "display_name": "奇物局",
-          "introduction_markdown": "# 奇物局 · Odd Bureau 玩法指南\n\n拍一张桌面的照片，或选一张示例图。让马克杯、闹钟和书本接力演奏，和罢工的物件谈妥一场演出，或者请它们当证人，查清一桩离奇失窃案。\n\n---\n\n## 三大核心玩法\n\n### 1. 怪机器（声音机关）\n- **准备或选择一张桌面照片**（也可直接使用内置的 AI 试玩照片「早餐之后」；支持 JPG、PNG、WebP，单张不超过 32 MB，建议至少包含 3 件彼此分开的独立物品）。\n- 应用先定位照片中的关键物品，再由 AI 为每件物品生成本轮固定的声响变化规则（发声、回声、倒放、变亮、慢长、装起来）。\n- 点选或拖拽物品连成声响反应链（例如：时钟 → 书本 → 水果 → 杯子），在限定线长预算内达成目标旋律，并可将声音存进容器随时倒出重听。\n\n### 2. 罢工谈判与三幕故事会\n- 物件们罢工了，纷纷开出自己的复工条件。你手头只有 **1 个休假名额**和 **1 个署名名额**，还需要敲定谁来负责**写故事、朗读与布置现场**。\n- 可直接点击角色条件，也可以用自然语言提出安排交由管家整理预览。先看清各方条件再作确认：一旦承诺，便会锁定并约束后续选择。\n- 达成可行分工后，物件们会登台上演三幕童话，严格遵循商定的安排，不会悄悄改写你此前的承诺。\n\n### 3. 照片探案（奇物谜案）\n\n开案时，「创作玩法」需要支持结构化输出的文字模型。盘问已保存的案件可以使用普通文字模型。\n- 在主界面右上角点击「照片探案」进入探案模式，从「离奇失窃」「集体罢工」「秘密派对」中选择案件风格并开案。\n- 点击照片里的物品热点听它们说话、自由盘问并收集关键证词记入线索本；集齐至少 2 份证词后即可指认嫌疑物，揭晓案件真相。\n\n---\n\n## 游戏语言切换\n\n奇物局在启动时会跟随当前系统或浏览器提供的语言设置：\n- **中文环境**：界面、规则说明与角色对话自动使用简体中文（奇物局）。\n- **其他语言环境**：界面、叙事与对话自动使用英文（Odd Bureau）。\n- 切换系统或浏览器语言后，重启应用或刷新页面即可生效。\n- 旧进度不会自动翻译，也不会在另一种语言下恢复。只要尚未保存对应玩法的新一轮进度，切回原语言后仍可继续。\n- 保存新一轮会替换对应的旧进度；「怪机器」与「罢工谈判」共用一份游乐场进度，「照片探案」单独保存案卷进度。\n\n---\n\n## 如何开始与模型能力配置\n\n在 Nimi Home 安装并启动桌面版，或通过 [奇物局官方应用页](https://nimi.ai/apps/odd-bureau) / [奇物局网页版](https://odd-bureau.nimi.xyz/) 直接游玩。点侧边的 **Nimi** 按钮，为此 App 选择以下能力（模型安装和云端服务连接统一在 Nimi Home 管理）：\n1. **看见物品** *（必需）*：识别照片中各个物品的真实边界与位置；实际定位结果决定本局登场物件。\n2. **创作玩法** *（必需）*：生成器件对话、罢工诉求、案件线索、自由盘问回复与三幕童话。\n3. **让物品开口** *（可选）*：为证词与三幕故事会开启语音朗读，需要所选语音模型支持当前语言。\n\n---\n\n## 数据、连接与当前限制\n\n- **Runtime 存档**：保存成功的照片、案件进度、对话记录、声音机关与故事会存档通过 Nimi App 托管存储保存在提供服务的 PC 上。重新连接到对应账号和应用存储后，可继续已保存的进度；未保存的编辑和实时生成不会自动续接。桌面受管容器技术目录中的非敏感界面偏好（浏览器本地存储）在卸载应用后可能保留。\n- **桌面端与网页端连接**：桌面版运行于 Nimi 共享受管桌面容器，自动跟随本机 Nimi Home 的账号与 Runtime。网页版使用 Nimi 官方登录页，无需另建奇物局账号；游玩时需保持主 PC 的 Nimi Home 与 Runtime 运行并开启远程接入，首次接入该来源需在 PC Home 确认。连接短暂中断时，可在当前页面继续写盘问或谈判草稿，重连后再提交。点侧边的 Nimi 按钮可查看状态、重连或退出此应用。退出会关闭当前工作区；再次登录同一账号可打开已保存的进度。未发送的文字只保留到离开当前页面。\n- **按需调用与规则边界**：发起新的物品定位、对话生成或语音合成时，需要对应能力处于可用状态。使用云端模型时，仅发送当次推理所必需的照片与文本，应用本身不接触任何第三方 API 密钥。若照片中识别到的独立物品少于 3 件或模型未返回有效结果，应用会明确报错提示，不会伪造定位或假装成功；所有角色故事、证词与童话均为 AI 创作的虚构内容。\n- **帮助与反馈**：如遇异常或需要反馈，请前往 [Odd Bureau Issues](https://github.com/nimiplatform/nimiapp-odd-bureau/issues)。\n",
-          "summary": "用自带的「早餐之后」或拍一张自己的照片，把桌上的物件变成证人、会发声的器件和有条件要谈的演员。"
+          "summary": "用自带的「早餐之后」或拍一张自己的照片，把桌上的物件变成证人、会发声的器件和有条件要谈的演员。",
+          "introduction_markdown": "# 奇物局 · Odd Bureau 玩法指南\n\n拍一张桌面的照片，或选一张示例图。让马克杯、闹钟和书本接力演奏，和罢工的物件谈妥一场演出，或者请它们当证人，查清一桩离奇失窃案。\n\n---\n\n## 三大核心玩法\n\n### 1. 怪机器（声音机关）\n- **准备或选择一张桌面照片**（也可直接使用内置的 AI 试玩照片「早餐之后」；支持 JPG、PNG、WebP，单张不超过 32 MB，建议至少包含 3 件彼此分开的独立物品）。\n- 应用先定位照片中的关键物品，再由 AI 为每件物品生成本轮固定的声响变化规则（发声、回声、倒放、变亮、慢长、装起来）。\n- 点选或拖拽物品连成声响反应链（例如：时钟 → 书本 → 水果 → 杯子），在限定线长预算内达成目标旋律，并可将声音存进容器随时倒出重听。\n\n### 2. 罢工谈判与三幕故事会\n- 物件们罢工了，纷纷开出自己的复工条件。你手头只有 **1 个休假名额**和 **1 个署名名额**，还需要敲定谁来负责**写故事、朗读与布置现场**。\n- 可直接点击角色条件，也可以用自然语言提出安排交由管家整理预览。先看清各方条件再作确认：一旦承诺，便会锁定并约束后续选择。\n- 达成可行分工后，物件们会登台上演三幕童话，严格遵循商定的安排，不会悄悄改写你此前的承诺。\n\n### 3. 照片探案（奇物谜案）\n\n开案时，「创作玩法」需要支持结构化输出的文字模型。盘问已保存的案件可以使用普通文字模型。\n- 在主界面右上角点击「照片探案」进入探案模式，从「离奇失窃」「集体罢工」「秘密派对」中选择案件风格并开案。\n- 点击照片里的物品热点听它们说话、自由盘问并收集关键证词记入线索本；集齐至少 2 份证词后即可指认嫌疑物，揭晓案件真相。\n\n---\n\n## 游戏语言切换\n\n奇物局在启动时会跟随当前系统或浏览器提供的语言设置：\n- **中文环境**：界面、规则说明与角色对话自动使用简体中文（奇物局）。\n- **其他语言环境**：界面、叙事与对话自动使用英文（Odd Bureau）。\n- 切换系统或浏览器语言后，重启应用或刷新页面即可生效。\n- 旧进度不会自动翻译，也不会在另一种语言下恢复。只要尚未保存对应玩法的新一轮进度，切回原语言后仍可继续。\n- 保存新一轮会替换对应的旧进度；「怪机器」与「罢工谈判」共用一份游乐场进度，「照片探案」单独保存案卷进度。\n\n---\n\n## 如何开始与模型能力配置\n\n在 Nimi Home 安装并启动桌面版，或通过 [奇物局官方应用页](https://nimi.ai/apps/odd-bureau) / [奇物局网页版](https://odd-bureau.nimi.xyz/) 直接游玩。点侧边的 **Nimi** 按钮，为此 App 选择以下能力（模型安装和云端服务连接统一在 Nimi Home 管理）：\n1. **看见物品** *（必需）*：识别照片中各个物品的真实边界与位置；实际定位结果决定本局登场物件。\n2. **创作玩法** *（必需）*：生成器件对话、罢工诉求、案件线索、自由盘问回复与三幕童话。\n3. **让物品开口** *（可选）*：为证词与三幕故事会开启语音朗读，需要所选语音模型支持当前语言。\n\n---\n\n## 数据、连接与当前限制\n\n- **Runtime 存档**：保存成功的照片、案件进度、对话记录、声音机关与故事会存档通过 Nimi App 托管存储保存在提供服务的 PC 上。重新连接到对应账号和应用存储后，可继续已保存的进度；未保存的编辑和实时生成不会自动续接。桌面受管容器技术目录中的非敏感界面偏好（浏览器本地存储）在卸载应用后可能保留。\n- **桌面端与网页端连接**：桌面版运行于 Nimi 共享受管桌面容器，自动跟随本机 Nimi Home 的账号与 Runtime。网页版使用 Nimi 官方登录页，无需另建奇物局账号；游玩时需保持主 PC 的 Nimi Home 与 Runtime 运行并开启远程接入，首次接入该来源需在 PC Home 确认。连接短暂中断时，可在当前页面继续写盘问或谈判草稿，重连后再提交。点侧边的 Nimi 按钮可查看状态、重连或退出此应用。退出会关闭当前工作区；再次登录同一账号可打开已保存的进度。未发送的文字只保留到离开当前页面。\n- **按需调用与规则边界**：发起新的物品定位、对话生成或语音合成时，需要对应能力处于可用状态。使用云端模型时，仅发送当次推理所必需的照片与文本，应用本身不接触任何第三方 API 密钥。若照片中识别到的独立物品少于 3 件或模型未返回有效结果，应用会明确报错提示，不会伪造定位或假装成功；所有角色故事、证词与童话均为 AI 创作的虚构内容。\n- **帮助与反馈**：如遇异常或需要反馈，请前往 [Odd Bureau Issues](https://github.com/nimiplatform/nimiapp-odd-bureau/issues)。\n"
         }
       }
     },
-    "pc_target_releases": {
-      "desktop-universal": {
-        "version": "0.1.6",
-        "size": 7940685,
-        "os": "any",
-        "arch": "any",
-        "runtime_kind": "managed-web"
+    "ai_slots": [
+      {
+        "slot_id": "vision",
+        "capability_contract": "vision.locate",
+        "required": true,
+        "label": "Object Vision"
+      },
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Story & Play"
+      },
+      {
+        "slot_id": "voice",
+        "capability_contract": "audio.synthesize",
+        "required": false,
+        "label": "Object Voice"
       }
-    }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "auth-required"
   }
 }

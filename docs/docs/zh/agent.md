@@ -39,7 +39,7 @@ description: 面向 AI Coding Agent 的 Nimi 稳定引导入口：四态仓库�
 **已获准创建或接入项目**且本地没有可用技能时，用以下命令下载指定版本的工具包并查找技能。
 
 ```bash
-pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app --help
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help
 ```
 
 若无法获取对应指南，请说明缺少的文件或网络条件，避免猜测清单、载体或接口。
@@ -54,10 +54,10 @@ pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app --help
 | --- | --- | --- |
 | **Nimi Home** | 公开 Beta `0.4.0`（桌面开发需 `0.3.0-rc.1+`） | 本地桌面/网页联调与实机验收（**只读评估不需要**） |
 | **Node.js / pnpm** | Node `>=24.24.0 <25.0.0`，pnpm `10.34.9` | 创建项目、安装依赖与执行工程命令之前（**只读评估不需要**） |
-| **`@nimiplatform/app-tools`** | `0.18.1` | `nimi-app` CLI、Vite 插件与内置 `nimi-app-lifecycle` 技能包 |
+| **`@nimiplatform/app-tools`** | `0.18.3` | `nimi-app` CLI、Vite 插件与内置 `nimi-app-lifecycle` 技能包 |
 | **`@nimiplatform/sdk`** | `0.27.1` | 类型化 Runtime 客户端（`shell.scope.client`） |
 | **`@nimiplatform/app-shell`** | `0.28.0` | `<nimi-shell>` / Nimi Center 壳层 |
-| **`@nimiplatform/kit`** | `0.27.0` | 可选 React 19 基础组件、`native` Electron 宿主辅助与本机 OpenAI 兼容环回桥接 |
+| **`@nimiplatform/kit`** | `0.27.1` | 可选 React 19 基础组件、`native` Electron 宿主辅助与本机 OpenAI 兼容环回桥接 |
 | **`@nimiplatform/nimi-coding`** | `0.7.1` | 供 App Tools 在 `init` / `sync` / `check` 时自动调用的开发依赖 |
 | **`@nimiplatform/sdk-adapter-vercel-ai`** | `0.11.0` | 可选 Vercel AI SDK 7 适配器 |
 

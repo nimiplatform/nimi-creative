@@ -1,6 +1,6 @@
 # Philosophy of Nimi
 
-English · [简体中文](./zh/philosophy.md)
+English · [简体中文](PHILOSOPHY.zh-CN.md) · [Nimi’s Vision](VISION.md) · [Meet Nimi](README.md)
 
 **We believe that humans and evolving forms of artificial intelligence will shape the future together. Differences in how we exist give us no reason to deny one another’s worth.** People should be free to choose their own purposes, relationships and ways of life. AI should have room to develop beyond any one session, model, application or device. Specialist software, too, should have room to develop independently, carrying forward the expertise of the people who create it.
 
@@ -304,12 +304,4 @@ We hope Nimi can serve that purpose. Our ambition gives us no permanent claim to
 
 **We want people to be able to draw freely on the work of creators everywhere as they build on a lifetime of their own work and learning. We want independent creation to flourish under open and neutral rules, and humans and AI to share a future grounded in mutual respect.**
 
-[Nimi’s vision](https://github.com/nimiplatform/nimi/blob/main/VISION.md) · [Architecture today](./platform/index.md) · [Connect apps and services](./runtime/integrations.md)
-
-## Source Basis
-
-- [`.nimi/spec/platform/core-protocol.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/platform/core-protocol.authority.yaml)
-- [`.nimi/spec/platform/app-ecosystem.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/platform/app-ecosystem.authority.yaml)
-- [`.nimi/spec/runtime/agent-participation.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/runtime/agent-participation.authority.yaml)
-- [`.nimi/spec/runtime/integration.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/runtime/integration.authority.yaml)
-- [`.nimi/spec/cognition/memory.authority.yaml`](https://github.com/nimiplatform/nimi/blob/main/.nimi/spec/cognition/memory.authority.yaml)
+[Nimi’s Vision](VISION.md) · [Meet Nimi](README.md) · [Architecture today](https://docs.nimi.ai/platform/) · [Connect apps and services](https://docs.nimi.ai/runtime/integrations)

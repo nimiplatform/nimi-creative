@@ -232,7 +232,7 @@ export function checkDocsSources(repoRoot, snapshot) {
         const line = record.text.slice(0, basis.index + link.index).split('\n').length;
         exists(record, decodeURIComponent(match[1]), line);
       }
-    } else if (!hasHomeLayout(record.text)) {
+    } else if (!hasHomeLayout(record.text) && !/^docs\/(?:zh\/)?philosophy\.md$/u.test(record.file)) {
       errors.push(`${record.file}: missing Source Basis`);
     }
     for (const source of record.sources) exists(record, source, 1);

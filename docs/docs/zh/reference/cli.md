@@ -21,7 +21,7 @@
 
 ## AI 开发技能包与 Nimi Coding 的职责边界 {#ai-guidance}
 
-- **初始化前定位内置技能**：运行 `nimi-app --help`（含 `pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app --help`）会直接打印随包发布的 15 文件 `nimi-app-lifecycle` 技能包路径（`SKILL.md` + `references/*.md`）。AI Coding Agent 应在执行 `create` 或 `init --adopt` **之前**先读取该指南。详见[面向 AI Coding Agent 的引导入口](/zh/agent)与[用 AI 开发或适配 Nimi 应用](/zh/start/develop-with-ai)。
+- **初始化前定位内置技能**：运行 `nimi-app --help`（含 `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help`）会直接打印随包发布的 15 文件 `nimi-app-lifecycle` 技能包路径（`SKILL.md` + `references/*.md`）。AI Coding Agent 应在执行 `create` 或 `init --adopt` **之前**先读取该指南。详见[面向 AI Coding Agent 的引导入口](/zh/agent)与[用 AI 开发或适配 Nimi 应用](/zh/start/develop-with-ai)。
 - **`init` 与 `sync` 维护哪些文件**：这两条命令会把 `.agents/skills/nimi-app-lifecycle/` 以及 `AGENTS.md` 中的 App Tools 托管段落同步到应用仓库。请将应用自身的定制说明写在托管区块之外，以便后续 `sync` 无损保留。
 - **`@nimiplatform/nimi-coding` 的职责**：`@nimiplatform/nimi-coding` 是由 App Tools 在 `init`、`sync`、`check` 期间内部调用的工程同步工具（执行 `nimicoding sync --apply` / `--check` 以保持托管指引一致）。它**不是**你的 AI Coding Agent（Claude Code、Codex、Cursor、Antigravity 等）的替代品，应用开发者无需手动运行 `nimicoding`。
 
@@ -30,7 +30,7 @@
 ### `nimi-app create`
 
 ```bash
-pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app create \
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
   [--dir <path>] [--profile standalone] \
   [--carrier managed-web|native|web[,...]] \
   [--app-id <dotted.id>] [--version <semver>] [--title <title>] \
@@ -96,7 +96,7 @@ nimi-app pack [--dir <path>] \
 packages:
   - .
 overrides:
-  '@nimiplatform/app-tools': file:../nimi-packages/nimiplatform-app-tools-0.18.1.tgz
+  '@nimiplatform/app-tools': file:../nimi-packages/nimiplatform-app-tools-0.18.3.tgz
   '@nimiplatform/app-shell': file:../nimi-packages/nimiplatform-app-shell-0.28.0.tgz
   '@nimiplatform/sdk': file:../nimi-packages/nimiplatform-sdk-0.27.1.tgz
 ```

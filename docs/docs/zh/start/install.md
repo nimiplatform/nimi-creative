@@ -37,11 +37,11 @@ Node.js 需满足 `>=24.24.0 <25.0.0`，pnpm 使用 `10.34.9`。只有[接入 An
 
 | 包名 | 版本 |
 | --- | --- |
-| `@nimiplatform/app-tools` | `0.18.1` |
+| `@nimiplatform/app-tools` | `0.18.3` |
 | `@nimiplatform/app-shell` | `0.28.0` |
 | `@nimiplatform/sdk` | `0.27.1` |
 | `@nimiplatform/nimi-coding` | `0.7.1` |
-| `@nimiplatform/kit` | `0.27.0` |
+| `@nimiplatform/kit` | `0.27.1` |
 | `@nimiplatform/sdk-adapter-vercel-ai` | `0.11.0` |
 
 初始化与检查需要本项目的开发依赖 Nimi Coding。自带 Electron 宿主或选用 Kit 界面组件时再引入 Kit。Vercel 适配器按需安装，适用于 AI SDK 7。

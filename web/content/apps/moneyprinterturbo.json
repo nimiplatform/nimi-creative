@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "moneyprinterturbo.studio",
   "slug": "moneyprinterturbo",
   "publisher_id": "nimi-official",
@@ -47,6 +46,67 @@
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "0.1.4",
+  "web": {
+    "url": "https://moneyprinterturbo.nimi.xyz/",
+    "version": "0.1.3",
+    "client_id": "moneyprinterturbo.studio.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [
+          "realistic-voice-replication"
+        ],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "video",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      }
+    }
+  },
   "capabilities": [
     "audio.synthesize",
     "audio.transcribe",
@@ -57,7 +117,6 @@
     "video.generate",
     "voice.create"
   ],
-  "primary_genre": "video-media",
   "secondary_genres": [
     "creative-studio"
   ],
@@ -68,48 +127,58 @@
     "audio",
     "image"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T19:51:04.558Z",
+  "updated_at": "2026-12-14T19:51:04.558Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/MoneyPrinterTurbo",
+  "safety_summary": {
+    "version": "0.1.4",
+    "declared": true
+  },
+  "primary_genre": "video-media",
   "accent_color": "#103D37",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T19:51:04.558Z",
-  "published_at": "2026-12-14T19:51:04.558Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/moneyprinterturbo.studio/8b9d359ca9e136104d4092e0b50634a6d5a17e5d8f9bfd8960b6f379fd9d6cfa.png"
-      },
       "alt": {
         "en": "MoneyPrinterTurbo",
         "zh": "MoneyPrinterTurbo"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/moneyprinterturbo.studio/8b9d359ca9e136104d4092e0b50634a6d5a17e5d8f9bfd8960b6f379fd9d6cfa.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "zh": "MoneyPrinterTurbo 的深绿色胶片标志和花朵底片",
+        "en": "The MoneyPrinterTurbo film mark beside a strip of poppy frames"
+      },
       "default": {
+        "url": "https://media.nimi.ai/moneyprinterturbo.studio/fe92a47f79062780640d103e071fade584568e1072065a246100a81bac961246.webp",
         "width": 1280,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/moneyprinterturbo.studio/fe92a47f79062780640d103e071fade584568e1072065a246100a81bac961246.webp",
         "variants": {
           "w480": "https://media.nimi.ai/moneyprinterturbo.studio/fe92a47f79062780640d103e071fade584568e1072065a246100a81bac961246.w480.webp",
           "w960": "https://media.nimi.ai/moneyprinterturbo.studio/fe92a47f79062780640d103e071fade584568e1072065a246100a81bac961246.w960.webp"
         }
-      },
-      "alt": {
-        "zh": "MoneyPrinterTurbo 的深绿色胶片标志和花朵底片",
-        "en": "The MoneyPrinterTurbo film mark beside a strip of poppy frames"
       }
     },
     "hero_banner": {
+      "alt": {
+        "zh": "深绿工作台上，橙红虞美人映在卷曲的胶片上",
+        "en": "An orange poppy on a curling strip of film on a dark green workbench"
+      },
       "default": {
+        "url": "https://media.nimi.ai/moneyprinterturbo.studio/4a2ce979bb875197f32cd9de5e2caa3d1988dc51dbbee0ba5f07d11f7ae679fd.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/moneyprinterturbo.studio/4a2ce979bb875197f32cd9de5e2caa3d1988dc51dbbee0ba5f07d11f7ae679fd.webp",
         "variants": {
           "w480": "https://media.nimi.ai/moneyprinterturbo.studio/4a2ce979bb875197f32cd9de5e2caa3d1988dc51dbbee0ba5f07d11f7ae679fd.w480.webp",
           "w960": "https://media.nimi.ai/moneyprinterturbo.studio/4a2ce979bb875197f32cd9de5e2caa3d1988dc51dbbee0ba5f07d11f7ae679fd.w960.webp"
@@ -118,87 +187,13 @@
       "focal_point": {
         "x": 0.73,
         "y": 0.48
-      },
-      "alt": {
-        "zh": "深绿工作台上，橙红虞美人映在卷曲的胶片上",
-        "en": "An orange poppy on a curling strip of film on a dark green workbench"
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/MoneyPrinterTurbo",
-  "safety_summary": {
-    "version": "0.1.4",
-    "declared": true
-  },
-  "displayed_version": "0.1.4",
-  "web": {
-    "url": "https://moneyprinterturbo.nimi.xyz/",
-    "version": "0.1.3",
-    "client_id": "moneyprinterturbo.studio.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "video",
-            "publication_control": "user-confirmed"
-          }
-        ],
-        "risk_features": [
-          "realistic-voice-replication"
-        ],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -209,11 +204,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "moneyprinterturbo.studio",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "video-media",
     "secondary_genres": [
@@ -226,12 +221,14 @@
       "audio",
       "image"
     ],
+    "accent_color": "#103D37",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "MoneyPrinterTurbo",
+        "tagline": "Turn scripts and footage into short films",
         "summary": "Write in the browser or on your PC, then combine pictures, clips, narration, and timed captions. Your primary PC renders the 1080p video and keeps the MP4 and intermediate files ready to preview or save.",
         "introduction_markdown": "# MoneyPrinterTurbo\n\nTurn an idea, a script, or a collection of images into a 1080p short film. Stop after a script or voiceover to review it, edit timed captions, or render several versions of the same project.\n\n## Make your first short film\n\n1. On a Windows x64 PC, open MoneyPrinterTurbo from Nimi Home. Open **Nimi Center** from the side to choose models for the script, voice or visuals you want to generate. A missing model’s button opens its setting directly. You can save a script you wrote without a model.\n2. In **Create** (创作), enter a topic or paste a script. Pick portrait, landscape, or square framing. Import your pictures and clips or choose a configured stock library or AI source. Generate narration, upload a recording, or choose a silent film and set its duration.\n3. Select **Make Video** (制作视频). Follow the stages in the preview panel and play the finished MP4. To review the writing or voiceover first, pick an earlier stopping point. Open **Production History** (制作记录) to revisit the task and its files.\n\nWord-level subtitles require a transcription model that provides word timing. For reference voices, choose a compatible model and a recording you have permission to use. You can correct subtitle text and timing and render again with the original soundtrack. Review a paused task before choosing to resume it.\n\nUnder **Output**, open **Import or export creation settings** to reuse a MoneyPrinterTurbo settings preset. The JSON includes the script, keywords, layout, timing, volumes and subtitle style. Media, voices, connections and credentials stay on their original device. Review the import before applying it to your draft.\n\n## Work from a browser or Android device\n\nKeep Nimi Home and the desktop app running on your connected PC. Select it as your primary computer and enable remote access in Home. Open the web app and sign in with the same Nimi account. On first use, approve the source in Home. Give the browser or phone the operations you need to read project settings and history, import footage, start a render, and read its results. [Open the app page](https://nimi.ai/apps/moneyprinterturbo)\n\nThe text model selected on the Web handles rewrites and social copy in the browser. The PC's model choices control the video production pipeline. During a temporary disconnection you can keep editing a draft and submit it when connected again. Signing out or closing the page discards unsaved edits. Each remote media transfer supports files up to 256 MB. On Android, use the system picker to save a file or the share sheet to send it to another app.\n\n## Data, accounts, and help\n\nProjects, imported media, and rendered files are stored in this app's Nimi storage on your primary PC. When you choose a cloud model, the inputs needed for that operation go to the selected service. Optional Pexels, Pixabay, Coverr, and Upload-Post accounts are configured in **Business Settings** on the PC, where their keys stay. Review the work, account, and audience on the PC before confirming an external publication.\n\nFor help, share the failed stage and error message and keep credentials and private media out of reports. MoneyPrinterTurbo for Nimi is based on the MIT-licensed upstream project. [Report a problem](https://github.com/nimiplatform/MoneyPrinterTurbo/issues) · [Upstream project](https://github.com/harry0703/MoneyPrinterTurbo)\n",
-        "tagline": "Turn scripts and footage into short films",
         "highlights": [
           {
             "id": "create",
@@ -249,9 +246,9 @@
       },
       "zh": {
         "display_name": "MoneyPrinterTurbo",
+        "tagline": "把脚本和素材剪成一条短片",
         "summary": "在电脑或浏览器中编写脚本，搭配图片、视频、配音和定时字幕。让主电脑完成 1080p 渲染，随后预览或保存 MP4 和阶段素材。",
         "introduction_markdown": "# MoneyPrinterTurbo\n\n把一个主题、一段文字或手头的图片做成 1080p 短片。你可以只生成脚本和配音，校对字幕与素材后再合成 MP4，也可以一次制作多个版本。\n\n## 做第一条短片\n\n1. 在 Windows x64 电脑上从 Nimi Home 打开 MoneyPrinterTurbo。用侧边的 **Nimi** 按钮为脚本、配音或画面选择模型。只保存手写脚本无需配置模型。\n2. 在「创作」输入主题，或粘贴自己的脚本。选择竖屏、横屏或方形，导入图片和视频，或选用已配置的库存或 AI 素材。配音可以用模型生成、上传已有录音，或选择无配音并指定片长。\n3. 选择「制作视频」。在「制作与预览」查看各阶段进度，完成后播放成片。要先检查文案或配音，可在「完成到哪一步」指定停靠点。历史任务可在「制作记录」中找回。\n\n逐词字幕需要支持时间对齐的转写模型。使用参考声音时，请选支持该功能的模型，并确保有权使用录音。你可以校对字幕时间和文字，再用原音轨合成。已暂停的任务需在检查记录后手动继续。\n\n在「输出」附近展开「导入或导出创作参数」，可复用 MoneyPrinterTurbo 参数文件。JSON 包含脚本、关键词、画面节奏、音量、字幕样式和批量设置，不含素材、声音、账号或密钥。导入后需点「应用参数」才会替换当前编辑内容。\n\n## 在浏览器或 Android 上制作\n\n让电脑保持联网，并让 Nimi Home 和电脑端 MoneyPrinterTurbo 保持运行。在 Home 中选定主电脑并开启远程接入，然后从应用页打开网页，用同一个 Nimi 账号登录。首次使用时，在 Home 确认该来源，并为网页或手机允许查看创作设置和记录、导入素材、创建任务、读取结果等所需操作。[MoneyPrinterTurbo 应用页](https://nimi.ai/apps/moneyprinterturbo)\n\n浏览器里选择的文字模型用于改写脚本和生成发布文案。制作视频使用电脑端的模型，声音列表也来自制作电脑。短暂断连时，已打开的草稿仍可编辑，恢复连接后才能提交。退出此应用、关闭页面会清除未保存的编辑。素材与成片跨设备传输时单文件上限为 256 MB。Android 可保存文件或用系统分享面板交给其他应用。\n\n## 数据、账户与帮助\n\n任务、导入素材和生成结果保存在主电脑的 Nimi App 存储中。选用云端模型时，本次生成需要的输入会发给所选服务。Pexels、Pixabay、Coverr 素材账户和 Upload-Post 发布账户可在电脑端「业务设置」中配置。密钥保留在电脑端。向外部平台发布前，请核对作品、账号与可见范围并在电脑端确认。\n\n遇到问题时，请附上任务阶段和错误提示，保留凭据与私人素材。项目基于 MIT 许可的 MoneyPrinterTurbo。[问题反馈](https://github.com/nimiplatform/MoneyPrinterTurbo/issues) · [上游项目](https://github.com/harry0703/MoneyPrinterTurbo)\n",
-        "tagline": "把脚本和素材剪成一条短片",
         "highlights": [
           {
             "id": "create",
@@ -270,39 +267,43 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/moneyprinterturbo.studio/8b9d359ca9e136104d4092e0b50634a6d5a17e5d8f9bfd8960b6f379fd9d6cfa.png"
-        },
         "alt": {
           "en": "MoneyPrinterTurbo",
           "zh": "MoneyPrinterTurbo"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/moneyprinterturbo.studio/8b9d359ca9e136104d4092e0b50634a6d5a17e5d8f9bfd8960b6f379fd9d6cfa.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "zh": "MoneyPrinterTurbo 的深绿色胶片标志和花朵底片",
+          "en": "The MoneyPrinterTurbo film mark beside a strip of poppy frames"
+        },
         "default": {
+          "url": "https://media.nimi.ai/moneyprinterturbo.studio/fe92a47f79062780640d103e071fade584568e1072065a246100a81bac961246.webp",
           "width": 1280,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/moneyprinterturbo.studio/fe92a47f79062780640d103e071fade584568e1072065a246100a81bac961246.webp",
           "variants": {
             "w480": "https://media.nimi.ai/moneyprinterturbo.studio/fe92a47f79062780640d103e071fade584568e1072065a246100a81bac961246.w480.webp",
             "w960": "https://media.nimi.ai/moneyprinterturbo.studio/fe92a47f79062780640d103e071fade584568e1072065a246100a81bac961246.w960.webp"
           }
-        },
-        "alt": {
-          "zh": "MoneyPrinterTurbo 的深绿色胶片标志和花朵底片",
-          "en": "The MoneyPrinterTurbo film mark beside a strip of poppy frames"
         }
       },
       "hero_banner": {
+        "alt": {
+          "zh": "深绿工作台上，橙红虞美人映在卷曲的胶片上",
+          "en": "An orange poppy on a curling strip of film on a dark green workbench"
+        },
         "default": {
+          "url": "https://media.nimi.ai/moneyprinterturbo.studio/4a2ce979bb875197f32cd9de5e2caa3d1988dc51dbbee0ba5f07d11f7ae679fd.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/moneyprinterturbo.studio/4a2ce979bb875197f32cd9de5e2caa3d1988dc51dbbee0ba5f07d11f7ae679fd.webp",
           "variants": {
             "w480": "https://media.nimi.ai/moneyprinterturbo.studio/4a2ce979bb875197f32cd9de5e2caa3d1988dc51dbbee0ba5f07d11f7ae679fd.w480.webp",
             "w960": "https://media.nimi.ai/moneyprinterturbo.studio/4a2ce979bb875197f32cd9de5e2caa3d1988dc51dbbee0ba5f07d11f7ae679fd.w960.webp"
@@ -311,26 +312,26 @@
         "focal_point": {
           "x": 0.73,
           "y": 0.48
-        },
-        "alt": {
-          "zh": "深绿工作台上，橙红虞美人映在卷曲的胶片上",
-          "en": "An orange poppy on a curling strip of film on a dark green workbench"
         }
       },
       "showcase": [
         {
-          "id": "result",
-          "kind": "poster",
+          "alt": {
+            "zh": "工作区列出已完成的胶片花卉短片，右侧播放器显示橙红花朵和胶卷。",
+            "en": "The browser shows a completed project and a video player with the red poppy film."
+          },
           "default": {
+            "url": "https://media.nimi.ai/moneyprinterturbo.studio/fb7fc35c641531610c2e331e2436eb97c42e28fd5d03a3da4fbd43d3e17bc4b7.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/moneyprinterturbo.studio/fb7fc35c641531610c2e331e2436eb97c42e28fd5d03a3da4fbd43d3e17bc4b7.webp",
             "variants": {
               "w480": "https://media.nimi.ai/moneyprinterturbo.studio/fb7fc35c641531610c2e331e2436eb97c42e28fd5d03a3da4fbd43d3e17bc4b7.w480.webp",
               "w960": "https://media.nimi.ai/moneyprinterturbo.studio/fb7fc35c641531610c2e331e2436eb97c42e28fd5d03a3da4fbd43d3e17bc4b7.w960.webp"
             }
           },
+          "id": "result",
+          "kind": "poster",
           "target_carrier": "hosted-web",
           "is_fictional_sample": true,
           "title": {
@@ -340,25 +341,25 @@
           "caption": {
             "zh": "打开刚完成的六秒横屏短片，在网页中播放或保存电脑渲染的成片。",
             "en": "A six-second landscape film rendered on the PC plays from its saved record in the browser."
-          },
-          "alt": {
-            "zh": "工作区列出已完成的胶片花卉短片，右侧播放器显示橙红花朵和胶卷。",
-            "en": "The browser shows a completed project and a video player with the red poppy film."
           }
         },
         {
-          "id": "creation",
-          "kind": "poster",
+          "alt": {
+            "zh": "创作页展示短片参数、导入的胶片图片和制作入口。",
+            "en": "Production settings show the imported poppy image and controls for creating a video."
+          },
           "default": {
+            "url": "https://media.nimi.ai/moneyprinterturbo.studio/b20b792b67e2e5570ff4222c75bb93a85552e7d37dd679770d1c412259a1408a.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/moneyprinterturbo.studio/b20b792b67e2e5570ff4222c75bb93a85552e7d37dd679770d1c412259a1408a.webp",
             "variants": {
               "w480": "https://media.nimi.ai/moneyprinterturbo.studio/b20b792b67e2e5570ff4222c75bb93a85552e7d37dd679770d1c412259a1408a.w480.webp",
               "w960": "https://media.nimi.ai/moneyprinterturbo.studio/b20b792b67e2e5570ff4222c75bb93a85552e7d37dd679770d1c412259a1408a.w960.webp"
             }
           },
+          "id": "creation",
+          "kind": "poster",
           "target_carrier": "hosted-web",
           "is_fictional_sample": true,
           "title": {
@@ -368,102 +369,28 @@
           "caption": {
             "zh": "用网页模型改写脚本，选择横屏画幅，再把合成图片交给电脑工作区制作。",
             "en": "Rewrite the narration in the browser and send the landscape project with its synthetic image to the PC."
-          },
-          "alt": {
-            "zh": "创作页展示短片参数、导入的胶片图片和制作入口。",
-            "en": "Production settings show the imported poppy image and controls for creating a video."
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#103D37",
-    "surface_tone": "dark"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "moneyprinterturbo.studio",
     "version": "0.1.4",
-    "display_name": "MoneyPrinterTurbo",
-    "summary": "Write in the browser or on your PC, then combine pictures, clips, narration, and timed captions. Your primary PC renders the 1080p video and keeps the MP4 and intermediate files ready to preview or save.",
     "readme_markdown": "# MoneyPrinterTurbo\n\nTurn an idea, a script, or a collection of images into a 1080p short film. Stop after a script or voiceover to review it, edit timed captions, or render several versions of the same project.\n\n## Make your first short film\n\n1. On a Windows x64 PC, open MoneyPrinterTurbo from Nimi Home. Open **Nimi Center** from the side to choose models for the script, voice or visuals you want to generate. A missing model’s button opens its setting directly. You can save a script you wrote without a model.\n2. In **Create** (创作), enter a topic or paste a script. Pick portrait, landscape, or square framing. Import your pictures and clips or choose a configured stock library or AI source. Generate narration, upload a recording, or choose a silent film and set its duration.\n3. Select **Make Video** (制作视频). Follow the stages in the preview panel and play the finished MP4. To review the writing or voiceover first, pick an earlier stopping point. Open **Production History** (制作记录) to revisit the task and its files.\n\nWord-level subtitles require a transcription model that provides word timing. For reference voices, choose a compatible model and a recording you have permission to use. You can correct subtitle text and timing and render again with the original soundtrack. Review a paused task before choosing to resume it.\n\nUnder **Output**, open **Import or export creation settings** to reuse a MoneyPrinterTurbo settings preset. The JSON includes the script, keywords, layout, timing, volumes and subtitle style. Media, voices, connections and credentials stay on their original device. Review the import before applying it to your draft.\n\n## Work from a browser or Android device\n\nKeep Nimi Home and the desktop app running on your connected PC. Select it as your primary computer and enable remote access in Home. Open the web app and sign in with the same Nimi account. On first use, approve the source in Home. Give the browser or phone the operations you need to read project settings and history, import footage, start a render, and read its results. [Open the app page](https://nimi.ai/apps/moneyprinterturbo)\n\nThe text model selected on the Web handles rewrites and social copy in the browser. The PC's model choices control the video production pipeline. During a temporary disconnection you can keep editing a draft and submit it when connected again. Signing out or closing the page discards unsaved edits. Each remote media transfer supports files up to 256 MB. On Android, use the system picker to save a file or the share sheet to send it to another app.\n\n## Data, accounts, and help\n\nProjects, imported media, and rendered files are stored in this app's Nimi storage on your primary PC. When you choose a cloud model, the inputs needed for that operation go to the selected service. Optional Pexels, Pixabay, Coverr, and Upload-Post accounts are configured in **Business Settings** on the PC, where their keys stay. Review the work, account, and audience on the PC before confirming an external publication.\n\nFor help, share the failed stage and error message and keep credentials and private media out of reports. MoneyPrinterTurbo for Nimi is based on the MIT-licensed upstream project. [Report a problem](https://github.com/nimiplatform/MoneyPrinterTurbo/issues) · [Upstream project](https://github.com/harry0703/MoneyPrinterTurbo)\n",
     "release_notes_markdown": "# 0.1.4\n\n- 修复 macOS 桌面版打包时媒体工具路径失效的问题。配音与合成使用随应用分发的工具。\n- 支持导入和导出创作预设，手写脚本可直接保存。\n\n# 0.1.3\n\n- 可以导入和导出创作预设，在不同设备上复用脚本、画幅、时长和字幕样式。素材、声音和账号信息留在原设备。\n- 手写脚本可以直接保存。浏览器短暂断线时仍能编辑草稿，重新连接原电脑后可以继续提交。\n\n# 0.1.2\n\n优化远程与桌面首用提交流程，并更新正式上线后的随包使用指南。\n\n- 提交流程解耦：点击「制作视频」仅以当前表单快照创建制作任务（`create`），不再隐式写入默认创作参数，避免覆盖电脑端已保存的默认模板，也无需远程客户端在未保存默认参数时预先授予 `studio.settings.save`；点击「保存创作参数」仍显式保存默认配置。\n- 首用说明更新：移除 0.1.1 上架前的过渡提示，补充从官网应用页进入托管 Web 的主 Runtime 确认步骤与 Nimi Home「集成」权限清单。\n- 商店资料与打包瘦身：升级至 `@nimiplatform/sdk@0.24.0-rc.11`、`@nimiplatform/kit@0.24.0-rc.18`、`@nimiplatform/app-tools@0.16.0-rc.15` 与 Electron 45，主进程采用单文件纯净打包（移除冗余根 `node_modules`）并启用确定性有界 Deflate 压缩，同时补齐 `metadata.storefront` 中英文介绍（`NIMI_APP.md` / `NIMI_APP.en.md`）、分类、标签、亮点及真实产品界面封面与画廊。\n\n# 0.1.1\n\n同步上游 MoneyPrinterTurbo 1.3.10 媒体与创作修复，升级至公开发布的 Nimi App Tools 0.16.0-rc.10、SDK 0.24.0-rc.10、Kit 与 Windows 原生载体 0.24.0-rc.16，并补齐受保护 Web 托管候选与 Android 系统保存能力。\n\n- 合成与媒体管线：合入上游不透明画布逐层局部合成（`OpaqueCompositeVideoClip`）、亚像素平滑放大与静止图片动效选项（`imageMotion`）、相机 EXIF 方向与 CMYK / 16 位灰度 / 双值图安全解码、阿拉伯字母字幕连写整形（`khatt`）、顺序拼接多轮切片覆盖及循环配乐末尾淡出。\n- 脚本、配音与库存素材：合成前自动移除表情符号与半/全角停顿标签，脚本清理保留行内 `#` 与 Markdown 链接文本；Pixabay 与 Pexels 优先选取填满画幅的最小分辨率（如 1080p 而非 4K），并在大于 1 倍画面速度时按实际片段覆盖时长准备库存视频。\n- Web 与 Android 远程工作区：PC Host 在 `moneyprinterturbo.production.v1` 中提供工作区快照、创作默认项读写、配音预览、字幕校对保存、按源隔离的分块媒体导入与流式读取；业务服务密钥与 Upload-Post 发布保持仅在 PC 执行。Web 与 Android 依赖 PC 端 0.1.1 或更高版本，旧版 Catalog 0.1.0 不包含上述远程工作区操作。\n\n# 0.1.0\n\nMoneyPrinterTurbo 迁移到 Nimi Desktop 监督的 Electron Host。React 创作界面和 App 控制器通过 Nimi 执行 AI，Python/FFmpeg 负责确定性媒体处理；原独立 API、CLI、Docker 和 Python AI provider 入口已退役。\n\n真实核心成片、三种画幅、时间轴字幕、预览复用、阶段结果、批量和 Host 自动化已有实际运行结果。Windows 包使用正式 Nimi 服务所需的 SDK 0.21、Kit/native 0.19.3 和 Electron 44。\n",
+    "author": "nimiplatform",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2024 Harry\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
     },
-    "author": "nimiplatform",
-    "homepage_url": "https://github.com/nimiplatform/MoneyPrinterTurbo",
-    "support_url": "https://github.com/nimiplatform/MoneyPrinterTurbo/issues",
-    "carriers": [
-      "native",
-      "web",
-      "mobile"
-    ],
-    "surface_tone": "light",
-    "access_mode": "auth-required",
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "app_access": [
       "runtime.consume",
       "remote.tunnel",
       "integration.provide"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "text.generate",
-        "description": "Generate or rewrite short-video scripts, visual search keywords, and social post copy.",
-        "label": "Script & Copy",
-        "required": true,
-        "slot_id": "main"
-      },
-      {
-        "capability_contract": "text.embed",
-        "description": "Rank footage against the narration script using semantic embeddings.",
-        "label": "Material Matching",
-        "required": false,
-        "slot_id": "embed"
-      },
-      {
-        "capability_contract": "audio.synthesize",
-        "description": "Synthesize voiceover narration and audio previews.",
-        "label": "Narration Voice",
-        "required": false,
-        "slot_id": "narration"
-      },
-      {
-        "capability_contract": "audio.transcribe",
-        "description": "Transcribe narration audio with word-level timing for captions.",
-        "label": "Subtitle Alignment",
-        "required": false,
-        "slot_id": "subtitle"
-      },
-      {
-        "capability_contract": "voice.create",
-        "description": "Create a reusable voice identity from reference audio.",
-        "label": "Reference Voice",
-        "required": false,
-        "slot_id": "voice"
-      },
-      {
-        "capability_contract": "image.generate",
-        "description": "Generate still visual frames from script keywords.",
-        "label": "AI Images",
-        "required": false,
-        "slot_id": "image"
-      },
-      {
-        "capability_contract": "video.generate",
-        "description": "Generate motion clips from text prompts or reference frames.",
-        "label": "AI Video Clips",
-        "required": false,
-        "slot_id": "video"
-      },
-      {
-        "capability_contract": "music.generate",
-        "description": "Generate instrumental or video-conditioned background soundtracks.",
-        "label": "Background Music",
-        "required": false,
-        "slot_id": "music"
-      }
     ],
     "capability_contract_refs": [
       "text.generate",
@@ -475,64 +402,60 @@
       "video.generate",
       "music.generate"
     ],
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "video",
-            "publication_control": "user-confirmed"
-          }
-        ],
+        "subject_notice": "not-applicable",
         "risk_features": [
           "realistic-voice-replication"
         ],
-        "subject_notice": "not-applicable"
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "video",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          }
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "optional",
         "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -540,31 +463,71 @@
       "locales": {
         "en": {
           "display_name": "MoneyPrinterTurbo",
-          "introduction_markdown": "# MoneyPrinterTurbo\n\nTurn an idea, a script, or a collection of images into a 1080p short film. Stop after a script or voiceover to review it, edit timed captions, or render several versions of the same project.\n\n## Make your first short film\n\n1. On a Windows x64 PC, open MoneyPrinterTurbo from Nimi Home. Open **Nimi Center** from the side to choose models for the script, voice or visuals you want to generate. A missing model’s button opens its setting directly. You can save a script you wrote without a model.\n2. In **Create** (创作), enter a topic or paste a script. Pick portrait, landscape, or square framing. Import your pictures and clips or choose a configured stock library or AI source. Generate narration, upload a recording, or choose a silent film and set its duration.\n3. Select **Make Video** (制作视频). Follow the stages in the preview panel and play the finished MP4. To review the writing or voiceover first, pick an earlier stopping point. Open **Production History** (制作记录) to revisit the task and its files.\n\nWord-level subtitles require a transcription model that provides word timing. For reference voices, choose a compatible model and a recording you have permission to use. You can correct subtitle text and timing and render again with the original soundtrack. Review a paused task before choosing to resume it.\n\nUnder **Output**, open **Import or export creation settings** to reuse a MoneyPrinterTurbo settings preset. The JSON includes the script, keywords, layout, timing, volumes and subtitle style. Media, voices, connections and credentials stay on their original device. Review the import before applying it to your draft.\n\n## Work from a browser or Android device\n\nKeep Nimi Home and the desktop app running on your connected PC. Select it as your primary computer and enable remote access in Home. Open the web app and sign in with the same Nimi account. On first use, approve the source in Home. Give the browser or phone the operations you need to read project settings and history, import footage, start a render, and read its results. [Open the app page](https://nimi.ai/apps/moneyprinterturbo)\n\nThe text model selected on the Web handles rewrites and social copy in the browser. The PC's model choices control the video production pipeline. During a temporary disconnection you can keep editing a draft and submit it when connected again. Signing out or closing the page discards unsaved edits. Each remote media transfer supports files up to 256 MB. On Android, use the system picker to save a file or the share sheet to send it to another app.\n\n## Data, accounts, and help\n\nProjects, imported media, and rendered files are stored in this app's Nimi storage on your primary PC. When you choose a cloud model, the inputs needed for that operation go to the selected service. Optional Pexels, Pixabay, Coverr, and Upload-Post accounts are configured in **Business Settings** on the PC, where their keys stay. Review the work, account, and audience on the PC before confirming an external publication.\n\nFor help, share the failed stage and error message and keep credentials and private media out of reports. MoneyPrinterTurbo for Nimi is based on the MIT-licensed upstream project. [Report a problem](https://github.com/nimiplatform/MoneyPrinterTurbo/issues) · [Upstream project](https://github.com/harry0703/MoneyPrinterTurbo)\n",
-          "summary": "Write in the browser or on your PC, then combine pictures, clips, narration, and timed captions. Your primary PC renders the 1080p video and keeps the MP4 and intermediate files ready to preview or save."
+          "summary": "Write in the browser or on your PC, then combine pictures, clips, narration, and timed captions. Your primary PC renders the 1080p video and keeps the MP4 and intermediate files ready to preview or save.",
+          "introduction_markdown": "# MoneyPrinterTurbo\n\nTurn an idea, a script, or a collection of images into a 1080p short film. Stop after a script or voiceover to review it, edit timed captions, or render several versions of the same project.\n\n## Make your first short film\n\n1. On a Windows x64 PC, open MoneyPrinterTurbo from Nimi Home. Open **Nimi Center** from the side to choose models for the script, voice or visuals you want to generate. A missing model’s button opens its setting directly. You can save a script you wrote without a model.\n2. In **Create** (创作), enter a topic or paste a script. Pick portrait, landscape, or square framing. Import your pictures and clips or choose a configured stock library or AI source. Generate narration, upload a recording, or choose a silent film and set its duration.\n3. Select **Make Video** (制作视频). Follow the stages in the preview panel and play the finished MP4. To review the writing or voiceover first, pick an earlier stopping point. Open **Production History** (制作记录) to revisit the task and its files.\n\nWord-level subtitles require a transcription model that provides word timing. For reference voices, choose a compatible model and a recording you have permission to use. You can correct subtitle text and timing and render again with the original soundtrack. Review a paused task before choosing to resume it.\n\nUnder **Output**, open **Import or export creation settings** to reuse a MoneyPrinterTurbo settings preset. The JSON includes the script, keywords, layout, timing, volumes and subtitle style. Media, voices, connections and credentials stay on their original device. Review the import before applying it to your draft.\n\n## Work from a browser or Android device\n\nKeep Nimi Home and the desktop app running on your connected PC. Select it as your primary computer and enable remote access in Home. Open the web app and sign in with the same Nimi account. On first use, approve the source in Home. Give the browser or phone the operations you need to read project settings and history, import footage, start a render, and read its results. [Open the app page](https://nimi.ai/apps/moneyprinterturbo)\n\nThe text model selected on the Web handles rewrites and social copy in the browser. The PC's model choices control the video production pipeline. During a temporary disconnection you can keep editing a draft and submit it when connected again. Signing out or closing the page discards unsaved edits. Each remote media transfer supports files up to 256 MB. On Android, use the system picker to save a file or the share sheet to send it to another app.\n\n## Data, accounts, and help\n\nProjects, imported media, and rendered files are stored in this app's Nimi storage on your primary PC. When you choose a cloud model, the inputs needed for that operation go to the selected service. Optional Pexels, Pixabay, Coverr, and Upload-Post accounts are configured in **Business Settings** on the PC, where their keys stay. Review the work, account, and audience on the PC before confirming an external publication.\n\nFor help, share the failed stage and error message and keep credentials and private media out of reports. MoneyPrinterTurbo for Nimi is based on the MIT-licensed upstream project. [Report a problem](https://github.com/nimiplatform/MoneyPrinterTurbo/issues) · [Upstream project](https://github.com/harry0703/MoneyPrinterTurbo)\n"
         },
         "zh": {
           "display_name": "MoneyPrinterTurbo",
-          "introduction_markdown": "# MoneyPrinterTurbo\n\n把一个主题、一段文字或手头的图片做成 1080p 短片。你可以只生成脚本和配音，校对字幕与素材后再合成 MP4，也可以一次制作多个版本。\n\n## 做第一条短片\n\n1. 在 Windows x64 电脑上从 Nimi Home 打开 MoneyPrinterTurbo。用侧边的 **Nimi** 按钮为脚本、配音或画面选择模型。只保存手写脚本无需配置模型。\n2. 在「创作」输入主题，或粘贴自己的脚本。选择竖屏、横屏或方形，导入图片和视频，或选用已配置的库存或 AI 素材。配音可以用模型生成、上传已有录音，或选择无配音并指定片长。\n3. 选择「制作视频」。在「制作与预览」查看各阶段进度，完成后播放成片。要先检查文案或配音，可在「完成到哪一步」指定停靠点。历史任务可在「制作记录」中找回。\n\n逐词字幕需要支持时间对齐的转写模型。使用参考声音时，请选支持该功能的模型，并确保有权使用录音。你可以校对字幕时间和文字，再用原音轨合成。已暂停的任务需在检查记录后手动继续。\n\n在「输出」附近展开「导入或导出创作参数」，可复用 MoneyPrinterTurbo 参数文件。JSON 包含脚本、关键词、画面节奏、音量、字幕样式和批量设置，不含素材、声音、账号或密钥。导入后需点「应用参数」才会替换当前编辑内容。\n\n## 在浏览器或 Android 上制作\n\n让电脑保持联网，并让 Nimi Home 和电脑端 MoneyPrinterTurbo 保持运行。在 Home 中选定主电脑并开启远程接入，然后从应用页打开网页，用同一个 Nimi 账号登录。首次使用时，在 Home 确认该来源，并为网页或手机允许查看创作设置和记录、导入素材、创建任务、读取结果等所需操作。[MoneyPrinterTurbo 应用页](https://nimi.ai/apps/moneyprinterturbo)\n\n浏览器里选择的文字模型用于改写脚本和生成发布文案。制作视频使用电脑端的模型，声音列表也来自制作电脑。短暂断连时，已打开的草稿仍可编辑，恢复连接后才能提交。退出此应用、关闭页面会清除未保存的编辑。素材与成片跨设备传输时单文件上限为 256 MB。Android 可保存文件或用系统分享面板交给其他应用。\n\n## 数据、账户与帮助\n\n任务、导入素材和生成结果保存在主电脑的 Nimi App 存储中。选用云端模型时，本次生成需要的输入会发给所选服务。Pexels、Pixabay、Coverr 素材账户和 Upload-Post 发布账户可在电脑端「业务设置」中配置。密钥保留在电脑端。向外部平台发布前，请核对作品、账号与可见范围并在电脑端确认。\n\n遇到问题时，请附上任务阶段和错误提示，保留凭据与私人素材。项目基于 MIT 许可的 MoneyPrinterTurbo。[问题反馈](https://github.com/nimiplatform/MoneyPrinterTurbo/issues) · [上游项目](https://github.com/harry0703/MoneyPrinterTurbo)\n",
-          "summary": "在电脑或浏览器中编写脚本，搭配图片、视频、配音和定时字幕。让主电脑完成 1080p 渲染，随后预览或保存 MP4 和阶段素材。"
+          "summary": "在电脑或浏览器中编写脚本，搭配图片、视频、配音和定时字幕。让主电脑完成 1080p 渲染，随后预览或保存 MP4 和阶段素材。",
+          "introduction_markdown": "# MoneyPrinterTurbo\n\n把一个主题、一段文字或手头的图片做成 1080p 短片。你可以只生成脚本和配音，校对字幕与素材后再合成 MP4，也可以一次制作多个版本。\n\n## 做第一条短片\n\n1. 在 Windows x64 电脑上从 Nimi Home 打开 MoneyPrinterTurbo。用侧边的 **Nimi** 按钮为脚本、配音或画面选择模型。只保存手写脚本无需配置模型。\n2. 在「创作」输入主题，或粘贴自己的脚本。选择竖屏、横屏或方形，导入图片和视频，或选用已配置的库存或 AI 素材。配音可以用模型生成、上传已有录音，或选择无配音并指定片长。\n3. 选择「制作视频」。在「制作与预览」查看各阶段进度，完成后播放成片。要先检查文案或配音，可在「完成到哪一步」指定停靠点。历史任务可在「制作记录」中找回。\n\n逐词字幕需要支持时间对齐的转写模型。使用参考声音时，请选支持该功能的模型，并确保有权使用录音。你可以校对字幕时间和文字，再用原音轨合成。已暂停的任务需在检查记录后手动继续。\n\n在「输出」附近展开「导入或导出创作参数」，可复用 MoneyPrinterTurbo 参数文件。JSON 包含脚本、关键词、画面节奏、音量、字幕样式和批量设置，不含素材、声音、账号或密钥。导入后需点「应用参数」才会替换当前编辑内容。\n\n## 在浏览器或 Android 上制作\n\n让电脑保持联网，并让 Nimi Home 和电脑端 MoneyPrinterTurbo 保持运行。在 Home 中选定主电脑并开启远程接入，然后从应用页打开网页，用同一个 Nimi 账号登录。首次使用时，在 Home 确认该来源，并为网页或手机允许查看创作设置和记录、导入素材、创建任务、读取结果等所需操作。[MoneyPrinterTurbo 应用页](https://nimi.ai/apps/moneyprinterturbo)\n\n浏览器里选择的文字模型用于改写脚本和生成发布文案。制作视频使用电脑端的模型，声音列表也来自制作电脑。短暂断连时，已打开的草稿仍可编辑，恢复连接后才能提交。退出此应用、关闭页面会清除未保存的编辑。素材与成片跨设备传输时单文件上限为 256 MB。Android 可保存文件或用系统分享面板交给其他应用。\n\n## 数据、账户与帮助\n\n任务、导入素材和生成结果保存在主电脑的 Nimi App 存储中。选用云端模型时，本次生成需要的输入会发给所选服务。Pexels、Pixabay、Coverr 素材账户和 Upload-Post 发布账户可在电脑端「业务设置」中配置。密钥保留在电脑端。向外部平台发布前，请核对作品、账号与可见范围并在电脑端确认。\n\n遇到问题时，请附上任务阶段和错误提示，保留凭据与私人素材。项目基于 MIT 许可的 MoneyPrinterTurbo。[问题反馈](https://github.com/nimiplatform/MoneyPrinterTurbo/issues) · [上游项目](https://github.com/harry0703/MoneyPrinterTurbo)\n"
         }
       }
     },
-    "pc_target_releases": {
-      "macos-aarch64": {
-        "version": "0.1.4",
-        "size": 269580527,
-        "os": "macos",
-        "arch": "arm64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Script & Copy"
       },
-      "windows-x86_64": {
-        "version": "0.1.4",
-        "size": 338159220,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+      {
+        "slot_id": "embed",
+        "capability_contract": "text.embed",
+        "required": false,
+        "label": "Material Matching"
+      },
+      {
+        "slot_id": "narration",
+        "capability_contract": "audio.synthesize",
+        "required": false,
+        "label": "Narration Voice"
+      },
+      {
+        "slot_id": "subtitle",
+        "capability_contract": "audio.transcribe",
+        "required": false,
+        "label": "Subtitle Alignment"
+      },
+      {
+        "slot_id": "voice",
+        "capability_contract": "voice.create",
+        "required": false,
+        "label": "Reference Voice"
+      },
+      {
+        "slot_id": "image",
+        "capability_contract": "image.generate",
+        "required": false,
+        "label": "AI Images"
+      },
+      {
+        "slot_id": "video",
+        "capability_contract": "video.generate",
+        "required": false,
+        "label": "AI Video Clips"
+      },
+      {
+        "slot_id": "music",
+        "capability_contract": "music.generate",
+        "required": false,
+        "label": "Background Music"
       }
-    }
+    ],
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "access_mode": "auth-required"
   }
 }

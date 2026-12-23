@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "io.github.nimiplatform.next-ai-draw-io",
   "slug": "next-ai-draw-io",
   "publisher_id": "nimi-official",
@@ -47,42 +46,94 @@
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "0.4.24",
+  "web": {
+    "url": "https://next-ai-draw-io.nimi.xyz/",
+    "version": "0.4.26",
+    "client_id": "io.github.nimiplatform.next-ai-draw-io.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    }
+  },
   "capabilities": [
     "text.generate"
   ],
-  "primary_genre": "creative-studio",
   "secondary_genres": [],
   "tag_ids": [
     "diagrams",
     "editing",
     "creativity"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T18:37:38.699Z",
+  "updated_at": "2026-12-14T18:37:38.699Z",
+  "blocked": false,
+  "license": "Apache-2.0",
+  "repository": "https://github.com/nimiplatform/next-ai-draw-io",
+  "safety_summary": {
+    "version": "0.4.24",
+    "declared": true
+  },
+  "primary_genre": "creative-studio",
   "accent_color": "#19706B",
   "surface_tone": "light",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T18:37:38.699Z",
-  "published_at": "2026-12-14T18:37:38.699Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/6d6ecf9d92a99d06ddcf15a466b9711f63f80e417f39e9f4613e17ea00030c7b.png"
-      },
       "alt": {
         "en": "Next AI Draw.io",
         "zh": "Next AI Draw.io"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/6d6ecf9d92a99d06ddcf15a466b9711f63f80e417f39e9f4613e17ea00030c7b.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "Next AI Draw.io drawing workspace",
+        "zh": "Next AI Draw.io 绘图工作区"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/091c84831378f3fadfb3a90317cebc0149d1fc8ea052287a379f56fd1d403f2b.webp",
         "width": 1440,
         "height": 810,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/091c84831378f3fadfb3a90317cebc0149d1fc8ea052287a379f56fd1d403f2b.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/091c84831378f3fadfb3a90317cebc0149d1fc8ea052287a379f56fd1d403f2b.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/091c84831378f3fadfb3a90317cebc0149d1fc8ea052287a379f56fd1d403f2b.w960.webp"
@@ -90,27 +141,27 @@
       },
       "locales": {
         "zh": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/da2bd50f290c379c4586dda9412973b5532e0d9a8d8d83ec91fa5fb204a77e81.webp",
           "width": 1440,
           "height": 810,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/da2bd50f290c379c4586dda9412973b5532e0d9a8d8d83ec91fa5fb204a77e81.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/da2bd50f290c379c4586dda9412973b5532e0d9a8d8d83ec91fa5fb204a77e81.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/da2bd50f290c379c4586dda9412973b5532e0d9a8d8d83ec91fa5fb204a77e81.w960.webp"
           }
         }
-      },
-      "alt": {
-        "en": "Next AI Draw.io drawing workspace",
-        "zh": "Next AI Draw.io 绘图工作区"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "Next AI Draw.io with a generated diagram",
+        "zh": "Next AI Draw.io 与生成的流程图"
+      },
       "default": {
+        "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/3590785d1d33277bdfe82c82c20bd777ba7d1794d5a53038ebe56205d9e1da5e.webp",
         "width": 1920,
         "height": 1080,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/3590785d1d33277bdfe82c82c20bd777ba7d1794d5a53038ebe56205d9e1da5e.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/3590785d1d33277bdfe82c82c20bd777ba7d1794d5a53038ebe56205d9e1da5e.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/3590785d1d33277bdfe82c82c20bd777ba7d1794d5a53038ebe56205d9e1da5e.w960.webp"
@@ -118,19 +169,15 @@
       },
       "locales": {
         "zh": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/b930b153b88ee390bb84c36df7cfd667e45de180421497f5ed244da2ed96a418.webp",
           "width": 1920,
           "height": 1080,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/b930b153b88ee390bb84c36df7cfd667e45de180421497f5ed244da2ed96a418.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/b930b153b88ee390bb84c36df7cfd667e45de180421497f5ed244da2ed96a418.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/b930b153b88ee390bb84c36df7cfd667e45de180421497f5ed244da2ed96a418.w960.webp"
           }
         }
-      },
-      "alt": {
-        "en": "Next AI Draw.io with a generated diagram",
-        "zh": "Next AI Draw.io 与生成的流程图"
       },
       "focal_point": {
         "x": 0.5,
@@ -138,62 +185,10 @@
       }
     }
   },
-  "license": "Apache-2.0",
-  "repository": "https://github.com/nimiplatform/next-ai-draw-io",
-  "safety_summary": {
-    "version": "0.4.24",
-    "declared": true
-  },
-  "displayed_version": "0.4.24",
-  "web": {
-    "url": "https://next-ai-draw-io.nimi.xyz/",
-    "version": "0.4.26",
-    "client_id": "io.github.nimiplatform.next-ai-draw-io.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -204,11 +199,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.next-ai-draw-io",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "creative-studio",
     "secondary_genres": [],
@@ -217,12 +212,14 @@
       "editing",
       "creativity"
     ],
+    "accent_color": "#19706B",
+    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Next AI Draw.io",
+        "tagline": "Draw a workflow from a description",
         "summary": "Turn a workflow or document into an editable flowchart. Rework individual shapes, compare versions and export the result.",
         "introduction_markdown": "# Next AI Draw.io\n\nDescribe a workflow or attach a document to turn it into a draw.io diagram. Select a shape to change its label, color or position. Ask for another version, compare the changes, and reopen a drawing from Recent drawings.\n\n## Make a first drawing\n\nOpen the App on your PC or open its Web entry and connect to your Nimi Home. Open **Models** in **Nimi Center** and choose a text model that supports tool calls. Then ask for a small flowchart, for example “Show how coffee moves from roasting to brewing.” You can also start with an empty canvas or open a .drawio file.\n\nA PDF or text file supplies its extracted text. Choose a model with image input for screenshots and visual review. Built-in examples play back a saved diagram. New prompts use your selected model.\n\n## Save and export\n\nDrawings, conversations, versions and templates use the connected account’s Nimi storage. If the Web connection drops, you can continue editing the open canvas and drafting a prompt. Reconnect before sending another request or relying on a saved copy. Signing out closes the account’s workspace.\n\nUse Export for a .drawio, SVG or PNG file. Desktop uses the system save dialog. Web uses a browser download. Content submitted to a cloud model follows the cloud connection you select. For help, see [the project issue tracker](https://github.com/nimiplatform/next-ai-draw-io/issues).\n",
-        "tagline": "Draw a workflow from a description",
         "highlights": [
           {
             "id": "draw",
@@ -248,9 +245,9 @@
       },
       "zh": {
         "display_name": "Next AI Draw.io",
+        "tagline": "把一段描述画成流程图",
         "summary": "把流程描述或文档变成可编辑的流程图，调整单个图形、比较版本并导出。",
         "introduction_markdown": "# Next AI Draw.io\n\n描述一个流程，或附上文档，生成可以继续编辑的 draw.io 图。点选图形就能改文字、换颜色或调整位置。也可以让 AI 修改图纸，比较两个版本，从「最近的图纸」接着上次的工作。\n\n## 画第一张图\n\n在电脑上打开应用，或打开 Web 入口并连接你的 Nimi Home。在 Nimi 中心的「模型」中选择支持工具调用的文字模型。试试输入「画出咖啡从烘焙到冲煮的两步流程」。你也可以从空白画布开始，或打开已有的 .drawio 文件。\n\n上传 PDF 或文本时，应用会提取文字供绘图使用。从截图复刻图表、检查画面时，请选用支持图片输入的模型。内置示例播放已保存的图；自己输入的提示词使用所选模型生成。\n\n## 保存与导出\n\n图纸、对话、历史版本和模板保存在当前账号的 Nimi 存储中。Web 暂时断连时，可以继续修改当前画布、起草提示词。重新连接后再发送请求或确认图稿已保存。退出账号会关闭当前工作区。\n\n通过「导出」获得 .drawio、SVG 或 PNG 文件。桌面端会打开系统保存窗口，Web 端通过浏览器下载。使用云端模型时，提交的内容将通过你选择的云端连接处理。如需帮助，请访问[项目问题反馈页](https://github.com/nimiplatform/next-ai-draw-io/issues)。\n",
-        "tagline": "把一段描述画成流程图",
         "highlights": [
           {
             "id": "draw",
@@ -277,23 +274,27 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/6d6ecf9d92a99d06ddcf15a466b9711f63f80e417f39e9f4613e17ea00030c7b.png"
-        },
         "alt": {
           "en": "Next AI Draw.io",
           "zh": "Next AI Draw.io"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/6d6ecf9d92a99d06ddcf15a466b9711f63f80e417f39e9f4613e17ea00030c7b.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "Next AI Draw.io drawing workspace",
+          "zh": "Next AI Draw.io 绘图工作区"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/091c84831378f3fadfb3a90317cebc0149d1fc8ea052287a379f56fd1d403f2b.webp",
           "width": 1440,
           "height": 810,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/091c84831378f3fadfb3a90317cebc0149d1fc8ea052287a379f56fd1d403f2b.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/091c84831378f3fadfb3a90317cebc0149d1fc8ea052287a379f56fd1d403f2b.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/091c84831378f3fadfb3a90317cebc0149d1fc8ea052287a379f56fd1d403f2b.w960.webp"
@@ -301,27 +302,27 @@
         },
         "locales": {
           "zh": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/da2bd50f290c379c4586dda9412973b5532e0d9a8d8d83ec91fa5fb204a77e81.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/da2bd50f290c379c4586dda9412973b5532e0d9a8d8d83ec91fa5fb204a77e81.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/da2bd50f290c379c4586dda9412973b5532e0d9a8d8d83ec91fa5fb204a77e81.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/da2bd50f290c379c4586dda9412973b5532e0d9a8d8d83ec91fa5fb204a77e81.w960.webp"
             }
           }
-        },
-        "alt": {
-          "en": "Next AI Draw.io drawing workspace",
-          "zh": "Next AI Draw.io 绘图工作区"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "Next AI Draw.io with a generated diagram",
+          "zh": "Next AI Draw.io 与生成的流程图"
+        },
         "default": {
+          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/3590785d1d33277bdfe82c82c20bd777ba7d1794d5a53038ebe56205d9e1da5e.webp",
           "width": 1920,
           "height": 1080,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/3590785d1d33277bdfe82c82c20bd777ba7d1794d5a53038ebe56205d9e1da5e.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/3590785d1d33277bdfe82c82c20bd777ba7d1794d5a53038ebe56205d9e1da5e.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/3590785d1d33277bdfe82c82c20bd777ba7d1794d5a53038ebe56205d9e1da5e.w960.webp"
@@ -329,19 +330,15 @@
         },
         "locales": {
           "zh": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/b930b153b88ee390bb84c36df7cfd667e45de180421497f5ed244da2ed96a418.webp",
             "width": 1920,
             "height": 1080,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/b930b153b88ee390bb84c36df7cfd667e45de180421497f5ed244da2ed96a418.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/b930b153b88ee390bb84c36df7cfd667e45de180421497f5ed244da2ed96a418.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/b930b153b88ee390bb84c36df7cfd667e45de180421497f5ed244da2ed96a418.w960.webp"
             }
           }
-        },
-        "alt": {
-          "en": "Next AI Draw.io with a generated diagram",
-          "zh": "Next AI Draw.io 与生成的流程图"
         },
         "focal_point": {
           "x": 0.5,
@@ -350,6 +347,32 @@
       },
       "showcase": [
         {
+          "alt": {
+            "en": "An editable coffee process with an arrow joining the two steps",
+            "zh": "箭头连接两步咖啡工序的可编辑流程图"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a304bbd13f0439d2a80b754972af295994be9111a04cec413f4cca03aa6b445d.webp",
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a304bbd13f0439d2a80b754972af295994be9111a04cec413f4cca03aa6b445d.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a304bbd13f0439d2a80b754972af295994be9111a04cec413f4cca03aa6b445d.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/c9378e3c19287189373d04bbc0a2577ed9b9094dd82d8fbacd60782e24ffc398.webp",
+              "width": 1440,
+              "height": 810,
+              "media_type": "image/webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/c9378e3c19287189373d04bbc0a2577ed9b9094dd82d8fbacd60782e24ffc398.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/c9378e3c19287189373d04bbc0a2577ed9b9094dd82d8fbacd60782e24ffc398.w960.webp"
+              }
+            }
+          },
           "id": "coffee-workflow",
           "kind": "poster",
           "target_carrier": "hosted-web",
@@ -361,35 +384,35 @@
           "caption": {
             "en": "A fictional coffee roastery’s two steps, ready to move, rename or connect.",
             "zh": "虚构咖啡烘焙工作室的两步流程。每个节点都能移动、改名或重新连线。"
+          }
+        },
+        {
+          "alt": {
+            "en": "Diagram editor with earlier versions available for comparison",
+            "zh": "绘图界面及可对比的历史版本"
           },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88890eab73b6513e73bd34032090bf089c836b031aa7c7f3bc6324c38b0603d4.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a304bbd13f0439d2a80b754972af295994be9111a04cec413f4cca03aa6b445d.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a304bbd13f0439d2a80b754972af295994be9111a04cec413f4cca03aa6b445d.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a304bbd13f0439d2a80b754972af295994be9111a04cec413f4cca03aa6b445d.w960.webp"
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88890eab73b6513e73bd34032090bf089c836b031aa7c7f3bc6324c38b0603d4.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88890eab73b6513e73bd34032090bf089c836b031aa7c7f3bc6324c38b0603d4.w960.webp"
             }
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/beb0994022b53d9006b6f681816152a7b1d09ea71cd2fd1149d8dcb5b71b9056.webp",
               "width": 1440,
               "height": 810,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/c9378e3c19287189373d04bbc0a2577ed9b9094dd82d8fbacd60782e24ffc398.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/c9378e3c19287189373d04bbc0a2577ed9b9094dd82d8fbacd60782e24ffc398.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/c9378e3c19287189373d04bbc0a2577ed9b9094dd82d8fbacd60782e24ffc398.w960.webp"
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/beb0994022b53d9006b6f681816152a7b1d09ea71cd2fd1149d8dcb5b71b9056.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/beb0994022b53d9006b6f681816152a7b1d09ea71cd2fd1149d8dcb5b71b9056.w960.webp"
               }
             }
           },
-          "alt": {
-            "en": "An editable coffee process with an arrow joining the two steps",
-            "zh": "箭头连接两步咖啡工序的可编辑流程图"
-          }
-        },
-        {
           "id": "compare-versions",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -401,35 +424,35 @@
           "caption": {
             "en": "Review what changed on the canvas before restoring an earlier version.",
             "zh": "恢复历史版本前，先在画布上查看改动。"
+          }
+        },
+        {
+          "alt": {
+            "en": "Export options in the drawing editor",
+            "zh": "绘图编辑器中的导出格式选项"
           },
           "default": {
+            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a22b3b9f8fdc3e1e3d620f044634acd5d9b6a1c3181c73b1e9c40b1ca6df0266.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88890eab73b6513e73bd34032090bf089c836b031aa7c7f3bc6324c38b0603d4.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88890eab73b6513e73bd34032090bf089c836b031aa7c7f3bc6324c38b0603d4.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88890eab73b6513e73bd34032090bf089c836b031aa7c7f3bc6324c38b0603d4.w960.webp"
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a22b3b9f8fdc3e1e3d620f044634acd5d9b6a1c3181c73b1e9c40b1ca6df0266.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a22b3b9f8fdc3e1e3d620f044634acd5d9b6a1c3181c73b1e9c40b1ca6df0266.w960.webp"
             }
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88988975ad3e1b6c5328c607c0f66923723796e958ba3de84b1d076c2cc81580.webp",
               "width": 1440,
               "height": 810,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/beb0994022b53d9006b6f681816152a7b1d09ea71cd2fd1149d8dcb5b71b9056.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/beb0994022b53d9006b6f681816152a7b1d09ea71cd2fd1149d8dcb5b71b9056.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/beb0994022b53d9006b6f681816152a7b1d09ea71cd2fd1149d8dcb5b71b9056.w960.webp"
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88988975ad3e1b6c5328c607c0f66923723796e958ba3de84b1d076c2cc81580.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88988975ad3e1b6c5328c607c0f66923723796e958ba3de84b1d076c2cc81580.w960.webp"
               }
             }
           },
-          "alt": {
-            "en": "Diagram editor with earlier versions available for comparison",
-            "zh": "绘图界面及可对比的历史版本"
-          }
-        },
-        {
           "id": "export",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -441,76 +464,20 @@
           "caption": {
             "en": "Save an editable drawing or an image to share.",
             "zh": "保存可继续编辑的图纸，或导出图片用于分享。"
-          },
-          "default": {
-            "width": 1440,
-            "height": 810,
-            "media_type": "image/webp",
-            "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a22b3b9f8fdc3e1e3d620f044634acd5d9b6a1c3181c73b1e9c40b1ca6df0266.webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a22b3b9f8fdc3e1e3d620f044634acd5d9b6a1c3181c73b1e9c40b1ca6df0266.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/a22b3b9f8fdc3e1e3d620f044634acd5d9b6a1c3181c73b1e9c40b1ca6df0266.w960.webp"
-            }
-          },
-          "locales": {
-            "zh": {
-              "width": 1440,
-              "height": 810,
-              "media_type": "image/webp",
-              "url": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88988975ad3e1b6c5328c607c0f66923723796e958ba3de84b1d076c2cc81580.webp",
-              "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88988975ad3e1b6c5328c607c0f66923723796e958ba3de84b1d076c2cc81580.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.next-ai-draw-io/88988975ad3e1b6c5328c607c0f66923723796e958ba3de84b1d076c2cc81580.w960.webp"
-              }
-            }
-          },
-          "alt": {
-            "en": "Export options in the drawing editor",
-            "zh": "绘图编辑器中的导出格式选项"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#19706B",
-    "surface_tone": "light"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "io.github.nimiplatform.next-ai-draw-io",
     "version": "0.4.24",
-    "display_name": "Next AI Draw.io",
-    "summary": "Turn a workflow or document into an editable flowchart. Rework individual shapes, compare versions and export the result.",
     "readme_markdown": "# Next AI Draw.io\n\nDescribe a workflow or attach a document to turn it into a draw.io diagram. Select a shape to change its label, color or position. Ask for another version, compare the changes, and reopen a drawing from Recent drawings.\n\n## Make a first drawing\n\nOpen the App on your PC or open its Web entry and connect to your Nimi Home. Open **Models** in **Nimi Center** and choose a text model that supports tool calls. Then ask for a small flowchart, for example “Show how coffee moves from roasting to brewing.” You can also start with an empty canvas or open a .drawio file.\n\nA PDF or text file supplies its extracted text. Choose a model with image input for screenshots and visual review. Built-in examples play back a saved diagram. New prompts use your selected model.\n\n## Save and export\n\nDrawings, conversations, versions and templates use the connected account’s Nimi storage. If the Web connection drops, you can continue editing the open canvas and drafting a prompt. Reconnect before sending another request or relying on a saved copy. Signing out closes the account’s workspace.\n\nUse Export for a .drawio, SVG or PNG file. Desktop uses the system save dialog. Web uses a browser download. Content submitted to a cloud model follows the cloud connection you select. For help, see [the project issue tracker](https://github.com/nimiplatform/next-ai-draw-io/issues).\n",
     "release_notes_markdown": "# 0.4.24 — Diagram editing and model setup\n\n- Switch models during an editing session and keep working on the same diagram with its previous changes and conversation intact.\n- Choose a drawing model in Nimi Center without leaving the canvas. A connection change no longer starts a second generation automatically.\n- Each desktop diagram window remembers its own export folder.\n- Includes the upstream 0.5.2 editor and bundled draw.io v32.0.2, with version comparisons, selection-based prompts and automatic layouts.\n\n# 0.4.23 — Bundled fonts for Windows builds\n\nBundles the existing Plus Jakarta Sans and JetBrains Mono fonts with their SIL Open Font Licenses. Next.js now loads these local files, avoiding the Google Fonts download URL parsing failure encountered by the Windows 0.4.22 release build. The 0.4.22 tag is retained; that release did not complete. The Windows business acceptance below remains applicable to the unchanged diagram workflow; the new package and font loading are verified separately.\n\n# 0.4.22 — Windows support\n\nUses public SDK 0.21.0, Kit/native 0.19.3 and App Tools 0.12.2. Production builds use Next's supported webpack compiler after reproducing the Windows Turbopack Google-font query failure. The original Next.js renderer, draw.io canvas and diagram tools remain intact.\n\nWindows development and local imported installation both passed real AI creation, label editing and draw.io XML export. The installed App used MiMo v2.6 Flash to create and edit a three-node diagram; the native save dialog exported valid XML, and closing and reopening restored the saved conversation and drawing. Qwen3.8 Flash returned `ai-output-invalid` in two installed-App attempts; that model path remains unresolved. Publication, Registry admission and Catalog installation of this version are separate delivery steps.\n\n# Nimi release 0.4.21 — Source Runtime support for Catalog Apps\n\nUpdates the frozen public npm dependency to Kit/native 0.19.2. The installed App keeps its published native carrier and can connect to a source-development Runtime when launched through Home. Native peer identity checks and Runtime-owned installed-source, session and App Access admission remain mandatory. Production Runtime trust remains unchanged; invalid source Runtime observations fail closed without fallback. SDK 0.21.0, App Tools 0.12.0 and the existing App business workflows are retained.\n\n# Next AI Draw.io 0.4.20 — Published Nimi packages\n\nUses SDK 0.21.0, Kit/native 0.19.0, App Tools 0.12.0, Nimi Coding 0.6.5 and\nVercel adapter 0.5.0 with AI SDK 7, resolved from npm with a frozen pnpm lock.\nPreserves the original diagram, tools, files, templates and export workflows.\nThe Host binds Desktop's technical profile before loading the remaining Kit\nmodules. macOS production build/pack and real model generation and editing have\npassed; release/admission and installed acceptance are separate stages.\n\n# Next AI Draw.io 0.4.19 — Nimi adaptation\n\nAdds the publisher declaration for audience, AI text and diagram exports, and external URL retrieval. Keeps SDK 0.13 / Kit 0.9, the Vercel AI adapter and existing diagram workflows. No launch gate or safety certification is introduced. Publication, Registry admission and installed acceptance remain separate steps.\n\n# Next AI Draw.io 0.4.18 — Nimi adaptation\n\nBased on upstream Next AI Draw.io 0.4.16 at `027cd88c9088ad5b2d6deff4641dc47ded06afd2`.\n\nThe adaptation retains the Next.js renderer, draw.io canvas, conversational tools, document inputs, templates, history and export formats. Nimi provides AI model selection, protected access and managed drawing storage.\n\n0.4.18 fixes native dependency packaging: `.node` addons and their companion `.dylib`/`.dll` libraries are kept as physical files with their relative directories preserved. In 0.4.17, macOS Catalog installation succeeded but startup stopped before creating a window because sharp's libvips library remained inside ASAR. This packaging fix changes no diagram or AI behavior.\n\nThe original LICENSE bytes remain protected across platform checkouts. The packaged App manifest uses SemVer `0.4.18`, with numeric Windows resource version `0.4.18.0`.\n\nThis release uses public Nimi SDK 0.13.0, Kit/native 0.9.0, Vercel AI adapter 0.1.0 and App Tools 0.6.1. The release workflow builds the declared macOS arm64 and Windows x86_64 packages with exact artifact provenance. Native trust observations are recorded with each target; this App's release does not apply Developer ID signing or notarization.\n\nThe macOS supervised development journeys have been verified, including real drawing, image/document input, editing, history, export and cancellation. Version 0.4.17 was admitted to the Registry and passed actual macOS Catalog download, package verification and installation; its production startup failed on the missing library. Check `docs/nimi-adaptation.md` for the exact evidence. Version 0.4.18 release/installation and successful production running still need their own validation. Windows user journeys remain NOT-VERIFIED.\n",
+    "author": "DayuanJiang and Next AI Draw.io contributors; Nimi adaptation contributors",
     "license": {
       "identifier": "Apache-2.0",
       "text": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to the Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   Copyright 2024 Dayuan Jiang\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
     },
-    "author": "DayuanJiang and Next AI Draw.io contributors; Nimi adaptation contributors",
-    "homepage_url": "https://github.com/nimiplatform/next-ai-draw-io",
-    "support_url": "https://github.com/nimiplatform/next-ai-draw-io/issues",
-    "carriers": [
-      "native",
-      "web",
-      "mobile"
-    ],
-    "surface_tone": "auto",
-    "access_mode": "auth-required",
-    "app_access": [
-      "runtime.consume"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "text.generate",
-        "label": "Diagram Model",
-        "required": true,
-        "slot_id": "main"
-      }
-    ],
-    "capability_contract_refs": [
-      "text.generate"
-    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -521,42 +488,48 @@
         }
       ]
     },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate"
+    ],
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
         "outputs": [
           {
-            "export_visible_marking": "absent",
+            "modality": "text",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "text",
             "publication_control": "not-applicable"
           },
           {
-            "export_visible_marking": "absent",
+            "modality": "image",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "image",
             "publication_control": "not-applicable"
           }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -564,31 +537,29 @@
       "locales": {
         "en": {
           "display_name": "Next AI Draw.io",
-          "introduction_markdown": "# Next AI Draw.io\n\nDescribe a workflow or attach a document to turn it into a draw.io diagram. Select a shape to change its label, color or position. Ask for another version, compare the changes, and reopen a drawing from Recent drawings.\n\n## Make a first drawing\n\nOpen the App on your PC or open its Web entry and connect to your Nimi Home. Open **Models** in **Nimi Center** and choose a text model that supports tool calls. Then ask for a small flowchart, for example “Show how coffee moves from roasting to brewing.” You can also start with an empty canvas or open a .drawio file.\n\nA PDF or text file supplies its extracted text. Choose a model with image input for screenshots and visual review. Built-in examples play back a saved diagram. New prompts use your selected model.\n\n## Save and export\n\nDrawings, conversations, versions and templates use the connected account’s Nimi storage. If the Web connection drops, you can continue editing the open canvas and drafting a prompt. Reconnect before sending another request or relying on a saved copy. Signing out closes the account’s workspace.\n\nUse Export for a .drawio, SVG or PNG file. Desktop uses the system save dialog. Web uses a browser download. Content submitted to a cloud model follows the cloud connection you select. For help, see [the project issue tracker](https://github.com/nimiplatform/next-ai-draw-io/issues).\n",
-          "summary": "Turn a workflow or document into an editable flowchart. Rework individual shapes, compare versions and export the result."
+          "summary": "Turn a workflow or document into an editable flowchart. Rework individual shapes, compare versions and export the result.",
+          "introduction_markdown": "# Next AI Draw.io\n\nDescribe a workflow or attach a document to turn it into a draw.io diagram. Select a shape to change its label, color or position. Ask for another version, compare the changes, and reopen a drawing from Recent drawings.\n\n## Make a first drawing\n\nOpen the App on your PC or open its Web entry and connect to your Nimi Home. Open **Models** in **Nimi Center** and choose a text model that supports tool calls. Then ask for a small flowchart, for example “Show how coffee moves from roasting to brewing.” You can also start with an empty canvas or open a .drawio file.\n\nA PDF or text file supplies its extracted text. Choose a model with image input for screenshots and visual review. Built-in examples play back a saved diagram. New prompts use your selected model.\n\n## Save and export\n\nDrawings, conversations, versions and templates use the connected account’s Nimi storage. If the Web connection drops, you can continue editing the open canvas and drafting a prompt. Reconnect before sending another request or relying on a saved copy. Signing out closes the account’s workspace.\n\nUse Export for a .drawio, SVG or PNG file. Desktop uses the system save dialog. Web uses a browser download. Content submitted to a cloud model follows the cloud connection you select. For help, see [the project issue tracker](https://github.com/nimiplatform/next-ai-draw-io/issues).\n"
         },
         "zh": {
           "display_name": "Next AI Draw.io",
-          "introduction_markdown": "# Next AI Draw.io\n\n描述一个流程，或附上文档，生成可以继续编辑的 draw.io 图。点选图形就能改文字、换颜色或调整位置。也可以让 AI 修改图纸，比较两个版本，从「最近的图纸」接着上次的工作。\n\n## 画第一张图\n\n在电脑上打开应用，或打开 Web 入口并连接你的 Nimi Home。在 Nimi 中心的「模型」中选择支持工具调用的文字模型。试试输入「画出咖啡从烘焙到冲煮的两步流程」。你也可以从空白画布开始，或打开已有的 .drawio 文件。\n\n上传 PDF 或文本时，应用会提取文字供绘图使用。从截图复刻图表、检查画面时，请选用支持图片输入的模型。内置示例播放已保存的图；自己输入的提示词使用所选模型生成。\n\n## 保存与导出\n\n图纸、对话、历史版本和模板保存在当前账号的 Nimi 存储中。Web 暂时断连时，可以继续修改当前画布、起草提示词。重新连接后再发送请求或确认图稿已保存。退出账号会关闭当前工作区。\n\n通过「导出」获得 .drawio、SVG 或 PNG 文件。桌面端会打开系统保存窗口，Web 端通过浏览器下载。使用云端模型时，提交的内容将通过你选择的云端连接处理。如需帮助，请访问[项目问题反馈页](https://github.com/nimiplatform/next-ai-draw-io/issues)。\n",
-          "summary": "把流程描述或文档变成可编辑的流程图，调整单个图形、比较版本并导出。"
+          "summary": "把流程描述或文档变成可编辑的流程图，调整单个图形、比较版本并导出。",
+          "introduction_markdown": "# Next AI Draw.io\n\n描述一个流程，或附上文档，生成可以继续编辑的 draw.io 图。点选图形就能改文字、换颜色或调整位置。也可以让 AI 修改图纸，比较两个版本，从「最近的图纸」接着上次的工作。\n\n## 画第一张图\n\n在电脑上打开应用，或打开 Web 入口并连接你的 Nimi Home。在 Nimi 中心的「模型」中选择支持工具调用的文字模型。试试输入「画出咖啡从烘焙到冲煮的两步流程」。你也可以从空白画布开始，或打开已有的 .drawio 文件。\n\n上传 PDF 或文本时，应用会提取文字供绘图使用。从截图复刻图表、检查画面时，请选用支持图片输入的模型。内置示例播放已保存的图；自己输入的提示词使用所选模型生成。\n\n## 保存与导出\n\n图纸、对话、历史版本和模板保存在当前账号的 Nimi 存储中。Web 暂时断连时，可以继续修改当前画布、起草提示词。重新连接后再发送请求或确认图稿已保存。退出账号会关闭当前工作区。\n\n通过「导出」获得 .drawio、SVG 或 PNG 文件。桌面端会打开系统保存窗口，Web 端通过浏览器下载。使用云端模型时，提交的内容将通过你选择的云端连接处理。如需帮助，请访问[项目问题反馈页](https://github.com/nimiplatform/next-ai-draw-io/issues)。\n"
         }
       }
     },
-    "pc_target_releases": {
-      "macos-aarch64": {
-        "version": "0.4.24",
-        "size": 254196336,
-        "os": "macos",
-        "arch": "arm64",
-        "runtime_kind": "native"
-      },
-      "windows-x86_64": {
-        "version": "0.4.24",
-        "size": 291826745,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Diagram Model"
       }
-    }
+    ],
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "access_mode": "auth-required"
   }
 }

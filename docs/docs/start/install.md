@@ -37,11 +37,11 @@ These are published versions. New projects use the ranges and lockfile from thei
 
 | Package | Version |
 | --- | --- |
-| `@nimiplatform/app-tools` | `0.18.1` |
+| `@nimiplatform/app-tools` | `0.18.3` |
 | `@nimiplatform/app-shell` | `0.28.0` |
 | `@nimiplatform/sdk` | `0.27.1` |
 | `@nimiplatform/nimi-coding` | `0.7.1` |
-| `@nimiplatform/kit` | `0.27.0` |
+| `@nimiplatform/kit` | `0.27.1` |
 | `@nimiplatform/sdk-adapter-vercel-ai` | `0.11.0` |
 
 Install Nimi Coding as a project development dependency for initialization and checks. Use Kit for a native Electron host or when you choose its UI components. The Vercel adapter is optional and targets AI SDK 7.

@@ -55,15 +55,25 @@ export default defineConfig({
     config(md) {
       // Only published reading links change. Keep the source Markdown exactly as received.
       md.core.ruler.after('inline', 'local-vision', (state) => {
-        if (!/^(?:zh\/)?(?:philosophy|platform\/index)\.md$/.test(state.env?.relativePath || '')) return;
+        const rel = state.env?.relativePath || '';
+        if (!/^(?:zh\/)?(?:philosophy|platform\/index)\.md$/.test(rel)) return;
         for (const token of state.tokens) {
           for (const link of token.children || []) {
             if (link.type !== 'link_open') continue;
-            const href = link.attrGet('href');
-            if (href === 'https://github.com/nimiplatform/nimi/blob/main/VISION.zh-CN.md')
+            const href = link.attrGet('href') || '';
+            const clean = href.replace(/^\.\//, '');
+            if (clean === 'VISION.zh-CN.md' || href === 'https://github.com/nimiplatform/nimi/blob/main/VISION.zh-CN.md')
               link.attrSet('href', 'https://nimi.ai/zh/vision/');
-            if (href === 'https://github.com/nimiplatform/nimi/blob/main/VISION.md')
+            else if (clean === 'VISION.md' || href === 'https://github.com/nimiplatform/nimi/blob/main/VISION.md')
               link.attrSet('href', 'https://nimi.ai/en/vision/');
+            else if (clean === 'PHILOSOPHY.zh-CN.md')
+              link.attrSet('href', '/zh/philosophy');
+            else if (clean === 'PHILOSOPHY.md')
+              link.attrSet('href', '/philosophy');
+            else if (clean === 'README.zh-CN.md' || clean === 'README.md')
+              link.attrSet('href', 'https://github.com/nimiplatform/nimi/blob/main/' + clean);
+            else if (href.startsWith('https://docs.nimi.ai/'))
+              link.attrSet('href', href.slice('https://docs.nimi.ai'.length));
           }
         }
       });

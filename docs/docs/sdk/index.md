@@ -91,7 +91,7 @@ For the following examples use [compatible packages](/start/install). Kit is opt
 
 - `@nimiplatform/sdk` `0.27.1`
 - `@nimiplatform/app-shell` `0.28.0`
-- `@nimiplatform/kit` `0.27.0`
+- `@nimiplatform/kit` `0.27.1`
 - `@nimiplatform/sdk-adapter-vercel-ai` `0.11.0` (peer dependency `@nimiplatform/sdk@^0.27.0`, `ai@^7.0.0`, `@ai-sdk/provider@^4.0.0`)
 
 ## Client overview

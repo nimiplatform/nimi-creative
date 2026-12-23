@@ -39,7 +39,7 @@ Read the project's `.agents/skills/nimi-app-lifecycle/SKILL.md` first. If `@nimi
 **For authorized creation or adoption** without a local Skill, fetch the pinned package and print its Skill path.
 
 ```bash
-pnpm dlx --package=@nimiplatform/app-tools@0.18.1 nimi-app --help
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help
 ```
 
 If you cannot reach the applicable guide, report the missing file or network access. Avoid guessing manifest fields, carriers, or APIs.
@@ -54,10 +54,10 @@ These are published versions. New projects use the ranges and lockfile from thei
 | --- | --- | --- |
 | **Nimi Home** | Public Beta `0.4.0` (`0.3.0-rc.1+` required) | Local desktop/web live runs & product acceptance (**not** required for read-only audits) |
 | **Node.js / pnpm** | Node `>=24.24.0 <25.0.0`, pnpm `10.34.9` | Before scaffolding, installing packages, or running CLI checks (**not** required for read-only audits) |
-| **`@nimiplatform/app-tools`** | `0.18.1` | CLI (`nimi-app`), Vite plugin, packaged `nimi-app-lifecycle` Skill |
+| **`@nimiplatform/app-tools`** | `0.18.3` | CLI (`nimi-app`), Vite plugin, packaged `nimi-app-lifecycle` Skill |
 | **`@nimiplatform/sdk`** | `0.27.1` | Typed Runtime client (`shell.scope.client`) |
 | **`@nimiplatform/app-shell`** | `0.28.0` | `<nimi-shell>` / Nimi Center UI shell |
-| **`@nimiplatform/kit`** | `0.27.0` | Optional React 19 UI primitives, `native` Electron host helpers, local OpenAI loopback bridge |
+| **`@nimiplatform/kit`** | `0.27.1` | Optional React 19 UI primitives, `native` Electron host helpers, local OpenAI loopback bridge |
 | **`@nimiplatform/nimi-coding`** | `0.7.1` | Dev dependency invoked by App Tools during `init` / `sync` / `check` |
 | **`@nimiplatform/sdk-adapter-vercel-ai`** | `0.11.0` | Optional Vercel AI SDK 7 adapter |
 

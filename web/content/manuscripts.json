@@ -1,9 +1,19 @@
 {
   "revision": 1,
+  "sourceSnapshot": "0.4.0-2026-12-23T14-01-54-126Z-c2ed680d3",
+  "sourceRevision": "c2ed680d38b908daea1e88b45defd2021fdd33e1",
+  "domainDigest": "596dc4b5f3443490946bd5a7784f7c5d0f82d59231774c008a2f28e9e60990d1",
+  "asOf": "2026-12-23T14:01:54.126Z",
+  "motherPaths": {
+    "en/philosophy": "PHILOSOPHY.md",
+    "zh/philosophy": "PHILOSOPHY.zh-CN.md",
+    "en/vision": "VISION.md",
+    "zh/vision": "VISION.zh-CN.md"
+  },
   "sha256": {
-    "zh/philosophy": "2e226f80ea69fd4bb7bdc2b5f50e66d559550b1cd68a02fb7119fff53b588b11",
-    "en/philosophy": "2c40ee13f280c8b58564130de2b84a2a59684953238243fa248160841ac6000c",
-    "zh/vision": "f6726f84701aff5aa63a7a28ac0a38558bf4d0bba2a96494e3bdd0afb41aeff3",
-    "en/vision": "998fc05ba5a743b505580fe4a6d9dbe31732202777004cf14873f4356337a810"
+    "en/philosophy": "1cc84c4770a2923684bef9e3ff7c9358046a43bc0abf1107bd9b802ad84c8675",
+    "zh/philosophy": "5773793cea215be34ffc4e073eb7bff2e26cc4ed6d4ebfc13f045686d04c1734",
+    "en/vision": "89c4983ea9ac381fddeb21d7dd46a75643bbdd6c608e1ee92e500c3dfa1f55a8",
+    "zh/vision": "0c36fbb395c59db646497f671c3652386d428baa5c4487cc8ab9efb52cf7a8ae"
   }
 }

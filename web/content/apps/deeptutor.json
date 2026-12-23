@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "org.nimiplatform.deeptutor",
   "slug": "deeptutor",
   "publisher_id": "nimi-official",
@@ -28,6 +27,67 @@
   "bundled_target": null,
   "pc_targets": [],
   "pc_target_releases": {},
+  "displayed_version": null,
+  "web": {
+    "url": "https://deeptutor.nimi.xyz/",
+    "version": "1.6.24",
+    "client_id": "org.nimiplatform.deeptutor.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "automatic"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "video",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      }
+    }
+  },
   "capabilities": [
     "audio.synthesize",
     "audio.transcribe",
@@ -36,7 +96,6 @@
     "text.generate",
     "video.generate"
   ],
-  "primary_genre": "research-learning",
   "secondary_genres": [],
   "tag_ids": [
     "learning",
@@ -44,48 +103,58 @@
     "notes",
     "text"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T19:58:34.592Z",
+  "updated_at": "2026-12-14T19:58:34.592Z",
+  "blocked": false,
+  "license": "Apache-2.0",
+  "repository": "https://github.com/nimiplatform/DeepTutor",
+  "safety_summary": {
+    "version": "1.6.24",
+    "declared": true
+  },
+  "primary_genre": "research-learning",
   "accent_color": "#367CA2",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T19:58:34.592Z",
-  "published_at": "2026-12-14T19:58:34.592Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/0ab64a2d725c9abe0657d5a7f05cf6b3cbf65bb1954ef937d44fa77c6deb214d.png"
-      },
       "alt": {
         "en": "DeepTutor",
         "zh": "DeepTutor"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/0ab64a2d725c9abe0657d5a7f05cf6b3cbf65bb1954ef937d44fa77c6deb214d.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "DeepTutor wordmark beside a worksheet with six sample trays.",
+        "zh": "DeepTutor 标志旁展示一张含六个样本托盘的学习单。"
+      },
       "default": {
+        "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/36102a989bab8dafea3aa14b8d066a2e6757ff27e98cc397c490a5c1666ae8e1.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/36102a989bab8dafea3aa14b8d066a2e6757ff27e98cc397c490a5c1666ae8e1.webp",
         "variants": {
           "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/36102a989bab8dafea3aa14b8d066a2e6757ff27e98cc397c490a5c1666ae8e1.w480.webp",
           "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/36102a989bab8dafea3aa14b8d066a2e6757ff27e98cc397c490a5c1666ae8e1.w960.webp"
         }
-      },
-      "alt": {
-        "en": "DeepTutor wordmark beside a worksheet with six sample trays.",
-        "zh": "DeepTutor 标志旁展示一张含六个样本托盘的学习单。"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "A blue study sheet illustrates the grouping of eighteen samples into six trays.",
+        "zh": "深蓝色学习单展示十八个样本分入六个托盘的过程。"
+      },
       "default": {
+        "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/f780c56f930916fcfd83597d091228d0cc34bc329dad64bf682f6632a377555a.webp",
         "width": 2240,
         "height": 960,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/f780c56f930916fcfd83597d091228d0cc34bc329dad64bf682f6632a377555a.webp",
         "variants": {
           "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/f780c56f930916fcfd83597d091228d0cc34bc329dad64bf682f6632a377555a.w480.webp",
           "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/f780c56f930916fcfd83597d091228d0cc34bc329dad64bf682f6632a377555a.w960.webp"
@@ -94,87 +163,13 @@
       "focal_point": {
         "x": 0.5,
         "y": 0.5
-      },
-      "alt": {
-        "en": "A blue study sheet illustrates the grouping of eighteen samples into six trays.",
-        "zh": "深蓝色学习单展示十八个样本分入六个托盘的过程。"
       }
     }
   },
-  "license": "Apache-2.0",
-  "repository": "https://github.com/nimiplatform/DeepTutor",
-  "safety_summary": {
-    "version": "1.6.24",
-    "declared": true
-  },
-  "displayed_version": null,
-  "web": {
-    "url": "https://deeptutor.nimi.xyz/",
-    "version": "1.6.24",
-    "client_id": "org.nimiplatform.deeptutor.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "automatic"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "image",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "video",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [
-        "unmoderated-shared-content"
-      ],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "storefront_only",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -185,11 +180,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "org.nimiplatform.deeptutor",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "research-learning",
     "secondary_genres": [],
@@ -199,12 +194,14 @@
       "notes",
       "text"
     ],
+    "accent_color": "#367CA2",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "DeepTutor",
+        "tagline": "Study a problem from question to explanation",
         "summary": "Ask questions, study readings with citations and keep the explanations worth revisiting in your PC learning workspace.",
         "introduction_markdown": "# DeepTutor\n\nWork through a problem, ask a question about a reading, or turn a useful answer into a study note. DeepTutor keeps your conversations, notebooks, source documents and learning tasks in its workspace on your PC.\n\n## Start a study session\n\nChoose a text model in **Nimi Center**. Ask a question in **Chat**. Open the conversation later from the sidebar, or save the explanation in a notebook.\n\nTo ask questions about a document, choose an embedding model, add the document to a knowledge base and finish indexing it. Re-index your materials if you change the embedding model. Speech, image and video tasks each need a model for that feature. Choose a voice in **Nimi Center** for read-aloud and lesson narration. You can also choose separate speakers for an audio overview.\n\n## Continue in a browser\n\nKeep DeepTutor and Nimi Home running on the PC that holds your materials. Sign in to the Web app with the same Nimi account, then approve the DeepTutor remote tunnel source in Nimi Home (**Remote Access**) bound to your PC DeepTutor installation. Remote access operates on your personal single-owner PC workspace.\n\nThe browser uses the PC workspace for learning tasks. You can edit an unsent question during a brief disconnection and send it after reconnecting. Signing out closes that Web workspace. Your saved conversations and materials stay on the PC. Removing the program leaves its learning data in place.\n\n## Models and privacy\n\nLocal model routes process prompts on your device. With a cloud route, the configured provider receives the question and any excerpts or files needed for that task. Search services and tools such as video rendering may require additional setup on the PC.\n\nCheck the connection and the selected models in **Nimi Center**. For questions about a document, check its indexing status in **Knowledge Center**. Product issues can be reported in the [DeepTutor support repository](https://github.com/nimiplatform/DeepTutor/issues).\n",
-        "tagline": "Study a problem from question to explanation",
         "highlights": [
           {
             "id": "steps",
@@ -228,9 +225,9 @@
       },
       "zh": {
         "display_name": "DeepTutor",
+        "tagline": "从一道题开始，读懂每一步",
         "summary": "围绕问题和材料提问，查看带出处的解释，再把值得复习的答案整理到电脑上的学习笔记中。",
         "introduction_markdown": "# DeepTutor\n\n用 DeepTutor 分步解题、围绕阅读材料提问，或把有用的解释整理成学习笔记。对话、笔记本、原始文档和学习任务都保存在你电脑上的学习工作区。\n\n## 开始学习\n\n打开 DeepTutor，在 **Nimi 中心**选择文字模型。打开「对话」输入问题。之后可以从侧栏重开对话，或把解释收藏到笔记本。\n\n要结合文档提问，先选择嵌入模型，再把材料添加到知识库并完成索引。更换嵌入模型后，已有材料需要重新索引。朗读、转写、图像和视频任务分别需要相应的模型。朗读和课程旁白使用在 Nimi 中心选择的音色。双人音频可为每个角色单独选择音色。\n\n## 在浏览器里继续\n\n让保存学习资料的电脑保持在线，并运行 DeepTutor 和 Nimi Home。在浏览器中使用同一 Nimi 账号登录，在主电脑的 Nimi Home 中确认远程访问。网页打开的是这台电脑上的个人学习工作区。\n\n网页会调用电脑上的工作区完成学习任务。连接短暂中断时，可以继续编辑未发出的问题，恢复连接后再发送。退出会关闭当前网页工作区；已保存的对话和资料仍保留在电脑上。卸载程序也会保留学习数据。\n\n## 模型与隐私\n\n使用本地模型时，问题在设备上处理。选择云端模型时，配置的服务商会收到当前任务所需的问题、文档片段或附件。搜索服务、视频渲染等可选工具可能需要在电脑上另行配置。\n\n模型不可用时，在 Nimi 中心检查连接和所选模型。如果检索不到文档，请在「知识中心」查看索引状态。遇到产品问题可前往 [DeepTutor 帮助与反馈](https://github.com/nimiplatform/DeepTutor/issues)。\n",
-        "tagline": "从一道题开始，读懂每一步",
         "highlights": [
           {
             "id": "steps",
@@ -255,39 +252,43 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/0ab64a2d725c9abe0657d5a7f05cf6b3cbf65bb1954ef937d44fa77c6deb214d.png"
-        },
         "alt": {
           "en": "DeepTutor",
           "zh": "DeepTutor"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/0ab64a2d725c9abe0657d5a7f05cf6b3cbf65bb1954ef937d44fa77c6deb214d.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "DeepTutor wordmark beside a worksheet with six sample trays.",
+          "zh": "DeepTutor 标志旁展示一张含六个样本托盘的学习单。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/36102a989bab8dafea3aa14b8d066a2e6757ff27e98cc397c490a5c1666ae8e1.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/36102a989bab8dafea3aa14b8d066a2e6757ff27e98cc397c490a5c1666ae8e1.webp",
           "variants": {
             "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/36102a989bab8dafea3aa14b8d066a2e6757ff27e98cc397c490a5c1666ae8e1.w480.webp",
             "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/36102a989bab8dafea3aa14b8d066a2e6757ff27e98cc397c490a5c1666ae8e1.w960.webp"
           }
-        },
-        "alt": {
-          "en": "DeepTutor wordmark beside a worksheet with six sample trays.",
-          "zh": "DeepTutor 标志旁展示一张含六个样本托盘的学习单。"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "A blue study sheet illustrates the grouping of eighteen samples into six trays.",
+          "zh": "深蓝色学习单展示十八个样本分入六个托盘的过程。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/f780c56f930916fcfd83597d091228d0cc34bc329dad64bf682f6632a377555a.webp",
           "width": 2240,
           "height": 960,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/f780c56f930916fcfd83597d091228d0cc34bc329dad64bf682f6632a377555a.webp",
           "variants": {
             "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/f780c56f930916fcfd83597d091228d0cc34bc329dad64bf682f6632a377555a.w480.webp",
             "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/f780c56f930916fcfd83597d091228d0cc34bc329dad64bf682f6632a377555a.w960.webp"
@@ -296,26 +297,26 @@
         "focal_point": {
           "x": 0.5,
           "y": 0.5
-        },
-        "alt": {
-          "en": "A blue study sheet illustrates the grouping of eighteen samples into six trays.",
-          "zh": "深蓝色学习单展示十八个样本分入六个托盘的过程。"
         }
       },
       "showcase": [
         {
-          "id": "rock-trays",
-          "kind": "poster",
+          "alt": {
+            "en": "DeepTutor conversation showing 18 samples divided into groups of three.",
+            "zh": "DeepTutor 对话展示将 18 个样本每三个分为一组的计算过程。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/a7a8b56f27388b8e9e2022f68e6d62ca896d8ab6eeb3098103a8edbc080aaa2b.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/a7a8b56f27388b8e9e2022f68e6d62ca896d8ab6eeb3098103a8edbc080aaa2b.webp",
             "variants": {
               "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/a7a8b56f27388b8e9e2022f68e6d62ca896d8ab6eeb3098103a8edbc080aaa2b.w480.webp",
               "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/a7a8b56f27388b8e9e2022f68e6d62ca896d8ab6eeb3098103a8edbc080aaa2b.w960.webp"
             }
           },
+          "id": "rock-trays",
+          "kind": "poster",
           "target_carrier": "hosted-web",
           "is_fictional_sample": true,
           "title": {
@@ -325,20 +326,18 @@
           "caption": {
             "en": "A browser question reaches the PC learning workspace. The answer adds 12 and 6, then divides the samples among six trays.",
             "zh": "网页上的问题由电脑学习工作区完成。答案先把 12 和 6 相加，再算出需要六个托盘。"
-          },
-          "alt": {
-            "en": "DeepTutor conversation showing 18 samples divided into groups of three.",
-            "zh": "DeepTutor 对话展示将 18 个样本每三个分为一组的计算过程。"
           }
         },
         {
-          "id": "grounded-qa",
-          "kind": "poster",
+          "alt": {
+            "en": "The study assistant uses notes about signal processing to explain time and frequency resolution.",
+            "zh": "学习助手围绕信号处理笔记解释时间与频率分辨率。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/7068346cb5811bc55ca94be382d0b5abfbef410905c46ab3898ea503e496a92e.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/7068346cb5811bc55ca94be382d0b5abfbef410905c46ab3898ea503e496a92e.webp",
             "variants": {
               "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/7068346cb5811bc55ca94be382d0b5abfbef410905c46ab3898ea503e496a92e.w480.webp",
               "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/7068346cb5811bc55ca94be382d0b5abfbef410905c46ab3898ea503e496a92e.w960.webp"
@@ -346,16 +345,18 @@
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/63230480c71a02adb809807d105ea63b0da665061939a8b72c0ee2a919689b9b.webp",
               "width": 1280,
               "height": 720,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/63230480c71a02adb809807d105ea63b0da665061939a8b72c0ee2a919689b9b.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/63230480c71a02adb809807d105ea63b0da665061939a8b72c0ee2a919689b9b.w480.webp",
                 "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/63230480c71a02adb809807d105ea63b0da665061939a8b72c0ee2a919689b9b.w960.webp"
               }
             }
           },
+          "id": "grounded-qa",
+          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": true,
           "title": {
@@ -365,20 +366,18 @@
           "caption": {
             "en": "The study assistant uses notes about signal processing to explain time and frequency resolution.",
             "zh": "学习助手围绕信号处理笔记解释时间与频率分辨率。"
-          },
-          "alt": {
-            "en": "The study assistant uses notes about signal processing to explain time and frequency resolution.",
-            "zh": "学习助手围绕信号处理笔记解释时间与频率分辨率。"
           }
         },
         {
-          "id": "co-writer",
-          "kind": "poster",
+          "alt": {
+            "en": "A lab report in Co-Writer combines prose, a display equation and a comparison table.",
+            "zh": "协同写作中的实验报告同时包含文字、公式和对照表。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/ed68fc0fd0beefd53a628ef4df7635891a022bb1eb1d79cb615e69f6a4e5fd09.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/ed68fc0fd0beefd53a628ef4df7635891a022bb1eb1d79cb615e69f6a4e5fd09.webp",
             "variants": {
               "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/ed68fc0fd0beefd53a628ef4df7635891a022bb1eb1d79cb615e69f6a4e5fd09.w480.webp",
               "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/ed68fc0fd0beefd53a628ef4df7635891a022bb1eb1d79cb615e69f6a4e5fd09.w960.webp"
@@ -386,16 +385,18 @@
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/a9a5d32fc3654823fb0f13e2c12dd76bace4917410468b37a7fad3c7a4a9b022.webp",
               "width": 1280,
               "height": 720,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/a9a5d32fc3654823fb0f13e2c12dd76bace4917410468b37a7fad3c7a4a9b022.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/a9a5d32fc3654823fb0f13e2c12dd76bace4917410468b37a7fad3c7a4a9b022.w480.webp",
                 "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/a9a5d32fc3654823fb0f13e2c12dd76bace4917410468b37a7fad3c7a4a9b022.w960.webp"
               }
             }
           },
+          "id": "co-writer",
+          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": true,
           "title": {
@@ -405,20 +406,18 @@
           "caption": {
             "en": "A lab report in Co-Writer combines prose, a display equation and a comparison table.",
             "zh": "协同写作中的实验报告同时包含文字、公式和对照表。"
-          },
-          "alt": {
-            "en": "A lab report in Co-Writer combines prose, a display equation and a comparison table.",
-            "zh": "协同写作中的实验报告同时包含文字、公式和对照表。"
           }
         },
         {
-          "id": "notebooks",
-          "kind": "poster",
+          "alt": {
+            "en": "A notebook groups saved work by subject for later review.",
+            "zh": "笔记本按主题整理已保存的学习内容，方便日后复习。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/806cd4c76dcd459b55db05aa17b8d901558125786147a157754b99f74aeee22c.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/806cd4c76dcd459b55db05aa17b8d901558125786147a157754b99f74aeee22c.webp",
             "variants": {
               "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/806cd4c76dcd459b55db05aa17b8d901558125786147a157754b99f74aeee22c.w480.webp",
               "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/806cd4c76dcd459b55db05aa17b8d901558125786147a157754b99f74aeee22c.w960.webp"
@@ -426,16 +425,18 @@
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/e6c23bbd9ec7220a90ef772e35ab777247ba68fc7d2d64a2dbbd2c6243ff13ad.webp",
               "width": 1280,
               "height": 720,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/org.nimiplatform.deeptutor/e6c23bbd9ec7220a90ef772e35ab777247ba68fc7d2d64a2dbbd2c6243ff13ad.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/org.nimiplatform.deeptutor/e6c23bbd9ec7220a90ef772e35ab777247ba68fc7d2d64a2dbbd2c6243ff13ad.w480.webp",
                 "w960": "https://media.nimi.ai/org.nimiplatform.deeptutor/e6c23bbd9ec7220a90ef772e35ab777247ba68fc7d2d64a2dbbd2c6243ff13ad.w960.webp"
               }
             }
           },
+          "id": "notebooks",
+          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": true,
           "title": {
@@ -445,17 +446,10 @@
           "caption": {
             "en": "A notebook groups saved work by subject for later review.",
             "zh": "笔记本按主题整理已保存的学习内容，方便日后复习。"
-          },
-          "alt": {
-            "en": "A notebook groups saved work by subject for later review.",
-            "zh": "笔记本按主题整理已保存的学习内容，方便日后复习。"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#367CA2",
-    "surface_tone": "dark"
+    }
   },
   "technical": null
 }

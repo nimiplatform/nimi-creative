@@ -1,32 +1,41 @@
 {
+  "schema": 2,
+  "snapshotId": "0.4.0-2026-12-23T14-01-54-126Z-c2ed680d3",
   "home": "0.4.0",
   "channel": "beta",
   "sourceRevision": "f13a550cffad21ba5a9407235f474bec1ebc8229",
-  "engineering": "2242da90f42b43292dbc4f820b346c86105bcc00",
-  "asOf": "2026-12-23T04:38:42.437Z",
-  "catalog": "aa708c9d143312c15deb703e2465601d4efbb771e980af733818978f1d54d899",
+  "engineering": "c2ed680d38b908daea1e88b45defd2021fdd33e1",
+  "asOf": "2026-12-23T14:01:54.126Z",
+  "catalog": "a5e087f6487b3fceb46aa4d54aa5c2a055c397b11c92b8d9ebb03e9aa024a0d0",
   "tools": {
-    "app-tools": "0.18.1",
+    "app-tools": "0.18.3",
     "sdk": "0.27.1",
     "app-shell": "0.28.0",
-    "kit": "0.27.0",
+    "kit": "0.27.1",
     "sdk-adapter-vercel-ai": "0.11.0",
     "nimi-coding": "0.7.1",
     "peer": "^0.27.0",
     "home": "0.4.0"
   },
+  "domains": {
+    "manuscripts": "596dc4b5f3443490946bd5a7784f7c5d0f82d59231774c008a2f28e9e60990d1",
+    "product": "e9a64da3b80eac49f3e0a3c3cc627f7f47bb64619b3e8f0c531d71d10d17cf8c",
+    "developer": "8485c29bcdcc38945576fb4b6db96bd02b958e78d6460dd1664c11de3f0a84df",
+    "ecosystem": "63d77f443c2b96356416dfb37897cde5be951a7eca43c73e6a969bf02582d865"
+  },
   "inputs": {
-    "app-index.json": "d04ff2028a13c537a31068735fd21abac6a969b2130b0d968210d5a0961bf5db",
-    "apps.json": "d1e024d519080a5568a1b901e1c1e5dc5f51fd0a9275da895375f77f61e1b676",
+    "app-index.json": "073013a208e066a6ec232eee0a70b55a6d82820711be45e9ee2eabfc1816bb87",
+    "apps.json": "7b8b4ee2d3986bff3f554050e5a145717a59a49bab1838ed7e7752d918fbb414",
     "docs.json": "6aa3ea8d39d3640dfe412070a02710919896bf767c94e4d49b0aba5baf3e000f",
-    "home.json": "9aaf0609d7970281997c70b7a778cc367f50c224057fc29827e271ef7c5b2e5e",
+    "home.json": "010dcb072c95f1effccd38d49083049f7f8864801dda9a0287e5d500b14b4d9b",
     "media.json": "5adb75ebd458fb68c4bb2fb82f42d32917d521507b4b57d0385d9fea57de7682",
     "models.json": "cb5e4f2300f39e088f4ae399efb04bab392cf2b36e6384666550d13c8e934182",
     "navigation.json": "801031d3f41751313e52dba70bb514c42c9898c78bf6a4d3ebc327aff2a595e2",
-    "other-projects.json": "e727b96b0a9601e4d76ce888da5f89f10ab6aa58ef6b3540202abbef838f5db6",
+    "other-projects.json": "729a9307e63703f689fa994982a4e4a465bd0758a39c024d4ad60b4696a32b24",
     "router.json": "43277e537fa7b4e00651db299544f1cc1333381318b209f6ef77a8c226c50e75",
-    "toolchain.json": "2cf747f158d0d9c4d4796e78e359ee28133300e3d5b6ffbc536fe1b674ac8e3c",
-    "website.json": "a72ee85a5e64c9720e513f5cbdb1a3d82caea980fef09e632510bdc5337f6204"
+    "toolchain.json": "320441d7872324cb03c0df16ed9a50526a6785bee5c0c919ac4a279a9086b9b4",
+    "website.json": "5bb8f991287cd6f6fb6bd00c2d9330bcecb9e6f4086286c62173837c412e31eb",
+    "docs-basis.json": "b8f73b8fae07d5a34248275aee7f862eadba5360ab67141034bd4c70247e377d"
   },
   "engineeringCatalog": "8dbb8e0ccddbb9d9f13995cfb83ea15ae6ce0afe16955fefbef9016c078ee662",
   "webChecked": "2026-12-23T10:04:22.162Z"

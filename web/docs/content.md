@@ -6,7 +6,7 @@
 
 | 范围 | 来源 | 保存位置与处理 |
 | --- | --- | --- |
-| 思想资料 | 指定只读的 `docs/zh/philosophy.md`、`docs/philosophy.md`、`VISION.zh-CN.md`、`VISION.md` | [中文](../content/zh/)与[英文](../content/en/)各保存两个字节一致的原稿。发布到 `/texts/{lang}/`。渲染时加入导读和按节引用，将跨文稿及相对链接指向站内对应页或公开项目 |
+| 思想资料 | 主仓根目录只读权威母本 `PHILOSOPHY.zh-CN.md`、`PHILOSOPHY.md`、`VISION.zh-CN.md`、`VISION.md`（经 Schema v2 `manuscripts/` 域交接） | [中文](../content/zh/)与[英文](../content/en/)各保存两个字节一致的原稿。发布到 `/texts/{lang}/`。渲染时加入导读和按节引用，将跨文稿及相对链接指向站内对应页或公开项目 |
 | 发行目录 | [公开清单](https://nimi.ai/.well-known/nimi-apps) 及其按 slug 返回的完整条目 | [版本记录](../content/revision.json) 和 [当批发行资料](../content/apps/)。逐一访问两种语言的详情和规格面板。保留原有产品名、用途、亮点、许可、来源、目标、版本、应用指南、访问与安全声明 |
 | 本地化图像 | 发行条目给出的 media.nimi.ai 公开文件 | [资源映射](../content/media.json)。在相应语言有原图时优先使用。默认图和上游素材不改写为自家品牌 |
 | 世界与角色 | 现站 `/home?lang=zh` 和 `/home?lang=en` 的世界展卷、详情与试听，以及首页织羽发现人物演示 | 两种语言的 `worlds.json`、`portraits.json`。原站展卷给出 36 个世界与 72 位人物。以参考源码的 `connections.json` 生成结果补全 8 个世界和其余 16 位角色，共 44 份设定、88 位人物、77 份可听样音。两种语言指向同一份已公开原声。只有公开内容，没有模拟账号的关系和私人记忆 |
@@ -64,9 +64,9 @@
 
 本次只接收指定工作区的四份原稿。文件名和语言见上表。Web 原稿与 Docs 中的 Philosophy 直接保留源字节，不加前言或本地地址。`content/manuscripts.json` 和 Docs 的 `tools/manuscripts.json` 分别固定各工程实际使用的 SHA-256。它们独立于 Home、SDK、应用目录和历史来源快照。既有 `tools/receive.mjs` 不导入思想文稿，`facts --pair` 只核对两站修订及 Philosophy 副本。不要在接收旧工程快照时覆盖当前稿或用构建自动更新摘要。
 
-下一次获准修订时，按语言将指定文件复制到 `content/{zh,en}/{philosophy,vision}.md`，同时更新 Docs 中的 `docs/zh/philosophy.md` 与 `docs/philosophy.md`。从审核通过的原件计算摘要，明确更新两份版本记录。常规构建不访问其他仓库。若网页副本、原稿下载、手册副本或摘要不一致，先核对授权来源。
+下一次获准修订时，可执行 `npm run sync:manuscripts -- <Schema v2 交接目录>` 先校验四份根目录母本的字节摘要与双语显式锚点对称性，审阅无误后追加 `--apply` 将原件逐字节同步至 `content/{zh,en}/{philosophy,vision}.md` 及 Docs 中的 `docs/zh/philosophy.md`、`docs/philosophy.md`，并更新两份版本记录。常规构建不访问其他仓库。若网页副本、原稿下载、手册副本或摘要不一致，先核对授权来源。
 
-- Philosophy 保留原稿中的显式锚点，Web 的 Source Basis 沿用 `#chapter-1`，手册沿用 `#source-basis`。原 P7 仍是独立条款。
+- Philosophy 迁入主仓根目录后保留原稿全部 26 个显式章节锚点（已移除旧 Docs 专属的 `Source Basis` 尾注）。原 P7 仍是独立条款，新增 `#p8` 保持不变。
 - Vision 的 `#chapter-1` 到 `#chapter-6` 来自正文印出的六个章号，三级标题不参与计数。历史 `#chapter-7`、`#chapter-8`、`#chapter-9` 分别对应已经发布的起点、接下来要做的事、如何判断自己走在正轨上。其余小节按双语标题绑定共同标识。标题变动时，在 `src/reader.mjs` 的对应条目保留原标识。遇到未知标题、重复标识和无法识别的相对地址需先复核。目录、正文、引用与搜索使用同一份解析结果。
 - 仅在页面渲染时转换链接。跨语言和跨文稿指向相应阅读页。平台、协作与接入指南转到同语言手册。README、规范目录、Harness 和项目示例按原始仓库语义指向公开项目。下载版中的仓库相对路径仍按母本上下文解释。
 - 更新后重建两站。Web 有中文字形变化时按 `npm run build`、`npm run fonts`、`npm run build` 的顺序更新现有字体子集。运行 `node tools/facts.mjs --pair --check`。两个联动预览均在运行时执行 `npm run test:manuscripts` 和 `npm run test:docs`，检查正文、实际标题、下载、语言和索引。使用现有归档命令保存两套可恢复版本。

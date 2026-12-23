@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "nimi.overtone",
   "slug": "overtone",
   "publisher_id": "nimi-official",
@@ -32,11 +31,56 @@
   ],
   "pc_target_releases": {
     "desktop-universal": {
-      "version": "0.1.11",
-      "size": 907198,
+      "version": "0.1.13",
+      "size": 907643,
       "os": "any",
       "arch": "any",
       "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "0.1.13",
+  "web": {
+    "url": "https://overtone.nimi.xyz/",
+    "version": "0.1.13",
+    "client_id": "nimi.overtone.web",
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [
+          "realistic-voice-replication"
+        ],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "private"
+      }
     }
   },
   "capabilities": [
@@ -46,62 +90,67 @@
     "music.transcribe",
     "text.generate"
   ],
-  "primary_genre": "audio-music",
   "secondary_genres": [],
   "tag_ids": [
     "audio"
   ],
+  "active_revision": 2,
+  "published_at": "2026-12-14T18:28:25.250Z",
+  "updated_at": "2026-12-14T18:28:25.250Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/nimiapp-overtone",
+  "safety_summary": {
+    "version": "0.1.13",
+    "declared": true
+  },
+  "primary_genre": "audio-music",
   "accent_color": "#3346D3",
   "surface_tone": "vivid",
-  "has_storefront": true,
-  "active_revision": 2,
-  "updated_at": "2026-12-14T18:28:25.250Z",
-  "published_at": "2026-12-14T18:28:25.250Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/nimi.overtone/7542bc699f1a9683089e2b4138423d6aa3f70d6e1650cdb2e11e3da2c5b55078.png"
-      },
       "alt": {
         "en": "Nimi Overtone",
         "zh": "Nimi Overtone",
         "zh-CN": "Nimi Overtone"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/nimi.overtone/7542bc699f1a9683089e2b4138423d6aa3f70d6e1650cdb2e11e3da2c5b55078.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "A glass sphere rests on the crest of a wave of blue, violet and orange light.",
+        "zh": "一颗玻璃球停在波峰上，透明波纹从蓝紫色渐变为橙红色。"
+      },
       "default": {
+        "url": "https://media.nimi.ai/nimi.overtone/5d6c83cc4895d2ae028fedcda5a6fe17f27533170e03c6e45033cfff86660cae.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/nimi.overtone/5d6c83cc4895d2ae028fedcda5a6fe17f27533170e03c6e45033cfff86660cae.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimi.overtone/5d6c83cc4895d2ae028fedcda5a6fe17f27533170e03c6e45033cfff86660cae.w480.webp",
           "w960": "https://media.nimi.ai/nimi.overtone/5d6c83cc4895d2ae028fedcda5a6fe17f27533170e03c6e45033cfff86660cae.w960.webp"
         }
-      },
-      "alt": {
-        "en": "A glass sphere rests on the crest of a wave of blue, violet and orange light.",
-        "zh": "一颗玻璃球停在波峰上，透明波纹从蓝紫色渐变为橙红色。"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "Ribbons of orange and blue light flow into a large metal audio dial.",
+        "zh": "蓝色与橙色光带汇聚成一枚金属音量旋钮。"
+      },
       "default": {
+        "url": "https://media.nimi.ai/nimi.overtone/c241333dbb15c3218cfac27342221d3e3ca92b0d3d376f65b4dabd9c2f41b0d9.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/nimi.overtone/c241333dbb15c3218cfac27342221d3e3ca92b0d3d376f65b4dabd9c2f41b0d9.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimi.overtone/c241333dbb15c3218cfac27342221d3e3ca92b0d3d376f65b4dabd9c2f41b0d9.w480.webp",
           "w960": "https://media.nimi.ai/nimi.overtone/c241333dbb15c3218cfac27342221d3e3ca92b0d3d376f65b4dabd9c2f41b0d9.w960.webp"
         }
-      },
-      "alt": {
-        "en": "Ribbons of orange and blue light flow into a large metal audio dial.",
-        "zh": "蓝色与橙色光带汇聚成一枚金属音量旋钮。"
       },
       "focal_point": {
         "x": 0.81,
@@ -109,64 +158,10 @@
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/nimiapp-overtone",
-  "safety_summary": {
-    "version": "0.1.11",
-    "declared": true
-  },
-  "displayed_version": "0.1.11",
-  "web": {
-    "url": "https://overtone.nimi.xyz/",
-    "version": "0.1.13",
-    "client_id": "nimi.overtone.web",
-    "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "not-applicable"
-          },
-          {
-            "export_visible_marking": "absent",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "audio",
-            "publication_control": "not-applicable"
-          }
-        ],
-        "risk_features": [
-          "realistic-voice-replication"
-        ],
-        "subject_notice": "not-applicable"
-      },
-      "content_descriptors": [],
-      "data_practices": {
-        "commercial_features": [],
-        "publisher_direct_external_network": false,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "third_party_account": "none",
-        "user_content_sharing": "private"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
-    }
-  },
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -177,23 +172,25 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "nimi.overtone",
+    "rev": 2,
     "default_locale": "en",
     "primary_genre": "audio-music",
     "secondary_genres": [],
     "tag_ids": [
       "audio"
     ],
+    "accent_color": "#3346D3",
+    "surface_tone": "vivid",
     "locales": {
       "en": {
         "display_name": "Nimi Overtone",
+        "tagline": "Explore a sound, shape a chorus and compare two takes at the same beat.",
         "summary": "AI music studio powered by your personal Runtime—explore musical directions on a 2D sound coordinate pad, arrange full songs and lyrics, A/B audition takes, edit ABC/MIDI scores, and run stem separation, transcription, and voice conversion.",
         "introduction_markdown": "# Nimi Overtone User Guide\n\nWrite a few lines of lyrics or import a recording. Arrange sections, edit an ABC or MIDI score and switch between takes to hear which version works best.\n\n## Connection, Platforms & Account\n\n- **Desktop (macOS / Windows)**: Launch from Nimi Home to inherit your active Home account and connect directly to your local Runtime.\n- **Web (Published)**: Open [overtone.nimi.xyz](https://overtone.nimi.xyz/) (or launch from [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone)) and sign in with your official Nimi account to connect to your primary PC Runtime. First-time access requires one-time source confirmation in Nimi Home on your primary PC; routine content updates reuse that grant unless the source or requested permissions change materially.\n- **Android Preview**: Remains a local test build and is not publicly released yet.\n\nKeep Nimi Home and Runtime running on your primary PC. If the Web connection drops briefly, keep the page open. After reconnecting to the same workspace, retry saving your edits or check the original job. Overtone does not restart generation automatically. Signing out, closing the page or switching to a different PC or access source clears unsaved edits. Open Nimi Center with the **Nimi** button on the side to manage your account. Signing out on the Web ends only this App's session.\n\n---\n\n## Creative Workflow\n\n### 1. Sound Coordinates & Three Musical Worlds\n- Enter a scene, feeling, or musical prompt—or use **Borrow a spark** and **Collide ideas** for quick inspiration.\n- Drag the marker on the 2D **Sound coordinates** graphic score pad to steer creative intent (coordinates guide the creative prompt rather than acting as exact acoustic parameters):\n  - **Horizontal axis (Energy)**: Moves from weightless stillness to full-force drive.\n  - **Vertical axis (Surprise)**: Moves from familiar structures to adventurous genre crossings.\n- Click **Explore 3 directions** to generate three genuinely distinct musical worlds with arrangement briefs and lyric sketches—or open **Sound notes & lyrics** directly to write manually.\n\n### 2. Sketches & Full Song Arrangement\n- **Audition sketches**: Apply any direction and render a short sketch; completed takes record their actual rendered duration.\n- **Expand into a full song**: Pick any promising recording and switch to **Make a song**. Choose a target length budget (1:30, 2:00, or 3:00) and expand the idea into 6–8 sections (Intro, Verses, Choruses, Bridge, Outro).\n- **Refine every section**: Edit arrangement notes and sung lyrics section by section before clicking **Generate the song** (duration is a generation budget; the song may finish earlier).\n\n### 3. Recording Shelf, A/B Audition & Lossless Trim Export\n- **Non-destructive takes**: Every generated, imported, separated, converted, or locally mixed audio take stays on the right-hand recording shelf with favorites, renaming, and discard controls.\n- **Position-matched A/B audition**: Assign **A** and **B** beside any two takes to compare them seamlessly at the current playhead (or from the beginning if the target take is shorter).\n- **Waveform playback, trim & export**: Loop selections, audition at 0.75× / 1× / 1.25× speed, and trim waveforms without altering original files (playback speed and volume never affect exported audio). Desktop reveals original or trimmed WAV files in your file manager; Web downloads actual audio or score files directly in the browser.\n\n### 4. ABC / MIDI Scores & Score-Conditioned Generation\n- **Import & render**: Import MP3, WAV, or FLAC recordings (up to 10 minutes / 512 MiB) and ABC or MIDI scores (up to 1 MiB) with built-in staff notation rendering.\n- **Edit melodies & preview**: Derive an editable melody copy to edit pitches, beat timing, chords, tempo, and key on the melody roll, audition before/after changes with the built-in local synthesizer, and review explicit conversion losses.\n- **Generate from score**: When your configured `music.generate` route supports score conditioning, select any saved score as the input for your next music generation.\n\n### 5. Audio Lab\n- **Find the score in a recording (`music.transcribe`)**: Extract an editable ABC score sketch from a recording or time range (notes and chords are model estimates; review against the original audio).\n- **Separate vocals and background (`audio.separate`)**: Split a recording or range into vocal and backing stems (plus drums, bass, and other stems when supported by your selected implementation) while keeping the source intact.\n- **Voice conversion (`audio.voice.convert`)**: Pick a source vocal, a separate project recording as the target voice reference, and an accompaniment track to keep (with optional semitone shift). Overtone renders the converted vocal and mixes it locally with the kept accompaniment without modifying existing recordings.\n\n---\n\n## Primary PC & Model Configuration\n\nPrepare local models or cloud connectors in Nimi Home on your primary PC. Open Nimi Center with the **Nimi** button on the side to choose a model for each tool. When a tool needs a model, its selection button opens that choice directly. For example, **Choose a music model** opens music generation settings and keeps the score you’re editing in place.\n\n- **`text.generate` (for direction exploration & song arrangement)**: Generates three musical directions, section plans, and lyric drafts (manual writing does not require text generation).\n- **`music.generate` (for audio rendering)**: Renders sketches, full songs, and score-conditioned tracks.\n- **`music.transcribe` (optional)**: Estimates editable ABC scores from saved recordings.\n- **`audio.separate` (optional)**: Separates recordings into vocals, background, and supported instrument stems.\n- **`audio.voice.convert` (optional)**: Converts a vocal track using another project recording as a voice reference.\n\n---\n\n## Data Handling, Recovery & Current Limitations\n\n- **Protected Storage & Routing**: Saved projects, scores, and audio assets live in protected Nimi App storage scoped to your account and Overtone on your primary PC. Each project document has a 16 MiB budget (audio and score asset bytes are stored separately). Browser Local Storage holds only non-secret UI preferences (language, light/dark scheme, and volume) and may persist after uninstall. On the local Android preview build, local playback and explicit system sharing stage temporary copies inside Android app cache (`overtone-media` / `overtone-exports`); after a successful share handoff, the staged cache copy may remain until Android evicts cache and the receiving app may save its own copy, while canonical files remain in protected Runtime storage on your primary PC. When you choose a Cloud route for a capability, the text or audio needed for that request is sent to your chosen provider; Local routes process on your primary PC.\n- **Unfinished Job Recovery**: Music generation, transcription, and voice conversion record a submission identity before running, and stem separation records its captured `jobId`. Reopening or reconnecting lets you check original jobs and save completed results without re-running the model, subject to Runtime and provider retention windows.\n- **Storage Cleanup**: **Clean up storage** in Preferences requires explicit confirmation to permanently delete superseded explorations and unreferenced files while protecting the active project, in-flight tasks, pending recovery entries, and explicit exports.\n- **Current Limitations**: General reference-audio remixing, audio continuation, multi-track DAW mixing, and Realm publishing are not supported. Transcription, timbre conversion, and full-song timing are model estimates rather than guaranteed reproductions. Avoid editing the same project concurrently from multiple clients, as concurrent edits are not auto-merged.\n\n---\n\n## Help & Feedback\n\nIf you encounter setup, connection, or playback issues, first check that Nimi Home and Runtime are running on your primary PC and check the selected models using the **Nimi** button on the side. You can report issues or read engineering documentation on [GitHub](https://github.com/nimiplatform/nimiapp-overtone) or open an issue at [GitHub Issues](https://github.com/nimiplatform/nimiapp-overtone/issues).\n",
-        "tagline": "Explore a sound, shape a chorus and compare two takes at the same beat.",
         "highlights": [
           {
             "id": "audio-lab",
@@ -217,9 +214,9 @@
       },
       "zh": {
         "display_name": "Nimi Overtone",
+        "tagline": "在声音坐标上找灵感，细调副歌，再切换两版录音听听差别。",
         "summary": "以个人 Runtime 为核心的 AI 音乐创作工坊：通过声音坐标探索多方向灵感、编排完整曲目与歌词、A/B 对比试听、编辑 ABC/MIDI 乐谱，并支持分轨、转谱与参考录音换声。",
         "introduction_markdown": "# Overtone (泛音) 使用指南\n\n写几句歌词，或导入一段录音。编排段落、编辑 ABC 或 MIDI 乐谱后，在录音架上切换版本，听听哪一版更合适。\n\n## 连接、平台与账号\n\n- **桌面版（macOS / Windows）**：从 Nimi Home 打开，沿用 Home 当前登录账号，直接连接本机 Runtime。\n- **网页版（已上线）**：可从 [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone) 进入 [overtone.nimi.xyz](https://overtone.nimi.xyz/)，通过 Nimi 官方登录连接此账号的主 PC Runtime。首次接入该来源需要在主 PC 的 Nimi Home 设置中确认一次；普通内容更新沿用原授权，来源或权限声明发生实质变更时会再次提示确认。\n- **Android 测试版**：目前仍为本地测试形态，尚未公开发布。\n\n使用期间请保持主 PC 上的 Nimi Home 和 Runtime 运行。网页短暂断线时请保持页面打开，重新连回同一工作区后可重试保存或查询原任务。Overtone 不会自动重新生成。退出账号、关闭页面、更换主 PC 或切换接入来源会清除未保存的编辑。点侧边的 **Nimi** 按钮打开 Nimi Center 即可管理账号。网页版退出只结束此应用的会话。\n\n---\n\n## 创作流程概览\n\n### 1. 声音坐标与方向探索\n- 输入一句画面、情绪或灵感词（也可以点击「借点灵感」或「碰撞一下」获取启发）。\n- 在蓝色**声音坐标盘**上拖动坐标点，传达你的创作倾向（坐标用于引导生成提示，而非精确声学参数控制）：\n  - **横轴（能量）**：调节期望的节奏律动与推进烈度。\n  - **纵轴（意外感）**：调节从亲切熟悉到大胆破格的风格跨度。\n- 点击 **探索三种可能**，AI 会生成 3 个风格迥异的音乐方向、编排简报与歌词草稿；你也可以跳过探索，直接打开「声音笔记与歌词」自由编写。\n\n### 2. 试听小样与完整歌曲编排\n- **试听小样**：采纳任意方向后生成短试听，完成后记录实际音频时长。\n- **展开为完整歌曲**：选中任意有潜力的录音，进入「写完这首歌」阶段，选择目标时长预算（1.5 分钟、2 分钟或 3 分钟），将想法展开为前奏、主歌、副歌、桥段与尾声等 6–8 个段落。\n- **逐段打磨**：分别编辑每一段的配器意图与演唱歌词，就绪后点击 **生成完整歌曲**（时长为生成预算，实际曲目可能提前结束）。\n\n### 3. 录音架、A/B 对比与无损裁剪导出\n- **非破坏性多版本管理**：每次成功生成、导入录音或本地混音的结果，都会作为独立版本保存在右侧录音架中，支持收藏、重命名与废弃。\n- **A/B 对比试听**：在两段录音旁点选 **A / B** 即可快速切换对比。若当前播放进度在目标录音的有效范围内，会沿用当前进度无缝接续；超出范围则从目标录音起点开始。\n- **波形试听、裁剪与导出**：支持区间循环、0.75×/1×/1.25× 变速与波形区间裁剪（试听变速与音量调节不改变导出音频）。桌面版可通过「打开原音频文件位置」定位原文件，或将裁剪片段另存为独立 WAV 文件；网页版直接下载实际音频或乐谱文件，不打开 PC 文件管理器。\n\n### 4. ABC / MIDI 乐谱与按谱生成\n- **导入与渲染**：支持导入 MP3、WAV 或 FLAC 录音（最长 10 分钟、最大 512 MiB），以及 ABC / MIDI 乐谱文件（最大 1 MiB），并在工作区内渲染标准五线谱。\n- **旋律编辑与预听**：从乐谱生成可编辑的旋律副本，在钢琴卷帘网格中调整音高、节拍、调号、速度与和弦标记，用内置本地合成器对比修改前后的听感，并显式查看转换差异。\n- **按谱生成**：当所选 `music.generate` 配置支持乐谱条件时，可直接将选定乐谱作为下一次音乐生成的输入条件。\n\n### 5. 进阶音频实验室\n- **从录音提取乐谱（`music.transcribe`）**：对选定录音或时间区间提取可编辑的 ABC 简谱/乐谱草稿（音符与和弦为模型估算，建议对照原录音核对）。\n- **分离人声与背景（`audio.separate`）**：将录音或选定区间分离为人声与伴奏音轨（模型支持时可同时分离鼓、贝斯等乐器声部），原录音保持完好。\n- **参考录音换声（`audio.voice.convert`）**：分别指定源人声、目标音色参考录音与要保留的伴奏（可选半音移调），生成换声人声并自动与保留伴奏在本地对齐混音，原录音与伴奏均不被改写。\n\n---\n\n## 主机与模型配置要求\n\n先在主 PC 的 Nimi Home 中准备本地模型或云端连接，再点侧边的 **Nimi** 按钮打开 Nimi Center，为各项工具分别选择模型。如果某项工具缺少模型，点工具旁的选择按钮即可直达对应设置。例如，编辑乐谱时点「选择音乐模型」，会打开音乐生成设置，保留正在编辑的乐谱。\n\n- **`text.generate`（文字生成，探索与编排需要）**：生成三组音乐方向、编排方案与歌词建议（手工编写提示与歌词不强制要求）。\n- **`music.generate`（音乐生成，生成音频需要）**：渲染试听小样、完整歌曲及按谱生成音频。\n- **`music.transcribe`（录音转谱，可选）**：从已有录音估算可编辑的 ABC 乐谱草稿。\n- **`audio.separate`（人声分轨，可选）**：将录音分离为人声、伴奏及可选乐器声部。\n- **`audio.voice.convert`（参考录音换声，可选）**：以另一段项目录音为音色参考转换人声。\n\n---\n\n## 数据去向、恢复与当前限制\n\n- **受保护存储与路由**：已保存的项目文档、乐谱与音频均通过 Nimi 存放在主 PC 上当前账号、此 App 的受保护存储中；单个项目文档预算为 16 MiB（音频与乐谱字节单独计算）。浏览器 Local Storage 仅保存界面语言、浅/深色主题与音量等非敏感偏好，卸载应用后可能保留。Android 本地测试端在播放或显式系统分享时会在应用沙箱缓存目录（`overtone-media` / `overtone-exports`）暂存音频或乐谱临时副本；分享成功后缓存副本会保留至 Android 系统回收，且接收方应用可能另行保存副本，权威文件始终位于主 PC 受保护存储中。若所选能力使用 Cloud 路由，当次生成所需的文本或音频会发送给所选云端服务商；使用 Local 路由则在主 PC 本地处理。\n- **未完成任务恢复**：音乐生成、转谱与换声在提交前记录提交标识，分轨在捕获 `jobId` 后记录任务；重开应用或重连后可查询原任务并保存结果，不重复提交模型。能否恢复受服务端保留期限与任务状态限制，超时或未确认停止的任务无法保证恢复或免除服务商计费。\n- **存储清理**：偏好设置中的「清理存储」需经二次确认，用于永久删除已替换的旧探索及无引用文件；清理会自动保护当前项目、在途操作、待恢复记录与明确导出的文件。\n- **当前限制**：尚不支持通用音频续写、通用参考音频 remix、通用多轨混音工作站或 Realm 社区发布；请避免在多个终端同时编辑同一项目，并发修改不会自动合并。\n\n---\n\n## 帮助与反馈\n\n如遇到模型配置、连接或使用问题，请先检查主 PC 的 Nimi Home 运行状态，再点侧边的 Nimi 按钮检查所选模型，也可前往 [GitHub 仓库](https://github.com/nimiplatform/nimiapp-overtone) 或 [问题反馈页](https://github.com/nimiplatform/nimiapp-overtone/issues) 提交说明。\n",
-        "tagline": "在声音坐标上找灵感，细调副歌，再切换两版录音听听差别。",
         "highlights": [
           {
             "id": "audio-lab",
@@ -243,9 +240,9 @@
       },
       "zh-CN": {
         "display_name": "Nimi Overtone",
+        "tagline": "在声音坐标上找灵感，细调副歌，再切换两版录音听听差别。",
         "summary": "以个人 Runtime 为核心的 AI 音乐创作工坊：通过声音坐标探索多方向灵感、编排完整曲目与歌词、A/B 对比试听、编辑 ABC/MIDI 乐谱，并支持分轨、转谱与参考录音换声。",
         "introduction_markdown": "# Overtone (泛音) 使用指南\n\n写几句歌词，或导入一段录音。编排段落、编辑 ABC 或 MIDI 乐谱后，在录音架上切换版本，听听哪一版更合适。\n\n## 连接、平台与账号\n\n- **桌面版（macOS / Windows）**：从 Nimi Home 打开，沿用 Home 当前登录账号，直接连接本机 Runtime。\n- **网页版（已上线）**：可从 [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone) 进入 [overtone.nimi.xyz](https://overtone.nimi.xyz/)，通过 Nimi 官方登录连接此账号的主 PC Runtime。首次接入该来源需要在主 PC 的 Nimi Home 设置中确认一次；普通内容更新沿用原授权，来源或权限声明发生实质变更时会再次提示确认。\n- **Android 测试版**：目前仍为本地测试形态，尚未公开发布。\n\n使用期间请保持主 PC 上的 Nimi Home 和 Runtime 运行。网页短暂断线时请保持页面打开，重新连回同一工作区后可重试保存或查询原任务。Overtone 不会自动重新生成。退出账号、关闭页面、更换主 PC 或切换接入来源会清除未保存的编辑。点侧边的 **Nimi** 按钮打开 Nimi Center 即可管理账号。网页版退出只结束此应用的会话。\n\n---\n\n## 创作流程概览\n\n### 1. 声音坐标与方向探索\n- 输入一句画面、情绪或灵感词（也可以点击「借点灵感」或「碰撞一下」获取启发）。\n- 在蓝色**声音坐标盘**上拖动坐标点，传达你的创作倾向（坐标用于引导生成提示，而非精确声学参数控制）：\n  - **横轴（能量）**：调节期望的节奏律动与推进烈度。\n  - **纵轴（意外感）**：调节从亲切熟悉到大胆破格的风格跨度。\n- 点击 **探索三种可能**，AI 会生成 3 个风格迥异的音乐方向、编排简报与歌词草稿；你也可以跳过探索，直接打开「声音笔记与歌词」自由编写。\n\n### 2. 试听小样与完整歌曲编排\n- **试听小样**：采纳任意方向后生成短试听，完成后记录实际音频时长。\n- **展开为完整歌曲**：选中任意有潜力的录音，进入「写完这首歌」阶段，选择目标时长预算（1.5 分钟、2 分钟或 3 分钟），将想法展开为前奏、主歌、副歌、桥段与尾声等 6–8 个段落。\n- **逐段打磨**：分别编辑每一段的配器意图与演唱歌词，就绪后点击 **生成完整歌曲**（时长为生成预算，实际曲目可能提前结束）。\n\n### 3. 录音架、A/B 对比与无损裁剪导出\n- **非破坏性多版本管理**：每次成功生成、导入录音或本地混音的结果，都会作为独立版本保存在右侧录音架中，支持收藏、重命名与废弃。\n- **A/B 对比试听**：在两段录音旁点选 **A / B** 即可快速切换对比。若当前播放进度在目标录音的有效范围内，会沿用当前进度无缝接续；超出范围则从目标录音起点开始。\n- **波形试听、裁剪与导出**：支持区间循环、0.75×/1×/1.25× 变速与波形区间裁剪（试听变速与音量调节不改变导出音频）。桌面版可通过「打开原音频文件位置」定位原文件，或将裁剪片段另存为独立 WAV 文件；网页版直接下载实际音频或乐谱文件，不打开 PC 文件管理器。\n\n### 4. ABC / MIDI 乐谱与按谱生成\n- **导入与渲染**：支持导入 MP3、WAV 或 FLAC 录音（最长 10 分钟、最大 512 MiB），以及 ABC / MIDI 乐谱文件（最大 1 MiB），并在工作区内渲染标准五线谱。\n- **旋律编辑与预听**：从乐谱生成可编辑的旋律副本，在钢琴卷帘网格中调整音高、节拍、调号、速度与和弦标记，用内置本地合成器对比修改前后的听感，并显式查看转换差异。\n- **按谱生成**：当所选 `music.generate` 配置支持乐谱条件时，可直接将选定乐谱作为下一次音乐生成的输入条件。\n\n### 5. 进阶音频实验室\n- **从录音提取乐谱（`music.transcribe`）**：对选定录音或时间区间提取可编辑的 ABC 简谱/乐谱草稿（音符与和弦为模型估算，建议对照原录音核对）。\n- **分离人声与背景（`audio.separate`）**：将录音或选定区间分离为人声与伴奏音轨（模型支持时可同时分离鼓、贝斯等乐器声部），原录音保持完好。\n- **参考录音换声（`audio.voice.convert`）**：分别指定源人声、目标音色参考录音与要保留的伴奏（可选半音移调），生成换声人声并自动与保留伴奏在本地对齐混音，原录音与伴奏均不被改写。\n\n---\n\n## 主机与模型配置要求\n\n先在主 PC 的 Nimi Home 中准备本地模型或云端连接，再点侧边的 **Nimi** 按钮打开 Nimi Center，为各项工具分别选择模型。如果某项工具缺少模型，点工具旁的选择按钮即可直达对应设置。例如，编辑乐谱时点「选择音乐模型」，会打开音乐生成设置，保留正在编辑的乐谱。\n\n- **`text.generate`（文字生成，探索与编排需要）**：生成三组音乐方向、编排方案与歌词建议（手工编写提示与歌词不强制要求）。\n- **`music.generate`（音乐生成，生成音频需要）**：渲染试听小样、完整歌曲及按谱生成音频。\n- **`music.transcribe`（录音转谱，可选）**：从已有录音估算可编辑的 ABC 乐谱草稿。\n- **`audio.separate`（人声分轨，可选）**：将录音分离为人声、伴奏及可选乐器声部。\n- **`audio.voice.convert`（参考录音换声，可选）**：以另一段项目录音为音色参考转换人声。\n\n---\n\n## 数据去向、恢复与当前限制\n\n- **受保护存储与路由**：已保存的项目文档、乐谱与音频均通过 Nimi 存放在主 PC 上当前账号、此 App 的受保护存储中；单个项目文档预算为 16 MiB（音频与乐谱字节单独计算）。浏览器 Local Storage 仅保存界面语言、浅/深色主题与音量等非敏感偏好，卸载应用后可能保留。Android 本地测试端在播放或显式系统分享时会在应用沙箱缓存目录（`overtone-media` / `overtone-exports`）暂存音频或乐谱临时副本；分享成功后缓存副本会保留至 Android 系统回收，且接收方应用可能另行保存副本，权威文件始终位于主 PC 受保护存储中。若所选能力使用 Cloud 路由，当次生成所需的文本或音频会发送给所选云端服务商；使用 Local 路由则在主 PC 本地处理。\n- **未完成任务恢复**：音乐生成、转谱与换声在提交前记录提交标识，分轨在捕获 `jobId` 后记录任务；重开应用或重连后可查询原任务并保存结果，不重复提交模型。能否恢复受服务端保留期限与任务状态限制，超时或未确认停止的任务无法保证恢复或免除服务商计费。\n- **存储清理**：偏好设置中的「清理存储」需经二次确认，用于永久删除已替换的旧探索及无引用文件；清理会自动保护当前项目、在途操作、待恢复记录与明确导出的文件。\n- **当前限制**：尚不支持通用音频续写、通用参考音频 remix、通用多轨混音工作站或 Realm 社区发布；请避免在多个终端同时编辑同一项目，并发修改不会自动合并。\n\n---\n\n## 帮助与反馈\n\n如遇到模型配置、连接或使用问题，请先检查主 PC 的 Nimi Home 运行状态，再点侧边的 Nimi 按钮检查所选模型，也可前往 [GitHub 仓库](https://github.com/nimiplatform/nimiapp-overtone) 或 [问题反馈页](https://github.com/nimiplatform/nimiapp-overtone/issues) 提交说明。\n",
-        "tagline": "在声音坐标上找灵感，细调副歌，再切换两版录音听听差别。",
         "highlights": [
           {
             "id": "audio-lab",
@@ -270,48 +267,48 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/nimi.overtone/7542bc699f1a9683089e2b4138423d6aa3f70d6e1650cdb2e11e3da2c5b55078.png"
-        },
         "alt": {
           "en": "Nimi Overtone",
           "zh": "Nimi Overtone",
           "zh-CN": "Nimi Overtone"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/nimi.overtone/7542bc699f1a9683089e2b4138423d6aa3f70d6e1650cdb2e11e3da2c5b55078.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "A glass sphere rests on the crest of a wave of blue, violet and orange light.",
+          "zh": "一颗玻璃球停在波峰上，透明波纹从蓝紫色渐变为橙红色。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/nimi.overtone/5d6c83cc4895d2ae028fedcda5a6fe17f27533170e03c6e45033cfff86660cae.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/nimi.overtone/5d6c83cc4895d2ae028fedcda5a6fe17f27533170e03c6e45033cfff86660cae.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimi.overtone/5d6c83cc4895d2ae028fedcda5a6fe17f27533170e03c6e45033cfff86660cae.w480.webp",
             "w960": "https://media.nimi.ai/nimi.overtone/5d6c83cc4895d2ae028fedcda5a6fe17f27533170e03c6e45033cfff86660cae.w960.webp"
           }
-        },
-        "alt": {
-          "en": "A glass sphere rests on the crest of a wave of blue, violet and orange light.",
-          "zh": "一颗玻璃球停在波峰上，透明波纹从蓝紫色渐变为橙红色。"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "Ribbons of orange and blue light flow into a large metal audio dial.",
+          "zh": "蓝色与橙色光带汇聚成一枚金属音量旋钮。"
+        },
         "default": {
+          "url": "https://media.nimi.ai/nimi.overtone/c241333dbb15c3218cfac27342221d3e3ca92b0d3d376f65b4dabd9c2f41b0d9.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/nimi.overtone/c241333dbb15c3218cfac27342221d3e3ca92b0d3d376f65b4dabd9c2f41b0d9.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimi.overtone/c241333dbb15c3218cfac27342221d3e3ca92b0d3d376f65b4dabd9c2f41b0d9.w480.webp",
             "w960": "https://media.nimi.ai/nimi.overtone/c241333dbb15c3218cfac27342221d3e3ca92b0d3d376f65b4dabd9c2f41b0d9.w960.webp"
           }
-        },
-        "alt": {
-          "en": "Ribbons of orange and blue light flow into a large metal audio dial.",
-          "zh": "蓝色与橙色光带汇聚成一枚金属音量旋钮。"
         },
         "focal_point": {
           "x": 0.81,
@@ -320,6 +317,32 @@
       },
       "showcase": [
         {
+          "alt": {
+            "en": "A blue sound pad sits beside three direction cards and controls for separating vocals from a recording.",
+            "zh": "蓝色声音坐标盘旁列出三个曲风方向，右侧打开了录音分轨面板。"
+          },
+          "default": {
+            "url": "https://media.nimi.ai/nimi.overtone/b74543884a8ee5b42bd2a81708ff4a41fbfbe2db9e5508efaaba5287af1dee36.webp",
+            "width": 1440,
+            "height": 810,
+            "media_type": "image/webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.overtone/b74543884a8ee5b42bd2a81708ff4a41fbfbe2db9e5508efaaba5287af1dee36.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.overtone/b74543884a8ee5b42bd2a81708ff4a41fbfbe2db9e5508efaaba5287af1dee36.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "url": "https://media.nimi.ai/nimi.overtone/bc74fd26249f7cdc3cf00f5c32c90d3ac41eba189be55172bbb2f0041b5d2384.webp",
+              "width": 1440,
+              "height": 810,
+              "media_type": "image/webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.overtone/bc74fd26249f7cdc3cf00f5c32c90d3ac41eba189be55172bbb2f0041b5d2384.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.overtone/bc74fd26249f7cdc3cf00f5c32c90d3ac41eba189be55172bbb2f0041b5d2384.w960.webp"
+              }
+            }
+          },
           "id": "audio-lab",
           "kind": "poster",
           "target_carrier": "all",
@@ -331,35 +354,35 @@
           "caption": {
             "en": "One scene inspires three directions. Move the point on the blue pad to explore how much energy and surprise you want.",
             "zh": "同一个雨夜场景可以走向三种曲风。在蓝色坐标盘上移动光点，试试不同的能量和意外感。"
-          },
+          }
+        },
+        {
           "alt": {
-            "en": "A blue sound pad sits beside three direction cards and controls for separating vocals from a recording.",
-            "zh": "蓝色声音坐标盘旁列出三个曲风方向，右侧打开了录音分轨面板。"
+            "en": "The first chorus is highlighted in a seven-section outline above two text fields and a playback waveform.",
+            "zh": "七段式编排中高亮第一段副歌，下方显示声音说明、歌词编辑区和播放波形。"
           },
           "default": {
+            "url": "https://media.nimi.ai/nimi.overtone/1a7ed0c03075b0d9abf01adc98537a6a36cf768f10f6685fbc75b62781a94586.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/nimi.overtone/b74543884a8ee5b42bd2a81708ff4a41fbfbe2db9e5508efaaba5287af1dee36.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/nimi.overtone/b74543884a8ee5b42bd2a81708ff4a41fbfbe2db9e5508efaaba5287af1dee36.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.overtone/b74543884a8ee5b42bd2a81708ff4a41fbfbe2db9e5508efaaba5287af1dee36.w960.webp"
+              "w480": "https://media.nimi.ai/nimi.overtone/1a7ed0c03075b0d9abf01adc98537a6a36cf768f10f6685fbc75b62781a94586.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.overtone/1a7ed0c03075b0d9abf01adc98537a6a36cf768f10f6685fbc75b62781a94586.w960.webp"
             }
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/nimi.overtone/5747615e604d74d6249f84349b89f78d09f05d1da335d1de8037e22dc5cb318e.webp",
               "width": 1440,
               "height": 810,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/nimi.overtone/bc74fd26249f7cdc3cf00f5c32c90d3ac41eba189be55172bbb2f0041b5d2384.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/nimi.overtone/bc74fd26249f7cdc3cf00f5c32c90d3ac41eba189be55172bbb2f0041b5d2384.w480.webp",
-                "w960": "https://media.nimi.ai/nimi.overtone/bc74fd26249f7cdc3cf00f5c32c90d3ac41eba189be55172bbb2f0041b5d2384.w960.webp"
+                "w480": "https://media.nimi.ai/nimi.overtone/5747615e604d74d6249f84349b89f78d09f05d1da335d1de8037e22dc5cb318e.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.overtone/5747615e604d74d6249f84349b89f78d09f05d1da335d1de8037e22dc5cb318e.w960.webp"
               }
             }
-          }
-        },
-        {
+          },
           "id": "song-arrangement",
           "kind": "poster",
           "target_carrier": "all",
@@ -371,35 +394,35 @@
           "caption": {
             "en": "Select a section in the song outline to edit its sound notes and lyrics without losing sight of the surrounding sections.",
             "zh": "在编排栏点选一段，单独调整配器说明和歌词，同时对照前后的主歌与过渡段。"
-          },
+          }
+        },
+        {
           "alt": {
-            "en": "The first chorus is highlighted in a seven-section outline above two text fields and a playback waveform.",
-            "zh": "七段式编排中高亮第一段副歌，下方显示声音说明、歌词编辑区和播放波形。"
+            "en": "A and B are assigned in the recordings panel. The waveform has start and end fields set to 18 and 62 seconds.",
+            "zh": "录音列表上方已选定 A、B 两版，波形下方的裁剪起止时间为 18 秒和 62 秒。"
           },
           "default": {
+            "url": "https://media.nimi.ai/nimi.overtone/856faaa25c88b123415252ada999f99f4d78ef7f3c172fa8ee8a501403fbbf05.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/nimi.overtone/1a7ed0c03075b0d9abf01adc98537a6a36cf768f10f6685fbc75b62781a94586.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/nimi.overtone/1a7ed0c03075b0d9abf01adc98537a6a36cf768f10f6685fbc75b62781a94586.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.overtone/1a7ed0c03075b0d9abf01adc98537a6a36cf768f10f6685fbc75b62781a94586.w960.webp"
+              "w480": "https://media.nimi.ai/nimi.overtone/856faaa25c88b123415252ada999f99f4d78ef7f3c172fa8ee8a501403fbbf05.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.overtone/856faaa25c88b123415252ada999f99f4d78ef7f3c172fa8ee8a501403fbbf05.w960.webp"
             }
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/nimi.overtone/2d2a06c43f507e6022da56a76b3231c8ec7ca2d645766027d228ceb1bd31caa7.webp",
               "width": 1440,
               "height": 810,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/nimi.overtone/5747615e604d74d6249f84349b89f78d09f05d1da335d1de8037e22dc5cb318e.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/nimi.overtone/5747615e604d74d6249f84349b89f78d09f05d1da335d1de8037e22dc5cb318e.w480.webp",
-                "w960": "https://media.nimi.ai/nimi.overtone/5747615e604d74d6249f84349b89f78d09f05d1da335d1de8037e22dc5cb318e.w960.webp"
+                "w480": "https://media.nimi.ai/nimi.overtone/2d2a06c43f507e6022da56a76b3231c8ec7ca2d645766027d228ceb1bd31caa7.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.overtone/2d2a06c43f507e6022da56a76b3231c8ec7ca2d645766027d228ceb1bd31caa7.w960.webp"
               }
             }
-          }
-        },
-        {
+          },
           "id": "ab-audition-trim",
           "kind": "poster",
           "target_carrier": "all",
@@ -411,101 +434,26 @@
           "caption": {
             "en": "Compare two takes, then listen to the selection from 18 to 62 seconds before exporting a separate clip.",
             "zh": "对照两版录音，试听第 18 秒到第 62 秒之间的选段，满意后再单独导出。"
-          },
-          "alt": {
-            "en": "A and B are assigned in the recordings panel. The waveform has start and end fields set to 18 and 62 seconds.",
-            "zh": "录音列表上方已选定 A、B 两版，波形下方的裁剪起止时间为 18 秒和 62 秒。"
-          },
-          "default": {
-            "width": 1440,
-            "height": 810,
-            "media_type": "image/webp",
-            "url": "https://media.nimi.ai/nimi.overtone/856faaa25c88b123415252ada999f99f4d78ef7f3c172fa8ee8a501403fbbf05.webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/nimi.overtone/856faaa25c88b123415252ada999f99f4d78ef7f3c172fa8ee8a501403fbbf05.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.overtone/856faaa25c88b123415252ada999f99f4d78ef7f3c172fa8ee8a501403fbbf05.w960.webp"
-            }
-          },
-          "locales": {
-            "zh": {
-              "width": 1440,
-              "height": 810,
-              "media_type": "image/webp",
-              "url": "https://media.nimi.ai/nimi.overtone/2d2a06c43f507e6022da56a76b3231c8ec7ca2d645766027d228ceb1bd31caa7.webp",
-              "variants": {
-                "w480": "https://media.nimi.ai/nimi.overtone/2d2a06c43f507e6022da56a76b3231c8ec7ca2d645766027d228ceb1bd31caa7.w480.webp",
-                "w960": "https://media.nimi.ai/nimi.overtone/2d2a06c43f507e6022da56a76b3231c8ec7ca2d645766027d228ceb1bd31caa7.w960.webp"
-              }
-            }
           }
         }
       ]
-    },
-    "rev": 2,
-    "accent_color": "#3346D3",
-    "surface_tone": "vivid"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "nimi.overtone",
-    "version": "0.1.11",
-    "display_name": "Nimi Overtone",
-    "summary": "AI music studio powered by your personal Runtime—explore musical directions on a 2D sound coordinate pad, arrange full songs and lyrics, A/B audition takes, edit ABC/MIDI scores, and run stem separation, transcription, and voice conversion.",
+    "version": "0.1.13",
     "readme_markdown": "# Nimi Overtone User Guide\n\nWrite a few lines of lyrics or import a recording. Arrange sections, edit an ABC or MIDI score and switch between takes to hear which version works best.\n\n## Connection, Platforms & Account\n\n- **Desktop (macOS / Windows)**: Launch from Nimi Home to inherit your active Home account and connect directly to your local Runtime.\n- **Web (Published)**: Open [overtone.nimi.xyz](https://overtone.nimi.xyz/) (or launch from [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone)) and sign in with your official Nimi account to connect to your primary PC Runtime. First-time access requires one-time source confirmation in Nimi Home on your primary PC; routine content updates reuse that grant unless the source or requested permissions change materially.\n- **Android Preview**: Remains a local test build and is not publicly released yet.\n\nKeep Nimi Home and Runtime running on your primary PC. If the Web connection drops briefly, keep the page open. After reconnecting to the same workspace, retry saving your edits or check the original job. Overtone does not restart generation automatically. Signing out, closing the page or switching to a different PC or access source clears unsaved edits. Open Nimi Center with the **Nimi** button on the side to manage your account. Signing out on the Web ends only this App's session.\n\n---\n\n## Creative Workflow\n\n### 1. Sound Coordinates & Three Musical Worlds\n- Enter a scene, feeling, or musical prompt—or use **Borrow a spark** and **Collide ideas** for quick inspiration.\n- Drag the marker on the 2D **Sound coordinates** graphic score pad to steer creative intent (coordinates guide the creative prompt rather than acting as exact acoustic parameters):\n  - **Horizontal axis (Energy)**: Moves from weightless stillness to full-force drive.\n  - **Vertical axis (Surprise)**: Moves from familiar structures to adventurous genre crossings.\n- Click **Explore 3 directions** to generate three genuinely distinct musical worlds with arrangement briefs and lyric sketches—or open **Sound notes & lyrics** directly to write manually.\n\n### 2. Sketches & Full Song Arrangement\n- **Audition sketches**: Apply any direction and render a short sketch; completed takes record their actual rendered duration.\n- **Expand into a full song**: Pick any promising recording and switch to **Make a song**. Choose a target length budget (1:30, 2:00, or 3:00) and expand the idea into 6–8 sections (Intro, Verses, Choruses, Bridge, Outro).\n- **Refine every section**: Edit arrangement notes and sung lyrics section by section before clicking **Generate the song** (duration is a generation budget; the song may finish earlier).\n\n### 3. Recording Shelf, A/B Audition & Lossless Trim Export\n- **Non-destructive takes**: Every generated, imported, separated, converted, or locally mixed audio take stays on the right-hand recording shelf with favorites, renaming, and discard controls.\n- **Position-matched A/B audition**: Assign **A** and **B** beside any two takes to compare them seamlessly at the current playhead (or from the beginning if the target take is shorter).\n- **Waveform playback, trim & export**: Loop selections, audition at 0.75× / 1× / 1.25× speed, and trim waveforms without altering original files (playback speed and volume never affect exported audio). Desktop reveals original or trimmed WAV files in your file manager; Web downloads actual audio or score files directly in the browser.\n\n### 4. ABC / MIDI Scores & Score-Conditioned Generation\n- **Import & render**: Import MP3, WAV, or FLAC recordings (up to 10 minutes / 512 MiB) and ABC or MIDI scores (up to 1 MiB) with built-in staff notation rendering.\n- **Edit melodies & preview**: Derive an editable melody copy to edit pitches, beat timing, chords, tempo, and key on the melody roll, audition before/after changes with the built-in local synthesizer, and review explicit conversion losses.\n- **Generate from score**: When your configured `music.generate` route supports score conditioning, select any saved score as the input for your next music generation.\n\n### 5. Audio Lab\n- **Find the score in a recording (`music.transcribe`)**: Extract an editable ABC score sketch from a recording or time range (notes and chords are model estimates; review against the original audio).\n- **Separate vocals and background (`audio.separate`)**: Split a recording or range into vocal and backing stems (plus drums, bass, and other stems when supported by your selected implementation) while keeping the source intact.\n- **Voice conversion (`audio.voice.convert`)**: Pick a source vocal, a separate project recording as the target voice reference, and an accompaniment track to keep (with optional semitone shift). Overtone renders the converted vocal and mixes it locally with the kept accompaniment without modifying existing recordings.\n\n---\n\n## Primary PC & Model Configuration\n\nPrepare local models or cloud connectors in Nimi Home on your primary PC. Open Nimi Center with the **Nimi** button on the side to choose a model for each tool. When a tool needs a model, its selection button opens that choice directly. For example, **Choose a music model** opens music generation settings and keeps the score you’re editing in place.\n\n- **`text.generate` (for direction exploration & song arrangement)**: Generates three musical directions, section plans, and lyric drafts (manual writing does not require text generation).\n- **`music.generate` (for audio rendering)**: Renders sketches, full songs, and score-conditioned tracks.\n- **`music.transcribe` (optional)**: Estimates editable ABC scores from saved recordings.\n- **`audio.separate` (optional)**: Separates recordings into vocals, background, and supported instrument stems.\n- **`audio.voice.convert` (optional)**: Converts a vocal track using another project recording as a voice reference.\n\n---\n\n## Data Handling, Recovery & Current Limitations\n\n- **Protected Storage & Routing**: Saved projects, scores, and audio assets live in protected Nimi App storage scoped to your account and Overtone on your primary PC. Each project document has a 16 MiB budget (audio and score asset bytes are stored separately). Browser Local Storage holds only non-secret UI preferences (language, light/dark scheme, and volume) and may persist after uninstall. On the local Android preview build, local playback and explicit system sharing stage temporary copies inside Android app cache (`overtone-media` / `overtone-exports`); after a successful share handoff, the staged cache copy may remain until Android evicts cache and the receiving app may save its own copy, while canonical files remain in protected Runtime storage on your primary PC. When you choose a Cloud route for a capability, the text or audio needed for that request is sent to your chosen provider; Local routes process on your primary PC.\n- **Unfinished Job Recovery**: Music generation, transcription, and voice conversion record a submission identity before running, and stem separation records its captured `jobId`. Reopening or reconnecting lets you check original jobs and save completed results without re-running the model, subject to Runtime and provider retention windows.\n- **Storage Cleanup**: **Clean up storage** in Preferences requires explicit confirmation to permanently delete superseded explorations and unreferenced files while protecting the active project, in-flight tasks, pending recovery entries, and explicit exports.\n- **Current Limitations**: General reference-audio remixing, audio continuation, multi-track DAW mixing, and Realm publishing are not supported. Transcription, timbre conversion, and full-song timing are model estimates rather than guaranteed reproductions. Avoid editing the same project concurrently from multiple clients, as concurrent edits are not auto-merged.\n\n---\n\n## Help & Feedback\n\nIf you encounter setup, connection, or playback issues, first check that Nimi Home and Runtime are running on your primary PC and check the selected models using the **Nimi** button on the side. You can report issues or read engineering documentation on [GitHub](https://github.com/nimiplatform/nimiapp-overtone) or open an issue at [GitHub Issues](https://github.com/nimiplatform/nimiapp-overtone/issues).\n",
-    "release_notes_markdown": "## 0.1.11\n\n- If a writing request times out, Overtone now prompts you to check the result and charges before trying again. It also explains when a music model needs to choose its own duration.\n- Open the model settings for the current music task from the score. Changing a model keeps the piece open.\n- Continue editing when optional tools are unavailable. Import messages now distinguish unsupported sheet formats from missing model setup.\n\n## 0.1.9 · Storefront presentation, 0.24 RC carrier & hosted Web alignment\n\n- Upgrades to the verified public `@nimiplatform/app-tools@0.16.0-rc.12` baseline alongside `@nimiplatform/sdk@0.24.0-rc.10` and `@nimiplatform/kit@0.24.0-rc.16` with frozen public npm lockfiles and no local tarball overrides.\n- Adds complete bilingual (`zh` / `en`) Nimi App Storefront metadata under `audio-music`: localized display copy, user guides (`NIMI_APP.md` and `NIMI_APP.en.md`), tags, highlights, 16:9 cover artwork, and 5 real-interface gallery screenshots packaged separately in `nimi.overtone-0.1.9-storefront-media.zip` without increasing the `.nimiapp` bundle size.\n- Aligns the native Desktop release candidate (`0.1.9`) with the live hosted Web release (`https://overtone.nimi.xyz`, `web-v0.1.9`), sharing the Kit managed Desktop/Web session, disconnect readiness fencing, job observation separated from cancellation, and Web blob download for audio and score exports.\n- Android remains an unreleased local test carrier.\n\n## 0.1.8 · Published platform dependencies\n\nUses public npm SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.1 and nimi-coding 0.6.5 with frozen registry lockfiles. Local Nimi tarball overrides are removed; Desktop-supervised development and installed Apps use the same published carrier.\n\n# Nimi Overtone 0.1.7\n\n这是尚未发布的源码候选，当前开发组合为 SDK 0.19、Kit／本机原生载体 0.16、App Tools 0.11.4。发行与 Registry 准入独立进行，声明不构成安全认证。\n\n- 增加录音导入、ABC／MIDI 乐谱编辑与条件生成、录音转谱、人声／伴奏分轨，以及参考录音换声和本地伴奏混合。完整编排生成保留实际时长与短版提示。\n- 项目切换到受保护 schema 3 文档资产及完整 JSON head 目录，解除 240 KiB JSON 条目对整个项目的限制。项目文档预算为 16 MiB，并在接近上限时提示导出录音后开始新探索。旧开发格式不自动迁移。\n- 完成结果在项目保存成功后呈现；失败保留原任务恢复入口，以及当前窗口内尚未提交的录音导入和手工乐谱。保存重试保留并发文字编辑。分轨恢复明确限定为已捕获 Job 的任务。\n- 增加确认后的存储清理，重试同样需要确认。清理校验完整项目目录，文档缺失时停止删除，保护当前项目、在途操作、待恢复记录、待保存导入、共享资产和音频导出；支持部分失败后的重试。\n- 改善焦点可见性、减少动态效果偏好、波形禁用与标签、快捷键提示以及 Nimi 连接错误页的中英文表达。\n\n仍不支持通用参考音频 remix、续写、多轨混音工作站或 Realm 发布。候选包本地检查与真实旅程、生产安装、公开发行分别验收。\n\n# Nimi Overtone 0.1.6\n\n本次候选版本接入 Nimi App v2 发行信息协议：\n\n- 随安装包提供应用图标、简介、使用说明、版本说明和许可证。\n- 携带应用已声明的 App Access、能力需求与存储方式。\n- 提供与包内同字节的信息资产，供 Nimi 在安装前展示应用信息。\n\n此文件是当前源码候选的版本说明；正式发布与 Registry 审核是独立步骤。\n",
+    "release_notes_markdown": "## 0.1.13\n\n- The app information now identifies voice conversion that uses a reference recording to reproduce the sound of another voice.\n\n## 0.1.12\n\n- The writing workspace now distinguishes a brief interruption from a change of account when it reconnects.\n\n## 0.1.11\n\n- If a writing request times out, Overtone now prompts you to check the result and charges before trying again. It also explains when a music model needs to choose its own duration.\n- Open the model settings for the current music task from the score. Changing a model keeps the piece open.\n- Continue editing when optional tools are unavailable. Import messages now distinguish unsupported sheet formats from missing model setup.\n\n## 0.1.9 · Storefront presentation, 0.24 RC carrier & hosted Web alignment\n\n- Upgrades to the verified public `@nimiplatform/app-tools@0.16.0-rc.12` baseline alongside `@nimiplatform/sdk@0.24.0-rc.10` and `@nimiplatform/kit@0.24.0-rc.16` with frozen public npm lockfiles and no local tarball overrides.\n- Adds complete bilingual (`zh` / `en`) Nimi App Storefront metadata under `audio-music`: localized display copy, user guides (`NIMI_APP.md` and `NIMI_APP.en.md`), tags, highlights, 16:9 cover artwork, and 5 real-interface gallery screenshots packaged separately in `nimi.overtone-0.1.9-storefront-media.zip` without increasing the `.nimiapp` bundle size.\n- Aligns the native Desktop release candidate (`0.1.9`) with the live hosted Web release (`https://overtone.nimi.xyz`, `web-v0.1.9`), sharing the Kit managed Desktop/Web session, disconnect readiness fencing, job observation separated from cancellation, and Web blob download for audio and score exports.\n- Android remains an unreleased local test carrier.\n\n## 0.1.8 · Published platform dependencies\n\nUses public npm SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.1 and nimi-coding 0.6.5 with frozen registry lockfiles. Local Nimi tarball overrides are removed; Desktop-supervised development and installed Apps use the same published carrier.\n\n# Nimi Overtone 0.1.7\n\n这是尚未发布的源码候选，当前开发组合为 SDK 0.19、Kit／本机原生载体 0.16、App Tools 0.11.4。发行与 Registry 准入独立进行，声明不构成安全认证。\n\n- 增加录音导入、ABC／MIDI 乐谱编辑与条件生成、录音转谱、人声／伴奏分轨，以及参考录音换声和本地伴奏混合。完整编排生成保留实际时长与短版提示。\n- 项目切换到受保护 schema 3 文档资产及完整 JSON head 目录，解除 240 KiB JSON 条目对整个项目的限制。项目文档预算为 16 MiB，并在接近上限时提示导出录音后开始新探索。旧开发格式不自动迁移。\n- 完成结果在项目保存成功后呈现；失败保留原任务恢复入口，以及当前窗口内尚未提交的录音导入和手工乐谱。保存重试保留并发文字编辑。分轨恢复明确限定为已捕获 Job 的任务。\n- 增加确认后的存储清理，重试同样需要确认。清理校验完整项目目录，文档缺失时停止删除，保护当前项目、在途操作、待恢复记录、待保存导入、共享资产和音频导出；支持部分失败后的重试。\n- 改善焦点可见性、减少动态效果偏好、波形禁用与标签、快捷键提示以及 Nimi 连接错误页的中英文表达。\n\n仍不支持通用参考音频 remix、续写、多轨混音工作站或 Realm 发布。候选包本地检查与真实旅程、生产安装、公开发行分别验收。\n\n# Nimi Overtone 0.1.6\n\n本次候选版本接入 Nimi App v2 发行信息协议：\n\n- 随安装包提供应用图标、简介、使用说明、版本说明和许可证。\n- 携带应用已声明的 App Access、能力需求与存储方式。\n- 提供与包内同字节的信息资产，供 Nimi 在安装前展示应用信息。\n\n此文件是当前源码候选的版本说明；正式发布与 Registry 审核是独立步骤。\n",
+    "author": "Nimi Overtone",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 Nimi Overtone\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software\nwithout restriction, including without limitation the rights to use, copy,\nmodify, merge, publish, distribute, sublicense, and/or sell copies of the\nSoftware, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "author": "Nimi Overtone",
-    "homepage_url": "https://github.com/nimiplatform/nimiapp-overtone",
-    "support_url": "https://github.com/nimiplatform/nimiapp-overtone/issues",
-    "carriers": [
-      "managed-web",
-      "web",
-      "mobile"
-    ],
-    "surface_tone": "auto",
-    "access_mode": "auth-required",
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "app_access": [
       "runtime.consume"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "text.generate",
-        "description": "Turns sparks into musical directions, song arrangements, and lyrics.",
-        "label": "Text generation",
-        "required": true,
-        "slot_id": "text"
-      },
-      {
-        "capability_contract": "music.generate",
-        "description": "Renders sketches, full songs, and score-conditioned tracks.",
-        "label": "Music generation",
-        "required": true,
-        "slot_id": "music"
-      },
-      {
-        "capability_contract": "music.transcribe",
-        "description": "Estimates editable ABC scores from saved recordings.",
-        "label": "Recording transcription",
-        "required": false,
-        "slot_id": "transcribe"
-      },
-      {
-        "capability_contract": "audio.voice.convert",
-        "description": "Converts a vocal track using a reference recording.",
-        "label": "Voice conversion",
-        "required": false,
-        "slot_id": "voice-convert"
-      },
-      {
-        "capability_contract": "audio.separate",
-        "description": "Separates recordings into vocals, background, and supported instrument stems.",
-        "label": "Stem separation",
-        "required": false,
-        "slot_id": "separate"
-      }
     ],
     "capability_contract_refs": [
       "text.generate",
@@ -514,46 +462,44 @@
       "audio.voice.convert",
       "audio.separate"
     ],
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
     "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [
+          "realistic-voice-replication"
+        ],
         "outputs": [
           {
-            "export_visible_marking": "absent",
+            "modality": "text",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "text",
             "publication_control": "not-applicable"
           },
           {
-            "export_visible_marking": "absent",
+            "modality": "audio",
             "exposure": "exportable",
             "in_product_notice": "absent",
+            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
-            "modality": "audio",
             "publication_control": "not-applicable"
           }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
+        ]
       },
-      "content_descriptors": [],
       "data_practices": {
-        "commercial_features": [],
         "publisher_direct_external_network": false,
         "sensitive_data_categories": [],
         "telemetry": [],
+        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "private"
-      },
-      "high_impact_decision_uses": [],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -561,24 +507,58 @@
       "locales": {
         "en": {
           "display_name": "Nimi Overtone",
-          "introduction_markdown": "# Nimi Overtone User Guide\n\nWrite a few lines of lyrics or import a recording. Arrange sections, edit an ABC or MIDI score and switch between takes to hear which version works best.\n\n## Connection, Platforms & Account\n\n- **Desktop (macOS / Windows)**: Launch from Nimi Home to inherit your active Home account and connect directly to your local Runtime.\n- **Web (Published)**: Open [overtone.nimi.xyz](https://overtone.nimi.xyz/) (or launch from [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone)) and sign in with your official Nimi account to connect to your primary PC Runtime. First-time access requires one-time source confirmation in Nimi Home on your primary PC; routine content updates reuse that grant unless the source or requested permissions change materially.\n- **Android Preview**: Remains a local test build and is not publicly released yet.\n\nKeep Nimi Home and Runtime running on your primary PC. If the Web connection drops briefly, keep the page open. After reconnecting to the same workspace, retry saving your edits or check the original job. Overtone does not restart generation automatically. Signing out, closing the page or switching to a different PC or access source clears unsaved edits. Open Nimi Center with the **Nimi** button on the side to manage your account. Signing out on the Web ends only this App's session.\n\n---\n\n## Creative Workflow\n\n### 1. Sound Coordinates & Three Musical Worlds\n- Enter a scene, feeling, or musical prompt—or use **Borrow a spark** and **Collide ideas** for quick inspiration.\n- Drag the marker on the 2D **Sound coordinates** graphic score pad to steer creative intent (coordinates guide the creative prompt rather than acting as exact acoustic parameters):\n  - **Horizontal axis (Energy)**: Moves from weightless stillness to full-force drive.\n  - **Vertical axis (Surprise)**: Moves from familiar structures to adventurous genre crossings.\n- Click **Explore 3 directions** to generate three genuinely distinct musical worlds with arrangement briefs and lyric sketches—or open **Sound notes & lyrics** directly to write manually.\n\n### 2. Sketches & Full Song Arrangement\n- **Audition sketches**: Apply any direction and render a short sketch; completed takes record their actual rendered duration.\n- **Expand into a full song**: Pick any promising recording and switch to **Make a song**. Choose a target length budget (1:30, 2:00, or 3:00) and expand the idea into 6–8 sections (Intro, Verses, Choruses, Bridge, Outro).\n- **Refine every section**: Edit arrangement notes and sung lyrics section by section before clicking **Generate the song** (duration is a generation budget; the song may finish earlier).\n\n### 3. Recording Shelf, A/B Audition & Lossless Trim Export\n- **Non-destructive takes**: Every generated, imported, separated, converted, or locally mixed audio take stays on the right-hand recording shelf with favorites, renaming, and discard controls.\n- **Position-matched A/B audition**: Assign **A** and **B** beside any two takes to compare them seamlessly at the current playhead (or from the beginning if the target take is shorter).\n- **Waveform playback, trim & export**: Loop selections, audition at 0.75× / 1× / 1.25× speed, and trim waveforms without altering original files (playback speed and volume never affect exported audio). Desktop reveals original or trimmed WAV files in your file manager; Web downloads actual audio or score files directly in the browser.\n\n### 4. ABC / MIDI Scores & Score-Conditioned Generation\n- **Import & render**: Import MP3, WAV, or FLAC recordings (up to 10 minutes / 512 MiB) and ABC or MIDI scores (up to 1 MiB) with built-in staff notation rendering.\n- **Edit melodies & preview**: Derive an editable melody copy to edit pitches, beat timing, chords, tempo, and key on the melody roll, audition before/after changes with the built-in local synthesizer, and review explicit conversion losses.\n- **Generate from score**: When your configured `music.generate` route supports score conditioning, select any saved score as the input for your next music generation.\n\n### 5. Audio Lab\n- **Find the score in a recording (`music.transcribe`)**: Extract an editable ABC score sketch from a recording or time range (notes and chords are model estimates; review against the original audio).\n- **Separate vocals and background (`audio.separate`)**: Split a recording or range into vocal and backing stems (plus drums, bass, and other stems when supported by your selected implementation) while keeping the source intact.\n- **Voice conversion (`audio.voice.convert`)**: Pick a source vocal, a separate project recording as the target voice reference, and an accompaniment track to keep (with optional semitone shift). Overtone renders the converted vocal and mixes it locally with the kept accompaniment without modifying existing recordings.\n\n---\n\n## Primary PC & Model Configuration\n\nPrepare local models or cloud connectors in Nimi Home on your primary PC. Open Nimi Center with the **Nimi** button on the side to choose a model for each tool. When a tool needs a model, its selection button opens that choice directly. For example, **Choose a music model** opens music generation settings and keeps the score you’re editing in place.\n\n- **`text.generate` (for direction exploration & song arrangement)**: Generates three musical directions, section plans, and lyric drafts (manual writing does not require text generation).\n- **`music.generate` (for audio rendering)**: Renders sketches, full songs, and score-conditioned tracks.\n- **`music.transcribe` (optional)**: Estimates editable ABC scores from saved recordings.\n- **`audio.separate` (optional)**: Separates recordings into vocals, background, and supported instrument stems.\n- **`audio.voice.convert` (optional)**: Converts a vocal track using another project recording as a voice reference.\n\n---\n\n## Data Handling, Recovery & Current Limitations\n\n- **Protected Storage & Routing**: Saved projects, scores, and audio assets live in protected Nimi App storage scoped to your account and Overtone on your primary PC. Each project document has a 16 MiB budget (audio and score asset bytes are stored separately). Browser Local Storage holds only non-secret UI preferences (language, light/dark scheme, and volume) and may persist after uninstall. On the local Android preview build, local playback and explicit system sharing stage temporary copies inside Android app cache (`overtone-media` / `overtone-exports`); after a successful share handoff, the staged cache copy may remain until Android evicts cache and the receiving app may save its own copy, while canonical files remain in protected Runtime storage on your primary PC. When you choose a Cloud route for a capability, the text or audio needed for that request is sent to your chosen provider; Local routes process on your primary PC.\n- **Unfinished Job Recovery**: Music generation, transcription, and voice conversion record a submission identity before running, and stem separation records its captured `jobId`. Reopening or reconnecting lets you check original jobs and save completed results without re-running the model, subject to Runtime and provider retention windows.\n- **Storage Cleanup**: **Clean up storage** in Preferences requires explicit confirmation to permanently delete superseded explorations and unreferenced files while protecting the active project, in-flight tasks, pending recovery entries, and explicit exports.\n- **Current Limitations**: General reference-audio remixing, audio continuation, multi-track DAW mixing, and Realm publishing are not supported. Transcription, timbre conversion, and full-song timing are model estimates rather than guaranteed reproductions. Avoid editing the same project concurrently from multiple clients, as concurrent edits are not auto-merged.\n\n---\n\n## Help & Feedback\n\nIf you encounter setup, connection, or playback issues, first check that Nimi Home and Runtime are running on your primary PC and check the selected models using the **Nimi** button on the side. You can report issues or read engineering documentation on [GitHub](https://github.com/nimiplatform/nimiapp-overtone) or open an issue at [GitHub Issues](https://github.com/nimiplatform/nimiapp-overtone/issues).\n",
-          "summary": "AI music studio powered by your personal Runtime—explore musical directions on a 2D sound coordinate pad, arrange full songs and lyrics, A/B audition takes, edit ABC/MIDI scores, and run stem separation, transcription, and voice conversion."
+          "summary": "AI music studio powered by your personal Runtime—explore musical directions on a 2D sound coordinate pad, arrange full songs and lyrics, A/B audition takes, edit ABC/MIDI scores, and run stem separation, transcription, and voice conversion.",
+          "introduction_markdown": "# Nimi Overtone User Guide\n\nWrite a few lines of lyrics or import a recording. Arrange sections, edit an ABC or MIDI score and switch between takes to hear which version works best.\n\n## Connection, Platforms & Account\n\n- **Desktop (macOS / Windows)**: Launch from Nimi Home to inherit your active Home account and connect directly to your local Runtime.\n- **Web (Published)**: Open [overtone.nimi.xyz](https://overtone.nimi.xyz/) (or launch from [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone)) and sign in with your official Nimi account to connect to your primary PC Runtime. First-time access requires one-time source confirmation in Nimi Home on your primary PC; routine content updates reuse that grant unless the source or requested permissions change materially.\n- **Android Preview**: Remains a local test build and is not publicly released yet.\n\nKeep Nimi Home and Runtime running on your primary PC. If the Web connection drops briefly, keep the page open. After reconnecting to the same workspace, retry saving your edits or check the original job. Overtone does not restart generation automatically. Signing out, closing the page or switching to a different PC or access source clears unsaved edits. Open Nimi Center with the **Nimi** button on the side to manage your account. Signing out on the Web ends only this App's session.\n\n---\n\n## Creative Workflow\n\n### 1. Sound Coordinates & Three Musical Worlds\n- Enter a scene, feeling, or musical prompt—or use **Borrow a spark** and **Collide ideas** for quick inspiration.\n- Drag the marker on the 2D **Sound coordinates** graphic score pad to steer creative intent (coordinates guide the creative prompt rather than acting as exact acoustic parameters):\n  - **Horizontal axis (Energy)**: Moves from weightless stillness to full-force drive.\n  - **Vertical axis (Surprise)**: Moves from familiar structures to adventurous genre crossings.\n- Click **Explore 3 directions** to generate three genuinely distinct musical worlds with arrangement briefs and lyric sketches—or open **Sound notes & lyrics** directly to write manually.\n\n### 2. Sketches & Full Song Arrangement\n- **Audition sketches**: Apply any direction and render a short sketch; completed takes record their actual rendered duration.\n- **Expand into a full song**: Pick any promising recording and switch to **Make a song**. Choose a target length budget (1:30, 2:00, or 3:00) and expand the idea into 6–8 sections (Intro, Verses, Choruses, Bridge, Outro).\n- **Refine every section**: Edit arrangement notes and sung lyrics section by section before clicking **Generate the song** (duration is a generation budget; the song may finish earlier).\n\n### 3. Recording Shelf, A/B Audition & Lossless Trim Export\n- **Non-destructive takes**: Every generated, imported, separated, converted, or locally mixed audio take stays on the right-hand recording shelf with favorites, renaming, and discard controls.\n- **Position-matched A/B audition**: Assign **A** and **B** beside any two takes to compare them seamlessly at the current playhead (or from the beginning if the target take is shorter).\n- **Waveform playback, trim & export**: Loop selections, audition at 0.75× / 1× / 1.25× speed, and trim waveforms without altering original files (playback speed and volume never affect exported audio). Desktop reveals original or trimmed WAV files in your file manager; Web downloads actual audio or score files directly in the browser.\n\n### 4. ABC / MIDI Scores & Score-Conditioned Generation\n- **Import & render**: Import MP3, WAV, or FLAC recordings (up to 10 minutes / 512 MiB) and ABC or MIDI scores (up to 1 MiB) with built-in staff notation rendering.\n- **Edit melodies & preview**: Derive an editable melody copy to edit pitches, beat timing, chords, tempo, and key on the melody roll, audition before/after changes with the built-in local synthesizer, and review explicit conversion losses.\n- **Generate from score**: When your configured `music.generate` route supports score conditioning, select any saved score as the input for your next music generation.\n\n### 5. Audio Lab\n- **Find the score in a recording (`music.transcribe`)**: Extract an editable ABC score sketch from a recording or time range (notes and chords are model estimates; review against the original audio).\n- **Separate vocals and background (`audio.separate`)**: Split a recording or range into vocal and backing stems (plus drums, bass, and other stems when supported by your selected implementation) while keeping the source intact.\n- **Voice conversion (`audio.voice.convert`)**: Pick a source vocal, a separate project recording as the target voice reference, and an accompaniment track to keep (with optional semitone shift). Overtone renders the converted vocal and mixes it locally with the kept accompaniment without modifying existing recordings.\n\n---\n\n## Primary PC & Model Configuration\n\nPrepare local models or cloud connectors in Nimi Home on your primary PC. Open Nimi Center with the **Nimi** button on the side to choose a model for each tool. When a tool needs a model, its selection button opens that choice directly. For example, **Choose a music model** opens music generation settings and keeps the score you’re editing in place.\n\n- **`text.generate` (for direction exploration & song arrangement)**: Generates three musical directions, section plans, and lyric drafts (manual writing does not require text generation).\n- **`music.generate` (for audio rendering)**: Renders sketches, full songs, and score-conditioned tracks.\n- **`music.transcribe` (optional)**: Estimates editable ABC scores from saved recordings.\n- **`audio.separate` (optional)**: Separates recordings into vocals, background, and supported instrument stems.\n- **`audio.voice.convert` (optional)**: Converts a vocal track using another project recording as a voice reference.\n\n---\n\n## Data Handling, Recovery & Current Limitations\n\n- **Protected Storage & Routing**: Saved projects, scores, and audio assets live in protected Nimi App storage scoped to your account and Overtone on your primary PC. Each project document has a 16 MiB budget (audio and score asset bytes are stored separately). Browser Local Storage holds only non-secret UI preferences (language, light/dark scheme, and volume) and may persist after uninstall. On the local Android preview build, local playback and explicit system sharing stage temporary copies inside Android app cache (`overtone-media` / `overtone-exports`); after a successful share handoff, the staged cache copy may remain until Android evicts cache and the receiving app may save its own copy, while canonical files remain in protected Runtime storage on your primary PC. When you choose a Cloud route for a capability, the text or audio needed for that request is sent to your chosen provider; Local routes process on your primary PC.\n- **Unfinished Job Recovery**: Music generation, transcription, and voice conversion record a submission identity before running, and stem separation records its captured `jobId`. Reopening or reconnecting lets you check original jobs and save completed results without re-running the model, subject to Runtime and provider retention windows.\n- **Storage Cleanup**: **Clean up storage** in Preferences requires explicit confirmation to permanently delete superseded explorations and unreferenced files while protecting the active project, in-flight tasks, pending recovery entries, and explicit exports.\n- **Current Limitations**: General reference-audio remixing, audio continuation, multi-track DAW mixing, and Realm publishing are not supported. Transcription, timbre conversion, and full-song timing are model estimates rather than guaranteed reproductions. Avoid editing the same project concurrently from multiple clients, as concurrent edits are not auto-merged.\n\n---\n\n## Help & Feedback\n\nIf you encounter setup, connection, or playback issues, first check that Nimi Home and Runtime are running on your primary PC and check the selected models using the **Nimi** button on the side. You can report issues or read engineering documentation on [GitHub](https://github.com/nimiplatform/nimiapp-overtone) or open an issue at [GitHub Issues](https://github.com/nimiplatform/nimiapp-overtone/issues).\n"
+        },
+        "zh": {
+          "display_name": "Nimi Overtone",
+          "summary": "以个人 Runtime 为核心的 AI 音乐创作工坊：通过声音坐标探索多方向灵感、编排完整曲目与歌词、A/B 对比试听、编辑 ABC/MIDI 乐谱，并支持分轨、转谱与参考录音换声。",
+          "introduction_markdown": "# Overtone (泛音) 使用指南\n\n写几句歌词，或导入一段录音。编排段落、编辑 ABC 或 MIDI 乐谱后，在录音架上切换版本，听听哪一版更合适。\n\n## 连接、平台与账号\n\n- **桌面版（macOS / Windows）**：从 Nimi Home 打开，沿用 Home 当前登录账号，直接连接本机 Runtime。\n- **网页版（已上线）**：可从 [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone) 进入 [overtone.nimi.xyz](https://overtone.nimi.xyz/)，通过 Nimi 官方登录连接此账号的主 PC Runtime。首次接入该来源需要在主 PC 的 Nimi Home 设置中确认一次；普通内容更新沿用原授权，来源或权限声明发生实质变更时会再次提示确认。\n- **Android 测试版**：目前仍为本地测试形态，尚未公开发布。\n\n使用期间请保持主 PC 上的 Nimi Home 和 Runtime 运行。网页短暂断线时请保持页面打开，重新连回同一工作区后可重试保存或查询原任务。Overtone 不会自动重新生成。退出账号、关闭页面、更换主 PC 或切换接入来源会清除未保存的编辑。点侧边的 **Nimi** 按钮打开 Nimi Center 即可管理账号。网页版退出只结束此应用的会话。\n\n---\n\n## 创作流程概览\n\n### 1. 声音坐标与方向探索\n- 输入一句画面、情绪或灵感词（也可以点击「借点灵感」或「碰撞一下」获取启发）。\n- 在蓝色**声音坐标盘**上拖动坐标点，传达你的创作倾向（坐标用于引导生成提示，而非精确声学参数控制）：\n  - **横轴（能量）**：调节期望的节奏律动与推进烈度。\n  - **纵轴（意外感）**：调节从亲切熟悉到大胆破格的风格跨度。\n- 点击 **探索三种可能**，AI 会生成 3 个风格迥异的音乐方向、编排简报与歌词草稿；你也可以跳过探索，直接打开「声音笔记与歌词」自由编写。\n\n### 2. 试听小样与完整歌曲编排\n- **试听小样**：采纳任意方向后生成短试听，完成后记录实际音频时长。\n- **展开为完整歌曲**：选中任意有潜力的录音，进入「写完这首歌」阶段，选择目标时长预算（1.5 分钟、2 分钟或 3 分钟），将想法展开为前奏、主歌、副歌、桥段与尾声等 6–8 个段落。\n- **逐段打磨**：分别编辑每一段的配器意图与演唱歌词，就绪后点击 **生成完整歌曲**（时长为生成预算，实际曲目可能提前结束）。\n\n### 3. 录音架、A/B 对比与无损裁剪导出\n- **非破坏性多版本管理**：每次成功生成、导入录音或本地混音的结果，都会作为独立版本保存在右侧录音架中，支持收藏、重命名与废弃。\n- **A/B 对比试听**：在两段录音旁点选 **A / B** 即可快速切换对比。若当前播放进度在目标录音的有效范围内，会沿用当前进度无缝接续；超出范围则从目标录音起点开始。\n- **波形试听、裁剪与导出**：支持区间循环、0.75×/1×/1.25× 变速与波形区间裁剪（试听变速与音量调节不改变导出音频）。桌面版可通过「打开原音频文件位置」定位原文件，或将裁剪片段另存为独立 WAV 文件；网页版直接下载实际音频或乐谱文件，不打开 PC 文件管理器。\n\n### 4. ABC / MIDI 乐谱与按谱生成\n- **导入与渲染**：支持导入 MP3、WAV 或 FLAC 录音（最长 10 分钟、最大 512 MiB），以及 ABC / MIDI 乐谱文件（最大 1 MiB），并在工作区内渲染标准五线谱。\n- **旋律编辑与预听**：从乐谱生成可编辑的旋律副本，在钢琴卷帘网格中调整音高、节拍、调号、速度与和弦标记，用内置本地合成器对比修改前后的听感，并显式查看转换差异。\n- **按谱生成**：当所选 `music.generate` 配置支持乐谱条件时，可直接将选定乐谱作为下一次音乐生成的输入条件。\n\n### 5. 进阶音频实验室\n- **从录音提取乐谱（`music.transcribe`）**：对选定录音或时间区间提取可编辑的 ABC 简谱/乐谱草稿（音符与和弦为模型估算，建议对照原录音核对）。\n- **分离人声与背景（`audio.separate`）**：将录音或选定区间分离为人声与伴奏音轨（模型支持时可同时分离鼓、贝斯等乐器声部），原录音保持完好。\n- **参考录音换声（`audio.voice.convert`）**：分别指定源人声、目标音色参考录音与要保留的伴奏（可选半音移调），生成换声人声并自动与保留伴奏在本地对齐混音，原录音与伴奏均不被改写。\n\n---\n\n## 主机与模型配置要求\n\n先在主 PC 的 Nimi Home 中准备本地模型或云端连接，再点侧边的 **Nimi** 按钮打开 Nimi Center，为各项工具分别选择模型。如果某项工具缺少模型，点工具旁的选择按钮即可直达对应设置。例如，编辑乐谱时点「选择音乐模型」，会打开音乐生成设置，保留正在编辑的乐谱。\n\n- **`text.generate`（文字生成，探索与编排需要）**：生成三组音乐方向、编排方案与歌词建议（手工编写提示与歌词不强制要求）。\n- **`music.generate`（音乐生成，生成音频需要）**：渲染试听小样、完整歌曲及按谱生成音频。\n- **`music.transcribe`（录音转谱，可选）**：从已有录音估算可编辑的 ABC 乐谱草稿。\n- **`audio.separate`（人声分轨，可选）**：将录音分离为人声、伴奏及可选乐器声部。\n- **`audio.voice.convert`（参考录音换声，可选）**：以另一段项目录音为音色参考转换人声。\n\n---\n\n## 数据去向、恢复与当前限制\n\n- **受保护存储与路由**：已保存的项目文档、乐谱与音频均通过 Nimi 存放在主 PC 上当前账号、此 App 的受保护存储中；单个项目文档预算为 16 MiB（音频与乐谱字节单独计算）。浏览器 Local Storage 仅保存界面语言、浅/深色主题与音量等非敏感偏好，卸载应用后可能保留。Android 本地测试端在播放或显式系统分享时会在应用沙箱缓存目录（`overtone-media` / `overtone-exports`）暂存音频或乐谱临时副本；分享成功后缓存副本会保留至 Android 系统回收，且接收方应用可能另行保存副本，权威文件始终位于主 PC 受保护存储中。若所选能力使用 Cloud 路由，当次生成所需的文本或音频会发送给所选云端服务商；使用 Local 路由则在主 PC 本地处理。\n- **未完成任务恢复**：音乐生成、转谱与换声在提交前记录提交标识，分轨在捕获 `jobId` 后记录任务；重开应用或重连后可查询原任务并保存结果，不重复提交模型。能否恢复受服务端保留期限与任务状态限制，超时或未确认停止的任务无法保证恢复或免除服务商计费。\n- **存储清理**：偏好设置中的「清理存储」需经二次确认，用于永久删除已替换的旧探索及无引用文件；清理会自动保护当前项目、在途操作、待恢复记录与明确导出的文件。\n- **当前限制**：尚不支持通用音频续写、通用参考音频 remix、通用多轨混音工作站或 Realm 社区发布；请避免在多个终端同时编辑同一项目，并发修改不会自动合并。\n\n---\n\n## 帮助与反馈\n\n如遇到模型配置、连接或使用问题，请先检查主 PC 的 Nimi Home 运行状态，再点侧边的 Nimi 按钮检查所选模型，也可前往 [GitHub 仓库](https://github.com/nimiplatform/nimiapp-overtone) 或 [问题反馈页](https://github.com/nimiplatform/nimiapp-overtone/issues) 提交说明。\n"
         },
         "zh-CN": {
           "display_name": "Nimi Overtone",
-          "introduction_markdown": "# Overtone (泛音) 使用指南\n\n写几句歌词，或导入一段录音。编排段落、编辑 ABC 或 MIDI 乐谱后，在录音架上切换版本，听听哪一版更合适。\n\n## 连接、平台与账号\n\n- **桌面版（macOS / Windows）**：从 Nimi Home 打开，沿用 Home 当前登录账号，直接连接本机 Runtime。\n- **网页版（已上线）**：可从 [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone) 进入 [overtone.nimi.xyz](https://overtone.nimi.xyz/)，通过 Nimi 官方登录连接此账号的主 PC Runtime。首次接入该来源需要在主 PC 的 Nimi Home 设置中确认一次；普通内容更新沿用原授权，来源或权限声明发生实质变更时会再次提示确认。\n- **Android 测试版**：目前仍为本地测试形态，尚未公开发布。\n\n使用期间请保持主 PC 上的 Nimi Home 和 Runtime 运行。网页短暂断线时请保持页面打开，重新连回同一工作区后可重试保存或查询原任务。Overtone 不会自动重新生成。退出账号、关闭页面、更换主 PC 或切换接入来源会清除未保存的编辑。点侧边的 **Nimi** 按钮打开 Nimi Center 即可管理账号。网页版退出只结束此应用的会话。\n\n---\n\n## 创作流程概览\n\n### 1. 声音坐标与方向探索\n- 输入一句画面、情绪或灵感词（也可以点击「借点灵感」或「碰撞一下」获取启发）。\n- 在蓝色**声音坐标盘**上拖动坐标点，传达你的创作倾向（坐标用于引导生成提示，而非精确声学参数控制）：\n  - **横轴（能量）**：调节期望的节奏律动与推进烈度。\n  - **纵轴（意外感）**：调节从亲切熟悉到大胆破格的风格跨度。\n- 点击 **探索三种可能**，AI 会生成 3 个风格迥异的音乐方向、编排简报与歌词草稿；你也可以跳过探索，直接打开「声音笔记与歌词」自由编写。\n\n### 2. 试听小样与完整歌曲编排\n- **试听小样**：采纳任意方向后生成短试听，完成后记录实际音频时长。\n- **展开为完整歌曲**：选中任意有潜力的录音，进入「写完这首歌」阶段，选择目标时长预算（1.5 分钟、2 分钟或 3 分钟），将想法展开为前奏、主歌、副歌、桥段与尾声等 6–8 个段落。\n- **逐段打磨**：分别编辑每一段的配器意图与演唱歌词，就绪后点击 **生成完整歌曲**（时长为生成预算，实际曲目可能提前结束）。\n\n### 3. 录音架、A/B 对比与无损裁剪导出\n- **非破坏性多版本管理**：每次成功生成、导入录音或本地混音的结果，都会作为独立版本保存在右侧录音架中，支持收藏、重命名与废弃。\n- **A/B 对比试听**：在两段录音旁点选 **A / B** 即可快速切换对比。若当前播放进度在目标录音的有效范围内，会沿用当前进度无缝接续；超出范围则从目标录音起点开始。\n- **波形试听、裁剪与导出**：支持区间循环、0.75×/1×/1.25× 变速与波形区间裁剪（试听变速与音量调节不改变导出音频）。桌面版可通过「打开原音频文件位置」定位原文件，或将裁剪片段另存为独立 WAV 文件；网页版直接下载实际音频或乐谱文件，不打开 PC 文件管理器。\n\n### 4. ABC / MIDI 乐谱与按谱生成\n- **导入与渲染**：支持导入 MP3、WAV 或 FLAC 录音（最长 10 分钟、最大 512 MiB），以及 ABC / MIDI 乐谱文件（最大 1 MiB），并在工作区内渲染标准五线谱。\n- **旋律编辑与预听**：从乐谱生成可编辑的旋律副本，在钢琴卷帘网格中调整音高、节拍、调号、速度与和弦标记，用内置本地合成器对比修改前后的听感，并显式查看转换差异。\n- **按谱生成**：当所选 `music.generate` 配置支持乐谱条件时，可直接将选定乐谱作为下一次音乐生成的输入条件。\n\n### 5. 进阶音频实验室\n- **从录音提取乐谱（`music.transcribe`）**：对选定录音或时间区间提取可编辑的 ABC 简谱/乐谱草稿（音符与和弦为模型估算，建议对照原录音核对）。\n- **分离人声与背景（`audio.separate`）**：将录音或选定区间分离为人声与伴奏音轨（模型支持时可同时分离鼓、贝斯等乐器声部），原录音保持完好。\n- **参考录音换声（`audio.voice.convert`）**：分别指定源人声、目标音色参考录音与要保留的伴奏（可选半音移调），生成换声人声并自动与保留伴奏在本地对齐混音，原录音与伴奏均不被改写。\n\n---\n\n## 主机与模型配置要求\n\n先在主 PC 的 Nimi Home 中准备本地模型或云端连接，再点侧边的 **Nimi** 按钮打开 Nimi Center，为各项工具分别选择模型。如果某项工具缺少模型，点工具旁的选择按钮即可直达对应设置。例如，编辑乐谱时点「选择音乐模型」，会打开音乐生成设置，保留正在编辑的乐谱。\n\n- **`text.generate`（文字生成，探索与编排需要）**：生成三组音乐方向、编排方案与歌词建议（手工编写提示与歌词不强制要求）。\n- **`music.generate`（音乐生成，生成音频需要）**：渲染试听小样、完整歌曲及按谱生成音频。\n- **`music.transcribe`（录音转谱，可选）**：从已有录音估算可编辑的 ABC 乐谱草稿。\n- **`audio.separate`（人声分轨，可选）**：将录音分离为人声、伴奏及可选乐器声部。\n- **`audio.voice.convert`（参考录音换声，可选）**：以另一段项目录音为音色参考转换人声。\n\n---\n\n## 数据去向、恢复与当前限制\n\n- **受保护存储与路由**：已保存的项目文档、乐谱与音频均通过 Nimi 存放在主 PC 上当前账号、此 App 的受保护存储中；单个项目文档预算为 16 MiB（音频与乐谱字节单独计算）。浏览器 Local Storage 仅保存界面语言、浅/深色主题与音量等非敏感偏好，卸载应用后可能保留。Android 本地测试端在播放或显式系统分享时会在应用沙箱缓存目录（`overtone-media` / `overtone-exports`）暂存音频或乐谱临时副本；分享成功后缓存副本会保留至 Android 系统回收，且接收方应用可能另行保存副本，权威文件始终位于主 PC 受保护存储中。若所选能力使用 Cloud 路由，当次生成所需的文本或音频会发送给所选云端服务商；使用 Local 路由则在主 PC 本地处理。\n- **未完成任务恢复**：音乐生成、转谱与换声在提交前记录提交标识，分轨在捕获 `jobId` 后记录任务；重开应用或重连后可查询原任务并保存结果，不重复提交模型。能否恢复受服务端保留期限与任务状态限制，超时或未确认停止的任务无法保证恢复或免除服务商计费。\n- **存储清理**：偏好设置中的「清理存储」需经二次确认，用于永久删除已替换的旧探索及无引用文件；清理会自动保护当前项目、在途操作、待恢复记录与明确导出的文件。\n- **当前限制**：尚不支持通用音频续写、通用参考音频 remix、通用多轨混音工作站或 Realm 社区发布；请避免在多个终端同时编辑同一项目，并发修改不会自动合并。\n\n---\n\n## 帮助与反馈\n\n如遇到模型配置、连接或使用问题，请先检查主 PC 的 Nimi Home 运行状态，再点侧边的 Nimi 按钮检查所选模型，也可前往 [GitHub 仓库](https://github.com/nimiplatform/nimiapp-overtone) 或 [问题反馈页](https://github.com/nimiplatform/nimiapp-overtone/issues) 提交说明。\n",
-          "summary": "以个人 Runtime 为核心的 AI 音乐创作工坊：通过声音坐标探索多方向灵感、编排完整曲目与歌词、A/B 对比试听、编辑 ABC/MIDI 乐谱，并支持分轨、转谱与参考录音换声。"
+          "summary": "以个人 Runtime 为核心的 AI 音乐创作工坊：通过声音坐标探索多方向灵感、编排完整曲目与歌词、A/B 对比试听、编辑 ABC/MIDI 乐谱，并支持分轨、转谱与参考录音换声。",
+          "introduction_markdown": "# Overtone (泛音) 使用指南\n\n写几句歌词，或导入一段录音。编排段落、编辑 ABC 或 MIDI 乐谱后，在录音架上切换版本，听听哪一版更合适。\n\n## 连接、平台与账号\n\n- **桌面版（macOS / Windows）**：从 Nimi Home 打开，沿用 Home 当前登录账号，直接连接本机 Runtime。\n- **网页版（已上线）**：可从 [nimi.ai/apps/overtone](https://nimi.ai/apps/overtone) 进入 [overtone.nimi.xyz](https://overtone.nimi.xyz/)，通过 Nimi 官方登录连接此账号的主 PC Runtime。首次接入该来源需要在主 PC 的 Nimi Home 设置中确认一次；普通内容更新沿用原授权，来源或权限声明发生实质变更时会再次提示确认。\n- **Android 测试版**：目前仍为本地测试形态，尚未公开发布。\n\n使用期间请保持主 PC 上的 Nimi Home 和 Runtime 运行。网页短暂断线时请保持页面打开，重新连回同一工作区后可重试保存或查询原任务。Overtone 不会自动重新生成。退出账号、关闭页面、更换主 PC 或切换接入来源会清除未保存的编辑。点侧边的 **Nimi** 按钮打开 Nimi Center 即可管理账号。网页版退出只结束此应用的会话。\n\n---\n\n## 创作流程概览\n\n### 1. 声音坐标与方向探索\n- 输入一句画面、情绪或灵感词（也可以点击「借点灵感」或「碰撞一下」获取启发）。\n- 在蓝色**声音坐标盘**上拖动坐标点，传达你的创作倾向（坐标用于引导生成提示，而非精确声学参数控制）：\n  - **横轴（能量）**：调节期望的节奏律动与推进烈度。\n  - **纵轴（意外感）**：调节从亲切熟悉到大胆破格的风格跨度。\n- 点击 **探索三种可能**，AI 会生成 3 个风格迥异的音乐方向、编排简报与歌词草稿；你也可以跳过探索，直接打开「声音笔记与歌词」自由编写。\n\n### 2. 试听小样与完整歌曲编排\n- **试听小样**：采纳任意方向后生成短试听，完成后记录实际音频时长。\n- **展开为完整歌曲**：选中任意有潜力的录音，进入「写完这首歌」阶段，选择目标时长预算（1.5 分钟、2 分钟或 3 分钟），将想法展开为前奏、主歌、副歌、桥段与尾声等 6–8 个段落。\n- **逐段打磨**：分别编辑每一段的配器意图与演唱歌词，就绪后点击 **生成完整歌曲**（时长为生成预算，实际曲目可能提前结束）。\n\n### 3. 录音架、A/B 对比与无损裁剪导出\n- **非破坏性多版本管理**：每次成功生成、导入录音或本地混音的结果，都会作为独立版本保存在右侧录音架中，支持收藏、重命名与废弃。\n- **A/B 对比试听**：在两段录音旁点选 **A / B** 即可快速切换对比。若当前播放进度在目标录音的有效范围内，会沿用当前进度无缝接续；超出范围则从目标录音起点开始。\n- **波形试听、裁剪与导出**：支持区间循环、0.75×/1×/1.25× 变速与波形区间裁剪（试听变速与音量调节不改变导出音频）。桌面版可通过「打开原音频文件位置」定位原文件，或将裁剪片段另存为独立 WAV 文件；网页版直接下载实际音频或乐谱文件，不打开 PC 文件管理器。\n\n### 4. ABC / MIDI 乐谱与按谱生成\n- **导入与渲染**：支持导入 MP3、WAV 或 FLAC 录音（最长 10 分钟、最大 512 MiB），以及 ABC / MIDI 乐谱文件（最大 1 MiB），并在工作区内渲染标准五线谱。\n- **旋律编辑与预听**：从乐谱生成可编辑的旋律副本，在钢琴卷帘网格中调整音高、节拍、调号、速度与和弦标记，用内置本地合成器对比修改前后的听感，并显式查看转换差异。\n- **按谱生成**：当所选 `music.generate` 配置支持乐谱条件时，可直接将选定乐谱作为下一次音乐生成的输入条件。\n\n### 5. 进阶音频实验室\n- **从录音提取乐谱（`music.transcribe`）**：对选定录音或时间区间提取可编辑的 ABC 简谱/乐谱草稿（音符与和弦为模型估算，建议对照原录音核对）。\n- **分离人声与背景（`audio.separate`）**：将录音或选定区间分离为人声与伴奏音轨（模型支持时可同时分离鼓、贝斯等乐器声部），原录音保持完好。\n- **参考录音换声（`audio.voice.convert`）**：分别指定源人声、目标音色参考录音与要保留的伴奏（可选半音移调），生成换声人声并自动与保留伴奏在本地对齐混音，原录音与伴奏均不被改写。\n\n---\n\n## 主机与模型配置要求\n\n先在主 PC 的 Nimi Home 中准备本地模型或云端连接，再点侧边的 **Nimi** 按钮打开 Nimi Center，为各项工具分别选择模型。如果某项工具缺少模型，点工具旁的选择按钮即可直达对应设置。例如，编辑乐谱时点「选择音乐模型」，会打开音乐生成设置，保留正在编辑的乐谱。\n\n- **`text.generate`（文字生成，探索与编排需要）**：生成三组音乐方向、编排方案与歌词建议（手工编写提示与歌词不强制要求）。\n- **`music.generate`（音乐生成，生成音频需要）**：渲染试听小样、完整歌曲及按谱生成音频。\n- **`music.transcribe`（录音转谱，可选）**：从已有录音估算可编辑的 ABC 乐谱草稿。\n- **`audio.separate`（人声分轨，可选）**：将录音分离为人声、伴奏及可选乐器声部。\n- **`audio.voice.convert`（参考录音换声，可选）**：以另一段项目录音为音色参考转换人声。\n\n---\n\n## 数据去向、恢复与当前限制\n\n- **受保护存储与路由**：已保存的项目文档、乐谱与音频均通过 Nimi 存放在主 PC 上当前账号、此 App 的受保护存储中；单个项目文档预算为 16 MiB（音频与乐谱字节单独计算）。浏览器 Local Storage 仅保存界面语言、浅/深色主题与音量等非敏感偏好，卸载应用后可能保留。Android 本地测试端在播放或显式系统分享时会在应用沙箱缓存目录（`overtone-media` / `overtone-exports`）暂存音频或乐谱临时副本；分享成功后缓存副本会保留至 Android 系统回收，且接收方应用可能另行保存副本，权威文件始终位于主 PC 受保护存储中。若所选能力使用 Cloud 路由，当次生成所需的文本或音频会发送给所选云端服务商；使用 Local 路由则在主 PC 本地处理。\n- **未完成任务恢复**：音乐生成、转谱与换声在提交前记录提交标识，分轨在捕获 `jobId` 后记录任务；重开应用或重连后可查询原任务并保存结果，不重复提交模型。能否恢复受服务端保留期限与任务状态限制，超时或未确认停止的任务无法保证恢复或免除服务商计费。\n- **存储清理**：偏好设置中的「清理存储」需经二次确认，用于永久删除已替换的旧探索及无引用文件；清理会自动保护当前项目、在途操作、待恢复记录与明确导出的文件。\n- **当前限制**：尚不支持通用音频续写、通用参考音频 remix、通用多轨混音工作站或 Realm 社区发布；请避免在多个终端同时编辑同一项目，并发修改不会自动合并。\n\n---\n\n## 帮助与反馈\n\n如遇到模型配置、连接或使用问题，请先检查主 PC 的 Nimi Home 运行状态，再点侧边的 Nimi 按钮检查所选模型，也可前往 [GitHub 仓库](https://github.com/nimiplatform/nimiapp-overtone) 或 [问题反馈页](https://github.com/nimiplatform/nimiapp-overtone/issues) 提交说明。\n"
         }
       }
     },
-    "pc_target_releases": {
-      "desktop-universal": {
-        "version": "0.1.11",
-        "size": 907198,
-        "os": "any",
-        "arch": "any",
-        "runtime_kind": "managed-web"
+    "ai_slots": [
+      {
+        "slot_id": "text",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Text generation"
+      },
+      {
+        "slot_id": "music",
+        "capability_contract": "music.generate",
+        "required": true,
+        "label": "Music generation"
+      },
+      {
+        "slot_id": "transcribe",
+        "capability_contract": "music.transcribe",
+        "required": false,
+        "label": "Recording transcription"
+      },
+      {
+        "slot_id": "voice-convert",
+        "capability_contract": "audio.voice.convert",
+        "required": false,
+        "label": "Voice conversion"
+      },
+      {
+        "slot_id": "separate",
+        "capability_contract": "audio.separate",
+        "required": false,
+        "label": "Stem separation"
       }
-    }
+    ],
+    "carriers": [
+      "managed-web",
+      "web",
+      "mobile"
+    ],
+    "access_mode": "auth-required"
   }
 }

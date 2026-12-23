@@ -11,7 +11,7 @@
 在 React 19 项目中安装 **Tailwind CSS v4**（如 `tailwindcss` 与 `@tailwindcss/vite`）及[配套版本](/zh/start/install#packages)的 Kit。检查 `react` 和 `react-dom` 是否满足 `^19.0.0`。
 
 ```bash
-pnpm add @nimiplatform/kit@0.27.0
+pnpm add @nimiplatform/kit@0.27.1
 ```
 
 在样式入口先引入 Tailwind v4，再引入 Kit 的样式与基础主题文件：

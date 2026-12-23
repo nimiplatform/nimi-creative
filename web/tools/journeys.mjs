@@ -3,7 +3,13 @@ import { chromium, webkit, firefox } from 'playwright'
 import fs from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const base = process.env.BASE_URL || 'http://localhost:4414'
-const appCount = JSON.parse(await fs.readFile('content/revision.json', 'utf8')).slugs.length
+const slugs = JSON.parse(await fs.readFile('content/revision.json', 'utf8')).slugs
+const appCount = slugs.length
+const optionalDesktop = (
+  await Promise.all(
+    slugs.map(async (s) => JSON.parse(await fs.readFile(`content/apps/${s}.json`, 'utf8'))),
+  )
+).filter((a) => a.technical?.ai_slots && !a.technical.ai_slots.some((s) => s.required)).length
 const publicEditions = JSON.parse(await fs.readFile('content/editions.json', 'utf8'))
 const accessibleWeb = Object.values(publicEditions).filter((e) => e.verified).length
 const engines = { chromium, webkit, firefox }
@@ -118,7 +124,8 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         assert.equal(await p.locator('.app-card:visible').count(), appCount)
         await click('.more-filters')
         await p.selectOption('[name=setup]', 'optional')
-        assert.equal(await p.locator('.app-card:visible').count(), 2)
+        assert.ok(optionalDesktop > 0)
+        assert.equal(await p.locator('.app-card:visible').count(), optionalDesktop)
         await p.selectOption('[name=setup]', '')
         await p.selectOption('[name=platform]', 'web')
         assert.equal(await p.locator('.app-card:visible').count(), accessibleWeb)

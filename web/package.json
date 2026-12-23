@@ -40,6 +40,7 @@
     "release": "npm run check:facts && npm run check:live && npm run build && npm run test:contract && npm run test:portal && npm run check:live",
     "test:portal": "node tools/portal-check.mjs",
     "test:cloudflare-preview": "node tools/cloudflare-preview-check.mjs",
+    "sync:manuscripts": "node tools/sync-manuscripts.mjs",
     "candidate": "node tools/deliver-candidate.mjs",
     "test:docs": "node tools/docs-audit.mjs",
     "review:wave": "node tools/review-wave.mjs",

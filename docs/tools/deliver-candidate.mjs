@@ -93,8 +93,11 @@ const manifest = {
   inputs: {
     manuscripts,
     packages: versions,
+    sourceBasisSchema: basis.schema || 1,
     sourceBasisCommit: basis.commit || basis.revision || null,
+    sourceBasisSummary: basis.summary || null,
     sourceBasisMappedObjects: Object.keys(basis.objects || {}).length,
+    impactedTopicsCount: (basis.impactedTopics || []).length,
   },
   summary: {
     totalFiles: files.length,

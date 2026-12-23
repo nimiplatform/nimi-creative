@@ -1,5 +1,4 @@
 {
-  "schema_version": 2,
   "app_id": "ai.nimi.openwhispr",
   "slug": "openwhispr",
   "publisher_id": "nimi-official",
@@ -31,20 +30,21 @@
   ],
   "pc_target_releases": {
     "windows-x86_64": {
-      "version": "1.12.8",
-      "size": 310550000,
+      "version": "1.12.9",
+      "size": 310759411,
       "os": "windows",
       "arch": "x86_64",
       "runtime_kind": "native"
     }
   },
+  "displayed_version": "1.12.9",
+  "web": null,
   "capabilities": [
     "audio.speaker.embed",
     "audio.transcribe",
     "text.embed",
     "text.generate"
   ],
-  "primary_genre": "audio-music",
   "secondary_genres": [],
   "tag_ids": [
     "voice",
@@ -52,56 +52,62 @@
     "notes",
     "text"
   ],
+  "active_revision": 1,
+  "published_at": "2026-12-14T19:07:00.314Z",
+  "updated_at": "2026-12-14T19:07:00.314Z",
+  "blocked": false,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/openwhispr",
+  "safety_summary": {
+    "version": "1.12.9",
+    "declared": true
+  },
+  "primary_genre": "audio-music",
   "accent_color": "#4577E9",
   "surface_tone": "dark",
-  "has_storefront": true,
-  "active_revision": 1,
-  "updated_at": "2026-12-14T19:07:00.314Z",
-  "published_at": "2026-12-14T19:07:00.314Z",
-  "blocked": false,
   "media": {
     "icon": {
-      "default": {
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png",
-        "url": "https://media.nimi.ai/ai.nimi.openwhispr/f39932b242c4e06870ea7366386bd1100d48a4cd3109fedc258c35c40f5a112c.png"
-      },
       "alt": {
         "en": "OpenWhispr",
         "zh": "OpenWhispr"
+      },
+      "default": {
+        "url": "https://media.nimi.ai/ai.nimi.openwhispr/f39932b242c4e06870ea7366386bd1100d48a4cd3109fedc258c35c40f5a112c.png",
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png"
       }
     },
     "capsule_wide": {
+      "alt": {
+        "en": "OpenWhispr waveform on an indigo background",
+        "zh": "靛蓝色声波与 OpenWhispr 标志"
+      },
       "default": {
+        "url": "https://media.nimi.ai/ai.nimi.openwhispr/d941c038a09de3274a5e7d424357211ad06dae52e4034e32ea78297db8d1622e.webp",
         "width": 1280,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/ai.nimi.openwhispr/d941c038a09de3274a5e7d424357211ad06dae52e4034e32ea78297db8d1622e.webp",
         "variants": {
           "w480": "https://media.nimi.ai/ai.nimi.openwhispr/d941c038a09de3274a5e7d424357211ad06dae52e4034e32ea78297db8d1622e.w480.webp",
           "w960": "https://media.nimi.ai/ai.nimi.openwhispr/d941c038a09de3274a5e7d424357211ad06dae52e4034e32ea78297db8d1622e.w960.webp"
         }
-      },
-      "alt": {
-        "en": "OpenWhispr waveform on an indigo background",
-        "zh": "靛蓝色声波与 OpenWhispr 标志"
       }
     },
     "hero_banner": {
+      "alt": {
+        "en": "A blue OpenWhispr icon beside a ribbon of sound",
+        "zh": "蓝色 OpenWhispr 图标与声波线条"
+      },
       "default": {
+        "url": "https://media.nimi.ai/ai.nimi.openwhispr/e9a1c8a52ae156adec38b99c21b5c83a5a8300402ab9eb72a44eb96584ac670f.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
-        "url": "https://media.nimi.ai/ai.nimi.openwhispr/e9a1c8a52ae156adec38b99c21b5c83a5a8300402ab9eb72a44eb96584ac670f.webp",
         "variants": {
           "w480": "https://media.nimi.ai/ai.nimi.openwhispr/e9a1c8a52ae156adec38b99c21b5c83a5a8300402ab9eb72a44eb96584ac670f.w480.webp",
           "w960": "https://media.nimi.ai/ai.nimi.openwhispr/e9a1c8a52ae156adec38b99c21b5c83a5a8300402ab9eb72a44eb96584ac670f.w960.webp"
         }
-      },
-      "alt": {
-        "en": "A blue OpenWhispr icon beside a ribbon of sound",
-        "zh": "蓝色 OpenWhispr 图标与声波线条"
       },
       "focal_point": {
         "x": 0.75,
@@ -109,21 +115,10 @@
       }
     }
   },
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/openwhispr",
-  "safety_summary": {
-    "version": "1.12.8",
-    "declared": true
-  },
-  "displayed_version": "1.12.8",
-  "web": null,
+  "schema_version": 2,
   "detail_status": "published",
   "publisher": {
-    "schema_version": 2,
     "publisher_id": "nimi-official",
-    "github_namespaces": [
-      "nimiplatform"
-    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -134,11 +129,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party",
-    "avatar": null
+    "verification_tier": "first-party"
   },
   "storefront": {
     "app_id": "ai.nimi.openwhispr",
+    "rev": 1,
     "default_locale": "en",
     "primary_genre": "audio-music",
     "secondary_genres": [],
@@ -148,12 +143,14 @@
       "notes",
       "text"
     ],
+    "accent_color": "#4577E9",
+    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "OpenWhispr",
+        "tagline": "Turn recordings into notes",
         "summary": "Desktop voice dictation, multi-speaker meeting notes, audio transcription, and note-grounded AI chat powered by Nimi AI.",
         "introduction_markdown": "# OpenWhispr\n\nDictate into any application with a global shortcut, record multi-speaker meetings, transcribe imported audio or video files, and search or chat across your notes on desktop with Nimi AI.\n\n## Transcribe and take notes\n\n1. Open the **Nimi** button at the edge of the OpenWhispr control panel. Choose a transcription model for dictation. Editing, semantic note search and speaker matching use separate models you can set up as needed.\n2. Press your dictation shortcut to dictate directly into another application, start a meeting recording from **Notes**, or open **Upload** to import an audio or video file. Enable speaker detection when you want speaker turns and have configured a speaker recognition model.\n3. Open any saved note to read the transcript, run AI note actions, chat across your notes, edit, or export. Review names, numbers, and speaker labels before sharing.\n\n## Storage and accounts\n\nOpenWhispr stores notes, transcription history, retained recordings, and settings in its desktop app data directory. Local models configured in Nimi process audio and text on your computer; cloud models send only that task's input to the configured connector.\n\nOpenWhispr accounts, calendars, and team workspaces are optional business services managed in the desktop app. Check local recording laws and permissions before capturing a meeting.\n\nFor help, describe the action, selected model, and visible error, and remove private audio or account details. [OpenWhispr support](https://github.com/nimiplatform/openwhispr/issues)\n",
-        "tagline": "Turn recordings into notes",
         "highlights": [
           {
             "id": "recorded-speech",
@@ -170,9 +167,9 @@
       },
       "zh": {
         "display_name": "OpenWhispr",
+        "tagline": "把录音变成笔记",
         "summary": "由 Nimi AI 驱动的桌面语音听写、多说话人会议笔记、音频转写与基于笔记的 AI 对话应用。",
         "introduction_markdown": "# OpenWhispr\n\n在桌面端使用 Nimi AI 进行全局快捷键听写、多说话人会议记录、音视频文件转写，以及基于笔记的搜索与 AI 对话。\n\n## 开始转写与记录笔记\n\n1. 在 OpenWhispr 控制面板边缘点击 **Nimi** 按钮，先选择听写所需的转写模型。需要编辑文本、搜索笔记或匹配说话人时，再选择相应的模型。\n2. 按下全局快捷键即可在任意应用中听写；也可以在 **笔记** 中录制会议，或打开 **上传** 导入音视频文件。需要区分说话人时，请先配置说话人识别模型再开启说话人检测。\n3. 打开已保存的笔记阅读原文、运行 AI 整理操作、与笔记对话、编辑或导出。分享前请核对姓名、数字和说话人标签。\n\n## 数据与账号\n\n笔记、转录历史、保留的音频和设置保存在 OpenWhispr 桌面端应用数据目录中。选择 Nimi 本机模型时，音频与文本均在你的电脑上处理；选择云端模型时，仅将本次任务所需内容发送给已配置的云连接器。\n\nOpenWhispr 业务账号、日历和团队工作区可按需在桌面端管理。录制会议前，请确认已获得相关权限与参与者同意。\n\n遇到问题时，可说明操作步骤、所选模型和显示的错误，并移除私人录音与账号信息。[OpenWhispr 支持](https://github.com/nimiplatform/openwhispr/issues)\n",
-        "tagline": "把录音变成笔记",
         "highlights": [
           {
             "id": "recorded-speech",
@@ -190,47 +187,47 @@
     },
     "media": {
       "icon": {
-        "default": {
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png",
-          "url": "https://media.nimi.ai/ai.nimi.openwhispr/f39932b242c4e06870ea7366386bd1100d48a4cd3109fedc258c35c40f5a112c.png"
-        },
         "alt": {
           "en": "OpenWhispr",
           "zh": "OpenWhispr"
+        },
+        "default": {
+          "url": "https://media.nimi.ai/ai.nimi.openwhispr/f39932b242c4e06870ea7366386bd1100d48a4cd3109fedc258c35c40f5a112c.png",
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png"
         }
       },
       "capsule_wide": {
+        "alt": {
+          "en": "OpenWhispr waveform on an indigo background",
+          "zh": "靛蓝色声波与 OpenWhispr 标志"
+        },
         "default": {
+          "url": "https://media.nimi.ai/ai.nimi.openwhispr/d941c038a09de3274a5e7d424357211ad06dae52e4034e32ea78297db8d1622e.webp",
           "width": 1280,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/ai.nimi.openwhispr/d941c038a09de3274a5e7d424357211ad06dae52e4034e32ea78297db8d1622e.webp",
           "variants": {
             "w480": "https://media.nimi.ai/ai.nimi.openwhispr/d941c038a09de3274a5e7d424357211ad06dae52e4034e32ea78297db8d1622e.w480.webp",
             "w960": "https://media.nimi.ai/ai.nimi.openwhispr/d941c038a09de3274a5e7d424357211ad06dae52e4034e32ea78297db8d1622e.w960.webp"
           }
-        },
-        "alt": {
-          "en": "OpenWhispr waveform on an indigo background",
-          "zh": "靛蓝色声波与 OpenWhispr 标志"
         }
       },
       "hero_banner": {
+        "alt": {
+          "en": "A blue OpenWhispr icon beside a ribbon of sound",
+          "zh": "蓝色 OpenWhispr 图标与声波线条"
+        },
         "default": {
+          "url": "https://media.nimi.ai/ai.nimi.openwhispr/e9a1c8a52ae156adec38b99c21b5c83a5a8300402ab9eb72a44eb96584ac670f.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
-          "url": "https://media.nimi.ai/ai.nimi.openwhispr/e9a1c8a52ae156adec38b99c21b5c83a5a8300402ab9eb72a44eb96584ac670f.webp",
           "variants": {
             "w480": "https://media.nimi.ai/ai.nimi.openwhispr/e9a1c8a52ae156adec38b99c21b5c83a5a8300402ab9eb72a44eb96584ac670f.w480.webp",
             "w960": "https://media.nimi.ai/ai.nimi.openwhispr/e9a1c8a52ae156adec38b99c21b5c83a5a8300402ab9eb72a44eb96584ac670f.w960.webp"
           }
-        },
-        "alt": {
-          "en": "A blue OpenWhispr icon beside a ribbon of sound",
-          "zh": "蓝色 OpenWhispr 图标与声波线条"
         },
         "focal_point": {
           "x": 0.75,
@@ -239,13 +236,15 @@
       },
       "showcase": [
         {
-          "id": "captured-note",
-          "kind": "poster",
+          "alt": {
+            "en": "OpenWhispr displaying a saved transcript about a Saturday studio session",
+            "zh": "OpenWhispr 笔记中显示周六工作室活动的转录文字"
+          },
           "default": {
+            "url": "https://media.nimi.ai/ai.nimi.openwhispr/e7f475a23bc1e447b3e17a0871065f9ffc424b4003782d7028ecdc9e0cb1a294.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/ai.nimi.openwhispr/e7f475a23bc1e447b3e17a0871065f9ffc424b4003782d7028ecdc9e0cb1a294.webp",
             "variants": {
               "w480": "https://media.nimi.ai/ai.nimi.openwhispr/e7f475a23bc1e447b3e17a0871065f9ffc424b4003782d7028ecdc9e0cb1a294.w480.webp",
               "w960": "https://media.nimi.ai/ai.nimi.openwhispr/e7f475a23bc1e447b3e17a0871065f9ffc424b4003782d7028ecdc9e0cb1a294.w960.webp"
@@ -253,16 +252,18 @@
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/ai.nimi.openwhispr/46bce8233f6cb94771355b8490c09437921c914f3fb179cc8642ac5e9637d35c.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/ai.nimi.openwhispr/46bce8233f6cb94771355b8490c09437921c914f3fb179cc8642ac5e9637d35c.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/ai.nimi.openwhispr/46bce8233f6cb94771355b8490c09437921c914f3fb179cc8642ac5e9637d35c.w480.webp",
                 "w960": "https://media.nimi.ai/ai.nimi.openwhispr/46bce8233f6cb94771355b8490c09437921c914f3fb179cc8642ac5e9637d35c.w960.webp"
               }
             }
           },
+          "id": "captured-note",
+          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": true,
           "title": {
@@ -272,20 +273,18 @@
           "caption": {
             "en": "A synthetic studio announcement transcribed through Nimi Runtime and saved as a note.",
             "zh": "合成的工作室通知经 Nimi Runtime 转写并保存为笔记。"
-          },
-          "alt": {
-            "en": "OpenWhispr displaying a saved transcript about a Saturday studio session",
-            "zh": "OpenWhispr 笔记中显示周六工作室活动的转录文字"
           }
         },
         {
-          "id": "audio-upload",
-          "kind": "poster",
+          "alt": {
+            "en": "The Upload page shows a file drop area and the Speaker detection switch turned off.",
+            "zh": "上传页显示文件拖放区和处于关闭状态的说话人检测开关。"
+          },
           "default": {
+            "url": "https://media.nimi.ai/ai.nimi.openwhispr/2b17cb1e65f469f7d886b2a74bf4b262f8fa9366fe98be671d63023c9e3db147.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
-            "url": "https://media.nimi.ai/ai.nimi.openwhispr/2b17cb1e65f469f7d886b2a74bf4b262f8fa9366fe98be671d63023c9e3db147.webp",
             "variants": {
               "w480": "https://media.nimi.ai/ai.nimi.openwhispr/2b17cb1e65f469f7d886b2a74bf4b262f8fa9366fe98be671d63023c9e3db147.w480.webp",
               "w960": "https://media.nimi.ai/ai.nimi.openwhispr/2b17cb1e65f469f7d886b2a74bf4b262f8fa9366fe98be671d63023c9e3db147.w960.webp"
@@ -293,16 +292,18 @@
           },
           "locales": {
             "zh": {
+              "url": "https://media.nimi.ai/ai.nimi.openwhispr/80df91426bd129dc1cd65e6c59ffe30196e70d25535616633385acd1d981e04f.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
-              "url": "https://media.nimi.ai/ai.nimi.openwhispr/80df91426bd129dc1cd65e6c59ffe30196e70d25535616633385acd1d981e04f.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/ai.nimi.openwhispr/80df91426bd129dc1cd65e6c59ffe30196e70d25535616633385acd1d981e04f.w480.webp",
                 "w960": "https://media.nimi.ai/ai.nimi.openwhispr/80df91426bd129dc1cd65e6c59ffe30196e70d25535616633385acd1d981e04f.w960.webp"
               }
             }
           },
+          "id": "audio-upload",
+          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": false,
           "title": {
@@ -312,77 +313,20 @@
           "caption": {
             "en": "Drop an audio or video file here and choose whether to identify different speakers.",
             "zh": "拖入音频或视频文件，选择是否区分不同说话人。"
-          },
-          "alt": {
-            "en": "The Upload page shows a file drop area and the Speaker detection switch turned off.",
-            "zh": "上传页显示文件拖放区和处于关闭状态的说话人检测开关。"
           }
         }
       ]
-    },
-    "rev": 1,
-    "accent_color": "#4577E9",
-    "surface_tone": "dark"
+    }
   },
   "technical": {
-    "schema_version": 1,
-    "app_id": "ai.nimi.openwhispr",
-    "version": "1.12.8",
-    "display_name": "OpenWhispr",
-    "summary": "Desktop voice dictation, multi-speaker meeting notes, audio transcription, and note-grounded AI chat powered by Nimi AI.",
+    "version": "1.12.9",
     "readme_markdown": "# OpenWhispr\n\nDictate into any application with a global shortcut, record multi-speaker meetings, transcribe imported audio or video files, and search or chat across your notes on desktop with Nimi AI.\n\n## Transcribe and take notes\n\n1. Open the **Nimi** button at the edge of the OpenWhispr control panel. Choose a transcription model for dictation. Editing, semantic note search and speaker matching use separate models you can set up as needed.\n2. Press your dictation shortcut to dictate directly into another application, start a meeting recording from **Notes**, or open **Upload** to import an audio or video file. Enable speaker detection when you want speaker turns and have configured a speaker recognition model.\n3. Open any saved note to read the transcript, run AI note actions, chat across your notes, edit, or export. Review names, numbers, and speaker labels before sharing.\n\n## Storage and accounts\n\nOpenWhispr stores notes, transcription history, retained recordings, and settings in its desktop app data directory. Local models configured in Nimi process audio and text on your computer; cloud models send only that task's input to the configured connector.\n\nOpenWhispr accounts, calendars, and team workspaces are optional business services managed in the desktop app. Check local recording laws and permissions before capturing a meeting.\n\nFor help, describe the action, selected model, and visible error, and remove private audio or account details. [OpenWhispr support](https://github.com/nimiplatform/openwhispr/issues)\n",
-    "release_notes_markdown": "# OpenWhispr 1.12.8 for Nimi\n\n- Choose models for dictation, meetings, uploads and notes in Nimi Center from the control panel.\n- Open the relevant setting when a transcription cannot start. For recordings without speaker labels, you can retry without timestamps.\n- Keep recording and transcription errors visible across windows.\n- Recheck edited skill instructions even when a quick edit keeps the same size and file timestamp.\n- Use the SQLite module shipped for Windows and verify the database inside the packaged app.\n",
+    "release_notes_markdown": "# OpenWhispr 1.12.9 for Nimi\n\n- Dictation follows the current Nimi session and stops using a connection after access is withdrawn.\n\n# OpenWhispr 1.12.8 for Nimi\n\n- Choose models for dictation, meetings, uploads and notes in Nimi Center from the control panel.\n- Open the relevant setting when a transcription cannot start. For recordings without speaker labels, you can retry without timestamps.\n- Keep recording and transcription errors visible across windows.\n- Recheck edited skill instructions even when a quick edit keeps the same size and file timestamp.\n- Use the SQLite module shipped for Windows and verify the database inside the packaged app.\n",
+    "author": "OpenWhispr Team (Nimi Adaptation)",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2024 OpenWhispr Team\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
     },
-    "author": "OpenWhispr Team (Nimi Adaptation)",
-    "homepage_url": "https://github.com/nimiplatform/openwhispr",
-    "support_url": "https://github.com/nimiplatform/openwhispr/issues",
-    "carriers": [
-      "native"
-    ],
-    "surface_tone": "auto",
-    "access_mode": "auth-required",
-    "app_access": [
-      "runtime.consume"
-    ],
-    "ai_slots": [
-      {
-        "capability_contract": "audio.transcribe",
-        "description": "Transcribe dictation, uploaded audio files, and meeting recordings.",
-        "label": "Transcription Model",
-        "required": true,
-        "slot_id": "transcribe"
-      },
-      {
-        "capability_contract": "text.generate",
-        "description": "Polish dictation text, run AI note actions, and chat with notes.",
-        "label": "Writing & Notes Model",
-        "required": true,
-        "slot_id": "main"
-      },
-      {
-        "capability_contract": "text.embed",
-        "description": "Build semantic note search indexes for fast recall across notes.",
-        "label": "Note Search Embedding Model",
-        "required": false,
-        "slot_id": "embed"
-      },
-      {
-        "capability_contract": "audio.speaker.embed",
-        "description": "Match recurring speakers across meeting recordings and imported audio.",
-        "label": "Speaker Recognition Model",
-        "required": false,
-        "slot_id": "speaker"
-      }
-    ],
-    "capability_contract_refs": [
-      "audio.transcribe",
-      "text.generate",
-      "text.embed",
-      "audio.speaker.embed"
-    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -403,30 +347,40 @@
         }
       ]
     },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "audio.transcribe",
+      "text.generate",
+      "text.embed",
+      "audio.speaker.embed"
+    ],
     "safety_profile": {
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "outputs": [
-          {
-            "export_visible_marking": "absent",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "machine_readable_marking": "absent",
-            "modality": "text",
-            "publication_control": "user-confirmed"
-          }
-        ],
-        "risk_features": [],
-        "subject_notice": "not-applicable"
-      },
+      "intended_audience": "general",
       "content_descriptors": [
         "unmoderated-shared-content"
       ],
+      "high_impact_decision_uses": [
+        "biometric-identification"
+      ],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          }
+        ]
+      },
       "data_practices": {
-        "commercial_features": [
-          "subscription"
-        ],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [
           "contacts",
@@ -435,13 +389,12 @@
         "telemetry": [
           "usage-analytics"
         ],
+        "commercial_features": [
+          "subscription"
+        ],
         "third_party_account": "optional",
         "user_content_sharing": "public"
-      },
-      "high_impact_decision_uses": [
-        "biometric-identification"
-      ],
-      "intended_audience": "general"
+      }
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -449,24 +402,45 @@
       "locales": {
         "en": {
           "display_name": "OpenWhispr",
-          "introduction_markdown": "# OpenWhispr\n\nDictate into any application with a global shortcut, record multi-speaker meetings, transcribe imported audio or video files, and search or chat across your notes on desktop with Nimi AI.\n\n## Transcribe and take notes\n\n1. Open the **Nimi** button at the edge of the OpenWhispr control panel. Choose a transcription model for dictation. Editing, semantic note search and speaker matching use separate models you can set up as needed.\n2. Press your dictation shortcut to dictate directly into another application, start a meeting recording from **Notes**, or open **Upload** to import an audio or video file. Enable speaker detection when you want speaker turns and have configured a speaker recognition model.\n3. Open any saved note to read the transcript, run AI note actions, chat across your notes, edit, or export. Review names, numbers, and speaker labels before sharing.\n\n## Storage and accounts\n\nOpenWhispr stores notes, transcription history, retained recordings, and settings in its desktop app data directory. Local models configured in Nimi process audio and text on your computer; cloud models send only that task's input to the configured connector.\n\nOpenWhispr accounts, calendars, and team workspaces are optional business services managed in the desktop app. Check local recording laws and permissions before capturing a meeting.\n\nFor help, describe the action, selected model, and visible error, and remove private audio or account details. [OpenWhispr support](https://github.com/nimiplatform/openwhispr/issues)\n",
-          "summary": "Desktop voice dictation, multi-speaker meeting notes, audio transcription, and note-grounded AI chat powered by Nimi AI."
+          "summary": "Desktop voice dictation, multi-speaker meeting notes, audio transcription, and note-grounded AI chat powered by Nimi AI.",
+          "introduction_markdown": "# OpenWhispr\n\nDictate into any application with a global shortcut, record multi-speaker meetings, transcribe imported audio or video files, and search or chat across your notes on desktop with Nimi AI.\n\n## Transcribe and take notes\n\n1. Open the **Nimi** button at the edge of the OpenWhispr control panel. Choose a transcription model for dictation. Editing, semantic note search and speaker matching use separate models you can set up as needed.\n2. Press your dictation shortcut to dictate directly into another application, start a meeting recording from **Notes**, or open **Upload** to import an audio or video file. Enable speaker detection when you want speaker turns and have configured a speaker recognition model.\n3. Open any saved note to read the transcript, run AI note actions, chat across your notes, edit, or export. Review names, numbers, and speaker labels before sharing.\n\n## Storage and accounts\n\nOpenWhispr stores notes, transcription history, retained recordings, and settings in its desktop app data directory. Local models configured in Nimi process audio and text on your computer; cloud models send only that task's input to the configured connector.\n\nOpenWhispr accounts, calendars, and team workspaces are optional business services managed in the desktop app. Check local recording laws and permissions before capturing a meeting.\n\nFor help, describe the action, selected model, and visible error, and remove private audio or account details. [OpenWhispr support](https://github.com/nimiplatform/openwhispr/issues)\n"
         },
         "zh": {
           "display_name": "OpenWhispr",
-          "introduction_markdown": "# OpenWhispr\n\n在桌面端使用 Nimi AI 进行全局快捷键听写、多说话人会议记录、音视频文件转写，以及基于笔记的搜索与 AI 对话。\n\n## 开始转写与记录笔记\n\n1. 在 OpenWhispr 控制面板边缘点击 **Nimi** 按钮，先选择听写所需的转写模型。需要编辑文本、搜索笔记或匹配说话人时，再选择相应的模型。\n2. 按下全局快捷键即可在任意应用中听写；也可以在 **笔记** 中录制会议，或打开 **上传** 导入音视频文件。需要区分说话人时，请先配置说话人识别模型再开启说话人检测。\n3. 打开已保存的笔记阅读原文、运行 AI 整理操作、与笔记对话、编辑或导出。分享前请核对姓名、数字和说话人标签。\n\n## 数据与账号\n\n笔记、转录历史、保留的音频和设置保存在 OpenWhispr 桌面端应用数据目录中。选择 Nimi 本机模型时，音频与文本均在你的电脑上处理；选择云端模型时，仅将本次任务所需内容发送给已配置的云连接器。\n\nOpenWhispr 业务账号、日历和团队工作区可按需在桌面端管理。录制会议前，请确认已获得相关权限与参与者同意。\n\n遇到问题时，可说明操作步骤、所选模型和显示的错误，并移除私人录音与账号信息。[OpenWhispr 支持](https://github.com/nimiplatform/openwhispr/issues)\n",
-          "summary": "由 Nimi AI 驱动的桌面语音听写、多说话人会议笔记、音频转写与基于笔记的 AI 对话应用。"
+          "summary": "由 Nimi AI 驱动的桌面语音听写、多说话人会议笔记、音频转写与基于笔记的 AI 对话应用。",
+          "introduction_markdown": "# OpenWhispr\n\n在桌面端使用 Nimi AI 进行全局快捷键听写、多说话人会议记录、音视频文件转写，以及基于笔记的搜索与 AI 对话。\n\n## 开始转写与记录笔记\n\n1. 在 OpenWhispr 控制面板边缘点击 **Nimi** 按钮，先选择听写所需的转写模型。需要编辑文本、搜索笔记或匹配说话人时，再选择相应的模型。\n2. 按下全局快捷键即可在任意应用中听写；也可以在 **笔记** 中录制会议，或打开 **上传** 导入音视频文件。需要区分说话人时，请先配置说话人识别模型再开启说话人检测。\n3. 打开已保存的笔记阅读原文、运行 AI 整理操作、与笔记对话、编辑或导出。分享前请核对姓名、数字和说话人标签。\n\n## 数据与账号\n\n笔记、转录历史、保留的音频和设置保存在 OpenWhispr 桌面端应用数据目录中。选择 Nimi 本机模型时，音频与文本均在你的电脑上处理；选择云端模型时，仅将本次任务所需内容发送给已配置的云连接器。\n\nOpenWhispr 业务账号、日历和团队工作区可按需在桌面端管理。录制会议前，请确认已获得相关权限与参与者同意。\n\n遇到问题时，可说明操作步骤、所选模型和显示的错误，并移除私人录音与账号信息。[OpenWhispr 支持](https://github.com/nimiplatform/openwhispr/issues)\n"
         }
       }
     },
-    "pc_target_releases": {
-      "windows-x86_64": {
-        "version": "1.12.8",
-        "size": 310550000,
-        "os": "windows",
-        "arch": "x86_64",
-        "runtime_kind": "native"
+    "ai_slots": [
+      {
+        "slot_id": "transcribe",
+        "capability_contract": "audio.transcribe",
+        "required": true,
+        "label": "Transcription Model"
+      },
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Writing & Notes Model"
+      },
+      {
+        "slot_id": "embed",
+        "capability_contract": "text.embed",
+        "required": false,
+        "label": "Note Search Embedding Model"
+      },
+      {
+        "slot_id": "speaker",
+        "capability_contract": "audio.speaker.embed",
+        "required": false,
+        "label": "Speaker Recognition Model"
       }
-    }
+    ],
+    "carriers": [
+      "native"
+    ],
+    "access_mode": "auth-required"
   }
 }
