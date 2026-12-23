@@ -212,6 +212,7 @@ jobs:
           import fs from 'node:fs'
           import { computeDocsDistTreeSha256, extractAndVerifyTarGz, sha256 } from '../tools/release-lib.mjs'
           import { validateDocsPreviewBranch } from '../docs/tools/pages-release.mjs'
+          import { inspectVerifiedDist } from '../docs/tools/verify-deploy.mjs'
 
           validateDocsPreviewBranch(process.env.PREVIEW_BRANCH)
           const actualSha = sha256(fs.readFileSync(`${process.env.BUNDLE_NAME}.tar.gz`))
@@ -222,14 +223,14 @@ jobs:
             expectedWrapperName: process.env.BUNDLE_NAME,
             requireCleanMetadata: true,
           })
+          const distDir = `extracted/${process.env.BUNDLE_NAME}/dist`
           assert.equal(
-            computeDocsDistTreeSha256(`extracted/${process.env.BUNDLE_NAME}/dist`),
+            computeDocsDistTreeSha256(distDir),
             process.env.EXPECTED_DIST_TREE_SHA,
             'Preview extracted distTreeSha256 mismatch',
           )
+          inspectVerifiedDist(distDir)
           EOF
-          cd "extracted/${BUNDLE_NAME}"
-          node verify.mjs
 
       - name: Upload verified ./dist to Pages `nimi-doc` preview branch & verify noindex URL
         env:
@@ -265,6 +266,9 @@ jobs:
       pre_approval_action: ${{ steps.snap.outputs.pre_approval_action }}
       pre_approval_deployment_id: ${{ steps.snap.outputs.pre_approval_deployment_id }}
       effective_baseline: ${{ steps.snap.outputs.effective_baseline }}
+      target_tag: ${{ steps.snap.outputs.target_tag }}
+      target_commit_sha: ${{ steps.snap.outputs.target_commit_sha }}
+      target_dist_tree_sha256: ${{ steps.snap.outputs.target_dist_tree_sha256 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -276,7 +280,6 @@ jobs:
         id: snap
         env:
           CLOUDFLARE_PAGES_READ_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_READ_TOKEN }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_ACTION: ${{ inputs.action }}
@@ -300,6 +303,9 @@ jobs:
                 `pre_approval_action=${s.action}`,
                 `pre_approval_deployment_id=${s.preApprovalDeploymentId}`,
                 `effective_baseline=${s.effectiveBaseline}`,
+                `target_tag=${s.targetTag || ""}`,
+                `target_commit_sha=${s.targetCommitSha || ""}`,
+                `target_dist_tree_sha256=${s.targetDistTreeSha256 || ""}`,
               ].join("\n") + "\n");
             ' "$SNAP_JSON"
           else
@@ -315,6 +321,9 @@ jobs:
                 `pre_approval_action=${s.action}`,
                 `pre_approval_deployment_id=${s.preApprovalDeploymentId}`,
                 "effective_baseline=current",
+                "target_tag=",
+                "target_commit_sha=",
+                "target_dist_tree_sha256=",
               ].join("\n") + "\n");
             ' "$SNAP_JSON"
           fi
@@ -398,6 +407,7 @@ jobs:
           import assert from 'node:assert/strict'
           import fs from 'node:fs'
           import { computeDocsDistTreeSha256, extractAndVerifyTarGz, sha256 } from '../tools/release-lib.mjs'
+          import { inspectVerifiedDist } from '../docs/tools/verify-deploy.mjs'
 
           const actualSha = sha256(fs.readFileSync(`${process.env.BUNDLE_NAME}.tar.gz`))
           assert.equal(actualSha, process.env.EXPECTED_ARCHIVE_SHA, 'Downloaded artifact SHA-256 mismatch')
@@ -407,14 +417,14 @@ jobs:
             expectedWrapperName: process.env.BUNDLE_NAME,
             requireCleanMetadata: true,
           })
+          const distDir = `extracted/${process.env.BUNDLE_NAME}/dist`
           assert.equal(
-            computeDocsDistTreeSha256(`extracted/${process.env.BUNDLE_NAME}/dist`),
+            computeDocsDistTreeSha256(distDir),
             process.env.EXPECTED_DIST_TREE_SHA,
             'Extracted distTreeSha256 mismatch',
           )
+          inspectVerifiedDist(distDir)
           EOF
-          cd "extracted/${BUNDLE_NAME}"
-          node verify.mjs
 
       - name: Enforce post-approval UUID lock, deploy `./dist` to `web` branch & verify live site
         env:
@@ -492,22 +502,20 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
 
-  rollback-production:
-    name: Rollback `nimi-doc` Production & Verify Against Target Historical Artifact
+  prepare-rollback-reference:
+    name: Prepare & Verify Historical Rollback Reference (Zero Cloud Secrets)
     needs: [snapshot-production-pointer]
     if: >-
       !cancelled() &&
       github.event_name == 'workflow_dispatch' &&
       inputs.action == 'rollback-production' &&
       needs.snapshot-production-pointer.result == 'success' &&
-      needs.snapshot-production-pointer.outputs.operation == 'rollback'
+      needs.snapshot-production-pointer.outputs.operation == 'rollback' &&
+      needs.snapshot-production-pointer.outputs.effective_baseline == 'current'
     runs-on: ubuntu-24.04
-    environment:
-      name: docs-production
-      url: https://docs.nimi.ai
-    concurrency:
-      group: docs-pages-nimi-doc-production
-      cancel-in-progress: false
+    outputs:
+      reference_artifact_name: ${{ steps.prep.outputs.reference_artifact_name }}
+      prepared_dist_tree_sha256: ${{ steps.prep.outputs.prepared_dist_tree_sha256 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -524,20 +532,98 @@ jobs:
           cache: pnpm
           cache-dependency-path: docs/pnpm-lock.yaml
 
-      - name: Enforce post-approval UUID lock, execute Pages rollback & verify against target historical artifact
+      - name: Resolve, build/extract & verify historical reference dist without cloud credentials
+        id: prep
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           TARGET_UUID: ${{ inputs.rollback_deployment_id }}
-          PRE_APPROVAL_UUID: ${{ needs.snapshot-production-pointer.outputs.pre_approval_deployment_id }}
-          EFFECTIVE_BASELINE: ${{ needs.snapshot-production-pointer.outputs.effective_baseline }}
+          TARGET_TAG: ${{ needs.snapshot-production-pointer.outputs.target_tag }}
+          TARGET_COMMIT: ${{ needs.snapshot-production-pointer.outputs.target_commit_sha }}
+          TARGET_DIST_TREE: ${{ needs.snapshot-production-pointer.outputs.target_dist_tree_sha256 }}
+          RUN_ID_VAL: ${{ github.run_id }}
         run: |
           set -euo pipefail
-          ROLLBACK_JSON=$(node docs/tools/pages-release.mjs rollback "$TARGET_UUID" \
-            --require-previous-uuid "$PRE_APPROVAL_UUID" \
-            --baseline "$EFFECTIVE_BASELINE" | tail -n 1)
+          PREP_JSON=$(node docs/tools/pages-release.mjs prepare-rollback-reference \
+            --target-uuid "$TARGET_UUID" \
+            --target-tag "$TARGET_TAG" \
+            --target-commit "$TARGET_COMMIT" \
+            --expected-dist-tree "$TARGET_DIST_TREE" \
+            --out prepared-rollback-dist | tail -n 1)
+          echo "Prepared historical reference: $PREP_JSON"
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            import fs from "node:fs";
+            const p = JSON.parse(process.argv[1]);
+            assert.equal(p.distTreeSha256, process.env.TARGET_DIST_TREE);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+              `reference_artifact_name=docs-rollback-ref-${process.env.RUN_ID_VAL}`,
+              `prepared_dist_tree_sha256=${p.distTreeSha256}`,
+            ].join("\n") + "\n");
+          ' "$PREP_JSON"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: docs-rollback-ref-${{ github.run_id }}
+          path: prepared-rollback-dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  rollback-production:
+    name: Rollback `nimi-doc` Production & Verify Against Pre-Staged Reference
+    needs: [snapshot-production-pointer, prepare-rollback-reference]
+    if: >-
+      !cancelled() &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.action == 'rollback-production' &&
+      needs.snapshot-production-pointer.result == 'success' &&
+      needs.snapshot-production-pointer.outputs.operation == 'rollback' &&
+      (
+        (needs.snapshot-production-pointer.outputs.effective_baseline == 'current' && needs.prepare-rollback-reference.result == 'success') ||
+        (needs.snapshot-production-pointer.outputs.effective_baseline == 'legacy' && needs.prepare-rollback-reference.result == 'skipped')
+      )
+    runs-on: ubuntu-24.04
+    environment:
+      name: docs-production
+      url: https://docs.nimi.ai
+    concurrency:
+      group: docs-pages-nimi-doc-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - name: Download pre-verified historical reference dist (when baseline is current)
+        if: ${{ needs.snapshot-production-pointer.outputs.effective_baseline == 'current' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.prepare-rollback-reference.outputs.reference_artifact_name }}
+          path: prepared-rollback-dist
+
+      - name: Enforce pre-POST UUID re-check, execute Pages rollback & verify live site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET_UUID: ${{ inputs.rollback_deployment_id }}
+          PRE_APPROVAL_UUID: ${{ needs.snapshot-production-pointer.outputs.pre_approval_deployment_id }}
+          EFFECTIVE_BASELINE: ${{ needs.snapshot-production-pointer.outputs.effective_baseline }}
+          TARGET_DIST_TREE: ${{ needs.snapshot-production-pointer.outputs.target_dist_tree_sha256 }}
+        run: |
+          set -euo pipefail
+          if [ "$EFFECTIVE_BASELINE" = "current" ]; then
+            ROLLBACK_JSON=$(node docs/tools/pages-release.mjs rollback "$TARGET_UUID" \
+              --require-previous-uuid "$PRE_APPROVAL_UUID" \
+              --baseline "$EFFECTIVE_BASELINE" \
+              --prepared-dist prepared-rollback-dist \
+              --expected-dist-tree "$TARGET_DIST_TREE" | tail -n 1)
+          else
+            ROLLBACK_JSON=$(node docs/tools/pages-release.mjs rollback "$TARGET_UUID" \
+              --require-previous-uuid "$PRE_APPROVAL_UUID" \
+              --baseline "$EFFECTIVE_BASELINE" | tail -n 1)
+          fi
           echo "Rollback result: $ROLLBACK_JSON"
           node --input-type=module -e '
             import fs from "node:fs";
@@ -545,7 +631,7 @@ jobs:
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
               "### Docs Production Rollback Verified",
               `- Active Production UUID: \`${r.activeProductionUuid}\``,
-              `- Previous (Pre-Approval) Production UUID: \`${r.previousProductionUuid}\``,
+              `- Previous (Pre-Approval & Pre-POST Verified) Production UUID: \`${r.previousProductionUuid}\``,
               `- Target Version / Baseline: \`${r.targetTag || r.baseline}\``,
               `- Target \`dist/\` Tree SHA-256: \`${r.targetDistTreeSha256 || "n/a (legacy)"}\``,
               `- Verification Reference Source: \`${r.referenceSource}\``,

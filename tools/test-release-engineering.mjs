@@ -26,7 +26,9 @@ import {
   validateReleaseAdmission,
 } from './release-lib.mjs'
 import {
+  assertNoProductionWriteCredentials,
   evaluateDocsProductionPreflight,
+  executeDocsProductionRollback,
   LEGACY_PRE_W1_DOCS_DEPLOYMENT_ID,
   LEGACY_PRE_W1_DOCS_SOURCE_GIT_SHA,
   requireCloudflareCredentials,
@@ -825,10 +827,151 @@ await check('verifies historical rollback against target version search chunks, 
     // Repo HEAD remains untouched on V2 (`HEAD102`)
     assert.equal(git('rev-parse', 'HEAD'), v2Sha)
     assert.equal(fs.readFileSync(path.join(repoDir, 'docs/version-token.txt'), 'utf8').trim(), 'HEAD102')
+
+    // PRIVILEGE SEPARATION 1: Historical download/unpack/install/build MUST be rejected when CLOUDFLARE_API_TOKEN is present!
+    assert.throws(
+      () => assertNoProductionWriteCredentials({ CLOUDFLARE_API_TOKEN: 'cf_prod_write_secret_token_12345' }),
+      /Security boundary violation/,
+    )
+    assert.throws(
+      () => assertNoProductionWriteCredentials({ CLOUDFLARE_PAGES_API_TOKEN: 'cf_pages_write_secret_token_12345' }),
+      /Security boundary violation/,
+    )
+    await assert.rejects(
+      () =>
+        resolveHistoricalRollbackReference({
+          targetIdentity,
+          referenceArchive: v1ArchivePath,
+          gitRepoRoot: repoDir,
+          env: { CLOUDFLARE_API_TOKEN: 'cf_prod_write_secret_token_12345' },
+        }),
+      /Security boundary violation/,
+    )
+
+    // PRIVILEGE SEPARATION 2 & PRE-POST UUID RE-CHECK:
+    // Simulate credentialed `executeDocsProductionRollback` consuming pre-staged `v1DistDir`!
+    const initialLiveUuid = 'bbbb1111-2222-3333-4444-555555555555'
+    const concurrentDriftedUuid = 'cccc1111-2222-3333-4444-555555555555'
+    let currentCanonicalUuid = initialLiveUuid
+    let rollbackPostCalls = 0
+
+    const mockPagesApi = async (endpoint, method = 'GET') => {
+      if (method === 'GET' && endpoint === `/deployments/${targetV1Deployment.id}`) {
+        return targetV1Deployment
+      }
+      if (method === 'GET' && endpoint === '') {
+        return {
+          name: 'nimi-doc',
+          production_branch: 'web',
+          canonical_deployment: { id: currentCanonicalUuid },
+        }
+      }
+      if (method === 'POST' && endpoint === `/deployments/${targetV1Deployment.id}/rollback`) {
+        rollbackPostCalls += 1
+        currentCanonicalUuid = targetV1Deployment.id
+        return { id: targetV1Deployment.id }
+      }
+      throw new Error(`Unexpected mock Pages API call: ${method} ${endpoint}`)
+    }
+
+    // (a) Missing `--prepared-dist` in credentialed rollback MUST fail with 0 POST calls
+    await assert.rejects(
+      () =>
+        executeDocsProductionRollback({
+          targetUuid: targetV1Deployment.id,
+          expectedPreviousDeploymentId: initialLiveUuid,
+          requireExpectedPreviousDeploymentId: true,
+          preparedDistDir: '',
+          verifyOrigin: server.origin,
+          pagesApi: mockPagesApi,
+        }),
+      /requires an already-verified --prepared-dist/,
+    )
+    assert.equal(rollbackPostCalls, 0)
+
+    // (b) Mismatched `--prepared-dist` (`HEAD102` instead of `HIST101`) MUST fail with 0 POST calls
+    await assert.rejects(
+      () =>
+        executeDocsProductionRollback({
+          targetUuid: targetV1Deployment.id,
+          expectedPreviousDeploymentId: initialLiveUuid,
+          requireExpectedPreviousDeploymentId: true,
+          preparedDistDir: v2HeadDistDir,
+          verifyOrigin: server.origin,
+          pagesApi: mockPagesApi,
+        }),
+      /Prepared reference distTreeSha256 mismatch/,
+    )
+    assert.equal(rollbackPostCalls, 0)
+
+    // (c) TOCTOU window test: production UUID matches at post-approval entry, then changes DURING reference verification
+    //     right before `POST /rollback` -> MUST abort immediately with 0 POST calls!
+    currentCanonicalUuid = initialLiveUuid
+    await assert.rejects(
+      () =>
+        executeDocsProductionRollback({
+          targetUuid: targetV1Deployment.id,
+          expectedPreviousDeploymentId: initialLiveUuid,
+          requireExpectedPreviousDeploymentId: true,
+          preparedDistDir: v1DistDir,
+          verifyOrigin: server.origin,
+          pagesApi: mockPagesApi,
+          onAfterReferenceVerified: async () => {
+            currentCanonicalUuid = concurrentDriftedUuid
+          },
+        }),
+      /changed after reference verification before rollback API call/,
+    )
+    assert.equal(rollbackPostCalls, 0, 'POST /rollback must NEVER be called if canonical_deployment changed before POST')
+
+    // (d) Stable production UUID across both entry and pre-POST checks -> executes POST once & verifies historical V1 site!
+    currentCanonicalUuid = initialLiveUuid
+    const okRollback = await executeDocsProductionRollback({
+      targetUuid: targetV1Deployment.id,
+      expectedPreviousDeploymentId: initialLiveUuid,
+      requireExpectedPreviousDeploymentId: true,
+      preparedDistDir: v1DistDir,
+      verifyOrigin: server.origin,
+      pagesApi: mockPagesApi,
+    })
+    assert.equal(rollbackPostCalls, 1)
+    assert.equal(okRollback.status, 'rolled-back')
+    assert.equal(okRollback.previousProductionUuid, initialLiveUuid)
+    assert.equal(okRollback.activeProductionUuid, targetV1Deployment.id)
+    assert.equal(okRollback.targetDistTreeSha256, v1DistTree)
+    assert.equal(okRollback.referenceSource, 'prepared-verified-dist')
   } finally {
     await server?.close()
     fs.rmSync(sandbox, { recursive: true, force: true })
   }
+})
+
+await check('enforces workflow privilege separation in docs-cloudflare.yml (zero write secrets in preflight or reference prep)', () => {
+  const wfText = fs.readFileSync(new URL('../.github/workflows/docs-cloudflare.yml', import.meta.url), 'utf8')
+  const jobBlocks = wfText.split(/\n  (?=[a-z][a-z0-9-]*:\n)/u)
+  const findJob = (jobName) => {
+    const block = jobBlocks.find((b) => b.startsWith(`${jobName}:\n`) || b.includes(`\n  ${jobName}:\n`))
+    assert.ok(block, `Missing job "${jobName}" in docs-cloudflare.yml`)
+    return block
+  }
+
+  const snapBlock = findJob('snapshot-production-pointer')
+  assert.ok(snapBlock.includes('environment: docs-preflight'), 'snapshot-production-pointer must run in docs-preflight')
+  assert.ok(
+    !snapBlock.includes('CLOUDFLARE_API_TOKEN'),
+    'snapshot-production-pointer must use read-only CLOUDFLARE_PAGES_READ_TOKEN only, never CLOUDFLARE_API_TOKEN',
+  )
+
+  const prepBlock = findJob('prepare-rollback-reference')
+  assert.ok(!prepBlock.includes('environment:'), 'prepare-rollback-reference must run without any privileged cloud environment')
+  assert.ok(!prepBlock.includes('CLOUDFLARE_'), 'prepare-rollback-reference must hold ZERO Cloudflare credentials')
+  assert.ok(prepBlock.includes('prepare-rollback-reference'), 'prepare-rollback-reference must stage verified dist')
+
+  const rollbackBlock = findJob('rollback-production')
+  assert.ok(rollbackBlock.includes('name: docs-production'), 'rollback-production must be gated by docs-production')
+  assert.ok(!rollbackBlock.includes('pnpm/action-setup'), 'rollback-production must not install pnpm or build historical code')
+  assert.ok(!rollbackBlock.includes('pnpm install'), 'rollback-production must not run dependency installation')
+  assert.ok(rollbackBlock.includes('--prepared-dist'), 'rollback-production must consume --prepared-dist only')
 })
 
 // 6. Cross-platform archive security & verify-deploy missing search chunk tests

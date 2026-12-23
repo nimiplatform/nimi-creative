@@ -9,6 +9,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  collectDocsDistEntries,
   compareSemver,
   computeDocsDistTreeSha256,
   extractAndVerifyTarGz,
@@ -103,6 +104,21 @@ export function requireCloudflareCredentials(env = process.env, { allowReadOnlyT
     throw new Error(`Missing or invalid ${expectedVar} (unconfigured environment blocked)`)
   }
   return { accountId, apiToken, isReadOnlyToken: Boolean(readOnlyToken && !writeToken) }
+}
+
+/**
+ * Enforce strict privilege separation: historical artifact download, archive extraction,
+ * dependency installation, and historical worktree builds MUST NEVER run in an environment
+ * holding Cloudflare production/preview write tokens.
+ */
+export function assertNoProductionWriteCredentials(env = process.env) {
+  for (const secretName of ['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_PAGES_API_TOKEN']) {
+    if (String(env[secretName] || '').trim().length > 0) {
+      throw new Error(
+        `Security boundary violation: historical artifact download, unpack, dependency install, and build are forbidden while ${secretName} is present; run prepare-rollback-reference in an unprivileged stage first`,
+      )
+    }
+  }
 }
 
 /**
@@ -470,6 +486,9 @@ export function snapshotDocsRollbackPointer({
   return {
     ...plan,
     preApprovalDeploymentId: currentId,
+    targetTag: plan.targetIdentity.tag || '',
+    targetCommitSha: plan.targetIdentity.sourceGitSha || '',
+    targetDistTreeSha256: plan.targetIdentity.distTreeSha256 || '',
   }
 }
 
@@ -559,7 +578,6 @@ with zipfile.ZipFile(zp) as z:
       requireCleanMetadata: true,
     })
     const wrapperDir = path.join(extractedDir, bundleName)
-    execFileSync(process.execPath, ['verify.mjs'], { cwd: wrapperDir, stdio: 'inherit' })
     const distDir = path.join(wrapperDir, 'dist')
     const actualDistTree = computeDocsDistTreeSha256(distDir)
     assert.equal(
@@ -574,7 +592,8 @@ with zipfile.ZipFile(zp) as z:
 }
 
 /**
- * Resolve and cryptographically verify the audited reference `dist` directory for a historical rollback target.
+ * Resolve and cryptographically verify the audited reference `dist` directory for a historical rollback target
+ * inside an UNPRIVILEGED (zero Cloudflare write token) environment.
  * NEVER falls back to building or trusting the current checked-out `HEAD` when rolling back to a different version.
  * Every resolved `dist` must match `targetIdentity.distTreeSha256` (covering search chunks, hashed CSS, and content).
  */
@@ -588,7 +607,9 @@ export async function resolveHistoricalRollbackReference({
   githubToken = '',
   workRoot = '',
   buildHistoricalWorktree = null,
+  env = process.env,
 }) {
+  assertNoProductionWriteCredentials(env)
   assert.ok(targetIdentity && SHA256_HEX_RE.test(targetIdentity.distTreeSha256 || ''), 'targetIdentity.distTreeSha256 (64-hex) is required')
   const expectedTree = normalizeRequestedDistTree(targetIdentity.distTreeSha256)
   const ownedTmp = !workRoot
@@ -739,6 +760,114 @@ export async function resolveHistoricalRollbackReference({
   }
 }
 
+function copyCleanVerifiedDist(srcDistDir, outDistDir) {
+  const absOut = path.resolve(outDistDir)
+  fs.rmSync(absOut, { recursive: true, force: true })
+  fs.mkdirSync(absOut, { recursive: true })
+  const entries = collectDocsDistEntries(srcDistDir)
+  for (const item of entries) {
+    const srcFile = path.join(path.resolve(srcDistDir), item.relPath)
+    const dstFile = path.join(absOut, item.relPath)
+    fs.mkdirSync(path.dirname(dstFile), { recursive: true })
+    fs.copyFileSync(srcFile, dstFile)
+  }
+  return entries.length
+}
+
+/**
+ * Execute credentialed Cloudflare Pages production rollback using ONLY an already-prepared,
+ * tree-verified static reference directory (zero dependency installs, zero builds, zero archive unpacking,
+ * zero subprocess execution), and re-verify `canonical_deployment.id` immediately before `POST /rollback`.
+ */
+export async function executeDocsProductionRollback({
+  targetUuid,
+  expectedPreviousDeploymentId = '',
+  requireExpectedPreviousDeploymentId = false,
+  requestedBaseline = 'auto',
+  preparedDistDir = '',
+  expectedDistTreeSha256 = '',
+  verifyOrigin = DOCS_ORIGIN,
+  pagesApi = (endpoint, method = 'GET') => callPagesApi(endpoint, method, { allowReadOnlyToken: false }),
+  verifyLive = verifyLiveOrigin,
+  verifyLegacy = verifyLegacyRollbackOrigin,
+  onAfterReferenceVerified = null,
+}) {
+  const [target, initialProj] = await Promise.all([
+    pagesApi(`/deployments/${targetUuid}`, 'GET'),
+    pagesApi('', 'GET'),
+  ])
+  const { currentId: initialCanonicalId } = assertValidDocsPagesProject(initialProj)
+  const plan = validateDocsRollbackTarget({
+    target,
+    currentCanonicalId: initialCanonicalId,
+    expectedPreviousDeploymentId,
+    requireExpectedPreviousDeploymentId,
+    requestedBaseline,
+    expectedDistTreeSha256,
+  })
+
+  let absPreparedDist = ''
+  if (plan.effectiveBaseline === 'current') {
+    const cleanPrepared = String(preparedDistDir || '').trim()
+    if (!cleanPrepared) {
+      throw new Error(
+        'Production rollback requires an already-verified --prepared-dist directory from an unprivileged stage (in-place download/build/unpack with write credentials is forbidden)',
+      )
+    }
+    absPreparedDist = path.resolve(cleanPrepared)
+    assert.ok(
+      fs.existsSync(absPreparedDist) && fs.statSync(absPreparedDist).isDirectory(),
+      `Missing prepared historical reference dist directory: ${absPreparedDist}`,
+    )
+    const actualTree = computeDocsDistTreeSha256(absPreparedDist)
+    if (actualTree !== plan.targetIdentity.distTreeSha256) {
+      throw new Error(
+        `Prepared reference distTreeSha256 mismatch for rollback target ${plan.targetId} (${plan.targetIdentity.tag || 'historical'}): expected ${plan.targetIdentity.distTreeSha256}, got ${actualTree}`,
+      )
+    }
+    inspectVerifiedDist(absPreparedDist)
+  }
+
+  if (typeof onAfterReferenceVerified === 'function') {
+    await onAfterReferenceVerified()
+  }
+
+  if (plan.action !== 'already-active') {
+    // Final pre-POST UUID re-check: close the time window between initial check / reference verification and POST /rollback
+    const prePostProj = await pagesApi('', 'GET')
+    const { currentId: prePostCanonicalId } = assertValidDocsPagesProject(prePostProj)
+    if (
+      prePostCanonicalId !== plan.previousId ||
+      (expectedPreviousDeploymentId && prePostCanonicalId !== expectedPreviousDeploymentId)
+    ) {
+      throw new Error(
+        `Production canonical_deployment UUID changed after reference verification before rollback API call (${plan.previousId} -> ${prePostCanonicalId}); aborting rollback`,
+      )
+    }
+
+    await pagesApi(`/deployments/${plan.targetId}/rollback`, 'POST')
+    const afterProj = await pagesApi('', 'GET')
+    assert.equal(afterProj.canonical_deployment?.id, plan.targetId, 'Canonical deployment did not switch after rollback')
+  }
+
+  if (plan.effectiveBaseline === 'legacy') {
+    await verifyLegacy(verifyOrigin)
+  } else {
+    await verifyLive(verifyOrigin, { distDir: absPreparedDist, expectNoindex: false })
+  }
+
+  return {
+    status: 'rolled-back',
+    action: plan.action,
+    previousProductionUuid: plan.previousId,
+    activeProductionUuid: plan.targetId,
+    baseline: plan.effectiveBaseline,
+    targetTag: plan.targetIdentity.tag,
+    targetDistTreeSha256: plan.targetIdentity.distTreeSha256,
+    referenceSource: plan.effectiveBaseline === 'legacy' ? 'legacy-probe' : 'prepared-verified-dist',
+  }
+}
+
 async function callPagesApi(endpoint, method = 'GET', { allowReadOnlyToken = method === 'GET' } = {}) {
   const { accountId, apiToken } = requireCloudflareCredentials(process.env, { allowReadOnlyToken })
   const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/pages/projects/${DOCS_PAGES_PROJECT}${endpoint}`
@@ -883,81 +1012,111 @@ async function main() {
     return
   }
 
+  if (cmd === 'prepare-rollback-reference') {
+    // Zero-Cloudflare-credential stage: downloads/unpacks/rebuilds & verifies the historical target's
+    // reference dist and copies ONLY clean, symlink-free static files into `--out <dir>`.
+    assertNoProductionWriteCredentials(process.env)
+    const targetUuid = readFlagValue(args, '--target-uuid', '')
+    const targetTag = readFlagValue(args, '--target-tag', '')
+    const targetCommit = readFlagValue(args, '--target-commit', '')
+    const expectedDistTree = readFlagValue(args, '--expected-dist-tree', '')
+    const outDir = readFlagValue(args, '--out', '')
+    const referenceArchive = readFlagValue(args, '--reference-archive', '')
+    const referenceArchiveSha256 = readFlagValue(args, '--reference-sha256', '')
+    const referenceDist = readFlagValue(args, '--dist', '')
+    assert.ok(outDir, 'prepare-rollback-reference requires --out <output-dist-dir>')
+
+    const baseIdentity = resolveDocsDeploymentIdentity({
+      id: targetUuid,
+      deployment_trigger: {
+        metadata: {
+          commit_hash: targetCommit,
+          commit_message: targetTag && expectedDistTree ? `${targetTag} tree ${expectedDistTree}` : '',
+        },
+      },
+    })
+    const canonicalTree = expectedDistTree
+      ? normalizeRequestedDistTree(expectedDistTree)
+      : baseIdentity.distTreeSha256
+    assert.match(canonicalTree || '', SHA256_HEX_RE, 'prepare-rollback-reference requires a 64-char --expected-dist-tree (or recognized historical baseline)')
+    if (baseIdentity.distTreeSha256 && baseIdentity.distTreeSha256 !== canonicalTree) {
+      throw new Error(`Target baseline distTreeSha256 (${baseIdentity.distTreeSha256}) != --expected-dist-tree (${canonicalTree})`)
+    }
+
+    const targetIdentity = {
+      deploymentId: targetUuid || baseIdentity.deploymentId,
+      tag: targetTag || baseIdentity.tag || null,
+      version: (targetTag || baseIdentity.tag || '').replace(/^docs\/v/u, '') || baseIdentity.version || null,
+      sourceGitSha: targetCommit || baseIdentity.sourceGitSha || null,
+      distTreeSha256: canonicalTree,
+      baseline: 'current',
+    }
+
+    const resolved = await resolveHistoricalRollbackReference({
+      targetIdentity,
+      referenceArchive,
+      referenceArchiveSha256,
+      referenceDist,
+      gitRepoRoot: repoRoot,
+      githubRepo: process.env.GITHUB_REPOSITORY || '',
+      githubToken: process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '',
+      env: process.env,
+    })
+    try {
+      const copiedCount = copyCleanVerifiedDist(resolved.distDir, outDir)
+      const stagedTree = computeDocsDistTreeSha256(outDir)
+      assert.equal(stagedTree, canonicalTree, `Staged reference distTreeSha256 (${stagedTree}) != expected (${canonicalTree})`)
+      inspectVerifiedDist(outDir)
+      console.log(
+        JSON.stringify({
+          status: 'prepared',
+          outDir: path.resolve(outDir),
+          fileCount: copiedCount,
+          targetDeploymentId: targetIdentity.deploymentId || null,
+          targetTag: targetIdentity.tag,
+          targetCommitSha: targetIdentity.sourceGitSha,
+          distTreeSha256: stagedTree,
+          source: resolved.source,
+        }),
+      )
+    } finally {
+      resolved.cleanup()
+    }
+    return
+  }
+
   if (cmd === 'rollback') {
-    // pages-release.mjs rollback <target-uuid> [--require-previous-uuid <uuid>] [--baseline auto|current|legacy]
-    //   [--reference-archive <tar.gz>] [--reference-sha256 <sha256>] [--dist <verified-historical-dist-dir>]
-    //   [--expected-dist-tree <sha256>] [--origin <url>]
+    // Credentialed production rollback stage: consumes ONLY an already-verified `--prepared-dist <dir>`
+    // (never runs dependency install, build, archive extraction, or archive scripts).
+    if (args.includes('--reference-archive')) {
+      throw new Error(
+        '--reference-archive is not accepted in the credentialed rollback command; unpack and verify via `prepare-rollback-reference` without production credentials first, then pass `--prepared-dist <dir>`',
+      )
+    }
     const targetUuid = args[1]
     const requirePrevIdx = args.indexOf('--require-previous-uuid')
     const requireExpectedPreviousDeploymentId = requirePrevIdx !== -1
     const expectedPreviousDeploymentId = requireExpectedPreviousDeploymentId ? args[requirePrevIdx + 1] || '' : ''
     const requestedBaseline = readFlagValue(args, '--baseline', 'auto')
-    const referenceArchive = readFlagValue(args, '--reference-archive', '')
-    const referenceArchiveSha256 = readFlagValue(args, '--reference-sha256', '')
-    const referenceDist = readFlagValue(args, '--dist', '')
+    const preparedDistDir = readFlagValue(args, '--prepared-dist', '') || readFlagValue(args, '--dist', '')
     const expectedDistTreeSha256 = readFlagValue(args, '--expected-dist-tree', '')
     const verifyOrigin = readFlagValue(args, '--origin', DOCS_ORIGIN)
 
-    const [target, currentProj] = await Promise.all([
-      callPagesApi(`/deployments/${targetUuid}`, 'GET', { allowReadOnlyToken: false }),
-      callPagesApi('', 'GET', { allowReadOnlyToken: false }),
-    ])
-    const currentId = currentProj.canonical_deployment?.id || ''
-    const plan = validateDocsRollbackTarget({
-      target,
-      currentCanonicalId: currentId,
+    const result = await executeDocsProductionRollback({
+      targetUuid,
       expectedPreviousDeploymentId,
       requireExpectedPreviousDeploymentId,
       requestedBaseline,
+      preparedDistDir,
       expectedDistTreeSha256,
+      verifyOrigin,
     })
-
-    let resolvedRef = null
-    try {
-      if (plan.effectiveBaseline === 'current') {
-        resolvedRef = await resolveHistoricalRollbackReference({
-          targetIdentity: plan.targetIdentity,
-          referenceArchive,
-          referenceArchiveSha256,
-          referenceDist,
-          gitRepoRoot: repoRoot,
-          githubRepo: process.env.GITHUB_REPOSITORY || '',
-          githubToken: process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '',
-        })
-      }
-
-      if (plan.action !== 'already-active') {
-        await callPagesApi(`/deployments/${plan.targetId}/rollback`, 'POST', { allowReadOnlyToken: false })
-        const afterProj = await callPagesApi('', 'GET', { allowReadOnlyToken: false })
-        assert.equal(afterProj.canonical_deployment?.id, plan.targetId, 'Canonical deployment did not switch after rollback')
-      }
-
-      if (plan.effectiveBaseline === 'legacy') {
-        await verifyLegacyRollbackOrigin(verifyOrigin)
-      } else {
-        await verifyLiveOrigin(verifyOrigin, { distDir: resolvedRef.distDir, expectNoindex: false })
-      }
-
-      console.log(
-        JSON.stringify({
-          status: 'rolled-back',
-          action: plan.action,
-          previousProductionUuid: plan.previousId,
-          activeProductionUuid: plan.targetId,
-          baseline: plan.effectiveBaseline,
-          targetTag: plan.targetIdentity.tag,
-          targetDistTreeSha256: plan.targetIdentity.distTreeSha256,
-          referenceSource: resolvedRef?.source || 'legacy-probe',
-        }),
-      )
-    } finally {
-      resolvedRef?.cleanup?.()
-    }
+    console.log(JSON.stringify(result))
     return
   }
 
   throw new Error(
-    'Usage: pages-release.mjs check-preview-branch <branch> | snapshot-pointer <docs/vX.Y.Z> <dist-tree-sha256> [expected-prev-uuid] | preflight <docs/vX.Y.Z> <dist-tree-sha256> [--require-previous-uuid <uuid>] | snapshot-rollback-pointer <target-uuid> [expected-prev-uuid] [--baseline auto|current|legacy] | verify-deployment <jsonl> <dist> <--production|--preview> | rollback <uuid> [--require-previous-uuid <uuid>] [--baseline auto|current|legacy] [--reference-archive <tar.gz>] [--dist <historical-dist>]',
+    'Usage: pages-release.mjs check-preview-branch <branch> | snapshot-pointer <docs/vX.Y.Z> <dist-tree-sha256> [expected-prev-uuid] | preflight <docs/vX.Y.Z> <dist-tree-sha256> [--require-previous-uuid <uuid>] | snapshot-rollback-pointer <target-uuid> [expected-prev-uuid] [--baseline auto|current|legacy] | prepare-rollback-reference --expected-dist-tree <sha256> --out <dir> [...] | verify-deployment <jsonl> <dist> <--production|--preview> | rollback <uuid> [--require-previous-uuid <uuid>] [--baseline auto|current|legacy] [--prepared-dist <verified-historical-dist>]',
   )
 }
 
