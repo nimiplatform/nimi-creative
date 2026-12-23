@@ -180,5 +180,5 @@ jobs:
           (cd web && ENGINES=chromium npm run test:manuscripts)
           (cd web && ENGINES=chromium npm run test:pair)
           (cd web && ENGINES=chromium npm run test:migration)
-          (cd web && npm run test:continue)
+          (cd web && ENGINES=chromium npm run test:continue)
           (cd web && npm run test:recovery)

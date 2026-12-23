@@ -327,8 +327,8 @@ jobs:
           FIXED_URL=$(node -e 'console.log(JSON.parse(process.argv[1]).url)' "$VERIFY_JSON")
 
           mkdir -p release-receipt
-          node -e '
-            const fs = require("fs");
+          node --input-type=module -e '
+            import fs from "node:fs";
             fs.writeFileSync("release-receipt/docs-production-receipt.json", JSON.stringify({
               tag: process.env.REL_TAG,
               sourceGitSha: process.env.SOURCE_SHA,
