@@ -22,12 +22,23 @@
     "url": "https://github.com/MagicMirrorOrg/MagicMirror"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "2.38.1",
+      "size": 2500948,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "2.38.1",
   "web": {
     "url": "https://magicmirror.nimi.xyz/",
     "version": "2.38.1",
@@ -144,7 +155,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -309,5 +320,99 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "2.38.1",
+    "readme_markdown": "# MagicMirror²\n\nArrange a clock, upcoming events and weather on a dark browser display. Set the time format, add a local event and export your layout.\n\n## Try it in your browser without signing in\n\n1. Open **Mirror Companion** at the lower right, then choose **Mirror Setup**. Pick a clock format and choose which modules to show.\n2. Enter a title and date under the local agenda, then choose **Add Event**. Close the panel to check the display. Use **Export config.js** to download your settings.\n\n## Data and limits\n\nSettings, location and local events stay in this browser. Check personal details before sharing your display or exported file. External calendars need to allow browser access.\n\nLive weather and place lookups send location details to external services. **Local preview** shows sample weather when a forecast is unavailable. Requests for a Nimi briefing require a connection and may include agenda titles.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/MagicMirror/issues) · [Nimi adaptation](https://github.com/nimiplatform/MagicMirror) · [Upstream project](https://github.com/MagicMirrorOrg/MagicMirror)\n",
+    "release_notes_markdown": "# MagicMirror² 2.38.1 for Nimi\n\nThe mirror loads its clock, calendar and weather modules from the same Web release as the dashboard.\n",
+    "author": "Michael Teeuw, MagicMirror² contributors, and Nimi adaptation contributors",
+    "license": {
+      "identifier": "MIT",
+      "text": "The MIT License (MIT)\n\nCopyright (c) 2016-2026 Michael Teeuw\n\nPermission is hereby granted, free of charge, to any person\nobtaining a copy of this software and associated documentation\nfiles (the \"Software\"), to deal in the Software without\nrestriction, including without limitation the rights to use,\ncopy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS\nBE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN\nACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "audio.synthesize"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [
+          "precise-location"
+        ],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "MagicMirror²",
+          "summary": "Arrange a clock, upcoming events and weather on a dark browser display. Set the time format, add a local event and export your layout.",
+          "introduction_markdown": "# MagicMirror²\n\nArrange a clock, upcoming events and weather on a dark browser display. Set the time format, add a local event and export your layout.\n\n## Try it in your browser without signing in\n\n1. Open **Mirror Companion** at the lower right, then choose **Mirror Setup**. Pick a clock format and choose which modules to show.\n2. Enter a title and date under the local agenda, then choose **Add Event**. Close the panel to check the display. Use **Export config.js** to download your settings.\n\n## Data and limits\n\nSettings, location and local events stay in this browser. Check personal details before sharing your display or exported file. External calendars need to allow browser access.\n\nLive weather and place lookups send location details to external services. **Local preview** shows sample weather when a forecast is unavailable. Requests for a Nimi briefing require a connection and may include agenda titles.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/MagicMirror/issues) · [Nimi adaptation](https://github.com/nimiplatform/MagicMirror) · [Upstream project](https://github.com/MagicMirrorOrg/MagicMirror)\n"
+        },
+        "zh": {
+          "display_name": "MagicMirror² 魔镜",
+          "summary": "在深色网页面板上摆放时钟、近期日程和天气。设置时间格式，添加本地活动，再导出布局配置。",
+          "introduction_markdown": "# MagicMirror² 魔镜\n\n在深色网页面板上摆放时钟、近期日程和天气。设置时间格式，添加本地活动，再导出布局配置。\n\n## 无需登录，在浏览器中试用\n\n1. 打开右下角的 **Mirror Companion**，进入 **Mirror Setup**。选择时钟格式和要显示的模块。\n2. 在本地日程里填写标题和日期，再选 **Add Event**。关闭面板查看效果。用 **Export config.js** 下载设置。\n\n## 数据与限制\n\n设置、地点和本地活动保存在当前浏览器里。展示面板或分享配置文件前请核对个人信息。外部日历需允许浏览器访问。\n\n实时天气和地点查询会将位置信息发送给外部服务。预报不可用时，标有 **Local preview** 的天气为示例数据。请求 Nimi 简报需要连接，内容可能包括日程标题。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/MagicMirror/issues) · [Nimi 适配源码](https://github.com/nimiplatform/MagicMirror) · [上游项目](https://github.com/MagicMirrorOrg/MagicMirror)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "companion",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Mirror Companion Briefing"
+      },
+      {
+        "slot_id": "voice",
+        "capability_contract": "audio.synthesize",
+        "required": false,
+        "label": "Spoken Mirror Briefing"
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

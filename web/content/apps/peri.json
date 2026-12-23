@@ -22,12 +22,23 @@
     "url": "https://github.com/IraSoro/peri"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "2.6.8",
+      "size": 653489,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "2.6.8",
   "web": {
     "url": "https://peri.nimi.xyz/",
     "version": "2.6.8",
@@ -132,7 +143,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -294,5 +305,88 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "2.6.8",
+    "readme_markdown": "# Peri\n\nMark period days on a calendar and review the length of each entry. Keep guest records in this browser and export a copy when you choose.\n\n## Try it on Hosted Web\n\n1. Without signing in, select the days of a period and choose **Continue**. You can skip the dates to explore first.\n2. Use **Home** to edit marked dates. Open **Details** to compare entries and see their duration.\n3. In the menu, **Export config** downloads a JSON copy. Keep this file private. It contains the dates you recorded.\n\n## Data and limits\n\nGuest records stay in this browser and are separate from signed-in records. Clearing site data can remove them. A PC backup requires you to sign in, connect your Nimi PC and choose to back up. If Peri cannot identify the account, signed-in edits last only for that session.\n\nOptional Wellness requests require a local model on your Nimi PC. Review the preview and any note before submitting. The default summary omits exact dates. Peri provides personal records and estimates only. Do not use them for diagnosis, treatment, contraception or fertility decisions.\n\n## Help\n\n[Report an issue](https://github.com/nimiplatform/peri/issues) · [Upstream project](https://github.com/IraSoro/peri)\n",
+    "release_notes_markdown": "# Peri 2.6.8 for Nimi\n\nLocal records stay separate from account records. If a stable account ID is unavailable, account edits stay in the current session. Back up to your PC before closing.\n",
+    "author": "",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2025 Irina Sorokina\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [
+          "health"
+        ],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Peri",
+          "summary": "Mark period days on a calendar and review the length of each entry. Keep guest records in this browser and export a copy when you choose.",
+          "introduction_markdown": "# Peri\n\nMark period days on a calendar and review the length of each entry. Keep guest records in this browser and export a copy when you choose.\n\n## Try it on Hosted Web\n\n1. Without signing in, select the days of a period and choose **Continue**. You can skip the dates to explore first.\n2. Use **Home** to edit marked dates. Open **Details** to compare entries and see their duration.\n3. In the menu, **Export config** downloads a JSON copy. Keep this file private. It contains the dates you recorded.\n\n## Data and limits\n\nGuest records stay in this browser and are separate from signed-in records. Clearing site data can remove them. A PC backup requires you to sign in, connect your Nimi PC and choose to back up. If Peri cannot identify the account, signed-in edits last only for that session.\n\nOptional Wellness requests require a local model on your Nimi PC. Review the preview and any note before submitting. The default summary omits exact dates. Peri provides personal records and estimates only. Do not use them for diagnosis, treatment, contraception or fertility decisions.\n\n## Help\n\n[Report an issue](https://github.com/nimiplatform/peri/issues) · [Upstream project](https://github.com/IraSoro/peri)\n"
+        },
+        "zh": {
+          "display_name": "Peri 经期记录",
+          "summary": "在日历上标记经期，回看每次记录持续了几天。访客记录保存在当前浏览器中，可以自行导出副本。",
+          "introduction_markdown": "# Peri 经期记录\n\n在日历上标记经期，回看每次记录持续了几天。访客记录保存在当前浏览器中，可以自行导出副本。\n\n## 开始使用网页版\n\n1. 无需登录，选中一次经期的日期，点击 **Continue**。也可先跳过日期，浏览日历。\n2. 在 **Home** 修改标记日期，在 **Details** 对照各条记录及持续天数。\n3. 从菜单选择 **Export config** 下载 JSON 副本。文件包含你记录的日期，请妥善保管。\n\n## 数据与使用限制\n\n访客记录保存在当前浏览器，与登录后的记录分开。清除站点数据可能会删除访客记录。备份到电脑需要登录、连接 Nimi 电脑并主动选择备份。若无法识别账户，登录后所作的修改只会保留到本次会话结束。\n\n可选的 Wellness 功能仅可使用 Nimi 电脑上的本地模型。提交前请核对预览和备注，默认摘要省略具体日期。Peri 仅用于个人记录和估算，请勿用于诊断、治疗、避孕或生育决策。\n\n## 获取帮助\n\n[反馈问题](https://github.com/nimiplatform/peri/issues) · [上游项目](https://github.com/IraSoro/peri)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "wellness",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Private Wellness Reflection",
+        "local_only": true,
+        "allowed_routes": [
+          "local"
+        ]
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

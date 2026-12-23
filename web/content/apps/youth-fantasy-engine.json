@@ -22,12 +22,23 @@
     "url": "https://github.com/tgxy2026/youth-fantasy-engine"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "3.9.6",
+      "size": 2723085,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "3.9.6",
   "web": {
     "url": "https://youth-fantasy-engine.nimi.xyz/",
     "version": "3.9.6",
@@ -140,7 +151,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -304,5 +315,108 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "3.9.6",
+    "readme_markdown": "# Youth Fantasy Engine\n\nKeep character cards and chapter drafts side by side. Check a first appearance while writing, save a scene and export the chapter as text.\n\n## Try it on Hosted Web\n\n1. Choose **先看看示例** to open the sample novel without signing in. The writing workbench and sample text are in Chinese.\n2. Enter the workbench, continue the first chapter and open a character card beside the text. Look for **首次出场** to check the first appearance.\n3. Edit a passage, choose **保存正文** to save it and use **导出全书** → **导出本章** to download the current chapter as a text file.\n\n## Data and limits\n\nGuest projects stay in this browser. Export a JSON project backup before clearing site data or switching browsers. When connecting your account, check the choice to import or discard local drafts. PC library access and optional AI actions require sign-in and a connected Nimi PC. Model requests also require a configured model.\n\nThis is a personal writing workspace. Stories may include violence, self-harm, substance use, gambling, frightening scenes or strong language. For more help, open the user guide in the workbench.\n\n## Help\n\n[Report an issue](https://github.com/tgxy2026/youth-fantasy-engine/issues) · [Upstream project](https://github.com/tgxy2026/youth-fantasy-engine)\n",
+    "release_notes_markdown": "# Youth Fantasy Engine 3.9.6 for Nimi\n\nThis release fixes a build failure on fresh installations of the development tools. The writing workflow and project file format are unchanged.\n\nChanging workspaces cancels work still running for the previous session. The editor checks current access before starting another task.\n",
+    "author": "Youth Fantasy Engine Contributors",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2026 青春幻想引擎开发组 (Novel Studio)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "text.embed"
+    ],
+    "safety_profile": {
+      "intended_audience": "teen",
+      "content_descriptors": [
+        "violence",
+        "self-harm",
+        "drugs-alcohol",
+        "gambling",
+        "frightening-content",
+        "strong-language"
+      ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Youth Fantasy Engine",
+          "summary": "Keep character cards and chapter drafts side by side. Check a first appearance while writing, save a scene and export the chapter as text.",
+          "introduction_markdown": "# Youth Fantasy Engine\n\nKeep character cards and chapter drafts side by side. Check a first appearance while writing, save a scene and export the chapter as text.\n\n## Try it on Hosted Web\n\n1. Choose **先看看示例** to open the sample novel without signing in. The writing workbench and sample text are in Chinese.\n2. Enter the workbench, continue the first chapter and open a character card beside the text. Look for **首次出场** to check the first appearance.\n3. Edit a passage, choose **保存正文** to save it and use **导出全书** → **导出本章** to download the current chapter as a text file.\n\n## Data and limits\n\nGuest projects stay in this browser. Export a JSON project backup before clearing site data or switching browsers. When connecting your account, check the choice to import or discard local drafts. PC library access and optional AI actions require sign-in and a connected Nimi PC. Model requests also require a configured model.\n\nThis is a personal writing workspace. Stories may include violence, self-harm, substance use, gambling, frightening scenes or strong language. For more help, open the user guide in the workbench.\n\n## Help\n\n[Report an issue](https://github.com/tgxy2026/youth-fantasy-engine/issues) · [Upstream project](https://github.com/tgxy2026/youth-fantasy-engine)\n"
+        },
+        "zh": {
+          "display_name": "青春幻想引擎",
+          "summary": "一边写长篇，一边查看角色卡和人物初次登场的章节。改完一段正文后，可以单独导出这一章的文本。",
+          "introduction_markdown": "# 青春幻想引擎\n\n一边写长篇，一边查看角色卡和人物初次登场的章节。改完一段正文后，可以单独导出这一章的文本。\n\n## 开始使用网页版\n\n1. 选择 **先看看示例**，无需登录即可打开中文示例小说。\n2. 进入创作工作台，继续写作第 1 章。点开正文旁的角色卡，在 **首次出场** 一栏核对人物登场的章节。\n3. 修改一段文字，点击 **保存正文**。展开 **导出全书** 菜单，选择 **导出本章**，即可下载当前章节的文本文件。\n\n## 数据与使用限制\n\n访客工程保存在当前浏览器中。清除站点数据或更换浏览器前，请先导出 JSON 工程备份。连接账户时请核对导入或舍弃本地草稿的选项。使用电脑书库和可选的 AI 功能需要登录并连接 Nimi 电脑，向模型发起请求还需先配置模型。\n\n这是个人创作工作台。作品可能涉及暴力、自伤、药物或酒精使用、赌博、惊吓场景或粗俗用语。需要更多帮助时，可在工作台打开使用指南。\n\n## 获取帮助\n\n[反馈问题](https://github.com/tgxy2026/youth-fantasy-engine/issues) · [上游项目](https://github.com/tgxy2026/youth-fantasy-engine)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "writing",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Story Writing"
+      },
+      {
+        "slot_id": "review",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Manuscript Review"
+      },
+      {
+        "slot_id": "planning",
+        "capability_contract": "text.generate",
+        "required": false,
+        "label": "Outline & Utility"
+      },
+      {
+        "slot_id": "embedding",
+        "capability_contract": "text.embed",
+        "required": false,
+        "label": "Semantic Recall"
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

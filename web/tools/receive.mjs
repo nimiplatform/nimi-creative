@@ -9,14 +9,18 @@ import { isDeepStrictEqual as equal } from 'node:util'
 import { PRODUCT_TARGETS, verifyProductEnvelope } from '../src/release/product-update-contract.mjs'
 import { PRODUCT_UPDATE_POLICY as policy } from '../src/release/product-update-policy.mjs'
 
-const source = process.argv[2]
-if (!source || source.startsWith('--')) throw Error('Provide the directory containing latest.json')
-const approve = process.argv.includes('--apply')
+const rawArgs = process.argv.slice(2)
+const args = rawArgs[0] === '--' ? rawArgs.slice(1) : rawArgs
+const manifestFlagIdx = args.indexOf('--manifest')
+const manifestOverride = manifestFlagIdx >= 0 ? args[manifestFlagIdx + 1] : null
+const source = args.find((a, idx) => !a.startsWith('--') && (manifestFlagIdx < 0 || idx !== manifestFlagIdx + 1))
+if (!source) throw Error('Provide the directory containing latest.json')
+const approve = args.includes('--apply')
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const hash = (b) => createHash('sha256').update(b).digest('hex')
 
-const m = read(path.join(source, 'latest.json'))
+const m = read(manifestOverride ? path.resolve(manifestOverride) : path.join(source, 'latest.json'))
 const isV2 = m.schema === 2
 const base = path.resolve(source, m.snapshot)
 assert.ok(base.startsWith(path.resolve(source, 'snapshots') + path.sep), 'Invalid snapshot path')
@@ -67,6 +71,18 @@ const domainJson = (v2Rel, factName) => {
 }
 
 const liveBasis = fs.existsSync('content/baseline.json') ? read('content/baseline.json') : {}
+if (isV2 && m.inheritedDomains && liveBasis.domains) {
+  for (const [domain, info] of Object.entries(m.inheritedDomains)) {
+    if (selectedDomains.has(domain)) continue
+    if (info.domainDigest && liveBasis.domains[domain]) {
+      assert.equal(
+        liveBasis.domains[domain],
+        info.domainDigest,
+        `Inherited ${domain} domainDigest mismatch against active baseline.json`,
+      )
+    }
+  }
+}
 const oldRev = read('content/revision.json')
 const oldWeb = fs.existsSync('content/editions.json') ? read('content/editions.json') : {}
 const localManuscripts = fs.existsSync('content/manuscripts.json') ? read('content/manuscripts.json') : null
@@ -310,24 +326,33 @@ if (selectedDomains.has('developer')) {
   files['model-options.json'] = { snapshot: date, routes }
 }
 
-// 5. Update baseline.json provenance
+// 5. Update baseline.json provenance (preserving untouched domain digests on partial-domain incremental handoffs)
+const mergedDomains =
+  isV2 && m.domains
+    ? {
+        ...(liveBasis.domains || {}),
+        ...Object.fromEntries(
+          Object.entries(m.domains)
+            .filter(([k]) => selectedDomains.has(k))
+            .map(([k, v]) => [k, v.domainDigest]),
+        ),
+      }
+    : liveBasis.domains || null
+
 const nextFacts = {
   schema: m.schema || 1,
   snapshotId: m.id || path.basename(base),
-  home: m.version || liveBasis.home,
-  channel: m.channel || liveBasis.channel,
-  sourceRevision: m.productRevision || liveBasis.sourceRevision,
+  home: (selectedDomains.has('product') ? m.version : null) || liveBasis.home || m.version,
+  channel: (selectedDomains.has('product') ? m.channel : null) || liveBasis.channel || m.channel,
+  sourceRevision:
+    (selectedDomains.has('product') ? m.productRevision : null) ||
+    liveBasis.sourceRevision ||
+    m.productRevision,
   engineering: m.sourceRevision || liveBasis.engineering,
   asOf: m.generatedAt,
   catalog: selectedDomains.has('ecosystem') ? m.storefrontRevision : liveBasis.catalog,
   tools: incomingTools,
-  ...(isV2 && m.domains
-    ? {
-        domains: Object.fromEntries(
-          Object.entries(m.domains).map(([k, v]) => [k, v.domainDigest]),
-        ),
-      }
-    : {}),
+  ...(mergedDomains ? { domains: mergedDomains } : {}),
   inputs: { ...(liveBasis.inputs || {}), ...(m.facts || {}) },
   ...(liveBasis.engineeringCatalog ? { engineeringCatalog: liveBasis.engineeringCatalog } : {}),
   ...(liveBasis.webChecked ? { webChecked: liveBasis.webChecked } : {}),

@@ -22,12 +22,23 @@
     "url": "https://github.com/actualbudget/actual"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "26.12.1",
+      "size": 5158802,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "26.12.1",
   "web": {
     "url": "https://actual.nimi.xyz/",
     "version": "26.12.1",
@@ -136,7 +147,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -301,5 +312,91 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "26.12.1",
+    "readme_markdown": "# Actual Budget\n\nGive each spending category a budget and check what remains. Try a sample ledger in your browser before starting your own.\n\n## Try it in your browser without signing in\n\n1. Choose **Try the demo** to open a sample budget. Rename it if you like, then select a month and compare **Budgeted**, **Spent** and **Balance**.\n2. Select an account in the sidebar to inspect payments. When you are ready to use your own figures, choose **Start budgeting** or import an Actual ZIP backup.\n\n## Data and limits\n\nGuest budgets and transactions are stored in this browser. Export an Actual ZIP to a secure location before clearing site data or switching devices. Connecting to a sync server is optional and sends financial data to that server.\n\nBudget analysis, receipt processing and PC backups require a Nimi connection. Review the financial details you share and check any suggested entries before adding them.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/actual/issues) · [Nimi adaptation](https://github.com/nimiplatform/actual) · [Upstream project](https://github.com/actualbudget/actual)\n",
+    "release_notes_markdown": "# Actual Budget 26.12.1 for Nimi\n\nOpen an existing budget or the demo in the browser. Both the current storage engine and the legacy SQLite option now load the files shipped with that release.\n",
+    "author": "",
+    "license": {
+      "identifier": "MIT",
+      "text": "Copyright James Long\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "document.ocr"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [
+          "financial"
+        ],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "private"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Actual Budget",
+          "summary": "Give each spending category a budget and check what remains. Try a sample ledger in your browser before starting your own.",
+          "introduction_markdown": "# Actual Budget\n\nGive each spending category a budget and check what remains. Try a sample ledger in your browser before starting your own.\n\n## Try it in your browser without signing in\n\n1. Choose **Try the demo** to open a sample budget. Rename it if you like, then select a month and compare **Budgeted**, **Spent** and **Balance**.\n2. Select an account in the sidebar to inspect payments. When you are ready to use your own figures, choose **Start budgeting** or import an Actual ZIP backup.\n\n## Data and limits\n\nGuest budgets and transactions are stored in this browser. Export an Actual ZIP to a secure location before clearing site data or switching devices. Connecting to a sync server is optional and sends financial data to that server.\n\nBudget analysis, receipt processing and PC backups require a Nimi connection. Review the financial details you share and check any suggested entries before adding them.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/actual/issues) · [Nimi adaptation](https://github.com/nimiplatform/actual) · [Upstream project](https://github.com/actualbudget/actual)\n"
+        },
+        "zh": {
+          "display_name": "Actual 预算记账",
+          "summary": "按类别分配每月预算，查看各项支出和余额。先在浏览器里试用示例账本，再创建自己的账本。",
+          "introduction_markdown": "# Actual 预算记账\n\n按类别分配每月预算，查看各项支出和余额。先在浏览器里试用示例账本，再创建自己的账本。\n\n## 无需登录，在浏览器中试用\n\n1. 选择 **Try the demo** 打开示例账本，可以先给它改名。选择月份，对照各类别的预算、支出和余额。\n2. 从侧栏打开账户，逐笔查看付款记录。要用自己的数据时，选择 **Start budgeting** 新建账本，或导入 Actual 的 ZIP 备份。\n\n## 数据与限制\n\n访客账本和交易记录保存在当前浏览器里。清除站点数据或换设备前，请导出 Actual ZIP 并妥善保管。同步服务器需要自行配置，启用后财务数据会传到该服务器。\n\n预算分析、票据处理和电脑备份需要连接 Nimi。提交前请核对要分享的财务信息，记账前逐项确认建议内容。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/actual/issues) · [Nimi 适配源码](https://github.com/nimiplatform/actual) · [上游项目](https://github.com/actualbudget/actual)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "advisor",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "AI Budget & Spending Advisor"
+      },
+      {
+        "slot_id": "ocr",
+        "capability_contract": "document.ocr",
+        "required": false,
+        "label": "Receipt Scanner (OCR)"
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

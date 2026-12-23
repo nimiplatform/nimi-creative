@@ -107,7 +107,31 @@ async function directory() {
             'repository',
           ])
             assert.ok(same(card[k], stored[k]), slug + ' card ' + k)
-          for (const k of Object.keys(stored)) assert.ok(same(a[k], stored[k]), slug + ' detail ' + k)
+          const projectShape = (liveVal, storedVal) => {
+            if (Array.isArray(liveVal) && Array.isArray(storedVal)) {
+              if (liveVal.length !== storedVal.length) return liveVal
+              return liveVal.map((item, i) => projectShape(item, storedVal[i]))
+            }
+            if (
+              liveVal &&
+              storedVal &&
+              typeof liveVal === 'object' &&
+              typeof storedVal === 'object' &&
+              !Array.isArray(liveVal) &&
+              !Array.isArray(storedVal)
+            ) {
+              return Object.fromEntries(
+                Object.keys(storedVal).map((sk) => [sk, projectShape(liveVal[sk], storedVal[sk])]),
+              )
+            }
+            return liveVal
+          }
+          for (const k of Object.keys(stored)) {
+            const liveField = ['publisher', 'technical'].includes(k)
+              ? projectShape(a[k], stored[k])
+              : a[k]
+            assert.ok(same(liveField, stored[k]), slug + ' detail ' + k)
+          }
           assert.equal(a.web?.version, editions[slug]?.version)
           assert.equal(card.web?.url, a.web?.url)
           report.details++

@@ -19,12 +19,23 @@
   "origin": "nimi-official",
   "upstream": null,
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "0.1.7",
+      "size": 349689,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "0.1.7",
   "web": {
     "url": "https://stage.nimi.xyz/",
     "version": "0.1.7",
@@ -178,7 +189,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -363,5 +374,177 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "0.1.7",
+    "readme_markdown": "# Stage\n\nBring a portrait to life with a Nimi partner. Send a message or record a question, hear the partner’s reply and see it performed on stage. You can also talk to a hosted character or transform a camera feed.\n\n## Start a performance\n\n1. Connect Stage to your Runtime and add a partner in Nimi Home.\n2. Select **Choose performance model** to open **Portrait performance** in Nimi Center. You can also open Nimi Center with the Nimi button on the side. The partner’s language and voice follow the partner settings in Home.\n3. Import a single-person portrait, or generate one in **Production** and choose **Use on stage**.\n4. Select the partner and choose **Go live**. Use **Speak** to record a question, or select an existing audio file under **Use a recorded question** and choose **Transcribe recording**. Review the transcript before sending it.\n5. **Interrupt** pauses local playback and closes the old reply’s input. Conversation continues in the same room. The media service can still have a short tail of old audio buffered.\n6. Choose **End session**. Stage shows when the service confirms the session has ended. For billing details, check the service’s usage record.\n\n**Hosted model conversation** uses the selected real-time model for the character’s answers. Choose a portrait, write a persona and open the session. Type a message or enable the microphone. **Live camera edit** sends the camera feed to your selected video transformation model after you enable the camera. Both modes can apply reference images while live.\n\nIn a hosted conversation, **Interrupt** pauses playback. If your microphone is on, it keeps sharing audio until you choose **End session**. Once the service confirms the interruption, choose **Resume playback** to hear replies again without typing. This leaves your microphone setting unchanged. Playback also resumes when the service accepts your next text message.\n\n## Produce a clip\n\nOpen **Production** to generate a portrait, synthesize or clone a voice, animate a portrait with a recording and action cues, or create a short video from ordered images and audio. Choose **Edit video or lip sync** to apply a specific operation to a source clip. Sound effects can be placed at overlapping times. For super-resolution, choose a supported target size. Some cloud implementations require an accessible HTTPS video URL. Save the completed result using **Save file**.\n\n**Voice-over** uses your default voice in Nimi Center. Select **Choose model and default voice** to change it. For a single job, select a preset or cloned voice and enter its ID. When cloning a voice, select **Offline voice-over** or **Hosted live dialogue** before choosing the model. Each purpose has its own model setting.\n\n## If your Web connection drops\n\nKeep the page open. Stage stops local audio and video capture. When you reconnect to the same workspace, the conversation and text drafts remain. Select your files again and start a new live session when ready. If Stage already received a production job ID, select **Check original job** to see its progress or result. Stage never resubmits that job automatically. **Dismiss without canceling** removes the reference and the job may still use credits.\n\nClosing the page, signing out or switching workspaces clears these drafts and job references.\n\n## Files and costs\n\nStage sends portraits, voice samples, prompts and video to the service selected for that task. Cloud jobs and live performance can use provider credits. Partner voice input captures audio only while recording. Hosted microphone and camera capture continue until the session closes. A cloned voice may expire or be restricted to its selected purpose.\n\nLive performances use Alibaba Cloud RTC through Nimi’s media player. Its SDK stores a device identifier locally and sends device and session identifiers, call activity, connection quality and error reports to Alibaba Cloud. If the performance service disconnects, Stage stops playback and capture. Start a new session when you’re ready.\n\nIf a model is missing, use the model button for the current task or open Nimi Center with the Nimi button on the side. If a live session has no confirmed closing receipt, check the provider’s usage record before opening another one.\n",
+    "release_notes_markdown": "## 0.1.7\n\n- If the performance service disconnects, Stage stops playback, recording and live device capture, even when your PC stays connected. Check the provider’s usage record if the session end is unconfirmed.\n- If the service disconnects before confirming your latest message, Stage restores it in the message box unless you’ve already started another draft.\n- **Interrupt** pauses playback immediately. You can keep typing while Stage waits for the service to respond. Send your next message when **Send** becomes available.\n- In hosted conversations, choose **Resume playback** after an interruption to hear replies without typing. An active microphone keeps sharing audio until you end the session.\n- The Home introduction now describes the call activity and diagnostics sent to Alibaba Cloud RTC during live performances.\n- After switching voice-over models, Stage checks that the selected voice is available before sending a request.\n- Choose a model for each performance or production task in Nimi Center. Voice cloning for live dialogue and offline voice-over has separate settings.\n- After reconnecting to the same workspace, resume a conversation or check the original production job without starting a second one. Reconnect your microphone or camera before resuming a live session.\n",
+    "author": "",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2026 Nimi\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume",
+      "agent.local"
+    ],
+    "capability_contract_refs": [
+      "video.portrait.animate",
+      "realtime.interact",
+      "video.transform",
+      "video.upscale",
+      "image.generate",
+      "video.generate",
+      "audio.synthesize",
+      "voice.create",
+      "audio.sound_effect.generate"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [
+          "realistic-face-manipulation",
+          "realistic-voice-replication"
+        ],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "video",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [
+          "biometric"
+        ],
+        "telemetry": [
+          "crash-diagnostics",
+          "usage-analytics"
+        ],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Stage",
+          "summary": "Create a character portrait, talk to a partner on stage, and produce video and audio.",
+          "introduction_markdown": "# Stage\n\nBring a portrait to life with a Nimi partner. Send a message or record a question, hear the partner’s reply and see it performed on stage. You can also talk to a hosted character or transform a camera feed.\n\n## Start a performance\n\n1. Connect Stage to your Runtime and add a partner in Nimi Home.\n2. Select **Choose performance model** to open **Portrait performance** in Nimi Center. You can also open Nimi Center with the Nimi button on the side. The partner’s language and voice follow the partner settings in Home.\n3. Import a single-person portrait, or generate one in **Production** and choose **Use on stage**.\n4. Select the partner and choose **Go live**. Use **Speak** to record a question, or select an existing audio file under **Use a recorded question** and choose **Transcribe recording**. Review the transcript before sending it.\n5. **Interrupt** pauses local playback and closes the old reply’s input. Conversation continues in the same room. The media service can still have a short tail of old audio buffered.\n6. Choose **End session**. Stage shows when the service confirms the session has ended. For billing details, check the service’s usage record.\n\n**Hosted model conversation** uses the selected real-time model for the character’s answers. Choose a portrait, write a persona and open the session. Type a message or enable the microphone. **Live camera edit** sends the camera feed to your selected video transformation model after you enable the camera. Both modes can apply reference images while live.\n\nIn a hosted conversation, **Interrupt** pauses playback. If your microphone is on, it keeps sharing audio until you choose **End session**. Once the service confirms the interruption, choose **Resume playback** to hear replies again without typing. This leaves your microphone setting unchanged. Playback also resumes when the service accepts your next text message.\n\n## Produce a clip\n\nOpen **Production** to generate a portrait, synthesize or clone a voice, animate a portrait with a recording and action cues, or create a short video from ordered images and audio. Choose **Edit video or lip sync** to apply a specific operation to a source clip. Sound effects can be placed at overlapping times. For super-resolution, choose a supported target size. Some cloud implementations require an accessible HTTPS video URL. Save the completed result using **Save file**.\n\n**Voice-over** uses your default voice in Nimi Center. Select **Choose model and default voice** to change it. For a single job, select a preset or cloned voice and enter its ID. When cloning a voice, select **Offline voice-over** or **Hosted live dialogue** before choosing the model. Each purpose has its own model setting.\n\n## If your Web connection drops\n\nKeep the page open. Stage stops local audio and video capture. When you reconnect to the same workspace, the conversation and text drafts remain. Select your files again and start a new live session when ready. If Stage already received a production job ID, select **Check original job** to see its progress or result. Stage never resubmits that job automatically. **Dismiss without canceling** removes the reference and the job may still use credits.\n\nClosing the page, signing out or switching workspaces clears these drafts and job references.\n\n## Files and costs\n\nStage sends portraits, voice samples, prompts and video to the service selected for that task. Cloud jobs and live performance can use provider credits. Partner voice input captures audio only while recording. Hosted microphone and camera capture continue until the session closes. A cloned voice may expire or be restricted to its selected purpose.\n\nLive performances use Alibaba Cloud RTC through Nimi’s media player. Its SDK stores a device identifier locally and sends device and session identifiers, call activity, connection quality and error reports to Alibaba Cloud. If the performance service disconnects, Stage stops playback and capture. Start a new session when you’re ready.\n\nIf a model is missing, use the model button for the current task or open Nimi Center with the Nimi button on the side. If a live session has no confirmed closing receipt, check the provider’s usage record before opening another one.\n"
+        },
+        "zh": {
+          "display_name": "Stage",
+          "summary": "为角色设计肖像，和舞台上的伙伴对话，制作视频、配音和音效。",
+          "introduction_markdown": "# Stage\n\n给角色选一张肖像，发消息或录下问题，就能在舞台上看它说出回答。你也可以用一段录音驱动肖像表演，或单独制作配音、短片和音效。\n\n## 和伙伴对话\n\n1. 将 Stage 连接到你的 Nimi Runtime，在 Nimi Home 添加一位伙伴。伙伴的语言和声音沿用 Home 中的设置。\n2. 在 **Live performance** 页面点击 **Choose performance model**，到 Nimi Center 选择肖像表演模型。\n3. 在 **Portrait image** 导入单人肖像。也可以在 **Production** 中生成肖像，再点 **Use on stage**。\n4. 选好伙伴，点击 **Go live**。可以输入文字，或点 **Speak** 录音。要用已有录音，展开 **Use a recorded question** 选择音频，再点 **Transcribe recording**。发送前可以检查转写结果。\n5. 想中途插话时，点击 **Interrupt** 暂停本地播放，继续在同一个会话里交流。服务端可能还留有一小段缓冲音频。\n6. 结束时点击 **End session**，等 Stage 显示服务已确认结束。若未收到确认，请先查看服务商的用量记录，再开启下一场。\n\n选择 **Hosted model conversation** 时，由所选的实时模型扮演角色。选好肖像，写下人物设定和说话方式，开场后可以打字或启用麦克风。选择 **Live camera edit** 时，启用摄像头后，画面会发送给所选的视频变换模型。两种模式都支持在会话中使用参考图。\n\n托管对话中，点击 **Interrupt** 会暂停播放。已开启的麦克风仍会发送声音，点击 **End session** 才会停止。服务确认中断后，点击 **Resume playback** 就能继续听回答，无需发送文字。恢复播放不会改变麦克风的开关状态。服务收到并确认下一条文字消息时，也会恢复播放。\n\n## 制作片段\n\n打开 **Production**，在 **Make** 中选择任务。可以按顺序加入图片和音频制作短片，也可以用录音和动作提示驱动肖像。选择 **Edit video or lip sync** 可以修改已有视频或同步口型。制作音效时，每行写一个声音的开始秒数、结束秒数和描述，时间可以重叠。处理超分辨率视频时，请选择模型支持的尺寸。部分云端服务需要可访问的 HTTPS 视频地址。结果完成后，点 **Save file** 保存。\n\n**Voice-over** 默认使用 Nimi Center 中的声音。点击 **Choose model and default voice** 可以更改默认值，也可以仅为本次任务选择预设声音或填写克隆声音的 ID。克隆声音前，先选择离线配音或实时对话用途，再选择对应模型。克隆的声音可能有有效期或用途限制。\n\n## 文件、费用与断线\n\n肖像、声音样本、提示词和视频会交给对应任务所选的服务处理。云端制作和实时表演可能消耗服务额度。和伙伴对话时，只在录音期间采集声音。托管对话和实时视频模式启用麦克风或摄像头后，会持续采集到会话关闭。\n\n实时表演通过 Nimi 播放器使用阿里云实时音视频服务。该服务的 SDK 会在本地保存设备标识，并将设备和会话标识、通话活动、连接质量及错误报告发送给阿里云。表演服务断开时，Stage 会停止播放和采集。需要继续时，请重新开场。\n\n网页版断线后会停止本地音视频采集。保持页面打开，重新连回同一工作区后，对话和文字草稿仍在。请重新选择文件，需要时再开启新会话。已收到任务编号的制作任务可点 **Check original job** 查看进度或结果。Stage 不会自动重新提交。**Dismiss without canceling** 只移除本页记录，任务可能仍在消耗额度。关闭页面、退出登录或切换工作区会清除这些草稿和任务记录。\n\n若提示缺少模型，请点击当前任务的模型按钮，或通过侧边的 Nimi 按钮打开 Nimi Center。\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "portrait",
+        "capability_contract": "video.portrait.animate",
+        "required": false,
+        "label": "Portrait performance"
+      },
+      {
+        "slot_id": "dialogue",
+        "capability_contract": "realtime.interact",
+        "required": false,
+        "label": "Hosted conversation"
+      },
+      {
+        "slot_id": "transform",
+        "capability_contract": "video.transform",
+        "required": false,
+        "label": "Video transformation"
+      },
+      {
+        "slot_id": "upscale",
+        "capability_contract": "video.upscale",
+        "required": false,
+        "label": "Video super-resolution"
+      },
+      {
+        "slot_id": "image",
+        "capability_contract": "image.generate",
+        "required": false,
+        "label": "Portrait design"
+      },
+      {
+        "slot_id": "video",
+        "capability_contract": "video.generate",
+        "required": false,
+        "label": "Video generation"
+      },
+      {
+        "slot_id": "voiceover",
+        "capability_contract": "audio.synthesize",
+        "required": false,
+        "label": "Voice-over"
+      },
+      {
+        "slot_id": "clone",
+        "capability_contract": "voice.create",
+        "required": false,
+        "label": "Voice cloning"
+      },
+      {
+        "slot_id": "livevoice",
+        "capability_contract": "voice.create",
+        "required": false,
+        "label": "Live voice cloning"
+      },
+      {
+        "slot_id": "effects",
+        "capability_contract": "audio.sound_effect.generate",
+        "required": false,
+        "label": "Sound design"
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

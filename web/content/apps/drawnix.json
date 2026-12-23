@@ -22,12 +22,23 @@
     "url": "https://github.com/plait-board/drawnix"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "0.0.5",
+      "size": 1965137,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "0.0.5",
   "web": {
     "url": "https://drawnix.nimi.xyz/",
     "version": "0.0.5",
@@ -145,7 +156,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -313,5 +324,97 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "0.0.5",
+    "readme_markdown": "# Drawnix\n\nSketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.\n\n## Try it in your browser without signing in\n\n1. Press **M** to start a mind map on the board. If you already have an outline, open the assistant panel and paste it directly into the editable Markdown field.\n2. Use a heading for your topic and indented bullets for branches. Check the preview and choose **Insert to Board**. You can use your own text without requesting a model.\n\n## Data and limits\n\nThe guest canvas is saved in this browser. Export a .drawnix file from the app menu before clearing site data. A PNG or SVG is useful for sharing a picture of the board.\n\nModel requests and PC archives require a Nimi connection. Check any selected text or images before sharing them. Some Mermaid diagrams import as a single image.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/drawnix/issues) · [Nimi adaptation](https://github.com/nimiplatform/drawnix) · [Upstream project](https://github.com/plait-board/drawnix)\n",
+    "release_notes_markdown": "# Drawnix 0.0.5 for Nimi\n\nThe whiteboard checks the active Nimi workspace when you return. Losing access stops the previous session from starting a new request.\n",
+    "author": "",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2024 Drawnix\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "image.generate"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Drawnix",
+          "summary": "Sketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.",
+          "introduction_markdown": "# Drawnix\n\nSketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.\n\n## Try it in your browser without signing in\n\n1. Press **M** to start a mind map on the board. If you already have an outline, open the assistant panel and paste it directly into the editable Markdown field.\n2. Use a heading for your topic and indented bullets for branches. Check the preview and choose **Insert to Board**. You can use your own text without requesting a model.\n\n## Data and limits\n\nThe guest canvas is saved in this browser. Export a .drawnix file from the app menu before clearing site data. A PNG or SVG is useful for sharing a picture of the board.\n\nModel requests and PC archives require a Nimi connection. Check any selected text or images before sharing them. Some Mermaid diagrams import as a single image.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/drawnix/issues) · [Nimi adaptation](https://github.com/nimiplatform/drawnix) · [Upstream project](https://github.com/plait-board/drawnix)\n"
+        },
+        "zh": {
+          "display_name": "Drawnix 白板",
+          "summary": "在白板上画流程图，也可以粘贴 Markdown 提纲。先预览思维导图的分支，再放到画布上继续编辑。",
+          "introduction_markdown": "# Drawnix 白板\n\n在白板上画流程图，也可以粘贴 Markdown 提纲。先预览思维导图的分支，再放到画布上继续编辑。\n\n## 无需登录，在浏览器中试用\n\n1. 按 **M** 在白板上新建思维导图。已有提纲时，可以打开助手面板，直接粘贴到可编辑的 Markdown 框里。\n2. 把主题写成标题，用缩进列表表示分支。检查预览后点击 **插入画布**。使用自己写好的文字无需调用模型。\n\n## 数据与限制\n\n访客画布保存在当前浏览器中。清除站点数据前请从应用菜单导出 .drawnix 文件。只需要分享画面时，可以导出 PNG 或 SVG。\n\n调用模型和保存到电脑需要连接 Nimi。分享前请核对选中的文字或图片。部分 Mermaid 图表会以整张图片的形式导入。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/drawnix/issues) · [Nimi 适配源码](https://github.com/nimiplatform/drawnix) · [上游项目](https://github.com/plait-board/drawnix)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "main",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "AI Mind Map & Flowchart Generator"
+      },
+      {
+        "slot_id": "illustration",
+        "capability_contract": "image.generate",
+        "required": false,
+        "label": "AI Board Illustration"
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

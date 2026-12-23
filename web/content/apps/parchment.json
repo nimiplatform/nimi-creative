@@ -22,12 +22,23 @@
     "url": "https://github.com/curiousdannii/parchment"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "2026.8.23",
+      "size": 5779784,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "2026.8.23",
   "web": {
     "url": "https://parchment.nimi.xyz/",
     "version": "2026.8.23",
@@ -151,7 +162,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -313,5 +324,115 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "2026.8.23",
+    "readme_markdown": "# Parchment\n\nPlay interactive fiction in your browser. Start the sample adventure or open a story file, enter commands and return to a saved turn.\n\n## Try it on Hosted Web\n\n1. Choose **Play Colossal Cave Adventure** to try the sample without an account. You can also open a local story file, including Z-machine and Glulx stories.\n2. At the prompt, type **east** and press Enter. Read the room description before deciding what to try next.\n3. Type **save** and name the file. Move **west**, then type **restore**, select the saved file and choose **Open**.\n\n## Data and limits\n\nCommands vary by story. Guest saves and journal notes stay in this browser. Download saves you want to keep before clearing site data. Opening a story URL depends on the remote host and its access policy. Some works contain violence or frightening scenes.\n\nOptional companion features can use your story transcript. They require sign-in, a connected Nimi PC and a configured model. Check the selected model and any usage costs before sharing a passage.\n\n## Help\n\n[Report an issue](https://github.com/nimiplatform/parchment/issues) · [Upstream project](https://github.com/curiousdannii/parchment)\n",
+    "release_notes_markdown": "# Parchment 2026.8.23 for Nimi\n\nThe story companion checks the current workspace before using Nimi. A change of account ends access to the previous session.\n",
+    "author": "",
+    "license": {
+      "identifier": "MIT",
+      "text": "The MIT License\n\nCopyright (c) 2020, Dannii Willis\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE."
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "image.generate",
+      "audio.synthesize"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [
+        "violence",
+        "frightening-content"
+      ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "in-app-only",
+            "in_product_notice": "absent",
+            "export_visible_marking": "not-applicable",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Parchment",
+          "summary": "Play interactive fiction in your browser. Start the sample adventure or open a story file, enter commands and return to a saved turn.",
+          "introduction_markdown": "# Parchment\n\nPlay interactive fiction in your browser. Start the sample adventure or open a story file, enter commands and return to a saved turn.\n\n## Try it on Hosted Web\n\n1. Choose **Play Colossal Cave Adventure** to try the sample without an account. You can also open a local story file, including Z-machine and Glulx stories.\n2. At the prompt, type **east** and press Enter. Read the room description before deciding what to try next.\n3. Type **save** and name the file. Move **west**, then type **restore**, select the saved file and choose **Open**.\n\n## Data and limits\n\nCommands vary by story. Guest saves and journal notes stay in this browser. Download saves you want to keep before clearing site data. Opening a story URL depends on the remote host and its access policy. Some works contain violence or frightening scenes.\n\nOptional companion features can use your story transcript. They require sign-in, a connected Nimi PC and a configured model. Check the selected model and any usage costs before sharing a passage.\n\n## Help\n\n[Report an issue](https://github.com/nimiplatform/parchment/issues) · [Upstream project](https://github.com/curiousdannii/parchment)\n"
+        },
+        "zh": {
+          "display_name": "Parchment 互动小说",
+          "summary": "在浏览器中读互动小说。尝试示例冒险，或打开自己的故事文件。输入指令探索场景，存档后可以回到之前的回合。",
+          "introduction_markdown": "# Parchment 互动小说\n\n在浏览器中读互动小说。尝试示例冒险，或打开自己的故事文件。输入指令探索场景，存档后可以回到之前的回合。\n\n## 开始使用网页版\n\n1. 选择 **Play Colossal Cave Adventure**，无需登录即可体验示例。也可以打开自己的故事文件，包括 Z-machine 和 Glulx 格式。\n2. 在提示符后输入 **east** 并按回车，阅读房间描述，再决定下一步行动。\n3. 输入 **save** 并为存档命名。输入 **west** 离开，再输入 **restore**，选中存档后点击 **Open**。\n\n## 数据与使用限制\n\n不同故事支持的指令可能不同。访客存档和日志保存在当前浏览器，清除站点数据前请先下载要保留的存档。通过网址打开故事取决于远端站点的访问策略。部分作品可能包含暴力或惊吓场景。\n\n可选的阅读助手可能使用故事文本，需要登录、连接 Nimi 电脑并配置模型。提供文本前，请确认所选模型及可能产生的使用费用。\n\n## 获取帮助\n\n[反馈问题](https://github.com/nimiplatform/parchment/issues) · [上游项目](https://github.com/curiousdannii/parchment)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "companion",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "AI Story Companion"
+      },
+      {
+        "slot_id": "art",
+        "capability_contract": "image.generate",
+        "required": false,
+        "label": "Scene Illustrator"
+      },
+      {
+        "slot_id": "voice",
+        "capability_contract": "audio.synthesize",
+        "required": false,
+        "label": "Narrator Voice"
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

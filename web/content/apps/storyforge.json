@@ -22,12 +22,23 @@
     "url": "https://github.com/yuanbw2025/storyforge"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "4.0.13",
+      "size": 31584337,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "4.0.13",
   "web": {
     "url": "https://storyforge.nimi.xyz/",
     "version": "4.0.13",
@@ -133,7 +144,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -297,5 +308,121 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "4.0.13",
+    "readme_markdown": "# StoryForge Novel\n\nWrite a novel chapter by chapter. Create character profiles, link them to names in the manuscript and export a project backup that keeps those references intact.\n\n## Try it on Hosted Web\n\n1. Open **Source-work** and choose **Create sample copy**. Work on this copy as a guest without signing in.\n2. In **Characters and relationships**, create a character, choose a role and enter a name. In **Prose**, type @ followed by the first letters of that name, then select the matching entry.\n3. Under **Versions and export**, choose **Export and backup** and **Export JSON**. Import the file to open a separate copy with its own character references.\n\n## Data and limits\n\nThis edition focuses on novels. Guest drafts live in this browser. Keep a private JSON backup before clearing site data. When connecting an account, review the choice to import or discard guest drafts.\n\nPC library actions and optional writing assistance require sign-in and a connected Nimi PC. A model is required for generation. Check which manuscript passages you share. If a save is marked uncommitted, keep the page open and confirm the save after reconnecting.\n\n## Help\n\n[Report an issue](https://github.com/yuanbw2025/storyforge/issues) · [Upstream project](https://github.com/yuanbw2025/storyforge)\n",
+    "release_notes_markdown": "# StoryForge Novel 4.0.13 for Nimi\n\nFixed a startup issue that could prevent chapters from opening in older browsers.\n",
+    "author": "",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2026 yuanbw2025\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "text.embed"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "private"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "StoryForge Novel",
+          "summary": "Write a novel chapter by chapter. Create character profiles, link them to names in the manuscript and export a project backup that keeps those references intact.",
+          "introduction_markdown": "# StoryForge Novel\n\nWrite a novel chapter by chapter. Create character profiles, link them to names in the manuscript and export a project backup that keeps those references intact.\n\n## Try it on Hosted Web\n\n1. Open **Source-work** and choose **Create sample copy**. Work on this copy as a guest without signing in.\n2. In **Characters and relationships**, create a character, choose a role and enter a name. In **Prose**, type @ followed by the first letters of that name, then select the matching entry.\n3. Under **Versions and export**, choose **Export and backup** and **Export JSON**. Import the file to open a separate copy with its own character references.\n\n## Data and limits\n\nThis edition focuses on novels. Guest drafts live in this browser. Keep a private JSON backup before clearing site data. When connecting an account, review the choice to import or discard guest drafts.\n\nPC library actions and optional writing assistance require sign-in and a connected Nimi PC. A model is required for generation. Check which manuscript passages you share. If a save is marked uncommitted, keep the page open and confirm the save after reconnecting.\n\n## Help\n\n[Report an issue](https://github.com/yuanbw2025/storyforge/issues) · [Upstream project](https://github.com/yuanbw2025/storyforge)\n"
+        },
+        "zh": {
+          "display_name": "StoryForge 故事熔炉（小说工作台）",
+          "summary": "按章节写小说，给角色建档，在正文里插入关联姓名。导出项目备份再重新导入后，仍可沿用人物引用。",
+          "introduction_markdown": "# StoryForge 故事熔炉（小说工作台）\n\n按章节写小说，给角色建档，在正文里插入关联姓名。导出项目备份再重新导入后，仍可沿用人物引用。\n\n## 开始使用网页版\n\n1. 打开原作入口，选择 **Create sample copy**，在示例副本里试写，无需登录。\n2. 在 **Characters and relationships** 中新建角色，选择角色定位并填写姓名。切到 **Prose**，输入 @ 和姓名开头，再选中匹配的角色。\n3. 进入 **Versions and export** 下的 **Export and backup**，选择 **Export JSON**。导入该文件即可打开独立副本，正文中的引用会关联到副本内的角色。\n\n## 数据与使用限制\n\n此版本专注小说创作。访客草稿保存在当前浏览器中，清除站点数据前请妥善保存 JSON 备份。连接账户时，请留意导入或舍弃访客草稿的选项。\n\n使用电脑书库和可选的写作辅助需要登录并连接 Nimi 电脑。生成内容还需配置模型，请核对将要提供的手稿片段。如果保存状态显示尚未提交，请保留当前页面，重新连接后确认是否保存成功。\n\n## 获取帮助\n\n[反馈问题](https://github.com/yuanbw2025/storyforge/issues) · [上游项目](https://github.com/yuanbw2025/storyforge)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "writing",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Prose Writing",
+        "allowed_routes": [
+          "local",
+          "external",
+          "cloud"
+        ]
+      },
+      {
+        "slot_id": "planning",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Story Planning & Worldbuilding",
+        "allowed_routes": [
+          "local",
+          "external",
+          "cloud"
+        ]
+      },
+      {
+        "slot_id": "review",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "Consistency Review & Extraction",
+        "allowed_routes": [
+          "local",
+          "external",
+          "cloud"
+        ]
+      },
+      {
+        "slot_id": "embedding",
+        "capability_contract": "text.embed",
+        "required": false,
+        "label": "Semantic Retrieval Embedding",
+        "allowed_routes": [
+          "local",
+          "external",
+          "cloud"
+        ]
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

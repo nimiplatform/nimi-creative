@@ -1,12 +1,12 @@
 {
   "schema": 2,
-  "snapshotId": "0.4.0-2026-12-23T14-01-54-126Z-c2ed680d3",
+  "snapshotId": "0.4.0-2026-12-23T15-24-50-779Z-c2ed680d3",
   "home": "0.4.0",
   "channel": "beta",
   "sourceRevision": "f13a550cffad21ba5a9407235f474bec1ebc8229",
   "engineering": "c2ed680d38b908daea1e88b45defd2021fdd33e1",
-  "asOf": "2026-12-23T14:01:54.126Z",
-  "catalog": "a5e087f6487b3fceb46aa4d54aa5c2a055c397b11c92b8d9ebb03e9aa024a0d0",
+  "asOf": "2026-12-23T15:24:50.779Z",
+  "catalog": "fea8c6b894349ebf428c0889c6cc3c144fb9c9cf38c2f77be6ae11b606e969db",
   "tools": {
     "app-tools": "0.18.3",
     "sdk": "0.27.1",
@@ -21,11 +21,11 @@
     "manuscripts": "596dc4b5f3443490946bd5a7784f7c5d0f82d59231774c008a2f28e9e60990d1",
     "product": "e9a64da3b80eac49f3e0a3c3cc627f7f47bb64619b3e8f0c531d71d10d17cf8c",
     "developer": "8485c29bcdcc38945576fb4b6db96bd02b958e78d6460dd1664c11de3f0a84df",
-    "ecosystem": "63d77f443c2b96356416dfb37897cde5be951a7eca43c73e6a969bf02582d865"
+    "ecosystem": "352e6d9ca2a9292e45ec3cbb242bf2f1044a1eb8e97c8075ff4af787204e9f91"
   },
   "inputs": {
-    "app-index.json": "073013a208e066a6ec232eee0a70b55a6d82820711be45e9ee2eabfc1816bb87",
-    "apps.json": "7b8b4ee2d3986bff3f554050e5a145717a59a49bab1838ed7e7752d918fbb414",
+    "app-index.json": "9935072b51e02712781f011bf1835db8a7561d68823a61bf35521294e41acc84",
+    "apps.json": "696c71499b85f91792fef9a8ec2fb41a28da38011d0d253e47c572cd96738a57",
     "docs.json": "6aa3ea8d39d3640dfe412070a02710919896bf767c94e4d49b0aba5baf3e000f",
     "home.json": "010dcb072c95f1effccd38d49083049f7f8864801dda9a0287e5d500b14b4d9b",
     "media.json": "5adb75ebd458fb68c4bb2fb82f42d32917d521507b4b57d0385d9fea57de7682",

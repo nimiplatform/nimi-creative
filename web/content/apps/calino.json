@@ -22,12 +22,23 @@
     "url": "https://github.com/Ivan-Malinovski/calino"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "0.44.1",
+      "size": 3002207,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "0.44.1",
   "web": {
     "url": "https://calino.nimi.xyz/",
     "version": "0.44.1",
@@ -137,7 +148,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -303,5 +314,85 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "0.44.1",
+    "readme_markdown": "# Calino\n\nSchedule events on a local calendar and move between a month grid and an agenda. Try planning a week in your browser without an account.\n\n## Try it in your browser without signing in\n\n1. Skip the welcome tour to start with a local calendar. Press **C**, enter the event details and choose **Create**.\n2. Review the event in **Month** and switch to **Agenda** for a chronological list. Use an ICS export to take a copy with you.\n\n## Data and limits\n\nGuest events, tasks and journal entries are stored in this browser. Export important calendars before clearing site data. Calendar files can contain names, locations and private notes.\n\nA CalDAV account connects to the server or proxy you configure. It must allow requests from this web app. Nimi scheduling and PC backup options require a separate connection. Keep a backup before closing a temporary restored calendar.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/calino/issues) · [Nimi adaptation](https://github.com/nimiplatform/calino) · [Upstream project](https://github.com/Ivan-Malinovski/calino)\n",
+    "release_notes_markdown": "# Calino 0.44.1 for Nimi\n\nA restored calendar stays separate from your local calendar. When no stable account ID is available, changes to the restored calendar stay in this session. Back up to your PC before closing.\n",
+    "author": "",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2025 Ivan Malinovski\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [
+          "precise-location",
+          "contacts"
+        ],
+        "telemetry": [],
+        "commercial_features": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "private"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Calino",
+          "summary": "Schedule events on a local calendar and move between a month grid and an agenda. Try planning a week in your browser without an account.",
+          "introduction_markdown": "# Calino\n\nSchedule events on a local calendar and move between a month grid and an agenda. Try planning a week in your browser without an account.\n\n## Try it in your browser without signing in\n\n1. Skip the welcome tour to start with a local calendar. Press **C**, enter the event details and choose **Create**.\n2. Review the event in **Month** and switch to **Agenda** for a chronological list. Use an ICS export to take a copy with you.\n\n## Data and limits\n\nGuest events, tasks and journal entries are stored in this browser. Export important calendars before clearing site data. Calendar files can contain names, locations and private notes.\n\nA CalDAV account connects to the server or proxy you configure. It must allow requests from this web app. Nimi scheduling and PC backup options require a separate connection. Keep a backup before closing a temporary restored calendar.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/calino/issues) · [Nimi adaptation](https://github.com/nimiplatform/calino) · [Upstream project](https://github.com/Ivan-Malinovski/calino)\n"
+        },
+        "zh": {
+          "display_name": "Calino 日历",
+          "summary": "在本地日历记录活动，切换月历或议程查看安排。无需账号，就能在浏览器里规划一周。",
+          "introduction_markdown": "# Calino 日历\n\n在本地日历记录活动，切换月历或议程查看安排。无需账号，就能在浏览器里规划一周。\n\n## 无需登录，在浏览器中试用\n\n1. 跳过欢迎引导即可从本地日历开始。按 **C** 新建活动，填写详情，再选 **Create** 保存。\n2. 在 **Month** 月历里查看活动，切换到 **Agenda** 按时间浏览。需要带走副本时，可以导出 ICS 文件。\n\n## 数据与限制\n\n访客的活动、任务和日记保存在当前浏览器里。清除站点数据前请导出重要日历。日历文件可能包含姓名、地点和私人备注。\n\n使用 CalDAV 时，浏览器会连接你配置的服务器或代理，对方需允许本网页访问。日程助手和电脑备份需要另行连接 Nimi。关闭临时恢复的日历前，请先备份。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/calino/issues) · [Nimi 适配源码](https://github.com/nimiplatform/calino) · [上游项目](https://github.com/Ivan-Malinovski/calino)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "planner",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "AI Schedule Assistant"
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }

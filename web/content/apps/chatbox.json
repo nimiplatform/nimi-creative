@@ -31,14 +31,14 @@
   ],
   "pc_target_releases": {
     "desktop-universal": {
-      "version": "0.0.1",
-      "size": 12617121,
+      "version": "0.0.3",
+      "size": 12623198,
       "os": "any",
       "arch": "any",
       "runtime_kind": "managed-web"
     }
   },
-  "displayed_version": "0.0.1",
+  "displayed_version": "0.0.3",
   "web": {
     "url": "https://chatbox.nimi.xyz/",
     "version": "0.0.3",
@@ -96,7 +96,7 @@
   "license": "GPL-3.0-only",
   "repository": "https://github.com/nimiplatform/chatbox",
   "safety_summary": {
-    "version": "0.0.1",
+    "version": "0.0.3",
     "declared": true
   },
   "primary_genre": "companions-chat",
@@ -359,9 +359,9 @@
     }
   },
   "technical": {
-    "version": "0.0.1",
+    "version": "0.0.3",
     "readme_markdown": "# Chatbox\n\nStart a conversation or search for a previous one in the sidebar. Choose a chat model in Nimi Center. You can paste a picture, drop a text file or attach a PDF with selectable text. Choose a chat model that accepts images for questions about pictures.\n\nFor a new picture, choose **Create Image** and describe what you want. You can include a reference picture. If you need to choose an image model, Nimi Center opens and your draft stays in place. Return to your draft and submit again when ready. Open the gallery to revisit the result.\n\n**Settings** includes chat, appearance, context, keyboard shortcuts and **Data & Backup**. To bring in conversations from a previous installation, import a Chatbox backup that you own. If a conversation used another connection, choose **Use my Nimi model** before sending a new message. You can review your draft first.\n\nDocuments are parsed locally. A scanned PDF needs a text layer. Messages, extracted text and images you submit go to the model you choose. Cloud services may charge for requests. Conversations, settings and attachments are saved in private app storage for your signed-in account. Drafts and layout preferences can stay on this device. Sign out to close the workspace.\n\nCreate and search your own assistants under **My Copilots**. Search terms stay in this workspace. To share a conversation, export it and check the file before sending it. An HTML export loads styles, scripts and images from the web when you open it. Choose TXT for a plain text copy.\n\nFor a paid Chatbox plan, see the [Chatbox connection guide](https://docs.chatboxai.app/en/chatbox-ai-premium/openai-compatible-api). Configure the connection in Nimi Home. This edition does not include knowledge-base indexing, Work Mode, web search or voice input.\n",
-    "release_notes_markdown": "# Chatbox 0.0.1 for Nimi\n\n- Choose separate chat and image models in Nimi Center. Switch models without losing the question or image description you are writing.\n- Attach pictures, text files and searchable PDFs to a conversation. Reopen a saved thread or a generated image from history.\n- Import a Chatbox backup and choose a Nimi model before continuing older conversations.\n\nCloud models receive the content you submit and may charge for requests. Knowledge-base indexing, Work Mode, web search and voice input are unavailable in this edition.\n",
+    "release_notes_markdown": "# Chatbox 0.0.3 for Nimi\n\n- Signing in opens your guest message and prompt template in a new chat without sending them. If you already have an unsent message or Chatbox can't save the draft, you can copy the guest text and template separately. Copy what you need before leaving the page or signing out.\n- Choose separate chat and image models in Nimi Center. Switch models without losing the question or image description you are writing.\n- Attach pictures, text files and searchable PDFs to a conversation. Reopen a saved thread or a generated image from history.\n- Import a Chatbox backup and choose a Nimi model before continuing older conversations.\n\nCloud models receive the content you submit and may charge for requests. Knowledge-base indexing, Work Mode, web search and voice input are unavailable in this edition.\n",
     "author": "",
     "license": {
       "identifier": "GPL-3.0-only",
@@ -449,6 +449,6 @@
       "managed-web",
       "web"
     ],
-    "access_mode": "auth-required"
+    "access_mode": "guest-preview"
   }
 }

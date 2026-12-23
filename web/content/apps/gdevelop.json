@@ -22,12 +22,23 @@
     "url": "https://github.com/4ian/GDevelop"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
-  "displayed_version": null,
+  "pc_targets": [
+    "desktop-universal"
+  ],
+  "pc_target_releases": {
+    "desktop-universal": {
+      "version": "5.6.291",
+      "size": 20009592,
+      "os": "any",
+      "arch": "any",
+      "runtime_kind": "managed-web"
+    }
+  },
+  "displayed_version": "5.6.291",
   "web": {
     "url": "https://gdevelop.nimi.xyz/",
     "version": "5.6.291",
@@ -162,7 +173,7 @@
     }
   },
   "schema_version": 2,
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "publisher_id": "nimi-official",
     "display_name": {
@@ -331,5 +342,119 @@
       ]
     }
   },
-  "technical": null
+  "technical": {
+    "version": "5.6.291",
+    "readme_markdown": "# GDevelop\n\nStart a 2D game in the browser. Choose scene objects, set up actions in a visual event sheet and preview your project in a separate window.\n\n## Try it in your browser without signing in\n\n1. Select **Create new game**, choose **Empty project** and name your game. In the 2D scene, open **Add object** and choose **New object from scratch** for built-in options.\n2. In the **Events** tab, add an event and choose **Add action**. Open **Other actions**, then **Scene**, and set **Background color**. Select **Preview** to try the project.\n\n## Data and limits\n\nKeep a local copy of your project before closing the tab. Browser previews have a size limit, run in isolation and cannot use network services or save game progress. Live 3D editing and debugging are unavailable here.\n\nExternal assets and cloud builds depend on separate GDevelop services. Optional Nimi tools and PC storage require a connection. Check project contents before sending or uploading them.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/GDevelop/issues) · [Nimi adaptation](https://github.com/nimiplatform/GDevelop) · [Upstream project](https://github.com/4ian/GDevelop)\n",
+    "release_notes_markdown": "# GDevelop 5.6.291 for Nimi\n\nThe browser editor now shows the built-in icons for sprites, tiled sprites, panel sprites, text, lights, particle emitters and shapes in the New object dialog.\n",
+    "author": "",
+    "license": {
+      "identifier": "MIT",
+      "text": "* The Core library, the game engine, the new IDE, and all extensions (respectively *Core*, *GDJS*, *new IDE* and *Extensions* folders) are under the **MIT license**.\n* The name, GDevelop, and its logo are the exclusive property of Florian Rival.\n\nSee the license.md in each folders for the full licenses.\n"
+    },
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
+    "app_access": [
+      "runtime.consume"
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "image.generate",
+      "audio.sound_effect.generate"
+    ],
+    "safety_profile": {
+      "intended_audience": "general",
+      "content_descriptors": [
+        "violence"
+      ],
+      "high_impact_decision_uses": [],
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "subject_notice": "not-applicable",
+        "risk_features": [],
+        "outputs": [
+          {
+            "modality": "text",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "user-confirmed"
+          },
+          {
+            "modality": "image",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          },
+          {
+            "modality": "audio",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "export_visible_marking": "absent",
+            "machine_readable_marking": "absent",
+            "publication_control": "not-applicable"
+          }
+        ]
+      },
+      "data_practices": {
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [
+          "crash-diagnostics"
+        ],
+        "commercial_features": [
+          "purchase",
+          "subscription"
+        ],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      }
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "GDevelop",
+          "summary": "Start a 2D game in the browser. Choose scene objects, set up actions in a visual event sheet and preview your project in a separate window.",
+          "introduction_markdown": "# GDevelop\n\nStart a 2D game in the browser. Choose scene objects, set up actions in a visual event sheet and preview your project in a separate window.\n\n## Try it in your browser without signing in\n\n1. Select **Create new game**, choose **Empty project** and name your game. In the 2D scene, open **Add object** and choose **New object from scratch** for built-in options.\n2. In the **Events** tab, add an event and choose **Add action**. Open **Other actions**, then **Scene**, and set **Background color**. Select **Preview** to try the project.\n\n## Data and limits\n\nKeep a local copy of your project before closing the tab. Browser previews have a size limit, run in isolation and cannot use network services or save game progress. Live 3D editing and debugging are unavailable here.\n\nExternal assets and cloud builds depend on separate GDevelop services. Optional Nimi tools and PC storage require a connection. Check project contents before sending or uploading them.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/GDevelop/issues) · [Nimi adaptation](https://github.com/nimiplatform/GDevelop) · [Upstream project](https://github.com/4ian/GDevelop)\n"
+        },
+        "zh": {
+          "display_name": "GDevelop 游戏引擎",
+          "summary": "在浏览器中制作二维游戏。选择场景对象，用可视化事件表设置动作，再打开独立窗口预览项目。",
+          "introduction_markdown": "# GDevelop 游戏引擎\n\n在浏览器中制作二维游戏。选择场景对象，用可视化事件表设置动作，再打开独立窗口预览项目。\n\n## 无需登录，在浏览器中试用\n\n1. 选择 **Create new game**，从 **Empty project** 开始，为游戏起名。在二维场景中打开 **Add object**，选择 **New object from scratch** 查看内置类型。\n2. 切到 **Events** 标签页，添加一个事件，再选 **Add action**。在 **Other actions** 的 **Scene** 下设置 **Background color**，然后选 **Preview** 试运行。\n\n## 数据与限制\n\n关闭页面前请保存项目的本地副本。浏览器预览有大小限制，在隔离环境中运行，无法联网或保存游戏进度。这里不支持实时三维编辑和调试。\n\n在线素材和云构建依赖独立的 GDevelop 服务。可选的 Nimi 工具和电脑存储需要连接。发送或上传前，请核对项目内容。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/GDevelop/issues) · [Nimi 适配源码](https://github.com/nimiplatform/GDevelop) · [上游项目](https://github.com/4ian/GDevelop)\n"
+        }
+      }
+    },
+    "ai_slots": [
+      {
+        "slot_id": "designer",
+        "capability_contract": "text.generate",
+        "required": true,
+        "label": "AI Game Designer & Event Architect"
+      },
+      {
+        "slot_id": "sprites",
+        "capability_contract": "image.generate",
+        "required": false,
+        "label": "AI 2D Sprite & Concept Artist"
+      },
+      {
+        "slot_id": "sfx",
+        "capability_contract": "audio.sound_effect.generate",
+        "required": false,
+        "label": "AI Game Sound Designer"
+      }
+    ],
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "access_mode": "guest-preview"
+  }
 }
