@@ -39,9 +39,9 @@ export function interactiveSections() {
     ],
     [
       'download#upgrade',
-      t('从 0.3.0 升级', 'Upgrading from 0.3.0'),
-      t('备份、导出、完整安装和恢复。', 'Back up, export, reinstall and recover.'),
-      '更新升级 旧版 数据迁移 upgrade update',
+      t('更新、修复与卸载', 'Updates, repair and uninstall'),
+      t('完整安装、同源修复、数据保护与安全卸载。', 'Full-installer updates, repair, data protection and safe uninstall.'),
+      '更新升级 修复 卸载 数据保护 upgrade update repair uninstall',
     ],
 
     [

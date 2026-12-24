@@ -154,7 +154,7 @@ export function catalog() {
       ) +
       `<section id="browse" class="wrap block browse" data-browser>${appFilters()}
  <div class="layout-switch" role="group" aria-label="${t('显示方式', 'Layout')}"><button data-layout="list">${t('紧凑列表', 'List')}</button><button data-layout="grid">${t('封面', 'Covers')}</button></div>
- <div class="grid app-grid">${join(apps, appCard)}</div>${tray()}<div class="note">${t('目录更新于', 'Catalog checked')} · ${revision.date}　${pcReq()}${webReq()}</div></section>` +
+ <div class="grid app-grid">${join(apps, appCard)}</div>${tray()}<div class="note">${t('目录快照更新于', 'Reviewed catalog snapshot')} · ${revision.date}（<code>${revision.revision.slice(0, 8)}</code>）　${t('Nimi Home 与托管网页端会持续接收已审核的最新版本。', 'Nimi Home and hosted web editions serve the latest approved releases continuously.')}　${pcReq()}${webReq()}</div></section>` +
       callout(
         t('正在做自己的应用？', 'Building an app?'),
         t(
@@ -334,7 +334,7 @@ function install(a) {
   const desktop = a.pc_targets.length > 0
   return `<aside class="install" id="install">
  <div class="edition-list"><h2>${t('获取与安装', 'Get started')}</h2>
- ${dl(releases(a))}${copy(t('复制应用地址', 'Copy app link'))}</div>
+ ${dl(releases(a))}<small class="fine">${t(`目录快照 ${revision.date} · 实时版本以 Nimi Home 应用目录及网页端当前发布为准。`, `Snapshot ${revision.date} · Nimi Home and web editions serve the latest approved release.`)}</small>${copy(t('复制应用地址', 'Copy app link'))}</div>
  <div class="routes">
  ${
    desktop

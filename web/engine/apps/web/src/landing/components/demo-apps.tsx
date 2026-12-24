@@ -203,7 +203,7 @@ function DemoDiscovery({ apps, preview, onLaunch }: AppsProps) {
       <div className="demo-discovery-page">
         <header className="demo-discovery-heading">
           <h2>{zh ? '探索应用' : 'Explore apps'}</h2>
-          <span>{zh?'55 款交互样例 · 实际支持请查官网应用目录':'Interactive samples · Check the public catalog for actual editions'}</span>
+          <span>{zh ? `${apps.items.length} 款交互样例 · 实际支持请查官网应用目录` : 'Interactive samples · Check the public catalog for actual editions'}</span>
         </header>
         <AppDiscovery
           language={preview.locale} apps={results} features={features} shelves={shelves} view={view}

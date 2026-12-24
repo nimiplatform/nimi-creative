@@ -12,6 +12,7 @@ export async function summarizeNotes(notes: string) {
   const model = createNimiLocalAppTextModel(shell.scope.client.ai, { slotId: 'main' });
   const { text } = await model.generateText({
     messages: [{ role: 'user', content: [textPart(`Summarize in 3 bullets:\n${notes}`)] }],
+    signal: shell.scope.signal,
   });
   return text;
 }

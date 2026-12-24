@@ -21,13 +21,16 @@ import {
 } from './view.mjs'
 import { release } from './release.mjs'
 const requirements = () => ({
-  mac:
-    'Apple ' +
-    t('芯片', 'silicon') +
-    ' · macOS ' +
-    release.platforms.mac.minimum +
-    t(' 或更高版本', ' or later'),
-  windows: 'x64 · Windows ' + release.platforms.windows.minimum + t(' 或更高版本', ' or later'),
+  mac: release.platforms.mac
+    ? 'Apple ' +
+      t('芯片', 'silicon') +
+      ' · macOS ' +
+      release.platforms.mac.minimum +
+      t(' 或更高版本（覆盖 macOS 26 / 27）', ' or later (macOS 26 & 27)')
+    : null,
+  windows: release.platforms.windows
+    ? 'x64 · Windows ' + release.platforms.windows.minimum + t(' 或更高版本', ' or later')
+    : null,
 })
 const setup = () => [
   [
@@ -95,9 +98,17 @@ const installer = (key) => {
   const a = release.platforms[key]
   const mac = key === 'mac'
   const type = mac ? 'macOS' : 'Windows'
+  if (!a) {
+    return `<article id="${key}">
+ <div class="edition"><h2>${type}</h2><b>${t('暂未上架', 'Unavailable')}</b></div><p>${mac ? t('Apple 芯片 · macOS', 'Apple silicon · macOS') : 'x64 · Windows'}</p>
+ <div class="notice-text">${t('当前批次暂无可用的此平台安装包，请前往官方发行页核对最新状态。', 'No active installer is published for this platform right now. Check official releases for updates.')}</div>
+ <strong data-requirement></strong>
+ <div class="actions">${line(homeRepo + '/releases', t('查看官方发行', 'See official releases'), 'out')}</div>
+ </article>`
+  }
   return `<article id="${key}">
  <div class="edition"><h2>${type}</h2><b>${(a.size / 1048576).toFixed(1)} MiB</b></div><p>${requirements()[key]}</p>
- <div class="notice-text">${mac ? t('已签名并公证。', 'Signed and notarized PKG.') : t('Beta 版暂未代码签名，安装前请展开下方核对 SHA-256。', 'Unsigned Beta EXE. Verify SHA-256 below before installing.')}</div>
+ <div class="notice-text">${mac ? t('已签名并公证。包含桌面版 Home、Runtime 与系统辅助程序（不预装独立应用）；首次启动需联网在浏览器登录。', 'Signed and notarized PKG. Includes Desktop Home, Runtime and system helpers (no preinstalled apps). First launch requires online browser sign-in.') : t('此 Beta 安装器尚未提供 Authenticode 代码签名。请在授权运行前展开下方核对 SHA-256（不一致时立即停止）；首次启动需联网在浏览器登录。', 'Unsigned Beta EXE (no Authenticode signature). Verify SHA-256 below before authorizing installation—stop if it differs. First launch requires online browser sign-in.')}</div>
  <strong data-requirement></strong>
  ${release.available ? `<a class="pill" data-installer href="${esc(a.url)}">${t('下载', 'Download')} .${a.name.split('.').pop()} ${I('download')}</a>` : ''}
  <small>${a.name}</small>
@@ -113,8 +124,8 @@ const installer = (key) => {
 export function download() {
   const title = t('下载 Nimi Home', 'Download Nimi Home')
   const desc = t(
-    '在你的电脑上安装 Nimi Home，统一管理模型、伙伴与 Nimi 桌面应用。',
-    'Install Nimi Home on your computer to manage models, companions and Nimi desktop apps.',
+    '在个人电脑安装 Nimi Home（含桌面版 Home、Runtime 与系统辅助程序，不预装独立应用），统一管理模型、伙伴与独立应用。',
+    'Install Nimi Home on your computer (includes Desktop Home, Runtime and system helpers, with no preinstalled apps) to manage models, companions and independent apps.',
   )
   const meta = {
     root: url(''),
@@ -160,7 +171,7 @@ export function download() {
  <label class="tick"><input type="checkbox" name="offline">${t('首次使用就需要完全离线', 'I must start offline')}</label></div>
  <div><div class="outcome" aria-live="polite">${t('在 Mac 上查看「关于本机」。在 Windows 上，打开「设置 → 系统 → 关于」。', 'Check About This Mac or open Settings → System → About on Windows.')}</div><button class="line" data-reset-check hidden></button></div></div>
  </section>
- <details class="wrap update-guide" id="upgrade"><summary>${t('正在使用 0.3.0 Beta？请先备份，再用完整安装包升级。', 'Using 0.3.0 Beta? Back up first and use the full installer.')}${I('plus')}</summary><p>${t('旧版不会自动收到此次更新。先结束任务，另存项目和原始素材，退出 Home 和应用后安装，使用原系统用户重新打开并核对资料。不要降级已迁移的资料库。', 'This update will not arrive automatically. Finish tasks, export projects, quit Home and apps, install and reopen as the same OS user. Do not downgrade a migrated library.')}</p>${line(docs + 'guide/upgrade', t('升级与恢复指南', 'Upgrade and recovery'))}</details>
+ <details class="wrap update-guide" id="upgrade"><summary>${t('更新、修复或卸载现有安装？先保存工作并保护本地数据。', 'Updating, repairing or uninstalling? Save your work and protect local data first.')}${I('plus')}</summary><p>${t('使用完整安装包更新或修复前，请结束运行中的任务，导出重要应用工程并退出 Home 与所有 Nimi 应用；安装后用同一系统用户重新打开，切勿降级已迁移的资料目录或跨账号复制数据库。卸载仅移除程序与系统辅助项，默认保留你选择的本地数据目录（nimi_data）、模型与已安装应用。', 'Before updating or repairing with a full installer, finish active tasks, export important app projects, and quit Home and all Nimi apps. Reopen as the same OS user—never downgrade a migrated store or copy protected databases across accounts. Uninstalling removes program files and helpers while preserving your selected nimi_data folder, models and installed apps by default.')}</p>${line(docs + 'guide/upgrade', t('更新、修复与卸载指南', 'Update, repair & uninstall guide'))}</details>
  <script id="installer-data" type="application/json">${JSON.stringify(meta).replaceAll('<', '\\u003c')}</script><script type="module" src="/start.js"></script>
  ${panel('setup', t('第一次打开', 'First launch'), '', steps(setup()) + `<div class="actions">${line(docs + 'guide/install', t('逐步安装指南', 'Installation guide'))}${line(docs + 'guide/models#reply', t('试一句', 'Get a first reply'))}${line('home#reuse', t('看看两款应用如何共用模型', 'Reuse models across apps'))}${line('apps')}</div>`)}
  ${callout(t('已经装好了？', 'Already installed?'), t('登录账号中心管理主电脑和已接入的网页应用。', 'Sign in to manage your primary computer and connected web apps.'), pill(new URL(account).origin + '/account/apps?lang=' + lang, t('登录账号中心', 'Sign in to Account'), 'out') + line('help#network', t('检查连接', 'Check connection')), 'sky')}`,
@@ -193,7 +204,7 @@ export function homeTour() {
  ${homeDesk()}
  ${reuse(true)}
  <div class="wrap dir-links">${line(docs + 'guide/install', t('首次登录和设置', 'First sign-in'))}${line(docs + 'guide/connection', t('检查连接', 'Connection help'))}${line(new URL(account).origin + '/account/runtime?lang=' + lang, t('管理主电脑', 'Manage your PC'), 'out')}</div>
- <div class="wash"><div class="wrap split block"><div><h2>${t('账号、主电脑和网页', 'Your account, PC and browser')}</h2><p>${t('Realm 管理账号与主电脑绑定。Runtime 在你的电脑上执行任务。登录后仍需为具体网页来源授权。', 'Realm coordinates identity and host binding. Runtime executes tasks on your computer. Each web origin still needs its own approval after sign-in.')}</p>${line('help#network', t('连接与排障', 'Connection help'))}</div>${steps(
+ <div class="wash"><div class="wrap split block"><div><h2>${t('桌面版 Home、网页版 Home 与主电脑', 'Desktop Home, Home Web and your PC')}</h2><p>${t('桌面版 Home 安装在主电脑，负责本地模型、应用、授权确认与伙伴轻聊；网页版 Home（/account）提供登录后的账号、网页应用入口与受支持的主电脑远程管理，不会在浏览器运行 Runtime。Realm 管理身份与主机绑定，多台 Runtime 之间不会自动同步。', 'Desktop Home runs on your computer for local models, desktop apps, permission checks and quick companion chats. Home Web (/account) is the signed-in browser entry for account tasks, published web apps and supported remote management of your bound PC—it never hosts Runtime, and separate Runtimes do not sync automatically.')}</p>${line('help#network', t('连接与排障', 'Connection help'))}</div>${steps(
    [
      [
        t('主电脑在线', 'Keep your host online'),

@@ -18,8 +18,8 @@ export const previewGenres = {
 export const previewApps = [
   {
     id: 'nimi.zhiyu', icon: 'zhiyu', genre: 'companions-chat', version: '0.1.0', preview: 'individual',
-    zh: ['织羽', '从 Nimi Home 打开织羽，发现角色、了解他们的世界，再把喜欢的角色加为伙伴。下次见面，从同一个对话接着聊。'],
-    en: ['Zhiyu', 'Open Zhiyu from Nimi Home to discover characters, visit their worlds and become companions. Come back to the same conversation the next time you meet.'],
+    zh: ['织羽', '独立聊天应用示例。发现角色、了解他们的世界，把喜欢的角色加为伙伴，并在下次见面时接着聊。'],
+    en: ['Zhiyu', 'Independent companion chat app preview. Discover characters, explore their worlds and continue conversations across visits.'],
     formats: ['pc', 'web', 'mobile'], access: ['agent.local', 'agent.companion', 'agent.acquire', 'agent.configure', 'app.activity'],
     capabilities: [],
   },
@@ -38,7 +38,7 @@ export const previewApps = [
     capabilities: ['text.generate', 'audio.transcribe'],
   },
   {
-    id: 'nimi.harness', icon: 'harness', genre: 'ai-agents', version: '0.3.0', preview: 'workspace',
+    id: 'nimi.harness', icon: 'harness', genre: 'ai-agents', version: '0.2.0', preview: 'workspace',
     zh: ['Nimi Harness', '查看伙伴的任务进度，批准工作区操作，检查并还原改动的文件。'],
     en: ['Nimi Harness', 'Review work from your Nimi partners, approve actions, and restore edited workspace files.'],
     formats: ['pc'], access: ['runtime.consume', 'agent.local', 'agent.session.manage', 'agent.configure', 'agent.body.pc', 'integration.provide', 'integration.consume', 'app.activity'],
@@ -67,9 +67,9 @@ export const previewApps = [
   },
   {
     id: 'nimi.lab', icon: 'lab', genre: 'productivity', version: '0.1.0', preview: 'workspace',
-    zh: ['Nimi Lab', '用自己的输入试运行 Nimi 的模型与伙伴能力，查看任务结果与运行记录。'],
-    en: ['Nimi Lab', 'Try models and companion capabilities in a developer workspace and inspect each run.'],
-    formats: ['pc', 'web'], access: ['realm.data', 'runtime.consume', 'agent.local', 'agent.configure', 'agent.utopia.read', 'app.activity', 'integration.consume'],
+    zh: ['Nimi Lab', '主仓本地开发与工程验证工作台示例。用自己的输入试运行模型与伙伴能力，查看任务结果与运行记录。'],
+    en: ['Nimi Lab', 'Local development and verification workbench sample. Test models and companion capabilities and inspect each run.'],
+    formats: [], access: ['realm.data', 'runtime.consume', 'agent.local', 'agent.configure', 'agent.utopia.read', 'app.activity', 'integration.consume'],
     capabilities: [],
   },
   {
@@ -171,10 +171,10 @@ export const previewApps = [
     capabilities: ['text.generate', 'audio.transcribe', 'audio.synthesize'],
   },
   {
-    id: 'org.nimiplatform.deeptutor', icon: 'deeptutor', genre: 'research-learning', version: '1.6.22', preview: 'individual',
+    id: 'org.nimiplatform.deeptutor', icon: 'deeptutor', genre: 'research-learning', version: '1.6.24', preview: 'individual',
     zh: ['DeepTutor', '围绕问题和材料提问，查看带出处的解释，再把值得复习的答案整理到电脑上的学习笔记中。'],
     en: ['DeepTutor', 'Ask questions, study readings with citations and keep the explanations worth revisiting in your PC learning workspace.'],
-    formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'remote.tunnel'],
+    formats: ['web', 'mobile'], access: ['runtime.consume', 'remote.tunnel'],
     capabilities: ['text.generate', 'text.embed', 'audio.synthesize', 'audio.transcribe', 'image.generate', 'video.generate'],
   },
   {
@@ -269,10 +269,10 @@ export const previewApps = [
     capabilities: ['text.generate', 'text.embed', 'audio.transcribe', 'audio.synthesize'],
   },
   {
-    id: 'io.github.nimiplatform.open-pencil', icon: 'open-pencil', genre: 'creative-studio', version: '0.18.0-beta.1.nimi.1', preview: 'creative',
+    id: 'io.github.nimiplatform.open-pencil', icon: 'open-pencil', genre: 'creative-studio', version: '0.18.5', preview: 'creative',
     zh: ['OpenPencil', '打开设计文件，调整组件与文字排版，再将选中的图层导出为图片或代码。'],
     en: ['OpenPencil', 'Open a design file, adjust components and typography, then export selected layers as artwork or code.'],
-    formats: ['pc', 'web'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
+    formats: ['web'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
     capabilities: ['text.generate'],
   },
   {

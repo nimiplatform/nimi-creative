@@ -25,7 +25,7 @@ ${exhibit('readers')}
 <div class="ex-ends">${line('#adapt', t('评估你的应用', 'Assess your project'), 'down')}${line(docs + 'start/connect-web-app', t('Web 接入文档', 'Connect a web app'), 'out')}${line('platform#permission', t('试着撤回访问', 'Try revoking access'))}</div></div></section>`
 export function everyday() {
   return `<section class="life" id="everyday"><div class="wrap"><div class="ex-title"><div><span class="eyebrow">NimiUtopia　/　${t('日常画卷', 'Life on the island')}</span><h2>${t('你不在的时候，禾罐在做什么？', 'What does Heguan do in the quiet hours?')}</h2></div>
- <div><p>${t('这是开发中的 Utopia 生活示例。让海水涨上来，或者去极地等一场极光。', 'A sample from Utopia, currently in development. Bring in the tide or watch the aurora at the polar station.')}</p>
+ <div><p>${t('这是开发中独立生活空间应用 Utopia 的示例。启用自主生活后，主电脑上的 Runtime 无需安装 Utopia 即可在设定范围内推进伙伴日常；在这里，让海水涨上来，或者去极地等一场极光。', 'A sample from Utopia, an independent life-space app in development. With autonomous life enabled, Runtime on your PC keeps companion routines going even without Utopia installed—here, bring in the tide or watch the aurora at the polar station.')}</p>
  ${copy(t('分享这处风景', 'Share this scene'), 'everyday')}</div></div>
  ${exhibit('everyday')}
  <div class="ex-ends">${launch('home', t('试玩 Nimi Home', 'Try Nimi Home'), 'line')}${line('characters/heguan', t('去认识禾罐', 'Meet Heguan'))}${line('worlds', t('翻看世界画册', 'Browse worlds'))}</div></div></section>`

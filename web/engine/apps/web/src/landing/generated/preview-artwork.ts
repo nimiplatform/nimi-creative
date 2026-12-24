@@ -45,15 +45,15 @@ export const previewArtwork: Record<string, {
       {
         "id": "night-market",
         "kind": "poster",
-        "target_carrier": "bundled",
+        "target_carrier": "desktop",
         "is_fictional_sample": false,
         "title": {
           "zh": "她的夜市",
           "en": "Her night market"
         },
         "caption": {
-          "zh": "在织羽发现摊主叶小满，从角色介绍打开「鲤灯夜游」。插画取材于她的摊位，地名摘自预装版的角色介绍。",
-          "en": "Discover Xiaoman in Zhiyu and open her floating night market in Home. The stall is illustrated. The place name is taken from her profile in the bundled app."
+          "zh": "在织羽发现摊主叶小满，从角色介绍打开「鲤灯夜游」。插画取材于她的摊位，地名摘自公开角色档案。",
+          "en": "Discover Xiaoman in Zhiyu and open her floating night market in Home. The stall is illustrated, and the place name comes from her public character profile."
         },
         "alt": {
           "zh": "鲤鱼灯下的夜市摊位插画，旁边是叶小满介绍中的世界名称",
@@ -77,15 +77,15 @@ export const previewArtwork: Record<string, {
       {
         "id": "first-message",
         "kind": "poster",
-        "target_carrier": "bundled",
+        "target_carrier": "desktop",
         "is_fictional_sample": true,
         "title": {
           "zh": "从一盏鱼灯聊起",
           "en": "Start with a lantern"
         },
         "caption": {
-          "zh": "问叶小满「今晚，河边哪盏鲤鱼灯最亮？」。在预装版这次对话中，她聊起摊前那盏「拱桥守岁灯」。画中是发送前的示例草稿。",
-          "en": "Ask Xiaoman which carp lantern shines brightest. In this conversation in the bundled app, she described the lantern standing watch over the arched bridge. The image shows the draft before sending."
+          "zh": "问叶小满「今晚，河边哪盏鲤鱼灯最亮？」。在这段示例对话中，她聊起摊前那盏「拱桥守岁灯」。画中是发送前的示例草稿。",
+          "en": "Ask Xiaoman which carp lantern shines brightest. In this sample conversation, she described the lantern standing watch over the arched bridge. The image shows the draft before sending."
         },
         "alt": {
           "zh": "手把纸羽放在河边窗台上，画面中保留了在织羽输入的示例草稿",

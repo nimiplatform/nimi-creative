@@ -4,17 +4,17 @@
     "title": "Zhiyu",
     "short": "Meet a companion and pick up your conversation",
     "art": "/story/app-artwork/nimi.zhiyu/cover.webp",
-    "lead": "Open Zhiyu from Nimi Home to discover characters, visit their worlds and become companions. Come back to the same conversation the next time you meet.",
+    "lead": "Discover characters in Zhiyu, explore their worlds and continue conversations with your companions across visits.",
     "shots": [
       {
         "title": "Her night market",
-        "caption": "Discover Xiaoman in Zhiyu and open her floating night market in Home. The stall is illustrated. The place name is taken from her profile in the bundled app.",
+        "caption": "Discover Xiaoman in Zhiyu and open her floating night market in Home. The stall is illustrated, and the place name comes from her public character profile.",
         "image": "/story/app-artwork/nimi.zhiyu/show-night-market.webp",
         "alt": "A carp lantern lights an illustrated food stall beside the world name from Xiaoman’s profile"
       },
       {
         "title": "Start with a lantern",
-        "caption": "Ask Xiaoman which carp lantern shines brightest. In this conversation in the bundled app, she described the lantern standing watch over the arched bridge. The image shows the draft before sending.",
+        "caption": "Ask Xiaoman which carp lantern shines brightest. In this sample conversation, she described the lantern standing watch over the arched bridge. The image shows the draft before sending.",
         "image": "/story/app-artwork/nimi.zhiyu/show-first-message.webp",
         "alt": "A hand rests a paper feather by the river above an example question typed in Zhiyu"
       }

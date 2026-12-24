@@ -583,7 +583,7 @@
        "p",
        {},
        [
-        "The Windows x86_64 and macOS arm64 installers install Nimi Home, Runtime and required services in protected locations, including Program Files on Windows. Version 0.3.0 also includes Zhiyu and the original Avatar. The new stand-alone display apps require a compatible Home release."
+        "Official Windows x86_64 and macOS arm64 installers deploy Desktop Nimi Home, Runtime and required system helpers in protected locations, including Program Files on Windows, with no preinstalled apps. Independent apps, including stand-alone desktop display apps, are installed separately on a compatible Home release."
        ]
       ],
       [

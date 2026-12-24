@@ -16,16 +16,10 @@ import {
   control,
   filters,
   callout,
-  tiles,
-  tile,
-  art,
   row,
-  details,
-  gallery,
-  banner,
   lead,
 } from './view.mjs'
-import { t, labels, worlds, people, all, topics, url, homeRepo, examples, lang, docs } from './data.mjs'
+import { t, labels, worlds, people, all, topics, url } from './data.mjs'
 const worldCard = (
   w,
 ) => `<a class="atlas-card" href="${url(w.path)}" data-item data-topic="${w.tags.join(' ')}" data-text="${esc([w.name, w.alias, w.tag, w.line, w.story, ...w.people.map((p) => p.name + ' ' + p.alias + ' ' + characterWords(p))].join(' '))}"><div class="vista">${img(thumb(w.art, 680))}<div class="tiny-cast">${w.extra ? '' : join(w.people, (c) => img(thumb(c.art), c.name))}</div></div>
@@ -145,81 +139,4 @@ export function chatDemo() {
  <div class="seg">${join([t('海岛', 'Island'), t('山林', 'Forest'), t('雪原', 'Snow')], (s, i) => `<button data-place="${i}" aria-pressed="${i === 0}">${s}</button>`)}</div></div>
  <div><span class="eyebrow">${t('织羽与 Nimi Home · 本页模拟', 'Zhiyu and Nimi Home · Simulation')}</span><h2>${title}</h2><p>${t('禾罐想给一幅砖画添点东西。选一个细节，再到 Home 问问他。', 'Heguan is working on a painted tile. Choose a detail and ask about it later in Home.')}</p>
  <div class="chat-box" aria-live="polite"></div><small>${t('对白预先写好，不连接账号或模型。', 'Scripted conversation. No account or model connection.')}</small></div></div></section>`
-}
-const info = () => ({
-  utopia: t(
-    '到海岛看看伙伴的日常。主动问候默认关闭，在同一账号下可以选择让伙伴偶遇或安静独处。',
-    'Visit a companion’s island. Greetings are off by default. Companions on one account can meet or spend time alone.',
-  ),
-  harness: t(
-    '把工作组织为一次会话，先查看伙伴建议的修改，再决定哪些写进文件。',
-    'Organize a task as a session. Review proposed changes before deciding which edits belong in the file.',
-  ),
-  avatar: t(
-    '在早期界面示例里，为伙伴选择桌面形象。0.4.0 不预装 Avatar，聊天不需要启用桌面形象。',
-    'Explore a companion’s appearance in this earlier interface. Home 0.4.0 no longer bundles Avatar. Chat works without a desktop avatar.',
-  ),
-  lab: t(
-    '选一项能力，观察输入和输出。真实执行条件取决于你的模型与硬件。',
-    'Look at the inputs and outputs for a capability. Actual execution depends on your model and hardware.',
-  ),
-  'langcore-live2d-studio': t(
-    '独立项目的舞台演示。为静态角色选择布景、缩放与朝向，实际制作范围见项目仓库。',
-    'An independent studio’s stage preview. Experiment with framing, backgrounds and orientation. Check the project for production features.',
-  ),
-})
-export function showroom() {
-  const title = t('示例集', 'Showcase'),
-    desc = t(
-      '这些画面来自官网交互演示。它们展示一种用法，包含早期界面、工程实践和独立项目。这里不提供单独安装包，当前发行情况请查应用目录。',
-      'Scenes from public demonstrations, including earlier interfaces, engineering examples and independent projects. For current releases and installation options, check the catalog.',
-    )
-  return {
-    path: 'examples',
-    title,
-    desc,
-    body:
-      banner(
-        'sky compact',
-        'island-1',
-        t('应用与体验', 'Apps & experiences'),
-        title,
-        desc,
-        line('apps'),
-      ) + `<div class="wrap block">${tiles(examples.filter((x) => !all['apps/' + x.id]))}</div>`,
-  }
-}
-export function example(x) {
-  const released = all['apps/' + x.id]
-  const references = {
-    zhiyu: docs + 'desktop/conversations',
-    avatar: docs + 'avatar/',
-    harness: homeRepo + '/tree/main/apps/harness',
-    readest:
-      'https://github.com/nimiplatform/readest/blob/nimi/apps/readest-app/src/services/nimi/library-provider.ts',
-    pdfmathtranslate:
-      'https://github.com/nimiplatform/PDFMathTranslate/blob/nimi/src-electron/document-provider.ts',
-    'langcore-live2d-studio': 'https://github.com/nimiplatform/langcore-live2d-studio',
-  }
-  const task = {
-    zhiyu: 'characters/ye-xiaoman',
-    utopia: 'characters/heguan',
-    avatar: 'characters/heguan',
-    lab: 'capabilities',
-    harness: 'developers#proof',
-    readest: 'developers#proof',
-    pdfmathtranslate: 'developers#proof',
-  }[x.id]
-  return {
-    path: x.path,
-    title: x.name + ' · ' + labels.examples,
-    desc: x.line,
-    cover: x.art,
-    body: `<div class="wrap block exhibit">${back('examples')}<div class="split-story"><div>${lead(x.kind, esc(x.name), esc(x.id === 'zhiyu' ? t('这里保留了早期织羽与 Home 之间切换对话的交互。0.4.0 已能直接在 Home 与伙伴交谈，织羽现为独立项目。', 'Explore an earlier conversation across Zhiyu and Home. In 0.4.0 you can talk directly in Home. Zhiyu is now a separate project.') : x.story || info()[x.id]), launch(released?.path || x.path, t('开始试玩', 'Try this example')) + copy())}<div class="note">${esc(hints()[x.id]) + '<br>' + (released ? line(released.path, t('查看正式发行和使用条件', 'See the release and access requirements')) : t('这是本站的操作样例。发行目录暂未列出独立安装包。', 'This is a guided sample. The catalog lists no separate installer.'))}</div>
- ${task ? line(task, task.startsWith('characters') ? t('认识', 'Meet ') + all[task].name : task === 'capabilities' ? labels.capabilities : t('查看工程实践', 'Engineering examples')) : ''}
- ${references[x.id] ? line(references[x.id], ['avatar', 'zhiyu'].includes(x.id) ? t('当前使用说明', 'Current guide') : t('源项目', 'Source project'), 'out') : ''}</div>${gallery(x.shots, x.name, true)}</div></div>
- ${x.id === 'utopia' ? `<div class="wrap rows">${row('home#everyday', t('岛上的一天', 'A day on the island'), t('改变天气、作息和问候约定，看看岛上的变化。', 'Change the weather, quiet hours and greeting preferences.'))}</div>` : ''}
- ${connections(x)} ${x.id === 'zhiyu' || x.id === 'utopia' ? chatDemo() : ''}
- ${callout(t('寻找能用的工具？', 'Looking for a tool?'), t('从已发布的应用里按设备、用途和能力选择。', 'Browse released apps by platform, task and capability.'), pill('apps'), 'butter')}`,
-  }
 }

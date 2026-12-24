@@ -18,6 +18,7 @@ export async function streamSummary(notes: string) {
     model,
     prompt: `Summarize these reading notes in 3 bullet points:\n\n${notes}`,
     stopWhen: isStepCount(5),
+    abortSignal: shell.scope.signal,
   });
   return { needsSignIn: false as const, result };
 }

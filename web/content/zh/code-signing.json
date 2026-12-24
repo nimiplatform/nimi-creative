@@ -583,7 +583,7 @@
        "p",
        {},
        [
-        "Windows x86_64 与 macOS arm64 安装包将 Nimi Home、Runtime 及所需系统服务安装到受保护的系统位置，包括 Windows 的 Program Files。0.3.0 版还包含织羽和原版 Avatar。独立桌面形象应用需要支持它的 Home 版本。"
+        "Windows x86_64 与 macOS arm64 官方安装包将桌面版 Nimi Home、Runtime 及所需系统辅助服务安装到受保护的系统程序位置（包括 Windows 的 Program Files），不预装独立应用。独立应用（包括独立桌面形象呈现应用）需在兼容的 Home 版本上另行安装。"
        ]
       ],
       [

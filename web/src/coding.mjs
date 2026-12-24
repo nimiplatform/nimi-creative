@@ -24,18 +24,22 @@ export function coding() {
       t('适配已有项目', 'Adapt'),
       t('保留原来的产品', 'Keep the original product'),
       t(
-        '先准备 v2 应用清单和匹配的工具链。下面的预检不创建新脚手架。',
-        'Start with a v2 manifest and a matching toolchain. Preview adoption without creating another scaffold.',
+        '先安装 App Tools，准备 v2 应用清单、NIMI_APP.md 与开发构建脚本，再用 init --adopt 预览接入变更。',
+        'Install App Tools, prepare a v2 manifest, NIMI_APP.md and scripts, then preview adoption without overwriting existing files.',
       ),
       t(
-        '我希望适配现有项目。先确认已获准的修改范围，保留原仓库、界面、服务、账号与许可。检查 nimi.app.yaml、NIMI_APP.md 和现有测试。先预览 init 的变更；若无清单，按指南准备 v2 输入并标出需确认的字段。审阅差异后才按授权应用修改，完成依赖同步、check 和业务测试。验证拒绝授权和无模型时的路径。',
-        'Adapt this existing product within the approved scope. Preserve the repository, UI, services, accounts and license. Inspect nimi.app.yaml, NIMI_APP.md and existing tests. Preview init --adopt first. If the manifest is missing, identify required v2 inputs and flag decisions for review. Apply only approved changes, sync dependencies, run check and test one real workflow, including denied access and missing models.',
+        '我希望首次适配现有项目。先确认已获准的修改范围，保留原仓库、界面、服务、账号与许可。检查 nimi.app.yaml（schema_version: 2）、NIMI_APP.md 和开发构建脚本；安装 App Tools 后先用 init --adopt --dry-run --json 预览变更（若尚无清单，准备含 manifest 的 JSON 并向预览与实际采用传入 --input）。审阅差异后在项目内安装匹配的 @nimiplatform/nimi-coding，再执行 init --adopt、pnpm install、sync 与 check。若项目已完成初始化，优先遵循本地指令与锁定版本，不要在日常开发前无条件重复运行 sync。',
+        'Adapt this existing product within the approved scope. Preserve the repository, UI, services, accounts and license. Prepare nimi.app.yaml (schema_version: 2), NIMI_APP.md and dev/build scripts. With App Tools installed, preview init --adopt --dry-run --json first (or pass --input with a manifest JSON when creating one). After review, install the matching project-local @nimiplatform/nimi-coding, then run init --adopt, pnpm install, sync and check. In an already initialized project, follow its local instructions and locked versions without running sync unconditionally before routine development.',
       ),
       'adapt',
-      'pnpm exec nimi-app init --dry-run --json',
+      `pnpm exec nimi-app init --adopt --dry-run --json
+pnpm exec nimi-app init --adopt
+pnpm install
+pnpm exec nimi-app sync
+pnpm exec nimi-app check`,
       t(
-        '已有 v2 清单时使用。缺少清单时，按指南准备含 manifest 的 JSON，预览与实际采用都要带 --input 指向该文件。',
-        'For an existing v2 manifest. Otherwise prepare a JSON file with a manifest and pass --input to both the preview and adoption steps.',
+        '首次接入前需准备 NIMI_APP.md 与匹配的项目本地 @nimiplatform/nimi-coding（>= 0.7.1）。若使用外部 JSON 生成清单，预览和正式采用均需携带 --adopt --input <file>。',
+        'Requires NIMI_APP.md and project-local @nimiplatform/nimi-coding (>= 0.7.1). When supplying a JSON input file, pass --adopt --input <file> to both preview and apply.',
       ),
     ],
     [
@@ -51,7 +55,7 @@ export function coding() {
         'Build a small Nimi app for my idea. Start with one audience, input, output and measurable acceptance test. Select an appropriate carrier. Scaffold in a new directory with a compatible nimi-app create. Install dependencies, run init, sync and check, then add a business test. Handle signed-out users, missing models, cancellation and recovery. Describe the Home checks without signing in or publishing on my behalf.',
       ),
       'create',
-      `pnpm dlx --package=@nimiplatform/app-tools@${baseline.tools['app-tools']} nimi-app create --dir field-notes --carrier managed-web --app-id org.example.fieldnotes --version 0.1.0 --title "Field Notes" --package-name field-notes --author "Your team" --json
+      `printf 'y\\n' | pnpm dlx --package=@nimiplatform/app-tools@${baseline.tools['app-tools']} nimi-app create --dir field-notes --carrier managed-web --app-id org.example.fieldnotes --version 0.1.0 --title "Field Notes" --package-name field-notes --author "Your team"
 cd field-notes
 pnpm install
 pnpm exec nimi-app init
@@ -149,7 +153,7 @@ pnpm exec nimi-app build`,
    ${command ? `<details><summary>${t('查看命令', 'See commands')} ${I('plus')}</summary><pre id="cmd${i}">${esc(command)}</pre><button data-clipboard="cmd${i}" class="line">${t('复制命令', 'Copy commands')}${I('copy')}</button></details>` : ''}
    <small>${check}</small><div class="brief-links">${line(docs + 'start/install', t('开发环境与版本', 'Environment & versions'), 'out')}${copy(t('分享这项任务', 'Link to task'), 'adapt')}</div></div><div class="lab">
    <span class="eyebrow">${t('交给你的编程工具', 'Brief for your coding assistant')}</span>
-   <div id="instruction${i}"><p>${brief} ${extra}</p><p>${t('先阅读', 'Read first')} ${docs}agent · ${start} ${t('，再核对项目许可、锁文件与当前可用命令。', 'and verify project permissions, lockfiles and available CLI commands.')}</p><p>${t('若项目已安装 nimi-app-lifecycle，先核对对应版本。', 'Check the installed nimi-app-lifecycle guide when available. Use these public references to confirm the steps.')}<br>${ref}${more ? '<br>' + more : ''}</p></div>
+   <div id="instruction${i}"><p>${brief} ${extra}</p><p>${t('先阅读', 'Read first')} ${docs}agent · ${start} ${t('，再核对项目许可、锁文件与当前可用命令。', 'and verify project permissions, lockfiles and available CLI commands.')}</p><p>${t('已初始化项目优先以本地 .agents/skills/nimi-app-lifecycle/SKILL.md（与项目已安装 App Tools 版本一致）为准；下方主仓链接反映上游最新工作区参考。', 'In an initialized project, prioritize its local .agents/skills/nimi-app-lifecycle/SKILL.md (matched to the installed App Tools version); the monorepo links below track the latest upstream workspace reference.')}<br>${ref}${more ? '<br>' + more : ''}</p></div>
    <button class="pill" data-clipboard="instruction${i}">${t('复制任务说明', 'Copy brief')} ${I('copy')}</button></div></div>`
  })}</div></section>`
 }

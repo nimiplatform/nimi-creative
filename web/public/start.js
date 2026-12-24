@@ -121,16 +121,18 @@ function refresh() {
     // Keep installers available whenever the release itself is valid; never hide all download options.
     if (action) action.hidden = !valid
     card.classList.toggle('compatible', !!selected && d === key)
-    const absent = plan.bySystem[key].missing
-    card.querySelector('[data-requirement]').textContent = absent.length
-      ? t(
-          '提示：' + names(absent) + ' 暂无此系统的桌面版（仍可下载 Nimi Home 用于其他应用）。',
-          'Note: ' +
-            names(absent) +
-            (absent.length === 1 ? ' has' : ' have') +
-            ' no desktop edition for this OS (you can still install Nimi Home for other apps).',
-        )
-      : ''
+    const absent = meta.requirements[key] ? plan.bySystem[key]?.missing || [] : []
+    const reqNode = card.querySelector('[data-requirement]')
+    if (reqNode)
+      reqNode.textContent = absent.length
+        ? t(
+            '提示：' + names(absent) + ' 暂无此系统的桌面版（仍可下载 Nimi Home 用于其他应用）。',
+            'Note: ' +
+              names(absent) +
+              (absent.length === 1 ? ' has' : ' have') +
+              ' no desktop edition for this OS (you can still install Nimi Home for other apps).',
+          )
+        : ''
   }
   out.classList.toggle('mismatch', blocked)
   out.replaceChildren()
