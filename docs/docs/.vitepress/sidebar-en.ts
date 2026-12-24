@@ -118,7 +118,7 @@ const homeSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'When a connection fails', link: '/guide/connection' },
       { text: 'Companions, memory and tasks', link: '/guide/companions' },
       { text: 'Know where your data goes', link: '/guide/privacy' },
-      { text: 'Upgrade from 0.3.0 Beta', link: '/guide/upgrade' },
+      { text: 'Update, repair and uninstall', link: '/guide/upgrade' },
       { text: 'Continue your work', link: '/guide/continue' },
       { text: 'Leaving Nimi', link: '/guide/leave' },
       { text: 'Choose toolchain versions', link: '/guide/versions' },

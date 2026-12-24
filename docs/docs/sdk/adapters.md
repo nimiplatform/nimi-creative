@@ -19,7 +19,7 @@ This adapter returns a `LanguageModelV4` instance and does not target AI SDK 6. 
 
 ### Single-Turn Generation in a Nimi App
 
-Pass `shell.scope.client.ai` (from `@nimiplatform/app-shell`) and an optional `slotId` to `createNimiLocalAppVercelLanguageModel`. The adapter wraps `createNimiLocalAppTextModel` and automatically prepares local media attachments through Runtime before dispatch:
+Pass `shell.scope.client.ai` (from `@nimiplatform/app-shell`) and `slotId` (or `selection: { slotId, expectedRevision }` when you read an AIConfig revision upfront and want the entire multi-step loop to fail closed on mid-run config changes) to `createNimiLocalAppVercelLanguageModel`. The adapter wraps `createNimiLocalAppTextModel` and uploads local media bytes through Runtime before dispatch:
 
 <<< ../../examples/sdk/04-vercel-ai-sdk.ts#generate
 
@@ -31,7 +31,7 @@ Pass `executionMode: 'stream'` when driving `streamText` and wire an `AbortSigna
 
 ### Multi-Step Caller-Owned Tools
 
-Use Vercel AI SDK 7's `tool`, `jsonSchema`, and `stopWhen: isStepCount(...)` to orchestrate multi-step tool execution inside the App while Runtime executes each model turn:
+Use Vercel AI SDK 7's `tool`, `jsonSchema`, and `stopWhen: isStepCount(...)` to orchestrate multi-step tool execution inside the App while Runtime executes each model turn. Your App owns tool handlers, user approval, file operations, and local state; the adapter emits tool calls **only** after a model step finishes with terminal completion evidence, so interrupted or failed model steps never trigger tool callbacks:
 
 <<< ../../examples/sdk/04-vercel-ai-sdk.ts#tools
 
@@ -53,10 +53,11 @@ const model = createNimiVercelLanguageModel({
 const { text } = await generateText({ model, prompt: 'Ping' });
 ```
 
-## Error Contract & Media URL Boundaries
+## Error Contract & Media Boundaries
 
-- **Unsupported features fail closed**: When a Vercel AI SDK call requests a feature that Nimi does not map onto Runtime (for example, calling `doStream` on a `NimiAiModel` without `streamText`, or passing unsupported provider options), the adapter throws `NimiVercelAiUnsupportedFeatureError` with `code: 'SDK_ADAPTER_FEATURE_UNSUPPORTED'` (`NIMI_VERCEL_AI_UNSUPPORTED_FEATURE_CODE`) and `feature` identifying the rejected surface.
-- **No silent client-side HTTP downloads**: `createNimiLocalAppVercelLanguageModel` declares catch-all `supportedUrls` so the Vercel AI SDK passes URLs straight to Nimi's validation boundary rather than downloading plaintext `http://` URLs client-side. Nimi's input boundary then explicitly rejects plaintext `http://` before execution.
+- **Attachments & media limits**: Supply images, WAV (`audio/wav`), MP3 (`audio/mpeg`), MP4 (`video/mp4`), and PDF (`application/pdf`, requiring a text model declaring `input.pdf`) as bytes. The adapter decodes base64 payloads when needed and uploads through `ai.artifacts.uploadStream` subject to media-specific size limits and the selected model's capabilities. Persist original files or App storage references in your conversation history—temporary Runtime artifact IDs do not carry across sessions.
+- **Unsupported features fail closed**: When a call requests a surface Nimi does not admit—such as provider-executed calls, provider-defined tools, provider approval responses, arbitrary provider options/headers, raw reasoning payloads, or calling `doStream` on a `NimiAiModel` without `streamText`—the adapter throws `NimiVercelAiUnsupportedFeatureError` with `code: 'SDK_ADAPTER_FEATURE_UNSUPPORTED'` (`NIMI_VERCEL_AI_UNSUPPORTED_FEATURE_CODE`) and `feature` naming the rejected surface.
+- **No silent client-side HTTP downloads**: Only images may be passed by `https://` URL. `createNimiLocalAppVercelLanguageModel` declares catch-all `supportedUrls` so the Vercel AI SDK forwards URLs to Nimi's validation boundary instead of fetching plaintext `http://` URLs client-side, and Nimi explicitly rejects plaintext `http://` before execution.
 - **Runtime prerequisites still apply**: The adapter does not inject credentials, skip `AIConfig` slot resolution, or bypass `runtime.consume` authorization. Runtime errors surface as typed `NimiError` instances; inspect them with `isNimiError` / `extractNimiErrorFields` (see [Transport, Errors & Testing](/sdk/transport-and-error)).
 
 ## Other Frameworks

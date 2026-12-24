@@ -118,7 +118,7 @@ const homeSidebar: DefaultTheme.SidebarItem[] = [
       { text: '登录后仍然连不上', link: '/zh/guide/connection' },
       { text: '伙伴、记忆和工作交接', link: '/zh/guide/companions' },
       { text: '知道资料去了哪里', link: '/zh/guide/privacy' },
-      { text: '从 0.3.0 Beta 升级', link: '/zh/guide/upgrade' },
+      { text: '更新、修复与卸载', link: '/zh/guide/upgrade' },
       { text: '昨天的工作，今天怎样继续？', link: '/zh/guide/continue' },
       { text: '决定离开 Nimi', link: '/zh/guide/leave' },
       { text: '选择工具链版本', link: '/zh/guide/versions' },

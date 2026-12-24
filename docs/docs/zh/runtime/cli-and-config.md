@@ -9,12 +9,12 @@
 | 运行场景 | 启动入口 | 托管机制与日志查看方式 |
 | --- | --- | --- |
 | **已安装 Windows（x64）** | Windows 固定服务（`nimi start` / `stop` / `status`） | 由 Windows 服务控制管理器以固定服务身份运行。`nimi serve` 仅供服务启动器调用，不要在普通用户终端里直接运行。 |
-| **已安装 macOS（arm64）** | Nimi 桌面端 Home | 由桌面端直接托管本地 Runtime 守护进程；仅限 Windows 固定服务的控制命令（`nimi start`、`stop`、`status`、`health` 以及 `doctor` 的服务检测）在 macOS 和 Linux 构建上不可用。 |
+| **已安装 macOS（arm64）** | Nimi 桌面端 Home | 由桌面端直接托管内置的本地 Runtime 守护进程，安装包**不会**向系统 `PATH` 注入全局 `nimi` 命令（如需在源码仓库调用 CLI，请执行 `pnpm build:runtime` 或 `pnpm runtime:cmd -- <subcommand>`）。仅限 Windows 固定服务的控制命令（`nimi start`、`stop`、`status`、`health` 以及 `doctor` 的服务检测）在 macOS 和 Linux 构建上不可用。 |
 | **仓库源码开发（macOS arm64 / Windows x64）** | `pnpm dev:runtime`（`scripts/dev-runtime.mjs`） | 在当前用户会话中启动 `nimi-source-supervisor` 并将日志直接输出到终端（不支持 Linux，会在启动检查时以 `source-runtime-platform-unsupported` 退出）。默认对接官方 Realm；如需连接本地 Realm，请在 `pnpm dev:runtime` 和 `pnpm dev:desktop` 后同时附加 `-- --realm local`。 |
 
 ## 公开 `nimi` CLI 命令参考
 
-执行 `nimi <command> --help` 可查看各子命令的参数详情。使用时请明确区分三类命令：**跨平台版本查看**、**显式指定 `NIMI_RUNTIME_CONFIG_PATH` 的便携配置管理**以及**仅限 Windows 固定服务的系统服务控制**。
+执行 `nimi <command> --help` 可查看各子命令的参数详情（注意：顶层 `nimi --help` 打印用法说明后会以状态码 `2` 退出，脚本探测二进制可用性时应使用退出码为 `0` 的 `nimi version`）。使用时请明确区分三类命令：**跨平台版本查看**、**显式指定 `NIMI_RUNTIME_CONFIG_PATH` 的便携配置管理**以及**仅限 Windows 固定服务的系统服务控制**。
 
 | 命令 | 适用范围 | 用途 |
 | --- | --- | --- |

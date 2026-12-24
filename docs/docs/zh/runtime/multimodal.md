@@ -29,7 +29,7 @@
 | | `speech-transcribe` | `mimeType`、`language`、`inputs[]`（`role: 'source'`、`mediaKind: 'audio'`） | 结构化转写文本与时间戳 |
 | | `voice-create` | `creationSource: 'reference-audio'`（`inputs[]`）或 `'text-description'`（`instructionText`、`previewText`） | 托管自定义音色 ID |
 | | `audio-speaker-embed` | `mimeType`、`inputs[]` | 说话人声纹向量 |
-| | `audio-separate` | `mimeType`、`inputs[]`、`includeInstrumentParts?` | 分离音轨 `artifacts[]` |
+| | `audio-separate` | `mimeType`、`inputs[]`、`includeInstrumentParts?` | `audioSeparation.{vocalsArtifactId, backgroundArtifactId}` |
 | | `audio-voice-convert` | 专用字段：`sourceVocal: { artifactId, range? }`、`sourceKind`、`targetVoice`、`semitoneShift?` | `voiceConversion.vocalArtifactId` |
 | | `sound-effect-generate` | 纯文本：`prompt`，可选 `durationSeconds`、`loop`、`timingCues` | 音效音频 `artifacts[]` |
 | **音乐** | `music-generate` | 专用字段：`prompt`、`lyrics`，可选 `audioReference`、`videoReference`、`score` | `musicGeneration.mixArtifactId`（+ 可选乐谱） |

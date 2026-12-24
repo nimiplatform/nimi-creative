@@ -34,7 +34,7 @@ const shelves = computed(() => [
     title: t('解决一个问题', 'Solve a problem'),
     links: [
       ['guide/connection', t('登录后仍然连不上', 'My computer won’t connect')],
-      ['guide/upgrade', t('从 0.3.0 升级，保留资料', 'Upgrade from 0.3.0')],
+      ['guide/upgrade', t('更新、修复与卸载，保护资料', 'Update, repair or uninstall')],
       ['guide/privacy', t('核对数据和访问权限', 'Review data and permissions')],
       ['guide/versions', t('检查工具链版本搭配', 'Check toolchain compatibility')],
     ],

@@ -29,7 +29,7 @@ Every asynchronous Scenario Job falls into one of three input shapes: **unified 
 | | `speech-transcribe` | `mimeType`, `language`, `inputs[]` (`role: 'source'`, `mediaKind: 'audio'`) | Structured transcript + timestamps |
 | | `voice-create` | `creationSource: 'reference-audio'` (`inputs[]`) or `'text-description'` (`instructionText`, `previewText`) | Managed voice asset ID |
 | | `audio-speaker-embed` | `mimeType`, `inputs[]` | Speaker embedding vector |
-| | `audio-separate` | `mimeType`, `inputs[]`, `includeInstrumentParts?` | Separated stem audio `artifacts[]` |
+| | `audio-separate` | `mimeType`, `inputs[]`, `includeInstrumentParts?` | `audioSeparation.{vocalsArtifactId, backgroundArtifactId}` |
 | | `audio-voice-convert` | Dedicated: `sourceVocal: { artifactId, range? }`, `sourceKind`, `targetVoice`, `semitoneShift?` | `voiceConversion.vocalArtifactId` |
 | | `sound-effect-generate` | Text-only: `prompt`, optional `durationSeconds`, `loop`, `timingCues` | Audio `artifacts[]` |
 | **Music** | `music-generate` | Dedicated: `prompt`, `lyrics`, optional `audioReference`, `videoReference`, `score` | `musicGeneration.mixArtifactId` (+ optional score) |

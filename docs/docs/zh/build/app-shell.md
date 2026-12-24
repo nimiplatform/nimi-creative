@@ -84,6 +84,10 @@ export async function runHelloTurn() {
 ### 打开与关闭 Nimi Center
 
 ```ts
+import { waitForNimiShell } from '@nimiplatform/app-shell';
+
+const shell = await waitForNimiShell();
+
 // 打开默认视图（多域或多槽位应用打开概览，单域应用直达对应页签）
 shell.openCenter();
 
@@ -107,6 +111,9 @@ shell.closeCenter();
 `nimi.app.yaml` 中的静态 `ai_slots` 定义了应用的基准槽位与策略下限。如果界面需要本地化槽位名称/描述，或需要将多个能力入口映射到同一条 Runtime AIConfig 记录（如 Nimi Lab 通过 `recordSlotId: 'main'` 共享记录），可调用 `shell.setDeclaredSlots(slots)`：
 
 ```ts
+import { waitForNimiShell } from '@nimiplatform/app-shell';
+
+const shell = await waitForNimiShell();
 shell.setDeclaredSlots([
   {
     slotId: 'text.generate',
@@ -135,20 +142,38 @@ shell.setDeclaredSlots([
 | 事件名 | `detail` 结构 | 使用场景 |
 | --- | --- | --- |
 | `nimi:ready` | `{ shell, snapshot }` | Shell 元素完成初始化 |
-| `nimi:scope-change` | `{ scope, viewKey }` | Runtime 作用域建立、轮换或清空；此时应重新加载账号维度数据 |
+| `nimi:scope-change` | `{ scope, viewKey, reason, retained }` | Runtime 作用域建立、轮换或清空（`reason` 为 `'connected' \| 'transient-disconnect' \| 'manual-disconnect' \| 'signed-out' \| 'revoked' \| 'session-changed'`）；遇到 `'session-changed'` 或 `retained: false` 时立即丢弃旧句柄并按新 `viewKey` 重载数据 |
 | `nimi:state-change` | `{ snapshot }` | 身份状态、连接阶段（`gathering`、`waiting-for-pc`、`awaiting-pc-approval`、`connecting`、`connected`、`closed`）或错误信息变化 |
 | `nimi:slot-change` | `{ slotId, slot }` | 槽位绑定的模型、音色或配置状态变化 |
-| `nimi:disconnected` | `{ manual, retained }` | 连接断开；`retained: true` 表示在断连宽限期内可暂时保留未提交草稿 |
+| `nimi:disconnected` | `{ manual, retained }` | 连接断开；`retained: true` 表示在断连宽限期内可暂时保留未提交草稿（用户主动断开时 `manual: true`） |
 | `nimi:revoked` | `{ reasonCode? }` | 权限被撤销或用户登出——**必须立即中止在途请求并清空敏感草稿与缓存列表** |
 | `nimi:open-agent-center` | `{ agentHandle? }` | 供内嵌 Kit 伙伴面板的宿主按需接管跳转 |
 
 ```ts
+import { waitForNimiShell } from '@nimiplatform/app-shell';
+
+const shell = await waitForNimiShell();
+
+shell.addEventListener('nimi:scope-change', (event) => {
+  const { scope, viewKey, reason, retained } = event.detail;
+  if (reason === 'session-changed' || (!scope && !retained)) {
+    activeAbortController?.abort();
+    resetAccountView(viewKey);
+  }
+  if (scope) {
+    void reloadForScope(scope, viewKey);
+  }
+});
+
 shell.addEventListener('nimi:revoked', (event) => {
   activeAbortController?.abort();
   clearSensitiveDraftsAndLists();
   console.info('访问权限已撤销：', event.detail.reasonCode);
 });
 ```
+
+> [!NOTE] 自定义无头会话提供方（`@nimiplatform/app-shell/runtime` `0.28.0+`）
+> 若 `native` 宿主或独立自托管网站向 `@nimiplatform/app-shell/runtime` 注入自定义无头会话对象，每次发出的会话快照都必须包含 `view` 与 `revoked` 字段，以便 `<nimi-shell>` 准确区分断连宽限期、会话切换与权限撤销。
 
 ## 宿主 CSS 自定义变量
 

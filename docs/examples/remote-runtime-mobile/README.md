@@ -2,7 +2,7 @@
 
 Use this adapter if your React Native application already handles sign-in and needs a WebRTC connection to a user's PC. It supplies a peer for `@nimiplatform/sdk/runtime/remote`. Your App supplies the UI, account flow and native callbacks.
 
-**Building an Android App with Capacitor?** Start with [Connect an Android App](../../docs/start/connect-android-app.md). The Android integration uses `@nimiplatform/app-shell/mobile` and the `NimiAppAccess` plugin.
+**Building an Android App with Capacitor?** Start with [Connect an Android App](https://docs.nimi.ai/start/connect-android-app). The Android integration uses `@nimiplatform/app-shell/mobile` and the `NimiAppAccess` plugin.
 
 ## Connect the adapter
 
@@ -15,7 +15,7 @@ The adapter supplies secure random values, ICE candidate events, the main `creat
 
 ## Check compatibility
 
-Install this reference in a separate workspace so its React Native peers stay independent of Desktop and Web. To test with the SDK from the Nimi repository, run this at the repository root.
+Install this reference in a separate workspace so its React Native peers stay independent of Desktop and Web. To test with the SDK from a Nimi monorepo checkout (`https://github.com/nimiplatform/nimi`), run this at the monorepo root.
 
 ```bash
 node scripts/prepare-docs-mobile-reference.mjs

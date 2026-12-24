@@ -4,7 +4,7 @@
 
 [创建应用](/zh/start/create-an-app)时，用下方带版本号的 `create` 命令。[接入已有项目](/zh/build/#adopt)时，先用 `pnpm exec nimi-app init --adopt --dry-run --json` 预览改动。
 
-项目中安装 `@nimiplatform/app-tools` 后，用 `pnpm exec nimi-app <command>` 调用 CLI。`nimiAppVitePlugin()` 让 Vite 构建与开发服务器读取应用清单。发布时请看[桌面端](/zh/ship/desktop)或[网页与移动端](/zh/ship/web-and-mobile)指南。
+项目中安装 `@nimiplatform/app-tools` 后，用 `pnpm exec nimi-app <command>` 调用 CLI（注意 `nimi-app` 没有 `doctor`、`update`、`publish` 子命令；独立 Runtime 守护进程与 Windows 服务命令 `nimi` 见 [Runtime CLI 与配置](/zh/runtime/cli-and-config)）。`nimiAppVitePlugin()` 让 Vite 构建与开发服务器读取应用清单。发布时请看[桌面端](/zh/ship/desktop)或[网页与移动端](/zh/ship/web-and-mobile)指南。
 
 ## 命令总览
 
@@ -21,9 +21,9 @@
 
 ## AI 开发技能包与 Nimi Coding 的职责边界 {#ai-guidance}
 
-- **初始化前定位内置技能**：运行 `nimi-app --help`（含 `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help`）会直接打印随包发布的 15 文件 `nimi-app-lifecycle` 技能包路径（`SKILL.md` + `references/*.md`）。AI Coding Agent 应在执行 `create` 或 `init --adopt` **之前**先读取该指南。详见[面向 AI Coding Agent 的引导入口](/zh/agent)与[用 AI 开发或适配 Nimi 应用](/zh/start/develop-with-ai)。
-- **`init` 与 `sync` 维护哪些文件**：这两条命令会把 `.agents/skills/nimi-app-lifecycle/` 以及 `AGENTS.md` 中的 App Tools 托管段落同步到应用仓库。请将应用自身的定制说明写在托管区块之外，以便后续 `sync` 无损保留。
-- **`@nimiplatform/nimi-coding` 的职责**：`@nimiplatform/nimi-coding` 是由 App Tools 在 `init`、`sync`、`check` 期间内部调用的工程同步工具（执行 `nimicoding sync --apply` / `--check` 以保持托管指引一致）。它**不是**你的 AI Coding Agent（Claude Code、Codex、Cursor、Antigravity 等）的替代品，应用开发者无需手动运行 `nimicoding`。
+- **初始化前定位内置技能**：运行 `nimi-app --help`（含 `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help` 或 `@latest`；切勿漏写 `--package=`，写成 `pnpm dlx @nimiplatform/app-tools nimi-app` 会把 `nimi-app` 当作参数并报错退出 `1`）会直接打印随包发布的 15 文件 `nimi-app-lifecycle` 技能包路径（`SKILL.md` + `references/*.md`）。AI Coding Agent 应在执行 `create` 或 `init --adopt` **之前**先读取该指南。详见[面向 AI Coding Agent 的引导入口](/zh/agent)与[用 AI 开发或适配 Nimi 应用](/zh/start/develop-with-ai)。
+- **`init` 与 `sync` 维护哪些文件**：这两条命令会把项目当前已安装 `@nimiplatform/app-tools` 版本内置的 `.agents/skills/nimi-app-lifecycle/` 技能副本（在两次 npm 发版之间可能与主仓 `main` 尚未发版的技能修订存在短暂差异）以及 `AGENTS.md` 中的 App Tools 托管段落同步到应用仓库。请将应用自身的定制说明写在托管区块之外，以便后续 `sync` 无损保留。
+- **`@nimiplatform/nimi-coding` 的职责**：`@nimiplatform/nimi-coding`（`>= 0.7.1`）提供 `nimicoding` 可执行程序，由 App Tools 在 `init`、`sync`、`check` 期间内部调用（执行 `nimicoding sync --apply` / `--check` 以保持托管指引一致）。它**不是**你的 AI Coding Agent（Claude Code、Codex、Cursor、Antigravity 等）的替代品，应用开发者无需手动运行 `nimicoding`。
 
 ## 命令签名与参数
 
@@ -39,7 +39,7 @@ pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
 
 - 默认的 `managed-web` 项目在 Nimi 桌面宿主中运行，无需 React 或自行维护 Electron 主进程。
 - 传入 `--carrier native` 时生成 Electron 主进程与预加载壳（`src-electron/`、`@nimiplatform/kit`、`@nimiplatform/app-shell/runtime`）。
-- 支持逗号组合多个 Carrier（如 `--carrier managed-web,web`）。在交互式终端未传完整参数时会逐步引导填写并确认。
+- 支持逗号组合多个 Carrier（如 `--carrier managed-web,web`；旧版 `create` 的 `--features`、`--platform` 参数已退役并会被直接拒绝）。在交互式终端未传齐字段时会逐项提示输入，打印待生成文件预览清单（`managed-web` / `web` 模板为 **9 个文件**，`native` 模板另含 `src-electron/` 宿主文件），并在写入磁盘前始终要求在 `Create this App? [y/N]:` 处输入 **`y`** 确认（即使附加 `--json` 也不会跳过确认，非交互脚本需传齐必填参数并通过 `printf 'y\n' | ...` 输入确认）。
 
 ### `nimi-app init` 与 `nimi-app sync`
 
@@ -48,8 +48,9 @@ nimi-app init [--adopt [--input <json-path>]] [--dry-run] [--dir <path>] [--json
 nimi-app sync [--dry-run] [--dir <path>] [--json]
 ```
 
-- 新项目标准流程：`create` -> `pnpm install` -> `pnpm exec nimi-app init` -> `pnpm exec nimi-app sync` -> `pnpm exec nimi-app check`。
-- 首次接入既有项目：先准备好 `NIMI_APP.md` 与构建脚本，用 `init --adopt --dry-run --json` 预览变更，安装项目本地的 `@nimiplatform/nimi-coding`（由 App Tools 在内部自动调用以维护项目指南，应用开发者无需手动操作 `nimicoding`），再执行 `init --adopt`。
+- 新项目标准流程：`create` -> `pnpm install` -> `pnpm exec nimi-app init` -> `pnpm exec nimi-app sync` -> `pnpm exec nimi-app check` -> `pnpm exec nimi-app dev`。
+- **`init --adopt --dry-run --json` 与 `init --adopt` 的前置条件**：运行 `init --adopt --dry-run --json` 预览变更前，需已安装 `@nimiplatform/app-tools`，并准备好合法的 `nimi.app.yaml`（`schema_version: 2`，或通过 `--input <json-path>` 传入）、根目录 `NIMI_APP.md` 以及 `package.json` 中的非递归构建/测试脚本（预览阶段不会调用 `nimicoding`）。正式执行 `init --adopt`（以及后续 `sync`、`check`）前，还须在项目开发依赖中安装 `@nimiplatform/nimi-coding`（`>= 0.7.1`，提供 `nimicoding`）。执行 `init --adopt` 后若开发依赖有更新，再跑一次 `pnpm install`，随后执行 `sync` 与 `check`。
+- **已初始化项目的日常维护**：项目完成接入后，日常改功能或运行 `nimi-app dev` 前**不要**无条件执行 `nimi-app sync`；平时用 `nimi-app check` 做校验，仅在升级 `@nimiplatform/app-tools`、调整 `carriers` / `public_slug` 或需要刷新托管工作流与指南时再执行 `sync`。
 
 ### `nimi-app check`
 
@@ -58,7 +59,7 @@ nimi-app check [--dir <path>] [--production] [--storefront] [--json]
 ```
 
 - 每次运行都会核对 `node_modules/.pnpm/lock.yaml` 以及已安装的 `node_modules/@nimiplatform/*/package.json` 版本是否与 `pnpm-lock.yaml` 完全一致（同时覆盖远端仓库与本地 `.tgz` 覆写）。
-- **`--production`**：禁止 `pnpm-workspace.yaml` 中的本地 `.tgz` 覆写，并检查发布门禁（发布前需在 GitHub 仓库配置 `NIMI_REPOSITORY_ADMIN_TOKEN`、开启 Release 不可变性并保护 `v*` / `web-v*` / `storefront-*-v*` 标签规则）。
+- **`--production`**：禁止 `pnpm-workspace.yaml` 中的本地 `.tgz` 覆写，并检查发布门禁（发布前需在 GitHub 仓库开启 Release 不可变性、保护 `v*` / `web-v*` / `storefront-*-v*` 标签规则，并为桌面端 `v*` 发布配置仅含 `Administration: Read-only` 权限的 `NIMI_REPOSITORY_ADMIN_TOKEN` 密钥——Hosted Web `web-v*` 与 Storefront `storefront-*-v*` 工作流仅使用内置 `GITHUB_TOKEN`，不需要该密钥）。
 - **`--storefront`**：校验 `metadata.storefront`（`schema_version: 2`）及多语言展示素材。
 
 ### `nimi-app dev`

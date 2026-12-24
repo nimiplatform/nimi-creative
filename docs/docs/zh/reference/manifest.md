@@ -125,6 +125,14 @@ local_development:
   - `web` -> `web`
   - 每个目标支持 `payload_path`、`runtime_entry`（必须以 `payload/` 开头）以及可选 `build_command`。
 
+### `local_development`（桌面端、官方 Realm 与本地 Realm） {#local-development}
+
+- `electron.renderer_origin`：当 `carriers` 包含 `managed-web` 或 `native` 时必填，指定桌面渲染层的本机 HTTP 环回地址（如 `http://127.0.0.1:1455`）。
+- `web.command`：当 `carriers` 包含 `web` 时必填，指定前端启动脚本（如 `pnpm run dev:web-renderer`），供免 TLS 的 `nimi-app dev --platform web` 以及以下两种 Realm HTTPS 模式共用：
+  - **官方 Realm（`nimi-app dev --platform web --realm official`）**：直接在 `local_development.web` 下声明已准入的 `origin`、`redirect_uri`、`client_id`、`realm_environment_id`、`realm_url` 与 `official_web_url`。
+  - **本地非生产 Realm（`nimi-app dev --platform web --realm local`）**：在嵌套的 `local_development.web.local` 下声明本地 `origin`、`redirect_uri`、`client_id`、`realm_environment_id` 与 `realm_url`（启动命令复用外层的 `local_development.web.command`）。
+- `mobile.command`：当 `carriers` 包含 `mobile` 时可选配置，由 `nimi-app dev --platform mobile` 调用。
+
 ### `metadata.storefront`（Storefront v2） {#storefront-v2}
 
 要通过 `nimi-app check --storefront` 与 `nimi-app pack --storefront --rev <int>`，需在顶层 `locales` 中至少声明 `en` 和 `zh`（含非空 `summary`，且商店展示的 `display_name` 不超过 80 字符），在仓库根目录提供对应的 `NIMI_APP.md`（英文）与 `NIMI_APP.zh.md`（中文），设置 `metadata.icon`（桌面载体须为 512x512 PNG，上限 512 KiB），并补齐 `metadata.storefront`：

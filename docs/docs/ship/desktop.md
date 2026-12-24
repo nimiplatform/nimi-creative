@@ -36,6 +36,9 @@ pnpm exec nimi-app pack --target windows-x86_64 --production
 
 Packed `.nimiapp` archives and release metadata are written under `dist/nimi-app/`.
 
+- **`LICENSE` byte-for-byte check**: Production desktop builds and `pack --target ... --production` verify that root `LICENSE` matches the tracked Git blob byte-for-byte. On Windows or cross-platform checkouts with `core.autocrlf`, add `LICENSE -text` (or preserve an equivalent existing rule) in `.gitattributes` so Git never rewrites `LICENSE` line endings (`nimi-app create` does not auto-create `.gitattributes`).
+- **Unpacking native binaries (`native` carrier)**: When your `native` Electron builder packages an `app.asar` archive, keep native addons and dynamic libraries unpacked (for example `asar: { unpack: '*.{node,dylib,dll}' }` or `asarUnpack`) so `@nimiplatform/kit` protected-local helpers and native Node modules can load at runtime.
+
 > [!NOTE] Local `.tgz` Override Boundary
 > Complete local `.tgz` overrides in `pnpm-workspace.yaml` are allowed when testing `pack --target <t> --production` locally, but `check --production` and `build --production` reject local tarballs. Always publish against released npm registry versions.
 
@@ -58,7 +61,7 @@ Public catalog Apps must live in a public GitHub repository with immutable relea
 
 1. In GitHub **Settings → General → Releases**, enable **Release immutability**.
 2. In **Settings → Rules → Rulesets**, create an active tag ruleset protecting `v*` (plus `storefront-*-v*` if publishing Storefront bundles) with **Restrict updates** and **Restrict deletions** enabled.
-3. Create a fine-grained Personal Access Token scoped **only** to your App repository with **Administration: Read-only** permission, and save it as GitHub Actions secret `NIMI_REPOSITORY_ADMIN_TOKEN`.
+3. Create a fine-grained Personal Access Token scoped **only** to your App repository with **Administration: Read-only** permission, and save it as GitHub Actions secret `NIMI_REPOSITORY_ADMIN_TOKEN` (required **only** by the desktop `v*` workflow `nimi-app-release.yml`; Hosted Web `web-v*` and Storefront `storefront-*-v*` workflows use the built-in `GITHUB_TOKEN`).
 4. Run `pnpm exec nimi-app sync` and commit `.github/workflows/nimi-app-release.yml`, confirm `package.json` `version` matches your release version, then push an annotated tag from the default branch:
 
 ```bash

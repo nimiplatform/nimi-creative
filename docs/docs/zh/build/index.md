@@ -34,7 +34,7 @@
 
 ### 准备项目
 
-1. 按现有产品选择[运行环境](#carriers)，在应用项目里安装[配套依赖](/zh/start/install#packages)。引入 `@nimiplatform/sdk` 和 `@nimiplatform/app-shell`。自带 Electron 宿主时加上 `@nimiplatform/kit`。把 `@nimiplatform/app-tools` 和 `@nimiplatform/nimi-coding` 加入开发依赖（App Tools 在 `init` 与 `sync` 时自动调用 `@nimiplatform/nimi-coding` 维护本地指南，第三方应用开发者无需学习 Nimi 内部治理命令）。
+1. 按现有产品选择[运行环境](#carriers)，在应用项目里安装[配套依赖](/zh/start/install#packages)并完成 `pnpm install`。引入 `@nimiplatform/sdk` 和 `@nimiplatform/app-shell`；自带 Electron 宿主时加上 `@nimiplatform/kit`。把 `@nimiplatform/app-tools` 和 `@nimiplatform/nimi-coding`（`>= 0.7.1`，提供由 App Tools 在正式执行 `init`、`sync`、`check` 时自动调用的 `nimicoding` 可执行程序；`init --adopt --dry-run --json` 仅做变更预览，不调用 `nimicoding`）加入开发依赖。
 2. 在 `package.json` 中填写版本号，准备开发、构建和测试脚本。清单中的构建和测试命令应直接运行应用自身的工具，避免递归调用对应的 `nimi-app` 包装命令。下例同时支持桌面和 Web，需在 `scripts` 中配置 `dev:web-renderer` 启动前端，例如 `"dev:web-renderer": "vite"`。
 3. 在 `nimi.app.yaml` 中编写最小 [v2 清单](/zh/reference/manifest)，并在根目录补充面向用户的 [`NIMI_APP.md`](/zh/ship/)：
 
@@ -112,7 +112,7 @@ pnpm exec nimi-app check
 
 ## 同步托管文件 {#sync}
 
-升级 App Tools、修改运行环境或为 Hosted Web 增加 `public_slug` 时，先预览再同步。
+对于已经完成初始化的项目，日常改功能或运行 `dev` 前**不要**无条件执行 `nimi-app sync`。仅在升级 App Tools、修改 `carriers`、新增 Hosted Web `public_slug` 或需要刷新托管模板时，先预览再同步：
 
 ```bash
 pnpm exec nimi-app sync --dry-run --json

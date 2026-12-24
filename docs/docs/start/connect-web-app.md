@@ -11,7 +11,7 @@ Run your frontend in a browser and send Nimi requests directly to the user's pri
 The [first app](/start/create-an-app) already includes `web`. If you started there, [skip to step 2](#local).
 
 ::: details Create a desktop and web project from scratch
-[Prepare the environment](/start/install), review the CLI preview and confirm with `y`.
+[Prepare the environment](/start/install), review the CLI's 9-file preview and confirm with `y` (`create` always asks `Create this App? [y/N]:`, so non-interactive scripts pipe `printf 'y\n' | ...`).
 
 ```bash
 pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
@@ -67,8 +67,10 @@ Pass the Express app or the prepared Next.js request handler to `startDevServer`
 
 When you want to test full Realm OAuth login and cross-device HTTPS access against an admitted Registry source:
 
-1. Fill in your admitted `origin`, `redirect_uri`, `client_id`, `realm_environment_id`, `realm_url`, and `official_web_url` under `local_development.web` in `nimi.app.yaml` (see [Ship Web & Mobile Apps](/ship/web-and-mobile) for Registry web-source admission).
-2. Supply paths for a browser-trusted certificate and its private key. The plugin reads `process.env` or an explicit `options.env`. Values in `.env.local` alone may leave Vite serving plain HTTP. Choose one of the following options.
+1. Configure your Realm target in `nimi.app.yaml`:
+   - **Official Realm (`--realm official`)**: Fill in your admitted `origin`, `redirect_uri`, `client_id`, `realm_environment_id`, `realm_url`, and `official_web_url` directly under `local_development.web` (see [Ship Web & Mobile Apps](/ship/web-and-mobile) for Registry web-source admission).
+   - **Local non-production Realm (`--realm local`)**: Declare `origin`, `redirect_uri`, `client_id`, `realm_environment_id`, and `realm_url` under `local_development.web.local` instead; it reuses `local_development.web.command`.
+2. Supply paths for a browser-trusted certificate and its private key. `nimiAppVitePlugin` does **not** auto-read `.env.local`; it reads `process.env` or an explicit `options.env` object. Putting `NIMI_WEB_TLS_KEY` and `NIMI_WEB_TLS_CERT` in `.env.local` alone leaves Vite serving plain HTTP unless you forward them via `loadEnv`. Choose one of the following options.
 
 - **Option A — Pass both variables directly to the `nimi-app dev` process**:
 

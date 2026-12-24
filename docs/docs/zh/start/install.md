@@ -8,7 +8,7 @@
 
 ## 先看 Nimi Home 版本
 
-**桌面端调试 `schema_version: 2` 应用需要 Nimi Home `0.3.0-rc.1` 或更高版本。** 当前公开 Beta **`0.4.0`**（可从[下载页](https://github.com/nimiplatform/nimi/releases/tag/nimi%2Fv0.4.0)直接安装）已满足这条开发路径；如果电脑上仍停留在更早的 Beta 版本，升级安装包并重启 Home 即可。仅在调试未发布宿主或参与主仓源码开发时，才需按[源码运行指南](https://github.com/nimiplatform/nimi/blob/main/LOCAL_DEVELOPMENT.md)启动 `pnpm dev:desktop`。
+**桌面端调试 `schema_version: 2` 应用请使用当前正式发布的 Nimi Home（公开 Beta **`0.4.0`**，可从[发行页](https://github.com/nimiplatform/nimi/releases/tag/nimi%2Fv0.4.0)直接安装）。** 如果电脑上仍是旧构建，使用最新完整安装包更新并重启 Home 即可。仅在调试未发布宿主或参与主仓源码开发时，才需按[源码运行指南](https://github.com/nimiplatform/nimi/blob/main/LOCAL_DEVELOPMENT.md)启动 `pnpm dev:desktop`。
 
 桌面安装包支持 Apple Silicon Mac（macOS 26.0 及以上）和 Windows x64（系统版本 10.0.19041 及以上）。
 
@@ -44,7 +44,7 @@ Node.js 需满足 `>=24.24.0 <25.0.0`，pnpm 使用 `10.34.9`。只有[接入 An
 | `@nimiplatform/kit` | `0.27.1` |
 | `@nimiplatform/sdk-adapter-vercel-ai` | `0.11.0` |
 
-初始化与检查需要本项目的开发依赖 Nimi Coding。自带 Electron 宿主或选用 Kit 界面组件时再引入 Kit。Vercel 适配器按需安装，适用于 AI SDK 7。
+将 `@nimiplatform/nimi-coding`（`>= 0.7.1`，为 `nimi-app init`、`sync`、`check` 提供 `nimicoding` 可执行程序）作为项目开发依赖安装。自带 Electron 宿主或选用 Kit 界面组件时再引入 Kit。Vercel 适配器按需安装，适用于 AI SDK 7。
 
 把 `pnpm-lock.yaml` 提交到仓库。调整依赖版本后，执行 `pnpm install` 和 `pnpm exec nimi-app check`。如果旧模板生成了 v1 清单，先[升级项目](/zh/build/#upgrade)。如需在独立项目中测试未发布的本地 `.tgz` 包归档，见 [CLI 参考 — 测试本地包归档](/zh/reference/cli#local-archives)。
 

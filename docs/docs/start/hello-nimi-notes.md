@@ -11,13 +11,14 @@ Use the [same setup as the starter](/start/install). Fetch [`examples/apps/hello
 ```bash
 pnpm install
 pnpm exec nimi-app init --adopt
+pnpm install
 pnpm run sync
 pnpm run check
 pnpm run build
 pnpm dev
 ```
 
-If `init --adopt` adds or updates any dev dependencies, run `pnpm install` once more before `pnpm run sync`. If you already created [your own starter](/start/create-an-app), keep it separate—the example is ready to run as it stands.
+Running `pnpm install` after `init --adopt` ensures any newly ensured dev dependencies (such as `@nimiplatform/nimi-coding`) are linked before `sync` and `check`. Once adopted, routine runs only need `pnpm dev` (and `pnpm run check` after code edits). If you already created [your own starter](/start/create-an-app), keep it separate—the example is ready to run as it stands.
 
 ## Try a complete note
 

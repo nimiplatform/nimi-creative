@@ -19,7 +19,7 @@ Your agent will follow the project's `nimi-app-lifecycle` guide (including `refe
 
 | Symptom | Likely Cause | Next Step |
 | --- | --- | --- |
-| `local-development-project-changed` on a v2 project | An older Home version or a change to the registered project | Confirm [Home 0.3.0-rc.1 or later](/start/install) (update to public Beta `0.4.0` or newer and restart Home). If already compatible, check the project path, `app_id`, and development scripts in `package.json`. |
+| `local-development-project-changed` on a v2 project | An older Home installation or a change to the registered project | Confirm you are running the [current Nimi Home release](/start/install) (Public Beta `0.4.0` or newer; restart Home after updating). If already up to date, check the project path, `app_id`, and development scripts in `package.json`. |
 | `pnpm dev` cannot register or launch your App | Nimi Home is closed, signed out, or **Developer Mode** is disabled | Open **Nimi Home**, sign in, and enable **Settings → Developer Mode**, then rerun `pnpm dev`. |
 | `nimi serve` fails in an interactive terminal | `nimi serve` is reserved for background daemon execution | Let Nimi Home manage Runtime, or for monorepo source debugging use `pnpm dev:runtime` (see [`LOCAL_DEVELOPMENT.md`](https://github.com/nimiplatform/nimi/blob/main/LOCAL_DEVELOPMENT.md)). |
 | Windows service status is unclear | Installed service stopped or unhealthy | Check `nimi status`, `nimi health --json` or `nimi doctor`. Use `nimi start` to start a stopped service. These concern the Windows service only. Verify sign-in and model readiness in Home. On macOS and Linux, Desktop supervises Runtime directly. |
@@ -68,10 +68,18 @@ Distinguish three independent states in your UI: **configured** (slot points to 
 
 ## Installation, build or project checks fail {#build}
 
-Run the built-in validation loop after pulling changes or upgrading packages:
+For routine pulls and feature development on an initialized project, restore locked dependencies and run checks directly (do **not** run `pnpm run sync` unconditionally before ordinary edits or `dev`):
 
 ```bash
 pnpm install --frozen-lockfile
+pnpm run check
+pnpm run test
+```
+
+Only run `pnpm run sync` when upgrading `@nimiplatform/app-tools` or intentionally refreshing managed repository guidance and workflows:
+
+```bash
+pnpm install
 pnpm run sync
 pnpm run check
 pnpm run test

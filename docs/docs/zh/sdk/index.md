@@ -38,7 +38,7 @@ aside: false
 | AI 槽位配置与可用选项查询 | `shell.openCenter(...)` + `client.aiConfig.{get,overwrite,listOptions,seedFromAccountDefault,deleteSlot}` | [AI 配置与槽位](/zh/sdk/ai-config-surface) |
 | LocalAgent、伙伴协作任务与对话 | `client.agents`、`client.agentWork`、`client.agentConfigure`、`client.conversation`、`client.embodiment` | [伙伴与记忆](/zh/runtime/agents-and-memory) |
 | 跨应用集成与活动待办跳转 | `client.integration.{listCatalog,invoke,getCall,...}`（桌面提供方：`registerProvider`、`pollProvider`、`completeProvider`、`unregisterProvider`），`client.activity.{put,list,subscribe,open,onOpenRequest}` | [集成与活动](/zh/runtime/integrations) |
-| 应用私有 JSON 与二进制资产存储 | `client.storage.documents.*`、`client.storage.assets.{write,read,adoptArtifact,delete}` | [应用存储与权限](/zh/build/storage-and-access) |
+| 应用私有 JSON 与二进制资产存储 | `client.storage.{readJson,writeJson,removeJson}`、`client.storage.assets.{stat,list,write,read,remove,move,adoptArtifact}`（桌面原生另含 `reveal`） | [应用存储与权限](/zh/build/storage-and-access) |
 | 接入 Vercel AI SDK 7 | `@nimiplatform/sdk-adapter-vercel-ai` 中的 `createNimiLocalAppVercelLanguageModel({ ai: client.ai })` | [框架适配器](/zh/sdk/adapters) |
 | 访问 Realm 世界与用户角色 | `client.realm.worldCore`、`client.realm.personaCharacter` | [Realm 与世界数据](/zh/sdk/realm-world-client) |
 | 结构化错误处理、离线判定与单元测试 | `./types`（`isNimiError`、`asNimiError`、`extractNimiErrorFields`、`classifyOfflineError`）；`./testing`（`createNimiMockModel`） | [传输、错误处理与测试](/zh/sdk/transport-and-error) |

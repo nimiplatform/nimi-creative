@@ -7,14 +7,14 @@ This is a reproducible starting point for Home 0.4.0 Beta. Check your project lo
 
 ## Two combinations {#matrix}
 
-| Tool | Fresh scaffold, resolved | Explicit Shell upgrade |
+| Tool | Current scaffold (`0.18.3`) | Compatibility pin (`^0.27.0` Shell) |
 | --- | --- | --- |
 | Node.js / pnpm | 24.24.0 / 10.34.9 | Same |
 | App Tools / Nimi Coding | 0.18.3 / 0.7.1 | Same |
 | SDK | 0.27.1 | 0.27.1 |
-| App Shell | 0.27.0 | 0.28.0 |
+| App Shell | 0.28.0 | 0.27.0 |
 
-The generated `^0.27.0` range does not select 0.28.0. Shell 0.28.0 requires SDK `^0.27.1`. A hosted shell may update independently. Kit 0.27.1 and the Vercel AI adapter 0.11.0 have separate releases. The adapter also expects ai 7 and @ai-sdk/provider 4.
+App Tools `0.18.3` scaffolds App Shell `^0.28.0` and SDK `^0.27.1`. Existing projects or reference examples retaining `^0.27.0` resolve `0.27.0` unless explicitly upgraded; Shell 0.28.0 requires SDK `^0.27.1`. A hosted shell may update independently. Kit 0.27.1 and the Vercel AI adapter 0.11.0 have separate releases. Published adapter 0.11.0 expects `@nimiplatform/sdk` `^0.27.0`, `ai` 7 and `@ai-sdk/provider` 4.
 
 ## What each tool verifies {#proof}
 

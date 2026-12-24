@@ -19,7 +19,7 @@
 
 ### 在 Nimi App 中执行单轮生成
 
-将 `@nimiplatform/app-shell` 提供的 `shell.scope.client.ai` 和可选的 `slotId` 传入 `createNimiLocalAppVercelLanguageModel`。适配器内部会复用 `createNimiLocalAppTextModel`，并在调度前自动通过 Runtime 预处理本地媒体附件：
+将 `@nimiplatform/app-shell` 提供的 `shell.scope.client.ai` 以及 `slotId`（若需在整个多步工具循环期间锁定同一份模型配置版本，也可传入 `selection: { slotId, expectedRevision }`，当用户在循环中途切换配置时将显式报版本冲突）传入 `createNimiLocalAppVercelLanguageModel`。适配器内部会复用 `createNimiLocalAppTextModel`，并在调度前自动通过 Runtime 上传本地媒体字节：
 
 <<< ../../../examples/sdk/04-vercel-ai-sdk.ts#generate
 
@@ -31,7 +31,7 @@
 
 ### 多步调用方工具
 
-结合 Vercel AI SDK 7 的 `tool`、`jsonSchema` 与 `stopWhen: isStepCount(...)`，即可由框架驱动多步工具调用循环，而每一轮模型推理仍经由 Nimi Runtime 分发：
+结合 Vercel AI SDK 7 的 `tool`、`jsonSchema` 与 `stopWhen: isStepCount(...)`，即可由应用驱动多步工具调用循环，而每一轮模型推理仍经由 Nimi Runtime 分发。工具执行、用户确认、文件读写与业务状态均归应用自身掌控；适配器**仅**在单步模型调用收到成功终态证据后才向上层发出工具调用，中途失败或中断的步骤不会误触发工具回调：
 
 <<< ../../../examples/sdk/04-vercel-ai-sdk.ts#tools
 
@@ -53,10 +53,11 @@ const model = createNimiVercelLanguageModel({
 const { text } = await generateText({ model, prompt: 'Ping' });
 ```
 
-## 错误契约与媒体 URL 边界
+## 错误契约与媒体边界
 
-- **未支持特性快速失败**：当上层调用了 Nimi 尚未映射的功能（例如对未暴露 `streamText` 的 `NimiAiModel` 调用 `doStream`，或传入不支持的 provider 选项）时，适配器会抛出 `NimiVercelAiUnsupportedFeatureError`，其 `code` 固定为 `'SDK_ADAPTER_FEATURE_UNSUPPORTED'`（常量 `NIMI_VERCEL_AI_UNSUPPORTED_FEATURE_CODE`），并通过 `feature` 字段标明被拒绝的能力。
-- **阻止客户端私自下载明文 HTTP**：`createNimiLocalAppVercelLanguageModel` 将 `supportedUrls` 设为全匹配规则，让 Vercel AI SDK 将原始 URL 交给 Nimi 输入边界校验，而不是在前端私自拉取明文 `http://` 资源；随后 Nimi 会在执行前显式拒绝明文 `http://` URL。
+- **多模态附件与体积边界**：图片、WAV（`audio/wav`）、MP3（`audio/mpeg`）、MP4（`video/mp4`）以及 PDF（`application/pdf`，要求所选文本模型声明 `input.pdf`）均以二进制字节传入。适配器会在需要时解码 base64 并调用 `ai.artifacts.uploadStream` 上传，受对应媒体类型的体积上限与所选模型输入能力约束。对话历史中请持久化原始文件或应用私有存储路径，不要跨会话缓存临时 Runtime `artifactId`。
+- **未支持特性快速失败**：当请求了 Nimi 不开放的能力——如服务商侧执行工具（provider-executed calls）、服务商预定义工具（provider-defined tools）、服务商审批响应（provider approval responses）、未声明的 provider 选项或自定义请求头、原始思考载荷，或对未暴露 `streamText` 的 `NimiAiModel` 调用 `doStream`——适配器会抛出 `NimiVercelAiUnsupportedFeatureError`，`code` 固定为 `'SDK_ADAPTER_FEATURE_UNSUPPORTED'`（常量 `NIMI_VERCEL_AI_UNSUPPORTED_FEATURE_CODE`），并由 `feature` 字段标明被拒绝的能力。
+- **阻止客户端私自下载明文 HTTP**：仅图片允许通过 `https://` URL 引用。`createNimiLocalAppVercelLanguageModel` 将 `supportedUrls` 设为全匹配规则，让 Vercel AI SDK 将原始 URL 交给 Nimi 输入边界校验，而不是在前端私自拉取明文 `http://` 资源；随后 Nimi 会在执行前显式拒绝明文 `http://` URL。
 - **遵循 Runtime 既有前提**：适配器不会注入密钥、绕过 `AIConfig` 槽位解析或跳过 `runtime.consume` 权限检查。Runtime 返回的异常仍保持标准 `NimiError` 结构，可通过 `isNimiError` / `extractNimiErrorFields` 统一分流（见[传输、错误处理与测试](/zh/sdk/transport-and-error)）。
 
 ## 其他框架说明

@@ -12,13 +12,26 @@
 
 ## 1. 创建项目
 
-打开交互式终端，进入一个可以新建文件夹的目录。
+打开交互式终端，进入一个可以新建文件夹的目录。使用 `pnpm dlx` 时必须显式带上 `--package=@nimiplatform/app-tools@...`（或 `@latest`）——写成 `pnpm dlx @nimiplatform/app-tools nimi-app` 会把 `nimi-app` 当作参数而非可执行名并退出报错。
 
 ```bash
 pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create --dir hello-nimi --carrier managed-web,web
 ```
 
-向导会询问应用 ID、初始版本、显示名称、包名和作者。在本地试用时可接受建议值，也可以自行填写。核对预览内容，在 **Create this App?** 处输入 **`y`** 确认写入。（注：`create --version` 设置的是**应用自身的版本**，CLI 工具版本在 `--package` 参数中指定。）
+也可以一次性传入全部必填参数，跳过逐项输入：
+
+```bash
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
+  --dir hello-nimi \
+  --carrier managed-web,web \
+  --app-id com.example.hellonimi \
+  --version 0.1.0 \
+  --title "Hello Nimi" \
+  --package-name hello-nimi \
+  --author "Your Name"
+```
+
+在交互式终端省略上述字段时，向导会依次询问应用 ID、初始版本、显示名称、包名和作者。核对打印出的 **9 个待生成文件**预览清单，在 **Create this App? [y/N]** 处输入 **`y`** 确认写入（即使附加 `--json`，`create` 也始终要求确认 `y`，因此非交互脚本需通过 `printf 'y\n' | ...` 传入确认）。注意：`create --version` 设置的是**应用自身的初始版本**，CLI 工具版本由 `--package` 指定。
 
 同一个项目已经包含桌面窗口（`managed-web`）和浏览器入口（`web`）。先试桌面端。
 
@@ -32,7 +45,7 @@ pnpm run sync
 pnpm run check
 ```
 
-请在修改模板文件之前执行 `init`。它会添加项目指南和发布工作流。接着用 `sync` 同步工具管理的文件，`check` 会检查清单、源码和依赖。
+请在修改模板文件前先执行一次 `init`（写入 `AGENTS.md`、`.agents/skills/nimi-app-lifecycle/` 技能与发布工作流），再运行 `sync` 和 `check`。初始化完成后，日常改代码和启动 `pnpm dev` 无需重复执行 `init` 或 `sync`；平时运行 `pnpm run check` 即可，仅在刷新托管模板或升级 App Tools 时再运行 `sync`。
 
 ## 3. 发出第一个问题
 

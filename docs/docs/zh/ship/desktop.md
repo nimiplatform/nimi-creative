@@ -36,6 +36,9 @@ pnpm exec nimi-app pack --target windows-x86_64 --production
 
 生成的 `.nimiapp` 包与发布元数据位于 `dist/nimi-app/` 目录下。
 
+- **`LICENSE` 逐字节一致性校验**：桌面端生产检查与 `pack --target ... --production` 会校验工作区根目录 `LICENSE` 与 Git 已跟踪对象逐字节一致。在启用了 `core.autocrlf` 的 Windows 或跨平台环境中，请在 `.gitattributes` 中配置 `LICENSE -text`（或保留等效的既有规则），避免换行符被改写（`nimi-app create` 不会自动创建 `.gitattributes`）。
+- **`native` 原生二进制解包（`asarUnpack`）**：自带 Electron 宿主的 `native` 应用在使用 `app.asar` 归档打包时，必须将原生扩展与动态库保持解包（例如配置 `asar: { unpack: '*.{node,dylib,dll}' }` 或 `asarUnpack`），确保 `@nimiplatform/kit` 的 `protected-local` 原生组件与 Node 原生模块可在运行期正常加载。
+
 > [!NOTE] 本地 `.tgz` 覆盖的适用边界
 > `pnpm-workspace.yaml` 中的本地 `.tgz` 归档覆盖仅允许在本地试打 `pack --target <t> --production` 时使用，`check --production` 与 `build --production` 会直接拦截本地归档。正式发布必须使用已发布到 npm 的包版本。
 
@@ -58,7 +61,7 @@ pnpm exec nimi-app pack --target windows-x86_64 --production
 
 1. 在 GitHub 仓库 **Settings → General → Releases** 中开启 **Release immutability**。
 2. 在 **Settings → Rules → Rulesets** 中为 `v*`（若同步发布 Storefront 包则一并保护 `storefront-*-v*`）创建启用状态的标签规则集，勾选 **Restrict updates** 与 **Restrict deletions**。
-3. 创建一个仅授权给当前仓库、权限为 **Administration: Read-only** 的 fine-grained PAT，保存为 Actions Secret `NIMI_REPOSITORY_ADMIN_TOKEN`。
+3. 创建一个仅授权给当前仓库、权限为 **Administration: Read-only** 的 fine-grained PAT，保存为 Actions Secret `NIMI_REPOSITORY_ADMIN_TOKEN`（**仅**桌面端 `v*` 工作流 `nimi-app-release.yml` 需要该密钥以核验仓库不可变发布设置；Hosted Web `web-v*` 与 Storefront `storefront-*-v*` 工作流均使用内置 `GITHUB_TOKEN`）。
 4. 运行 `pnpm exec nimi-app sync` 并提交生成的 `.github/workflows/nimi-app-release.yml`，确认 `package.json` 中的 `version` 与本次发布版本一致，再在默认分支推送附注标签：
 
 ```bash

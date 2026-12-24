@@ -34,14 +34,14 @@ Run inside `apps/lab` or via `pnpm --filter @nimiplatform/lab <script>`:
 
 ```bash
 pnpm typecheck       # Type-check with prepared workspace packages
-pnpm test            # Run Lab unit and contract tests
-pnpm validate        # Validate Lab manifest and canonical capability coverage
+pnpm test            # Run Lab unit and canonical capability contract tests
+pnpm validate        # Validate apps/lab/nimi.app.yaml manifest v2 and access domains
 pnpm check           # Run test + validate
 pnpm build           # Type-check and build both native and web renderers
 pnpm build:electron  # Build the supervised Electron host
 ```
 
-`pnpm validate` checks that every canonical capability contract has a corresponding Lab entry.
+`pnpm validate` verifies Lab's `nimi.app.yaml` manifest invariants and required access domains, while `pnpm test` runs the contract suites under `apps/lab/test/lab-contract/` to ensure canonical capability coverage.
 
 ## 2. Configure AI models in Lab (`lab-ai-slots.ts` and Nimi Center)
 
@@ -69,7 +69,7 @@ Lab does not embed a custom settings modal. Instead, [`apps/lab/src/lab/lab-ai-s
 
 ## 4. Desktop vs. browser capabilities
 
-- **Available in both Native and Browser Lab**: AI text, embeddings, rerank, decide, scenario jobs, Nimi Center slot configuration, App-private JSON history (up to 16 MiB per record), managed binary asset read/write/adoption, Agent Center, and LocalAgent conversations.
+- **Available in both Native and Browser Lab**: AI text, embeddings, rerank, decide, scenario jobs, Nimi Center slot configuration, App-private JSON history (up to `256 KiB` per JSON document, `16 MiB` total per App JSON partition), managed binary asset read/write/adoption, Agent Center, and LocalAgent conversations.
 - **Native Desktop Lab only**: Native App Access diagnostics, Integration and Activity views, realtime duplex media sessions, the World Tour Electron viewer, and revealing files on the PC filesystem (Browser Lab exports via standard browser downloads).
 
 ## 5. Key code references

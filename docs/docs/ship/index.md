@@ -56,7 +56,7 @@ pnpm exec nimi-app test
 - `nimi.app.yaml` v2 schema validity and zero retired v1 keys/files.
 - AST contract gates (`<nimi-model-pill slot-id>`, carrier import rules, retired Kit/SDK bans, `remote_access.routes` allowlist safety, `surface_tone` consistency).
 - `node_modules` alignment with `pnpm-lock.yaml`, with hard failure on local `.tgz` overrides or `workspace:*` links.
-- Canonical `NIMI_APP.md` presence and valid icon/media declarations.
+- Canonical `NIMI_APP.md` presence, valid icon/media declarations, and a root `LICENSE` file whose working-tree bytes match the tracked Git blob byte-for-byte (on cross-platform checkouts where `core.autocrlf` rewrites line endings, add `LICENSE -text` or keep an equivalent rule in `.gitattributes`; `nimi-app create` does not generate `.gitattributes` automatically).
 
 ## 4. Prepare a public listing {#storefront}
 
@@ -73,7 +73,7 @@ Storefront revisions (`--rev <int>`) can advance independently of desktop or web
 
 ## 5. Follow the release through to first use
 
-1. **Submit.** Run `pnpm exec nimi-app sync` so your managed GitHub Actions workflows are up to date, then publish an immutable GitHub Release with build attestations from a protected tag: `v*` (`.github/workflows/nimi-app-release.yml`) for desktop, `web-v*` (`.github/workflows/nimi-web-release.yml`) for Hosted Web, and `storefront-<slug>-v<rev>` (`.github/workflows/nimi-storefront-release.yml`) for listings. Follow the [Registry submission guide](https://github.com/nimiplatform/nimi-app-registry) for that version.
+1. **Submit.** Run `pnpm exec nimi-app sync` so your managed GitHub Actions workflows are up to date, then publish an immutable GitHub Release with build attestations from a protected tag on the applicable independent track: `v*` (`.github/workflows/nimi-app-release.yml`, requiring `NIMI_REPOSITORY_ADMIN_TOKEN` with fine-grained `Administration: Read-only` permission) for desktop, `web-v*` (`.github/workflows/nimi-web-release.yml`, using built-in `GITHUB_TOKEN`) for Hosted Web, and `storefront-<slug>-v<rev>` (`.github/workflows/nimi-storefront-release.yml`, using built-in `GITHUB_TOKEN`) for listings. Desktop versions, Hosted Web versions, and Storefront revisions advance independently. Follow the [Registry submission guide](https://github.com/nimiplatform/nimi-app-registry) for that release.
 2. **Review.** Automated checks verify the source, version and artifacts. Maintainers review access, storage and safety declarations, app behavior and listing materials before recording admission.
 3. **Go live.** Confirm that the selected version and listing revision are active. Open the app details in Home or on the website and verify the install or launch button points to the expected release.
 4. **Use the app.** Users decide whether to install or open it. Home shows declared access. Runtime checks the app's registered identity, declarations and session on each operation. Privileged remote sources and specific integration operations require separate authorization. Complete a real task with a user-selected model.

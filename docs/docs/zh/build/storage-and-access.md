@@ -18,7 +18,7 @@ storage_policy:
 
 ## 2. 应用私有 JSON 存储
 
-用 `client.storage.writeJson`、`readJson` 和 `removeJson` 操作相对路径。Runtime 会拒绝 `../` 等越界路径。只有目标记录确实不存在时才初始化空列表。对应错误为 `reasonCode === 'APP_STORAGE_ENTRY_NOT_FOUND'`，或桌面桥返回的 `code === 'not-found'` / `reasonCode === 'NOT_FOUND'`。无权限、存储不可用或 JSON 损坏时，保留错误并停止写入，避免把已有笔记清空。
+直接在 `scope.client.storage` 上调用 `writeJson`、`readJson` 和 `removeJson` 操作相对路径（不存在 `client.storage.json` 或 `client.storage.documents` 子对象，JSON 存储也不提供 `list` 或 `expectedSha256` CAS 参数）。Runtime 会拒绝 `../` 等越界路径。只有目标记录确实不存在时才初始化空列表——可使用 `@nimiplatform/sdk/app` 导出的 `isNimiStorageNotFoundError(error)` 判断（涵盖 `reasonCode === 'APP_STORAGE_ENTRY_NOT_FOUND'` 以及桌面桥返回的 `code === 'not-found'` / `reasonCode === 'NOT_FOUND'`）。无权限、存储不可用或 JSON 损坏时，保留错误并停止写入，避免把已有笔记清空。
 
 <<< ../../../examples/sdk/12-storage-and-agents.ts#storage-json
 
@@ -30,7 +30,7 @@ storage_policy:
 
 ## 3. 保存图片、音频和视频
 
-图片、音频、视频或导出文件应使用 `client.storage.assets`（提供 `write`、`read`、`stat`、`list`、`remove`、`move`、`adoptArtifact`，以及仅限桌面原生的 `reveal`）：
+图片、音频、视频或导出文件应使用 `client.storage.assets`（提供 `write`、`read`、`stat`、`list`、`remove`、`move`、`adoptArtifact`，以及仅限桌面原生的 `reveal`）。其中 `assets.write` 支持 `overwrite: false`（冲突由 `isNimiStorageAlreadyExistsError` 识别）以及基于 `expectedSha256` 的乐观并发 CAS 校验（哈希不匹配由 `isNimiStorageConflictError` 识别）：
 
 <<< ../../../examples/sdk/12-storage-and-agents.ts#storage-assets
 

@@ -125,6 +125,14 @@ Each slot declares a stable slug that your code passes when invoking AI capabili
   - `web` -> `web`
   - Each target supports `payload_path`, `runtime_entry` (must start with `payload/`), and optional `build_command`.
 
+### `local_development` (Desktop, official Realm, and local Realm) {#local-development}
+
+- `electron.renderer_origin`: Required HTTP loopback origin (for example `http://127.0.0.1:1455`) whenever `carriers` includes `managed-web` or `native`.
+- `web.command`: Required frontend dev command (for example `pnpm run dev:web-renderer`) whenever `carriers` includes `web`. Used by zero-TLS `nimi-app dev --platform web` and shared by both Realm HTTPS modes below:
+  - **Official Realm (`nimi-app dev --platform web --realm official`)**: Declare admitted `origin`, `redirect_uri`, `client_id`, `realm_environment_id`, `realm_url`, and `official_web_url` directly on `local_development.web`.
+  - **Local Realm (`nimi-app dev --platform web --realm local`)**: Declare `origin`, `redirect_uri`, `client_id`, `realm_environment_id`, and `realm_url` under nested `local_development.web.local` (reusing `local_development.web.command`).
+- `mobile.command`: Optional command run by `nimi-app dev --platform mobile` when `carriers` includes `mobile`.
+
 ### `metadata.storefront` (Storefront v2) {#storefront-v2}
 
 To pass `nimi-app check --storefront` and `nimi-app pack --storefront --rev <int>`, declare both `en` and `zh` in top-level `locales` (with non-empty `summary` and `display_name` up to 80 characters), place matching `NIMI_APP.md` (`en`) and `NIMI_APP.zh.md` (`zh`) files at the repository root, set `metadata.icon` (512x512 PNG for desktop carriers, up to 512 KiB), and populate `metadata.storefront`:

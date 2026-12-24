@@ -4,7 +4,7 @@
 
 Use Home to get a model ready, open an app and decide what can connect to your computer. Start on the computer that will run your AI.
 
-For a first install, [check the file, sign in and choose a storage folder](/guide/install). On 0.3.0, [back up before upgrading](/guide/upgrade).
+For a first install, [check the file, sign in and choose a storage folder](/guide/install). To update, repair or remove an existing installation, see [Update, repair and uninstall](/guide/upgrade).
 
 ## Get your first reply
 

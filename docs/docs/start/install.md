@@ -8,7 +8,7 @@ Just here to use an app? Start with [installing Home](/guide/install). The Node.
 
 ## Check Nimi Home first
 
-**Apps with `schema_version: 2` require Nimi Home `0.3.0-rc.1` or later for desktop development.** The current public Beta **`0.4.0`** on the [download page](https://github.com/nimiplatform/nimi/releases/tag/nimi%2Fv0.4.0) supports this workflow out of the box. If an older beta is installed, update Nimi Home and restart it. You only need a source host (`pnpm dev:desktop` in [`LOCAL_DEVELOPMENT.md`](https://github.com/nimiplatform/nimi/blob/main/LOCAL_DEVELOPMENT.md)) when testing an unreleased host or contributing to the monorepo.
+**Desktop development for `schema_version: 2` apps targets the current Nimi Home release (Public Beta **`0.4.0`** on the [download page](https://github.com/nimiplatform/nimi/releases/tag/nimi%2Fv0.4.0)).** If an earlier build is installed, update Nimi Home with the latest full installer and restart it. You only need a source host (`pnpm dev:desktop` in [`LOCAL_DEVELOPMENT.md`](https://github.com/nimiplatform/nimi/blob/main/LOCAL_DEVELOPMENT.md)) when testing an unreleased host or contributing to the monorepo.
 
 The desktop installer supports Apple Silicon Macs running macOS 26.0+ and Windows x64 build 10.0.19041 or later.
 
@@ -44,7 +44,7 @@ These are published versions. New projects use the ranges and lockfile from thei
 | `@nimiplatform/kit` | `0.27.1` |
 | `@nimiplatform/sdk-adapter-vercel-ai` | `0.11.0` |
 
-Install Nimi Coding as a project development dependency for initialization and checks. Use Kit for a native Electron host or when you choose its UI components. The Vercel adapter is optional and targets AI SDK 7.
+Install `@nimiplatform/nimi-coding` (`>= 0.7.1`, providing the `nimicoding` executable invoked by `nimi-app init`, `sync`, and `check`) as a project development dependency. Use Kit for a native Electron host or when you choose its UI components. The Vercel adapter is optional and targets AI SDK 7.
 
 Keep `pnpm-lock.yaml` in version control. After editing dependency ranges, run `pnpm install` and `pnpm exec nimi-app check`. If an older template generated a v1 manifest, [migrate the project](/build/#upgrade). For testing unpublished local `.tgz` package archives, see [CLI Reference — Local Package Archives](/reference/cli#local-archives).
 

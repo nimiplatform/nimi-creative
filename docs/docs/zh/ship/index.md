@@ -56,7 +56,7 @@ pnpm exec nimi-app test
 - `nimi.app.yaml` v2 结构合法性，且无残留的已退役 v1 字段或旧配置文件。
 - AST 契约规则（`<nimi-model-pill slot-id>`、载体导入边界、已退役 Kit/SDK 禁令、`remote_access.routes` 白名单安全、`surface_tone` 一致性）。
 - `node_modules` 与 `pnpm-lock.yaml` 精确对齐，并硬性拦截本地 `.tgz` 覆盖或 `workspace:*` 链接。
-- 根目录规范 `NIMI_APP.md` 以及图标/媒体声明有效性。
+- 根目录规范 `NIMI_APP.md`、图标/媒体声明有效性，以及根目录 `LICENSE` 工作区字节与 Git 已跟踪对象逐字节一致（若跨平台检出启用了 `core.autocrlf`，请在 `.gitattributes` 中配置 `LICENSE -text` 或保留等效换行规则；`nimi-app create` 默认不会自动生成 `.gitattributes`）。
 
 ## 4. 准备公开商店页面 {#storefront}
 
@@ -73,7 +73,7 @@ Storefront 修订号（`--rev <int>`）可以独立于桌面端或 Web 端代码
 
 ## 5. 从 GitHub 发布到用户安装
 
-1. **提交**。先运行 `pnpm exec nimi-app sync` 确保托管 GitHub Actions 工作流处于最新状态，再从受保护的标签发布不可变的 GitHub Release 和构建来源证明：桌面包用 `v*`（`.github/workflows/nimi-app-release.yml`），Hosted Web 用 `web-v*`（`.github/workflows/nimi-web-release.yml`），商店展示包用 `storefront-<slug>-v<rev>`（`.github/workflows/nimi-storefront-release.yml`）。随后按 [Registry 指南](https://github.com/nimiplatform/nimi-app-registry)提交该版本的审核请求。
+1. **提交**。先运行 `pnpm exec nimi-app sync` 确保托管 GitHub Actions 工作流处于最新状态，再按各自独立的发行轨道从受保护标签发布不可变 GitHub Release 与构建来源证明：桌面包使用 `v*`（`.github/workflows/nimi-app-release.yml`，需配置仅含 `Administration: Read-only` 权限的 `NIMI_REPOSITORY_ADMIN_TOKEN`），Hosted Web 使用 `web-v*`（`.github/workflows/nimi-web-release.yml`，使用内置 `GITHUB_TOKEN`），商店展示包使用 `storefront-<slug>-v<rev>`（`.github/workflows/nimi-storefront-release.yml`，使用内置 `GITHUB_TOKEN`）。桌面版本、Hosted Web 版本与商店展示修订号彼此独立演进。随后按 [Registry 指南](https://github.com/nimiplatform/nimi-app-registry)提交对应版本的审核请求。
 2. **审核**。自动检查核对来源、版本和产物。维护者审查权限、存储与安全声明、应用内容及展示材料，记录是否准入。
 3. **上线**。确认所选版本与商店修订已生效，再从官网或 Home 打开应用详情页。检查下载或打开按钮是否对应本次发布。
 4. **实际使用**。用户决定是否安装或打开应用。Home 展示清单所需的权限域，Runtime 根据注册身份、声明和会话核验操作。高权限远程来源和具体集成操作需另行授权。用用户选择的模型完成一次真实任务。

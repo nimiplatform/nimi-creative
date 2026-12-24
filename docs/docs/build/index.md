@@ -34,7 +34,7 @@ Run it once before making changes. Keep a sample input and the output you expect
 
 ### Prepare your repo
 
-1. Choose the [environment](#carriers) that already fits the product. Install the [matching packages](/start/install#packages) in the app project. Use `@nimiplatform/sdk` and `@nimiplatform/app-shell`, plus `@nimiplatform/kit` for a native Electron host. Add `@nimiplatform/app-tools` and `@nimiplatform/nimi-coding` as development dependencies (App Tools uses `@nimiplatform/nimi-coding` automatically during `init` and `sync`—you do not need to learn Nimi's internal governance CLI).
+1. Choose the [environment](#carriers) that already fits the product. Install the [matching packages](/start/install#packages) in the app project (`pnpm install`). Use `@nimiplatform/sdk` and `@nimiplatform/app-shell`, plus `@nimiplatform/kit` for a native Electron host. Add `@nimiplatform/app-tools` and `@nimiplatform/nimi-coding` (`>= 0.7.1`, providing the `nimicoding` executable invoked by App Tools when applying `init`, `sync`, and `check`; `init --adopt --dry-run --json` previews planned changes before invoking `nimicoding`) as development dependencies.
 2. Set the version in `package.json`. Define your real development, build and test scripts. The manifest's build and test commands should run the app's own tools without calling the corresponding `nimi-app` wrapper recursively. The example targets desktop and Web. Define a frontend script such as `"dev:web-renderer": "vite"` in `package.json`.
 3. Write a minimal [v2 manifest](/reference/manifest) in `nimi.app.yaml` and a root [`NIMI_APP.md` for users](/ship/):
 
@@ -109,7 +109,7 @@ Declare one or more values under `carriers` in `nimi.app.yaml`.
 
 ## Refresh managed files {#sync}
 
-When upgrading App Tools, changing carriers or adding a Hosted Web `public_slug`, preview the changes before applying them.
+Do **not** run `nimi-app sync` unconditionally before every ordinary feature edit or `dev` session on an already-initialized App. Run `sync` only when upgrading App Tools, changing `carriers`, adding a Hosted Web `public_slug`, or intentionally refreshing managed templates—and preview the changes first:
 
 ```bash
 pnpm exec nimi-app sync --dry-run --json

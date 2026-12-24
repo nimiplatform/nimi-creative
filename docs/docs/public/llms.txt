@@ -11,10 +11,10 @@
 
 ### Packaged Lifecycle Skill (Canonical Execution Playbook)
 
-Confirm the user's requested scope first (read-only audit vs. implementation/fix/upgrade/release — repository state never authorizes modifying files or installing packages on its own). Separate project adoption state (empty directory / existing non-Nimi repo / partially initialized `nimi.app.yaml` without local Skill / initialized Nimi App, where a fresh clone only needs `pnpm install` rather than re-init) from local environment readiness, then use the applicable source for `nimi-app-lifecycle`.
-1. Project-local `.agents/skills/nimi-app-lifecycle/SKILL.md` (when present)
+Confirm the user's requested scope first (read-only audit vs. implementation/fix/upgrade/release — repository state never authorizes modifying files or installing packages on its own). Separate project adoption state (empty directory / existing non-Nimi repo / partially initialized `nimi.app.yaml` without local Skill / initialized Nimi App, where a fresh clone only needs `pnpm install` + `pnpm exec nimi-app check` rather than re-init or unconditional `nimi-app sync`) from local environment readiness, then use the applicable source for `nimi-app-lifecycle`.
+1. Project-local `.agents/skills/nimi-app-lifecycle/SKILL.md` (when present; `init` and `sync` materialize the Skill packaged in the project's installed `@nimiplatform/app-tools` version)
 2. Installed project CLI: `pnpm exec nimi-app --help` (prints exact local path to `SKILL.md`; task guides live under sibling `references/`)
-3. Only for authorized creation or adoption without a local Skill, fetch the pinned package: `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help`
+3. Only for authorized creation or adoption without a local Skill, fetch with explicit `--package=` syntax: `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help` (or `@latest`; never `pnpm dlx @nimiplatform/app-tools nimi-app`, which passes `nimi-app` as an argument and exits `1`; `doctor`, `update`, and `publish` are not `nimi-app` subcommands)
 4. For read-only audits without a local Skill or installed CLI, skip `pnpm dlx` and read the public files directly. No installation or Nimi Home is needed.
    - `https://raw.githubusercontent.com/nimiplatform/nimi/main/app-tools/skills/nimi-app-lifecycle/SKILL.md`
    - `https://raw.githubusercontent.com/nimiplatform/nimi/main/app-tools/skills/nimi-app-lifecycle/references/audit.md`
@@ -26,7 +26,7 @@ These are published versions. New projects use the ranges and lockfile from thei
 
 
 
-- Nimi Home Public Beta: `0.4.0` (`0.3.0-rc.1+` required for v2 desktop dev)
+- Nimi Home Public Beta: `0.4.0` (current desktop host for `schema_version: 2` live runs; not needed for read-only audits)
 - Node.js `>=24.24.0 <25.0.0`, pnpm `10.34.9`
 - `@nimiplatform/app-tools@0.18.3`
 - `@nimiplatform/sdk@0.27.1`, `@nimiplatform/app-shell@0.28.0`, `@nimiplatform/kit@0.27.1`

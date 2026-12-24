@@ -23,7 +23,7 @@ Inspect the working directory **before** downloading packages or running command
 | **Empty directory** | No existing app code or `nimi.app.yaml` | Locate the official `nimi-app-lifecycle` Skill (Step 2) and read `references/create.md` **before** running `nimi-app create`. |
 | **Existing non-Nimi repository** | App code exists, with neither `nimi.app.yaml` nor local Skill | Locate the Skill (Step 2) and read `references/audit.md` (read-only assessment) or `references/adapt.md` (adoption). |
 | **Partially initialized Nimi project** | `nimi.app.yaml` exists (e.g., after `create` or an interrupted setup), **but** `.agents/skills/nimi-app-lifecycle/SKILL.md` is missing | For a **read-only audit**, inspect and report the partial state without installing or editing. When **implementation is authorized**, inspect `package.json`, installed `@nimiplatform/app-tools`, and `nimi.app.yaml`, locate the matching Skill via Step 2, and complete the missing `install` / `init` / `sync` steps. *(Note: `init --adopt` does not create a scaffold lockfile; never judge initialization solely by scaffold-lock presence.)* |
-| **Initialized Nimi App** | Both `nimi.app.yaml` and `.agents/skills/nimi-app-lifecycle/SKILL.md` exist | Follow the repository's local `AGENTS.md`, local Skill, and declared package versions. If this is a fresh clone missing `node_modules` and implementation/testing is authorized, restore dependencies with `pnpm install` (do **not** re-initialize), then run `pnpm exec nimi-app check` to detect any managed-guidance drift. Do **not** upgrade Nimi packages unless explicitly asked. |
+| **Initialized Nimi App** | Both `nimi.app.yaml` and `.agents/skills/nimi-app-lifecycle/SKILL.md` exist | Follow the repository's local `AGENTS.md`, local Skill, and declared package versions. If this is a fresh clone missing `node_modules` and implementation/testing is authorized, restore dependencies with `pnpm install` (do **not** re-initialize), then run `pnpm exec nimi-app check` to detect any managed-guidance drift. Do **not** run `nimi-app sync` unconditionally before routine edits or `dev` (run `sync` only when refreshing managed guidance/workflows or upgrading App Tools), and do **not** upgrade Nimi packages unless explicitly asked. |
 
 ## 2. Locate the official `nimi-app-lifecycle` Skill
 
@@ -36,13 +36,15 @@ Read the project's `.agents/skills/nimi-app-lifecycle/SKILL.md` first. If `@nimi
 - Skill entry: `https://raw.githubusercontent.com/nimiplatform/nimi/main/app-tools/skills/nimi-app-lifecycle/SKILL.md`
 - Audit guide: `https://raw.githubusercontent.com/nimiplatform/nimi/main/app-tools/skills/nimi-app-lifecycle/references/audit.md`
 
-**For authorized creation or adoption** without a local Skill, fetch the pinned package and print its Skill path.
+**For authorized creation or adoption** without a local Skill, fetch the package with explicit `--package=` syntax and print its Skill path (`pnpm dlx @nimiplatform/app-tools nimi-app --help` passes `nimi-app` as an argument rather than the binary name and exits `1`; also note `doctor`, `update`, and `publish` are not `nimi-app` subcommands).
 
 ```bash
 pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help
+# or for the latest published release:
+pnpm dlx --package=@nimiplatform/app-tools@latest nimi-app --help
 ```
 
-If you cannot reach the applicable guide, report the missing file or network access. Avoid guessing manifest fields, carriers, or APIs.
+`nimi-app init` and `sync` materialize the Skill packaged inside the project's installed `@nimiplatform/app-tools` version (which can temporarily differ from unpublished `main` edits between npm releases; verify against the installed CLI and `nimi-app check`). If you cannot reach the applicable guide, report the missing file or network access. Avoid guessing manifest fields, carriers, or APIs.
 
 > **Important distinction**: `@nimiplatform/nimi-coding` is an internal engineering helper invoked by `nimi-app init`, `sync`, and `check` to keep managed repository guidance aligned. It is **not** a replacement for you (the AI coding agent), and App workflows do not require manual `nimicoding` commands.
 
@@ -52,7 +54,7 @@ These are published versions. New projects use the ranges and lockfile from thei
 
 | Component | Current Public Baseline | When required |
 | --- | --- | --- |
-| **Nimi Home** | Public Beta `0.4.0` (`0.3.0-rc.1+` required) | Local desktop/web live runs & product acceptance (**not** required for read-only audits) |
+| **Nimi Home** | Public Beta `0.4.0` | Local desktop/web live runs & product acceptance (**not** required for read-only audits) |
 | **Node.js / pnpm** | Node `>=24.24.0 <25.0.0`, pnpm `10.34.9` | Before scaffolding, installing packages, or running CLI checks (**not** required for read-only audits) |
 | **`@nimiplatform/app-tools`** | `0.18.3` | CLI (`nimi-app`), Vite plugin, packaged `nimi-app-lifecycle` Skill |
 | **`@nimiplatform/sdk`** | `0.27.1` | Typed Runtime client (`shell.scope.client`) |
@@ -61,7 +63,7 @@ These are published versions. New projects use the ranges and lockfile from thei
 | **`@nimiplatform/nimi-coding`** | `0.7.1` | Dev dependency invoked by App Tools during `init` / `sync` / `check` |
 | **`@nimiplatform/sdk-adapter-vercel-ai`** | `0.11.0` | Optional Vercel AI SDK 7 adapter |
 
-These are published versions. New projects may specify App Shell `^0.27.0`, which does not select `0.28.0`. Check the project range and lockfile against the [version matrix](/guide/versions#matrix) before changing dependencies. A newer published version alone is no reason to upgrade.
+These are published versions. `@nimiplatform/app-tools@0.18.3` scaffolds `@nimiplatform/app-shell` `^0.28.0` and `@nimiplatform/sdk` `^0.27.1`, whereas earlier starters or reference examples may intentionally pin `^0.27.0` (which does not auto-select `0.28.0`). Check the project range and lockfile against the [version matrix](/guide/versions#matrix) before changing dependencies. A newer published version alone is no reason to upgrade.
 
 ## 4. Task-to-Skill & documentation routing
 

@@ -31,7 +31,7 @@ App Tools emits `nimi-web-bundle.json` containing the canonical `shell_bootstrap
 
 - App ZIP32 archives are immutable and **must not** contain `__nimi/**` or `_releases/**/*.html` paths.
 - Do not bundle `@nimiplatform/app-shell/runtime` into the web output directory (defaults to `dist/renderer`; `dist-web` is used only for hybrid `native` + `web` Apps). The Hosted Web Worker (`apps/hosted-web`) injects `<script type="application/json" id="nimi-shell-bootstrap">`, optional blocking `/__nimi/shell/<version>/shell-preload.js` (for `pc-app-tunnel` releases), and `/__nimi/shell/<version>/shell.js` via Cloudflare `HTMLRewriter` at the edge while lazy-loading `agent-center.js` on demand.
-- In CI, `.github/workflows/nimi-web-release.yml` runs `build:web:release` (falling back to `build:release`) and does **not** require `NIMI_REPOSITORY_ADMIN_TOKEN` (that secret is only used by desktop `nimi-app-release.yml` releases).
+- In CI, `.github/workflows/nimi-web-release.yml` derives `NIMI_WEB_VERSION` directly from the `web-vX.Y.Z` tag (allowing Hosted Web releases to version independently of desktop `v*` tags and Storefront `storefront-<slug>-v<rev>` revisions), runs `build:web:release` (falling back to `build:release`), automatically retries transient GitHub Release / build-attestation propagation checks before failing, and uses the built-in `GITHUB_TOKEN` without requiring `NIMI_REPOSITORY_ADMIN_TOKEN` (that secret is desktop-only).
 
 ### Submit for review and verify the published app
 

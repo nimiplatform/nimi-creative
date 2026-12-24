@@ -31,7 +31,7 @@ App Tools 会生成包含规范 `shell_bootstrap` 元数据的 `nimi-web-bundle.
 
 - 应用 ZIP32 归档保持不可变，且**严禁包含** `__nimi/**` 或 `_releases/**/*.html` 路径。
 - 不要把 `@nimiplatform/app-shell/runtime` 打包进 Web 构建输出目录（默认为 `dist/renderer`；仅同时包含 `native` 与 `web` 的混合应用使用 `dist-web`）。边缘 Hosted Web Worker（`apps/hosted-web`）会在响应 HTML 时通过 Cloudflare `HTMLRewriter` 注入 `<script type="application/json" id="nimi-shell-bootstrap">`、按需阻塞加载的 `/__nimi/shell/<version>/shell-preload.js`（用于 `pc-app-tunnel`）以及 `/__nimi/shell/<version>/shell.js`，并在打开伙伴管理时懒加载 `agent-center.js`。
-- 在 CI 中，`.github/workflows/nimi-web-release.yml` 会执行 `build:web:release`（若未定义则回退到 `build:release`），且**不需要**配置 `NIMI_REPOSITORY_ADMIN_TOKEN`（该密钥仅用于桌面端 `nimi-app-release.yml` 发布）。
+- 在 CI 中，`.github/workflows/nimi-web-release.yml` 会直接从 `web-vX.Y.Z` 标签提取 `NIMI_WEB_VERSION`（因此 Hosted Web 版本可独立于桌面端 `v*` 标签与商店展示 `storefront-<slug>-v<rev>` 修订号单独发布），执行 `build:web:release`（若未定义则回退到 `build:release`），在校验不可变 GitHub Release 与构建来源证明传播延迟时自动重试，且仅使用内置 `GITHUB_TOKEN`，**不需要**仅限桌面端使用的 `NIMI_REPOSITORY_ADMIN_TOKEN`。
 
 ### 提交审核并验证上线版本
 

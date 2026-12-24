@@ -34,14 +34,14 @@ pnpm --filter @nimiplatform/lab dev:web
 
 ```bash
 pnpm typecheck       # 使用已准备好的工作区包进行类型检查
-pnpm test            # 运行 Lab 单元测试与契约测试
-pnpm validate        # 校验 Lab 清单及规范能力覆盖完整性
+pnpm test            # 运行 Lab 单元测试与规范能力契约覆盖测试
+pnpm validate        # 校验 apps/lab/nimi.app.yaml v2 清单与声明权限域
 pnpm check           # 依次执行 test 与 validate
 pnpm build           # 类型检查并构建原生与浏览器渲染层
 pnpm build:electron  # 构建受托管的 Electron 宿主
 ```
 
-只要有任何一项规范能力缺少对应的 Lab 入口，`pnpm validate` 就会报错提醒。
+`pnpm validate` 负责校验 Lab 的 `nimi.app.yaml` 清单约束与必需访问域，`pnpm test` 则运行 `apps/lab/test/lab-contract/` 契约套件校验规范能力覆盖完整性。
 
 ## 2. Lab 如何管理模型槽位（`lab-ai-slots.ts` 与 Nimi Center）
 
@@ -69,7 +69,7 @@ Lab 不再维护独立的应用内模型设置弹窗，而是通过 [`apps/lab/s
 
 ## 4. 桌面版与浏览器版能力差异
 
-- **原生与浏览器均支持**：文本、向量、重排、决策、多模态持久化任务、Nimi Center 槽位配置、应用私有 JSON 历史记录（单条上限 16 MiB）、托管二进制资源读写与保存生成结果、Agent Center 以及 LocalAgent 对话。
+- **原生与浏览器均支持**：文本、向量、重排、决策、多模态持久化任务、Nimi Center 槽位配置、应用私有 JSON 历史记录（单份 JSON 文档上限 `256 KiB`，每个应用 JSON 分区总上限 `16 MiB`）、托管二进制资源读写与保存生成结果、Agent Center 以及 LocalAgent 对话。
 - **仅原生桌面版支持**：原生 App Access 诊断页、集成（Integration）与动态（Activity）面板、双工实时音视频会话、World Tour Electron 视图以及在宿主机文件管理器中定位文件（浏览器版通过普通下载导出）。
 
 ## 5. 核心代码索引

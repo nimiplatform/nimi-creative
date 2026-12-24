@@ -12,13 +12,26 @@ Already have a repository? [Adopt your project](/build/#adopt). To run the compl
 
 ## 1. Create a project
 
-In an interactive terminal, start in a directory where you can create a new folder.
+In an interactive terminal, start in a directory where you can create a new folder. Always pass `--package=@nimiplatform/app-tools@...` (or `@latest`) to `pnpm dlx`—running `pnpm dlx @nimiplatform/app-tools nimi-app` treats `nimi-app` as an argument rather than the binary name and exits `1`.
 
 ```bash
 pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create --dir hello-nimi --carrier managed-web,web
 ```
 
-The wizard asks for the app ID, initial version, display name, package name and author. Use the suggested values for a local experiment or choose your own. Review the preview and enter **`y`** at **Create this App?** to write the files. (Note: passing `--version` to `create` sets **your app's version**; select the CLI version via `--package`.)
+To supply every required field upfront without interactive field prompts:
+
+```bash
+pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
+  --dir hello-nimi \
+  --carrier managed-web,web \
+  --app-id com.example.hellonimi \
+  --version 0.1.0 \
+  --title "Hello Nimi" \
+  --package-name hello-nimi \
+  --author "Your Name"
+```
+
+When flags are omitted in an interactive terminal, the wizard asks for the app ID, initial version, display name, package name and author. Review the **9 planned files** preview and enter **`y`** at **Create this App? [y/N]** to write the files (`create` always requires this `y` confirmation even with `--json`, so non-interactive scripts pipe `printf 'y\n' | ...`). Note that passing `--version` to `create` sets **your app's initial version**; select the CLI version via `--package`.
 
 The starter includes both a desktop window (`managed-web`) and a browser entry (`web`). Run the desktop version first.
 
@@ -32,7 +45,7 @@ pnpm run sync
 pnpm run check
 ```
 
-Run `init` before changing the generated files. It adds project guidance and release workflows. `sync` refreshes the managed files. When `check` passes, your manifest, source and dependencies are ready for the next step.
+Run `init` once before changing the generated files—it adds project guidance (`AGENTS.md`, `.agents/skills/nimi-app-lifecycle/`) and release workflows—then run `sync` and `check`. Once initialized, ordinary edits and `pnpm dev` runs do not require repeating `init` or `sync`; use `pnpm run check` for day-to-day validation and reserve `sync` for refreshing managed templates or upgrading App Tools.
 
 ## 3. Ask a question
 

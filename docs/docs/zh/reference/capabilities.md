@@ -19,7 +19,7 @@
 | `voice.create` | 语音（`tts`） | 参考音频资产或目标音色文字描述 | 可复用的持久化自定义音色资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [语音资产生命周期](/zh/runtime/voice-asset-lifecycle) |
 | `audio.transcribe` | 语音（`stt`） | 音频资产（`ref`）及可选语言提示 | 转写文本与分段时间戳 | 异步任务（`scenarioJobs`） | 本地或云端 | [多模态](/zh/runtime/multimodal) |
 | `audio.speaker.embed` | 语音（`stt`） | 人声音频资产 | 说话人声纹向量 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `audio.separate` | 音乐与音频（`music`） | 混合音轨音频资产 | 分离后的分轨音频（人声、伴奏等） | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
+| `audio.separate` | 音乐与音频（`music`） | 混合音轨音频资产 | 分离出的人声与伴奏分轨资产（`job.audioSeparation.{vocalsArtifactId, backgroundArtifactId}`） | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
 | `music.generate` | 音乐与音频（`music`） | 提示词、可选歌词/风格/时长参数 | 生成的音乐音频资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [多模态](/zh/runtime/multimodal) |
 | `music.transcribe` | 音乐与音频（`music`） | 音乐音频资产 | 结构化乐谱 / MIDI 转谱结果 | 异步任务（`scenarioJobs`） | 仅本地 | [多模态](/zh/runtime/multimodal) |
 | `audio.voice.convert` | 音乐与音频（`music`） | 源人声音频与目标音色参考 | 音色转换后的音频资产 | 异步任务（`scenarioJobs`） | 仅本地 | [多模态](/zh/runtime/multimodal) |

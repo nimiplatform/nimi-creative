@@ -116,7 +116,7 @@ A local App can serve operations through `RuntimeIntegrationService` while its p
 
 ### Receive files and return a result
 
-This example requires coordinated SDK, host, Runtime and App upgrades. The published SDK 0.26.0 lacks these fields and `getLocalIntegrationProvider`. Omit `files` for JSON-only calls. Add this `files` declaration to a write operation that checks one or two ZIPs and returns one PNG.
+This example requires `@nimiplatform/sdk >= 0.27.0` (current public release `0.27.1` includes both these file fields and `getLocalIntegrationProvider`) with a matching host and Runtime. Omit `files` for JSON-only calls. Add this `files` declaration to a write operation that checks one or two ZIPs and returns one PNG.
 
 ```ts
 const files = {
@@ -130,15 +130,30 @@ Invoke with `invoke({ targetRef, operation, inputJson, files: { inputs, outputPa
 After checking the metadata and object access, receive the inputs under the original call ID. Implement `inspectAndSave` to read your own copies in order and return the structured result and your saved output using the same source shape as a single input.
 
 ```ts
-const destinations = call.inputAssets.map(() => `inbox/${crypto.randomUUID()}`)
-const receipt = await provider.completeProvider({
-  callId: call.callId, receiveInputs: { destinations }, errorCode: '', resultJson: '',
-})
-if (!receipt.accepted) return
-const { result, output } = await inspectAndSave(destinations)
-await provider.completeProvider({
-  callId: call.callId, resultJson: JSON.stringify(result), errorCode: '', output,
-})
+async function receiveAndCompleteCall(
+  provider: NonNullable<ReturnType<typeof import('@nimiplatform/sdk/app').getLocalIntegrationProvider>>,
+  call: { readonly callId: string; readonly inputAssets: readonly unknown[] },
+  inspectAndSave: (paths: string[]) => Promise<{
+    result: unknown;
+    output?: { relativePath: string; source: { sha256: string; mediaType: string; sizeBytes: number } };
+  }>,
+) {
+  const destinations = call.inputAssets.map(() => `inbox/${crypto.randomUUID()}`);
+  const receipt = await provider.completeProvider({
+    callId: call.callId,
+    receiveInputs: { destinations },
+    errorCode: '',
+    resultJson: '',
+  });
+  if (!receipt.accepted) return;
+  const { result, output } = await inspectAndSave(destinations);
+  await provider.completeProvider({
+    callId: call.callId,
+    resultJson: JSON.stringify(result),
+    errorCode: '',
+    ...(output ? { output } : {}),
+  });
+}
 ```
 
 Skip receipt for zero inputs. The copies may have arrived even if processing later fails. Report the failure and clean up temporary files. Use `getCall` on the original call. `receivedInputs` counts confirmed inputs in order. A missing count means unknown.

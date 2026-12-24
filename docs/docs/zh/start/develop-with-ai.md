@@ -219,7 +219,7 @@ Nimi 工具链与运行库
 ### 每个组件各自解决什么问题
 
 - **你的 AI Coding Agent 与 `@nimiplatform/nimi-coding` 的区别**：这是**两件完全不同的事**。与你对话、帮你写代码的是你自己的 AI Coding Agent（Claude Code、Codex、Cursor、Antigravity 等）；而 `@nimiplatform/nimi-coding` 是 App Tools 在 `init`、`sync`、`check` 过程中内部调用的工程同步工具，用于维护仓库里的托管指南。**它不是 AI Coding Agent 的替代品**，应用开发者也无需手动学习或运行 `nimicoding`。
-- **`AGENTS.md` 与 `.agents/skills/nimi-app-lifecycle/`**：包含 15 个文件的生命周期技能包（`SKILL.md` 加 14 份专项任务指南，覆盖只读评估、新建、适配、平台缺口排查、升级、同步上游、验收、安全声明、商店素材与发布）随 `@nimiplatform/app-tools` 一同发布。在初始化及同步（`init` / `sync`）时，App Tools 会维护项目内对应的技能副本与 `AGENTS.md` 托管段落，并在运行 `nimi-app check` 时发现受管指南的版本漂移。
+- **`AGENTS.md` 与 `.agents/skills/nimi-app-lifecycle/`**：包含 15 个文件的生命周期技能包（`SKILL.md` 加 14 份专项任务指南，覆盖只读评估、新建、适配、平台缺口排查、升级、同步上游、验收、安全声明、商店素材与发布）随 `@nimiplatform/app-tools` 一同打包发布。执行 `init` 与 `sync` 时，App Tools 会将项目当前安装的 `@nimiplatform/app-tools` 版本内置的技能副本与 `AGENTS.md` 托管段落写入仓库。日常功能开发与运行 `dev` 前无需重复执行 `nimi-app sync`；平时使用 `nimi-app check` 检测托管文件漂移，仅在升级工具链或需要刷新托管模板与工作流时再运行 `sync`。
 - **`@nimiplatform/app-tools`（`nimi-app` CLI 与 Vite 插件）**：提供 `create`、`init`、`sync`、`check`、`dev`、`test`、`build`、`pack`。其中 `check` 会做清单结构、源码 AST 与依赖锁文件的确定性检查，把常见接入错误拦在启动之前。详见 [CLI 与 Vite 插件参考](/zh/reference/cli)。
 - **`@nimiplatform/app-shell`（Nimi Center）**：在应用中挂载一次，即可提供账号登录、主电脑连接状态、按槽位选模型和远程隧道状态——应用无需再自己开发模型设置页或密钥保管逻辑。详见 [App Shell 与 Nimi Center](/zh/build/app-shell)。
 - **`@nimiplatform/sdk`**：通过 `shell.scope.client` 提供 29 项多模态 AI 能力、异步长任务、私有存储、应用互调（`integration.provide` / `integration.consume`）、持续伙伴与 Realm 代理。现有 Vercel AI SDK 项目也可直接接入 [`@nimiplatform/sdk-adapter-vercel-ai`](/zh/sdk/adapters)。详见 [SDK 总览](/zh/sdk/)。

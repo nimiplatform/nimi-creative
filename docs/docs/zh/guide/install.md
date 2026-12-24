@@ -13,7 +13,7 @@ description: "第一次安装 Nimi Home。Nimi Home 0.4.0 Beta 使用指南。"
 | Windows x64 | 最低 10.0.19041。EXE 尚无系统签名，授权前必须核对摘要 |
 | Intel Mac、Windows ARM、Linux | 本轮无对应 Home 安装包 |
 
-从 [Nimi 下载页](https://nimi.ai/zh/download/)选包。已装 0.3.0 的人先看[升级与恢复](./upgrade)。开发 Runtime 的平台清单不能用来判断 Home 能否安装。
+从 [Nimi 下载页](https://nimi.ai/zh/download/)选包。需要原位更新、修复或卸载已有安装时，见[更新、修复与卸载](./upgrade)。开发 Runtime 的平台清单不能用来判断 Home 能否安装。
 
 ## 打开前先核对 {#verify}
 

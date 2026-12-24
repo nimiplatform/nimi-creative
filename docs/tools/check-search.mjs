@@ -47,6 +47,7 @@ for (const lang of ['zh', 'en']) {
         ['我想安装应用', 'guide/first-app'],
         ['第一次登录失败', 'guide/connection#login'],
         ['怎么撤销授权', 'guide/continue#revoke'],
+        ['怎么卸载', 'guide/upgrade'],
         ['SDK', 'sdk/'],
         ['token 刷新', 'runtime/account-and-session'],
       ]
@@ -61,6 +62,7 @@ for (const lang of ['zh', 'en']) {
         ['How do I install Nimi on a Mac?', 'guide/install#device'],
         ['How do I install an app?', 'guide/first-app'],
         ['How do I revoke access?', 'guide/continue#revoke'],
+        ['How do I uninstall Nimi?', 'guide/upgrade'],
         ['token refresh', 'runtime/account-and-session'],
         ['AI coding', 'start/develop-with-ai'],
         ['first reply', 'guide/models#reply'],

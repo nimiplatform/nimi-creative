@@ -18,7 +18,7 @@ storage_policy:
 
 ## 2. App-private JSON storage
 
-Use `client.storage.writeJson`, `readJson` and `removeJson` with relative paths. Runtime rejects traversal such as `../`. Initialize an empty list only for a missing entry, reported as `reasonCode === 'APP_STORAGE_ENTRY_NOT_FOUND'` or the desktop bridge's `code === 'not-found'` / `reasonCode === 'NOT_FOUND'`. Propagate permission, availability and JSON errors to avoid overwriting real notes with an empty list.
+Use `client.storage.writeJson`, `readJson` and `removeJson` directly on `scope.client.storage` with relative paths (there is no `client.storage.json` or `client.storage.documents` namespace, and JSON storage intentionally omits `list` and CAS `expectedSha256`). Runtime rejects traversal such as `../`. Initialize an empty list only for a missing entry using `isNimiStorageNotFoundError(error)` from `@nimiplatform/sdk/app` (matching `reasonCode === 'APP_STORAGE_ENTRY_NOT_FOUND'` or the desktop bridge's `code === 'not-found'` / `reasonCode === 'NOT_FOUND'`). Propagate permission, availability and JSON errors to avoid overwriting real notes with an empty list.
 
 <<< ../../examples/sdk/12-storage-and-agents.ts#storage-json
 
@@ -30,7 +30,7 @@ Best practices for JSON storage:
 
 ## 3. Binary assets and adopting AI artifacts
 
-For images, audio clips, video files, or exported bundles, use `client.storage.assets` (`write`, `read`, `stat`, `list`, `remove`, `move`, `adoptArtifact`, plus desktop-only `reveal`):
+For images, audio clips, video files, or exported bundles, use `client.storage.assets` (`write`, `read`, `stat`, `list`, `remove`, `move`, `adoptArtifact`, plus desktop-only `reveal`). `assets.write` supports `overwrite: false` (detected via `isNimiStorageAlreadyExistsError`) and optimistic compare-and-swap via `expectedSha256` (detected via `isNimiStorageConflictError`):
 
 <<< ../../examples/sdk/12-storage-and-agents.ts#storage-assets
 

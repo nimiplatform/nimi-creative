@@ -4,24 +4,23 @@ Turn a meeting note into a short summary. This small desktop and browser App lea
 
 ## Run the example
 
-Use Node.js `>=24.24.0 <25`, pnpm `10.34.9`, and a compatible [Nimi development setup](../../../docs/start/install.md). For the desktop route, keep Nimi Home 0.3.0-rc.1 or later open and signed in, enable **Settings → Developer Mode**, and prepare a text model in **AI Capabilities**.
+Use Node.js `>=24.24.0 <25`, pnpm `10.34.9`, and a compatible [Nimi development setup](https://docs.nimi.ai/start/install). For the desktop route, keep the current Nimi Home release (Public Beta `0.4.0` or newer) open and signed in, enable **Settings → Developer Mode**, and prepare a text model in **AI Capabilities**.
 
-Copy this directory outside the Nimi monorepo. From that copy, adopt the existing project to keep the custom Vite configuration. The [blank starter](../../../docs/start/create-an-app.md) uses a different initialization command.
-
-This revision uses the SDK storage error helpers and App Shell session events introduced after 0.26. Check the [dependency ranges](package.json) before installing. If the candidate versions are unavailable on the registry, use [matching local package archives](../../../app-tools/skills/nimi-app-lifecycle/references/upgrade-platform.md#local-tarball-iteration-vs-public-release) for development or use the example from your installed release.
+Copy this directory into a standalone folder outside the workspace. From that copy, adopt the existing project to keep the custom Vite configuration (the [blank starter](https://docs.nimi.ai/start/create-an-app) uses `init` without `--adopt`). Check the [dependency ranges](package.json) before installing; if you ever need to test unpublished local `.tgz` package builds in a standalone copy, see [Testing local package archives](https://docs.nimi.ai/reference/cli#local-archives).
 
 ```bash
 pnpm install
 pnpm exec nimi-app init --adopt
+pnpm install
 pnpm run sync
 pnpm run check
 pnpm run build
 pnpm dev
 ```
 
-For a separate browser run, stop the desktop dev command and run `pnpm exec nimi-app dev --platform web`. Follow the [local Web connection steps](../../../docs/start/connect-web-app.md). Local development uses a direct connection to your PC without production TLS or a Registry listing.
+For a separate browser run, stop the desktop dev command and run `pnpm exec nimi-app dev --platform web`. Follow the [local Web connection steps](https://docs.nimi.ai/start/connect-web-app). Local development uses a direct connection to your PC without production TLS or a Registry listing.
 
-Production packaging (`pnpm run pack` or `pnpm exec nimi-app check --production`) requires adding a root `LICENSE` file and a `metadata.icon` asset in `nimi.app.yaml`.
+Production desktop packaging (`pnpm exec nimi-app build --target desktop-universal --production && pnpm exec nimi-app pack --target desktop-universal --production`, or `pnpm exec nimi-app check --production`) requires adding a Git-tracked root `LICENSE` file (byte-for-byte identical to its tracked Git blob; add `LICENSE -text` in `.gitattributes` on `core.autocrlf` setups) and a square 512x512 PNG `metadata.icon` asset in `nimi.app.yaml`.
 
 ## Try one note
 

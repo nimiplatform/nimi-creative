@@ -9,12 +9,12 @@ To change where product data lives, use the data root in `nimi.json`. Production
 | Environment | Entry Point | Supervision & Log Surface |
 | --- | --- | --- |
 | **Installed Windows (x64)** | Windows fixed service (`nimi start`, `nimi stop`, `nimi status`) | Managed by the Windows Service Control Manager under the fixed service identity. `nimi serve` is the service launcher entry only—do not run it in an ordinary user shell. |
-| **Installed macOS (arm64)** | Nimi Desktop Home | Desktop supervises the local Runtime daemon directly; Windows-only service-controller commands (`nimi start`, `stop`, `status`, `health`, and service checks in `doctor`) return unavailable on macOS and Linux builds. |
+| **Installed macOS (arm64)** | Nimi Desktop Home | Desktop supervises its embedded local Runtime daemon directly and does **not** install a global `nimi` binary on `PATH` (build from monorepo source with `pnpm build:runtime` or run `pnpm runtime:cmd -- <subcommand>` when needed). Windows-only service-controller commands (`nimi start`, `stop`, `status`, `health`, and service checks in `doctor`) return unavailable on macOS and Linux builds. |
 | **Monorepo Source Development (macOS arm64 / Windows x64)** | `pnpm dev:runtime` (`scripts/dev-runtime.mjs`) | Runs `nimi-source-supervisor` in the current user session and streams logs directly to the terminal (Linux is unsupported and fails closed with `source-runtime-platform-unsupported`). Connects to official Realm by default; pass `-- --realm local` to pair with a local Realm and `pnpm dev:desktop -- --realm local`. |
 
 ## Public `nimi` CLI Reference
 
-Run `nimi <command> --help` for full flag details. Separate CLI commands into three distinct scopes: **cross-platform version inspection**, **explicit portable configuration** (requiring `NIMI_RUNTIME_CONFIG_PATH`), and **Windows-only installed service control**.
+Run `nimi <command> --help` for full flag details (note: top-level `nimi --help` prints usage and exits with status `2`, so scripts probing binary availability should run `nimi version`, which exits `0`). Separate CLI commands into three distinct scopes: **cross-platform version inspection**, **explicit portable configuration** (requiring `NIMI_RUNTIME_CONFIG_PATH`), and **Windows-only installed service control**.
 
 | Command | Availability | Purpose |
 | --- | --- | --- |

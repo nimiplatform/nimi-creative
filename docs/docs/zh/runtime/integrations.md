@@ -114,7 +114,7 @@ export async function runPermittedIntegration(
 
 ### 一次操作接收文件并返回结果
 
-以下接口需要配套升级的 SDK、宿主、Runtime 和应用。SDK 0.26.0 发行包不支持这组文件字段和 `getLocalIntegrationProvider`。普通 JSON 调用省略 `files`。在 `effect: 'write'` 的操作说明里加入以下 `files` 字段，约定一至两份 ZIP 和一份 PNG。
+以下接口需要 `@nimiplatform/sdk >= 0.27.0`（当前公开发行版 `0.27.1` 已包含这组文件字段与 `getLocalIntegrationProvider`）并搭配对应宿主与 Runtime。普通 JSON 调用省略 `files`。在 `effect: 'write'` 的操作说明里加入以下 `files` 字段，约定一至两份 ZIP 和一份 PNG。
 
 ```ts
 const files = {
@@ -128,15 +128,30 @@ const files = {
 提供方先核对元数据与对象授权，再用同一 `callId` 接收输入。下例的 `inspectAndSave` 由应用实现，按顺序读取己方文件，并返回结构化结果与写入己方存储的 `output`。它和单项输入使用相同的来源结构。
 
 ```ts
-const destinations = call.inputAssets.map(() => `inbox/${crypto.randomUUID()}`)
-const receipt = await provider.completeProvider({
-  callId: call.callId, receiveInputs: { destinations }, errorCode: '', resultJson: '',
-})
-if (!receipt.accepted) return
-const { result, output } = await inspectAndSave(destinations)
-await provider.completeProvider({
-  callId: call.callId, resultJson: JSON.stringify(result), errorCode: '', output,
-})
+async function receiveAndCompleteCall(
+  provider: NonNullable<ReturnType<typeof import('@nimiplatform/sdk/app').getLocalIntegrationProvider>>,
+  call: { readonly callId: string; readonly inputAssets: readonly unknown[] },
+  inspectAndSave: (paths: string[]) => Promise<{
+    result: unknown;
+    output?: { relativePath: string; source: { sha256: string; mediaType: string; sizeBytes: number } };
+  }>,
+) {
+  const destinations = call.inputAssets.map(() => `inbox/${crypto.randomUUID()}`);
+  const receipt = await provider.completeProvider({
+    callId: call.callId,
+    receiveInputs: { destinations },
+    errorCode: '',
+    resultJson: '',
+  });
+  if (!receipt.accepted) return;
+  const { result, output } = await inspectAndSave(destinations);
+  await provider.completeProvider({
+    callId: call.callId,
+    resultJson: JSON.stringify(result),
+    errorCode: '',
+    ...(output ? { output } : {}),
+  });
+}
 ```
 
 无输入时跳过接收步骤。接收成功只表示文件已经送达。后续处理失败时，仍应报告失败并清理己方临时文件。用 `getCall` 查询原请求，`receivedInputs` 表示按顺序已确认送达的份数，缺失时不能推断为零。

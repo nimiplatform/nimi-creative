@@ -19,7 +19,7 @@ Agent 会按项目内的 `nimi-app-lifecycle` 指南（含 `references/platform-
 
 | 现象 | 常见原因 | 处理方式 |
 | --- | --- | --- |
-| v2 项目启动时报 `local-development-project-changed` | Home 版本过旧或已注册项目发生变化 | 桌面开发需要 [Home 0.3.0-rc.1 或更高版本](/zh/start/install)（请升级至最新公开 Beta `0.4.0` 或更高版本，并在更新后重启 Home）。如果版本已满足要求，检查项目路径、`app_id` 和 `package.json` 中的开发脚本。 |
+| v2 项目启动时报 `local-development-project-changed` | Home 版本过旧或已注册项目发生变化 | 确认已安装[当前正式发布的 Nimi Home](/zh/start/install)（公开 Beta `0.4.0` 或更高版本，更新后需重启 Home）。如果版本已满足要求，检查项目路径、`app_id` 和 `package.json` 中的开发脚本。 |
 | `pnpm dev` 无法注册或拉起开发中的应用 | Nimi Home 未启动、未登录，或未开启**开发者模式** | 打开 **Nimi Home** 并完成登录，在 **设置 → 开发者模式** 中启用后再运行 `pnpm dev`。 |
 | 在终端直接执行 `nimi serve` 报错 | `nimi serve` 仅用于后台守护进程拉起 | 日常开发由 Nimi Home 管理 Runtime；若参与主仓库源码开发，请使用 `pnpm dev:runtime`（见 [`LOCAL_DEVELOPMENT.md`](https://github.com/nimiplatform/nimi/blob/main/LOCAL_DEVELOPMENT.md)）。 |
 | 不确定 Windows 安装版的服务是否在运行 | 后台服务已停止或不健康 | 用 `nimi status`、`nimi health --json` 或 `nimi doctor` 查看服务状态。服务停止时可用 `nimi start` 启动。登录和模型状态需在 Home 中另行确认。macOS 和 Linux 由桌面端直接管理 Runtime。 |
@@ -68,10 +68,18 @@ const scope = shell.scope; // 登录且成功连上 Runtime 后才非空
 
 ## 安装依赖、构建或检查失败 {#build}
 
-拉取代码或升级包版本后，按以下顺序校验项目健康度：
+在已完成初始化的项目中，日常拉取代码或改完业务功能后，只需恢复锁定依赖并运行检查与测试（日常开发和 `dev` 前**不要**无条件执行 `pnpm run sync`）：
 
 ```bash
 pnpm install --frozen-lockfile
+pnpm run check
+pnpm run test
+```
+
+仅在升级 `@nimiplatform/app-tools` 或明确需要刷新托管指南与工作流模板时，才按升级顺序执行 `sync`：
+
+```bash
+pnpm install
 pnpm run sync
 pnpm run check
 pnpm run test

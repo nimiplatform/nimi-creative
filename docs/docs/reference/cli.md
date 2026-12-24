@@ -4,7 +4,7 @@
 
 To [start a new App](/start/create-an-app), run the versioned `create` command below. For [an existing project](/build/#adopt), preview the changes with `pnpm exec nimi-app init --adopt --dry-run --json` before adopting it.
 
-Use `pnpm exec nimi-app <command>` inside a project with `@nimiplatform/app-tools` installed. `nimiAppVitePlugin()` connects the Vite build and dev server to the App manifest. To publish, follow the [desktop](/ship/desktop) or [Web and mobile](/ship/web-and-mobile) guide.
+Use `pnpm exec nimi-app <command>` inside a project with `@nimiplatform/app-tools` installed (`doctor`, `update`, and `publish` are **not** `nimi-app` subcommands; for the separate Runtime daemon & Windows service CLI `nimi`, see [Runtime CLI & Config](/runtime/cli-and-config)). `nimiAppVitePlugin()` connects the Vite build and dev server to the App manifest. To publish, follow the [desktop](/ship/desktop) or [Web and mobile](/ship/web-and-mobile) guide.
 
 ## CLI commands overview
 
@@ -21,9 +21,9 @@ Use `pnpm exec nimi-app <command>` inside a project with `@nimiplatform/app-tool
 
 ## AI lifecycle skill & Nimi Coding boundary {#ai-guidance}
 
-- **Discovering the packaged Skill before `init`**: Running `nimi-app --help` (including via `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help`) prints the exact local path to the packaged 15-file `nimi-app-lifecycle` Skill (`SKILL.md` + `references/*.md`). AI coding agents should read that guide **before** running `create` or `init --adopt`. See [AI Coding Agent Bootstrap](/agent) and [Develop a Nimi App with AI](/start/develop-with-ai).
-- **What `init` and `sync` write**: Both commands materialize `.agents/skills/nimi-app-lifecycle/` and the marked App Tools guidance block inside `AGENTS.md`. Keep your own App-specific instructions outside those managed sections so future `sync` runs preserve them.
-- **Role of `@nimiplatform/nimi-coding`**: `@nimiplatform/nimi-coding` is a small project-engineering dependency invoked automatically by App Tools during `init`, `sync`, and `check` (`nimicoding sync --apply` / `--check`) to keep managed guidance consistent. It is **not** a replacement for your AI coding agent (Claude Code, Codex, Cursor, Antigravity, etc.), and App developers do not need to run `nimicoding` manually.
+- **Discovering the packaged Skill before `init`**: Running `nimi-app --help` (including via `pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help` or `@latest`; never omit `--package=`, because `pnpm dlx @nimiplatform/app-tools nimi-app` passes `nimi-app` as an argument and exits `1`) prints the exact local path to the packaged 15-file `nimi-app-lifecycle` Skill (`SKILL.md` + `references/*.md`). AI coding agents should read that guide **before** running `create` or `init --adopt`. See [AI Coding Agent Bootstrap](/agent) and [Develop a Nimi App with AI](/start/develop-with-ai).
+- **What `init` and `sync` write**: Both commands materialize the `.agents/skills/nimi-app-lifecycle/` version packaged inside your project's installed `@nimiplatform/app-tools` release (which can temporarily differ from unpublished `main` changes between npm releases) along with the marked App Tools guidance block inside `AGENTS.md`. Keep your own App-specific instructions outside those managed sections so future `sync` runs preserve them.
+- **Role of `@nimiplatform/nimi-coding`**: `@nimiplatform/nimi-coding` (`>= 0.7.1`) provides the `nimicoding` binary invoked automatically by App Tools during `init`, `sync`, and `check` (`nimicoding sync --apply` / `--check`) to keep managed guidance consistent. It is **not** a replacement for your AI coding agent (Claude Code, Codex, Cursor, Antigravity, etc.), and App developers do not need to run `nimicoding` manually.
 
 ## Command signatures and flags
 
@@ -39,7 +39,7 @@ pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
 
 - The default `managed-web` project runs in the Nimi desktop host without requiring React or a custom Electron main process.
 - Pass `--carrier native` to generate an Electron main/preload host (`src-electron/`, `@nimiplatform/kit`, `@nimiplatform/app-shell/runtime`).
-- Combine carriers with commas (e.g. `--carrier managed-web,web`). When run interactively in a TTY without flags, `create` prompts for missing fields and asks for confirmation.
+- Combine carriers with commas (e.g. `--carrier managed-web,web`; legacy `create` flags such as `--features` or `--platform` are retired and rejected). `create` prompts for any omitted fields in an interactive TTY, previews the planned files (**9 files** for `managed-web` / `web` starters, plus `src-electron/` host files for `native`), and always requires **`y`** confirmation at `Create this App? [y/N]:` before writing to disk (even when `--json` is set; non-interactive scripts pipe `printf 'y\n' | ...` with all required flags).
 
 ### `nimi-app init` and `nimi-app sync`
 
@@ -48,8 +48,9 @@ nimi-app init [--adopt [--input <json-path>]] [--dry-run] [--dir <path>] [--json
 nimi-app sync [--dry-run] [--dir <path>] [--json]
 ```
 
-- New Apps follow: `create` -> `pnpm install` -> `pnpm exec nimi-app init` -> `pnpm exec nimi-app sync` -> `pnpm exec nimi-app check`.
-- First-time adoption of an existing App prepares `NIMI_APP.md` and scripts, previews `init --adopt --dry-run --json`, installs project-local `@nimiplatform/nimi-coding` (used internally by App Tools to manage App guidance—App developers do not need to run `nimicoding` manually), and applies `init --adopt`.
+- New Apps follow: `create` -> `pnpm install` -> `pnpm exec nimi-app init` -> `pnpm exec nimi-app sync` -> `pnpm exec nimi-app check` -> `pnpm exec nimi-app dev`.
+- **Prerequisites for `init --adopt --dry-run --json` and `init --adopt`**: Previewing adoption (`init --adopt --dry-run --json`) requires `@nimiplatform/app-tools` installed, a valid `nimi.app.yaml` (`schema_version: 2`, or `--input <json-path>`), root `NIMI_APP.md`, and real non-recursive build/test scripts in `package.json` (the dry-run preview does not invoke `nimicoding`). Applying `init --adopt` (as well as `sync` and `check`) also requires `@nimiplatform/nimi-coding` (`>= 0.7.1`, providing `nimicoding`) installed in project devDependencies (`pnpm install`). After `init --adopt`, run `pnpm install` if devDependencies changed, then `sync` and `check`.
+- **Initialized App maintenance**: Once a repository is initialized, do **not** run `nimi-app sync` unconditionally before ordinary code edits or `nimi-app dev`. Run `nimi-app check` for day-to-day verification, and run `sync` only when upgrading `@nimiplatform/app-tools`, changing `carriers` / `public_slug`, or refreshing managed workflows and guidance.
 
 ### `nimi-app check`
 
@@ -58,7 +59,7 @@ nimi-app check [--dir <path>] [--production] [--storefront] [--json]
 ```
 
 - Always verifies `node_modules/.pnpm/lock.yaml` and installed `node_modules/@nimiplatform/*/package.json` versions against `pnpm-lock.yaml` (both registry and local `.tgz` overrides).
-- **`--production`**: Hard-blocks local `.tgz` overrides in `pnpm-workspace.yaml` and checks release readiness (remind: configure GitHub `NIMI_REPOSITORY_ADMIN_TOKEN`, immutable Releases, and protected `v*` / `web-v*` / `storefront-*-v*` tag rulesets).
+- **`--production`**: Hard-blocks local `.tgz` overrides in `pnpm-workspace.yaml` and checks release readiness (remind: enable immutable GitHub Releases, protect `v*` / `web-v*` / `storefront-*-v*` tag rulesets, and configure repository secret `NIMI_REPOSITORY_ADMIN_TOKEN` with fine-grained `Administration: Read-only` permission for desktop `v*` releases—Hosted Web `web-v*` and Storefront `storefront-*-v*` workflows use the built-in `GITHUB_TOKEN`).
 - **`--storefront`**: Validates `metadata.storefront` (`schema_version: 2`) and localized media assets.
 
 ### `nimi-app dev`

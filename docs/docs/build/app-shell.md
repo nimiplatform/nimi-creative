@@ -84,6 +84,10 @@ When `shell.snapshot.runtime.status === 'connected'`, `shell.scope` is non-null 
 ### Opening and closing Nimi Center
 
 ```ts
+import { waitForNimiShell } from '@nimiplatform/app-shell';
+
+const shell = await waitForNimiShell();
+
 // Default view (Overview for multi-domain / multi-slot Apps, direct tab for single-domain Apps)
 shell.openCenter();
 
@@ -107,6 +111,9 @@ shell.closeCenter();
 Static `ai_slots` in `nimi.app.yaml` define your App's baseline slots and policy floor. When your UI needs localized slot labels/descriptions or maps multiple capability entries onto a single Runtime AIConfig record (as Nimi Lab does with `recordSlotId: 'main'`), call `shell.setDeclaredSlots(slots)`:
 
 ```ts
+import { waitForNimiShell } from '@nimiplatform/app-shell';
+
+const shell = await waitForNimiShell();
 shell.setDeclaredSlots([
   {
     slotId: 'text.generate',
@@ -135,20 +142,38 @@ Listen on the `<nimi-shell>` element for typed lifecycle events:
 | Event | Detail | When to Handle |
 | --- | --- | --- |
 | `nimi:ready` | `{ shell, snapshot }` | Shell element initialized |
-| `nimi:scope-change` | `{ scope, viewKey }` | Runtime scope bound, rotated, or cleared; reload account-scoped state |
+| `nimi:scope-change` | `{ scope, viewKey, reason, retained }` | Runtime scope bound, rotated, or cleared (`reason`: `'connected' \| 'transient-disconnect' \| 'manual-disconnect' \| 'signed-out' \| 'revoked' \| 'session-changed'`); on `'session-changed'` or `retained: false`, discard old handles and reload account-scoped state |
 | `nimi:state-change` | `{ snapshot }` | Identity, connection stage (`gathering`, `waiting-for-pc`, `awaiting-pc-approval`, `connecting`, `connected`, `closed`), or issue changed |
 | `nimi:slot-change` | `{ slotId, slot }` | Active model, voice, or posture changed for a slot |
-| `nimi:disconnected` | `{ manual, retained }` | Connection closed; `retained: true` means the UI may keep visible drafts during disconnect grace |
+| `nimi:disconnected` | `{ manual, retained }` | Connection closed; `retained: true` means the UI may keep visible drafts during disconnect grace (`manual: true` on user-initiated disconnect) |
 | `nimi:revoked` | `{ reasonCode? }` | Access revoked or signed out—**immediately abort in-flight work and clear sensitive drafts and cached records** |
 | `nimi:open-agent-center` | `{ agentHandle? }` | Optional interception for hosts embedding an in-place Kit partner panel |
 
 ```ts
+import { waitForNimiShell } from '@nimiplatform/app-shell';
+
+const shell = await waitForNimiShell();
+
+shell.addEventListener('nimi:scope-change', (event) => {
+  const { scope, viewKey, reason, retained } = event.detail;
+  if (reason === 'session-changed' || (!scope && !retained)) {
+    activeAbortController?.abort();
+    resetAccountView(viewKey);
+  }
+  if (scope) {
+    void reloadForScope(scope, viewKey);
+  }
+});
+
 shell.addEventListener('nimi:revoked', (event) => {
   activeAbortController?.abort();
   clearSensitiveDraftsAndLists();
   console.info('Access revoked:', event.detail.reasonCode);
 });
 ```
+
+> [!NOTE] Custom headless session providers (`@nimiplatform/app-shell/runtime` `0.28.0+`)
+> If a `native` host or self-hosted external website wires a custom headless session object into `@nimiplatform/app-shell/runtime`, every emitted session snapshot must include both `view` and `revoked` fields so `<nimi-shell>` can distinguish disconnect grace from session rotation and revocation.
 
 ## Styling with host CSS custom properties
 

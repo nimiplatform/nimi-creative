@@ -11,13 +11,14 @@
 ```bash
 pnpm install
 pnpm exec nimi-app init --adopt
+pnpm install
 pnpm run sync
 pnpm run check
 pnpm run build
 pnpm dev
 ```
 
-若 `init --adopt` 补充了缺失的开发依赖，在 `pnpm run sync` 前再执行一次 `pnpm install`。如果你已经[创建了自己的项目](/zh/start/create-an-app)，可以留着它，单独运行这份示例。
+在 `init --adopt` 之后再次执行 `pnpm install`，可以确保刚补齐的开发依赖（例如 `@nimiplatform/nimi-coding`）在运行 `sync` 和 `check` 前完成链接。接入完成后，日常调试只需运行 `pnpm dev`（改代码后运行 `pnpm run check`），无需每次重复执行 `sync`。如果你已经[创建了自己的项目](/zh/start/create-an-app)，可以留着它，单独运行这份示例。
 
 ## 试着保存一条笔记
 

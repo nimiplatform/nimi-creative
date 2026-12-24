@@ -23,7 +23,7 @@ description: 面向 AI Coding Agent 的 Nimi 稳定引导入口：四态仓库�
 | **空目录** | 尚无业务代码，也没有 `nimi.app.yaml` | 按第 2 步获取官方 `nimi-app-lifecycle` 技能，在执行 `nimi-app create` **之前**先读 `references/create.md`。 |
 | **已有普通项目（未接入 Nimi）** | 存在业务代码，但既无 `nimi.app.yaml` 也无本地技能 | 按第 2 步获取官方技能，只读评估看 `references/audit.md`，正式接入看 `references/adapt.md`。 |
 | **初始化不完整的 Nimi 项目** | 已存在 `nimi.app.yaml`（例如刚跑完 `create` 或上次会话中途中断），**但**缺少 `.agents/skills/nimi-app-lifecycle/SKILL.md` | 若本次为**只读评估**，直接汇报半初始化状态，不安装依赖也不改文件。若**已授权实施**，检查 `package.json`、已安装的 `@nimiplatform/app-tools` 与 `nimi.app.yaml`，按第 2 步定位对应版本的技能，补齐缺失的 `install` / `init` / `sync` 步骤。*（注意：`init --adopt` 接入既有仓库不会新建脚手架锁文件，切勿仅凭是否存在 scaffold lock 判断是否已完成接入。）* |
-| **已完成接入的 Nimi 应用** | 同时存在 `nimi.app.yaml` 与 `.agents/skills/nimi-app-lifecycle/SKILL.md` | 优先遵循项目本地的 `AGENTS.md`、本地技能与 `package.json` 已声明的依赖版本。若是刚克隆下来仅缺 `node_modules` 且已授权实施或测试，直接运行 `pnpm install` 恢复依赖（**不要**重新初始化），再执行 `pnpm exec nimi-app check` 检测托管指南是否存在漂移；除非用户明确要求升级，否则**不要**擅自升级 Nimi 依赖。 |
+| **已完成接入的 Nimi 应用** | 同时存在 `nimi.app.yaml` 与 `.agents/skills/nimi-app-lifecycle/SKILL.md` | 优先遵循项目本地的 `AGENTS.md`、本地技能与 `package.json` 已声明的依赖版本。若是刚克隆下来仅缺 `node_modules` 且已授权实施或测试，直接运行 `pnpm install` 恢复依赖（**不要**重新初始化），再执行 `pnpm exec nimi-app check` 检测托管指南是否存在漂移；日常改功能或启动 `dev` 前**不要**无条件运行 `nimi-app sync`（仅在需要刷新托管模板/工作流或升级 App Tools 时运行 `sync`），除非用户明确要求升级，否则也**不要**擅自升级 Nimi 依赖。 |
 
 ## 2. 按顺序定位官方 `nimi-app-lifecycle` 技能包
 
@@ -36,13 +36,15 @@ description: 面向 AI Coding Agent 的 Nimi 稳定引导入口：四态仓库�
 - 技能入口：`https://raw.githubusercontent.com/nimiplatform/nimi/main/app-tools/skills/nimi-app-lifecycle/SKILL.md`
 - 评估指南：`https://raw.githubusercontent.com/nimiplatform/nimi/main/app-tools/skills/nimi-app-lifecycle/references/audit.md`
 
-**已获准创建或接入项目**且本地没有可用技能时，用以下命令下载指定版本的工具包并查找技能。
+**已获准创建或接入项目**且本地没有可用技能时，使用显式 `--package=` 参数调用工具包并打印包内技能路径（切勿写成 `pnpm dlx @nimiplatform/app-tools nimi-app --help`，该写法会把 `nimi-app` 当作子命令参数并报错退出；另请注意 `nimi-app` 没有 `doctor`、`update`、`publish` 子命令）。
 
 ```bash
 pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help
+# 或直接调用最新公开发布版：
+pnpm dlx --package=@nimiplatform/app-tools@latest nimi-app --help
 ```
 
-若无法获取对应指南，请说明缺少的文件或网络条件，避免猜测清单、载体或接口。
+`nimi-app init` 与 `sync` 写入仓库的是当前已安装 `@nimiplatform/app-tools` 包内附带的技能文件（在两次 npm 发版之间可能与主仓 `main` 分支尚未发版的技能修订存在短暂差异，实际接口与校验规则以已安装的 CLI 和 `nimi-app check` 为准）。若无法获取对应指南，请说明缺少的文件或网络条件，避免猜测清单、载体或接口。
 
 > **重要区分**：`@nimiplatform/nimi-coding` 是由 `nimi-app init`、`sync`、`check` 在内部自动调用的工程同步工具，用于维护仓库内的托管指南。它**不是**你（AI Coding Agent）的替代品，普通应用开发流程无需手动执行 `nimicoding` 命令。
 
@@ -52,7 +54,7 @@ pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help
 
 | 组件 | 当前公开基线 | 何时需要 |
 | --- | --- | --- |
-| **Nimi Home** | 公开 Beta `0.4.0`（桌面开发需 `0.3.0-rc.1+`） | 本地桌面/网页联调与实机验收（**只读评估不需要**） |
+| **Nimi Home** | 公开 Beta `0.4.0` | 本地桌面/网页联调与实机验收（**只读评估不需要**） |
 | **Node.js / pnpm** | Node `>=24.24.0 <25.0.0`，pnpm `10.34.9` | 创建项目、安装依赖与执行工程命令之前（**只读评估不需要**） |
 | **`@nimiplatform/app-tools`** | `0.18.3` | `nimi-app` CLI、Vite 插件与内置 `nimi-app-lifecycle` 技能包 |
 | **`@nimiplatform/sdk`** | `0.27.1` | 类型化 Runtime 客户端（`shell.scope.client`） |
@@ -61,7 +63,7 @@ pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app --help
 | **`@nimiplatform/nimi-coding`** | `0.7.1` | 供 App Tools 在 `init` / `sync` / `check` 时自动调用的开发依赖 |
 | **`@nimiplatform/sdk-adapter-vercel-ai`** | `0.11.0` | 可选 Vercel AI SDK 7 适配器 |
 
-上表列出的是公开包版本。新项目可能装入 App Shell `^0.27.0`，不会自动升到 `0.28.0`。先检查项目范围与锁文件，按[版本搭配](/zh/guide/versions#matrix)验证。不要仅因这里列出较新版本就修改依赖。
+上表列出的是公开包版本。`@nimiplatform/app-tools@0.18.3` 脚手架默认写入 `@nimiplatform/app-shell` `^0.28.0` 与 `@nimiplatform/sdk` `^0.27.1`，而较早创建的项目或兼容性示例可能保留 `^0.27.0`（不会自动升到 `0.28.0`）。先检查项目范围与锁文件，按[版本搭配](/zh/guide/versions#matrix)验证。不要仅因这里列出较新版本就修改依赖。
 
 ## 4. 任务到技能文件与技术文档的路由表
 

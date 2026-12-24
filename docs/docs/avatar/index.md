@@ -2,7 +2,7 @@
 
 # Display a partner on the desktop
 
-Home and Zhiyu can continue a conversation without a floating character. To build a desktop display app, use a Home, Runtime and SDK from the same development source. The public 0.3.0 installers contain an earlier bundled Avatar and do not provide this independent receiver contract.
+Home and Zhiyu can continue a conversation without a floating character. To build an independent desktop display app (`schema_version: 2`), use the current Desktop Home release (Public Beta `0.4.0`) with a matching Runtime and SDK.
 
 ## Choose a receiver
 

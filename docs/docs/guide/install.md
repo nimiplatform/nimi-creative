@@ -13,7 +13,7 @@ Install on the computer that will run your AI. You need internet access and a Ni
 | Windows x64 | Build 10.0.19041 or later. The EXE is unsigned. Check its digest before granting permission. |
 | Intel Mac, Windows on ARM, Linux | No Home installer in this release. |
 
-Choose a package on the [download page](https://nimi.ai/en/download/). Already on 0.3.0? [Back up before upgrading](./upgrade). The standalone Runtime has a different platform list.
+Choose a package on the [download page](https://nimi.ai/en/download/). Updating, repairing or removing an existing installation? See [Update, repair and uninstall](./upgrade). The standalone Runtime has a different platform list.
 
 ## Check the file before opening it {#verify}
 

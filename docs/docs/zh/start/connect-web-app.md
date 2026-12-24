@@ -11,7 +11,7 @@
 [入门模板](/zh/start/create-an-app)已经包含 `web`。刚运行过这个模板，可以直接进入[第 2 步](#local)。
 
 ::: details 从空目录创建同时支持桌面和网页的项目
-先[准备开发环境](/zh/start/install)。创建时核对预览并输入 `y`。
+先[准备开发环境](/zh/start/install)。创建时核对 9 个待写入文件的预览清单并输入 `y`（`create` 始终会在写文件前询问 `Create this App? [y/N]:`，非交互脚本可通过 `printf 'y\n' | ...` 传入确认）。
 
 ```bash
 pnpm dlx --package=@nimiplatform/app-tools@0.18.3 nimi-app create \
@@ -67,8 +67,10 @@ export async function startDevServer(handleRequest: RequestListener) {
 
 如需基于已准入的 Registry 来源测试完整的 Realm OAuth 登录与跨设备 HTTPS 访问：
 
-1. 在 `nimi.app.yaml` 的 `local_development.web` 中填写已准入的 `origin`、`redirect_uri`、`client_id`、`realm_environment_id`、`realm_url` 与 `official_web_url`（向 Registry 申请正式 Web 来源准入的步骤见[发布 Web 与移动端应用](/zh/ship/web-and-mobile)）。
-2. 把浏览器信任的证书和私钥路径传给 Vite 插件。插件读取 `process.env` 或显式传入的 `options.env`。如果只写在 `.env.local`，插件可能收不到路径，Vite 仍会用 HTTP 启动。任选下面一种方式。
+1. 按目标 Realm 环境在 `nimi.app.yaml` 中声明来源字段：
+   - **官方 Realm（`--realm official`）**：直接在 `local_development.web` 下填写已准入的 `origin`、`redirect_uri`、`client_id`、`realm_environment_id`、`realm_url` 与 `official_web_url`（向 Registry 申请正式 Web 来源准入的步骤见[发布 Web 与移动端应用](/zh/ship/web-and-mobile)）。
+   - **本地非生产 Realm（`--realm local`）**：在 `local_development.web.local` 下声明本地 `origin`、`redirect_uri`、`client_id`、`realm_environment_id` 与 `realm_url`，启动命令复用外层的 `local_development.web.command`。
+2. 把浏览器信任的证书和私钥路径传给 Vite 插件。`nimiAppVitePlugin` **不会**自动读取 `.env.local`，它只读取 `process.env` 或显式传入的 `options.env`。如果只把 `NIMI_WEB_TLS_KEY` 和 `NIMI_WEB_TLS_CERT` 写在 `.env.local` 而不通过 `loadEnv` 传入，Vite 仍会以普通 HTTP 启动。任选下面一种方式。
 
 - **方式一：直接将两个环境变量传给 `nimi-app dev` 启动进程**
 
