@@ -208,11 +208,8 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
         await p.waitForFunction(() => window.copied?.includes('read-only'))
         assert.match(await p.evaluate(() => window.copied), /cost of reversing|removing the integration/)
         await go(web + '/zh/examples/open-pencil/')
-        await click('main a[href$="/apps/open-pencil/"]')
         await p.waitForURL(web + '/zh/apps/open-pencil/')
-        await click('#first-task a')
-        await p.waitForURL(docs + '/zh/guide/continue#design')
-        await p.locator('#design').waitFor()
+        await p.locator('.product-intro a.pill[href="https://open-pencil.nimi.xyz/"]').waitFor()
       })
       if (name === 'chromium' && !mobile)
         await test('storage unavailable', async () => {

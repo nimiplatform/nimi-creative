@@ -9,17 +9,11 @@ import {
   esc,
   join,
   copy,
-  banner,
   pill,
-  link,
   line,
   callout,
-  back,
   panel,
-  section,
   row,
-  gallery,
-  art,
   details,
   control,
   I,
@@ -39,29 +33,29 @@ const setup = () => [
   [
     t('安装并登录', 'Install and sign in'),
     t(
-      '核对安装包。在 Mac 上打开 .pkg，在 Windows 上运行 .exe。首次启动 Nimi Home 时，通过浏览器联网登录 Nimi 账号。',
-      'Verify the installer. Open the .pkg on macOS or the .exe on Windows. The first time you start Nimi Home, sign in online through your browser.',
+      '在 Mac 上打开 .pkg，在 Windows 上运行 .exe。首次启动 Nimi Home 时，通过浏览器联网登录 Nimi 账号。',
+      'Open the .pkg on macOS or the .exe on Windows. Sign in online through your browser the first time you start Nimi Home.',
     ),
   ],
   [
     t('选好数据目录', 'Choose your data folder'),
     t(
-      '在主电脑选择本地数据目录，为模型和应用数据留足空间。有些应用还会单独管理自己的文件。',
-      'Choose a local folder on your primary computer. Leave room for models and app data. Some apps also manage their own files separately.',
+      '在主电脑选择本地数据目录，为模型和应用数据留足空间。',
+      'Choose a local folder on your primary computer with room for models and app data.',
     ),
   ],
   [
     t('准备一个模型', 'Set up a model'),
     t(
-      '在 Home 的「AI 能力」准备本地模型，或在「云服务」接入自己的服务。按任务选择文字、图像或语音能力。',
-      'Set up a local model in AI capabilities or connect a provider under Cloud services. Choose text, image or voice capabilities for the task.',
+      '在 Home 的「AI 能力」准备本地模型，或在「云服务」接入自己的服务，后续多款应用可以直接复用。',
+      'Set up a local model in AI capabilities or connect a cloud service. Your installed apps can reuse it.',
     ),
   ],
   [
-    t('直接问一句', 'Ask in Home'),
+    t('直接聊或安装应用', 'Chat or install apps'),
     t(
-      '回到 Home 首页，用一句能核对答案的问题试试。想读长文，再从「应用」找到合适的软件，核对版本和权限后安装。',
-      'Try a question with a checkable answer on the Home screen. For a longer read, find a tool in Apps and check the version and permissions before installing.',
+      '在 Home 首页直接问一句，或在「应用」中搜索需要的桌面应用，核对权限后一键安装。',
+      'Ask a question right in Home, or search Apps to install desktop tools with explicit permissions.',
     ),
   ],
 ]
@@ -103,7 +97,7 @@ const installer = (key) => {
   const type = mac ? 'macOS' : 'Windows'
   return `<article id="${key}">
  <div class="edition"><h2>${type}</h2><b>${(a.size / 1048576).toFixed(1)} MiB</b></div><p>${requirements()[key]}</p>
- <div class="notice-text">${mac ? t('此 PKG 已签名并公证。本轮发行说明列出 macOS 26 和 27，需 Apple 芯片。', 'Signed and notarized PKG. The release covers macOS 26 and 27 on Apple silicon.') : t('此 EXE 未签名。请在授权安装前核对下方 SHA-256。若组织要求签名，请暂缓安装。', 'This installer has no Authenticode or SignPath signature. Wait if your organization requires one.')}</div>
+ <div class="notice-text">${mac ? t('已签名并公证。', 'Signed and notarized PKG.') : t('Beta 版暂未代码签名，安装前请展开下方核对 SHA-256。', 'Unsigned Beta EXE. Verify SHA-256 below before installing.')}</div>
  <strong data-requirement></strong>
  ${release.available ? `<a class="pill" data-installer href="${esc(a.url)}">${t('下载', 'Download')} .${a.name.split('.').pop()} ${I('download')}</a>` : ''}
  <small>${a.name}</small>
@@ -117,10 +111,10 @@ const installer = (key) => {
  </article>`
 }
 export function download() {
-  const title = t('下载 Nimi', 'Download Nimi')
+  const title = t('下载 Nimi Home', 'Download Nimi Home')
   const desc = t(
-    '在主电脑上安装 Nimi Home。首次使用需要联网登录 Nimi 账号。',
-    'Install Nimi Home on your primary computer. You’ll need internet access and a Nimi account for first sign-in.',
+    '在你的电脑上安装 Nimi Home，统一管理模型、伙伴与 Nimi 桌面应用。',
+    'Install Nimi Home on your computer to manage models, companions and Nimi desktop apps.',
   )
   const meta = {
     root: url(''),
@@ -149,37 +143,35 @@ export function download() {
     body: `
  <section class="mint start-here"><div class="wrap">
  <div class="package-title"><span class="eyebrow">Desktop · ${release.channel}　 v${release.version}</span><h1>${title}</h1><p>${desc}</p>
- <div class="actions">${line('#packages', t('查看安装包', 'Installers'), 'down')}${line('#setup', t('安装步骤', 'First launch'), 'down')}${copy(t('复制地址', 'Copy link'))}</div></div>
+ <div class="actions">${line('#setup', t('安装步骤', 'First launch'), 'down')}${launch('home', t('先在线试玩', 'Try Home online'), 'line')}${copy(t('复制地址', 'Copy link'))}</div></div>
  <div class="ornament">${img('/art/parcel.webp', '', 'art', true)}</div></div></section>
  <aside class="wrap phone-next"><b>${t('准备在电脑上安装？', 'Installing on your computer?')}</b><p>${t('把这个地址带到目标电脑，应用选择和页面语言会一起保留。', 'Keep the link for your computer. It includes the app and language you chose.')}</p>${copy(t('复制下载页链接', 'Copy download link'))}</aside>
- <details class="wrap update-guide" id="upgrade"><summary>${t('正在使用 0.3.0 Beta？请先备份，再用完整安装包升级。', 'Using 0.3.0 Beta? Back up first and use the full installer.')}${I('plus')}</summary><p>${t('旧版不会自动收到此次更新。先结束任务，另存项目和原始素材，复制内置织羽的未发草稿并核对待发消息。如无法取回唯一副本，请先求助。退出 Home 和应用后安装，使用原系统用户重新打开，检查伙伴、作品和项目。不要降级已迁移的资料库。', 'This update will not arrive automatically. Finish tasks, export projects, keep original files and copy unsent drafts from bundled Zhiyu. Check pending messages. If a sole copy is inaccessible, get help first. Quit Home and apps, install and reopen as the same OS user. Check companions, work and projects. Do not downgrade a migrated library.')}</p>${line(docs + 'guide/upgrade', t('升级与恢复指南', 'Upgrade and recovery'))}</details>
- <section class="wrap install-desk" id="check">
+ <section class="wrap get-page" id="packages">
  <div id="return-app" hidden></div>
+ <aside id="expired" class="note" ${release.available ? 'hidden' : ''}>${t('此版本的下载资料需要重新核对。', 'These download details need a fresh check.')} ${line(homeRepo + '/releases', t('查看官方发行', 'See releases'), 'out')}</aside>
+ <div class="downloads">${installer('mac')}${installer('windows')}</div>
+ <div class="actions">${line(release.page, t('发行说明与文件', 'Release notes & files'), 'out')}${line(homeRepo + '/releases', t('全部版本', 'All versions'), 'out')}${line('code-signing#verification', t('校验与签名说明', 'Verification & signing'))}${line('help#start', t('安装帮助', 'Installation help'))}</div>
+ <p id="resources" class="fine">${t('版本资料更新于', 'Release checked on')} ${release.asOf} · ${t('暂不提供 Intel Mac、Windows ARM、Linux 或手机安装包。', 'No installer for Intel Macs, Windows on ARM, Linux or phones.')}</p></section>
+ <section class="wrap install-desk" id="check">
  <div data-check>
- <div><h2>${t('这台电脑能用吗？', 'Will it run?')}</h2><small>${t('选择你要安装的电脑。', 'Choose the target computer.')}</small></div>
+ <div><h2>${t('可选 · 核对设备兼容性', 'Optional · Check compatibility')}</h2><small>${t('不确定系统版本或某款桌面应用是否支持你的电脑？可在这里快速核对（不影响上方下载）。', 'Unsure about your OS version or desktop app support? Check here without hiding the installers above.')}</small></div>
  <div class="check-pick">${control('device', { mac: 'Mac · Apple silicon', windows: 'Windows · x64', intel: 'Mac · Intel', linux: 'Linux', phone: t('只有手机或平板', 'Phone or tablet only'), other: t('还不确定', 'Not sure') }, t('选择设备', 'Choose a device'))}
  <div data-ver hidden><p></p>${control('version', { yes: t('达到最低版本', 'Meets the minimum'), no: t('系统版本较低', 'Older system'), maybe: t('暂时不确定', 'Not sure') }, t('确认系统版本', 'OS version'))}</div>
  <label class="tick"><input type="checkbox" name="offline">${t('首次使用就需要完全离线', 'I must start offline')}</label></div>
  <div><div class="outcome" aria-live="polite">${t('在 Mac 上查看「关于本机」。在 Windows 上，打开「设置 → 系统 → 关于」。', 'Check About This Mac or open Settings → System → About on Windows.')}</div><button class="line" data-reset-check hidden></button></div></div>
  </section>
- <section class="wrap get-page" id="packages">
- <aside id="expired" class="note" ${release.available ? 'hidden' : ''}>${t('此版本的下载资料需要重新核对。', 'These download details need a fresh check.')} ${line(homeRepo + '/releases', t('查看官方发行', 'See releases'), 'out')}</aside>
- <div class="downloads">${installer('mac')}${installer('windows')}</div>
- <div class="actions">${line(release.page, t('发行说明与文件', 'Release notes & files'), 'out')}${line(homeRepo + '/releases', t('全部版本', 'All versions'), 'out')}${line('code-signing#verification', t('如何校验安装包', 'Verify the installer'))}${line('help#start', t('安装遇到困难', 'Installation help'))}</div>
- <p id="resources" class="fine">${t('版本资料更新于', 'Release checked on')} ${release.asOf} · ${t('暂不提供 Intel Mac、Windows ARM、Linux 或手机安装包。', 'No installer for Intel Macs, Windows on ARM, Linux or phones.')}</p></section>
- <div class="wrap decision-before">${details(t('值得为了手头的工作换过来吗？', 'Is it worth moving my work?'), `<p>${t('如果几款工具都在重复配置模型，或你需要把部分计算留在本机，可以先让一款应用试用同一套配置。用一个小项目验证回复、保存和重新打开。', 'If you keep setting up models in different apps or need some computation to stay local, start with one app. Use a small project to test a response, a save and a second edit.')}</p><p>${t('如果原工具已经合适，或者重要工程只能在原服务打开，保留它。不要先搬走唯一的资料库。Nimi 无法代替原产品导出历史。', 'Keep a tool that works well for you, especially if it alone opens your project. Leave the original library intact. Nimi cannot export your history on another service’s behalf.')}</p><div class="actions">${line('platform#switch', t('比较模型选项', 'Compare model choices'))}${line(docs + 'guide/leave#test', t('拿一份副本验证', 'Check a copy'))}</div>`, 'fit')}</div>
- <div class="wrap goal-card" id="next" hidden></div>
+ <details class="wrap update-guide" id="upgrade"><summary>${t('正在使用 0.3.0 Beta？请先备份，再用完整安装包升级。', 'Using 0.3.0 Beta? Back up first and use the full installer.')}${I('plus')}</summary><p>${t('旧版不会自动收到此次更新。先结束任务，另存项目和原始素材，退出 Home 和应用后安装，使用原系统用户重新打开并核对资料。不要降级已迁移的资料库。', 'This update will not arrive automatically. Finish tasks, export projects, quit Home and apps, install and reopen as the same OS user. Do not downgrade a migrated library.')}</p>${line(docs + 'guide/upgrade', t('升级与恢复指南', 'Upgrade and recovery'))}</details>
  <script id="installer-data" type="application/json">${JSON.stringify(meta).replaceAll('<', '\\u003c')}</script><script type="module" src="/start.js"></script>
- ${panel('setup', t('第一次打开', 'First launch'), '', steps(setup()) + `<div class="actions">${line(docs + 'guide/models#reply', t('试一句', 'Get a first reply'))}${line('home#reuse', t('装好之后能做什么', 'What to try next'))}${line(docs + 'guide/install', t('逐步安装', 'Installation guide'))}${line('apps')}${line('help')}</div>`)}
- ${callout(t('已经装好了？', 'Already installed?'), t('在网页访问主电脑，或排查连接问题。', 'Reach your computer from the web or check a connection.'), pill(new URL(account).origin + '/account/apps?lang=' + lang, t('进入 Home 应用列表', 'Open apps in Home'), 'out') + line('help#network', t('检查连接', 'Check connection')), 'sky')}`,
+ ${panel('setup', t('第一次打开', 'First launch'), '', steps(setup()) + `<div class="actions">${line(docs + 'guide/install', t('逐步安装指南', 'Installation guide'))}${line(docs + 'guide/models#reply', t('试一句', 'Get a first reply'))}${line('home#reuse', t('看看两款应用如何共用模型', 'Reuse models across apps'))}${line('apps')}</div>`)}
+ ${callout(t('已经装好了？', 'Already installed?'), t('登录账号中心管理主电脑和已接入的网页应用。', 'Sign in to manage your primary computer and connected web apps.'), pill(new URL(account).origin + '/account/apps?lang=' + lang, t('登录账号中心', 'Sign in to Account'), 'out') + line('help#network', t('检查连接', 'Check connection')), 'sky')}`,
   }
 }
 
 export function homeTour() {
   const title = 'Nimi Home',
     desc = t(
-      '在主电脑上管理模型、伙伴和应用。电脑已连接？登录网页版查看主机状态，打开已接入的应用。',
-      'Manage your models, companions and apps on a computer. Sign in on the web to check your host and open connected apps.',
+      '在主电脑上管理模型、伙伴和应用。可先在线试玩 Nimi Home，或下载正式桌面版并登录账号中心管理主机。',
+      'Manage your models, companions and apps on a computer. Try Nimi Home online first, or download the desktop app and sign in to manage your host.',
     )
   return {
     path: 'home',
@@ -190,13 +182,15 @@ export function homeTour() {
       t('主电脑与网页', 'Desktop & web'),
       title,
       t(
-        '在电脑上直接和伙伴聊天，为不同应用准备本地模型或云服务。人不在桌前时，获准的网页应用也能通过直连使用这台电脑。',
+        '在电脑上直接和伙伴聊天，为不同应用准备本地模型或云服务。离桌时，获准的网页应用也能通过直连使用这台电脑。',
         'Chat with a companion and set up local models or cloud services for your apps. Away from your desk, use approved web apps over a direct connection to this computer.',
       ),
-      pill('download', t('安装 Home', 'Get Home'), 'download') +
-        line(account, t('登录网页版', 'Sign in on the web'), 'out'),
+      pill('download', t('下载 Nimi Home', 'Download Nimi Home'), 'download') +
+        launch('home', t('试玩 Nimi Home', 'Try Nimi Home'), 'pill outline') +
+        line(account, t('登录账号中心', 'Sign in to Account'), 'out'),
     )}<div class="ornament"><img class="art" src="/art/kit.webp" alt="">${I('star')}${I('star')}</div></div></section>
- <nav class="wrap jump" aria-label="${t('了解 Home', 'Explore Home')}">${line(docs + 'guide/models#reply', t('不另装应用，先问一句', 'Try Home on its own'))}${line('#reuse', t('共用模型', 'Reuse models'), 'down')}${line('#companion', t('伙伴与记忆', 'Companions & memory'), 'down')}${line('#everyday', t('岛上的一天', 'A day on the island'), 'down')}${line('#desktop', t('早期交互样例', 'Earlier prototype'), 'down')}</nav>
+ <nav class="wrap jump" aria-label="${t('了解 Home', 'Explore Home')}">${line('#desktop', t('在线试玩', 'Try online'), 'down')}${line('#reuse', t('共用模型', 'Reuse models'), 'down')}${line('#companion', t('伙伴与记忆', 'Companions & memory'), 'down')}${line('#everyday', t('岛上的一天', 'A day on the island'), 'down')}</nav>
+ ${homeDesk()}
  ${reuse(true)}
  <div class="wrap dir-links">${line(docs + 'guide/install', t('首次登录和设置', 'First sign-in'))}${line(docs + 'guide/connection', t('检查连接', 'Connection help'))}${line(new URL(account).origin + '/account/runtime?lang=' + lang, t('管理主电脑', 'Manage your PC'), 'out')}</div>
  <div class="wash"><div class="wrap split block"><div><h2>${t('账号、主电脑和网页', 'Your account, PC and browser')}</h2><p>${t('Realm 管理账号与主电脑绑定。Runtime 在你的电脑上执行任务。登录后仍需为具体网页来源授权。', 'Realm coordinates identity and host binding. Runtime executes tasks on your computer. Each web origin still needs its own approval after sign-in.')}</p>${line('help#network', t('连接与排障', 'Connection help'))}</div>${steps(
@@ -224,14 +218,12 @@ export function homeTour() {
      ],
    ],
  )}</div></div>
- <section class="wrap living-note"><div><span class="eyebrow">Nimi Home　/　${release.version}</span><h2>${t('在 Home，直接聊几句。', 'Talk right in Home.')}</h2></div><div><p>${t('你可以在 Home 和伙伴交谈，也可以把对话交给已安装并获准的兼容聊天应用。开启自主生活后，主电脑上的 Runtime 在运行且资源允许时，能继续推进伙伴的日常。主动问候要另行开启。', 'Chat in Home or choose an installed, approved chat app that supports your companion. With autonomous life enabled, routines can continue while Runtime is running and resources permit. Greetings have a separate setting.')}</p><p>${t('本版不预装织羽和 Avatar。岛上画卷使用示例人物。Utopia 仍在开发中。', 'Zhiyu and Avatar are no longer bundled. The island uses sample characters. Utopia is still in development.')}</p>${line(docs + 'guide/companions', t('管理伙伴、记忆和任务', 'Companions, memory and tasks'))}</div></section>
  <div class="wrap block split" id="companion"><div><h2>${t('从认识到相伴', 'From character to companion')}</h2><p>${t('作者写下角色。你读到的是公开设定。在 Home 确认可以添加之后，选择一位伙伴和对话模型。你们的私聊与其他人无关，也不会改变公开角色页。', 'An author writes a character. You meet the public description first. In Home, check who is available to add, choose a companion and pick a chat model. Your private conversations do not change the public profile.')}</p>
- <div class="actions">${line('characters')}${line('examples/avatar', 'Avatar')}${line('examples/zhiyu', t('织羽', 'Zhiyu'))}</div></div>
+ <div class="actions">${line('characters')}${line(docs + 'guide/companions', t('管理伙伴、记忆和任务', 'Companions, memory and tasks'))}</div></div>
  <div class="lab memory" data-memory><span class="eyebrow">${t('本机记忆 · 本页模拟', 'Local memory · Simulation')}</span><h3>${t('一条可以更正的记忆', 'A memory you can correct')}</h3><p>${t('来自昨晚的聊天 · 原句「八点后喝茶写字。」', 'Last night’s chat · “I write over tea after eight.”')}</p>
  <label>${t('伙伴记住的内容', 'What your companion remembers')}<input maxlength="120" value="${t('晚八点后喜欢喝茶写字。', 'Likes to write over tea after 8 pm.')}"></label>
  <div class="actions"><button class="pill" data-save>${t('保存更正', 'Save correction')}</button><button class="line" data-forget>${t('忘掉这条', 'Forget this')}</button><button class="line" data-restore>${t('重置', 'Reset')}</button></div><p aria-live="polite"></p><small>${t('仅供演示。更正或删除记忆会保留原对话。使用云端模型可能发送相关记忆。', 'Local example only. Editing a memory leaves the original conversation intact. Cloud inference can include relevant memories.')}</small></div></div>
  ${everyday()}
- ${homeDesk()}
  ${callout(t('登录由 Nimi 账号服务完成', 'Sign in with Nimi'), t('本页不会收集密码、读取本机状态或连接主机。', 'This public page never takes your password, checks host status or connects to a device.'), pill(account, t('进入账号与主机管理', 'Account & devices'), 'out'), 'sky')}`,
   }
 }
@@ -252,8 +244,8 @@ export function help() {
         [
           t('找不到某个应用', 'An app is missing'),
           t(
-            '先按电脑平台筛选目录。示例、源码、网页版和桌面发行有各自的范围。检查设备、系统版本和账号后，再到 Home 的「应用」中查找。',
-            'Filter the catalog by your platform. Demos, source repositories, web editions and desktop releases cover different sets. Check your system and account, then look in Apps in Home.',
+            '先按电脑平台筛选目录。网页版和桌面发行有各自的范围，部分桌面应用仅支持 Windows。检查设备、系统版本和账号后，再到 Home 的「应用」中查找。',
+            'Filter the catalog by your platform. Web and desktop editions cover different sets, and some desktop apps are Windows-only. Check your system and account, then look in Apps in Home.',
           ),
         ],
       ],
@@ -282,8 +274,8 @@ export function help() {
         [
           t('使用云模型会花多少钱？', 'What does a cloud model cost?'),
           t(
-            '先看服务商的计费单位、套餐和额度。长文、图像和语音可能采用不同计价方式。应用的订阅或购买与模型账单分开核对。本站的预设样例不调用你的模型。',
-            'Check the provider’s units, plan and limits. Long text, images and speech may be billed differently. Check any app purchases separately. Site previews do not call your models.',
+            '先看服务商的计费单位、套餐和额度。长文、图像和语音可能采用不同计价方式。应用的订阅或购买与模型账单分开核对。试玩版 Nimi Home 不调用你的模型。',
+            'Check the provider’s units, plan and limits. Long text, images and speech may be billed differently. Check any app purchases separately. The Home preview does not call your models.',
           ),
           'model-cost',
         ],
@@ -322,10 +314,10 @@ export function help() {
           ),
         ],
         [
-          t('怎样取回本站的草稿和试玩笔记？', 'Where are my drafts and demo notes?'),
+          t('怎样取回本站的草稿？', 'Where are my drafts?'),
           t(
-            '在同一标签页打开创作台，选回原来的题型。纪念册单独暂存在「最后一架纸飞机」，可下载独立副本。NoteGen 与 Open Notebook 中改过的笔记也可从试玩间继续编辑或下载。浏览器可能会清除暂存。只要还看得到内容，请先下载或复制。其他试玩里的操作会随窗口关闭而结束。',
-            'Return to Create in the same tab and choose the original format. Yearbook edits stay on The last paper plane, where you can download a separate copy. Resume or download edited NoteGen and Open Notebook notes in the Playground. Browser storage can be cleared. If the content is still visible, save a copy now. Other sample sessions end when closed.',
+            '在同一标签页打开创作台，选回原来的题型即可恢复。纪念册单独暂存在「最后一架纸飞机」，可下载独立副本。试玩版 Nimi Home 内在 NoteGen 与 Open Notebook 编辑的笔记会暂存在当前标签页，关闭应用再打开时仍保留，点击「重新试玩」会清空；浏览器可能会清除暂存，只要还看得到内容，请先下载或复制。',
+            'Return to Create in the same tab and choose the original format. Yearbook edits stay on The last paper plane, where you can download a separate copy. Notes edited in NoteGen and Open Notebook inside the Home preview stay in this tab until you reset the preview or close the tab; browser storage can be cleared, so download or copy your text first.',
           ),
           'local-notes',
         ],
@@ -384,7 +376,6 @@ export function help() {
               '草稿丢失',
               '找回草稿',
               '恢复草稿',
-              '试玩笔记',
               '找回',
               '笔记',
               '丢了',
@@ -401,7 +392,7 @@ export function help() {
     desc,
     body: `<div class="wrap block">${lead('Nimi Home', title, desc, line('download') + line('home') + line(docs + 'guide/connection', t('排障文档', 'Troubleshooting'), 'out'))}
  <nav class="help-index" aria-label="${t('按问题查找', 'Browse topics')}">${join(rows, ([key, h]) => line('#' + key, h, 'down'))}</nav>
- <div class="help-list">${join(rows, ([key, h, items]) => `<section id="${key}"><h2>${h}</h2><div>${join(items, ([q, a, id], i) => details(q, `<p>${a}</p><div class="actions">${id === 'local-notes' ? line('play') + line('create#draft', t('我的草稿', 'My drafts')) : id === 'connection' || id === 'web-failure' ? line(docs + 'guide/connection', t('检查连接', 'Check the connection')) : id === 'model-cost' ? line('trust#provider', t('服务与费用', 'Costs & services')) + line(docs + 'guide/models', t('选择模型', 'Choose a model')) : key === 'exit' ? line(docs + 'guide/privacy', t('数据与退出', 'Data and exit')) : key === 'start' ? line(docs + 'guide/install', t('检查安装步骤', 'Check installation steps')) : ''}${copy(t('复制这条帮助', 'Copy link to answer'), id || key + '-' + (i + 1))}</div>`, id || key + '-' + (i + 1)))}</div></section>`)}</div>
+ <div class="help-list">${join(rows, ([key, h, items]) => `<section id="${key}"><h2>${h}</h2><div>${join(items, ([q, a, id], i) => details(q, `<p>${a}</p><div class="actions">${id === 'local-notes' ? line('create#draft', t('我的草稿', 'My drafts')) + line('works/paper-plane', t('最后一架纸飞机', 'The last paper plane')) : id === 'connection' || id === 'web-failure' ? line(docs + 'guide/connection', t('检查连接', 'Check the connection')) : id === 'model-cost' ? line('trust#provider', t('服务与费用', 'Costs & services')) + line(docs + 'guide/models', t('选择模型', 'Choose a model')) : key === 'exit' ? line(docs + 'guide/privacy', t('数据与退出', 'Data and exit')) : key === 'start' ? line(docs + 'guide/install', t('检查安装步骤', 'Check installation steps')) : ''}${copy(t('复制这条帮助', 'Copy link to answer'), id || key + '-' + (i + 1))}</div>`, id || key + '-' + (i + 1)))}</div></section>`)}</div>
  ${row(docs + 'guide/continue', t('工作突然中断了', 'When work is interrupted'), t('先保留现场，再区分模型、设备与账号出了什么问题。', 'Preserve your work, then check the provider, device and account.'))}
  ${row(docs + 'guide/leave', t('如果有一天，你决定离开 Nimi', 'If you decide to leave Nimi'), t('按材料试着带走、重开和再编辑。', 'Check what you can keep, reopen and edit.'))}
  ${row('code-signing#uninstallation', t('卸载、验证与历史版本', 'Uninstalling & older versions'), labels['code-signing'])}

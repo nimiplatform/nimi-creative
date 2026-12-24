@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { select, apps, baseline, revision, people, worlds, caps, webUntil } from '../src/data.mjs'
+import { select, apps, baseline, revision, people, worlds, caps } from '../src/data.mjs'
 import { release } from '../src/release.mjs'
 import { webScope } from '../src/first-task.mjs'
 import { checkCatalog } from '../src/check-content.mjs'
@@ -8,7 +8,6 @@ select('zh')
 checkCatalog()
 const path = 'docs/release-facts.md'
 const total = (p) => apps.filter(p).length
-const earliest = Math.min(...apps.filter((a) => a.webInfo).map((a) => a.validUntil), webUntil)
 const rows = apps.map((a) => {
   const required = (a.technical?.ai_slots || [])
     .filter((s) => s.required)
@@ -27,7 +26,7 @@ const summary = `# 发布事实对照 · Nimi Home ${release.version} ${release.
 
 - [产品 Release](${release.page}) 来自 ${baseline.sourceRevision}。工程与文档对应提交为 ${baseline.engineering}。
 - 工程交付目录为 ${baseline.engineeringCatalog || baseline.catalog}。当前[公开目录](${revision.source})为 ${revision.revision}。两批分开记录。后续网页更新按公开目录和实际托管页的声明复核。
-- 网页复核批次 ${baseline.webChecked || baseline.asOf}。最早的逐项复核截止时间为 ${new Date(earliest).toISOString()}，静态入口最长保留到 ${new Date(webUntil).toISOString()}。已知撤回优先。访客条件按版本单独复核。
+- 网页复核批次 ${baseline.webChecked || baseline.asOf}。已知撤回优先，访客可操作范围按产品能力描述维护。
 - ${apps.length} 项发行，${total((a) => a.origin === 'open-source-adapted')} 项开源适配，${total((a) => a.origin === 'nimi-official')} 项原生，${total((a) => a.pc_targets.length)} 项有 PC 发行，${total((a) => a.web)} 个 Web 地址，${total((a) => a.webInfo?.mode === 'pc-app-tunnel')} 个通过 PC 应用隧道，${total((a) => a.guest)} 个已核实访客入口。可操作范围按下表逐项说明，打开入口不代表完成任务。
 - ${Object.keys(caps).length} 项能力契约。独立的公开创作包括 ${worlds.length} 个世界和 ${people.length} 份角色档案，其中 ${people.filter((p) => p.voice).length} 份有样音。目录版本不决定样例或角色的身份。
 

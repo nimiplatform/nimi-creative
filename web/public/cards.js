@@ -1,5 +1,3 @@
-// The visitor can explicitly send a reviewed plain-text copy to the local example.
-import { reviewedCopy } from './participate.js'
 const $ = (q, p = document) => p.querySelector(q)
 const list = (q, p = document) => Array.from(p.querySelectorAll(q))
 const l = document.body.dataset.lang,
@@ -83,10 +81,6 @@ function renderContext() {
   const m = models[k]
   if (!hasText(k) && k === initial && !m.source && Object.hasOwn(origins, source)) m.source = source
   info.replaceChildren()
-  $('[data-copy-preview]').textContent = hasText(k)
-    ? noteText()
-    : t('先写一点内容。', 'Write something first.')
-  $('[data-open-editor]').disabled = !hasText(k)
   if (Object.hasOwn(origins, m.source)) {
     const link = document.createElement('a')
     link.href = '/' + l + '/' + m.source + '/'
@@ -451,7 +445,3 @@ paintSoon()
 document.fonts.ready.then(paintSoon)
 if (!saved) storageFailure()
 else if (hasText(live())) status(t('已恢复当前草稿。', 'Draft restored.'))
-
-$('[data-open-editor]').onclick = (e) => {
-  if (hasText(live())) reviewedCopy(e.currentTarget, noteText())
-}

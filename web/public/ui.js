@@ -18,14 +18,14 @@ const url = (path) => {
 const params = new URLSearchParams(location.search)
 window.addEventListener('popstate', () => {
   const u = new URL(location.href)
-  for (const k of ['try', 'surface', 'focus', 'sample', 'layout']) {
+  for (const k of ['try', 'surface', 'focus', 'app', 'sample', 'layout']) {
     if (u.searchParams.has(k)) params.set(k, u.searchParams.get(k))
     else params.delete(k)
   }
   translate()
 })
 document.addEventListener('previewState', () => {
-  for (const k of ['try', 'surface', 'focus', 'sample', 'layout']) {
+  for (const k of ['try', 'surface', 'focus', 'app', 'sample', 'layout']) {
     const v = new URL(location.href).searchParams.get(k)
     if (v) params.set(k, v)
     else params.delete(k)
@@ -341,7 +341,6 @@ const groups = {
   worlds: t('世界', 'Worlds'),
   caps: t('能力', 'Capabilities'),
   reading: t('阅读', 'Reading'),
-  examples: t('示例', 'Demos'),
 }
 let entries
 async function data(file) {
@@ -391,10 +390,10 @@ async function setupIndex(root, mini = false) {
   const suggestions = [
     'download',
     'apps',
-    'play',
+    'home',
     'help',
     'characters/wen-xi',
-    'home',
+    'worlds',
     'vision',
     'developers',
     'works/bookshop',
@@ -436,11 +435,11 @@ async function setupIndex(root, mini = false) {
       找回草稿: 'help#local-notes',
       找回笔记: 'help#local-notes',
       pricing: 'help#model-cost',
-      试玩: 'play',
-      演示: 'play',
-      play: 'play',
-      demo: 'play',
-      playground: 'play',
+      试玩: 'home#desktop',
+      演示: 'home#desktop',
+      play: 'home#desktop',
+      demo: 'home#desktop',
+      playground: 'home#desktop',
       文档: '@docs/',
       docs: '@docs/',
       手册: '@docs/',
@@ -935,13 +934,8 @@ async function compare() {
                 t('任务涉及 ', 'For this task · ') + detail.requires.map((k) => caps[k]).join(' · '),
               ),
             )
-          const link = el('a', t('看使用条件', 'Requirements'), 'line')
+          const link = el('a', t('查看应用', 'View app'), 'line')
           link.href = url('apps/' + a.id)
-          const sample = el('button', t('本站试玩', 'Try sample'), 'line trial')
-          sample.dataset.try = a.demo
-          sample.setAttribute('aria-haspopup', 'dialog')
-          sample.setAttribute('aria-label', t('本站试玩 ', 'Try sample ') + a.name)
-          if (a.demo) article.append(sample)
           article.append(link)
           return article
         }),

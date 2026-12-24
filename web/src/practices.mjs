@@ -64,13 +64,13 @@ export function comparisonRows(a) {
     [
       t('网页入口', 'Web access'),
       a.guest
-        ? t('部分操作免登录', 'Some guest features')
+        ? t('免登录网页版', 'No-login web app')
         : a.canOpenWeb
           ? a.webInfo.mode === 'pc-app-tunnel'
-            ? t('登录并连接电脑上的应用', 'Sign in and connect to app on PC')
-            : t('需要登录', 'Sign-in required')
+            ? t('需登录并保持电脑端应用运行', 'Sign in and keep desktop app running')
+            : t('需登录并连接主电脑', 'Sign in and connect to PC')
           : a.web
-            ? t('待复核', 'On hold')
+            ? t('暂未开放', 'Unavailable')
             : t('无网页版', 'No web edition'),
     ],
     [

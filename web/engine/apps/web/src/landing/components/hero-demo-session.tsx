@@ -13,7 +13,7 @@ import { createCoreHeroDemo } from '../content/core-hero-demo.js';
 import type { DemoChatSubmission } from '../content/home-chat-content.js';
 import type { ExploreCharacter } from '../content/explore-demo-data.js';
 import { materializeChatMessages, resolveDemoChatTarget } from '../content/demo-chat-model.js';
-import type { DemoDestination, PreviewScreen } from '../content/demo-navigation.js';
+import type { DemoDestination, PreviewDestination, PreviewScreen } from '../content/demo-navigation.js';
 import { reduceDemoNavigation } from '../content/demo-navigation.js';
 import type { DemoPreferences } from './demo-settings.js';
 import { DemoSessionContext } from './hero-demo-context.js';
@@ -22,7 +22,12 @@ import type { HeroDemoAgent } from '../content/landing-content.js';
 import { createDemoAgentClients } from '../content/demo-agent-clients.js';
 import type { CloudExample } from '../content/demo-cloud-data.js';
 
-function useDemoSession(sourceDemo: HeroDemo, initialDestination: DemoDestination, section?: number) {
+function useDemoSession(
+  sourceDemo: HeroDemo,
+  initialDestination: DemoDestination,
+  section?: number,
+  initialPreview?: PreviewDestination,
+) {
   const discovery = initialDestination.surface === 'explore' && initialDestination.target === 'characters';
   const [demo, setDemo] = useState(() => discovery ? withDiscoveryPartners(sourceDemo) : sourceDemo);
   const [agentClients] = useState(createDemoAgentClients);
@@ -30,6 +35,7 @@ function useDemoSession(sourceDemo: HeroDemo, initialDestination: DemoDestinatio
   const [navigation, dispatch] = useReducer(reduceDemoNavigation, {
     entries: [initialDestination],
     position: 0,
+    ...(initialPreview ? { preview: { ...initialPreview, guided: false } } : {}),
   });
   useLayoutEffect(() => {
     if (section !== undefined) dispatch({ type: 'enter-section', index: section });
@@ -240,6 +246,7 @@ export function HeroDemoSessionProvider({
   initialSurface = 'home',
   initialTarget,
   initialView,
+  initialPreview,
   children,
   section,
 }: {
@@ -247,10 +254,16 @@ export function HeroDemoSessionProvider({
   initialSurface?: HeroDemoSurface;
   initialTarget?: string;
   initialView?: DemoDestination['view'];
+  initialPreview?: PreviewDestination;
   children: ReactNode;
   section?: number;
 }) {
   useEffect(() => { void import('../demo-home.css'); }, []);
-  const session = useDemoSession(demo, { surface: initialSurface, target: initialTarget, view: initialView }, section);
+  const session = useDemoSession(
+    demo,
+    { surface: initialSurface, target: initialTarget, view: initialView },
+    section,
+    initialPreview,
+  );
   return <DemoSessionContext.Provider value={session}>{children}</DemoSessionContext.Provider>;
 }

@@ -103,9 +103,9 @@ for (const slug of revision.slugs) {
     if (proof.verified) {
       if (proof.access === 'guest-preview')
         assert.ok(
-          guestTasks[slug]?.version === a.web.version &&
-            guestTasks[slug].description?.length === 2 &&
-            guestTasks[slug].description.every((s) => s.trim()),
+          Array.isArray(guestTasks[slug]?.description) &&
+            guestTasks[slug].description.length === 2 &&
+            guestTasks[slug].description.every((s) => typeof s === 'string' && s.trim()),
           slug + ' guest scope needs review',
         )
       assert.ok(proof.observation && proof.observation !== 'unavailable')

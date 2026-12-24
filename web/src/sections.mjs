@@ -9,25 +9,19 @@ export function interactiveSections() {
       '复用模型 已有模型 为什么安装 第二个应用 账号默认配置 reuse defaults second app',
     ],
     [
-      'download#fit',
-      t('值得为了手头的工作换过来吗？', 'Is it worth moving my work?'),
-      t('保留原件，用一个小项目试试。', 'Keep the original and test a small project.'),
-      '是否值得安装 迁移成本 开始使用 switch migration cost',
-    ],
-    [
       'trust#continuity',
       t('明天，能接着做吗？', 'Can I still work tomorrow?'),
       t('换工具、断网或账号失效时先做什么。', 'What to do when access changes.'),
       '继续工作 服务中断 恢复 退出 数据主权 continuity recover keep work',
     ],
-    ...(apps.some((a) => a.guest && ['note-gen', 'storybook', 'open-pencil'].includes(a.id))
+    ...(apps.some((a) => a.guest && ['note-gen', 'storybook', 'open-pencil', 'drawnix'].includes(a.id))
       ? [
           [
             '#in-browser',
-            t('免登录用网页应用', 'Use a web app as a guest'),
+            t('免登录用网页应用', 'Use a web app without signing in'),
             t(
-              '写笔记、读一篇内置故事，或带走一份可编辑的设计。',
-              'Write, read a story or keep an editable design.',
+              '写笔记、画白板、改设计或读故事，打开浏览器即可开始。',
+              'Write, draw, edit designs or read a story right in your browser.',
             ),
             '访客 网页应用 guest preview 无需安装',
           ],
@@ -52,9 +46,9 @@ export function interactiveSections() {
 
     [
       'home#desktop',
-      t('早期 Home 交互样例', 'Early Home prototype'),
-      t('从对话、应用、模型或授权入口打开桌面示例。', 'Open a sample desktop at a specific task.'),
-      'Home 演示 桌面模拟 home demo',
+      t('在线试玩 Nimi Home', 'Try Nimi Home online'),
+      t('无需安装，在浏览器中探索 55 款交互样例、模型配置与伙伴对话。', 'Explore 55 interactive app samples, models and companions in your browser.'),
+      'Home 试玩 演示 桌面模拟 home demo playground try',
     ],
     [
       'home#everyday',

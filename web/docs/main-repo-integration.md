@@ -16,9 +16,9 @@
    - 独立交付包命令：`npm run candidate -- <tag>`（输出仅含 `dist/`、`adapter/`、完整性清单与零依赖 `verify.mjs` 的候选交付包）
 
 2. **`dist/` 关键路径清单**
-   - `/routes.json`：全部规范双语公共页面路径数组（形如 `"/zh/"`、`"/en/apps/open-notebook/"`，以 `/` 开头并以 `/` 结尾；当前基线 486 个路径），作为 `publicRoute()` 与 `portal()` 的唯一已知页面表。
+   - `/routes.json`：全部规范双语公共页面路径数组（形如 `"/zh/"`、`"/en/apps/open-notebook/"`，以 `/` 开头并以 `/` 结尾；当前基线 436 个路径），作为 `publicRoute()` 与 `portal()` 的唯一已知页面表。
    - `/index.html`：默认中文首页副本（供无动态重定向环境兜底；正式门户应由 `portal.mjs` 按语言规则返回 `302` 至 `/zh/` 或 `/en/`）。
-   - `/{zh,en}/*/index.html`：双语规范静态页面（含首页、`home`、`apps`、`apps/:slug`、`examples/:slug`、`worlds`、`characters/:slug`、`tasks/:id`、`compare`、`create`、`developers`、`platform`、`capabilities`、`download`、`help`、`trust`、`about`、`philosophy`、`vision`、`privacy`、`terms`、`code-signing`、`sources`、`search`、`collections/*`、`works/*`）。
+   - `/{zh,en}/*/index.html`：双语规范静态页面（含首页、`home`、`apps`、`apps/:slug`、`worlds`、`characters/:slug`、`tasks/:id`、`compare`、`create`、`developers`、`platform`、`capabilities`、`download`、`help`、`trust`、`about`、`philosophy`、`vision`、`privacy`、`terms`、`code-signing`、`sources`、`search`、`collections/*`、`works/*`；已退出的 `/play/` 与 `/examples/*` 由 `public-routing.mjs` 返回 308 指向正式应用页或 Home 试玩）。
    - `/{zh,en}/search.json`、`/{zh,en}/compare.json`、`/{zh,en}/previews.json`、`/{zh,en}/inspiration.json`：浏览器端按需读取的本地检索、选型对比、164 个试玩入口与创作灵感映射。
    - `/texts/{zh,en}/{philosophy,vision}.md`：与授权母本逐字节一致的原稿下载文件（`text/markdown; charset=utf-8`）。
    - `/window.html`、`/experience-assets/*`、`/exhibits/*`：同源按需加载的试玩窗口与双窗口/岛上生活交互分块（含 `readers-<hash>.js`、`everyday-<hash>.js` 在内的全部 `/exhibits/*` 文件均带内容哈希，与主仓 `Cache-Control: public, max-age=31536000, immutable` 及 `_routes.json` 静态直出策略严格匹配）。
@@ -59,7 +59,7 @@
 
 3. **旧地址、下架地址与页面内片段承接**
    - 历史 `.html` 与 `/index.html`（如 `/index.html`、`/home.html`、`/apps.html`、`/platform.html`、`/developers.html`、`/download.html`、`/code-signing.html`、`/terms.html`、`/privacy.html`）自动跳转至对应双语规范目录。
-   - 旧站点地图中的 4 个未作为正式产品上架的历史条目（`/apps/zhiyu`、`/apps/polyagent`、`/apps/vane`、`/apps/videolingo`），在同名正式应用尚未上架前自动跳转至 `/{locale}/examples/{slug}/`；一旦未来正式上架使 `/{locale}/apps/{slug}/` 存在于 `routes.json`，自动优先进入正式应用页。
+   - 旧站点地图中的 4 个未作为正式产品上架的历史条目（`/apps/zhiyu`、`/apps/polyagent`、`/apps/vane`、`/apps/videolingo`）以及已退出的 `/play/`、`/examples/*`，在同名正式应用尚未上架前自动以 308 跳转至 `/{locale}/home/?try=home`（附带对应 `&app=...` 或 `&surface=apps`）；已正式上架的条目（如 `/examples/open-pencil/`、`/examples/stage/`）以及未来新上架的同名条目，自动优先进入 `/{locale}/apps/{slug}/`。
    - 已退役的 `/blueyard`、`/blueyard.html`、`/zh/blueyard`、`/en/blueyard` 返回 **`410 Gone`**；宿主还可通过 `portal({ withdrawn: [...] })` 动态追加紧急下架路径（立即返回 `410`，同时拦截指向该路径的重定向）。
    - 客户端片段（URL `#hash`，不发往服务端）由 `public/arrivals.js` 在浏览器内承接（如旧首页 `#hero-demo` 打开导览演示，旧 `?sample=...#lab` 迁移至平台能力实验室）。
 
@@ -90,7 +90,7 @@
 
 2. **公开应用目录与 Hosted Web 访客入口**
    - 目录快照来自 `https://nimi.ai/.well-known/nimi-apps`（Storefront v2），保存在 `content/revision.json`、`content/taxonomy.json` 与 `content/apps/*.json`，媒体按 `media.nimi.ai` 内容寻址核对后收于 `public/media/` 与 `public/thumb/`。
-   - 各应用的网页版可用性、访问模式（`direct` / `pc-app-tunnel`、`guest-preview` / `auth-required`）与实测时间记录在 `content/editions.json`；HTML 中的网页应用外链带有 `data-live-until` 时间戳（最长 30 天复核窗口），逾期未复核时前端自动暂停直达动作，已知 `blocked` 或撤回项优先由真实服务停发并重新构建撤下。
+   - 各应用的网页版可用性、访问模式（`direct` / `pc-app-tunnel`、`guest-preview` / `auth-required`）与实测时间记录在 `content/editions.json`，免登录产品能力简介维护在 `content/guest-tasks.json`（不与补丁版本号绑定）。前台页面不再设 30 天定时自动失效；发行复核周期保留在发布流程中，已知 `blocked`、故障或撤回项由真实服务停发并通过 `verified: false` / 下架后重新构建即时撤下。
    - 公共详情页识别 `?from=<slug>` 时，仅在 `slug` 精确匹配当前已发行网页应用时生成指向 `ACCOUNT_ORIGIN/account/apps/<slug>` 的返回入口；该链接仅表达导航意图，不携带任何令牌或授权状态。
 
 ---

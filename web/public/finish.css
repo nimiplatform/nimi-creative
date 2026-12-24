@@ -1,13 +1,22 @@
 /* Navigation and decision points shared by the public pages. */
-.head-help {
+.head-help,
+.head-login {
   font-size: 15px;
   font-weight: 660;
+  white-space: nowrap;
+  padding: 8px 6px;
 }
-.head-help i {
+.head-help i,
+.head-login i {
   display: none;
 }
 @media (max-width: 1220px) {
   .head-help {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .head-login {
     display: none;
   }
 }

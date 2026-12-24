@@ -1,7 +1,6 @@
 import { characterWords } from './find.mjs'
 import { worldReel, firstWorlds } from './atlas.mjs'
 import { connections } from './activities.mjs'
-import { launch, hints } from './experiences.mjs'
 import {
   I,
   thumb,
@@ -104,13 +103,13 @@ export function character(c) {
  <div class="portrait ${w.extra ? 'square' : ''}">${img(c.art, c.name, '', true)}</div>
  <div class="bio-copy">${back('characters')}${link(w.path, w.name, 'locality', 'out')}<h1>${esc(title)}</h1>${c.tag ? `<strong>${esc(c.tag)}</strong>` : ''}
  <p>${esc(c.story)}</p>${playback(c)}
- <div class="actions">${c.demo ? launch('meet:' + c.id, t('在织羽样例写回信', 'Write a reply in Zhiyu')) : ''}${line('home#companion', t('如何添加伙伴', 'How to add a companion'))}${copy()}</div>
- <small>${source} · ${c.demo ? t('回信只在本次样例可见，可以下载。想和伙伴交谈，请到 Home 查看能否添加。', 'You can save your reply before closing the sample. Check Home for actual availability.') : t('此处仅展示公开设定。', 'Public profile only.')}</small></div></section>
- ${c.greeting && c.demo ? `<section class="wrap greeting"><span class="eyebrow">${t('角色开场白 · 织羽示例', 'Opening line · Zhiyu example')}</span><blockquote>${esc(c.greeting)}</blockquote>${launch('meet:' + c.id, t('试着接一句', 'Try a reply'), 'line')}</section>` : ''}
+ <div class="actions">${line('home#companion', t('如何添加伙伴', 'How to add a companion'))}${copy()}</div>
+ <small>${source} · ${t('公开角色设定。想与伙伴交谈，请在 Nimi Home 中查看并添加。', 'Public profile. Check Nimi Home to add and chat with a companion.')}</small></div></section>
+ ${c.greeting ? `<section class="wrap greeting"><span class="eyebrow">${t('角色开场白', 'Opening line')}</span><blockquote>${esc(c.greeting)}</blockquote></section>` : ''}
  <section class="wash"><div class="wrap block split context">${img(w.art, w.name)}<div><span class="eyebrow">${source}</span><h2>${esc(w.name)}</h2>
  <p>${esc(w.intro)}</p><div class="actions">${line(w.path, t('读世界设定', 'Explore this setting'))}${other ? line(other.path, t('认识', 'Meet ') + other.name) : ''}</div></div></div></section>
  ${connections(c)}<div class="wrap rows block">${['heguan', 'liu-wenxing'].includes(c.id) ? row('home#everyday', t('在海岛看望', 'Visit the island with ') + c.name, t('改变天气，试试问候与独处。', 'Change the weather and try greetings or time apart.'), t('示例', 'Preview')) : ''}${row('create?tab=character&from=' + c.path + '#draft', t('写一位新人物的开场白', 'Write a new character’s greeting'), t('从一个细节获得灵感，写下自己的角色，做成可带走的卡片。', 'Take a detail as inspiration. Write a character of your own and keep a card.'), t('动笔', 'Write'))}
- ${row(c.id === 'heguan' ? '#heguan-demo' : 'examples/zhiyu', t('从初次见面到下一次对话', 'From hello to next time'), t('看织羽如何呈现角色和对话。', 'See how characters and conversations appear in Zhiyu.'), t('体验', 'Explore'))}
+ ${row(c.id === 'heguan' ? '#heguan-demo' : 'home#desktop', t('在 Nimi Home 认识更多伙伴', 'Meet companions in Nimi Home'), t('在试玩版 Nimi Home 里探索角色与对话体验。', 'Explore characters and conversations inside the Nimi Home preview.'), t('试玩', 'Preview'))}
  ${row('apps/realm-persona-studio', t('写一个自己的角色', 'Write a character of your own'), t('在角色工坊修改口吻、问候语和角色草稿。', 'Develop a voice, greeting and character draft in Persona Studio.'), t('创作', 'Create'))}</div>
  ${c.id === 'heguan' ? chatDemo() : ''}`,
   }
@@ -136,7 +135,6 @@ export function world(w) {
  <section class="wrap duo">${join(w.people, (c) => `<article><a href="${url(c.path)}" class="portrait-link">${img(c.art, c.name)}<div><h2>${esc(c.name)}${I('out')}</h2><p>${esc(c.tag || c.story)}</p></div></a>${playback(c)}</article>`)}</section>
  <div class="wrap rows block">${row('create?tab=world&from=' + w.path + '#draft', t('如果这里还有一条规矩…', 'Imagine another rule…'), t('记下自己的世界设想，带走一张卡片。', 'Write a premise of your own and save an illustrated card.'), t('动笔', 'Write'))}
  ${w.people.length ? row('characters?world=' + w.id, t('查看人物志', 'Browse the cast'), w.people.map((c) => c.name).join(' · '), t('人物', 'Cast')) : ''}
- ${w.id === 'carp-lanterns' ? row('examples/zhiyu', t('她的夜市', 'Her night market'), t('在织羽中与叶小满初次见面。', 'A first encounter with Ye Xiaoman in Zhiyu.'), t('示例', 'Demo')) : ''}
  ${row('apps/realm-world-studio', 'Realm World Studio', w.id === 'whalebone-post' ? t('这个世界也出现在创作工具的公开示例中。', 'This setting also appears in the studio’s public examples.') : t('为自己的世界写一条规则。', 'Write a rule for your own world.'), t('创作', 'Create'))}</div>${more()}`,
   }
 }

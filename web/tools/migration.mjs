@@ -28,10 +28,10 @@ const expected = [
   'zh/apps/',
   'en/apps/',
   'zh/apps/open-notebook/',
-  'zh/examples/zhiyu/',
-  'en/examples/vane/',
-  'zh/examples/polyagent/',
-  'zh/examples/videolingo/',
+  'zh/home/?try=home&app=nimi.zhiyu',
+  'en/home/?try=home&app=nimiplatform.vane',
+  'zh/home/?try=home&app=nimi.polyagent',
+  'zh/home/?try=home&app=ai.nimi.videolingo',
   'zh/platform/#lab',
   'en/platform/#permission',
   'zh/home/#companion',
@@ -64,7 +64,10 @@ const companion = [
   ['/platform#trust', 'zh/trust/'],
   ['/download#download-macos', 'zh/download/#mac'],
   ['/download#download-linux', 'zh/download/#check'],
-  ['/platform.html?locale=en-US#mind-tab-projection', 'en/examples/avatar/'],
+  ['/platform.html?locale=en-US#mind-tab-projection', 'en/home/?try=home&app=nimi.avatar#desktop'],
+  ['/play/', 'zh/home/?try=home'],
+  ['/zh/examples/stage/', 'zh/apps/stage/'],
+  ['/en/examples/open-pencil/', 'en/apps/open-pencil/'],
 ]
 async function oldLinks(p) {
   const cases = legacy.map(({ original }, i) => [original, expected[i]]).concat(companion)
@@ -76,11 +79,16 @@ async function oldLinks(p) {
         continue
       }
       await p.goto(host + from, { waitUntil: 'domcontentloaded' })
-      await p.waitForURL((u) => u.pathname + u.hash === '/' + to, { waitUntil: 'domcontentloaded' })
+      await p.waitForURL(
+        (u) => (to.includes('?') ? u.pathname + u.search + u.hash : u.pathname + u.hash) === '/' + to,
+        { waitUntil: 'domcontentloaded' },
+      )
       await p.locator('main h1').first().waitFor()
       if (to.includes('#')) await p.locator(':target').first().waitFor({ state: 'attached' })
       if (from.endsWith('#hero-demo') || from.endsWith('#ownership-models'))
         await p.frameLocator('.preview-dialog iframe').locator('.demo-home-frame').waitFor()
+      if (to.includes('app='))
+        await p.frameLocator('.preview-dialog iframe').locator('[data-demo-app-id]').waitFor()
       if (from.endsWith('#ownership-models'))
         assert.match(
           await p.locator('.preview-dialog iframe').getAttribute('src'),
@@ -256,21 +264,16 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         await go('zh/apps/voicestudio/?from=voicestudio')
         assert.equal(await p.locator('[data-home-return]').count(), 0)
       })
-      await test('Home access from product', async () => {
-        await go('zh/apps/open-notebook/#permissions')
-        await click('#permissions [data-surface=apps]')
+      await test('Home preview contained via /home/', async () => {
+        await go('zh/home/#desktop')
+        await click('#desktop [data-surface=apps]')
         const frame = p.frameLocator('.preview-dialog iframe')
         await frame.locator('.demo-apps-workspace').waitFor()
-        assert.match(await frame.locator('body').innerText(), /声明的 Nimi Access/)
         await click('[data-share]')
-        assert.match(
-          await p.evaluate(() => window.lastCopy),
-          /focus=io.github.nimiplatform.open-notebook/,
-        )
+        assert.match(await p.evaluate(() => window.lastCopy), /\/zh\/home\/\?try=home&surface=apps/)
         await click('[data-end]')
-        await p.waitForURL((u) => !u.searchParams.has('focus'))
-        assert.equal(current().pathname, '/zh/apps/open-notebook/')
-        assert.equal(current().hash, '#permissions')
+        await p.waitForURL((u) => !u.searchParams.has('try'))
+        assert.equal(current().pathname, '/zh/home/')
       })
       await test('two independent grants', async () => {
         await go('zh/platform/#permission')

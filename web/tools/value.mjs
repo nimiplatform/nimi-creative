@@ -55,16 +55,13 @@ for (const [engine, api] of Object.entries({ chromium, webkit, firefox })) {
           failures.push(failure)
         }
       }
-      await test('a second app, extra requirement and retained checklist', async () => {
+      await test('second app model reuse on /home/ and non-blocking download context', async () => {
         await go('/zh/')
         assert.equal(await at(mobile ? '.intro .to-web' : '.intro .to-desktop').isVisible(), true)
-        await click('.intro [href="#reuse"]')
-        await click('[data-pick=meetily]')
-        assert.match(await at('[data-extra]').innerText(), /转写/)
-        assert.match(await at('[data-work]').getAttribute('href'), /meetily/)
-        await click('#reuse .actions .line')
+        await click('#why-nimi a[href*="/home/#reuse"]')
         await at('#reuse[data-ready]').waitFor()
-        assert.equal(await p.locator('#reuse select').nth(1).inputValue(), 'meetily')
+        await p.locator('#reuse select').nth(1).selectOption('meetily')
+        assert.match(await at('[data-extra]').innerText(), /转写/)
         await click('.duet-toggle input')
         assert.match(await at('[data-rule]').innerText(), /空项/)
         await click('.change-lang')
@@ -72,51 +69,9 @@ for (const [engine, api] of Object.entries({ chromium, webkit, firefox })) {
         assert.ok(await at('.duet-toggle input').isChecked())
         assert.match(await at('[data-extra]').innerText(), /transcri/i)
         await click('#reuse .duet-intro .pill')
-        await at('[data-checklist]').waitFor()
-        const md = await getText(() => click('[data-checklist]'))
-        assert.ok(
-          md.includes('Open Notebook') && md.includes('Meetily') && md.includes('/apps/meetily/'),
-        )
-      })
-      await test('pick a task and follow the main action through a language change', async () => {
-        for (const [i, slug] of [
-          'meetily',
-          'odd-bureau',
-          'realm-persona-studio',
-          'note-gen',
-        ].entries()) {
-          const locale = i % 2 ? 'en' : 'zh'
-          await go('/' + locale + '/#reuse')
-          await at('#reuse[data-ready]').waitFor()
-          await click('[data-pick=' + slug + ']')
-          const action = '#reuse .duet-intro .pill'
-          const dest = (lang, manual = 'https://docs.nimi.ai') =>
-            slug === 'note-gen'
-              ? manual + (lang === 'zh' ? '/zh' : '') + '/guide/second-app'
-              : web + '/' + lang + '/apps/' + slug + '/#first-task'
-          assert.equal(await at(action).evaluate((a) => a.href), dest(locale))
-          await click('.change-lang')
-          const lang = locale === 'zh' ? 'en' : 'zh'
-          await p.waitForURL(
-            (u) => u.pathname === '/' + lang + '/' && u.searchParams.get('next') === slug,
-          )
-          await at('#reuse[data-ready] [data-pick=' + slug + '][aria-pressed=true]').waitFor()
-          assert.equal(await at(action).evaluate((a) => a.href), dest(lang))
-          await click(action)
-          await p.waitForURL(dest(lang, docs))
-          if (slug === 'note-gen') await at('.practice a[download]').waitFor()
-          else {
-            await at('#first-task').waitFor()
-            assert.equal(
-              await at('#first-task .eyebrow').innerText(),
-              await at('.product-intro h1').innerText(),
-            )
-            assert.equal(await at('#first-task a[href="#install"]').count(), 1)
-            assert.ok((await at('#first-task p').innerText()).trim().length > 8)
-          }
-          await p.goBack()
-          await at('#reuse[data-ready] [data-pick=' + slug + '][aria-pressed=true]').waitFor()
-        }
+        await at('#return-app').waitFor()
+        assert.match(await at('#return-app').innerText(), /Open Notebook/)
+        assert.match(await at('#return-app').innerText(), /Meetily/)
       })
       await test('different capabilities, invalid and old links', async () => {
         await go('/en/home/?first=voicestudio&next=meetily#reuse')
@@ -129,68 +84,21 @@ for (const [engine, api] of Object.entries({ chromium, webkit, firefox })) {
         await a.click()
         await at('[data-compare=note-gen]:visible').waitFor()
       })
-      await test('two app checklist allows only their shared platform', async () => {
-        await go('/en/download/?app=open-notebook&next=voicestudio#next')
-        await at('[data-checklist]').waitFor()
-        assert.match(await at('#next h2').innerText(), /VoiceStudio/i)
+      await test('Windows-only compatibility notice stays non-blocking on /download/', async () => {
+        await go('/en/download/?app=open-notebook&next=voicestudio')
+        await at('#return-app').waitFor()
+        assert.match(await at('#return-app').innerText(), /VoiceStudio/i)
+        assert.ok(await at('#mac [data-installer]').isVisible())
+        assert.ok(await at('#windows [data-installer]').isVisible())
+        assert.match(await at('#mac [data-requirement]').innerText(), /VoiceStudio/i)
         await at('[name=device]').selectOption('mac')
         assert.match(await at('.outcome').innerText(), /VoiceStudio/i)
-        assert.ok(!(await at('#mac [data-installer]').isVisible()))
-        await go('/zh/download/?app=open-notebook&next=note-gen#next')
-        const md = await getText(() => click('[data-checklist]'))
-        assert.ok(md.includes('guide/second-app') && md.includes('NoteGen') && md.includes('七位新顾客'))
-      })
-      await test('a Windows-only partner narrows either order, without hiding the Mac alternative', async () => {
-        for (const lang of ['zh', 'en']) {
-          for (const pair of [
-            ['open-notebook', 'openwhispr'],
-            ['openwhispr', 'open-notebook'],
-            ['openwhispr', 'voicestudio'],
-            ['open-notebook', 'note-gen'],
-          ]) {
-            await go('/' + lang + '/download/?app=' + pair[0] + '&next=' + pair[1])
-            await at('[data-checklist]').waitFor()
-            const intro = await at('#return-app span').innerText()
-            const both = pair.includes('note-gen')
-            assert.match(intro, /Windows/)
-            assert.equal(intro.includes('macOS'), both)
-            assert.equal(await at('#mac [data-installer]').isVisible(), both)
-            assert.ok(await at('#windows [data-installer]').isVisible())
-            await at('[name=device]').selectOption('mac')
-            await at('[name=version]').selectOption('yes')
-            assert.equal(await at('#mac [data-installer]').isVisible(), both)
-            assert.equal(await at('#windows [data-installer]').isVisible(), false)
-            if (!both) {
-              assert.match(await at('.outcome').innerText(), /OpenWhispr/)
-              if (pair.includes('voicestudio'))
-                assert.match(await at('.outcome').innerText(), /VoiceStudio/)
-            }
-            await at('[name=device]').selectOption('windows')
-            await at('[name=version]').selectOption('yes')
-            assert.ok(await at('#windows [data-installer]').isVisible())
-            assert.ok(!(await at('#mac [data-installer]').isVisible()))
-            const md = await getText(() => click('[data-checklist]'))
-            assert.ok(md.includes(intro.split(lang === 'zh' ? '。' : '.')[0]))
-            assert.equal(md.includes('macOS'), both)
-          }
-        }
+        assert.ok(await at('#mac [data-installer]').isVisible())
         await go('/zh/download/?app=openwhispr&next=open-notebook')
         await at('[name=device]').selectOption('mac')
         await click('.outcome a[href*="app=open-notebook"]')
         await p.waitForURL(web + '/zh/download/?app=open-notebook#check')
-        await at('#mac [data-installer]').waitFor()
-        assert.doesNotMatch(await at('#next h2').innerText(), /OpenWhispr/)
-        for (const pair of [
-          'deeptutor&next=open-notebook',
-          'open-notebook&next=deeptutor',
-          'open-notebook&next=retired',
-        ]) {
-          await go('/en/download/?app=' + pair)
-          await at('[data-checklist]').waitFor()
-          assert.match(await at('#return-app span').innerText(), /Only the first app/)
-          assert.doesNotMatch(await at('#next h2').innerText(), /\+/)
-          assert.ok(await at('#mac [data-installer]').isVisible())
-        }
+        assert.doesNotMatch(await at('#return-app').innerText(), /OpenWhispr/)
       })
       await test('task, topic and direct guest destination', async () => {
         await go('/zh/apps/#browse')
@@ -207,7 +115,7 @@ for (const [engine, api] of Object.entries({ chromium, webkit, firefox })) {
         assert.deepEqual((await ids()).sort(), notes.sort())
         await go('/zh/apps/?platform=guest#browse')
         const keys = await ids()
-        assert.deepEqual(keys.slice(0, 3), ['note-gen', 'storybook', 'open-pencil'])
+        assert.deepEqual(keys.slice(0, 4), ['note-gen', 'open-pencil', 'storybook', 'drawnix'])
         assert.ok(keys.includes('note-gen') && !keys.includes('open-notebook'))
         for (const key of keys) {
           assert.equal(guests[key]?.access, 'guest-preview')
@@ -300,44 +208,12 @@ for (const [engine, api] of Object.entries({ chromium, webkit, firefox })) {
         await at('html[lang^=en] .stack-small').waitFor()
         assert.ok(await at('.stack-small td').evaluate((el) => el.clientWidth >= 110))
       })
-      await test('a reply is my text, not a generated conversation', async () => {
-        await go('/zh/characters/wen-xi/')
-        await click('.bio [data-try]')
-        const f = p.frameLocator('.preview-dialog iframe')
-        await f.getByText('读开场白，写一句回信', { exact: true }).click()
-        const field = f.locator('textarea:visible').first()
-        const text = '我今天只看到一只海鸥。'
-        await field.fill(text)
-        await field.press('Enter')
-        await f.getByText('仅本次可见 · 没有自动回复').waitFor()
-        await p.waitForTimeout(950)
-        assert.equal(await f.locator('.zhiyu-chat-canvas__stream-footer').count(), 0)
-        const saved = await getText(() => f.locator('.private-line button').click())
-        assert.equal(saved, text)
-        assert.ok(!p.url().includes(encodeURIComponent(text)))
-      })
-      await test('early preview is labelled and guide stays outside workspace', async () => {
-        await go('/en/play/?try=home')
+      await test('Home preview is free-explore without forced Zhiyu guide', async () => {
+        await go('/en/home/?try=home')
         const f = p.frameLocator('iframe.live')
-        await f.locator('.tour-strip').waitFor()
-        for (let step = 0; step < 3; step++) {
-          const buttons = f.locator('.story-continuity-tab')
-          assert.equal(await buttons.count(), 3)
-          assert.ok(
-            await buttons.evaluateAll((a) =>
-              a.every(
-                (el) =>
-                  el.getBoundingClientRect().right <= innerWidth + 1 &&
-                  el.scrollWidth <= el.clientWidth + 2,
-              ),
-            ),
-          )
-          const win = await f.locator('.story-stage-window').boundingBox()
-          const strip = await f.locator('.tour-strip').boundingBox()
-          assert.ok(win.y + win.height <= strip.y + 2)
-          await f.locator('.tour-strip button').first().click()
-        }
-        await f.locator('[data-guide-step=done]').waitFor()
+        await f.locator('.demo-home-frame').waitFor()
+        assert.equal(await f.locator('.tour-strip').count(), 0)
+        assert.equal(await f.locator('.story-continuity-bar').count(), 0)
       })
       console.log(id, log.length, 'passed', failures.length, 'failed')
       await p.close()

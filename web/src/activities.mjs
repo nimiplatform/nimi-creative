@@ -14,7 +14,7 @@ import {
   lead,
   copy,
 } from './view.mjs'
-import { launch } from './experiences.mjs'
+import { webLaunch } from './first-task.mjs'
 
 // Ordered by the fit of one actual operation, independent of source or release order.
 // Extra contracts describe a particular task, not blanket model requirements.
@@ -97,7 +97,7 @@ export function activities() {
         '选一段十秒的对白，试着把第一句的起点移到说话人开口的那一帧。',
         'Take ten seconds of dialogue. Align the first caption with the first spoken frame.',
       ),
-      'examples/videolingo',
+      'capabilities#audio.transcribe',
       [
         [
           'opencut',
@@ -315,10 +315,10 @@ export function taskPage(task) {
    ) => `<article><a href="${url(a.path)}">${img(thumb(a.art, 680), a.name)}</a>
  <div><span class="eyebrow">${i === 0 ? t('先试这一款', 'Try this first') : t('另一种需要', 'Another approach')}</span><h2>${a.name}</h2><p>${reason}</p>
  <small>${t('这一步可用', 'For this step')} · ${requires.map((k) => caps[k].name).join(' · ')}</small>
- <div class="actions">${launch(a.path, t('用样例试玩', 'Try sample'))}${line(a.path, t('查看使用条件', 'Check requirements'))}</div></div></article>`,
+ <div class="actions">${a.guest ? webLaunch(a) + line(a.path, t('查看应用', 'View app')) : pill(a.path, t('查看应用', 'View app')) + (a.canOpenWeb ? webLaunch(a, false) : '')}</div></div></article>`,
  )}</div>
  <div class="actions">${pill('compare?task=' + id + '&ids=' + options.map((o) => o.app.id).join(','), t('检查我的设备和模型', 'Check device & models'))}${line(subject, t('看一个相关实例', 'See an example'))}</div>
- <p class="note">${t('按这件事的具体步骤选出。试玩使用预设材料，不会访问你的资料。正式操作还需核对每款应用与模型的条件。', 'Selected for specific steps in this task. Previews use sample material. Check app and model requirements before working with your files.')}</p></div>`,
+ <p class="note">${t('按这件事的具体步骤选出。正式使用前请核对每款应用与模型的条件。', 'Selected for specific steps in this task. Check app and model requirements before working with your files.')}</p></div>`,
   }
 }
 export const taskList = () =>
@@ -330,8 +330,8 @@ const paired = () => [
     t('给海鸥做一张报表', 'A spreadsheet for seagulls'),
     t('编辑选读', 'Editorial link'),
     t(
-      '拿画面中的 18 和 11 试算一次，带着记录在本站试玩。',
-      'Try a calculation with the two counts from the gallery. Bring the result into the sample notebook.',
+      '拿画面中的 18 和 11 试算一次，比较两岸的观察频率。',
+      'Try a calculation with the two counts from the gallery.',
     ),
     'characters/wen-xi',
   ],
@@ -384,25 +384,6 @@ const paired = () => [
     t('一位忍不住记录海鸥起飞时间的旅客。', 'Meet a visitor who charts seagull takeoffs.'),
     'characters/wen-xi',
   ],
-  [
-    'examples/zhiyu',
-    'characters/ye-xiaoman',
-    t('夜市里的叶小满', 'Ye Xiaoman at the market'),
-    t('出现在演示中', 'Featured in this example'),
-    t('从灯笼聊起，再读星河渡的故事。', 'Meet the vendor from the lantern example.'),
-    'characters/ye-xiaoman',
-  ],
-  ...['examples/avatar', 'examples/utopia', 'examples/harness'].map((path) => [
-    path,
-    'characters/heguan',
-    t('禾罐', 'Heguan'),
-    t('出现在演示中', 'Featured in this example'),
-    t(
-      '同一位砖画创作者，在不同场合以不同的方式出现。',
-      'A tile artist who appears in several settings.',
-    ),
-    'characters/heguan',
-  ]),
 ]
 export function connections(a) {
   const matches = paired().filter(([path, target]) => path === a.path || target === a.path)

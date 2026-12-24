@@ -1,42 +1,6 @@
 // Hash fragments don't travel in HTTP requests. Resolve old bookmarks before
 // initializing any controls, so button state, language switching and Back agree.
 const { page, lang } = document.body.dataset
-function expireWeb() {
-  let changed = false
-  for (const button of document.querySelectorAll('a[data-live-until]')) {
-    if (Date.now() < Number(button.dataset.liveUntil)) continue
-    const info = document.createElement('span')
-    info.className = 'note'
-    info.textContent = lang === 'zh' ? '网页入口待重新核对。' : 'Web entry awaiting a fresh check.'
-    const card = button.closest('.app-card')
-    if (card) {
-      changed = true
-      card.querySelector('.guest-mark')?.remove()
-      card.querySelector('.scope-preview')?.remove()
-      card.dataset.platform = card.dataset.platform
-        .split(' ')
-        .filter((k) => k !== 'web' && k !== 'guest')
-        .join(' ')
-      card.dataset.guestOrder = '0'
-    }
-    button.replaceWith(info)
-  }
-  if (changed) document.dispatchEvent(new Event('previewState'))
-}
-expireWeb()
-window.addEventListener('pageshow', expireWeb)
-document.addEventListener('visibilitychange', expireWeb)
-document.addEventListener(
-  'click',
-  (e) => {
-    const a = e.target.closest('a[data-live-until]')
-    if (a && Date.now() >= Number(a.dataset.liveUntil)) {
-      e.preventDefault()
-      expireWeb()
-    }
-  },
-  true,
-)
 const current = new URL(location.href)
 const routes = {
   '': {
@@ -68,7 +32,7 @@ const routes = {
     topology: 'platform/#continuity',
     trust: 'trust/',
     'mind-tab-context': 'home/?try=home#desktop',
-    'mind-tab-projection': 'examples/avatar/',
+    'mind-tab-projection': 'home/?try=home&app=nimi.avatar#desktop',
     'mind-tab-memory': 'home/#companion',
     'mind-tab-delegation': 'platform/#permission',
     'mind-tab-utopia': 'home/#everyday',

@@ -83,7 +83,11 @@ for (const item of listing) {
       Date.parse(candidate.checked) + 30 * 86400000 <= Date.now()
     )
       review('browser-check')
-    if (candidate?.access === 'guest-preview' && guest[s]?.version !== a.web.version)
+    const guestReady =
+      Array.isArray(guest[s]?.description) &&
+      guest[s].description.length === 2 &&
+      guest[s].description.every((line) => typeof line === 'string' && line.trim())
+    if (candidate?.access === 'guest-preview' && (!guestReady || entry[s]?.access !== 'guest-preview'))
       review('guest-scope-zh-en')
   }
   if (!same(prior, a)) {

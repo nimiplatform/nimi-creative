@@ -23,7 +23,6 @@ export function fieldnotes() {
  <div>${t('东岸', 'East')}<span><i></i></span><strong>11</strong></div></div>
  <p aria-live="polite" data-observation></p>
  <small>${t('观察时长是本站的假设。记录频率还受视野、天气和重复计数影响。', 'The time periods are hypothetical. Visibility, weather and repeat sightings can affect the rates.')}</small>
- <div class="actions"><button class="pill" data-record aria-haspopup="dialog">${t('把记录带进试玩', 'Take notes in the demo')}${I('right')}</button>${copy(t('分享这次试算', 'Share scenario'), 'field')}</div>
- <small>${t('仅将这组数字和假设放进本站的 Open Notebook 样例。可继续写、下载 Markdown。', 'Copy these counts and assumptions into this site’s Open Notebook sample. Edit and export Markdown.')}</small>
+ <div class="actions">${line(a.path, t('查看 Open Notebook', 'View Open Notebook'))}${copy(t('分享这次试算', 'Share scenario'), 'field')}</div>
  </div></article>`
 }

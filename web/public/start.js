@@ -1,5 +1,5 @@
 import { desktopPlan } from './desktop.js'
-// The app choice is a public slug. Device answers stay on this page.
+// The app choice is a public slug. Device checks are purely advisory and never hide valid installers.
 const $ = (q) => document.querySelector(q),
   zh = document.body.dataset.lang === 'zh',
   t = (z, e) => (zh ? z : e)
@@ -26,7 +26,7 @@ const fitText = next
         )
       : t('两款桌面版均支持 ' + platforms + '。', 'Both desktop apps support ' + platforms + '.')
   : pc.length
-    ? t('桌面版支持 ' + platforms + '。', 'Available on ' + platforms + '.')
+    ? t('桌面版支持 ' + platforms + '。', 'Desktop edition supports ' + platforms + '.')
     : ''
 const unavailable =
   nextId && !next && nextId !== requested?.id
@@ -62,168 +62,41 @@ function describe() {
   const setup = webOnly
     ? requested.guest
       ? t(
-          '访客可以先在网页上试用。使用个人 AI 时再准备主电脑。',
-          'Try the guest features first. Set up a primary PC for personal AI.',
+          '该应用为网页版，浏览器免登录即可开始；这里下载的是 Nimi Home，供连接个人 AI 时使用。',
+          'This is a web app you can start without signing in. Install Nimi Home here when you want personal AI.',
         )
       : t(
-          '这款应用仅有网页版。这里提供的是主电脑需要的 Nimi。',
-          'Web edition only. This installer sets up the host computer.',
+          '当前目录暂未列出这款应用的桌面安装包。这里提供的是主电脑所需的 Nimi Home。',
+          'No desktop package is listed in the catalog for this app. This installer sets up Nimi Home on your computer.',
         )
-    : fitText + (pc.length ? t('在 Home 的「应用」里安装。', ' Install from Apps in Home.') : '')
+    : t(
+        '安装并打开 Nimi Home 后，在「应用」中搜索「' + requested.name + '」即可一键安装。',
+        'Install and open Nimi Home, then search for “' + requested.name + '” in Apps to install it.',
+      ) +
+      (fitText ? ' ' + fitText : '')
   body.textContent = [unavailable, setup].filter(Boolean).join(' ')
   const image = new Image(46, 46)
   image.alt = ''
   image.src = requested.icon
-  const headline = document.querySelector('.package-title p')
-  headline.textContent = next
-    ? t(
-        '在主电脑上安装一次 Home，就能分别添加应用。首次登录需要联网。',
-        'Install Home once on your primary computer, then add each app. First sign-in requires internet.',
-      )
-    : pc.length
-      ? t(
-          '为使用 ' + requested.name + '，先在主电脑安装 Nimi Home。首次登录需要联网。',
-          'To use ' +
-            requested.name +
-            ', install Home on your primary computer. First sign-in needs internet.',
-        )
-      : t(
-          '这是主电脑运行所需的 Home 安装包。' + requested.name + ' 通过网页使用。',
-          'This installer prepares your primary computer. ' +
-            requested.name +
-            ' runs through its web entry.',
-        )
   const group = document.createElement('div')
   group.append(title, body)
   top.append(image, group)
-  if (next && !pc.length) {
-    for (const a of plan.selected) link(top, meta.root + 'download/?app=' + a.id, a.name)
-    return
-  }
-  link(top, '#next', t('已有 Home？继续', 'Already installed? Continue'))
   if (next)
     link(
       top,
       meta.root + 'compare/?ids=' + requested.id + ',' + next.id,
       t('对照两款应用', 'Compare apps'),
     )
-  else link(top, meta.root + 'apps/' + requested.id + '/', t('返回详情', 'Back to app'))
-  if (webOnly && requested.guest) {
-    headline.textContent = t(
-      '浏览器就能试用 ' + requested.name + '。这里只下载 Home，供连接个人 AI 时使用。',
-      'You can try ' + requested.name + ' in the browser. This download is Home for personal AI.',
-    )
+  else link(top, meta.root + 'apps/' + requested.id + '/', t('返回应用介绍', 'Back to app'))
+  if (requested.guest) {
+    const web = document.createElement('a')
+    web.className = 'line'
+    web.href = requested.guest
+    web.target = '_blank'
+    web.rel = 'noopener noreferrer'
+    web.textContent = t('先打开网页版 ↗', 'Open web app ↗')
+    top.append(web)
   }
-  const card = $('#next')
-  card.hidden = false
-  const make = (tag, text, holder = card) => {
-    const el = document.createElement(tag)
-    el.textContent = text
-    holder.append(el)
-    return el
-  }
-  const intro = make('div', '')
-  make('small', t('安装之后　/　使用清单', 'AFTER SETUP　/　CHECKLIST'), intro)
-  make('h2', title.textContent, intro)
-  const bookstore = requested.id === 'open-notebook' && next?.id === 'note-gen'
-  const tasks = make('ol', '')
-  const lines = [
-    pc.length
-      ? t(
-          '打开 Home → 应用，搜索「' + requested.name + '」。核对发布者、版本和权限，再选择安装。',
-          'In Home → Apps, search for “' +
-            requested.name +
-            '”. Check the publisher, version and permissions before installing.',
-        )
-      : requested.scope,
-    t('模型要求　', 'Model requirements · ') +
-      requested.model +
-      t(
-        '。在「AI 能力」准备本地模型，或按应用允许的范围连接云服务。在 Nimi Center 核对本次选择。云服务可能收到选中的内容并计费。',
-        '. Set up a local model in AI capabilities or connect a cloud provider if the app allows it. Check your selection in Nimi Center. Providers can receive selected content and charge for use.',
-      ),
-    [requested.access, pc.length && !next ? requested.scope : ''].filter(Boolean).join(t('。', '. ')),
-    requested.goal,
-  ].filter(Boolean)
-  if (unavailable) make('p', unavailable, card)
-  if (next)
-    lines.push(
-      t('下一款，在 Home 搜索 ', 'Next, search Home for ') +
-        next.name +
-        ' · ' +
-        next.version +
-        ' · ' +
-        next.model,
-      t(
-        '检查 Nimi Center 的选择，逐项核对权限。文档需自行移交。',
-        'Review choices in Nimi Center and permissions for this app. Transfer documents yourself.',
-      ),
-      [
-        next.access,
-        bookstore
-          ? t(
-              '只带入自己选中的书店引文，检查「七位新顾客」是否有依据，保存笔记。',
-              'Bring the bookstore quote you chose, check the claim about seven new customers and save the note.',
-            )
-          : next.goal,
-      ]
-        .filter(Boolean)
-        .join(' '),
-    )
-  lines.forEach((s) => make('li', s, tasks))
-  const actions = make('div', '')
-  actions.className = 'actions'
-  const save = make('button', t('下载清单 .md', 'Save checklist .md'), intro)
-  save.className = 'pill'
-  save.dataset.checklist = ''
-  save.onclick = () => {
-    const publicPage = 'https://nimi.ai' + meta.root + 'apps/' + requested.id + '/'
-    const text = [
-      '# ' +
-        requested.name +
-        ' · ' +
-        requested.version +
-        (next ? ' + ' + next.name + ' · ' + next.version : ''),
-      'Nimi Home ' + meta.home + ' Beta',
-      ...(fitText ? [fitText] : []),
-      ...(unavailable ? [unavailable] : []),
-      ...lines.map((s, i) => i + 1 + '. ' + s),
-      publicPage,
-      ...(next
-        ? [
-            'https://nimi.ai' + meta.root + 'apps/' + next.id + '/',
-            bookstore ? meta.docs + 'guide/second-app' : next.guide,
-          ]
-        : []),
-      requested.guide,
-      meta.docs + 'guide/connection',
-    ].join('\n\n')
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }))
-    a.download = 'Nimi-' + requested.id + (next ? '-' + next.id : '') + '.md'
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(a.href), 8000)
-  }
-  if (next)
-    link(
-      actions,
-      bookstore ? meta.docs + 'guide/second-app' : meta.root + 'apps/' + next.id + '/#first-task',
-      bookstore ? t('跟着书店练习做', 'Bookstore exercise') : next.name,
-    )
-  if (next)
-    link(
-      actions,
-      meta.root + 'home/?first=' + requested.id + '&next=' + next.id + '#reuse',
-      t('核对组合', 'Review pair'),
-    )
-  link(actions, requested.guide, t('跟着步骤做', 'Step-by-step guide'))
-  link(actions, meta.docs + 'guide/connection', t('连接排障', 'Connection help'))
-  link(actions, meta.root + 'apps/' + requested.id + '/#permissions', t('核对权限', 'Permissions'))
-  if (requested.guest && Date.now() < requested.until) {
-    link(actions, requested.guest, t('先试网页版', 'Try as guest'))
-    actions.lastElementChild.dataset.liveUntil = requested.until
-  }
-  if (location.hash === '#next') requestAnimationFrame(() => card.scrollIntoView())
 }
 function refresh() {
   const d = device.value,
@@ -245,21 +118,19 @@ function refresh() {
   for (const key of ['mac', 'windows']) {
     const card = $('#' + key),
       action = card.querySelector('[data-installer]')
+    // Keep installers available whenever the release itself is valid; never hide all download options.
     if (action) action.hidden = !valid
     card.classList.toggle('compatible', !!selected && d === key)
     const absent = plan.bySystem[key].missing
-    const extra = absent.length > 0
-    card.querySelector('[data-requirement]').textContent = extra
+    card.querySelector('[data-requirement]').textContent = absent.length
       ? t(
-          names(absent) + ' 没有此系统的桌面发行。',
-          names(absent) +
+          '提示：' + names(absent) + ' 暂无此系统的桌面版（仍可下载 Nimi Home 用于其他应用）。',
+          'Note: ' +
+            names(absent) +
             (absent.length === 1 ? ' has' : ' have') +
-            ' no desktop edition for this system.',
+            ' no desktop edition for this OS (you can still install Nimi Home for other apps).',
         )
       : ''
-    if (action && valid) {
-      action.hidden = extra || blocked || (!!d && key !== d)
-    }
   }
   out.classList.toggle('mismatch', blocked)
   out.replaceChildren()
@@ -271,21 +142,24 @@ function refresh() {
     )
   else if (picked && !requested)
     say(
-      '请先返回目录确认应用，或仅查看 Nimi 安装包。',
-      'Check the catalog or view the Nimi installer on its own.',
+      '请先返回目录确认应用，或直接下载上方 Nimi Home 安装包。',
+      'Check the catalog or download Nimi Home above.',
     )
   else if (offline.checked)
-    say('先不要安装。首次使用必须联网登录。', 'Wait to install. First sign-in requires internet access.')
+    say(
+      '首次登录 Nimi Home 需要联网；登录并准备好本地模型后，部分本地任务可离线继续。',
+      'First sign-in to Nimi Home requires internet. After setup, local tasks can run offline.',
+    )
   else if (d === 'phone')
     say(
-      '手机可以浏览和试玩。要使用自己的 AI 环境，还需一台支持的主电脑。',
-      'Browse and try samples on your phone. You need a supported computer for your own AI environment.',
+      '手机可以直接使用免登录网页应用和在线试玩。运行自己的本地 AI 环境需要一台支持的主电脑。',
+      'Use web apps and online preview on your phone. A supported computer is needed for your own AI host.',
     )
   else if (d === 'other' || !d) out.textContent = first
   else if (!system)
     say(
-      '目前没有适用的官方安装包。可以查询原项目支持的设备。',
-      'No installer is available for this system. Check the upstream app for alternatives.',
+      '当前系统暂未提供官方安装包，仍可为其他电脑下载上方安装包，或查看原项目支持的平台。',
+      'No official installer is available for this OS yet. You can still download for another computer above.',
     )
   else if (mismatch) {
     out.textContent =
@@ -298,7 +172,7 @@ function refresh() {
       )
     if (available.length) {
       const a = available[0]
-      out.append(t(a.name + ' 有对应版本。', ' ' + a.name + ' is available on this platform.'))
+      out.append(t(' ' + a.name + ' 有对应版本。', ' ' + a.name + ' is available on this platform.'))
       link(
         out,
         meta.root + 'download/?app=' + a.id + '#check',
@@ -306,13 +180,16 @@ function refresh() {
       )
     }
   } else if (version.value === 'no')
-    say('当前系统低于最低版本，请先不要安装。', 'Your OS is below the minimum supported version.')
+    say(
+      '当前系统低于最低版本要求，建议先升级系统后再安装。',
+      'Your OS is below the minimum supported version. Upgrade your OS before installing.',
+    )
   else if (selected) {
     say(
-      '符合所列系统条件。还需核对模型的硬件要求。',
-      'Your system meets these requirements. Check the hardware needs of your model too.',
+      '符合所列系统条件。还需核对所选本地模型的硬件要求。',
+      'Your system meets these requirements. Check hardware needs for your chosen local models too.',
     )
-    link(out, '#' + d, t('查看安装包', 'View installer'))
+    link(out, '#' + d, t('定位安装包', 'Jump to installer'))
   } else out.textContent = first
   if (valid && blocked) {
     if (requested) {
@@ -348,15 +225,15 @@ function refresh() {
           ? t('查看其他版本与来源', 'Other editions and sources') +
               ' · ' +
               (missing[0] || requested).name
-          : t('回到原应用与来源', 'Original app & sources'),
+          : t('回到应用介绍与来源', 'Back to app & sources'),
       )
-    } else link(out, meta.root + 'play/', t('免安装试玩', 'Try a demo'))
+    } else link(out, meta.root + 'home/#desktop', t('在线试玩 Nimi Home', 'Try Nimi Home online'))
   }
   const clear = $('[data-reset-check]')
   clear.hidden = !blocked && !d && !offline.checked && !picked
   clear.textContent = picked
-    ? t('查看全部 Nimi 安装包', 'All Nimi installers')
-    : t('为另一台电脑下载', 'Choose another computer')
+    ? t('清除应用筛选', 'Clear app context')
+    : t('重置核对条件', 'Reset check')
   clear.onclick = () => {
     if (picked) {
       location.assign(meta.root + 'download/')

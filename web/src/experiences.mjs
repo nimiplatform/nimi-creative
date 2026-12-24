@@ -298,75 +298,40 @@ export function experiences() {
   }
   registry.home = {
     path: 'home',
-    name: t('Home 早期原型', 'Early Home prototype'),
+    name: t('Nimi Home 试玩', 'Nimi Home preview'),
     type: 'home',
     tip: t(
-      '早期界面示例。试发消息再切回 Home。0.4.0 不预装织羽。',
-      'Earlier interface. Try a message, then return to Home. Version 0.4.0 no longer bundles Zhiyu.',
+      '在试玩版 Nimi Home 中自由探索 55 款交互样例、模型配置与伙伴对话（使用示例数据）。',
+      'Explore 55 interactive app samples, model settings and companions inside Nimi Home (sample data).',
     ),
   }
   return registry
 }
 const splitModes = () => [
-  ['home', 'Nimi Home', t('在两个窗口接着聊', 'One chat, two windows')],
-  ['apps', labels.apps, t('找一款应用，亲手试试', 'Find a tool and try it')],
+  ['home', 'Nimi Home', t('浏览桌面总览与伙伴对话', 'Browse the Home workspace & chat')],
+  ['apps', labels.apps, t('探索 55 款交互应用样例', 'Explore 55 interactive app samples')],
   [
     'explore',
     t('认识伙伴', 'Meet a companion'),
-    t('从故事世界里找一个人', 'Find someone in a story world'),
+    t('从故事世界里发现角色', 'Discover characters from story worlds'),
   ],
   [
     'runtime',
     t('模型与服务', 'Models & services'),
-    t('查看本地模型和云服务', 'Explore models and providers'),
+    t('查看本地模型和云服务配置', 'Explore local models and cloud services'),
   ],
   [
     'integrations',
     t('连接与授权', 'Connections'),
-    t('看看怎样管理访问权限', 'Manage access to integrations'),
+    t('查看应用与远程访问权限', 'Inspect app and remote access grants'),
   ],
 ]
 export function homeDesk() {
-  return `<section id="desktop" class="wrap home-entrances"><div><span class="eyebrow">${t('交互样例 · 非当前安装界面', 'Illustration · Earlier interface')}</span><h2>${t('早期桌面原型', 'An earlier desktop')}</h2>
- <p>${t('回看把同一段对话放进两个窗口的实验。这里预装了织羽，当前版本可以直接在 Home 聊天。', 'See how one conversation worked in two windows. This prototype includes Zhiyu. Today you can chat directly in Home.')}</p>
- ${line('play', t('全部应用试玩', 'All app previews'))}</div>
+  return `<section id="desktop" class="wrap home-entrances"><div><span class="eyebrow">${t('交互试玩 · 无需安装', 'Interactive preview · No install')}</span><h2>${t('在线试玩 Nimi Home', 'Try Nimi Home online')}</h2>
+ <p>${t('无需注册和下载，在浏览器里直接感受 Nimi Home 的完整交互——自由浏览 55 款应用样例、切换本地与云端模型、认识伙伴与管理授权。', 'Explore Nimi Home in your browser without signing in—browse 55 interactive app samples, inspect local and cloud models, meet companions and check permissions.')}</p>
+ <div class="actions">${launch('home', t('试玩 Nimi Home', 'Try Nimi Home'))}${line('download', t('下载正式桌面版', 'Download desktop app'))}</div></div>
  <div>${join(splitModes(), ([key, label, tip]) => `<button class="desk-choice" data-try="home" data-surface="${key}" aria-haspopup="dialog"><b>${label}</b><span>${tip}</span>${I('right')}</button>`)}</div>
  </section>`
-}
-export function play() {
-  const title = t('试玩间', 'Playground'),
-    desc = t(
-      '探索 Nimi Home 和 ' +
-        Object.keys(source.previews).length +
-        ' 款应用的样例。这里的操作不会改动正式应用。',
-      'Explore Nimi Home and ' +
-        Object.keys(source.previews).length +
-        ' app previews with sample material. Your account and installed apps stay untouched.',
-    )
-  const prompts = hints()
-  const focus = [
-    'examples/zhiyu',
-    'apps/odd-bureau',
-    'apps/realm-persona-studio',
-    'apps/open-notebook',
-    'examples/readest',
-    'apps/storybook',
-  ]
-  const items = [
-    ...focus.map((k) => all[k]),
-    ...[...apps, ...examples].filter((a) => !focus.includes(a.path)),
-  ].filter((a) => a && hasPreview(a.path))
-  return {
-    path: 'play',
-    title,
-    desc,
-    cover: '/art/kit.webp',
-    body: `<section class="play-start"><div class="wrap">
- <div><span class="eyebrow">${t('不用登录 · 不调用真实模型', 'No sign-in · No live model')}</span><h1>${title}</h1><p>${desc}</p><div class="actions">${launch('home', t('早期 Home 原型', 'Early Home prototype'))}${line('platform#lab', t('去能力实验室', 'Capability lab'))}${line('apps?platform=guest#browse', t('去真实网页应用', 'Try the web apps'))}</div></div>
- <div class="toys">${join(['examples/utopia', 'apps/realm-world-studio', 'apps/odd-bureau'], (key, i) => `<button data-try="${demoID(key)}" aria-label="${t('试玩 ', 'Try ') + all[key].name}">${img(thumb(all[key].art, 680), '', '', true)}<b>${all[key].name}${I('play')}</b></button>`)}</div></div></section>
- <section class="wrap block browse" id="shelf" data-browser>${filters(control('origin', { app: t('已列入发行目录', 'Listed releases'), study: t('其他示例', 'Other previews') }, t('全部试玩', 'All previews')), line('apps', t('查看正式发行', 'Browse releases')), t('找应用或操作，如「高亮」', 'Find an app or action, e.g. highlight'))}
- <div class="demo-shelf">${join(items, (a) => `<article data-item data-origin="${a.app_id ? 'app' : 'study'}" data-text="${esc([a.name, a.alias, a.id, a.line, prompts[a.id]].join(' '))}"><button data-try="${demoID(a.path)}" aria-label="${esc(t('试玩 ', 'Try ') + a.name)}" aria-haspopup="dialog">${img(thumb(a.art, 680))}${I('play')}</button><div><h3>${esc(a.name)}</h3><p>${prompts[a.id]}</p>${line(a.path, a.app_id ? t('详情与获取', 'Get the app') : t('示例说明', 'About the preview'))}</div></article>`)}</div></section>`,
-  }
 }
 export function lab() {
   const choices = Object.keys(source.capabilities)

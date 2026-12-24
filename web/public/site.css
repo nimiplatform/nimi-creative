@@ -596,13 +596,10 @@ footer {
 }
 .tools .menu,
 .menu i:last-child,
-.open .menu i:first-child,
-.tools .go-home,
-.front .mast:not(.scrolled) .get {
+.open .menu i:first-child {
   display: none;
 }
-.open .menu i:last-child,
-.front .mast:not(.scrolled) .go-home {
+.open .menu i:last-child {
   display: inline-flex;
 }
 #menu {

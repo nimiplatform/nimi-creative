@@ -106,9 +106,7 @@ export function checkCatalog(snapshot) {
       if (record.verified && record.access === 'guest-preview') {
         const row = guestTasks[slug]
         assert.ok(
-          row?.version === record.version &&
-            row.description?.length === 2 &&
-            row.description.every((s) => s.trim()),
+          row?.description?.length === 2 && row.description.every((s) => s.trim()),
           slug + ' guest scope needs review',
         )
       }

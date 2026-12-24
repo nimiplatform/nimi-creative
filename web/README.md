@@ -4,28 +4,29 @@
 
 这里是 nimi.ai 公开网站的正式工程。开发、构建和部署都以本目录为起点。网站自身的规划和工程资料在 [docs/](docs/plan.md)，产品文档的独立工作区在仓库根目录。
 
-[中文首页](http://localhost:4414/zh/)　[English](http://localhost:4414/en/)　[试玩间](http://localhost:4414/zh/play/)　[两款应用](http://localhost:4414/zh/home/#reuse)　[早期 Home 原型](http://localhost:4414/zh/play/?try=home)　[能力实验室](http://localhost:4414/zh/platform/#lab)　[写一张卡片](http://localhost:4414/zh/create/?tab=story&from=works/bookshop#draft)
+[中文首页](http://localhost:4414/zh/)　[English](http://localhost:4414/en/)　[试玩 Nimi Home](http://localhost:4414/zh/home/?try=home)　[两款应用](http://localhost:4414/zh/home/#reuse)　[能力实验室](http://localhost:4414/zh/platform/#lab)　[写一张卡片](http://localhost:4414/zh/create/?tab=story&from=works/bookshop#draft)
 
 ![海岸](proofs/value/coast.jpg)
 
-本阶段的交付依据见[收尾验收](docs/acceptance.md)和[集成条件](docs/handoff.md)。按访问目的复看[设备组合](http://localhost:4414/zh/download/?app=open-notebook&next=openwhispr)、[任务选择](http://localhost:4414/zh/#reuse)与[自然语言搜索](http://localhost:4417/zh/)。
+本阶段的交付依据见[收尾验收](docs/acceptance.md)和[集成条件](docs/handoff.md)。按访问目的复看[设备组合](http://localhost:4414/zh/download/?app=open-notebook&next=openwhispr)、[两款应用复用](http://localhost:4414/zh/home/#reuse)与[自然语言搜索](http://localhost:4417/zh/)。
 
-上一轮从[装好之后，能多做什么](docs/value.md)开始。用[复用检查](src/reuse.mjs)挑两款应用，下载一张安装清单，去[书店练习](http://localhost:4417/zh/guide/second-app)核对一段文字。正式目录滚动发布，数量以[本次核准版本](docs/release-facts.md)为准。
+上一轮从[装好之后，能多做什么](docs/value.md)开始。用[复用检查](src/reuse.mjs)挑两款应用，去[书店练习](http://localhost:4417/zh/guide/second-app)核对一段文字。正式目录滚动发布，数量以[本次核准版本](docs/release-facts.md)为准。
 
-本地独立的双语静态网站。页面与检索数量随目录更新，构建和 `npm run test:contract` 输出当批数量。页面由 Node 生成，浏览器用原生 JavaScript 处理检索、比较、分享与创作。需要具体示例时，再按需加载本项目内的 React 试玩窗口。账号、主电脑、正式安装包和独立应用由各自的服务提供。没有部署，没有接入真实用户数据。
+本地独立的双语静态网站。页面与检索数量随目录更新，构建和 `npm run test:contract` 输出当批数量。页面由 Node 生成，浏览器用原生 JavaScript 处理检索、比较、分享与创作。需要体验 Nimi Home 或能力样例时，再按需加载本项目内的 React 试玩窗口；全部 55 款交互样例统一收敛在 Nimi Home 试玩环境内打开，不再单独对外暴露独立试玩页。账号、主电脑、正式安装包和独立应用由各自的服务提供。没有部署，没有接入真实用户数据。
 
-2026 年 12 月 17 日，Web 04 承接原站的公开页面与交互，随后提升为仓库的 `web/`，保留全部 446 个双语地址。Web 04 是历史版本名。后续迭代直接在这里进行。登录与个人控制台仍由正式系统提供。旧链接、数据和托管行为请看[迁移说明](docs/migration.md)，可逐条对照[迭代前审计](docs/public-site-audit/README.md)。当前内容与发布边界见[集成交接](docs/handoff.md)，未成立的联合产品需求见[内部研究](docs/research.md)。以上资料和归档均在 Web 根目录之外。正式托管只使用审核通过的 `dist/`。
+2026 年 12 月 17 日，Web 04 承接原站的公开页面与交互，随后提升为仓库的 `web/`。后续迭代直接在这里进行，已退出的 `/play/`、`/examples/*` 等旧入口通过 308 重定向平稳承接到正式应用介绍页或 Nimi Home 试玩。登录与个人控制台仍由正式系统提供。旧链接、数据和托管行为请看[迁移说明](docs/migration.md)，可逐条对照[迭代前审计](docs/public-site-audit/README.md)。当前内容与发布边界见[集成交接](docs/handoff.md)，未成立的联合产品需求见[内部研究](docs/research.md)。以上资料和归档均在 Web 根目录之外。正式托管只使用审核通过的 `dist/`。
 
 ## 先试一次
 
 - [改一页毕业纪念册](http://localhost:4414/zh/works/paper-plane/)。给纸飞机找个落点。下载自己的 HTML，在离线浏览器另存第二份。或打开[已经做好的样张](proofs/continue/page-17.html)与[不含批注的清样](proofs/continue/print.pdf)。
 - [换工具后会发生什么](http://localhost:4414/zh/trust/#continuity) · [离开 Nimi 以前](http://localhost:4417/zh/guide/leave) · [开发者退出评估](http://localhost:4417/zh/build/independence)
 - 本轮范围、真实访客体验和验收限制见[继续工作专项记录](docs/continuity.md)。
-- [从旧目录链接开始](http://localhost:4414/apps?lang=zh&carrier=hosted-web&os=macos&sort=updated)。进入 Open Notebook，在「权限与数据」里打开 Home 示例。退出后仍在详情，返回目录会定位原卡片。
+- [从旧目录链接开始](http://localhost:4414/apps?lang=zh&carrier=hosted-web&os=macos&sort=updated)。进入 Open Notebook 查看桌面版安装与网页版连接条件，返回目录会定位原卡片。
+- [试玩 Nimi Home](http://localhost:4414/zh/home/?try=home)。在 Home 的「应用」中打开 NoteGen 改写笔记，关闭应用再重新打开，核对当前标签页的会话暂存；点击顶栏复制链接，打开分享链接仍停留在 Nimi Home 试玩环境内。
 - [两间书房](http://localhost:4414/zh/developers/#readers)可以分别操作。[一份 PDF](http://localhost:4414/zh/platform/#permission)可以单独撤回翻译或选词授权。二者都用预设材料。
 - [逛鲸骨邮局](http://localhost:4414/zh/worlds/?world=whalebone-post#worlds)，或在[极地等一场极光](http://localhost:4414/zh/home/?habitat=polar-station&sky=changed#everyday)。天气可以分享，个人相处设置不会出现在链接里。
-- 在[闻溪的档案](http://localhost:4414/zh/characters/wen-xi/)听一句样音，进入织羽，换一个人再复制试玩链接。链接只带公共入口。
-- 在[白鹭观察](http://localhost:4414/zh/collections/fieldnotes/#field)改变西岸观察时长，带着记录进入 Open Notebook 的本地笔记页，补写并下载。
+- 在[闻溪的档案](http://localhost:4414/zh/characters/wen-xi/)听一句样音。
+- 在[白鹭观察](http://localhost:4414/zh/collections/fieldnotes/#field)改变西岸观察时长，比较折算结果并复制带假设参数的链接。
 - 从[做一个角色](http://localhost:4414/zh/tasks/character/)进入比较，选择 Mac，勾选已有能力。下载一份可在另一台设备上阅读的核对清单。
 - 从[书店的一个分支](http://localhost:4414/zh/works/bookshop/#part-2)开始写作。试试[样稿](proofs/idea.md)，把它下载到本地，在创作页选择“打开本站草稿”，或查看[导出的卡片](proofs/idea.png)。下载的完整草稿可继续编辑，试玩窗口里另存的纯文本副本不会回写。
 

@@ -86,8 +86,8 @@ export function trust() {
       'directory',
       t('为什么我会看到这款应用？', 'Why am I seeing this app?'),
       t(
-        '目录按公开发行清单的顺序展示。单选访客体验时，先列出三项本站编辑试过的任务。筛选按设备、分类、来源和声明的能力。搜索匹配名称、用途和任务。输入完整的场景标签可以得到同一组结果，默认突出直接匹配的工具。相近应用优先同类与共同能力。任务指南按具体操作选例；专题由本站编辑编排，题材相关不表示软件互通。没有广告、付费排名或停留时长加权。',
-        'The catalog follows the public snapshot order. The guest filter leads with three tasks tried by our editors. Filters use device, category, origin and declared capabilities. Search uses names, topics and tasks. Exact topic searches return the same set as that filter, with direct matches highlighted first. Related apps use shared categories and capabilities. Task guides match specific actions. Editorial links do not imply an integration. No ads, paid ranking or dwell-time boosts.',
+        '目录按公开发行清单的顺序展示。单选免登录网页版时，先列出四款常见工具。筛选按使用方式、分类、系统、来源和声明的能力。搜索匹配名称、用途和任务。没有广告、付费排名或停留时长加权。',
+        'The catalog follows the public snapshot order. The no-login filter leads with four everyday apps. Filters use edition, category, OS, origin and declared capabilities. Search uses names, topics and tasks. No ads, paid ranking or dwell-time boosts.',
       ),
       'apps',
     ],
@@ -152,7 +152,7 @@ export function sources() {
     body: `<div class="wrap block">${lead('Nimi · ' + revision.date, title, desc)}
  <div class="essay source-intro"><p>${t('本版应用信息与原署名来自 Nimi 公开应用目录及详情。版本以这里展示的快照为准，获取时请核对实际发布状态和应用声明。部分项目仅列出组织或仓库，未自行推断个人作者。', 'App data and credit lines are from Nimi’s public catalog. Check live versions and declarations before installing. Where only an organization or repository is known, individual credit is left open.')}</p>
  <p>${t('人物小传、原声和世界设定来自 Nimi Home 与织羽的公开演示。试玩使用公开的演示材料。未公开的作者与私聊不在此列。专题、书店短篇和立体场景由本站创作。', 'Character notes, voices and settings come from the public Nimi Home and Zhiyu demos. The playground uses the original site’s interactive examples. The collections, bookshop story and miniature scenes are original to this site.')}</p>
- <p>${t('试玩中的账号和模型均为示例。创作卡在当前标签页暂存，只有你核对并选择后，创作文字或白鹭试算记录的副本才会交给本站的 NoteGen 或 Open Notebook 试玩窗口。这两款样例中修改过的笔记也会在此标签页单独暂存，可在试玩间取回或移除。请在关闭标签页前下载。', 'Accounts and models in previews are examples. Idea cards stay in the tab. You can choose to send a copy of your draft or field calculation to the local NoteGen or Open Notebook preview. Notes edited in these two demos stay in this tab. Resume or remove them in the Playground. Download before closing the tab.')}</p>
+ <p>${t('试玩版 Nimi Home 中的账号、模型和应用数据均为示例。创作卡草稿仅在当前标签页暂存，可在关闭标签页前下载 Markdown 或 PNG 卡片。', 'Accounts, models and app data in the Nimi Home preview are samples. Idea card drafts stay in the current tab—download Markdown or PNG before closing.')}</p>
  <div class="actions">${line('/demo/nimi-web-license.txt', t('演示代码许可', 'Demo license'))}${line('/demo/third-party-NOTICES.txt', t('第三方声明', 'Third-party notices'))}</div>
  <p>${t('《最后一架纸飞机》的插画与校样由本站制作。编辑内容只在当前标签页暂存。HTML 工作副本带有批注，印刷清样与 Markdown 正文不带批注。', 'The last paper plane is an original Nimi Web illustration and editing exercise. Edits stay in this tab. The working file includes your note. Print and Markdown leave it out.')}</p>
  <p>${t('浏览不授予复制发行、声音克隆或其他再利用许可。内容更正请说明相关页面、版本及出处，不要在公开反馈中附上私人资料。', 'Viewing does not grant reuse, redistribution or voice cloning rights. For corrections, include the page, version and source. Keep private information out of public feedback.')}</p>${line(homeRepo + '/issues', t('反馈内容问题', 'Report a content issue'), 'out')}</div>

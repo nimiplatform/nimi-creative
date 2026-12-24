@@ -95,13 +95,10 @@ export function create() {
        ([key, type, name, a, b, target], i) => `<div data-pane="${key}" ${i ? 'hidden' : ''}>
      <form class="paper" autocomplete="off"><label>${name}<input maxlength="100" placeholder="${t('未命名', 'Untitled')}"></label><label>${a}<textarea maxlength="1800" rows="3"></textarea></label><label>${b}<textarea maxlength="1800" rows="3"></textarea></label>
      <div class="toolrow"><button type="submit" class="pill">${t('下载草稿', 'Save draft')} ${I('download')}</button><button class="line" type="button" data-print-text>${t('复制文字', 'Copy text')} ${I('copy')}</button><button type="button" class="line" data-erase>${t('清空', 'Clear')}</button></div></form>
-     <div class="next-tool">${t('后续工具', 'Next tool')}　${line(target, all[target]?.name || labels[target])} ${all[target] ? launch(target, t('试玩', 'Try'), 'quick') : ''}</div>
+     <div class="next-tool">${t('后续工具', 'Next tool')}　${line(target, all[target]?.name || labels[target])}</div>
      <small>${t('文字不会自动交给其他应用。可以复制到自己的工作区，或在这里重新打开 .md 草稿。', 'Other apps receive nothing automatically. Copy your text into your workspace, or reopen the .md draft here.')}</small>
      </div>`,
      )}
-     <details class="carry"><summary>${t('用 NoteGen 样例整理文字副本', 'Edit a copy in the NoteGen sample')}${I('plus')}</summary>
- <p>${t('先核对下面的文字。你可以在本站编辑副本、提取段落首句。修改会单独暂存在这个标签页，原稿保持不变。', 'Review the text below. Edit a separate copy or extract opening sentences. Changes stay in this tab and leave the original untouched.')}</p>
- <pre data-copy-preview></pre><button type="button" class="pill" data-open-editor>${t('用这份副本试玩', 'Try with this copy')} ${I('right')}</button></details>
  <p class="save-state" role="status"></p><button class="line" data-undo hidden>${t('撤销上次替换', 'Undo last replacement')}</button>
      </div><div class="preview-paper"><canvas width="960" height="1270" aria-label="${t('创作卡片预览', 'Idea card preview')}"></canvas>
      <div class="toolrow"><div class="palette" role="group" aria-label="${t('纸张配色', 'Card colors')}">${join([t('晨光', 'Morning'), t('桃子', 'Peach'), t('湖水', 'Lake'), t('午夜', 'Night')], (c, i) => `<button title="${c}" aria-label="${c}" aria-pressed="${!i}" type="button" data-theme="${i}"></button>`)}</div>
@@ -322,7 +319,8 @@ export function developers() {
         t('如果读者自己<br>带来了 AI 呢？', 'What if readers<br>bring their own AI?'),
         desc,
         pill('#adapt', t('评估接入', 'Plan integration'), 'down') +
-          line('#readers', t('看双窗口示例', 'Two-reader demo'), 'down'),
+          line('#readers', t('看双窗口示例', 'Two-reader demo'), 'down') +
+          line('platform', t('平台与能力', 'Platform & capabilities')),
       ) +
       `<div class="wrap jump">${join(
         [
@@ -334,7 +332,7 @@ export function developers() {
           ['tools', t('工具链', 'Tools')],
         ],
         ([k, v]) => line('#' + k, v, 'down'),
-      )}</div>
+      )}${line('platform', labels.platform)}${line('capabilities', labels.capabilities)}</div>
  ${readingRoom()}
  <section class="wrap autonomy"><div><span class="eyebrow">${t('给独立开发者', 'For independent developers')}</span><h2>${t('你做阅读器。<br>谁来跑模型？', 'Your reader.<br>Whose compute?')}</h2></div>
  <div><p>${t('走这条路径，你可以少运营一套推理服务，省下为每位读者保管模型密钥、分配额度的工作。代价是每台电脑条件不同。要检查模型与权限，处理超时、拒绝和断线。没有 Home 的读者也应该能照常翻页。', 'This path can spare you a model server, a key store and per-reader inference quotas. The tradeoff is that every computer is different. Check capabilities and consent. Handle refusals, timeouts and disconnects. A reader without Home should still be able to turn the page.')}</p>
@@ -344,7 +342,7 @@ export function developers() {
  ${codeShelf()}
  ${relay()}
  <section class="wrap block" id="proof">${section(t('在源码里看四种接法', 'Four examples in code'))}<p class="deck">${t('这些仓库说明具体的工程进展，不能据此推断任意应用已经互通。', 'These repositories document specific integrations. Broader interoperability is still in development.')}</p>
- <div class="proof-grid">${join(proof, ([name, desc, root, files, id]) => `<article><h3>${name}</h3><p>${desc}</p>${join(files, (f) => line(root + f, f, 'out'))}${id ? line('examples/' + id, t('界面示例', 'Interface example')) : ''}</article>`)}</div>
+ <div class="proof-grid">${join(proof, ([name, desc, root, files]) => `<article><h3>${name}</h3><p>${desc}</p>${join(files, (f) => line(root + f, f, 'out'))}</article>`)}</div>
  </section>
  <div class="wash">${panel('tools', t('工具链与发布', 'Toolchain & release'), t('公共目录要求开源仓库、明确许可和不可变更的 GitHub Release。托管网页默认要求认证，可选择访客预览。远程调用需要主电脑在线且可以直连。', 'The public catalog requires an open repository, a clear license and immutable GitHub Releases. Hosted web apps require authentication by default and may opt into guest preview. Remote calls need a reachable, online PC.'), join(links, ([name, target, license]) => row(repo + target, name, license, 'GitHub')) + `<div class="actions">${line('trust#directory', t('了解收录原则', 'Listing principles'))}${line(docs + 'start/create-an-app', t('按指南创建', 'Create an app'), 'out')}${line(discord, t('加入讨论', 'Join the discussion'), 'out')}</div>`)}</div>`,
   }

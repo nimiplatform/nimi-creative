@@ -62,30 +62,15 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
           failures.push([id, what, p.url(), e.message.slice(0, 250)])
         }
       }
-      await test('app → installer → downloaded task → book → translated product', async () => {
+      await test('app → installer → book → translated product', async () => {
         await go(web + '/zh/apps/open-notebook/')
         await press('#install a[href*="download/?app"]')
         await p.waitForURL(web + '/zh/download/?app=open-notebook')
-        await press('#return-app [href="#next"]')
-        const download = p.waitForEvent('download')
-        await press('[data-checklist]')
-        const text = fs.readFileSync(await (await download).path(), 'utf8')
-        for (const part of [
-          'Open Notebook',
-          '1.15.3',
-          '0.4.0',
-          '文本生成',
-          '引用',
-          'docs.nimi.ai/zh/guide/notebook',
-        ])
-          assert.ok(text.includes(part), part)
-        await press('#next a')
-        await p.waitForURL(docs + '/zh/guide/notebook')
-        assert.match(await first('.vp-doc').innerText(), /五位/)
+        assert.match(await first('#return-app').innerText(), /Open Notebook/)
+        await press('#setup a[href*="guide/install"]')
+        await p.waitForURL(docs + '/zh/guide/install')
         await press('.inline-language')
-        await p.waitForURL(docs + '/guide/notebook')
-        await press('.vp-doc a[href*="/en/apps/open-notebook/"]')
-        await p.waitForURL(web + '/en/apps/open-notebook/')
+        await p.waitForURL(docs + '/guide/install')
       })
       await test('guest access and named workspace', async () => {
         await go(web + '/en/apps/?platform=guest#browse')
@@ -98,18 +83,9 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
         )
         await press('#app-note-gen a')
         await first('.product-header').waitFor()
-        const guest = first('.product-header a[data-live-until]')
-        assert.equal(await guest.getAttribute('href'), 'https://note-gen.nimi.xyz/')
+        const guest = first('.product-header a[href="https://note-gen.nimi.xyz/"]')
         assert.match(await guest.getAttribute('rel'), /noopener/)
-        assert.match(await guest.innerText(), /guest/i)
-        await press('#first-task a')
-        await p.waitForURL(docs + '/guide/first-app?app=note-gen')
-        await first('.app-bookmark').waitFor()
-        assert.match(await first('.app-bookmark').innerText(), /NoteGen/)
-        await press('.inline-language')
-        await p.waitForURL(docs + '/zh/guide/first-app?app=note-gen')
-        await press('.app-bookmark a')
-        await p.waitForURL(web + '/zh/apps/note-gen/#install')
+        assert.match(await guest.innerText(), /open web/i)
       })
       await test('model choice and account boundaries', async () => {
         await go(web + '/zh/platform/#switch')
@@ -160,11 +136,10 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
       })
       await test('upgrade and version checks', async () => {
         await go(web + '/zh/download/#upgrade')
-        assert.match(await first('#upgrade').textContent(), /草稿/)
+        assert.match(await first('#upgrade').textContent(), /备份/)
         if (!(await first('#upgrade').evaluate((el) => el.open))) await press('#upgrade summary')
         await press('#upgrade a')
         await p.waitForURL(docs + '/zh/guide/upgrade')
-        assert.match(await first('.vp-doc').innerText(), /未发草稿/)
         await p.waitForLoadState('networkidle')
         await go(docs + '/guide/versions')
         assert.match(await first('.vp-doc').innerText(), /0.27.0/)

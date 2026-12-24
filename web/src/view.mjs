@@ -79,34 +79,39 @@ function header(page) {
     section =
       {
         characters: 'worlds',
-        examples: 'discover',
-        collections: 'discover',
-        works: 'discover',
-        tasks: 'discover',
-        play: 'discover',
-        capabilities: 'platform',
+        collections: 'worlds',
+        works: 'worlds',
+        create: 'worlds',
+        discover: 'apps',
+        tasks: 'apps',
+        compare: 'apps',
+        platform: 'developers',
+        capabilities: 'developers',
         trust: 'about',
         philosophy: 'about',
         vision: 'about',
-        compare: 'apps',
+        sources: 'about',
+        terms: 'about',
+        privacy: 'about',
+        'code-signing': 'about',
+        help: 'about',
       }[first] || first
   const nav = join(
-    ['discover', 'apps', 'worlds', 'create', 'platform', 'developers', 'about'],
-    (key) => `<a href="${url(key)}" ${section === key ? 'aria-current="page"' : ''}>${labels[key]}</a>`,
+    ['apps', 'home', 'worlds', 'developers', 'about'],
+    (key) =>
+      `<a href="${url(key)}" ${section === key ? 'aria-current="page"' : ''}>${key === 'home' ? 'Nimi Home' : labels[key]}</a>`,
   )
-  const home = pill('home', 'Nimi Home', 'right', 'go-home')
   return `<a class="skip" href="#main">${t('跳至正文', 'Skip to content')}</a><header class="mast"><div class="wide top">${brand()}<nav aria-label="${t('主导航', 'Primary')}">${nav}</nav>
- <div class="tools"><a class="icon" href="${url('search')}" aria-label="${labels.search}" data-finder>${I('search')}</a>${locale(page.path)}${link(docs, t('文档', 'Docs'), 'head-help')}${page.path ? link('home', 'Nimi Home', 'head-home') : ''}${home}${pill('download', labels.download, 'download', 'get')}
+ <div class="tools"><a class="icon" href="${url('search')}" aria-label="${labels.search}" data-finder>${I('search')}</a>${locale(page.path)}${link(docs, t('文档', 'Docs'), 'head-help')}${link(account, t('登录', 'Sign in'), 'head-login')}${pill('download', labels.download, 'download', 'get')}
  <button class="icon menu" aria-label="${t('导航菜单', 'Navigation menu')}" aria-controls="menu" aria-expanded="false">${I('menu')}${I('close')}</button></div></div>
- <div id="menu" hidden>${nav}${link(docs, t('使用文档', 'Docs'))}${link('play')}${link('home', 'Nimi Home')}${link('download')}${link('help')}${link('trust')}${link(account, t('登录 Nimi', 'Sign in'), '', 'out')}</div></header>`
+ <div id="menu" hidden>${nav}${link(docs, t('使用文档', 'Docs'))}${link(account, t('登录 Nimi', 'Sign in'), '', 'out')}${link('download')}${link('help')}${link('trust')}</div></header>`
 }
 function footer() {
   const groups = [
-    [t('探索', 'Explore'), ['discover', 'play', 'apps', 'worlds', 'characters', 'examples', 'search']],
+    [t('探索', 'Explore'), ['apps', 'worlds', 'characters', 'create', 'discover', 'search']],
     [
       t('参与', 'Participate'),
       [
-        'create',
         'developers',
         'platform',
         'capabilities',
@@ -120,7 +125,7 @@ function footer() {
       [
         'download',
         ['home', 'Nimi Home'],
-        [account, t('登录与主机管理', 'Sign in & devices')],
+        [account, t('登录账号中心', 'Account & devices')],
         'help',
         'sources',
       ],
@@ -143,7 +148,7 @@ ${join(['zh', 'en'], (l) => `<link rel="alternate" hreflang="${l === 'zh' ? 'zh-
 <link rel="preload" as="font" href="/fonts/dm.woff2" type="font/woff2" crossorigin>
 ${lang === 'zh' ? '<link rel="preload" as="font" href="/fonts/900.woff2" type="font/woff2" crossorigin>' : ''}
 <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/edition.css">${path === 'collections/fieldnotes' ? '<link rel="stylesheet" href="/fieldnotes.css"><script type="module" src="/fieldnotes.js"></script>' : ''}<link rel="stylesheet" href="/participate.css"><link rel="stylesheet" href="/finish.css"><link rel="stylesheet" href="/public-site.css">${!path ? '<link rel="stylesheet" href="/coast.css">' : ''}
-${['','home'].includes(path)?'<link rel="stylesheet" href="/reuse.css"><script type="module" src="/reuse.js"></script>':''}
+${path === 'home' ? '<link rel="stylesheet" href="/reuse.css"><script type="module" src="/reuse.js"></script>' : ''}
 ${['developers', 'home'].includes(path) ? '<link rel="stylesheet" href="/exhibits.css"><script type="module" src="/exhibits.js"></script>' : ''}
 ${['platform', 'capabilities'].includes(path) ? '<link rel="stylesheet" href="/access.css"><script type="module" src="/access.js"></script>' : ''}
 ${path === 'worlds' ? '<link rel="stylesheet" href="/atlas.css"><script type="module" src="/atlas.js"></script>' : ''}

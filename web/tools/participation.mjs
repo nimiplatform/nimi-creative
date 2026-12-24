@@ -20,27 +20,97 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
   }
   await test('home-session', async () => {
     await go('zh/')
-    await click('.intro a[href="#reuse"]')
-    await click('[data-pick="meetily"]')
-    await check('#reuse', /语音转写/)
-    await go('zh/play/')
-    await click('[data-try="home"]')
-    for (const step of ['打开织羽', '试发一句', '查看对话'])
-      await press(frame.getByText(step, { exact: true }))
-    await frame
-      .getByText(/刚才的对话还在/)
-      .first()
-      .waitFor()
+    await click('.intro [data-try="home"]')
+    await frame.locator('.demo-home-frame').waitFor()
+    // Default 3-step Zhiyu guide should no longer block Nimi Home preview.
+    assert.equal(await frame.locator('.tour-strip').count(), 0)
+    assert.equal(await frame.locator('.story-continuity-bar').count(), 0)
     if (mobile) await frame.locator('select').first().selectOption({ label: '应用' })
     else await press(frame.getByRole('button', { name: '应用', exact: true }))
     await press(frame.locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]'))
     await frame.locator('.kp-note').waitFor()
-    await check('#play-title', /Home \/ NoteGen/i)
+    await check('#play-title', /Nimi Home \/ NoteGen/i)
+    assert.match(await p.locator('[data-detail]').getAttribute('href'), /\/zh\/apps\/note-gen\//)
+    if (!mobile) await check('.stage-download', /下载 Nimi Home/)
+    // Verify preview dialog has no horizontal clipping and outer controls stay fully inside viewport.
+    const layout = await p.evaluate(() => {
+      const d = document.querySelector('.preview-dialog')
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      const box = (sel) => {
+        const el = d?.querySelector(sel)
+        if (!el) return null
+        const r = el.getBoundingClientRect()
+        return {
+          left: r.left,
+          right: r.right,
+          top: r.top,
+          bottom: r.bottom,
+          width: r.width,
+          height: r.height,
+        }
+      }
+      return {
+        vw,
+        vh,
+        overflow: d ? d.scrollWidth - d.clientWidth : 999,
+        end: box('[data-end]'),
+        share: box('[data-share]'),
+        detail: box('[data-detail]'),
+      }
+    })
+    assert.ok(layout.overflow <= 1, 'Preview dialog clipped horizontally: ' + JSON.stringify(layout))
+    for (const key of ['end', 'share', 'detail']) {
+      const r = layout[key]
+      assert.ok(
+        r && r.width > 0 && r.height > 0 && r.left >= -1 && r.right <= layout.vw + 1 && r.top >= -1 && r.bottom <= layout.vh + 1,
+        'Control out of viewport (' + key + '): ' + JSON.stringify(layout),
+      )
+    }
+    // Verify Home preview internal session note persistence across closing and reopening the app.
+    const noteBox = frame.locator('.kp-note textarea')
+    await noteBox.fill('Home session note kept across close.')
     await click('[data-share]')
-    assert.match(
-      await p.evaluate(() => window.testCopy),
-      /apps\/note-gen\/\?try=io.github.nimiplatform.note-gen/,
-    )
+    const shared = await p.evaluate(() => window.testCopy)
+    assert.match(shared, /\/zh\/home\/\?try=home&app=io\.github\.nimiplatform\.note-gen$/)
+    const waitNoteValue = async (expected) => {
+      await noteBox.waitFor()
+      await noteBox.evaluate(
+        (el, val) =>
+          new Promise((resolve, reject) => {
+            if (el.value === val) return resolve(true)
+            const stop = Date.now() + 2500
+            const id = setInterval(() => {
+              if (el.value === val) {
+                clearInterval(id)
+                resolve(true)
+              } else if (Date.now() > stop) {
+                clearInterval(id)
+                reject(new Error('Note value mismatch: ' + el.value))
+              }
+            }, 25)
+          }),
+        expected,
+      )
+    }
+    await press(frame.locator('.demo-window-explicit-close'))
+    await frame.locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]').first().waitFor()
+    await press(frame.locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]').first())
+    await waitNoteValue('Home session note kept across close.')
+    await press(frame.locator('.demo-window-explicit-close'))
+    await frame.locator('[data-view-key="catalog:nimi.zhiyu"]').first().waitFor()
+    // Unlisted sample stays explorable inside Home with no get-app CTA.
+    await press(frame.locator('[data-view-key="catalog:nimi.zhiyu"]').first())
+    await frame.locator('[data-demo-app-id="nimi.zhiyu"]').waitFor()
+    await p.locator('[data-detail]').waitFor({ state: 'hidden' })
+    await check('#play-title', /Nimi Home \/ 织羽/)
+    await press(frame.locator('.demo-window-explicit-close'))
+    await close()
+    assert.equal(await p.locator('.local-work').count(), 0)
+    assert.equal(await p.locator('#work-return').count(), 0)
+    // Re-opening the shared link keeps the visitor inside Nimi Home preview and restores tab note.
+    await p.goto(shared)
+    await waitNoteValue('Home session note kept across close.')
     await press(frame.locator('.demo-window-explicit-close'))
     await frame.locator('[data-view-key="catalog:nimi.zhiyu"]').first().waitFor()
     await close()
@@ -55,78 +125,35 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     await click('.change-lang')
     await awaitURL(/en\/collections\/fieldnotes\/\?west=30/)
     assert.equal(await p.inputValue('#west'), '30')
-    await click('[data-record]')
-    const notes = frame.locator('.nb-notes')
-    await notes.locator('input').waitFor()
-    await p.waitForFunction(() =>
-      document
-        .querySelector('dialog iframe')
-        ?.contentDocument.querySelector('.nb-notes textarea')
-        ?.value.includes('west 6'),
-    )
-    await check('#play-title', /Open Notebook/)
-    assert.ok(!(await frame.locator('body').innerText()).includes('Welcoming City'))
-    if (mobile) await press(frame.locator('.nb-mobile-tabs').getByText('Chat', { exact: true }))
-    await press(frame.locator('.nb-chat form button'))
-    assert.match(await frame.locator('.nb-conversation').innerText(), /west recorded 6/)
-    await press(frame.locator('.nb-citations button'))
-    await frame.locator('.nb-source p').first().waitFor()
-    assert.match(await frame.locator('.nb-source p').first().innerText(), /West 18/)
-    if (mobile) await press(frame.locator('.nb-mobile-tabs').getByText('Notes', { exact: true }))
-    const first = await notes.locator('textarea').inputValue()
-    assert.match(first, /west 18, east 11/)
-    assert.match(first, /west 30 min, east 10 min/)
-    await notes.locator('textarea').fill(first + '\n\nCheck visibility tomorrow.')
-    const result = (await file(() => press(notes.getByText('↓ Markdown', { exact: true })))).toString()
-    assert.match(result, /Check visibility tomorrow/)
-    await click('[data-share]')
-    assert.match(await p.evaluate(() => window.testCopy), /collections\/fieldnotes\/\?west=30#field/)
-    await close()
-    await p.reload()
-    await click('[data-resume]')
-    await p.waitForFunction(() =>
-      document
-        .querySelector('dialog iframe')
-        ?.contentDocument.querySelector('.nb-notes textarea')
-        ?.value.includes('Check visibility tomorrow.'),
-    )
-    assert.equal(await notes.locator('textarea').inputValue(), first + '\n\nCheck visibility tomorrow.')
-    await close()
-    assert.equal(await p.inputValue('#west'), '30')
   })
-  await test('sample-return', async () => {
-    await go('en/apps/?q=Open+Notebook')
-    await click('[data-try="io.github.nimiplatform.open-notebook"]')
-    await frame.locator('.nb-chat').first().waitFor({ state: 'attached' })
-    await click('[data-share]')
-    assert.ok((await p.evaluate(() => window.testCopy)).includes('try='))
-    await p.goBack()
-    await panel.waitFor({ state: 'hidden' })
-    assert.equal(await p.inputValue('[name=q]'), 'Open Notebook')
-    await p.goForward()
-    await frame.locator('.nb-chat').first().waitFor({ state: 'attached' })
+  await test('app-boundaries', async () => {
+    await go('zh/apps/')
+    assert.equal(await p.locator('.app-card [data-try]').count(), 0)
+    await go('zh/apps/note-gen/')
+    assert.equal(await p.locator('[data-try]').count(), 0)
+    assert.equal(
+      await p.locator('.product-intro .actions a.pill').first().getAttribute('href'),
+      'https://note-gen.nimi.xyz/',
+    )
+    await go('zh/apps/open-notebook/')
+    assert.equal(await p.locator('[data-try]').count(), 0)
+    assert.equal(await p.locator('.product-intro .actions a.pill').first().getAttribute('href'), '#install')
+    await go('zh/apps/odd-bureau/')
+    assert.equal(
+      await p.locator('.product-intro .actions a.pill').first().getAttribute('href'),
+      'https://odd-bureau.nimi.xyz/',
+    )
+    await check('.start-spec', /主电脑/)
+    await go('zh/apps/deeptutor/')
+    assert.equal(
+      await p.locator('.product-intro .actions a.pill').first().getAttribute('href'),
+      'https://deeptutor.nimi.xyz/',
+    )
+    await check('.start-spec', /暂未上架桌面安装包/)
+    await go('zh/play/')
+    await p.waitForURL(/\/zh\/home\/\?try=home/)
+    await frame.locator('.demo-home-frame').waitFor()
     await close()
-  })
-  await test('character-to-zhiyu', async () => {
-    await go('en/characters/wen-xi/')
-    await click('.bio [data-try]')
-    await frame.getByRole('heading', { name: 'Wen Xi', exact: true }).waitFor()
-    await press(frame.getByRole('button', { name: 'Back to characters' }))
-    const nora = frame.locator('.demo-zhiyu-characters button').filter({ hasText: 'Nora' })
-    await press(nora)
-    await panel.getByRole('heading', { name: /Nora/ }).waitFor()
-    await click('[data-share]')
-    assert.match(await p.evaluate(() => window.testCopy), /characters\/nora\/\?try=meet%3Anora/)
-    await press(frame.getByRole('button', { name: 'Read and write a reply' }))
-    await frame.locator('textarea:visible').first().waitFor()
-    await close()
-    await go('zh/play/?q=高亮')
-    await click('[data-try="io.github.nimiplatform.readest"]')
-    await frame.locator('[data-demo-app-id]').waitFor()
-    if (!mobile) {
-      await frame.locator('body').press('Escape')
-      await panel.waitFor({ state: 'hidden' })
-    } else await close()
   })
   await test('lab', async () => {
     await go('zh/platform/#lab')
@@ -155,13 +182,13 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     await click('a[href*="/tasks/character/"]')
     await awaitURL(/tasks\/character/)
     await check('.route-choices h2', /角色工坊/)
+    assert.equal(await p.locator('.route-choices [data-try]').count(), 0)
     await click('a[href*="/compare/"]')
     await p.waitForURL(/compare/)
     await wait('[data-verdict] div')
     await p.selectOption('.task-picker [name=device]', 'mac')
     await check('[data-verdict]', /没有对应发行版/)
     const known = p.locator('.slot-options input[value="text.generate"]')
-    // The catalog journey has already prepared this capability in this same tab.
     assert.ok(await known.isChecked())
     await click('.slot-clear')
     assert.equal(await known.isChecked(), false)
@@ -180,9 +207,7 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     assert.equal(await p.locator('.slot-options input[value="text.generate"]').isChecked(), true)
     await click('.slot-clear')
     assert.equal(await p.locator('.slot-options input:checked').count(), 0)
-    await click('[data-verdict] [data-try]')
-    await frame.locator('[data-demo-app-id]').first().waitFor()
-    await close()
+    assert.equal(await p.locator('[data-verdict] [data-try]').count(), 0)
   })
   await test('creative-roundtrip', async () => {
     await go('zh/works/bookshop/#part-2')
@@ -210,37 +235,6 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     const png = await file(() => click('[data-export-card]'))
     assert.equal(png.readUInt32BE(16), 960)
     if (name === 'chromium' && !mobile) await fs.writeFile('output/participate/card.png', png)
-    await click('.carry summary')
-    await click('[data-open-editor]')
-    const editor = frame.locator('.kp-note textarea')
-    await editor.waitFor()
-    await p.waitForFunction(() =>
-      document
-        .querySelector('dialog iframe')
-        ?.contentDocument.querySelector('.kp-note textarea')
-        ?.value.includes('雨停以前'),
-    )
-    assert.ok((await editor.inputValue()).includes(exact))
-    await editor.fill('A revised copy.')
-    const exported = await file(() => press(frame.getByText('↓ Markdown', { exact: true })))
-    assert.equal(exported.toString(), 'A revised copy.')
-    await close()
-    assert.equal(await title.inputValue(), '雨停以前')
-    await p.reload()
-    await click('[data-resume]')
-    await p.waitForFunction(
-      () =>
-        document.querySelector('dialog iframe')?.contentDocument.querySelector('.kp-note textarea')
-          ?.value === 'A revised copy.',
-    )
-    await editor.fill('Revised a second time.')
-    await click('[data-share]')
-    assert.ok(!(await p.evaluate(() => window.testCopy)).includes('Revised'))
-    await p.goBack()
-    await panel.waitFor({ state: 'hidden' })
-    const afterBack = await file(() => click('[data-get-note]'))
-    assert.equal(afterBack.toString(), 'Revised a second time.')
-    assert.equal(await title.inputValue(), '雨停以前')
     await press(pane.locator('[data-erase]'))
     await p.setInputFiles('[data-import]', {
       name: 'bad.md',

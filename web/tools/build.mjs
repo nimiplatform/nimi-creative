@@ -4,7 +4,7 @@ import { interactiveSections } from '../src/sections.mjs'
 import { optionsLabel } from '../src/access.mjs'
 import { checkCatalog, checkLanguage } from '../src/check-content.mjs'
 import { activities, taskPage } from '../src/activities.mjs'
-import { play, experiences, hasPreview } from '../src/experiences.mjs'
+import { experiences, hasPreview } from '../src/experiences.mjs'
 import { comparisonRows } from '../src/practices.mjs'
 import fs from 'node:fs'
 import {
@@ -25,7 +25,7 @@ import {
 import { html, thumb } from '../src/view.mjs'
 import { book, legal } from '../src/reader.mjs'
 import { home, collections, collection, discover, fiction } from '../src/journal.mjs'
-import { atlas, characters, world, character, showroom, example } from '../src/worlds.mjs'
+import { atlas, characters, world, character } from '../src/worlds.mjs'
 import { appDetail, catalog, comparison } from '../src/catalog.mjs'
 import { create, developers, platform, capabilities } from '../src/builders.mjs'
 import { homeTour, download, help } from '../src/use.mjs'
@@ -73,7 +73,6 @@ for (const code of langs) {
   select(code)
   const pages = [
     home(),
-    play(),
     ...activities().map(taskPage),
     discover(),
     catalog(),
@@ -96,14 +95,12 @@ for (const code of langs) {
     legal('code-signing'),
     sources(),
     search(),
-    showroom(),
     fiction(),
     folio(),
     ...collections().map(collection),
     ...apps.map(appDetail),
     ...worlds.map(world),
     ...people.map(character),
-    ...examples.map(example),
   ]
   write(
     '/' + lang + '/inspiration.json',
@@ -125,8 +122,8 @@ for (const code of langs) {
     const markup = html(p, origin).replace(
       /<a\b([^>]*?)href="(https:\/\/[\w.-]+\.nimi\.xyz\/[^"]*)"([^>]*)>/g,
       (tag, start, address, end) => {
-        if (tag.includes('data-live-until=')) return tag
-        return `<a${start}href="${address}"${end} data-live-until="${apps.find((a) => a.web?.url && address.startsWith(a.web.url))?.validUntil || 0}" target="_blank" rel="noopener noreferrer">`
+        if (tag.includes('target=')) return tag
+        return `<a${start}href="${address}"${end} target="_blank" rel="noopener noreferrer">`
       },
     )
     if (/(href|src)="(undefined|http:\/\/localhost:3000)/.test(markup))
@@ -170,13 +167,11 @@ for (const code of langs) {
         a?.app_id ? purpose(a) : characterWords(a),
         p.path === 'download'
           ? '安装 下载 安装包 最低配置 兼容性 硬件要求 系统要求 macOS Windows install installer download compatibility requirements'
-          : p.path === 'play'
-            ? '演示 试用 试玩 免登录 demo trial preview no login'
-            : p.path === 'developers'
-              ? 'API SDK AI coding 接入 适配 开发 app tools 接入应用 开发新应用 新建应用'
-              : p.path === 'home'
-                ? '登录 login sign in 主机 账号 注册 home'
-                : undefined,
+          : p.path === 'developers'
+            ? 'API SDK AI coding 接入 适配 开发 app tools 接入应用 开发新应用 新建应用'
+            : p.path === 'home'
+              ? '试玩 演示 试玩间 免登录 demo trial preview playground 登录 login sign in 主机 账号 注册 home'
+              : undefined,
         a?.app_id,
         a?.license,
         a?.upstream?.url,

@@ -1,4 +1,3 @@
-import { reviewedCopy } from './participate.js'
 const zh = document.body.dataset.lang === 'zh',
   t = (a, b) => (zh ? a : b)
 const wrap = document.querySelector('#field')
@@ -7,7 +6,6 @@ const slider = wrap.querySelector('#west'),
 const chart = wrap.querySelector('.bird-data')
 const caption = wrap.querySelector('[data-observation]')
 const presets = wrap.querySelectorAll('[data-duration]')
-const place = wrap.querySelector('[data-record]')
 const scenario = new URL(location.href)
 const minutes = Number(scenario.searchParams.get('west'))
 if (minutes >= 10 && minutes <= 40 && minutes % 5 === 0) slider.value = String(minutes)
@@ -70,4 +68,3 @@ presets.forEach(
       measure(true)
     }),
 )
-place.onclick = () => reviewedCopy(place, record)

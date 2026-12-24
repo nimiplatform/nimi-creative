@@ -12,7 +12,7 @@ try {
         'en/',
         'zh/worlds/',
         'zh/apps/',
-        'zh/play/',
+        'zh/home/#desktop',
         'zh/collections/fieldnotes/?west=30#field',
         'zh/platform/#lab',
         'zh/platform/#permission',

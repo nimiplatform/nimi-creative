@@ -8,8 +8,8 @@
 
 ## 先走一遍
 
-- [在 NoteGen 之前](http://localhost:4414/zh/apps/note-gen/)读访客范围，进入作者自己的网页，写一段不含隐私的文字，预览后导出。再尝试官网内的示例窗口。两者没有账号或文稿同步。
-- [从 Open Notebook 开始](http://localhost:4414/zh/apps/open-notebook/)。检查版别、上游、桌面与网页的模型要求。去下载页核对电脑，在「安装之后」下载清单，保留原应用地址，再进入[读一页书](http://localhost:4417/zh/guide/notebook)。已经装好 Home 的用户可以跳过下载安装。
+- [在 NoteGen 之前](http://localhost:4414/zh/apps/note-gen/)读免登录能力说明，进入正式网页版编辑并导出 Markdown；若想整体了解桌面环境，可从首页或 `/zh/home/` 打开 Nimi Home 试玩。两者没有账号或文稿同步。
+- [从 Open Notebook 开始](http://localhost:4414/zh/apps/open-notebook/)。检查版别、上游、桌面与网页的模型要求。去下载页核对设备兼容性并获取 Nimi Home，保留原应用地址，再进入[读一页书](http://localhost:4417/zh/guide/notebook)。已经装好 Home 的用户可以跳过下载安装。
 - [切换文字模型](http://localhost:4414/zh/platform/#switch)。单独选定 NoteGen，再切换主电脑默认项。留意下一次请求的去处，以及切换不会帮人解决的资料搬迁问题。
 - [只读评估](http://localhost:4414/zh/developers/#adapt)面向已有产品。[从空目录开始](http://localhost:4417/zh/start/create-an-app)面向已授权创建的项目。新会话可以从 [llms.txt](http://localhost:4417/llms.txt) 找到 [Agent Bootstrap](http://localhost:4417/zh/agent)、[版本表](http://localhost:4417/versions.json) 和对应的 Markdown。
 
@@ -36,7 +36,7 @@
 
 先确认接收的是哪一次公开修订。计划中的总量、实际展示的目录、支持桌面的集合、存在网页地址的集合、核验过的访客任务分别统计。更新时可以按下文命令采集并检查公开声明，再执行 `npm run review:wave -- output/catalog-本次编号`。产物 `impact.json` 在该批目录内，列出变动字段、撤回或屏蔽项、需要复核的素材、双语第一项任务、访客说明、原型、用例和安装组合。未运行声明复核时会把网页入口列为待检查。不要将零待办视为发布授权。
 
-新版访客范围须在 `content/guest-tasks.json` 与 Web 版本绑定。`review:hosted` 只带回仍相符且未过期的观察。新版本用干净浏览器做一次实际操作，保留范围、版本、时间，例如“打开编辑器”与“保存后重新导入”分开表述。复核失败时暂停对应入口或保留当前稳定批次，已知撤回优先阻断。每次改变桌面声明、任务、地址或关联示例，核对 `src/reuse.mjs` 中的精选例子和手册的第二款应用练习。合并之后重建两站并执行 `npm run test:value`。同一目录可分多批审阅，不可把不同修订拼成线上目录。
+免登录应用的产品能力简介维护在 `content/guest-tasks.json`（不与补丁版本号硬绑定，只在访客能力发生实际变化或新增访客应用时更新），逐版本复核记录与观察时间继续留在 `content/editions.json` 发行流程中。`review:hosted` 只带回仍相符且在 30 天复核期内的观察。新版本用干净浏览器做一次实际操作，保留范围、版本、时间，例如“打开编辑器”与“保存后重新导入”分开表述。复核失败时暂停对应入口或保留当前稳定批次，已知撤回优先阻断。每次改变桌面声明、任务、地址或关联示例，核对 `src/reuse.mjs` 中的精选例子和手册的第二款应用练习。合并之后重建两站并执行 `npm run test:value`。同一目录可分多批审阅，不可把不同修订拼成线上目录。
 
 ## 一次小规模更新
 
@@ -45,7 +45,7 @@
 1. 新交接到达，运行 `node tools/receive.mjs <含有latest.json的交接目录>`。只读结构化字段，不自动执行交接内的脚本。检查 `output/impact.json`。脚本核对输入摘要与签名、版本、标识、槽位、媒体变化，拒绝直接覆盖更新过的公开修订。首次迁入用 `--apply` 明确采纳已核实资料。更换信任根或升级契约请由工程侧复核并独立更新 `src/release`。不要让交接中的新密钥自行决定旧制品是否可信。
 2. 网页版先发时，`npm run capture:catalog` 只读公开索引、分类和详情，首尾核对，成功批次在 `output/catalog-*/` 写入 review.json。遇到跨代、丢项、缓存不同步或请求失败，先保留差异，等同一批次完整再处理。新对象、撤回项和换图需审查地址表、素材、检索、任务与试玩。
 3. `npm run review:hosted -- <候选目录>` 只读取已列出应用的公开入口声明，生成 entry-review.json。以干净浏览器验证变化的功能。补充动作证据与核对时间，只有确认的项可以改 verified。入口失败、未知、登录受阻和产品下架分别记录。候选目录的 checked 表示批次时间，单项 checked 保留上次实测时间。保留需要更新的访客表述与使用条件。没有证据时暂停该版别动作。
-4. `node tools/refresh-apps.mjs <候选目录> <已审记录.json>` 对照产品和版别。确认后加 `--apply`，再做整批构建。超过 30 天的网页访问证据暂停获取动作。这是本网站采用的最长复核周期。已经撤回的产品优先立即停发，不能等到过期。
+4. `node tools/refresh-apps.mjs <候选目录> <已审记录.json>` 对照产品和版别。确认后加 `--apply`，再做整批构建。发行复核侧要求已核实记录在 30 天内（前台页面不再对访客做定时自动失效；已经撤回或故障的入口通过 `verified: false` / 下架并重新构建即时停用）。
 5. 运行 `node tools/facts.mjs --pair` 检查两站版本、原文、能力和首项任务。只有确认应用改动后才用 `--sync` 重建 Docs 的目录小副本。复核 `content/first-use.json`、`src/activities.mjs`、`src/first-task.mjs` 和对应语种指南。`npm run facts` 更新交接表。公开政策变动用 `node tools/policies.mjs <审阅输出目录>` 另取，核准后更新。本地服务启动后运行 `node tools/fidelity.mjs`。
 6. 变更涉及中文字形，先 `npm run build`，再 `npm run fonts` 和 `npm run build`。字体工具不在运行依赖里。网站预览使用 `npm run start:pair`，Docs 用 `pnpm preview:pair`，两者先完成独立构建。联调检查 `npm run test:pair`、`npm run test:docs` 和 `npm run test:agent`，其余见 [README](../README.md)。
 

@@ -57,7 +57,7 @@ export function reuse(full = false) {
     <h2>${full ? t('打开下一款应用，<br>还要准备什么？', 'What will your next app need?') : t('读完一篇论文，<br>模型还能帮什么忙？', 'One model.<br>What else can it do?')}</h2>
     <p>${full ? t('选两款桌面软件。假设你已准备好第一款必需的模型，看看第二款用得上哪些。', 'Pick two desktop apps. Assume the first app’s required models are ready. See which capabilities the second can use.') : t('在 Home 准备一个文字模型，用 Open Notebook 核对引文。换一款软件接着用，不用再下载同一个本地模型，也可以选用已有的云端连接。', 'Set up a text model in Home and check a source in Open Notebook. In your next app, use the same local model without a second download, or choose an existing cloud connection.')}</p>
     ${full ? `<p>${t('同一台电脑上，相容的本地模型不用再下载。选用已有的云端连接，通常也不用再填密钥。云服务仍可能接收内容并计费。', 'Keep the model you downloaded or select an existing cloud connection in a compatible app without retyping its key. Cloud providers may receive your inputs and charge for use.')}</p>` : ''}
-    <div class="actions">${full ? pill('download?app=open-notebook&next=note-gen', t('带着清单去安装', 'Get the install checklist')) : pill(...meta.tasks['note-gen'])}
+    <div class="actions">${full ? pill('download?app=open-notebook&next=note-gen', t('下载 Nimi Home', 'Download Nimi Home'), 'download') : pill(...meta.tasks['note-gen'])}
     ${full ? copy(t('复制这组选择', 'Copy this pair'), 'reuse') : line('home#reuse', t('任选两款应用', 'Pick any two apps'))}</div>
     ${full ? line(docs + 'guide/second-app', t('读书和写笔记的完整练习', 'Reading and writing tutorial')) : line('home#companion', t('也可以直接和伙伴聊', 'Chat with a companion in Home'))}</div>
     <div class="duet-pad">

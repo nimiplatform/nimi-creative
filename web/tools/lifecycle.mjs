@@ -49,10 +49,9 @@ try {
     const pub = 'dist/' + lang + '/'
     const detail = get(pub + 'apps/chatbox/index.html')
     assert.ok(detail.includes('https://chatbox.nimi.xyz/'))
-    assert.ok(!detail.includes('data-try="' + remove + '"'))
+    assert.ok(!detail.includes('data-try='))
     const registry = JSON.parse(get(pub + 'previews.json'))
     assert.ok(!registry[remove] && !registry['meet:tang-long'])
-    assert.ok(!get(pub + 'characters/tang-long/index.html').includes('data-try="meet:tang-long"'))
   }
   ok.push(
     'published edition without preview',
@@ -66,10 +65,7 @@ try {
   build()
   for (const lang of ['zh', 'en']) {
     const html = get('dist/' + lang + '/apps/open-notebook/index.html')
-    assert.ok(
-      html.includes('href="#install"') &&
-        html.includes('data-try="io.github.nimiplatform.open-notebook"'),
-    )
+    assert.ok(html.includes('href="#install"') && !html.includes('data-try='))
     assert.ok(!html.includes(target) && !html.includes('data-home-return'))
   }
   ok.push('withdraw web version only')
@@ -83,18 +79,55 @@ try {
   ok.push('pause a guest action and retain desktop')
   change('content/editions.json', (e) => (e['note-gen'].verified = true))
   const guestFile = 'content/guest-tasks.json'
-  const realVersion = JSON.parse(get(guestFile))['note-gen'].version
-  change(guestFile, (d) => (d['note-gen'].version = 'different'))
+  const realDesc = JSON.parse(get(guestFile))['note-gen'].description
+  change(guestFile, (d) => (d['note-gen'].description = ['', '']))
   build(/guest scope needs review/)
-  change(guestFile, (d) => (d['note-gen'].version = realVersion))
-  ok.push('reject a stale guest description for a different release')
-  change('content/editions.json', (e) => {
-    e['note-gen'].verified = true
-    e['note-gen'].checked = '2020-01-01T00:00:00Z'
+  change(guestFile, (d) => (d['note-gen'].description = realDesc))
+  ok.push('reject empty guest description')
+  // Verify same-catalog review-wave and refresh-apps drills pass without guest-task version locks.
+  const waveDir = root + '/candidate-same'
+  fs.mkdirSync(waveDir + '/apps', { recursive: true })
+  const rev = JSON.parse(get('content/revision.json'))
+  const tax = JSON.parse(get('content/taxonomy.json'))
+  const eds = JSON.parse(get('content/editions.json'))
+  const nowIso = new Date().toISOString()
+  const products = rev.slugs.map((s) => {
+    const appData = JSON.parse(get('content/apps/' + s + '.json'))
+    fs.writeFileSync(waveDir + '/apps/' + s + '.json', JSON.stringify(appData))
+    return appData
   })
-  build()
-  assert.ok(!get('dist/en/apps/note-gen/index.html').includes('https://note-gen.nimi.xyz/'))
-  ok.push('suppress expired web observation')
+  fs.writeFileSync(waveDir + '/index.json', JSON.stringify({ revision: rev.revision, products }))
+  fs.writeFileSync(waveDir + '/revision.json', JSON.stringify(rev))
+  fs.writeFileSync(waveDir + '/review.json', JSON.stringify({ revision: rev.revision }))
+  fs.writeFileSync(waveDir + '/taxonomy.json', JSON.stringify(tax))
+  const entryReview = {
+    catalog: rev.revision,
+    checked: nowIso,
+    results: Object.fromEntries(
+      Object.entries(eds).map(([k, v]) => [k, { ...v, checked: nowIso }]),
+    ),
+  }
+  fs.writeFileSync(waveDir + '/entry-review.json', JSON.stringify(entryReview))
+  const waveRun = spawnSync(process.execPath, ['tools/review-wave.mjs', 'candidate-same'], {
+    cwd: root,
+    encoding: 'utf8',
+  })
+  assert.equal(waveRun.status, 0, waveRun.stderr)
+  const impact = JSON.parse(fs.readFileSync(waveDir + '/impact.json', 'utf8'))
+  assert.deepEqual(impact.actions, {}, 'Same catalog should not require guest-scope review')
+  const sameRun = spawnSync(
+    process.execPath,
+    ['tools/refresh-apps.mjs', 'candidate-same', '--same-content'],
+    { cwd: root, encoding: 'utf8' },
+  )
+  assert.equal(sameRun.status, 0, sameRun.stderr)
+  const refreshRun = spawnSync(
+    process.execPath,
+    ['tools/refresh-apps.mjs', 'candidate-same', 'candidate-same/entry-review.json'],
+    { cwd: root, encoding: 'utf8' },
+  )
+  assert.equal(refreshRun.status, 0, refreshRun.stderr)
+  ok.push('same-catalog review-wave and refresh-apps drills')
   change('content/releases/index.json', (e) => (e.withdrawn = true))
   build()
   assert.ok(!get('dist/zh/download/index.html').includes('data-installer href'))

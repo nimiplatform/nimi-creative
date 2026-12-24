@@ -7,8 +7,6 @@ export const revision = get('revision')
 export const langs = ['zh', 'en']
 export const baseline = get('baseline')
 const editions = get('editions')
-// App entry evidence has its own review window, independent of Home update metadata.
-export const webUntil = Date.parse(baseline.webChecked || baseline.asOf) + 30 * 86400000
 const raw = revision.slugs.map((s) => get('apps/' + s))
 const ids = get('addresses')
 function stableId(type, key) {
@@ -229,12 +227,10 @@ export function select(l) {
       r = records[a.slug],
       local = a.storefront.locales[lang]
     const webInfo = a.web && editions[a.slug]
-    const validUntil=webInfo?Math.min(webUntil, Date.parse(webInfo.checked)+30*86400000):0
     const canOpenWeb = !!(
       webInfo?.verified &&
       webInfo.id === a.app_id &&
-      webInfo.version === a.web.version &&
-      Date.now() < validUntil
+      webInfo.version === a.web.version
     )
     const onPC = (k) => a.pc_targets.includes('desktop-universal') || a.pc_targets.includes(k)
     const on = [
@@ -244,7 +240,7 @@ export function select(l) {
     ].filter(Boolean)
     return {
       ...a,
-      webInfo,validUntil,
+      webInfo,
       canOpenWeb,
       guest: canOpenWeb && webInfo.access === 'guest-preview',
       id,

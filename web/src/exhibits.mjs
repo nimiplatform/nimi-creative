@@ -28,7 +28,7 @@ export function everyday() {
  <div><p>${t('这是开发中的 Utopia 生活示例。让海水涨上来，或者去极地等一场极光。', 'A sample from Utopia, currently in development. Bring in the tide or watch the aurora at the polar station.')}</p>
  ${copy(t('分享这处风景', 'Share this scene'), 'everyday')}</div></div>
  ${exhibit('everyday')}
- <div class="ex-ends">${launch('examples/utopia', t('试玩 NimiUtopia', 'Try NimiUtopia'), 'line')}${line('characters/heguan', t('去认识禾罐', 'Meet Heguan'))}${line('worlds', t('翻看世界画册', 'Browse worlds'))}</div></div></section>`
+ <div class="ex-ends">${launch('home', t('试玩 Nimi Home', 'Try Nimi Home'), 'line')}${line('characters/heguan', t('去认识禾罐', 'Meet Heguan'))}${line('worlds', t('翻看世界画册', 'Browse worlds'))}</div></div></section>`
 }
 export const relay = () => {
   const input = [
@@ -94,7 +94,7 @@ export const relay = () => {
    (
      [id, , title, body, label, out, state],
      i,
-   ) => `<div class="relay-view" data-step-panel="${i + 1}" ${i ? 'hidden' : ''}><div><span class="eyebrow">${state}　·　${all[id].name}</span><h3>${title}</h3><p>${body}</p><div class="actions">${line(id, t('看这款工具', 'About the tool'))}${i === 1 ? line('#proof', t('查源码', 'Inspect code'), 'down') : line('platform#permission', t('看访问范围', 'Access scope'))}</div></div>
+   ) => `<div class="relay-view" data-step-panel="${i + 1}" ${i ? 'hidden' : ''}><div><span class="eyebrow">${state}　·　${all[id].name}</span><h3>${title}</h3><p>${body}</p><div class="actions">${id.startsWith('apps/') ? line(id, t('查看应用', 'View app')) : i === 3 ? line('home#companion', t('了解伙伴与记忆', 'Companions & memory')) : line('#proof', t('查源码', 'Inspect code'), 'down')}${line('platform#permission', t('看访问范围', 'Access scope'))}</div></div>
  <div class="page-proof"><b>${label}</b><blockquote>${out}</blockquote><small>${t('《潮间带观察》 · 网站样例', 'Intertidal Notes · Web example')}</small></div></div>`,
  )}
  </div></section>`

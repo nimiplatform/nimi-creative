@@ -1,5 +1,4 @@
 import './arrivals.js'
-import { installDesk, openDesk, writeDesk, finishDesk } from './desk.js'
 import { I } from './icons.js'
 
 const $ = (q, p = document) => p.querySelector(q)
@@ -8,32 +7,40 @@ const { lang, page } = document.body.dataset
 const t = (zh, en) => (lang === 'zh' ? zh : en)
 function uri(route) {
   const [p, hash] = route.split('#')
-  return '/' + lang + '/' + p + '/' + (hash ? '#' + hash : '')
+  return '/' + lang + '/' + (p ? p + '/' : '') + (hash ? '#' + hash : '')
 }
-const title = (name) => t('样例试玩 · ', 'Sample preview · ') + name
+const title = (name) => t('试玩 · ', 'Preview · ') + name
 const selected = (key) => new URL(location.href).searchParams.get(key)
 const plain = (s) => {
   const a = document.createElement('span')
   a.textContent = s
   return a.innerHTML
 }
+const surfaces = ['home', 'apps', 'runtime', 'explore', 'integrations', 'cloud', 'chat']
 function focusOf(view) {
   const key = selected('focus')
   if (!key || !data || !Object.hasOwn(data, key)) return
   if ((view === 'runtime' && data[key].type === 'cap') || (view === 'apps' && data[key].type === 'app'))
     return key
 }
-const target = (id, kind, view) =>
-  kind === 'cast'
-    ? '/window.html?' + new URLSearchParams({ lang, app: 'nimi.zhiyu', person: data[id].person })
-    : '/window.html?' +
-      new URLSearchParams({
-        lang,
-        ...(kind === 'home' && focusOf(view) ? { focus: focusOf(view) } : {}),
-        [kind === 'cap' ? 'cap' : kind === 'home' ? 'view' : 'app']:
-          kind === 'home' ? view || 'home' : id,
-      })
-const surfaces = ['home', 'apps', 'runtime', 'explore', 'integrations', 'cloud', 'chat']
+function nestedAppOf() {
+  const key = selected('app')
+  if (!key || !data || !Object.hasOwn(data, key)) return ''
+  return data[key].type === 'app' ? key : ''
+}
+const target = (id, kind, view, appId = '', person = '') => {
+  if (kind === 'cap') return '/window.html?' + new URLSearchParams({ lang, cap: id })
+  const params = new URLSearchParams({ lang })
+  if (appId) {
+    params.set('view', 'apps')
+    params.set('app', appId)
+    if (person) params.set('person', person)
+  } else {
+    params.set('view', view || 'home')
+    if (focusOf(view)) params.set('focus', focusOf(view))
+  }
+  return '/window.html?' + params
+}
 const cast = (name, attrs, label = name) =>
   `<button type="button" class="stage-btn" title="${label}" aria-label="${label}" ${attrs}>${I(name)}</button>`
 const stage = document.createElement('dialog')
@@ -42,9 +49,9 @@ stage.setAttribute('aria-labelledby', 'play-title')
 document.body.append(stage)
 let data,
   active,
+  activeView = 'home',
   lastTrigger,
-  lifecycle = 0,
-  reviewed = null
+  lifecycle = 0
 async function registry() {
   if (!data) {
     const response = await fetch('/' + lang + '/previews.json')
@@ -56,13 +63,56 @@ async function registry() {
 const owns = (key) => data && Object.hasOwn(data, key)
 const ownerKey = () => selected('try')
 let nested = ''
-function makeFrame(where, id, kind, name, view) {
+const previewDraftApps = new Set(['note-gen', 'open-notebook'])
+const previewDraftKey = (app) => 'nimi:home-preview-notes:1:' + app
+const previewDrafts = new Map()
+const validDraft = (d) =>
+  d &&
+  previewDraftApps.has(d.app) &&
+  Array.isArray(d.pages) &&
+  d.pages.length > 0 &&
+  d.pages.every((p) => typeof p?.title === 'string' && typeof p?.body === 'string') &&
+  Number.isInteger(d.index) &&
+  d.index >= 0 &&
+  d.index < d.pages.length
+function readDraft(app) {
+  if (!previewDraftApps.has(app)) return null
+  if (previewDrafts.has(app)) return previewDrafts.get(app)
+  try {
+    const parsed = JSON.parse(sessionStorage.getItem(previewDraftKey(app)) || 'null')
+    if (validDraft(parsed) && parsed.app === app) {
+      previewDrafts.set(app, parsed)
+      return parsed
+    }
+  } catch {}
+  return null
+}
+function saveDraft(d) {
+  const item = {
+    app: d.app,
+    pages: d.pages.map((p) => ({ title: p.title, body: p.body })),
+    index: d.index,
+  }
+  previewDrafts.set(d.app, item)
+  try {
+    sessionStorage.setItem(previewDraftKey(d.app), JSON.stringify(item))
+  } catch {}
+}
+function clearDrafts() {
+  previewDrafts.clear()
+  for (const app of previewDraftApps) {
+    try {
+      sessionStorage.removeItem(previewDraftKey(app))
+    } catch {}
+  }
+}
+function makeFrame(where, id, kind, name, view, appId = '', person = '') {
   const iframe = document.createElement('iframe')
   iframe.className = 'live'
   iframe.title = title(name)
   iframe.setAttribute('allow', "camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'")
   iframe.referrerPolicy = 'no-referrer'
-  iframe.src = target(id, kind, view)
+  iframe.src = target(id, kind, view, appId, person)
   const wait = document.createElement('div')
   wait.className = 'warming'
   wait.setAttribute('role', 'status')
@@ -77,16 +127,15 @@ function makeFrame(where, id, kind, name, view) {
     const retry = document.createElement('button')
     retry.className = 'line'
     retry.textContent = t('再试一次', 'Retry')
-    retry.onclick = () => makeFrame(where, id, kind, name, view)
+    retry.onclick = () => makeFrame(where, id, kind, name, view, appId, person)
     wait.append(retry)
   }, 12000)
   return iframe
 }
 function shut() {
   ++lifecycle
-  const viewed = active === 'home' && nested ? data[nested] : null
+  const viewed = active === 'home' && nested && data[nested]?.released ? data[nested] : null
   stage.close()
-  finishDesk()
   if (viewed && lastTrigger?.isConnected) {
     let next = $('#from-home')
     if (!next) {
@@ -95,20 +144,16 @@ function shut() {
       next.className = 'line'
     }
     next.href = uri(viewed.path)
-    next.textContent = t('刚刚看过 · ', 'Just opened · ') + viewed.name + ' →'
-    const holder = lastTrigger.closest(
-      '.intro,.desk-poster,.play-start .actions,.launch-home div,.actions',
-    )
+    next.textContent = t('刚刚看过 · ', 'Just viewed · ') + viewed.name + ' →'
+    const holder = lastTrigger.closest('.intro,.desk-poster,.launch-home div,.actions')
     const reference = holder?.classList.contains('intro') ? $('small', holder) : holder || lastTrigger
     reference.after(next)
   }
   stage.replaceChildren()
   stage.classList.remove('pan')
   active = null
-  reviewed = null
+  nested = ''
   if (lastTrigger?.isConnected) lastTrigger.focus({ preventScroll: true })
-  else if (lastTrigger?.hasAttribute('data-resume'))
-    $('.local-work [data-resume]')?.focus({ preventScroll: true })
   lastTrigger = null
 }
 function leave() {
@@ -122,6 +167,7 @@ function leave() {
   clean.searchParams.delete('try')
   clean.searchParams.delete('surface')
   clean.searchParams.delete('focus')
+  clean.searchParams.delete('app')
   history.replaceState(history.state, '', clean)
   document.dispatchEvent(new Event('previewState'))
   document.querySelectorAll('[data-language]').forEach((a) => {
@@ -141,34 +187,43 @@ stage.addEventListener('click', (e) => {
 })
 const setDetail = (key) => {
   const item = data[key]
-  nested = key !== active ? key : ''
-  $('#play-title', stage).textContent = nested && active === 'home' ? 'Home / ' + item.name : item.name
-  $('.stage-hint', stage).textContent =
-    reviewed !== null
-      ? t(
-          '本站副本 · 修改暂存在本标签页，可下载 Markdown。',
-          'Local copy · Edits stay in this tab. Download Markdown to keep them.',
-        )
-      : item.tip
+  if (!item) return
+  nested = active === 'home' && key !== 'home' ? key : ''
+  $('#play-title', stage).textContent =
+    nested && active === 'home' ? 'Nimi Home / ' + item.name : item.name
+  const hint = $('.stage-hint', stage)
   const dest = $('[data-detail]', stage)
-  dest.href = uri(item.path) + (page === item.path && item.released ? '#install' : '')
-  dest.innerHTML =
-    plain(
-      item.type === 'cap'
-        ? t('能力与应用', 'Use cases')
-        : item.type === 'cast'
-          ? t('人物档案', 'Profile')
-          : item.type === 'home'
-            ? t('进入指南', 'Home guide')
-            : item.released
-              ? t('详情与获取', 'Get app')
-              : t('示例说明', 'About'),
-    ) + I('right')
+  if (item.type === 'cap') {
+    hint.textContent = item.tip
+    dest.hidden = false
+    dest.href = uri(item.path)
+    dest.innerHTML = plain(t('能力与应用', 'Use cases')) + I('right')
+  } else if (nested) {
+    hint.textContent = item.released
+      ? item.tip
+      : item.tip + t('（示例应用，暂未列入当前发行目录）', ' (Sample app, not yet in the release catalog)')
+    if (item.released) {
+      dest.hidden = false
+      dest.href = uri(item.path)
+      dest.innerHTML = plain(t('查看应用介绍', 'View app details')) + I('right')
+    } else {
+      dest.hidden = true
+      dest.removeAttribute('href')
+      dest.textContent = ''
+    }
+  } else {
+    hint.textContent = item.tip
+    dest.hidden = false
+    dest.href = uri(page === 'home' ? 'download' : 'home')
+    dest.innerHTML =
+      plain(page === 'home' ? t('下载 Nimi Home', 'Download Nimi Home') : t('了解 Nimi Home', 'About Nimi Home')) +
+      I('right')
+  }
 }
-async function show(id, view = 'home') {
+async function show(rawId, view = 'home', explicitApp = '') {
   const turn = ++lifecycle
   if (!stage.open) {
-    stage.innerHTML = `<div class="stage-top"><h2 id="play-title">${t('载入试玩', 'Loading preview')}</h2>${cast('close', 'data-end', t('退出试玩', 'Close preview'))}</div>`
+    stage.innerHTML = `<div class="stage-top"><h2 id="play-title">${t('载入试玩', 'Loading preview')}</h2><div class="stage-controls">${cast('close', 'data-end', t('退出试玩', 'Close preview'))}</div></div>`
     $('[data-end]', stage).onclick = leave
     stage.showModal()
   }
@@ -182,29 +237,49 @@ async function show(id, view = 'home') {
       retry.textContent = t('重试', 'Retry')
       retry.onclick = () => {
         retry.remove()
-        show(id, view)
+        show(rawId, view, explicitApp)
       }
       stage.append(retry)
     }
     return
   }
   if (turn !== lifecycle) return
-  if (!owns(id)) {
+  if (!owns(rawId)) {
     $('#play-title').textContent = t('找不到这个示例', 'Preview not found')
     stage.insertAdjacentHTML(
       'beforeend',
-      `<a href="${uri('play')}" class="pill">${t('浏览试玩间', 'All previews')}</a>`,
+      `<a href="${uri('home')}" class="pill">${t('了解 Nimi Home', 'About Nimi Home')}</a>`,
     )
     return
   }
-  const item = data[id]
+  const requested = data[rawId]
+  const isCap = requested.type === 'cap'
+  // Every app or cast preview opens inside the Nimi Home frame, never standalone.
+  let appId = ''
+  let person = ''
+  if (!isCap) {
+    if (requested.type === 'cast') {
+      appId = 'nimi.zhiyu'
+      person = requested.person || ''
+    } else if (requested.type === 'app') {
+      appId = rawId
+    } else if (explicitApp && owns(explicitApp) && data[explicitApp].type === 'app') {
+      appId = explicitApp
+    } else if (nestedAppOf()) {
+      appId = nestedAppOf()
+    }
+  }
+  const id = isCap ? rawId : 'home'
+  const effectiveView = appId ? 'apps' : view
   active = id
-  stage.dataset.mode = item.type
-  const isCap = item.type === 'cap'
+  activeView = effectiveView
+  stage.dataset.mode = isCap ? 'cap' : 'home'
+  const startKey = appId || id
   stage.innerHTML = `<div class="stage-top">
- <span class="stage-sample">${I('play')} ${t('样例试玩', 'Demo')}</span>
- <h2 id="play-title">${plain(item.name)}</h2>
+ <span class="stage-sample">${I('play')} ${isCap ? t('能力样例', 'Sample') : t('交互试玩', 'Preview')}</span>
+ <h2 id="play-title">${plain(data[startKey].name)}</h2>
  <div class="stage-controls">
+ ${!isCap ? `<a class="stage-download" href="${uri('download')}">${t('下载 Nimi Home', 'Download Nimi Home')}${I('download')}</a>` : ''}
  ${cast('link', 'data-share', t('复制试玩链接', 'Copy preview link'))}
  ${cast('refresh', 'data-reload', t('重新试玩', 'Start over'))}
  ${!isCap ? cast('monitor', 'data-pan aria-pressed="false"', t('切换宽屏视图', 'Toggle wide view')) : ''}
@@ -214,8 +289,8 @@ async function show(id, view = 'home') {
  <div class="stage-info"><p class="stage-hint"></p><a class="line" data-detail></a></div>
  <div role="status" class="stage-status"></div>`
   const bed = $('.stage-bed')
-  setDetail(id)
-  makeFrame(bed, id, item.type, item.name, view)
+  setDetail(startKey)
+  makeFrame(bed, id, isCap ? 'cap' : 'home', data[startKey].name, effectiveView, appId, person)
   const close = $('[data-end]', stage)
   close.onclick = leave
   close.focus({ preventScroll: true })
@@ -239,8 +314,9 @@ async function show(id, view = 'home') {
     }
     delete reload.dataset.confirm
     $('.stage-status', stage).textContent = ''
-    setDetail(id)
-    makeFrame(bed, id, item.type, item.name, view)
+    if (!isCap) clearDrafts()
+    setDetail(startKey)
+    makeFrame(bed, id, isCap ? 'cap' : 'home', data[startKey].name, effectiveView, appId, person)
   }
   if (!isCap)
     $('[data-pan]', stage).onclick = (e) =>
@@ -249,18 +325,18 @@ async function show(id, view = 'home') {
     const link = new URL(location.href)
     link.search = ''
     link.hash = ''
-    if (reviewed !== null) link.pathname = uri(item.path)
-    if (nested) link.pathname = uri(data[nested].path)
-    link.searchParams.set('try', nested || id)
-    if (!nested && item.type === 'home' && view !== 'home') {
-      link.searchParams.set('surface', view)
-      if (focusOf(view)) link.searchParams.set('focus', focusOf(view))
-    }
-    if (reviewed?.minutes) {
-      link.pathname = uri('collections/fieldnotes')
-      link.search = ''
-      link.searchParams.set('west', reviewed.minutes)
-      link.hash = 'field'
+    if (isCap) {
+      link.searchParams.set('try', id)
+    } else {
+      // Always share inside the Nimi Home preview environment; never escape to standalone app pages.
+      link.pathname = uri('home')
+      link.searchParams.set('try', 'home')
+      if (nested) {
+        link.searchParams.set('app', nested)
+      } else if (activeView !== 'home') {
+        link.searchParams.set('surface', activeView)
+        if (focusOf(activeView)) link.searchParams.set('focus', focusOf(activeView))
+      }
     }
     const notice = $('.stage-status', stage)
     try {
@@ -277,45 +353,22 @@ async function show(id, view = 'home') {
     setTimeout(() => notice.replaceChildren(), 4300)
   }
 }
-export function reviewedCopy(btn, value) {
-  const id =
-    page === 'create'
-      ? 'io.github.nimiplatform.note-gen'
-      : page === 'collections/fieldnotes'
-        ? 'io.github.nimiplatform.open-notebook'
-        : null
-  if (!id || !value || stage.open) return
-  const minutes = page === 'collections/fieldnotes' ? Number($('#west').value) : null
-  const [title, ...body] = value.split('\n\n')
-  startCopy(btn, {
-    app: id,
-    minutes,
-    index: 0,
-    pages: minutes
-      ? [{ title: title.replace(/^# /, ''), body: body.join('\n\n') }]
-      : [{ title: '', body: value }],
-  })
-}
-function startCopy(btn, record) {
-  if (stage.open) return
-  reviewed = record
-  lastTrigger = btn
-  history.pushState({ playPreview: true }, '', location.href)
-  show(record.app, 'home')
-}
-installDesk(startCopy)
 function begin(trigger) {
   const id = trigger.dataset.try,
-    view = trigger.dataset.surface || 'home'
+    view = trigger.dataset.surface || 'home',
+    appId = trigger.dataset.app || ''
   const loc = new URL(location.href)
   loc.searchParams.set('try', id)
   if (trigger.dataset.focus) loc.searchParams.set('focus', trigger.dataset.focus)
   else loc.searchParams.delete('focus')
+  if (appId) loc.searchParams.set('app', appId)
+  else loc.searchParams.delete('app')
   if (view !== 'home') loc.searchParams.set('surface', view)
+  else loc.searchParams.delete('surface')
   lastTrigger = trigger
   all('audio').forEach((sound) => sound.pause())
   history.pushState({ playPreview: true }, '', loc)
-  show(id, view)
+  show(id, view, appId)
 }
 document.addEventListener('click', (e) => {
   const trigger = e.target.closest('[data-try]')
@@ -325,7 +378,8 @@ document.addEventListener('click', (e) => {
   }
 })
 function sync() {
-  if (ownerKey()) show(ownerKey(), surfaces.includes(selected('surface')) ? selected('surface') : 'home')
+  if (ownerKey())
+    show(ownerKey(), surfaces.includes(selected('surface')) ? selected('surface') : 'home', selected('app') || '')
   else if (stage.open) shut()
 }
 window.addEventListener('popstate', sync)
@@ -338,11 +392,7 @@ window.addEventListener('message', (e) => {
   const target = all('iframe.live').find((f) => f.contentWindow === e.source)
   if (!target) return
   const inModal = stage.contains(target)
-  if (
-    inModal &&
-    e.data.type === 'download-reply' &&
-    (active === 'home' || active === 'nimi.zhiyu' || data[active]?.type === 'cast')
-  ) {
+  if (inModal && e.data.type === 'download-reply' && active === 'home') {
     // Keep the download in the outer document. The embedded window cannot navigate to a Blob.
     const text = e.data.detail
     if (typeof text !== 'string' || !text.trim()) return
@@ -353,43 +403,30 @@ window.addEventListener('message', (e) => {
     setTimeout(() => URL.revokeObjectURL(a.href), 30000)
     return
   }
-  const editor = 'io.github.nimiplatform.' + e.data.app
-  if (
-    inModal &&
-    ['note-gen', 'open-notebook'].includes(e.data.app) &&
-    (active === editor || active === 'home')
-  ) {
-    if (e.data.type === 'editor-ready') {
-      openDesk(editor, reviewed)
-      if (reviewed?.app === active && active === editor) {
-        const { minutes, pages, index } = reviewed
-        e.source.postMessage(
-          { channel: 'nimi-demo', type: 'draft-copy', app: e.data.app, minutes, pages, index },
-          location.origin,
-        )
-      }
-    } else if (e.data.type === 'work-edited') {
-      const message = writeDesk(editor, e.data)
-      if (message) $('.stage-hint', stage).textContent = message
-    }
+  if (inModal && e.data.type === 'work-edited' && active === 'home') {
+    if (validDraft(e.data)) saveDraft(e.data)
+    return
+  }
+  if (inModal && e.data.type === 'editor-ready' && active === 'home') {
+    const draft = readDraft(e.data.app)
+    if (draft)
+      target.contentWindow?.postMessage(
+        {
+          channel: 'nimi-demo',
+          type: 'draft-copy',
+          app: draft.app,
+          pages: draft.pages,
+          index: draft.index,
+        },
+        location.origin,
+      )
+    return
   }
   if (e.data.type === 'ready') $('.warming', target.parentElement)?.remove()
   if (e.data.type === 'exit') {
     if (inModal) leave()
     else if (document.body.classList.contains('lab-expanded')) zoomLab(false)
     else $('.instrument-picks select')?.focus({ preventScroll: true })
-  }
-  if (
-    inModal &&
-    e.data.type === 'public-person' &&
-    (active === 'nimi.zhiyu' ||
-      data[active]?.type === 'cast' ||
-      (active === 'home' && (nested === 'nimi.zhiyu' || data[nested]?.type === 'cast')))
-  ) {
-    const person = Object.keys(data).find(
-      (id) => data[id].type === 'cast' && data[id].person === e.data.detail,
-    )
-    setDetail(person || 'nimi.zhiyu')
   }
   if (inModal && e.data.type === 'active' && active === 'home')
     setDetail(owns(e.data.detail) ? e.data.detail : 'home')

@@ -44,6 +44,8 @@ try {
       ['platform?lang=zh', 'zh/platform/'],
       ['zh/help?lang=en', 'en/help/'],
       ['en/download?app=voicestudio', 'en/download/?app=voicestudio'],
+      ['zh/play/', 'zh/home/?try=home'],
+      ['zh/examples/open-pencil/', 'zh/apps/open-pencil/'],
     ]) {
       await go(before)
       assert.equal(p.url(), origin + '/' + after)
@@ -70,22 +72,27 @@ try {
       if (path.includes('#')) assert.ok(await p.locator('details:target').evaluate((d) => d.open))
     }
   })
-  await test('installer-for-one-app', async (p, go) => {
+  await test('installer-for-one-app-non-blocking', async (p, go) => {
     await go('en/download/?app=voicestudio')
-    await p.locator('#return-app a[href="#next"]').waitFor()
-    assert.equal(await p.locator('#mac [data-installer]:visible').count(), 0)
+    await p.locator('#return-app a').first().waitFor()
+    // Both installers stay visible; Mac card clearly warns VoiceStudio has no macOS desktop edition.
+    assert.equal(await p.locator('#mac [data-installer]:visible').count(), 1)
+    assert.equal(await p.locator('#windows [data-installer]:visible').count(), 1)
+    assert.match(await p.locator('#mac [data-requirement]').innerText(), /VoiceStudio/)
     await p.selectOption('[name=device]', 'mac')
     await p.selectOption('[name=version]', 'yes')
-    assert.equal(await p.locator('[data-installer]:visible').count(), 0)
+    assert.match(await p.locator('.outcome').innerText(), /VoiceStudio/)
+    assert.equal(await p.locator('[data-installer]:visible').count(), 2)
     await p.selectOption('[name=device]', 'windows')
     await p.selectOption('[name=version]', 'yes')
-    assert.equal(await p.locator('#windows [data-installer]:visible').count(), 1)
+    assert.ok(await p.locator('#windows.compatible').count())
     await p.locator('#windows summary').tap()
     assert.match(await p.locator('#digest-windows').innerText(), /^[a-f0-9]{64}$/)
     await p.locator('[name=offline]').check()
-    assert.equal(await p.locator('[data-installer]:visible').count(), 0)
+    assert.match(await p.locator('.outcome').innerText(), /internet/)
+    assert.equal(await p.locator('[data-installer]:visible').count(), 2)
     await go('en/download/?app=deeptutor')
-    assert.match(await p.locator('#return-app').innerText(), /Web edition only/)
+    assert.match(await p.locator('#return-app').innerText(), /No desktop package/)
     await go('zh/download/?app=unknown')
     assert.match(await p.locator('#return-app').innerText(), /没有找到/)
   })
@@ -121,49 +128,20 @@ try {
     await p.locator('details#permissions[open]').waitFor()
     assert.ok(await p.locator('#permissions').evaluate((d) => d.getBoundingClientRect().top >= 55))
   })
-  await test('note-export-private-and-delete', async (p, go) => {
-    await go('en/apps/note-gen/')
-    await p.locator('.touchpoint button').tap()
+  await test('in-preview-markdown-export-without-outer-desk', async (p, go) => {
+    await go('en/home/?try=home&app=io.github.nimiplatform.note-gen')
     const frame = p.frameLocator('.preview-dialog iframe')
-    await frame.locator('.kp-note textarea').fill('An observation that belongs to this tab.')
-    await p.getByText(/Saved in this tab. Resume/).waitFor()
-    await p.locator('[data-end]').tap()
-    await p.waitForURL((u) => !u.searchParams.has('try'))
-    await p.locator('.change-lang').tap()
-    await p.waitForURL(/zh\/apps/)
-    await p.locator('[data-resume]').tap()
-    await p.waitForFunction(() =>
-      document
-        .querySelector('.live')
-        .contentDocument.querySelector('.kp-note textarea')
-        ?.value.includes('belongs to this tab'),
-    )
+    await frame.locator('.kp-note textarea').fill('Exported cleanly inside Home preview.')
+    const [file] = await Promise.all([
+      p.waitForEvent('download'),
+      frame.getByText('↓ Markdown', { exact: true }).tap(),
+    ])
+    assert.equal(await fs.readFile(await file.path(), 'utf8'), 'Exported cleanly inside Home preview.')
     await p.locator('[data-end]').tap()
     await p.locator('.preview-dialog').waitFor({ state: 'hidden' })
-    p.once('dialog', (d) => d.accept())
-    await p.locator('[data-drop-note]').tap()
-    await p.reload()
-    assert.equal(await p.locator('[data-resume]').count(), 0)
-    assert.ok(!p.url().includes('observation'))
-  })
-  await test('blocked-storage-preserves-in-page-edit', async (p, go) => {
-    await p.addInitScript(() =>
-      Object.defineProperty(window, 'sessionStorage', {
-        get() {
-          throw new Error('denied')
-        },
-      }),
-    )
-    await go('en/apps/note-gen/')
-    await p.locator('.touchpoint button').tap()
-    await p.frameLocator('.preview-dialog iframe').locator('.kp-note textarea').fill('Still available')
-    await p
-      .locator('.stage-hint')
-      .getByText(/Storage unavailable/)
-      .waitFor()
-    await p.locator('[data-end]').tap()
-    const [file] = await Promise.all([p.waitForEvent('download'), p.locator('[data-get-note]').tap()])
-    assert.equal(await fs.readFile(await file.path(), 'utf8'), 'Still available')
+    // No outer-website desk.js recovery panel or toast.
+    assert.equal(await p.locator('.local-work').count(), 0)
+    assert.equal(await p.locator('#work-return').count(), 0)
   })
   await test('developer-task-references', async (p, go) => {
     for (const lang of ['zh', 'en']) {

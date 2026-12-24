@@ -107,7 +107,7 @@
     grid-row: 3;
     justify-self: start;
   }
-  .catalog-find .choice:has(select[name='os']),
+  .catalog-find .choice:has(select[name='genre']),
   .catalog-find .choice:has(select[name='sort']) {
     grid-column: 2/-1;
   }

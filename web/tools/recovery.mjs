@@ -42,10 +42,9 @@ try {
     assert.ok(!decodeURIComponent(p.url()).includes('小雨'))
   })
   await example('unavailable-preview', async (p) => {
-    await p.goto(root + '/zh/play/?q=Readest&try=missing')
+    await p.goto(root + '/zh/home/?try=missing')
     await p.getByText('找不到这个示例').waitFor()
     await p.locator('[data-end]').tap()
-    assert.equal(await p.locator('[name=q]').inputValue(), 'Readest')
     assert.equal(new URL(p.url()).searchParams.has('try'), false)
   })
   await example('registry-offline', async (p) => {
@@ -64,7 +63,7 @@ try {
   })
   await example('clipboard-denied-and-reset', async (p) => {
     await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
-    await p.goto(root + '/zh/apps/note-gen/?try=io.github.nimiplatform.note-gen')
+    await p.goto(root + '/zh/home/?try=home&app=io.github.nimiplatform.note-gen')
     const note = p.frameLocator('.preview-dialog iframe').locator('.kp-note textarea')
     await note.fill('draft held here only')
     await p.locator('[data-share]').tap()
