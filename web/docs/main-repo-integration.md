@@ -16,7 +16,7 @@
    - 独立交付包命令：`npm run candidate -- <tag>`（输出仅含 `dist/`、`adapter/`、完整性清单与零依赖 `verify.mjs` 的候选交付包）
 
 2. **`dist/` 关键路径清单**
-   - `/routes.json`：全部规范双语公共页面路径数组（形如 `"/zh/"`、`"/en/apps/open-notebook/"`，以 `/` 开头并以 `/` 结尾；当前基线 436 个路径），作为 `publicRoute()` 与 `portal()` 的唯一已知页面表。
+   - `/routes.json`：全部规范双语公共页面路径数组（形如 `"/zh/"`、`"/en/apps/open-notebook/"`，以 `/` 开头并以 `/` 结尾；当前基线 436 个规范路径，随正式应用目录与专题滚动生成），作为 `publicRoute()` 与 `portal()` 的唯一已知页面表。
    - `/index.html`：默认中文首页副本（供无动态重定向环境兜底；正式门户应由 `portal.mjs` 按语言规则返回 `302` 至 `/zh/` 或 `/en/`）。
    - `/{zh,en}/*/index.html`：双语规范静态页面（含首页、`home`、`apps`、`apps/:slug`、`worlds`、`characters/:slug`、`tasks/:id`、`compare`、`create`、`developers`、`platform`、`capabilities`、`download`、`help`、`trust`、`about`、`philosophy`、`vision`、`privacy`、`terms`、`code-signing`、`sources`、`search`、`collections/*`、`works/*`；已退出的 `/play/` 与 `/examples/*` 由 `public-routing.mjs` 返回 308 指向正式应用页或 Home 试玩）。
    - `/{zh,en}/search.json`、`/{zh,en}/compare.json`、`/{zh,en}/previews.json`、`/{zh,en}/inspiration.json`：浏览器端按需读取的本地检索、选型对比、164 个试玩入口与创作灵感映射。
@@ -102,12 +102,12 @@
 1. **`/home` 与 `/apps` 的登录前后语义分界**
    - `/home`（重定向至 `/{locale}/home/`）是**匿名公开介绍与模拟导览页**；登录后的真实个人控制台在 **`/account`**（及 `/account/runtime`）。
    - `/apps` 与 `/apps/:slug`（重定向至 `/{locale}/apps/...`）是**匿名公开应用目录与详情**；登录后的个人应用页在 **`/account/apps`**，机器可读 JSON 接口在 **`/.well-known/nimi-apps`**。三者不可混用或互相回退。
-2. **SPA 通配回退（`*`）抢占冲突**
-   - 主仓旧 `apps/web/src/site-router.tsx` 含有通配符 `*` 路由与 Cloudflare Pages `_routes.json` / `_worker.js`。
-   - 正式集成后，**只能对 `/login`、`/register`、`/account/*` 启用账户前端 SPA 路由回退**；决不能对未知公共路径返回账户 SPA `index.html`（`200`），也决不能让静态站的 `404.html` 拦截 `/account/*` 深链。
-3. **全局 `_headers` 的 `X-Frame-Options: DENY` 覆盖 `/window.html` 冲突**
-   - 主仓旧工程含有 `apps/web/public/_headers`。若在 Cloudflare 层保留无差别的 `/* -> X-Frame-Options: DENY` 或 `frame-ancestors 'none'`，会覆盖 `/window.html` 必需的 `SAMEORIGIN` / `frame-ancestors 'self'`，导致全站 164 个试玩窗口打开为空白框。
-   - 解决方案：由 `portal.mjs`（借助 `pageHeaders(path)`）统一输出响应头，或在边缘 `_headers` 中为 `/window.html` 显式 `! X-Frame-Options` 与 `! Content-Security-Policy` 后单独设置同源规则。
+2. **SPA 通配回退（`*`）抢占边界**
+   - 主仓合成器（`scripts/release/compose-official-web.mjs`）通过 `config/creative-public-web.json` 锁定已核验的 `nimi-creative` `web/v*`（`> 1.0.0`）构件，并与受信任 Account Web 合成统一站点及 `_routes.json`。
+   - **只能对 `/login`、`/register`、`/account/*` 启用账户前端 SPA 路由回退**；决不能对未知公共路径返回账户 SPA `index.html`（`200`），也决不能让静态站的 `404.html` 拦截 `/account/*` 深链。主仓已退役的旧 Landing 与旧 `docs/` 不再参与任何构建或回退。
+3. **全局 `_headers` 的 `X-Frame-Options: DENY` 与 `/window.html` 同源框架例外**
+   - 若在边缘 `_headers` 保留无差别的 `/* -> X-Frame-Options: DENY` 或 `frame-ancestors 'none'`，会覆盖 `/window.html` 必需的 `SAMEORIGIN` / `frame-ancestors 'self'`，导致全站试玩窗口打开为空白框。
+   - 主仓门户合成层与 `portal.mjs`（借助 `pageHeaders(path)`）必须保持一致：对普通公共页输出 `DENY` / `frame-ancestors 'none'`，并为 `/window.html` 单独保留 `SAMEORIGIN` / `frame-ancestors 'self'` 与 `X-Robots-Tag: noindex`。
 4. **`Referrer-Policy` 与 `Cookie` 隔离冲突**
    - 公共页面统一使用 `Referrer-Policy: no-referrer`；但桌面授权页 **`/account/connect` 必须保持 `Referrer-Policy: strict-origin`** 以确保表单提交携带精确 `Origin`。`portal.mjs` 在命中 `/account` 时直接透传上游响应头，不覆盖账户响应头。
    - 访问公共静态资源时必须像 `portal.mjs` 一样仅构造白名单缓存/范围请求头，不把同域下的会话 Cookie 传入静态存储层或公开缓存键。
@@ -127,6 +127,6 @@
 
 ## 七、正式部署前置要求
 
-1. **构建环境与规范源**：固定使用 Node.js `24.24.x`，正式候选构建必须确认 `SITE_ORIGIN=https://nimi.ai`、`ACCOUNT_ORIGIN=https://nimi.ai`（默认值，构建产物 `sitemap.xml`、canonical、hreflang、Open Graph 与账号入口均绑定该来源）。
+1. **构建环境与三轨标签契约**：固定使用 Node.js `24.24.x`，正式候选构建必须确认 `SITE_ORIGIN=https://nimi.ai`、`ACCOUNT_ORIGIN=https://nimi.ai`（默认值，构建产物 `sitemap.xml`、canonical、hreflang、Open Graph 与账号入口均绑定该来源）。Creative 使用 `docs/v*`（`> 1.0.0`）独立发布 Docs，使用 `web/v*`（`> 1.0.0`，如 `web/v1.1.0`）交付公共 Web 候选包；主仓使用 `portal/v*`（`> 1.0.0`）锁定 `web/v*` 产物并与 Account Web 合成发布（`docs/v1.0.0`、`web/v1.0.0`、`portal/v1.0.0` 均为已完成的首次切换回填基线，不再重复用作常规发布标签）。
 2. **跨站上线顺序**：**先完成 `https://docs.nimi.ai` 正式发布与线上核验，再切换 `https://nimi.ai`**，确保官网指向的新手册指南、`/agent`、`/llms.txt` 与章节锚点全部可达。
 3. **原子切换与延迟加载块平滑过渡**：以通过 `verify.mjs` 校验的整批候选产物原子切换；若存在灰度切流或长生命周期打开的标签页，建议在边缘静态层短期保留上一版的 `/experience-assets/*` 与 `/exhibits/*` 哈希分块，避免老页面点击试玩时出现分块 404。

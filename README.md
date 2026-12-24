@@ -45,6 +45,14 @@ npm run dev
 
 让体验者从真正的入口试用。需要工程核查时，把候选版本、目标受众和待核对的行为交给产品侧独立查证。收到具体差异后，在这里改进作品。
 
+### 双仓正式发布职责边界
+
+- **本仓库（`nimi-creative`）**负责公共 Web（`web/`）与 Docs（`docs/`）的内容创作、视觉体验与独立静态构建：
+  - 公共 Web 通过主线附注标签 **`web/v*`**（`> 1.0.0`，例如 `web/v1.1.0`）产出经校验的候选静态构建归档与路由适配器。
+  - Nimi Docs 通过主线附注标签 **`docs/v*`**（`> 1.0.0`）独立交付并部署 `https://docs.nimi.ai`（详见 [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md)）。
+- **Nimi 主仓（`nimi`）**负责认证、Account Web（`/login`、`/register`、`/account/*`）、Runtime Manager、Storefront API（`/.well-known/nimi-apps`）、边缘路由及最终门户发布，使用 **`portal/v*`**（`> 1.0.0`）锁定并合成已核验的 `web/v*` 公共站点产物与受信任 Account Web。
+- `docs/v1.0.0`、`web/v1.0.0` 与主仓 `portal/v1.0.0` 均为已完成的首次生产切换回填基线，不作为常规发布目标；主仓已退役的旧 Landing 与旧 `docs/` 不作为本仓库的开发、构建或内容判断依赖。
+
 ## 本地工作
 
 - [协作指引](AGENTS.md) 适用于整个创作空间。各作品在自己的目录内维护依赖、源文件和运行方法。

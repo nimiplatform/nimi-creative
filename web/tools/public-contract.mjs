@@ -88,6 +88,26 @@ for (const file of exhibitFiles) {
     `Exhibit chunk in dist/exhibits must be content-hashed for immutable caching: ${file}`,
   )
 }
+const baseline = JSON.parse(fs.readFileSync('content/baseline.json', 'utf8'))
+const releaseIndex = JSON.parse(fs.readFileSync('content/releases/index.json', 'utf8'))
+assert.match(baseline.engineering || '', /^[0-9a-f]{40}$/u, 'baseline.json must record 40-hex engineering commit')
+for (const lang of ['zh', 'en']) {
+  const dlHtml = read(lang + '/download/index.html')
+  assert.ok(dlHtml.includes('id="upgrade"') && dlHtml.includes('/guide/upgrade'), `${lang}/download missing #upgrade lifecycle link`)
+  assert.ok(!/0\.3\.0|内置织羽|bundled Zhiyu/u.test(dlHtml), `${lang}/download re-introduced retired 0.3.0 migration copy`)
+  if (!releaseIndex.withdrawn) {
+    for (const check of Object.values(releaseIndex.checks || {})) {
+      if (check?.sha256) assert.ok(dlHtml.includes(check.sha256), `${lang}/download missing installer SHA-256 ${check.sha256}`)
+    }
+  }
+  const devHtml = read(lang + '/developers/index.html')
+  assert.ok(devHtml.includes('pnpm dlx --package=@nimiplatform/app-tools@'), `${lang}/developers missing explicit --package= dlx call`)
+  assert.ok(devHtml.includes('init --adopt --dry-run --json'), `${lang}/developers missing init --adopt --dry-run --json`)
+  assert.ok(!/pnpm dlx @nimiplatform\/app-tools(?:@[^\s<"]+)?\s+nimi-app/u.test(devHtml), `${lang}/developers contains broken pnpm dlx syntax`)
+  for (const ver of [baseline.tools?.['app-tools'], baseline.tools?.['nimi-coding']].filter(Boolean)) {
+    assert.ok(devHtml.includes(ver), `${lang}/developers missing baseline tool version ${ver}`)
+  }
+}
 const counts = { pages: routes.size, indexed: indexed.size, redirects, searches, exhibits: exhibitFiles.length }
 console.log(counts)
 fs.mkdirSync('output', { recursive: true })

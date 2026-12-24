@@ -104,10 +104,11 @@ jobs:
           ACCOUNT_ORIGIN: https://nimi.ai
         run: npm run build
 
-      - name: Verify routing contract, content-hashed exhibits & portal adapter
+      - name: Verify routing contract, content-hashed exhibits, portal adapter & lifecycle drills
         run: |
           npm run test:contract
           npm run test:portal
+          npm run test:lifecycle
 
       - name: Package & verify sidecar-free Web public candidate on Linux
         run: npm run candidate -- ci-${{ github.run_id }} --out output/candidates

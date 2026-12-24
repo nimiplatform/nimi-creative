@@ -1,6 +1,6 @@
 # Nimi Home 0.4.0 Beta · 公开站与手册
 
-2026 年 12 月 23 日　[逐项事实](release-facts.md)　[验收](acceptance.md)　[正式交接](handoff.md)　[Docs](../../docs/README.md)
+2026 年 12 月 24 日　[逐项事实](release-facts.md)　[验收](acceptance.md)　[正式交接](handoff.md)　[Docs](../../docs/README.md)
 
 工程与公开发行同时在变。这一版按发布证据接收 Home、桌面应用、网页应用、工具链和 Docs。它们各自有版本。交接摘要、实际公开入口、正式发布权限也各自独立。
 
@@ -42,8 +42,8 @@
 
 在独立工作副本操作。命令从 web 运行。先保存上次批准的制品与数据，变更前后分别阅读差异。
 
-1. 新交接到达，运行 `node tools/receive.mjs <含有latest.json的交接目录>`。只读结构化字段，不自动执行交接内的脚本。检查 `output/impact.json`。脚本核对输入摘要与签名、版本、标识、槽位、媒体变化，拒绝直接覆盖更新过的公开修订。首次迁入用 `--apply` 明确采纳已核实资料。更换信任根或升级契约请由工程侧复核并独立更新 `src/release`。不要让交接中的新密钥自行决定旧制品是否可信。
-2. 网页版先发时，`npm run capture:catalog` 只读公开索引、分类和详情，首尾核对，成功批次在 `output/catalog-*/` 写入 review.json。遇到跨代、丢项、缓存不同步或请求失败，先保留差异，等同一批次完整再处理。新对象、撤回项和换图需审查地址表、素材、检索、任务与试玩。
+1. 新交接到达，运行 `node tools/receive.mjs <含有latest.json的交接目录>`（Docs 侧运行 `node tools/receive.mjs <交接目录>`，母本同步运行 `node tools/sync-manuscripts.mjs <交接目录>`）。只读结构化字段，不自动执行交接内的脚本，并严格遵守 Schema v2 事实边界：离线未查询的应用目录/工具链/更新网关（`queried: false`）绝不等同于空目录或撤回，且禁止 `--apply` 覆盖现有在线核实基线；安装包二进制未本地复验不等同于撤包（但支持单平台撤包或空清单安全降级渲染）；源仓 `workingTreeModified: true` 默认阻止 `--apply`；未刷新的继承域自动追溯 `inheritedDomains` 来源快照并记录到 `baseline.json` 的 `domainSources`；忽略仅为增量对比保留的 `latest.comparison`；区分主仓工作区 `main` 技能与已发布 npm 包内技能。检查 `output/impact.json`，确认已在线核实后再用 `--apply` 采纳。更换信任根或升级契约请由工程侧复核并独立更新 `src/release`。
+2. 网页版先发或需要核查目录时差时，可先运行 `node --use-env-proxy tools/check-live.mjs --report-drift` 查看静态快照与实时 Storefront 的版本差异报告；随后用 `npm run capture:catalog` 只读公开索引、分类和详情，首尾核对，成功批次在 `output/catalog-*/` 写入 review.json。遇到跨代、丢项、缓存不同步或请求失败，先保留差异，等同一批次完整再处理。新对象、撤回项和换图需审查地址表、素材、检索、任务与试玩。
 3. `npm run review:hosted -- <候选目录>` 只读取已列出应用的公开入口声明，生成 entry-review.json。以干净浏览器验证变化的功能。补充动作证据与核对时间，只有确认的项可以改 verified。入口失败、未知、登录受阻和产品下架分别记录。候选目录的 checked 表示批次时间，单项 checked 保留上次实测时间。保留需要更新的访客表述与使用条件。没有证据时暂停该版别动作。
 4. `node tools/refresh-apps.mjs <候选目录> <已审记录.json>` 对照产品和版别。确认后加 `--apply`，再做整批构建。发行复核侧要求已核实记录在 30 天内（前台页面不再对访客做定时自动失效；已经撤回或故障的入口通过 `verified: false` / 下架并重新构建即时停用）。
 5. 运行 `node tools/facts.mjs --pair` 检查两站版本、原文、能力和首项任务。只有确认应用改动后才用 `--sync` 重建 Docs 的目录小副本。复核 `content/first-use.json`、`src/activities.mjs`、`src/first-task.mjs` 和对应语种指南。`npm run facts` 更新交接表。公开政策变动用 `node tools/policies.mjs <审阅输出目录>` 另取，核准后更新。本地服务启动后运行 `node tools/fidelity.mjs`。

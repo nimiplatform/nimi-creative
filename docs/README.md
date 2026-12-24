@@ -6,7 +6,7 @@
 
 从[在 Home 试一句](http://localhost:4417/zh/guide/models#reply)开始。[第二款应用](http://localhost:4417/zh/guide/second-app)和[英文练习](http://localhost:4417/guide/second-app)把一段可以下载的材料带到两款独立软件。使用者可在[搜索](proofs/value/offline.jpg)里切换使用、开发和技术参考。
 
-这里维护 docs.nimi.ai 的产品内容和阅读体验。接收原有 120 篇双语页面、配套 SDK 例子、图表、依赖锁和 102 份工程依据映射。新增十二组双语使用指南和一组开发者接入与退出评估。组件、字体和插图在工程内。构建不读取交接包或相邻网站。
+这里维护 docs.nimi.ai 的产品内容和阅读体验，涵盖双语技术文档、配套 SDK 示例、图表、依赖锁、工程依据映射（`source-basis.json`，实际篇数与映射数由 `pnpm check` 动态校验）、产品生命周期使用指南以及开发者接入与退出评估。组件、字体和插图均在工程内，构建不读取交接包或相邻网站，也不依赖主仓已退役的旧 `docs/` 目录。
 
 ## 使用和部署
 
@@ -29,14 +29,14 @@ pnpm preview
 
 ## 读者从哪里来
 
-1. `guide/` 负责普通用户的问题。[继续工作](http://localhost:4417/zh/guide/continue)按故障点组织，[离开 Nimi](http://localhost:4417/zh/guide/leave)从一件具体作品核对可带走的范围。[独立性评估](http://localhost:4417/zh/build/independence)供应用作者使用。`KeepCheck.vue` 将用户的选择暂存在同一标签页，可按作品类型分别下载记录。它不访问作品内容，不读取账号，也不代用户判断是否迁移成功。第一次安装、从旧版备份、无独显选型、连接故障、应用、伙伴、隐私和版本选择各有地址。`guide/notebook` 里的书店段落是本站编写的练习，读者能自己判断答案有无依据。
+1. `guide/` 负责普通用户的问题。[继续工作](http://localhost:4417/zh/guide/continue)按故障点组织，[离开 Nimi](http://localhost:4417/zh/guide/leave)从一件具体作品核对可带走的范围。[独立性评估](http://localhost:4417/zh/build/independence)供应用作者使用。`KeepCheck.vue` 将用户的选择暂存在同一标签页，可按作品类型分别下载记录。它不访问作品内容，不读取账号，也不代用户判断是否迁移成功。第一次安装、更新修复与卸载、无独显选型、连接故障、应用、伙伴、隐私和版本选择各有地址。`guide/notebook` 里的书店段落是本站编写的练习，读者能自己判断答案有无依据。
 2. `desktop/` 保留操作事实。`start/install` 为开发环境，避免把安装 Node.js 当成普通人的准备步骤。`build`、`sdk`、`runtime`、`ship`、`platform`、`avatar`、`reference` 和 `nimicoding` 延续原有技术路径。
-3. `/start/develop-with-ai` 提供七项可复制任务。`/agent` 给全新会话判断仓库状态、工具版本和允许的动作。`/llms.txt` 提供可发现的路径，`/versions.json` 记录工具版本与十二份机器文稿摘要。用 `node tools/finish.mjs` 可从构建文件和正文更新它们。服务入口、依赖版本和文稿若有差异，以对应版本实测和项目锁文件为准。
+3. `/start/develop-with-ai` 提供七项可复制任务。`/agent` 给全新会话判断仓库状态、工具版本和允许的动作。`docs/public/llms.txt` 提供源码维护的全站机器可读索引（由 `node tools/finish.mjs` 对照构建路由校验可达性），`/versions.json` 与十二份 `.md` 机器文稿、`/sections.json`、`/sitemap.xml` 由 `tools/finish.mjs` 从构建产物和正文确定性生成。服务入口、依赖版本和文稿若有差异，以对应版本实测和项目锁文件为准。
 
 ## 维护
 
 - 原内容分别在 `docs/` 和 `docs/zh/`。成对维护同一英文路径和显式锚点。新页进入两套侧栏或有清晰的任务入口。`sections.json` 对照两种语言结构相同的章节，优先使用明确约定的稳定 ID。章节拆并后重新验收外部引用。
-- 原有 nimi-docs 注释、Source Basis、代码 region 与 [来源清单](source-basis.json)用于复核。清单记录对应提交及对象。某些链接指向公开 main，查历史证据应以清单中的固定提交为准。新增产品指南引用公开资料，未冒充工程规则。新增底层规则映射时请工程侧提供新的绑定。
+- 原有 nimi-docs 注释、Source Basis、代码 region 与 [来源清单](source-basis.json)用于复核。清单由 `node tools/receive.mjs <handoff-dir>` 在核验交接快照干净基线与继承域来源后更新（离线未查询 npm 的快照可用 `--apply-basis-only` 仅更新源码基线而不覆盖已核实的 `versions.json`）。某些链接指向公开 main，查历史证据应以清单中的固定提交为准。新增产品指南引用公开资料，未冒充工程规则。新增底层规则映射时请工程侧提供新的绑定。
 - 新交接先在独立目录检查差异。上游有变化的正文与本站指南分别复核。保留定制的入口、主题、搜索和机器发行流程。根目录锁定的 `versions.json` 参与检查，在 `agent`、`llms.txt`、`start/install`、`guide/versions` 和实际项目确认兼容范围。历史最低版本与本轮实装组合分开。首次接入使用 `examples/` 中配套材料，独立应用示例需要自己的安装与验收。
 - `.vitepress/theme` 位于内容目录中。`Handbook.vue` 负责入口，`Layout.vue` 处理文章、切换语言与分享，`search-loader.ts` 为每种语言按需生成章节索引，`Finder.vue` 和 `theme/search.ts` 处理检索范围、任务别名与键盘操作。新增目录要登记加载范围，`tools/check-search.mjs` 会对照 sitemap、每个锚点和常见问题。`docs/public/practice/` 原样交付双语 Markdown 练习，`check.mjs` 核对正文引文。`AppPath.vue` 只识别审定的应用标识。`catalog.json` 是随站交付的小型副本。在 Web 侧用 `node tools/facts.mjs --pair` 检查，用 `--sync` 同步已批准的首项任务后重新构建。单独部署不要求两站在同一目录。
 - DM Sans 授权随 `docs/public/brand` 保存。Nimi 标记与立体书、文件夹、代码键帽及插头沿用 Web 创作资产。原内容授权见 [LICENSE](docs/LICENSE)。外部链接、标识和第三方示例按各自权利另审。
