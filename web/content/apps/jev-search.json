@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "io.github.nimiplatform.jev-search",
   "slug": "jev-search",
   "publisher_id": "nimi-official",
@@ -38,103 +39,57 @@
       "runtime_kind": "native"
     }
   },
-  "displayed_version": "0.1.5",
-  "web": {
-    "url": "https://jev-search.nimi.xyz/",
-    "version": "0.1.5",
-    "client_id": "io.github.nimiplatform.jev-search.web",
-    "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [
-        "unmoderated-shared-content"
-      ],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "present",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "in-app-only",
-            "in_product_notice": "present",
-            "export_visible_marking": "not-applicable",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "required",
-        "user_content_sharing": "none"
-      }
-    }
-  },
   "capabilities": [
     "text.decide"
   ],
+  "primary_genre": "research-learning",
   "secondary_genres": [],
   "tag_ids": [
     "research",
     "text"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-14T19:06:06.463Z",
-  "updated_at": "2026-12-14T19:06:06.463Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/jev-search",
-  "safety_summary": {
-    "version": "0.1.5",
-    "declared": true
-  },
-  "primary_genre": "research-learning",
   "accent_color": "#e551ba",
   "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T19:06:06.463Z",
+  "published_at": "2026-12-14T19:06:06.463Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/6f36e66d588b7026acf8c0ee62d3c361691ea508d5c9a8a1c450336dd0397932.png"
+      },
       "alt": {
         "en": "Jev Search",
         "zh": "Jev Search"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/6f36e66d588b7026acf8c0ee62d3c361691ea508d5c9a8a1c450336dd0397932.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "Jev Search plain-language search home across 12 engines with example query previews.",
-        "zh": "Jev Search 自然语言多引擎搜索首页与示例预览。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/ae14620d89d497a00bec15ea59cf8db250823b1a6047ca4670388e2b824daad8.webp",
         "width": 1280,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/ae14620d89d497a00bec15ea59cf8db250823b1a6047ca4670388e2b824daad8.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-search/ae14620d89d497a00bec15ea59cf8db250823b1a6047ca4670388e2b824daad8.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-search/ae14620d89d497a00bec15ea59cf8db250823b1a6047ca4670388e2b824daad8.w960.webp"
         }
+      },
+      "alt": {
+        "en": "Jev Search plain-language search home across 12 engines with example query previews.",
+        "zh": "Jev Search 自然语言多引擎搜索首页与示例预览。"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "Jev Search home screen with plain-language search box and 12 supported engine icons.",
-        "zh": "Jev Search 搜索框与 12 个搜索引擎图标。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/80273fafdef1368a8d6970731c289293087fbf03064aafe5558740b5096de64c.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/80273fafdef1368a8d6970731c289293087fbf03064aafe5558740b5096de64c.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-search/80273fafdef1368a8d6970731c289293087fbf03064aafe5558740b5096de64c.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-search/80273fafdef1368a8d6970731c289293087fbf03064aafe5558740b5096de64c.w960.webp"
@@ -143,13 +98,63 @@
       "focal_point": {
         "x": 0.5,
         "y": 0.45
+      },
+      "alt": {
+        "en": "Jev Search home screen with plain-language search box and 12 supported engine icons.",
+        "zh": "Jev Search 搜索框与 12 个搜索引擎图标。"
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/jev-search",
+  "safety_summary": {
+    "version": "0.1.5",
+    "declared": true
+  },
+  "displayed_version": "0.1.5",
+  "web": {
+    "url": "https://jev-search.nimi.xyz/",
+    "version": "0.1.5",
+    "client_id": "io.github.nimiplatform.jev-search.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "not-applicable",
+            "exposure": "in-app-only",
+            "in_product_notice": "present",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "required",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -160,11 +165,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.jev-search",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "research-learning",
     "secondary_genres": [],
@@ -172,32 +177,30 @@
       "research",
       "text"
     ],
-    "accent_color": "#e551ba",
-    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Jev Search",
-        "tagline": "Picks where to search. Ranks what comes back.",
         "summary": "Search the web in plain language. Jev Search picks sources, time ranges and search terms, then ranks the links Search1API returns, with no generated answers. AI judgments use Nimi text.decide as configured in Nimi; web search needs your own Search1API key.",
         "introduction_markdown": "# Jev Search\n\nAsk a question, then compare links from sources such as Reddit, GitHub, Hacker News and arXiv. Jev Search chooses where to look and ranks matching pages. Open a result to read the original.\n\n## First search\n\n1. On your PC, open **Search settings** (the key icon) and save a Search1API key from [s1.dev](https://s1.dev). Search1API receives your search terms and may charge for requests.\n   If you already entered a question, choose **Open search settings** beside it. Saving the key does not send your question. Choose **Search again** to run it.\n2. Use the **Nimi** button at the edge of the window to choose a decision model. A cloud model receives your question and the titles, sources and snippets it evaluates.\n3. Try “Rust async runtimes on Hacker News this month”. Change the sources or time range, or sort by **Newest**. Expand the search details to see the terms sent to each source.\n\n**Stop** keeps results already received. A source error is shown separately from an empty result. If a local model is still starting, wait for it to finish and choose **Search again**.\n\nYour PC encrypts the key. A connected browser or phone can check whether a key is saved and start searches after you allow access in Home. Keep the desktop app open. Only the PC can change the key. Search history clears when you reload or switch accounts.\n\nFor help, share the error code and the filters you used with [Jev Search support](https://github.com/nimiplatform/jev-search/issues). Keep your key private.\n",
+        "tagline": "Picks where to search. Ranks what comes back.",
         "highlights": [
           {
             "id": "plain-language-routing",
+            "showcase_id": "ranked-results",
             "title": "Plain-Language Routing Across 12 Engines",
-            "description": "Ask naturally and let Jev Search pick the time window, per-engine search terms, and sources across 12 web, developer, academic, and community engines.",
-            "showcase_id": "ranked-results"
+            "description": "Ask naturally and let Jev Search pick the time window, per-engine search terms, and sources across 12 web, developer, academic, and community engines."
           },
           {
             "id": "ranked-links",
+            "showcase_id": "ranked-results",
             "title": "Ranked Links & Snippets, Not AI Answers",
-            "description": "Every result is scored for relevance via Nimi text.decide and merged by URL with engine-agreement cues, sorting by Best match or Newest—never synthesized answers.",
-            "showcase_id": "ranked-results"
+            "description": "Every result is scored for relevance via Nimi text.decide and merged by URL with engine-agreement cues, sorting by Best match or Newest—never synthesized answers."
           },
           {
             "id": "editable-filters",
+            "showcase_id": "pipeline-filters",
             "title": "Editable Filters & Transparent Status",
-            "description": "Override chosen sources or time windows anytime, or click \"let model decide\" to reset. Failed engines and unjudged items stay clearly labeled instead of looking empty.",
-            "showcase_id": "pipeline-filters"
+            "description": "Override chosen sources or time windows anytime, or click \"let model decide\" to reset. Failed engines and unjudged items stay clearly labeled instead of looking empty."
           },
           {
             "id": "sealed-key-model-choice",
@@ -208,27 +211,27 @@
       },
       "zh": {
         "display_name": "Jev Search",
-        "tagline": "自动挑选信息源，精准排序真实链接。",
         "summary": "用自然语言跨引擎搜索网页。Jev Search 自动挑选信息源、时间范围与各引擎检索词，并对 Search1API 返回的链接按相关性排序，不生成拼接答案。AI 判定通过 Nimi text.decide 执行；网页检索需配置你自己的 Search1API 密钥。",
         "introduction_markdown": "# Jev Search\n\n输入问题，从 Reddit、GitHub、Hacker News、arXiv 等 12 个来源中查找相关网页。Jev Search 会选择搜索范围并按相关性排列链接。点开结果即可阅读原文。\n\n## 第一次搜索\n\n1. 在电脑上点钥匙图标打开 **Search settings**，保存从 [s1.dev](https://s1.dev) 获取的 Search1API 密钥。Search1API 会收到检索词，费用取决于账号套餐。\n   如果已提交问题，可直接点击提示中的 **Open search settings**。保存密钥不会自动发送问题，点击 **Search again** 才会执行检索。\n2. 点击窗口边缘的 **Nimi** 按钮选择决策模型。使用云端模型时，问题及待评估网页的来源、标题和摘要会发给相应服务商。\n3. 试试输入“这个月 Hacker News 上有关 Rust 异步运行时的讨论”。可以改选来源、调整时间范围、按 **Newest** 查看最新结果，或展开详情查看各个来源的检索词。\n\n点击 **Stop** 可停止搜索并保留已收到的结果。来源报错与没有匹配结果会分别显示。如果本机模型仍在启动，等它准备好后点击 **Search again**。\n\n密钥在电脑上加密保存。经 Home 授权后，浏览器或手机可以查看密钥是否已配置并发起搜索。请保持桌面应用运行。更换密钥需在电脑上操作，刷新页面或切换账号会清空搜索历史。\n\n需要帮助时，可向 [Jev Search 支持](https://github.com/nimiplatform/jev-search/issues) 提供错误码和筛选条件。请勿附上密钥。\n",
+        "tagline": "自动挑选信息源，精准排序真实链接。",
         "highlights": [
           {
             "id": "plain-language-routing",
+            "showcase_id": "ranked-results",
             "title": "自然语言理解，自动路由 12 大来源",
-            "description": "直接输入问题，自动判断时间范围、拆出适配不同引擎的检索词，并在 Google、Hacker News、Reddit、GitHub、arXiv、Wikipedia、YouTube、微信等 12 个来源中并发检索。",
-            "showcase_id": "ranked-results"
+            "description": "直接输入问题，自动判断时间范围、拆出适配不同引擎的检索词，并在 Google、Hacker News、Reddit、GitHub、arXiv、Wikipedia、YouTube、微信等 12 个来源中并发检索。"
           },
           {
             "id": "ranked-links",
+            "showcase_id": "ranked-results",
             "title": "只给排序后的真实链接，不编造答案",
-            "description": "每条结果经 Nimi text.decide 独立判定相关性，按 URL 去重合并并显示多引擎命中与相关度百分比，支持按最佳匹配或最新发布排序。",
-            "showcase_id": "ranked-results"
+            "description": "每条结果经 Nimi text.decide 独立判定相关性，按 URL 去重合并并显示多引擎命中与相关度百分比，支持按最佳匹配或最新发布排序。"
           },
           {
             "id": "editable-filters",
+            "showcase_id": "pipeline-filters",
             "title": "筛选随时可改，失败与未判定全透明",
-            "description": "可手动增减来源或切换时间范围，也可一键交回模型决定。某来源失败或部分结果超时未判定时单独标明原因，绝不伪装成无结果或低相关。",
-            "showcase_id": "pipeline-filters"
+            "description": "可手动增减来源或切换时间范围，也可一键交回模型决定。某来源失败或部分结果超时未判定时单独标明原因，绝不伪装成无结果或低相关。"
           },
           {
             "id": "sealed-key-model-choice",
@@ -240,43 +243,39 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/6f36e66d588b7026acf8c0ee62d3c361691ea508d5c9a8a1c450336dd0397932.png"
+        },
         "alt": {
           "en": "Jev Search",
           "zh": "Jev Search"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/6f36e66d588b7026acf8c0ee62d3c361691ea508d5c9a8a1c450336dd0397932.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "Jev Search plain-language search home across 12 engines with example query previews.",
-          "zh": "Jev Search 自然语言多引擎搜索首页与示例预览。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/ae14620d89d497a00bec15ea59cf8db250823b1a6047ca4670388e2b824daad8.webp",
           "width": 1280,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/ae14620d89d497a00bec15ea59cf8db250823b1a6047ca4670388e2b824daad8.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-search/ae14620d89d497a00bec15ea59cf8db250823b1a6047ca4670388e2b824daad8.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-search/ae14620d89d497a00bec15ea59cf8db250823b1a6047ca4670388e2b824daad8.w960.webp"
           }
+        },
+        "alt": {
+          "en": "Jev Search plain-language search home across 12 engines with example query previews.",
+          "zh": "Jev Search 自然语言多引擎搜索首页与示例预览。"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "Jev Search home screen with plain-language search box and 12 supported engine icons.",
-          "zh": "Jev Search 搜索框与 12 个搜索引擎图标。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/80273fafdef1368a8d6970731c289293087fbf03064aafe5558740b5096de64c.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/80273fafdef1368a8d6970731c289293087fbf03064aafe5558740b5096de64c.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-search/80273fafdef1368a8d6970731c289293087fbf03064aafe5558740b5096de64c.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-search/80273fafdef1368a8d6970731c289293087fbf03064aafe5558740b5096de64c.w960.webp"
@@ -285,28 +284,28 @@
         "focal_point": {
           "x": 0.5,
           "y": 0.45
+        },
+        "alt": {
+          "en": "Jev Search home screen with plain-language search box and 12 supported engine icons.",
+          "zh": "Jev Search 搜索框与 12 个搜索引擎图标。"
         }
       },
       "showcase": [
         {
-          "alt": {
-            "en": "Jev Search ranked results for Rust async runtimes showing source chips and relevance scores.",
-            "zh": "Jev Search 展示 Rust 异步运行时的排序结果、来源筛选胶囊与相关度百分比。"
-          },
+          "id": "ranked-results",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/405489253c0c8510c3b060580650f441a25d681f6bb53f5f474c9add811a51c2.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/405489253c0c8510c3b060580650f441a25d681f6bb53f5f474c9add811a51c2.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-search/405489253c0c8510c3b060580650f441a25d681f6bb53f5f474c9add811a51c2.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-search/405489253c0c8510c3b060580650f441a25d681f6bb53f5f474c9add811a51c2.w960.webp"
             }
           },
-          "id": "ranked-results",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
           "title": {
             "en": "Ranked results with relevance scores",
             "zh": "按相关性排序的多引擎结果"
@@ -314,27 +313,27 @@
           "caption": {
             "en": "An earlier interface uses fictional results to show relevance scores, matches across sources and sorting by Best match or Newest.",
             "zh": "早期界面使用虚构示例数据，展示相关度、多来源命中标记，以及按最佳匹配或最新发布排序的选项。"
+          },
+          "alt": {
+            "en": "Jev Search ranked results for Rust async runtimes showing source chips and relevance scores.",
+            "zh": "Jev Search 展示 Rust 异步运行时的排序结果、来源筛选胶囊与相关度百分比。"
           }
         },
         {
-          "alt": {
-            "en": "Dark mode Jev Search showing expanded search pipeline trace and manual 12-source picker.",
-            "zh": "深色模式下的 Jev Search 界面，展开了各引擎检索轨迹和 12 个来源手动选择器。"
-          },
+          "id": "pipeline-filters",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/e0a947fe9f26dfe9e0be18bbf743289d3ab230a6bacc4a7c49cb41fa1c2648e8.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-search/e0a947fe9f26dfe9e0be18bbf743289d3ab230a6bacc4a7c49cb41fa1c2648e8.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-search/e0a947fe9f26dfe9e0be18bbf743289d3ab230a6bacc4a7c49cb41fa1c2648e8.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-search/e0a947fe9f26dfe9e0be18bbf743289d3ab230a6bacc4a7c49cb41fa1c2648e8.w960.webp"
             }
           },
-          "id": "pipeline-filters",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
           "title": {
             "en": "Dark mode filters and pipeline trace",
             "zh": "深色模式与透明检索轨迹"
@@ -342,62 +341,91 @@
           "caption": {
             "en": "An earlier dark interface uses fictional sample data to show search terms for each engine, the source picker and the “let model decide” option.",
             "zh": "早期深色界面使用虚构示例数据，展示各引擎的检索词、来源筛选器和「让模型决定」选项。"
+          },
+          "alt": {
+            "en": "Dark mode Jev Search showing expanded search pipeline trace and manual 12-source picker.",
+            "zh": "深色模式下的 Jev Search 界面，展开了各引擎检索轨迹和 12 个来源手动选择器。"
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#e551ba",
+    "surface_tone": "light"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.jev-search",
     "version": "0.1.5",
+    "display_name": "Jev Search",
+    "summary": "Search the web in plain language. Jev Search picks sources, time ranges and search terms, then ranks the links Search1API returns, with no generated answers. AI judgments use Nimi text.decide as configured in Nimi; web search needs your own Search1API key.",
     "readme_markdown": "# Jev Search\n\nAsk a question, then compare links from sources such as Reddit, GitHub, Hacker News and arXiv. Jev Search chooses where to look and ranks matching pages. Open a result to read the original.\n\n## First search\n\n1. On your PC, open **Search settings** (the key icon) and save a Search1API key from [s1.dev](https://s1.dev). Search1API receives your search terms and may charge for requests.\n   If you already entered a question, choose **Open search settings** beside it. Saving the key does not send your question. Choose **Search again** to run it.\n2. Use the **Nimi** button at the edge of the window to choose a decision model. A cloud model receives your question and the titles, sources and snippets it evaluates.\n3. Try “Rust async runtimes on Hacker News this month”. Change the sources or time range, or sort by **Newest**. Expand the search details to see the terms sent to each source.\n\n**Stop** keeps results already received. A source error is shown separately from an empty result. If a local model is still starting, wait for it to finish and choose **Search again**.\n\nYour PC encrypts the key. A connected browser or phone can check whether a key is saved and start searches after you allow access in Home. Keep the desktop app open. Only the PC can change the key. Search history clears when you reload or switch accounts.\n\nFor help, share the error code and the filters you used with [Jev Search support](https://github.com/nimiplatform/jev-search/issues). Keep your key private.\n",
     "release_notes_markdown": "# Release notes\n\n## 0.1.5\n\n- Search terms stay out of browser URLs and page titles. Back and Forward still work while you search. After a reload, sign-out or account switch, they can no longer reopen or rerun earlier searches.\n\n## 0.1.4\n\n- Search checks the current session when you return. An expired session can no longer authorize new searches.\n\n## 0.1.3\n\n- Syncs upstream Jev Search through `fbaf036`: selects per-engine literal query spans through Nimi `text.decide`, queries Hacker News, Reddit and GitHub directly through their dedicated engines without Google site lanes, and updates Search1API links to `s1.dev`.\n- Uses Nimi Center to choose the decision model. Search settings keep the Search1API key on your PC and preserve the query when a key needs attention.\n- Gives retrieval and ranking time to finish after a slow decision model start, without sending the same query twice.\n- Uses the published Nimi SDK, App Shell and Kit 0.26.0, App Tools 0.17.0 and Electron 45.7.0.\n- Adds PC Integration provider support (`search.query`, `search.status`) while keeping the encrypted Search1API key on the PC, and prepares the static hosted Web candidate (`public_slug: jev-search`).\n- Adds bilingual (`en` / `zh`) storefront metadata, user introductions (`NIMI_APP.md` and `NIMI_APP.zh.md`), highlights, and static UI screenshots for Nimi Home and the App catalog.\n\n## 0.1.2\n\n- Fixes the search-header icon in installed Windows packages by resolving it beside the packaged page instead of at the filesystem root. Search behavior and saved credentials are unchanged.\n\n## 0.1.1\n\n- Uses published Nimi SDK/Kit 0.21.0 and App Tools 0.13.1 with Electron 44 on Windows x86-64.\n- New searches and settings operations prepare the protected session; cancellation during preparation does not start a search or replay an earlier operation.\n- An explicit time window no longer triggers an extra speculative Google search that could not be reused.\n- If the speculative Google search fails, the Google result shows that failure instead of paying for the same\n  search again past its 15-second limit.\n\n## 0.1.0\n\nInitial Nimi desktop adaptation of Jev Search, adapted from the upstream web app ([superagents-lab/jev-search](https://github.com/superagents-lab/jev-search), upstream `main` at `67027d0`). This earlier local candidate was not publicly released.\n\n- Runs as a Nimi App on Windows x86-64, in an Electron Host supervised by Nimi Desktop.\n- Reading the request and judging each result's relevance use Nimi `text.decide`. Which model answers, and whether it runs locally or in the cloud, is configured in Nimi.\n- Web search goes through Search1API with your own key, entered once in the search settings. The key is sealed with the operating system's encryption and kept in the App's Nimi storage; the page only learns whether a key is configured.\n- Stop, Search again, per-source failure notices and unjudged results with their reasons stay visible; nothing is filled in by guessing.\n- Result and footer links open in your default browser.\n",
-    "author": "Jev Search contributors",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 Search1API\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
+    "author": "Jev Search contributors",
+    "homepage_url": "https://jev.s1.dev",
+    "support_url": "https://github.com/nimiplatform/jev-search/issues",
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "guest-preview",
     "app_access": [
       "runtime.consume",
       "integration.provide",
       "integration.consume"
     ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.decide",
+        "description": "Choose search sources, time ranges, per-engine search terms, and rank returned links.",
+        "label": "Decision Model",
+        "required": true,
+        "slot_id": "main"
+      }
+    ],
     "capability_contract_refs": [
       "text.decide"
     ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [
-        "unmoderated-shared-content"
-      ],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "present",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "not-applicable",
             "exposure": "in-app-only",
             "in_product_notice": "present",
-            "export_visible_marking": "not-applicable",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "not-applicable"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "required",
         "user_content_sharing": "none"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -405,29 +433,24 @@
       "locales": {
         "en": {
           "display_name": "Jev Search",
-          "summary": "Search the web in plain language. Jev Search picks sources, time ranges and search terms, then ranks the links Search1API returns, with no generated answers. AI judgments use Nimi text.decide as configured in Nimi; web search needs your own Search1API key.",
-          "introduction_markdown": "# Jev Search\n\nAsk a question, then compare links from sources such as Reddit, GitHub, Hacker News and arXiv. Jev Search chooses where to look and ranks matching pages. Open a result to read the original.\n\n## First search\n\n1. On your PC, open **Search settings** (the key icon) and save a Search1API key from [s1.dev](https://s1.dev). Search1API receives your search terms and may charge for requests.\n   If you already entered a question, choose **Open search settings** beside it. Saving the key does not send your question. Choose **Search again** to run it.\n2. Use the **Nimi** button at the edge of the window to choose a decision model. A cloud model receives your question and the titles, sources and snippets it evaluates.\n3. Try “Rust async runtimes on Hacker News this month”. Change the sources or time range, or sort by **Newest**. Expand the search details to see the terms sent to each source.\n\n**Stop** keeps results already received. A source error is shown separately from an empty result. If a local model is still starting, wait for it to finish and choose **Search again**.\n\nYour PC encrypts the key. A connected browser or phone can check whether a key is saved and start searches after you allow access in Home. Keep the desktop app open. Only the PC can change the key. Search history clears when you reload or switch accounts.\n\nFor help, share the error code and the filters you used with [Jev Search support](https://github.com/nimiplatform/jev-search/issues). Keep your key private.\n"
+          "introduction_markdown": "# Jev Search\n\nAsk a question, then compare links from sources such as Reddit, GitHub, Hacker News and arXiv. Jev Search chooses where to look and ranks matching pages. Open a result to read the original.\n\n## First search\n\n1. On your PC, open **Search settings** (the key icon) and save a Search1API key from [s1.dev](https://s1.dev). Search1API receives your search terms and may charge for requests.\n   If you already entered a question, choose **Open search settings** beside it. Saving the key does not send your question. Choose **Search again** to run it.\n2. Use the **Nimi** button at the edge of the window to choose a decision model. A cloud model receives your question and the titles, sources and snippets it evaluates.\n3. Try “Rust async runtimes on Hacker News this month”. Change the sources or time range, or sort by **Newest**. Expand the search details to see the terms sent to each source.\n\n**Stop** keeps results already received. A source error is shown separately from an empty result. If a local model is still starting, wait for it to finish and choose **Search again**.\n\nYour PC encrypts the key. A connected browser or phone can check whether a key is saved and start searches after you allow access in Home. Keep the desktop app open. Only the PC can change the key. Search history clears when you reload or switch accounts.\n\nFor help, share the error code and the filters you used with [Jev Search support](https://github.com/nimiplatform/jev-search/issues). Keep your key private.\n",
+          "summary": "Search the web in plain language. Jev Search picks sources, time ranges and search terms, then ranks the links Search1API returns, with no generated answers. AI judgments use Nimi text.decide as configured in Nimi; web search needs your own Search1API key."
         },
         "zh": {
           "display_name": "Jev Search",
-          "summary": "用自然语言跨引擎搜索网页。Jev Search 自动挑选信息源、时间范围与各引擎检索词，并对 Search1API 返回的链接按相关性排序，不生成拼接答案。AI 判定通过 Nimi text.decide 执行；网页检索需配置你自己的 Search1API 密钥。",
-          "introduction_markdown": "# Jev Search\n\n输入问题，从 Reddit、GitHub、Hacker News、arXiv 等 12 个来源中查找相关网页。Jev Search 会选择搜索范围并按相关性排列链接。点开结果即可阅读原文。\n\n## 第一次搜索\n\n1. 在电脑上点钥匙图标打开 **Search settings**，保存从 [s1.dev](https://s1.dev) 获取的 Search1API 密钥。Search1API 会收到检索词，费用取决于账号套餐。\n   如果已提交问题，可直接点击提示中的 **Open search settings**。保存密钥不会自动发送问题，点击 **Search again** 才会执行检索。\n2. 点击窗口边缘的 **Nimi** 按钮选择决策模型。使用云端模型时，问题及待评估网页的来源、标题和摘要会发给相应服务商。\n3. 试试输入“这个月 Hacker News 上有关 Rust 异步运行时的讨论”。可以改选来源、调整时间范围、按 **Newest** 查看最新结果，或展开详情查看各个来源的检索词。\n\n点击 **Stop** 可停止搜索并保留已收到的结果。来源报错与没有匹配结果会分别显示。如果本机模型仍在启动，等它准备好后点击 **Search again**。\n\n密钥在电脑上加密保存。经 Home 授权后，浏览器或手机可以查看密钥是否已配置并发起搜索。请保持桌面应用运行。更换密钥需在电脑上操作，刷新页面或切换账号会清空搜索历史。\n\n需要帮助时，可向 [Jev Search 支持](https://github.com/nimiplatform/jev-search/issues) 提供错误码和筛选条件。请勿附上密钥。\n"
+          "introduction_markdown": "# Jev Search\n\n输入问题，从 Reddit、GitHub、Hacker News、arXiv 等 12 个来源中查找相关网页。Jev Search 会选择搜索范围并按相关性排列链接。点开结果即可阅读原文。\n\n## 第一次搜索\n\n1. 在电脑上点钥匙图标打开 **Search settings**，保存从 [s1.dev](https://s1.dev) 获取的 Search1API 密钥。Search1API 会收到检索词，费用取决于账号套餐。\n   如果已提交问题，可直接点击提示中的 **Open search settings**。保存密钥不会自动发送问题，点击 **Search again** 才会执行检索。\n2. 点击窗口边缘的 **Nimi** 按钮选择决策模型。使用云端模型时，问题及待评估网页的来源、标题和摘要会发给相应服务商。\n3. 试试输入“这个月 Hacker News 上有关 Rust 异步运行时的讨论”。可以改选来源、调整时间范围、按 **Newest** 查看最新结果，或展开详情查看各个来源的检索词。\n\n点击 **Stop** 可停止搜索并保留已收到的结果。来源报错与没有匹配结果会分别显示。如果本机模型仍在启动，等它准备好后点击 **Search again**。\n\n密钥在电脑上加密保存。经 Home 授权后，浏览器或手机可以查看密钥是否已配置并发起搜索。请保持桌面应用运行。更换密钥需在电脑上操作，刷新页面或切换账号会清空搜索历史。\n\n需要帮助时，可向 [Jev Search 支持](https://github.com/nimiplatform/jev-search/issues) 提供错误码和筛选条件。请勿附上密钥。\n",
+          "summary": "用自然语言跨引擎搜索网页。Jev Search 自动挑选信息源、时间范围与各引擎检索词，并对 Search1API 返回的链接按相关性排序，不生成拼接答案。AI 判定通过 Nimi text.decide 执行；网页检索需配置你自己的 Search1API 密钥。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.decide",
-        "required": true,
-        "label": "Decision Model"
+    "pc_target_releases": {
+      "windows-x86_64": {
+        "version": "0.1.5",
+        "size": 218097823,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
       }
-    ],
-    "carriers": [
-      "native",
-      "web",
-      "mobile"
-    ],
-    "access_mode": "guest-preview"
+    }
   }
 }

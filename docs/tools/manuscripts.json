@@ -1,9 +1,9 @@
 {
   "revision": 1,
-  "sourceSnapshot": "0.4.0-2026-12-23T14-01-54-126Z-c2ed680d3",
-  "sourceRevision": "c2ed680d38b908daea1e88b45defd2021fdd33e1",
-  "domainDigest": "596dc4b5f3443490946bd5a7784f7c5d0f82d59231774c008a2f28e9e60990d1",
-  "asOf": "2026-12-23T14:01:54.126Z",
+  "sourceSnapshot": "0.4.0-2026-12-24T07-02-38-310Z-eafaed2e5",
+  "sourceRevision": "eafaed2e59015dc350722812a25750ae1aef236a",
+  "domainDigest": "3723f2474f203d944eac97d29bec38391a517a58d69dbc36681b0de2a3dc660b",
+  "asOf": "2026-12-24T07:02:38.310Z",
   "motherPaths": {
     "zh/philosophy": "PHILOSOPHY.zh-CN.md",
     "en/philosophy": "PHILOSOPHY.md"

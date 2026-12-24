@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "io.github.nimiplatform.presenton",
   "slug": "presenton",
   "publisher_id": "nimi-official",
@@ -46,114 +47,60 @@
       "runtime_kind": "native"
     }
   },
-  "displayed_version": "0.9.12",
-  "web": {
-    "url": "https://presenton.nimi.xyz/",
-    "version": "0.9.12",
-    "client_id": "io.github.nimiplatform.presenton.web",
-    "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [
-        "unmoderated-shared-content"
-      ],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          },
-          {
-            "modality": "image",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "none"
-      }
-    }
-  },
   "capabilities": [
     "image.generate",
     "text.embed",
     "text.generate"
   ],
+  "primary_genre": "creative-studio",
   "secondary_genres": [],
   "tag_ids": [
     "creativity",
     "editing",
     "text"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-14T19:54:01.877Z",
-  "updated_at": "2026-12-14T19:54:01.877Z",
-  "blocked": false,
-  "license": "Apache-2.0",
-  "repository": "https://github.com/nimiplatform/presenton",
-  "safety_summary": {
-    "version": "0.9.12",
-    "declared": true
-  },
-  "primary_genre": "creative-studio",
   "accent_color": "#754FF5",
   "surface_tone": "vivid",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T19:54:01.877Z",
+  "published_at": "2026-12-14T19:54:01.877Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/4177e4fdf66f688810a1abb87c2cecbdae604983db0e17507ad78fa83b9b6e9b.png"
+      },
       "alt": {
         "en": "Presenton",
         "zh": "Presenton"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/4177e4fdf66f688810a1abb87c2cecbdae604983db0e17507ad78fa83b9b6e9b.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "Presenton beside a stack of reef observation slides.",
-        "zh": "Presenton 品牌字样旁叠放着珊瑚礁观测幻灯片。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/691a9b2199b417e269ec7a3e4687e6a256a763c0c43b1258fcd42e100f64772b.webp",
         "width": 1280,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/691a9b2199b417e269ec7a3e4687e6a256a763c0c43b1258fcd42e100f64772b.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/691a9b2199b417e269ec7a3e4687e6a256a763c0c43b1258fcd42e100f64772b.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/691a9b2199b417e269ec7a3e4687e6a256a763c0c43b1258fcd42e100f64772b.w960.webp"
         }
+      },
+      "alt": {
+        "en": "Presenton beside a stack of reef observation slides.",
+        "zh": "Presenton 品牌字样旁叠放着珊瑚礁观测幻灯片。"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "Turn a brief into slides, beside a sample deck on reef telemetry.",
-        "zh": "把想法做成演示文稿，右侧展示珊瑚礁观测示例。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/8ea18dab4af2e44f9dffaeebd7366b678ab75965de1d5a276093738cdbadd6bf.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/8ea18dab4af2e44f9dffaeebd7366b678ab75965de1d5a276093738cdbadd6bf.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/8ea18dab4af2e44f9dffaeebd7366b678ab75965de1d5a276093738cdbadd6bf.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/8ea18dab4af2e44f9dffaeebd7366b678ab75965de1d5a276093738cdbadd6bf.w960.webp"
@@ -161,10 +108,10 @@
       },
       "locales": {
         "zh": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/2667ef2fd1a567fb0bfab5e15f51e484d614af23e8c1ccebd319b287f64ee872.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/2667ef2fd1a567fb0bfab5e15f51e484d614af23e8c1ccebd319b287f64ee872.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/2667ef2fd1a567fb0bfab5e15f51e484d614af23e8c1ccebd319b287f64ee872.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/2667ef2fd1a567fb0bfab5e15f51e484d614af23e8c1ccebd319b287f64ee872.w960.webp"
@@ -174,13 +121,71 @@
       "focal_point": {
         "x": 0.64,
         "y": 0.5
+      },
+      "alt": {
+        "en": "Turn a brief into slides, beside a sample deck on reef telemetry.",
+        "zh": "把想法做成演示文稿，右侧展示珊瑚礁观测示例。"
       }
     }
   },
-  "schema_version": 2,
+  "license": "Apache-2.0",
+  "repository": "https://github.com/nimiplatform/presenton",
+  "safety_summary": {
+    "version": "0.9.12",
+    "declared": true
+  },
+  "displayed_version": "0.9.12",
+  "web": {
+    "url": "https://presenton.nimi.xyz/",
+    "version": "0.9.12",
+    "client_id": "io.github.nimiplatform.presenton.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "image",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -191,11 +196,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.presenton",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "creative-studio",
     "secondary_genres": [],
@@ -204,14 +209,12 @@
       "editing",
       "text"
     ],
-    "accent_color": "#754FF5",
-    "surface_tone": "vivid",
     "locales": {
       "en": {
         "display_name": "Presenton",
-        "tagline": "Shape a brief into an editable slide deck.",
         "summary": "Create slides from a short brief or a document, refine their text and layouts, and export PowerPoint or PDF from your PC workspace.",
         "introduction_markdown": "# Presenton\n\nTurn a topic or source document into slides. Use Smart mode for a first draft you can edit on the canvas, or choose Standard mode to review an outline and apply a template.\n\n1. Open Presenton on your PC through Nimi. To edit in a browser, keep Presenton open on your PC and sign in to the web app with the same Nimi account. If Home asks for permission, allow access to that workspace.\n2. Use the **Nimi** button at the edge of the window to choose a writing model. Text-only Smart slides need just that model. Choose an image model for artwork or an embedding model for document and icon search.\n3. Choose **Create new Presentation**, describe your audience and main points, and set a slide count. Click a text element to edit it. After your changes save, use **Export** to download an editable PowerPoint or a PDF.\n\n## Your work and connections\n\nDecks, templates, uploads and generated assets stay in your Presenton workspace on the connected PC. Browser edits save back to the same workspace. During a brief interruption, keep the tab open to retain your draft. Reconnect before generating, saving or exporting. Signing out closes the browser’s workspace; saved decks remain on the PC.\n\nOn-device AI runs locally. If you select a cloud model, the prompts or document excerpts it needs go to that provider and charges may apply. Optional stock imagery, search services and a Presenton Community account have separate settings on the PC.\n\n## Working with generated slides\n\nReview the text, layout and facts before sharing. Standard templates set limits on text lengths and the shape of the response. If generation stops, try a shorter brief or another suitable model in Settings. Fonts may change line breaks when a PowerPoint is opened on another device.\n\nFor help, visit [Presenton support](https://github.com/nimiplatform/presenton/issues). Include the workflow and error message, and remove credentials and private source material.\n",
+        "tagline": "Shape a brief into an editable slide deck.",
         "highlights": [
           {
             "id": "smart-slides",
@@ -235,9 +238,9 @@
       },
       "zh": {
         "display_name": "Presenton",
-        "tagline": "从一段想法开始，做出可编辑的演示文稿。",
         "summary": "输入主题或导入文档，逐页修改文字与版式，从电脑工作区导出 PowerPoint 或 PDF。",
         "introduction_markdown": "# Presenton\n\n从主题或参考文档开始制作演示文稿。Smart 模式会生成可在画布上直接编辑的初稿；Standard 模式支持先审阅大纲，再按模板制作幻灯片。\n\n1. 在电脑的 Nimi 中打开 Presenton。要在浏览器编辑，请保持电脑上的 Presenton 运行，并用同一 Nimi 账号登录网页。如果 Home 提示授权，请确认访问对应的工作区。\n2. 点击窗口边缘的 **Nimi** 按钮，选择写作模型，即可制作纯文字 Smart 幻灯片。生成配图时再选择图像模型，检索文档和图标时需要向量模型。\n3. 点击「新建演示文稿」，输入受众和要点，选择页数。在画布上点击文字即可编辑。修改保存后，使用「导出」下载可编辑的 PowerPoint 或 PDF。\n\n## 文稿和连接\n\n演示文稿、模板、上传的文档及生成的素材保存在已连接电脑的 Presenton 工作区。浏览器中的修改也保存到这里。连接短暂中断时，请保持页面打开以保留当前草稿，恢复连接后再生成、保存或导出。退出登录会关闭浏览器工作区，已经保存的演示文稿仍留在电脑上。\n\n本机模型在电脑上运行。选择云端模型时，所需提示词或文档片段会发送到该服务商，并可能产生费用。图库、搜索服务和 Presenton Community 账号在电脑端另外配置。\n\n## 使用生成结果\n\n分享前请检查文字、排版与事实。Standard 模板对文字长度和输出结构有具体要求。若生成中止，可以精简要点，或在模型设置中选择更合适的模型。其他设备缺少所用字体时，PowerPoint 的换行可能发生变化。\n\n需要帮助时，请前往 [Presenton 支持页面](https://github.com/nimiplatform/presenton/issues)，说明具体操作和错误信息，并移除凭据及私人素材。\n",
+        "tagline": "从一段想法开始，做出可编辑的演示文稿。",
         "highlights": [
           {
             "id": "smart-slides",
@@ -262,43 +265,39 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/4177e4fdf66f688810a1abb87c2cecbdae604983db0e17507ad78fa83b9b6e9b.png"
+        },
         "alt": {
           "en": "Presenton",
           "zh": "Presenton"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/4177e4fdf66f688810a1abb87c2cecbdae604983db0e17507ad78fa83b9b6e9b.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "Presenton beside a stack of reef observation slides.",
-          "zh": "Presenton 品牌字样旁叠放着珊瑚礁观测幻灯片。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/691a9b2199b417e269ec7a3e4687e6a256a763c0c43b1258fcd42e100f64772b.webp",
           "width": 1280,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/691a9b2199b417e269ec7a3e4687e6a256a763c0c43b1258fcd42e100f64772b.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/691a9b2199b417e269ec7a3e4687e6a256a763c0c43b1258fcd42e100f64772b.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/691a9b2199b417e269ec7a3e4687e6a256a763c0c43b1258fcd42e100f64772b.w960.webp"
           }
+        },
+        "alt": {
+          "en": "Presenton beside a stack of reef observation slides.",
+          "zh": "Presenton 品牌字样旁叠放着珊瑚礁观测幻灯片。"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "Turn a brief into slides, beside a sample deck on reef telemetry.",
-          "zh": "把想法做成演示文稿，右侧展示珊瑚礁观测示例。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/8ea18dab4af2e44f9dffaeebd7366b678ab75965de1d5a276093738cdbadd6bf.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/8ea18dab4af2e44f9dffaeebd7366b678ab75965de1d5a276093738cdbadd6bf.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/8ea18dab4af2e44f9dffaeebd7366b678ab75965de1d5a276093738cdbadd6bf.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/8ea18dab4af2e44f9dffaeebd7366b678ab75965de1d5a276093738cdbadd6bf.w960.webp"
@@ -306,10 +305,10 @@
         },
         "locales": {
           "zh": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/2667ef2fd1a567fb0bfab5e15f51e484d614af23e8c1ccebd319b287f64ee872.webp",
             "width": 1680,
             "height": 720,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/2667ef2fd1a567fb0bfab5e15f51e484d614af23e8c1ccebd319b287f64ee872.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/2667ef2fd1a567fb0bfab5e15f51e484d614af23e8c1ccebd319b287f64ee872.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/2667ef2fd1a567fb0bfab5e15f51e484d614af23e8c1ccebd319b287f64ee872.w960.webp"
@@ -319,28 +318,28 @@
         "focal_point": {
           "x": 0.64,
           "y": 0.5
+        },
+        "alt": {
+          "en": "Turn a brief into slides, beside a sample deck on reef telemetry.",
+          "zh": "把想法做成演示文稿，右侧展示珊瑚礁观测示例。"
         }
       },
       "showcase": [
         {
-          "alt": {
-            "en": "Presenton Web editor showing the Saturday Seed Swap slide, its reading-room location and seed-packet list.",
-            "zh": "Presenton 网页编辑器展示周六种子交换活动幻灯片、阅览室地点与需要带的种子。"
-          },
+          "id": "smart-editor",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/73d6b51cc4c17fc8bab723da77aa2dd91d84b4693c3a8f1a010ac58f5c8f8d6d.png",
             "width": 1280,
             "height": 720,
             "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/73d6b51cc4c17fc8bab723da77aa2dd91d84b4693c3a8f1a010ac58f5c8f8d6d.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/73d6b51cc4c17fc8bab723da77aa2dd91d84b4693c3a8f1a010ac58f5c8f8d6d.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/73d6b51cc4c17fc8bab723da77aa2dd91d84b4693c3a8f1a010ac58f5c8f8d6d.w960.webp"
             }
           },
-          "id": "smart-editor",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
           "title": {
             "en": "Edit a generated slide",
             "zh": "编辑生成的幻灯片"
@@ -348,39 +347,27 @@
           "caption": {
             "en": "A fictional library seed swap, generated in Smart mode and edited in the connected browser.",
             "zh": "在浏览器中用 Smart 模式生成虚构的图书馆种子交换活动通知，再修改集合地点。"
+          },
+          "alt": {
+            "en": "Presenton Web editor showing the Saturday Seed Swap slide, its reading-room location and seed-packet list.",
+            "zh": "Presenton 网页编辑器展示周六种子交换活动幻灯片、阅览室地点与需要带的种子。"
           }
         },
         {
-          "alt": {
-            "en": "Outline editor with a sequence of slide summaries and the outline assistant.",
-            "zh": "大纲编辑器按顺序显示每页内容，右侧为大纲助手。"
-          },
+          "id": "outline-review",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/0badbcd70e522ee5a861629b036534e2424fdfa543d5358a9a7b054ca38a9eb5.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/0badbcd70e522ee5a861629b036534e2424fdfa543d5358a9a7b054ca38a9eb5.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/0badbcd70e522ee5a861629b036534e2424fdfa543d5358a9a7b054ca38a9eb5.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/0badbcd70e522ee5a861629b036534e2424fdfa543d5358a9a7b054ca38a9eb5.w960.webp"
             }
           },
-          "locales": {
-            "zh": {
-              "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/cfbebaace90f33d17e94b9c7bd2d940c6601c25bc467e8e07d03a71dcf60d1b2.webp",
-              "width": 1280,
-              "height": 720,
-              "media_type": "image/webp",
-              "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/cfbebaace90f33d17e94b9c7bd2d940c6601c25bc467e8e07d03a71dcf60d1b2.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/cfbebaace90f33d17e94b9c7bd2d940c6601c25bc467e8e07d03a71dcf60d1b2.w960.webp"
-              }
-            }
-          },
-          "id": "outline-review",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
           "title": {
             "en": "Review the story slide by slide",
             "zh": "逐页审阅大纲"
@@ -388,39 +375,39 @@
           "caption": {
             "en": "Check the proposed sections before building a template-based deck.",
             "zh": "先检查每页的大纲，再制作模板演示文稿。"
+          },
+          "alt": {
+            "en": "Outline editor with a sequence of slide summaries and the outline assistant.",
+            "zh": "大纲编辑器按顺序显示每页内容，右侧为大纲助手。"
+          },
+          "locales": {
+            "zh": {
+              "width": 1280,
+              "height": 720,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/cfbebaace90f33d17e94b9c7bd2d940c6601c25bc467e8e07d03a71dcf60d1b2.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/cfbebaace90f33d17e94b9c7bd2d940c6601c25bc467e8e07d03a71dcf60d1b2.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/cfbebaace90f33d17e94b9c7bd2d940c6601c25bc467e8e07d03a71dcf60d1b2.w960.webp"
+              }
+            }
           }
         },
         {
-          "alt": {
-            "en": "Presentation editor with a sample chart and the PDF and PPTX export controls.",
-            "zh": "演示文稿编辑器展示示例图表和 PDF、PPTX 导出选项。"
-          },
+          "id": "deck-export",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/524358d56190a47f71cddfca1f58016493e4de34cc70a4946f22473e9931d8ce.webp",
             "width": 1280,
             "height": 720,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/524358d56190a47f71cddfca1f58016493e4de34cc70a4946f22473e9931d8ce.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/524358d56190a47f71cddfca1f58016493e4de34cc70a4946f22473e9931d8ce.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/524358d56190a47f71cddfca1f58016493e4de34cc70a4946f22473e9931d8ce.w960.webp"
             }
           },
-          "locales": {
-            "zh": {
-              "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/85318098f6561de4064f37b1b876dba2bf787895c5d7505429d68545b5b872be.webp",
-              "width": 1280,
-              "height": 720,
-              "media_type": "image/webp",
-              "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/85318098f6561de4064f37b1b876dba2bf787895c5d7505429d68545b5b872be.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/85318098f6561de4064f37b1b876dba2bf787895c5d7505429d68545b5b872be.w960.webp"
-              }
-            }
-          },
-          "id": "deck-export",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
           "title": {
             "en": "Export your presentation",
             "zh": "导出演示文稿"
@@ -428,20 +415,84 @@
           "caption": {
             "en": "Save the finished chart deck as a PDF or an editable PowerPoint file.",
             "zh": "将含图表的成稿保存为 PDF 或可编辑的 PowerPoint 文件。"
+          },
+          "alt": {
+            "en": "Presentation editor with a sample chart and the PDF and PPTX export controls.",
+            "zh": "演示文稿编辑器展示示例图表和 PDF、PPTX 导出选项。"
+          },
+          "locales": {
+            "zh": {
+              "width": 1280,
+              "height": 720,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/io.github.nimiplatform.presenton/85318098f6561de4064f37b1b876dba2bf787895c5d7505429d68545b5b872be.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.presenton/85318098f6561de4064f37b1b876dba2bf787895c5d7505429d68545b5b872be.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.presenton/85318098f6561de4064f37b1b876dba2bf787895c5d7505429d68545b5b872be.w960.webp"
+              }
+            }
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#754FF5",
+    "surface_tone": "vivid"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.presenton",
     "version": "0.9.12",
+    "display_name": "Presenton",
+    "summary": "Create slides from a short brief or a document, refine their text and layouts, and export PowerPoint or PDF from your PC workspace.",
     "readme_markdown": "# Presenton\n\nTurn a topic or source document into slides. Use Smart mode for a first draft you can edit on the canvas, or choose Standard mode to review an outline and apply a template.\n\n1. Open Presenton on your PC through Nimi. To edit in a browser, keep Presenton open on your PC and sign in to the web app with the same Nimi account. If Home asks for permission, allow access to that workspace.\n2. Use the **Nimi** button at the edge of the window to choose a writing model. Text-only Smart slides need just that model. Choose an image model for artwork or an embedding model for document and icon search.\n3. Choose **Create new Presentation**, describe your audience and main points, and set a slide count. Click a text element to edit it. After your changes save, use **Export** to download an editable PowerPoint or a PDF.\n\n## Your work and connections\n\nDecks, templates, uploads and generated assets stay in your Presenton workspace on the connected PC. Browser edits save back to the same workspace. During a brief interruption, keep the tab open to retain your draft. Reconnect before generating, saving or exporting. Signing out closes the browser’s workspace; saved decks remain on the PC.\n\nOn-device AI runs locally. If you select a cloud model, the prompts or document excerpts it needs go to that provider and charges may apply. Optional stock imagery, search services and a Presenton Community account have separate settings on the PC.\n\n## Working with generated slides\n\nReview the text, layout and facts before sharing. Standard templates set limits on text lengths and the shape of the response. If generation stops, try a shorter brief or another suitable model in Settings. Fonts may change line breaks when a PowerPoint is opened on another device.\n\nFor help, visit [Presenton support](https://github.com/nimiplatform/presenton/issues). Include the workflow and error message, and remove credentials and private source material.\n",
     "release_notes_markdown": "# Presenton 0.9.12 for Nimi\n\n- Choose a model in Nimi Center from the presentation editor.\n- Keep pending edits visible when reconnecting to the PC workspace.\n- Access the same presentations in the Web client with your Nimi account and PC.\n\n# 0.9.12-beta.1 — Upstream Presenton refresh, bilingual storefront & PC workspace provider\n\n- Syncs upstream Presenton (`presenton/presenton` `main` through `95964559`), bringing the two-stage template-first outline workflow, built-in template cloning into editable custom templates, refined editor motion/settings dialogs, and updated Next.js/export runtime dependencies.\n- Upgrades Nimi platform packages to the published `pre` cohort (`@nimiplatform/app-tools` `0.16.0-rc.15`, `@nimiplatform/sdk` `^0.24.0-rc.11`, `@nimiplatform/kit` `^0.24.0-rc.18`, `electron` `^45.4.1`) with zero local tarball overrides and deterministic bounded Deflate `.nimiapp` packaging.\n- Adds the PC workspace Integration provider (`io.github.nimiplatform.presenton.workspace.v1`) so future admitted remote Web or mobile clients can access the PC presentation library, editing, and PDF/PPTX export with explicit Home permission grants. (Hosted Web is not published in this native release.)\n- Adds bilingual (`en` / `zh`) storefront metadata, highlights, localized user introductions (`NIMI_APP.md` / `NIMI_APP.zh.md`), and real product screenshots for Nimi Home and `nimi.ai`.\n\n# 0.9.11-beta.10 — Preserve the selected slide language\n\nThe prepare endpoint previously cleared the selected language before final\nslide generation. Installed beta.9 showed Chinese in outline review but saved\nan empty language and produced an English first slide. This is an App request\nand persistence defect, not solely a model-quality finding.\n\nFinal preparation now receives the current outline language choice and retains\nthe stored choice when no change is supplied. Selecting Auto explicitly asks\ngeneration to follow the reviewed outline. Regression checks cover preservation,\nchanging a prior choice and selecting Auto. Type checking and the complete App\nsuite pass: 13 repository, 905 backend and 65 renderer tests (983 total).\n\nIn the real Desktop-supervised development App on Windows, an English outline\nwas changed to Chinese before Continue. The observed prepare request and saved\npresentation both retained `Chinese (Simplified - 中文, 汉语)`. Both generated\nslides use Chinese and remained after a reload. The original output is retained\nin presentation `6ed1bd13-8fe4-4024-9f7e-a33a551163cb`: its oversized first\nheading and unsupported Chinese transliteration of He Lan still require\neditorial correction, so this is language-transfer acceptance, not a claim of\nperfect generated content. The full Windows production build and pack pass,\nincluding the actual packaged Next resources starting outside the checkout.\nThe annotated v0.9.11-beta.10 tag points to tested source 0dddaed9. Both targets\nare [published immutably](https://github.com/nimiplatform/presenton/releases/tag/v0.9.11-beta.10),\nand exact package bytes, source licenses and build provenance passed Registry\npreparation. The verified original Windows package is ready under\n`.nimi/local/published-beta10/`. [Candidate #103](https://github.com/nimiplatform/nimi-app-registry/pull/103)\nreplaces withdrawn #101. On October 14 the user approved the existing\ndual-platform beta candidate; finalization passed and #103 merged. Installed\nNimi 0.2.4 downloaded and installed the original Catalog Windows package after\nthe slow-transfer queue completed. Home launched its distinct Catalog\nrelease-directory Host with Nimi Access ready. A fresh two-page Simplified\nChinese task completed its outline, final slides and imagery. The title was\nsaved as `Catalog 资料整理验收`, presentation\n`8fc3d6e9-3700-45c2-9ab1-e377e23ca300`. Normal close and Home relaunch restored\nboth pages, title and image on a new renderer port (56565 to 65251).\nFresh Windows Catalog download/install, real generation and persistence pass.\nThe actual output remains unedited: headings exceeded the requested short\nlength and the template added a summary column; this does not certify output\nquality. No previous Catalog installation existed on this machine, so a Catalog\nN-to-N+1 update was not run. Imported upgrade/export results below retain their\nseparate scope and were not relabeled as Catalog export tests.\n\nOn October 14, final installed Nimi 0.2.4 updated the imported beta.9 App to\nthe exact published beta.10 Windows archive (SHA-256\n`9963d8966fa156969e24c81093e6564186418839aa341635f86874e4ff72ccc6`).\nHome launched its new release-directory Host, and the prior Q58 deck survived.\nA fresh English two-slide outline was changed to Simplified Chinese in review.\nThe installed database retained `Chinese (Simplified - 中文, 汉语)` after\nContinue, and both final slides use Chinese. The title was saved as\n`Cedar Q58｜安装版中文验收`, presentation\n`386a02c5-3934-4d29-add0-a5e0b81d53d0`. Normal close and Home relaunch restored\nboth pages, the title and the generated image on the new renderer port.\nThis passes the installed language-transfer and data-retention checks.\nThe raw output is preserved: headings wrap densely, some labels overlap, and\nthe English outline expanded supplied facts into unsupported descriptions.\nGenerated layout/content quality is not claimed as passing. Earlier beta.9\nnative PDF/PPTX export evidence remains applicable to the unchanged export path;\nthese exports were not repeated for beta.10.\n\n# 0.9.11-beta.9 — Complete Windows renderer dependencies\n\nUses a hoisted dependency layout with the unchanged frozen package versions.\nThe previous Windows package flattened Next's pnpm links and failed to resolve\n`@swc/helpers/_/_interop_require_default` outside the checkout. Development now\nresolves Next from its package, and production packaging starts a copy of the\nactual standalone resources in an isolated temporary directory. This check\nreproduced the beta.8 failure and passes on the corrected Windows package.\n\nType checking, 13 repository tests, 903 backend tests and 65 renderer tests pass.\nThe Windows production build and package complete successfully. Through the\nexisting Desktop-supervised development registration and its own CDP target,\nthe saved five-slide Chinese deck, generated image and selected notebook icon\nreopened successfully. Earlier AI generation, editing and PDF/PowerPoint export\nevidence below retains its stated scope and content-quality limitations.\nOn October 14, Home imported the complete Windows beta.9 package from bc15fb2b\nand launched it against installed Nimi 0.2.4-rc.1. The isolated installed\nworkspace opened correctly; the original development workspace remains intact.\nA new two-slide Chinese Q58 request completed outline and slide generation.\nRenaming saved successfully. Native PDF and PowerPoint export produced\n`.nimi/local/windows-installed-beta9.pdf` (235437 bytes, two 960-by-540 pages)\nand `.pptx` (113515 bytes, two slides, valid ZIP CRC). Both PDF pages were\nrendered and visually checked; Chinese glyphs and layout remain readable.\nPoppler reported a Type 3 glyph bounding-box warning without an observed\nrendering defect. PowerPoint desktop rendering was not tested. Normal close\nand Home relaunch restored the renamed deck and both pages.\n\nThe generated first page used English despite the selected Chinese language;\nits original output is retained. Subsequent investigation found the App clearing\nthe selected language in preparation; see the beta.10 repair above. The second\npage preserved the supplied Chinese collection rules. This bounded installation\nand export acceptance does not certify generated content. The annotated\nv0.9.11-beta.9 tag points to the tested implementation. The [formal release](https://github.com/nimiplatform/presenton/releases/tag/v0.9.11-beta.9)\nis immutable and published for both platforms. Exact published packages, source\nlicenses and build provenance passed Registry preparation; [candidate #101](https://github.com/nimiplatform/nimi-app-registry/pull/101)\nreplaced #96 and was withdrawn in favor of beta.10 candidate #103. Human\nadmission and Catalog installation remain pending.\n\n# 0.9.11-beta.8 — Windows presentation workflows\n\nAdds Windows build targets, native resource paths and the packaged Python executable suffix. Fixes the reproduced Python startup deadlock, Windows drive-path handling, download URL separators and npm launcher invocation. The Host supplies Next's private backend-state path explicitly; production tracing excludes development state and packaging rejects its presence. Optional JavaScript/CSS debugging source maps are omitted from resources to fit GitHub's per-asset limit. Uses public SDK 0.21.0, Kit/native 0.19.3 and App Tools 0.12.2. Packaged API startup and supervised five-slide Chinese AI generation, editing, reload, PDF/PPTX export and real generated-image replacement passed within the documented scope. The publisher's safety declaration is present.\n\nFailed outlines now retain their error and complete generation settings. Reopening restores the selected language and slide count without rerunning a failed model request; a visible Try again action creates a separate attempt. Continue remains disabled until a valid outline is ready. Safe structured-output diagnostic categories from Nimi are preserved without copying model content or private provider details.\n\nThe fixed-count outline prompt now states the unchanged character limits that previously caused Chinese output rejection. Layout selection sees the actual template schema and prioritizes available facts over fixed decorative slots. Exhausted template validation no longer triggers whole-presentation stream retries. Image/icon pickers remain centered, and icon retrieval preserves its typed failure. Raw AI content still needs human review: the retained draft includes unsupported factual inferences and fixed-frame overflow; a separate manually edited copy demonstrates correction and export. With Nimi 0.2.3-rc.2's provider transport batching repair, real `text-embedding-v4` icon retrieval returned 40 results; selecting, saving, reopening and exporting the chosen notebook icon passed. The App's embedding inputs and provider-independent batching remain unchanged.\n\n# Nimi release 0.9.11-beta.7 — Durable generated images\n\nThe supervised Host now keeps generated App asset references relative to its renderer proxy. AI-edited slide images no longer persist the ephemeral renderer port and remain loadable after a new App process starts. Public Kit/native 0.19.2 and protected Runtime identity checks remain unchanged.\n\n# Nimi release 0.9.11-beta.6 — Source Runtime support for Catalog Apps\n\nUpdates the frozen public npm dependency to Kit/native 0.19.2. The installed App keeps its published native carrier and can connect to a source-development Runtime when launched through Home. Native peer identity checks and Runtime-owned installed-source, session and App Access admission remain mandatory. Production Runtime trust remains unchanged; invalid source Runtime observations fail closed without fallback. SDK 0.21.0, App Tools 0.12.0 and the existing App business workflows are retained.\n\n# Nimi release 0.9.11-beta.5\n\nPresenton now consumes the published Nimi SDK 0.21.0, Kit 0.19.0, App Tools 0.12.0 and Nimi Coding 0.6.5 with frozen public npm dependencies. Icon and document retrieval carry their actual document or query embedding purpose. Fresh build hosts bootstrap the required Python toolchain.\n\nThe macOS packager bounds signing discovery while retaining strict signature verification. The App retains its beta update channel and declares macOS arm64. Public admission records publisher claims and build provenance; it does not certify AI output or unexecuted workflows.\n\nStructured slide generation and editing request strict Runtime JSON shape validation. The App validates the complete original template, including length budgets, before composition or persistence and gives the model bounded correction feedback. Model JSON becomes ordinary nested data before slide composition, preventing the attributed-container copy failure. Production builds restore Next.js generated development declarations after creating the standalone renderer.\n\nThe business proxy permits long structured-text and media operations within a finite ten-minute budget, replacing Next.js's thirty-second default. Desktop-supervised generation completed a saved two-slide deck with new generated images; final PDF and PowerPoint export were exercised on macOS.\n",
-    "author": "Presenton contributors; Nimi adaptation contributors",
     "license": {
       "identifier": "Apache-2.0",
       "text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright 2025 presenton\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
     },
+    "author": "Presenton contributors; Nimi adaptation contributors",
+    "homepage_url": "https://github.com/nimiplatform/presenton",
+    "support_url": "https://github.com/nimiplatform/presenton/issues",
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "surface_tone": "light",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume",
+      "remote.tunnel"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Generate presentation outlines, slide drafts, and iterative slide edits.",
+        "label": "Writing & Editing",
+        "required": true,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "image.generate",
+        "description": "Optional model for generating slide illustrations and artwork.",
+        "label": "Generated Images",
+        "required": false,
+        "slot_id": "image"
+      },
+      {
+        "capability_contract": "text.embed",
+        "description": "Embedding model for searching slide icons and uploaded document notes.",
+        "label": "Icon & Document Search",
+        "required": false,
+        "slot_id": "embed"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "image.generate",
+      "text.embed"
+    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -462,53 +513,44 @@
         }
       ]
     },
-    "app_access": [
-      "runtime.consume",
-      "remote.tunnel"
-    ],
-    "capability_contract_refs": [
-      "text.generate",
-      "image.generate",
-      "text.embed"
-    ],
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [
-        "unmoderated-shared-content"
-      ],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "not-applicable"
           },
           {
-            "modality": "image",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "image",
             "publication_control": "not-applicable"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "optional",
         "user_content_sharing": "none"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -516,41 +558,31 @@
       "locales": {
         "en": {
           "display_name": "Presenton",
-          "summary": "Create slides from a short brief or a document, refine their text and layouts, and export PowerPoint or PDF from your PC workspace.",
-          "introduction_markdown": "# Presenton\n\nTurn a topic or source document into slides. Use Smart mode for a first draft you can edit on the canvas, or choose Standard mode to review an outline and apply a template.\n\n1. Open Presenton on your PC through Nimi. To edit in a browser, keep Presenton open on your PC and sign in to the web app with the same Nimi account. If Home asks for permission, allow access to that workspace.\n2. Use the **Nimi** button at the edge of the window to choose a writing model. Text-only Smart slides need just that model. Choose an image model for artwork or an embedding model for document and icon search.\n3. Choose **Create new Presentation**, describe your audience and main points, and set a slide count. Click a text element to edit it. After your changes save, use **Export** to download an editable PowerPoint or a PDF.\n\n## Your work and connections\n\nDecks, templates, uploads and generated assets stay in your Presenton workspace on the connected PC. Browser edits save back to the same workspace. During a brief interruption, keep the tab open to retain your draft. Reconnect before generating, saving or exporting. Signing out closes the browser’s workspace; saved decks remain on the PC.\n\nOn-device AI runs locally. If you select a cloud model, the prompts or document excerpts it needs go to that provider and charges may apply. Optional stock imagery, search services and a Presenton Community account have separate settings on the PC.\n\n## Working with generated slides\n\nReview the text, layout and facts before sharing. Standard templates set limits on text lengths and the shape of the response. If generation stops, try a shorter brief or another suitable model in Settings. Fonts may change line breaks when a PowerPoint is opened on another device.\n\nFor help, visit [Presenton support](https://github.com/nimiplatform/presenton/issues). Include the workflow and error message, and remove credentials and private source material.\n"
+          "introduction_markdown": "# Presenton\n\nTurn a topic or source document into slides. Use Smart mode for a first draft you can edit on the canvas, or choose Standard mode to review an outline and apply a template.\n\n1. Open Presenton on your PC through Nimi. To edit in a browser, keep Presenton open on your PC and sign in to the web app with the same Nimi account. If Home asks for permission, allow access to that workspace.\n2. Use the **Nimi** button at the edge of the window to choose a writing model. Text-only Smart slides need just that model. Choose an image model for artwork or an embedding model for document and icon search.\n3. Choose **Create new Presentation**, describe your audience and main points, and set a slide count. Click a text element to edit it. After your changes save, use **Export** to download an editable PowerPoint or a PDF.\n\n## Your work and connections\n\nDecks, templates, uploads and generated assets stay in your Presenton workspace on the connected PC. Browser edits save back to the same workspace. During a brief interruption, keep the tab open to retain your draft. Reconnect before generating, saving or exporting. Signing out closes the browser’s workspace; saved decks remain on the PC.\n\nOn-device AI runs locally. If you select a cloud model, the prompts or document excerpts it needs go to that provider and charges may apply. Optional stock imagery, search services and a Presenton Community account have separate settings on the PC.\n\n## Working with generated slides\n\nReview the text, layout and facts before sharing. Standard templates set limits on text lengths and the shape of the response. If generation stops, try a shorter brief or another suitable model in Settings. Fonts may change line breaks when a PowerPoint is opened on another device.\n\nFor help, visit [Presenton support](https://github.com/nimiplatform/presenton/issues). Include the workflow and error message, and remove credentials and private source material.\n",
+          "summary": "Create slides from a short brief or a document, refine their text and layouts, and export PowerPoint or PDF from your PC workspace."
         },
         "zh": {
           "display_name": "Presenton",
-          "summary": "输入主题或导入文档，逐页修改文字与版式，从电脑工作区导出 PowerPoint 或 PDF。",
-          "introduction_markdown": "# Presenton\n\n从主题或参考文档开始制作演示文稿。Smart 模式会生成可在画布上直接编辑的初稿；Standard 模式支持先审阅大纲，再按模板制作幻灯片。\n\n1. 在电脑的 Nimi 中打开 Presenton。要在浏览器编辑，请保持电脑上的 Presenton 运行，并用同一 Nimi 账号登录网页。如果 Home 提示授权，请确认访问对应的工作区。\n2. 点击窗口边缘的 **Nimi** 按钮，选择写作模型，即可制作纯文字 Smart 幻灯片。生成配图时再选择图像模型，检索文档和图标时需要向量模型。\n3. 点击「新建演示文稿」，输入受众和要点，选择页数。在画布上点击文字即可编辑。修改保存后，使用「导出」下载可编辑的 PowerPoint 或 PDF。\n\n## 文稿和连接\n\n演示文稿、模板、上传的文档及生成的素材保存在已连接电脑的 Presenton 工作区。浏览器中的修改也保存到这里。连接短暂中断时，请保持页面打开以保留当前草稿，恢复连接后再生成、保存或导出。退出登录会关闭浏览器工作区，已经保存的演示文稿仍留在电脑上。\n\n本机模型在电脑上运行。选择云端模型时，所需提示词或文档片段会发送到该服务商，并可能产生费用。图库、搜索服务和 Presenton Community 账号在电脑端另外配置。\n\n## 使用生成结果\n\n分享前请检查文字、排版与事实。Standard 模板对文字长度和输出结构有具体要求。若生成中止，可以精简要点，或在模型设置中选择更合适的模型。其他设备缺少所用字体时，PowerPoint 的换行可能发生变化。\n\n需要帮助时，请前往 [Presenton 支持页面](https://github.com/nimiplatform/presenton/issues)，说明具体操作和错误信息，并移除凭据及私人素材。\n"
+          "introduction_markdown": "# Presenton\n\n从主题或参考文档开始制作演示文稿。Smart 模式会生成可在画布上直接编辑的初稿；Standard 模式支持先审阅大纲，再按模板制作幻灯片。\n\n1. 在电脑的 Nimi 中打开 Presenton。要在浏览器编辑，请保持电脑上的 Presenton 运行，并用同一 Nimi 账号登录网页。如果 Home 提示授权，请确认访问对应的工作区。\n2. 点击窗口边缘的 **Nimi** 按钮，选择写作模型，即可制作纯文字 Smart 幻灯片。生成配图时再选择图像模型，检索文档和图标时需要向量模型。\n3. 点击「新建演示文稿」，输入受众和要点，选择页数。在画布上点击文字即可编辑。修改保存后，使用「导出」下载可编辑的 PowerPoint 或 PDF。\n\n## 文稿和连接\n\n演示文稿、模板、上传的文档及生成的素材保存在已连接电脑的 Presenton 工作区。浏览器中的修改也保存到这里。连接短暂中断时，请保持页面打开以保留当前草稿，恢复连接后再生成、保存或导出。退出登录会关闭浏览器工作区，已经保存的演示文稿仍留在电脑上。\n\n本机模型在电脑上运行。选择云端模型时，所需提示词或文档片段会发送到该服务商，并可能产生费用。图库、搜索服务和 Presenton Community 账号在电脑端另外配置。\n\n## 使用生成结果\n\n分享前请检查文字、排版与事实。Standard 模板对文字长度和输出结构有具体要求。若生成中止，可以精简要点，或在模型设置中选择更合适的模型。其他设备缺少所用字体时，PowerPoint 的换行可能发生变化。\n\n需要帮助时，请前往 [Presenton 支持页面](https://github.com/nimiplatform/presenton/issues)，说明具体操作和错误信息，并移除凭据及私人素材。\n",
+          "summary": "输入主题或导入文档，逐页修改文字与版式，从电脑工作区导出 PowerPoint 或 PDF。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "Writing & Editing"
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "0.9.12",
+        "size": 700983930,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
       },
-      {
-        "slot_id": "image",
-        "capability_contract": "image.generate",
-        "required": false,
-        "label": "Generated Images"
-      },
-      {
-        "slot_id": "embed",
-        "capability_contract": "text.embed",
-        "required": false,
-        "label": "Icon & Document Search"
+      "windows-x86_64": {
+        "version": "0.9.12",
+        "size": 782628157,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
       }
-    ],
-    "carriers": [
-      "native",
-      "web",
-      "mobile"
-    ],
-    "access_mode": "auth-required"
+    }
   }
 }

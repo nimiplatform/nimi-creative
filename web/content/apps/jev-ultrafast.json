@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "io.github.nimiplatform.jev-ultrafast",
   "slug": "jev-ultrafast",
   "publisher_id": "nimi-official",
@@ -38,104 +39,58 @@
       "runtime_kind": "native"
     }
   },
-  "displayed_version": "0.1.5",
-  "web": {
-    "url": "https://jev-ultrafast.nimi.xyz/",
-    "version": "0.1.4",
-    "client_id": "io.github.nimiplatform.jev-ultrafast.web",
-    "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [
-        "unmoderated-shared-content"
-      ],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "automatic"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "public"
-      }
-    }
-  },
   "capabilities": [
     "text.decide",
     "text.generate"
   ],
+  "primary_genre": "ai-agents",
   "secondary_genres": [],
   "tag_ids": [
     "automation",
     "local-first"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-14T18:35:36.511Z",
-  "updated_at": "2026-12-14T18:35:36.511Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/jev-ultrafast",
-  "safety_summary": {
-    "version": "0.1.5",
-    "declared": true
-  },
-  "primary_genre": "ai-agents",
   "accent_color": "#225e42",
   "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T18:35:36.511Z",
+  "published_at": "2026-12-14T18:35:36.511Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/c3c133c476ced5d48c3b68c02d25502e82a0a06e513c133007ad7375533c2351.png"
+      },
       "alt": {
         "en": "Jev Ultrafast",
         "zh": "Jev Ultrafast"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/c3c133c476ced5d48c3b68c02d25502e82a0a06e513c133007ad7375533c2351.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "Jev Ultrafast wordmark and its indexed browser window on a green background",
-        "zh": "深绿背景上的 Jev Ultrafast 字标和带编号控件的浏览器图标"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/66132058d69b57a778e6cf010212cc4e2248c4eb8134db338b06274567c3d1c2.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/66132058d69b57a778e6cf010212cc4e2248c4eb8134db338b06274567c3d1c2.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/66132058d69b57a778e6cf010212cc4e2248c4eb8134db338b06274567c3d1c2.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/66132058d69b57a778e6cf010212cc4e2248c4eb8134db338b06274567c3d1c2.w960.webp"
         }
+      },
+      "alt": {
+        "en": "Jev Ultrafast wordmark and its indexed browser window on a green background",
+        "zh": "深绿背景上的 Jev Ultrafast 字标和带编号控件的浏览器图标"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "A green field beside the travel page opened by a reviewed browser action",
-        "zh": "深绿背景右侧展示审阅操作后打开的旅行页面"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/cae29cbafb9fe4648c4a58b688bc07f6ce612f0fa78fe8d8c1791a820d1f71d4.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/cae29cbafb9fe4648c4a58b688bc07f6ce612f0fa78fe8d8c1791a820d1f71d4.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/cae29cbafb9fe4648c4a58b688bc07f6ce612f0fa78fe8d8c1791a820d1f71d4.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/cae29cbafb9fe4648c4a58b688bc07f6ce612f0fa78fe8d8c1791a820d1f71d4.w960.webp"
@@ -144,13 +99,63 @@
       "focal_point": {
         "x": 0.5,
         "y": 0.48
+      },
+      "alt": {
+        "en": "A green field beside the travel page opened by a reviewed browser action",
+        "zh": "深绿背景右侧展示审阅操作后打开的旅行页面"
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/jev-ultrafast",
+  "safety_summary": {
+    "version": "0.1.5",
+    "declared": true
+  },
+  "displayed_version": "0.1.5",
+  "web": {
+    "url": "https://jev-ultrafast.nimi.xyz/",
+    "version": "0.1.4",
+    "client_id": "io.github.nimiplatform.jev-ultrafast.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "automatic"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -161,11 +166,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.jev-ultrafast",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "ai-agents",
     "secondary_genres": [],
@@ -173,14 +178,12 @@
       "automation",
       "local-first"
     ],
-    "accent_color": "#225e42",
-    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "Jev Ultrafast",
-        "tagline": "Review the next move in your dedicated browser.",
         "summary": "Give your PC browser a goal, inspect the model’s choice and see how each action changes the page. Review the same task from a permitted Web client.",
         "introduction_markdown": "# Jev Ultrafast\n\nGive a dedicated browser on your Windows PC a goal, review the next click or text entry, and inspect the page that comes back. The Web client lets you operate the same running desktop workspace.\n\n## Try a task\n\n1. Keep Nimi Home running, install Google Chrome on the PC, and open the Jev Ultrafast desktop App. For the Web client, sign in with the same Nimi account and allow the specific desktop workspace operations you need in Home’s Integrations page.\n2. Open the **Nimi** button at the edge of the window. Choose a decision model for actions and a text model for filling in fields.\n3. Try **Reading room · practice** for a built-in example. Enter a goal, select **Start**, then **Choose next**. Read the selected target and its score before choosing **Execute choice**. The page title and action trail show what actually happened.\n\nUse **Start URL · your goal** for an HTTP or HTTPS page. **Run automatically** continues through steps when your workspace grants this permission. **Stop** discards pending decisions. An action already performed on a site can have lasting effects.\n\n## Sessions and data\n\nThe desktop App owns the temporary Chrome profile, browser task and downloads. It keeps your personal Chrome profile separate. When you select a cloud model, observed page text, controls, recent actions and your goal are sent to that provider through Nimi. Avoid entering passwords or other private information into tasks that use cloud processing.\n\nRefreshing the Web client reads the task still running on your PC. Reconnecting restores an unsubmitted goal within the signed-in view. Signing out clears that Web draft. Closing the desktop workspace ends the task and removes its temporary browser data. Use **Export trace** before closing to save a JSON record without screenshots.\n\n## Check the result\n\nA model can select the wrong link or report completion too early, especially on multi-step tasks. Inspect the resulting page and the action trail. The original built-in goals also check the final page. Edited goals need your own review. Choose a visible HTML control. Pop-ups, frames, canvas controls and file uploads are outside the current browser action set.\n\nIf a workspace is unavailable, check the desktop App, its Home integration permissions and the PC connection. Report a problem through [Jev Ultrafast support](https://github.com/nimiplatform/jev-ultrafast/issues) with the App version and the visible error.\n",
+        "tagline": "Review the next move in your dedicated browser.",
         "highlights": [
           {
             "id": "choices",
@@ -204,9 +207,9 @@
       },
       "zh": {
         "display_name": "Jev Ultrafast",
-        "tagline": "在独立浏览器中，先审阅下一步，再看操作结果。",
         "summary": "给电脑浏览器一个目标，检查模型选中的控件以及每次操作后的页面变化。取得权限后，也可以在网页端接着查看同一任务。",
         "introduction_markdown": "# Jev Ultrafast\n\n给 Windows 电脑上的独立浏览器一个目标，审阅模型打算点击或填写的控件，再看页面发生了什么变化。通过网页端也可以操作同一个正在运行的桌面工作区。\n\n## 试做一个任务\n\n1. 在电脑上安装 Google Chrome，保持 Nimi Home 运行，打开 Jev Ultrafast 桌面应用。使用网页端时，请以同一 Nimi 账号登录，并在 Home 的「集成」中授予这个网页端需要的桌面工作区操作权限。\n2. 点击窗口边缘的 **Nimi** 按钮，选择用于判断下一步操作的决策模型和用于填写内容的文本模型。\n3. 试试 **Reading room · practice** 内置阅读室。输入目标后点击 **Start**，再点 **Choose next**。先看目标控件和评分，确认后点 **Execute choice**。通过页面标题、内容和操作轨迹核对结果。\n\n选择 **Start URL · your goal** 可输入 HTTP 或 HTTPS 页面。有相应工作区权限时，**Run automatically** 可连续执行，**Stop** 会丢弃尚未执行的决策。已经提交到网站的操作可能产生持续影响。\n\n## 任务与数据\n\n桌面端管理本次任务的临时 Chrome 配置、浏览任务和下载文件，与个人 Chrome 配置分开。使用云端模型时，目标、页面文字、控件和近期操作会经 Nimi 发送给选定的服务商。请避免在这类任务中填写密码或私密信息。\n\n刷新网页会重新读取电脑上仍在运行的任务。同次登录内重新连接可找回尚未提交的目标草稿，退出网页端会清除该草稿。关闭桌面应用会结束任务并移除临时浏览数据。关闭前可以点击 **Export trace**，保存不含截图的 JSON 记录。\n\n## 核对结果与求助\n\n模型在多步任务中可能选错链接或提前报告完成。请查看实际打开的页面和操作轨迹。内置预设的原始目标会额外检查最终页面；修改过的目标需自行核对。当前操作范围是可见的 HTML 控件，弹出窗口、内嵌框架、画布控件和文件上传暂不支持。\n\n工作区不可用时，检查桌面应用、Home 的集成授权和电脑连接状态。遇到问题可通过 [Jev Ultrafast 支持页面](https://github.com/nimiplatform/jev-ultrafast/issues) 提供应用版本和界面显示的错误信息。\n",
+        "tagline": "在独立浏览器中，先审阅下一步，再看操作结果。",
         "highlights": [
           {
             "id": "choices",
@@ -231,43 +234,39 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/c3c133c476ced5d48c3b68c02d25502e82a0a06e513c133007ad7375533c2351.png"
+        },
         "alt": {
           "en": "Jev Ultrafast",
           "zh": "Jev Ultrafast"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/c3c133c476ced5d48c3b68c02d25502e82a0a06e513c133007ad7375533c2351.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "Jev Ultrafast wordmark and its indexed browser window on a green background",
-          "zh": "深绿背景上的 Jev Ultrafast 字标和带编号控件的浏览器图标"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/66132058d69b57a778e6cf010212cc4e2248c4eb8134db338b06274567c3d1c2.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/66132058d69b57a778e6cf010212cc4e2248c4eb8134db338b06274567c3d1c2.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/66132058d69b57a778e6cf010212cc4e2248c4eb8134db338b06274567c3d1c2.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/66132058d69b57a778e6cf010212cc4e2248c4eb8134db338b06274567c3d1c2.w960.webp"
           }
+        },
+        "alt": {
+          "en": "Jev Ultrafast wordmark and its indexed browser window on a green background",
+          "zh": "深绿背景上的 Jev Ultrafast 字标和带编号控件的浏览器图标"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "A green field beside the travel page opened by a reviewed browser action",
-          "zh": "深绿背景右侧展示审阅操作后打开的旅行页面"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/cae29cbafb9fe4648c4a58b688bc07f6ce612f0fa78fe8d8c1791a820d1f71d4.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/cae29cbafb9fe4648c4a58b688bc07f6ce612f0fa78fe8d8c1791a820d1f71d4.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/cae29cbafb9fe4648c4a58b688bc07f6ce612f0fa78fe8d8c1791a820d1f71d4.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/cae29cbafb9fe4648c4a58b688bc07f6ce612f0fa78fe8d8c1791a820d1f71d4.w960.webp"
@@ -276,24 +275,14 @@
         "focal_point": {
           "x": 0.5,
           "y": 0.48
+        },
+        "alt": {
+          "en": "A green field beside the travel page opened by a reviewed browser action",
+          "zh": "深绿背景右侧展示审阅操作后打开的旅行页面"
         }
       },
       "showcase": [
         {
-          "alt": {
-            "en": "Desktop workspace with a travel page and an action probability list",
-            "zh": "桌面工作区并排显示旅行示例页和动作概率列表"
-          },
-          "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/2670cf57b5bb409ba68154815549d275963dd1d68c6b56fa09d3128e75be0e5a.webp",
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/2670cf57b5bb409ba68154815549d275963dd1d68c6b56fa09d3128e75be0e5a.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/2670cf57b5bb409ba68154815549d275963dd1d68c6b56fa09d3128e75be0e5a.w960.webp"
-            }
-          },
           "id": "ranked-actions",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -305,23 +294,23 @@
           "caption": {
             "en": "A local travel demo presents numbered controls beside the model’s ranked choices.",
             "zh": "本地旅行演示在页面旁列出编号控件和模型对候选项的排序。"
-          }
-        },
-        {
+          },
           "alt": {
-            "en": "Jev Web showing the offline travel page reached from the reading room and its numbered controls",
-            "zh": "Jev 网页端显示由阅读室跳转而来的离线旅行页及其编号控件"
+            "en": "Desktop workspace with a travel page and an action probability list",
+            "zh": "桌面工作区并排显示旅行示例页和动作概率列表"
           },
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/9aaf082e87cf3606e6235e9d0d6a965dd06dc653cbcb8e33cd3b657211483296.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/2670cf57b5bb409ba68154815549d275963dd1d68c6b56fa09d3128e75be0e5a.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/9aaf082e87cf3606e6235e9d0d6a965dd06dc653cbcb8e33cd3b657211483296.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/9aaf082e87cf3606e6235e9d0d6a965dd06dc653cbcb8e33cd3b657211483296.w960.webp"
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/2670cf57b5bb409ba68154815549d275963dd1d68c6b56fa09d3128e75be0e5a.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/2670cf57b5bb409ba68154815549d275963dd1d68c6b56fa09d3128e75be0e5a.w960.webp"
             }
-          },
+          }
+        },
+        {
           "id": "web-reviewed-action",
           "kind": "poster",
           "target_carrier": "hosted-web",
@@ -333,23 +322,23 @@
           "caption": {
             "en": "The Web client executed the reviewed Find a stay link. The resulting travel page appears in the desktop browser observation.",
             "zh": "网页端执行已审阅的 Find a stay 链接。桌面浏览器随后返回旅行页面。"
-          }
-        },
-        {
+          },
           "alt": {
-            "en": "Browser step history and the structured state used for the last decision",
-            "zh": "浏览器操作历史和上一次决策所用的页面状态"
+            "en": "Jev Web showing the offline travel page reached from the reading room and its numbered controls",
+            "zh": "Jev 网页端显示由阅读室跳转而来的离线旅行页及其编号控件"
           },
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/6ec4a73ba36f66daee3d92f334e2991b07a6691d76a791ead84c93edf770c61d.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/9aaf082e87cf3606e6235e9d0d6a965dd06dc653cbcb8e33cd3b657211483296.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/6ec4a73ba36f66daee3d92f334e2991b07a6691d76a791ead84c93edf770c61d.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/6ec4a73ba36f66daee3d92f334e2991b07a6691d76a791ead84c93edf770c61d.w960.webp"
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/9aaf082e87cf3606e6235e9d0d6a965dd06dc653cbcb8e33cd3b657211483296.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/9aaf082e87cf3606e6235e9d0d6a965dd06dc653cbcb8e33cd3b657211483296.w960.webp"
             }
-          },
+          }
+        },
+        {
           "id": "decision-trail",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -361,63 +350,109 @@
           "caption": {
             "en": "The decision trail records the chosen link alongside timing and the model’s view of the task.",
             "zh": "决策轨迹记录所选链接、耗时和模型看到的任务状态。"
+          },
+          "alt": {
+            "en": "Browser step history and the structured state used for the last decision",
+            "zh": "浏览器操作历史和上一次决策所用的页面状态"
+          },
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/6ec4a73ba36f66daee3d92f334e2991b07a6691d76a791ead84c93edf770c61d.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/6ec4a73ba36f66daee3d92f334e2991b07a6691d76a791ead84c93edf770c61d.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.jev-ultrafast/6ec4a73ba36f66daee3d92f334e2991b07a6691d76a791ead84c93edf770c61d.w960.webp"
+            }
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#225e42",
+    "surface_tone": "dark"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.jev-ultrafast",
     "version": "0.1.5",
+    "display_name": "Jev Ultrafast",
+    "summary": "Give your PC browser a goal, inspect the model’s choice and see how each action changes the page. Review the same task from a permitted Web client.",
     "readme_markdown": "# Jev Ultrafast\n\nGive a dedicated browser on your Windows PC a goal, review the next click or text entry, and inspect the page that comes back. The Web client lets you operate the same running desktop workspace.\n\n## Try a task\n\n1. Keep Nimi Home running, install Google Chrome on the PC, and open the Jev Ultrafast desktop App. For the Web client, sign in with the same Nimi account and allow the specific desktop workspace operations you need in Home’s Integrations page.\n2. Open the **Nimi** button at the edge of the window. Choose a decision model for actions and a text model for filling in fields.\n3. Try **Reading room · practice** for a built-in example. Enter a goal, select **Start**, then **Choose next**. Read the selected target and its score before choosing **Execute choice**. The page title and action trail show what actually happened.\n\nUse **Start URL · your goal** for an HTTP or HTTPS page. **Run automatically** continues through steps when your workspace grants this permission. **Stop** discards pending decisions. An action already performed on a site can have lasting effects.\n\n## Sessions and data\n\nThe desktop App owns the temporary Chrome profile, browser task and downloads. It keeps your personal Chrome profile separate. When you select a cloud model, observed page text, controls, recent actions and your goal are sent to that provider through Nimi. Avoid entering passwords or other private information into tasks that use cloud processing.\n\nRefreshing the Web client reads the task still running on your PC. Reconnecting restores an unsubmitted goal within the signed-in view. Signing out clears that Web draft. Closing the desktop workspace ends the task and removes its temporary browser data. Use **Export trace** before closing to save a JSON record without screenshots.\n\n## Check the result\n\nA model can select the wrong link or report completion too early, especially on multi-step tasks. Inspect the resulting page and the action trail. The original built-in goals also check the final page. Edited goals need your own review. Choose a visible HTML control. Pop-ups, frames, canvas controls and file uploads are outside the current browser action set.\n\nIf a workspace is unavailable, check the desktop App, its Home integration permissions and the PC connection. Report a problem through [Jev Ultrafast support](https://github.com/nimiplatform/jev-ultrafast/issues) with the App version and the visible error.\n",
     "release_notes_markdown": "# Release notes\n\n## 0.1.5\n\n- Browser tasks check the current workspace when a connection changes. A revoked session can no longer start a new action.\n\n## 0.1.4\n\n- Switch the decision or text-entry model in Nimi Center without replaying a browser action.\n- Updates the browser integration through upstream revision `86e0096bf0` and uses the published Nimi SDK, App Shell and Kit 0.26.0, App Tools 0.17.0 and Electron 45.7.0.\n- Adds bilingual English/Chinese storefront presentation (`metadata.storefront`, `NIMI_APP.zh.md`, cover, and gallery screenshots from the live desktop UI) alongside the updated release workflow for `storefront-media.zip`.\n- Exposes the nine-operation `jev.browser.v1` PC browser workspace (`integration.provide`) so admitted Web and Android clients (`integration.consume`) can inspect, step, run, stop and export tasks while the PC App retains the dedicated Chrome, model requests and mutation guards. Web use requires PC App `0.1.4` or later (`0.1.3` only declares `runtime.consume`).\n- Shows Nimi connection and PC workspace provider readiness independently of idle browser state, retains the original start URL across navigation and reconnection, and waits up to five seconds for read-only post-action page observation without repeating browser input.\n- Adds hosted Web bundle configuration (`public_slug: jev-ultrafast`, `build:web:release`, and managed `nimi-web-release.yml`).\n\nModel decision quality remains a separate, deferred issue. A model's DONE response is not proof of task completion, and the existing browser-surface limitations remain.\n\n## 0.1.3\n\n- Uses published Nimi SDK/Kit 0.21.0 and App Tools 0.13.1 with Electron 44 on Windows.\n- Prepares the protected technical session before new worker commands, preserving Stop and avoiding replay after a failed preparation.\n- Distinguishes an unobserved browser result from an observed unchanged page.\n- Sets up pinned Python 3.12.13 and locked worker/build dependencies for clean CI runners. The App still uses only its dedicated Chrome profile.\n\nModel decision quality remains a separate, deferred issue. A model's DONE response is not proof of task completion, and the existing browser-surface limitations remain.\n\n## 0.1.2\n\n- Reaching the run's action or decision budget ends the run and says which budget; the controls no longer\n  stay enabled while every retry fails.\n- A page that changes during the slow-motion pause is observed again instead of ending the automatic run.\n- A goal the model calls done gets a check mark only when the independent check passed.\n- Text with an unpaired surrogate is refused at once instead of leaving the inspector waiting.\n- The App exits if it cannot finish starting, instead of running without a window.\n\n## 0.1.1\n\n- The installed App now finds Google Chrome from the location Chrome's installer registers; it no longer\n  depends on environment variables that installed Apps do not receive.\n- A run stops and says why when the page keeps changing before the chosen action can run, or when three\n  actions in a row change nothing, instead of repeating the same choice until its decision budget is used up.\n  An automatic run never ends without an outcome.\n- Downloads started in the automation Chrome stay in its temporary profile and are removed with the run.\n\n## 0.1.0\n\nFirst Nimi desktop version of Jev Ultrafast, adapted from\n[browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) (MIT) at commit `1231850`.\n\n- Give it one goal and a start page, or pick a preset: two local practice pages and Google Flights\n  (stops at visible results and never books).\n- Each step is chosen with Nimi `text.decide`: first the operation, then its element when more than one\n  qualifies. Text for a field comes from Nimi `text.generate`. You choose the models for both in Nimi;\n  the App holds no model keys.\n- The App drives its own automation Chrome, which it starts and closes itself with a temporary profile.\n  Your own Chrome and its profiles are never used. Google Chrome must be installed.\n- Stop takes effect at once: a pending decision is discarded and nothing more runs.\n- A DONE choice is the model's claim. Only the unedited presets are checked independently.\n\nKnown limits: runs with real models through Nimi have not been measured yet, so there is no speed or\nreliability figure for this version. Frames, shadow roots, canvas, uploads, pop-up tabs and complex\nkeyboard widgets can block a run.\n",
-    "author": "Browser Use & Jev Ultrafast contributors",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 Browser Use\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
+    "author": "Browser Use & Jev Ultrafast contributors",
+    "homepage_url": "https://github.com/nimiplatform/jev-ultrafast",
+    "support_url": "https://github.com/nimiplatform/jev-ultrafast/issues",
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "surface_tone": "light",
+    "access_mode": "auth-required",
     "app_access": [
       "runtime.consume",
       "integration.provide",
       "integration.consume"
     ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.decide",
+        "description": "Ranks numbered page controls and chooses the next browser action.",
+        "label": "Action Decision Model",
+        "required": true,
+        "slot_id": "decide"
+      },
+      {
+        "capability_contract": "text.generate",
+        "description": "Writes text for form fields when the agent types into a page.",
+        "label": "Field Writer Model",
+        "required": true,
+        "slot_id": "main"
+      }
+    ],
     "capability_contract_refs": [
       "text.decide",
       "text.generate"
     ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [
-        "unmoderated-shared-content"
-      ],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "absent",
             "exposure": "publishable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "automatic"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "optional",
         "user_content_sharing": "public"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -425,35 +460,24 @@
       "locales": {
         "en": {
           "display_name": "Jev Ultrafast",
-          "summary": "Give your PC browser a goal, inspect the model’s choice and see how each action changes the page. Review the same task from a permitted Web client.",
-          "introduction_markdown": "# Jev Ultrafast\n\nGive a dedicated browser on your Windows PC a goal, review the next click or text entry, and inspect the page that comes back. The Web client lets you operate the same running desktop workspace.\n\n## Try a task\n\n1. Keep Nimi Home running, install Google Chrome on the PC, and open the Jev Ultrafast desktop App. For the Web client, sign in with the same Nimi account and allow the specific desktop workspace operations you need in Home’s Integrations page.\n2. Open the **Nimi** button at the edge of the window. Choose a decision model for actions and a text model for filling in fields.\n3. Try **Reading room · practice** for a built-in example. Enter a goal, select **Start**, then **Choose next**. Read the selected target and its score before choosing **Execute choice**. The page title and action trail show what actually happened.\n\nUse **Start URL · your goal** for an HTTP or HTTPS page. **Run automatically** continues through steps when your workspace grants this permission. **Stop** discards pending decisions. An action already performed on a site can have lasting effects.\n\n## Sessions and data\n\nThe desktop App owns the temporary Chrome profile, browser task and downloads. It keeps your personal Chrome profile separate. When you select a cloud model, observed page text, controls, recent actions and your goal are sent to that provider through Nimi. Avoid entering passwords or other private information into tasks that use cloud processing.\n\nRefreshing the Web client reads the task still running on your PC. Reconnecting restores an unsubmitted goal within the signed-in view. Signing out clears that Web draft. Closing the desktop workspace ends the task and removes its temporary browser data. Use **Export trace** before closing to save a JSON record without screenshots.\n\n## Check the result\n\nA model can select the wrong link or report completion too early, especially on multi-step tasks. Inspect the resulting page and the action trail. The original built-in goals also check the final page. Edited goals need your own review. Choose a visible HTML control. Pop-ups, frames, canvas controls and file uploads are outside the current browser action set.\n\nIf a workspace is unavailable, check the desktop App, its Home integration permissions and the PC connection. Report a problem through [Jev Ultrafast support](https://github.com/nimiplatform/jev-ultrafast/issues) with the App version and the visible error.\n"
+          "introduction_markdown": "# Jev Ultrafast\n\nGive a dedicated browser on your Windows PC a goal, review the next click or text entry, and inspect the page that comes back. The Web client lets you operate the same running desktop workspace.\n\n## Try a task\n\n1. Keep Nimi Home running, install Google Chrome on the PC, and open the Jev Ultrafast desktop App. For the Web client, sign in with the same Nimi account and allow the specific desktop workspace operations you need in Home’s Integrations page.\n2. Open the **Nimi** button at the edge of the window. Choose a decision model for actions and a text model for filling in fields.\n3. Try **Reading room · practice** for a built-in example. Enter a goal, select **Start**, then **Choose next**. Read the selected target and its score before choosing **Execute choice**. The page title and action trail show what actually happened.\n\nUse **Start URL · your goal** for an HTTP or HTTPS page. **Run automatically** continues through steps when your workspace grants this permission. **Stop** discards pending decisions. An action already performed on a site can have lasting effects.\n\n## Sessions and data\n\nThe desktop App owns the temporary Chrome profile, browser task and downloads. It keeps your personal Chrome profile separate. When you select a cloud model, observed page text, controls, recent actions and your goal are sent to that provider through Nimi. Avoid entering passwords or other private information into tasks that use cloud processing.\n\nRefreshing the Web client reads the task still running on your PC. Reconnecting restores an unsubmitted goal within the signed-in view. Signing out clears that Web draft. Closing the desktop workspace ends the task and removes its temporary browser data. Use **Export trace** before closing to save a JSON record without screenshots.\n\n## Check the result\n\nA model can select the wrong link or report completion too early, especially on multi-step tasks. Inspect the resulting page and the action trail. The original built-in goals also check the final page. Edited goals need your own review. Choose a visible HTML control. Pop-ups, frames, canvas controls and file uploads are outside the current browser action set.\n\nIf a workspace is unavailable, check the desktop App, its Home integration permissions and the PC connection. Report a problem through [Jev Ultrafast support](https://github.com/nimiplatform/jev-ultrafast/issues) with the App version and the visible error.\n",
+          "summary": "Give your PC browser a goal, inspect the model’s choice and see how each action changes the page. Review the same task from a permitted Web client."
         },
         "zh": {
           "display_name": "Jev Ultrafast",
-          "summary": "给电脑浏览器一个目标，检查模型选中的控件以及每次操作后的页面变化。取得权限后，也可以在网页端接着查看同一任务。",
-          "introduction_markdown": "# Jev Ultrafast\n\n给 Windows 电脑上的独立浏览器一个目标，审阅模型打算点击或填写的控件，再看页面发生了什么变化。通过网页端也可以操作同一个正在运行的桌面工作区。\n\n## 试做一个任务\n\n1. 在电脑上安装 Google Chrome，保持 Nimi Home 运行，打开 Jev Ultrafast 桌面应用。使用网页端时，请以同一 Nimi 账号登录，并在 Home 的「集成」中授予这个网页端需要的桌面工作区操作权限。\n2. 点击窗口边缘的 **Nimi** 按钮，选择用于判断下一步操作的决策模型和用于填写内容的文本模型。\n3. 试试 **Reading room · practice** 内置阅读室。输入目标后点击 **Start**，再点 **Choose next**。先看目标控件和评分，确认后点 **Execute choice**。通过页面标题、内容和操作轨迹核对结果。\n\n选择 **Start URL · your goal** 可输入 HTTP 或 HTTPS 页面。有相应工作区权限时，**Run automatically** 可连续执行，**Stop** 会丢弃尚未执行的决策。已经提交到网站的操作可能产生持续影响。\n\n## 任务与数据\n\n桌面端管理本次任务的临时 Chrome 配置、浏览任务和下载文件，与个人 Chrome 配置分开。使用云端模型时，目标、页面文字、控件和近期操作会经 Nimi 发送给选定的服务商。请避免在这类任务中填写密码或私密信息。\n\n刷新网页会重新读取电脑上仍在运行的任务。同次登录内重新连接可找回尚未提交的目标草稿，退出网页端会清除该草稿。关闭桌面应用会结束任务并移除临时浏览数据。关闭前可以点击 **Export trace**，保存不含截图的 JSON 记录。\n\n## 核对结果与求助\n\n模型在多步任务中可能选错链接或提前报告完成。请查看实际打开的页面和操作轨迹。内置预设的原始目标会额外检查最终页面；修改过的目标需自行核对。当前操作范围是可见的 HTML 控件，弹出窗口、内嵌框架、画布控件和文件上传暂不支持。\n\n工作区不可用时，检查桌面应用、Home 的集成授权和电脑连接状态。遇到问题可通过 [Jev Ultrafast 支持页面](https://github.com/nimiplatform/jev-ultrafast/issues) 提供应用版本和界面显示的错误信息。\n"
+          "introduction_markdown": "# Jev Ultrafast\n\n给 Windows 电脑上的独立浏览器一个目标，审阅模型打算点击或填写的控件，再看页面发生了什么变化。通过网页端也可以操作同一个正在运行的桌面工作区。\n\n## 试做一个任务\n\n1. 在电脑上安装 Google Chrome，保持 Nimi Home 运行，打开 Jev Ultrafast 桌面应用。使用网页端时，请以同一 Nimi 账号登录，并在 Home 的「集成」中授予这个网页端需要的桌面工作区操作权限。\n2. 点击窗口边缘的 **Nimi** 按钮，选择用于判断下一步操作的决策模型和用于填写内容的文本模型。\n3. 试试 **Reading room · practice** 内置阅读室。输入目标后点击 **Start**，再点 **Choose next**。先看目标控件和评分，确认后点 **Execute choice**。通过页面标题、内容和操作轨迹核对结果。\n\n选择 **Start URL · your goal** 可输入 HTTP 或 HTTPS 页面。有相应工作区权限时，**Run automatically** 可连续执行，**Stop** 会丢弃尚未执行的决策。已经提交到网站的操作可能产生持续影响。\n\n## 任务与数据\n\n桌面端管理本次任务的临时 Chrome 配置、浏览任务和下载文件，与个人 Chrome 配置分开。使用云端模型时，目标、页面文字、控件和近期操作会经 Nimi 发送给选定的服务商。请避免在这类任务中填写密码或私密信息。\n\n刷新网页会重新读取电脑上仍在运行的任务。同次登录内重新连接可找回尚未提交的目标草稿，退出网页端会清除该草稿。关闭桌面应用会结束任务并移除临时浏览数据。关闭前可以点击 **Export trace**，保存不含截图的 JSON 记录。\n\n## 核对结果与求助\n\n模型在多步任务中可能选错链接或提前报告完成。请查看实际打开的页面和操作轨迹。内置预设的原始目标会额外检查最终页面；修改过的目标需自行核对。当前操作范围是可见的 HTML 控件，弹出窗口、内嵌框架、画布控件和文件上传暂不支持。\n\n工作区不可用时，检查桌面应用、Home 的集成授权和电脑连接状态。遇到问题可通过 [Jev Ultrafast 支持页面](https://github.com/nimiplatform/jev-ultrafast/issues) 提供应用版本和界面显示的错误信息。\n",
+          "summary": "给电脑浏览器一个目标，检查模型选中的控件以及每次操作后的页面变化。取得权限后，也可以在网页端接着查看同一任务。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "decide",
-        "capability_contract": "text.decide",
-        "required": true,
-        "label": "Action Decision Model"
-      },
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "Field Writer Model"
+    "pc_target_releases": {
+      "windows-x86_64": {
+        "version": "0.1.5",
+        "size": 225592900,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
       }
-    ],
-    "carriers": [
-      "native",
-      "web",
-      "mobile"
-    ],
-    "access_mode": "auth-required"
+    }
   }
 }

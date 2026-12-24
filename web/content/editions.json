@@ -25,7 +25,7 @@
   },
   "asbplayer": {
     "id": "io.github.nimiplatform.asbplayer",
-    "version": "1.25.1",
+    "version": "1.25.3",
     "verified": true,
     "access": "guest-preview",
     "mode": "direct",
@@ -45,7 +45,7 @@
     ],
     "shell": "0.28.0",
     "observation": "subtitle-settings",
-    "checked": "2026-12-23T08:46:14.040Z"
+    "checked": "2026-12-24T07:38:02.000Z"
   },
   "bolt-diy": {
     "id": "io.github.nimiplatform.bolt-diy",

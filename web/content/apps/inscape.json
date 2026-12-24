@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "nimi.inscape",
   "slug": "inscape",
   "publisher_id": "nimi-official",
@@ -38,105 +39,65 @@
       "runtime_kind": "managed-web"
     }
   },
-  "displayed_version": "0.1.11",
-  "web": {
-    "url": "https://inscape.nimi.xyz/",
-    "version": "0.1.11",
-    "client_id": "nimi.inscape.web",
-    "safety_profile": {
-      "intended_audience": "adult",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": false,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      }
-    }
-  },
   "capabilities": [
     "text.generate"
   ],
+  "primary_genre": "lifestyle",
   "secondary_genres": [],
   "tag_ids": [
     "self-reflection"
   ],
-  "active_revision": 2,
-  "published_at": "2026-12-14T18:27:29.128Z",
-  "updated_at": "2026-12-14T18:27:29.128Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/nimiapp-inscape",
-  "safety_summary": {
-    "version": "0.1.11",
-    "declared": true
-  },
-  "primary_genre": "lifestyle",
   "accent_color": "#526848",
   "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 2,
+  "updated_at": "2026-12-14T18:27:29.128Z",
+  "published_at": "2026-12-14T18:27:29.128Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/nimi.inscape/305ae5ca71a9f4e08758550a05f0a3590cfc4fb57bfd9b504badc1f224265439.png"
+      },
       "alt": {
         "en": "Inscape",
         "zh": "心相",
         "zh-CN": "心相"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/nimi.inscape/305ae5ca71a9f4e08758550a05f0a3590cfc4fb57bfd9b504badc1f224265439.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "Two profiles face each other across a blue valley as a winding river catches the sunrise.",
-        "zh": "两张蓝色侧影隔着山谷相望，朝阳照亮蜿蜒的河流。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/nimi.inscape/2b1197bb4e3a5078b5698729347a23d1614e8707dd7ec331dea27bb954c6e853.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.inscape/2b1197bb4e3a5078b5698729347a23d1614e8707dd7ec331dea27bb954c6e853.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimi.inscape/2b1197bb4e3a5078b5698729347a23d1614e8707dd7ec331dea27bb954c6e853.w480.webp",
           "w960": "https://media.nimi.ai/nimi.inscape/2b1197bb4e3a5078b5698729347a23d1614e8707dd7ec331dea27bb954c6e853.w960.webp"
         }
+      },
+      "alt": {
+        "en": "Two profiles face each other across a blue valley as a winding river catches the sunrise.",
+        "zh": "两张蓝色侧影隔着山谷相望，朝阳照亮蜿蜒的河流。"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "A path through wildflowers leads to a sunlit arch beneath a broad tree.",
-        "zh": "一条小径穿过野花草地，通向大树下洒满阳光的拱门。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/nimi.inscape/9316c0913b0df75bf3474f2fd0b2a2330fa35a98324e86f30319eadec0376999.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.inscape/9316c0913b0df75bf3474f2fd0b2a2330fa35a98324e86f30319eadec0376999.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimi.inscape/9316c0913b0df75bf3474f2fd0b2a2330fa35a98324e86f30319eadec0376999.w480.webp",
           "w960": "https://media.nimi.ai/nimi.inscape/9316c0913b0df75bf3474f2fd0b2a2330fa35a98324e86f30319eadec0376999.w960.webp"
         }
+      },
+      "alt": {
+        "en": "A path through wildflowers leads to a sunlit arch beneath a broad tree.",
+        "zh": "一条小径穿过野花草地，通向大树下洒满阳光的拱门。"
       },
       "focal_point": {
         "x": 0.69,
@@ -144,10 +105,54 @@
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/nimiapp-inscape",
+  "safety_summary": {
+    "version": "0.1.11",
+    "declared": true
+  },
+  "displayed_version": "0.1.11",
+  "web": {
+    "url": "https://inscape.nimi.xyz/",
+    "version": "0.1.11",
+    "client_id": "nimi.inscape.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "adult"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -158,25 +163,23 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "nimi.inscape",
-    "rev": 2,
     "default_locale": "en",
     "primary_genre": "lifestyle",
     "secondary_genres": [],
     "tag_ids": [
       "self-reflection"
     ],
-    "accent_color": "#526848",
-    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Inscape",
-        "tagline": "Bring one decision to the table and hear eight ways of looking at it.",
         "summary": "A local-first personality exploration and daily reflection space for adults (18+), applying Jungian cognitive functions to self-understanding and relationships.",
         "introduction_markdown": "# Inscape User Guide\n\nWrite about a moment from your day or a decision you are weighing. Inscape offers adults (18+) eight perspectives drawn from Jungian cognitive functions. You can keep an entry private as a note or ask for a local interpretation.\n\n---\n\n## Core Experience & Getting Started\n\n### 1. Adult Attestation & Optional Starting Type\n- On first launch, confirm that you are at least 18 years old and understand that Inscape is a personal reflection space rather than a psychological diagnostic tool.\n- Choosing an initial 16-type code is optional—you can leave it unset and begin directly from everyday moments.\n\n### 2. Start with a Real Moment (Today)\n- In **Today**, check in with your current inner weather, draw a curiosity card, or jot down a real moment, mixed feeling, or lingering question.\n- Save any entry as a plain private note, or choose **Let's look together** (**Behind the feeling**) to invite your local AI model to offer alternative cognitive-function readings.\n\n### 3. Eight-Voice Inner Roundtable\n- When facing a tough decision or inner tug-of-war, open **Inner roundtable**.\n- Listen to all eight cognitive-function perspectives (`Ni`, `Ne`, `Si`, `Se`, `Ti`, `Te`, `Fi`, `Fe`) weigh in on the same situation with distinct observations and questions.\n- Walk away with one tiny, concrete experiment you can try in daily life and mark it as tried afterward.\n\n### 4. Resonance Feedback & User-Controlled Inner Map (About Me)\n- Mark any AI reading as **This feels like me** or **Not quite me** (and toggle or withdraw your feedback anytime).\n- **You control your map**: everyday feedback never rewrites your cognitive profile automatically. Your map updates only when you explicitly request a calibration, preview the bounded adjustment, and confirm it.\n- Each note contributes at most one accepted calibration, and any accepted adjustment can be withdrawn at any time.\n\n### 5. Adult Relationships & Communication Drafts (Between Us)\n- Record personal observations and shared moments from adult-to-adult relationships (every added person requires an 18+ confirmation).\n- Compare tentative cognitive-function lenses to unpack misunderstandings, or open **Finding the words** to rewrite a tense draft into three clearer, non-confrontational options you can copy and adapt.\n\n---\n\n## Local AI & Connection Requirements\n\n- **Strictly Local Text Model**: Inscape runs AI reflections only through a **local text model** configured on your primary PC's Nimi Runtime (`text.generate`). It never falls back to or forwards your notes to cloud routes.\n- **Desktop & Hosted Web**:\n  - **Desktop**: Launch Inscape from Nimi Home. Your session follows Nimi Home's signed-in account.\n  - **Hosted Web**: Open [Inscape on Nimi](https://nimi.ai/apps/inscape) or [inscape.nimi.xyz](https://inscape.nimi.xyz/), sign in with your Nimi account, confirm the source once in Nimi Home on your primary PC, and keep your primary PC's Nimi Home and Runtime online.\n- Use the **Nimi** button at the edge of the window to select a local text model on your primary PC. You can write a note without asking for an AI reflection.\n\n---\n\n## Privacy, Data Storage & Controls\n\n- **Where Your Data Lives**:\n  - **Desktop & Hosted Web**: Adult attestation, field notes, relationships, AI readings, and your cognitive map are stored in your primary PC Runtime's private app storage (`nimi-mediated-default`), isolated by your Nimi account and app registration, and never uploaded to publisher or third-party cloud servers. You can clear the entire space at any time inside **Settings & local data**.\n  - **Desktop Managed Container Preferences**: Non-sensitive interface preferences stored in the desktop managed container's browser technical profile (such as language selection) may remain on disk after uninstalling the app.\n  - **Pre-0.1.9 Local SQLite Notice**: Earlier native pre-release builds stored data in a standalone SQLite database (`~/Library/Application Support/nimi.inscape/` or `%APPDATA%/nimi.inscape/`); version `0.1.9` switches Desktop to Nimi-mediated private app storage without automatic SQLite import.\n- **Full Edit & Delete Control**: Notes and shared moments can be edited or permanently deleted one by one. Editing or deleting a note automatically removes readings based on the old text and withdraws any accepted profile calibration from that note.\n- **Age-Context Review & Safeguards**: If text mentions an age that may refer to a minor, Inscape pauses only the related AI request so you can confirm whether it is a memory, quote, hypothetical, or current age. Confirmed under-18 records are quarantined out of all analysis and may be permanently deleted.\n\n---\n\n## Limitations & Help\n\n- Inscape is exclusively for adults (18+) and offers structured perspectives for reflection—not clinical psychological assessment, medical diagnosis, or therapy.\n- **Communication Rewrite** declines contexts involving money, employment or authority, sexual consent, or decision pressure/ultimatums. Refusals stay in local history so you can revise your wording or delete the record.\n- Source code and issue support: [GitHub Repository](https://github.com/nimiplatform/nimiapp-inscape) · [Report an Issue](https://github.com/nimiplatform/nimiapp-inscape/issues)\n",
+        "tagline": "Bring one decision to the table and hear eight ways of looking at it.",
         "highlights": [
           {
             "id": "roundtable",
@@ -200,9 +203,9 @@
       },
       "zh": {
         "display_name": "心相",
-        "tagline": "一件拿不定主意的事，带到内心圆桌，听听八种声音。",
         "summary": "面向成年人的本地性格探索与日常反思工具，用认知功能视角理解自己和关系。",
         "introduction_markdown": "# 心相 Inscape 使用指南\n\n心相面向 18 岁及以上的成年人。写下一件今天发生的事，或一个拿不定主意的选择。可以只存成手记，也可以用本地模型，从荣格八种认知功能的角度回看这件事。\n\n---\n\n## 核心体验与上手流程\n\n### 1. 成年确认与可选起始类型\n- 首次进入前需确认你已年满 18 周岁，并理解心相是个人反思空间而非临床心理诊断工具。\n- 设定 16 型起始参考完全可选；暂时不确定也能留白，直接从日常生活片段开始探索。\n\n### 2. 从一件真实的小事开始（今日探索）\n- 在「今日探索」记录此刻的内心天气、翻开一张探索卡，或写下一段真实经历、情绪起伏与眼前的疑问。\n- 你可以把它作为纯粹的私密手记留存，也可以点击「**一起看看**」（感受的背面），邀请本机 AI 从认知功能角度提供多元解读。\n\n### 3. 八维内心圆桌\n- 面临纠结或重要抉择时，开启「**内心圆桌**」。\n- 聆听八种认知功能（Ni、Ne、Si、Se、Ti、Te、Fi、Fe）针对同一件事给出的不同视角与追问。\n- 对照这些声音，带走一个可以在现实生活中尝试的小实验，并在行动后标记尝试状态。\n\n### 4. 共鸣反馈与由你掌控的内在地图（关于自己）\n- 阅读 AI 解读后，你可以标记「这很像我」或「不太像我」，也可以随时改选或再次点击撤回。\n- **画像始终由你掌控**：日常反馈不会自动改写你的认知画像。只有当你主动发起校准请求、预览有界调整建议并明确点击接受时，画像才会更新。\n- 每条手记最多贡献一次已采纳的画像校准，重复打开不会叠加权重；任何已采纳的调整都可以随时撤回。\n\n### 5. 关系探索与沟通改写（关系之间）\n- 在「关系之间」记录你对成年伴侣、家人、朋友或同事的日常互动观察（每位添加对象均需确认年满 18 周岁）。\n- 对照双方的暂时认知功能视角复盘相处默契与错位，或在「**把话说开**」中将容易引发防备的草稿改写为三条温和、清晰、可复制的沟通表达。\n\n---\n\n## 本机模型与连接要求\n\n- **仅限本地文字模型**：心相的 AI 解读仅调用你在主 PC Runtime 中配置的**本地文字模型**（`text.generate`），不会回退或转发至云端模型。\n- **桌面端与托管网页端**：\n  - **桌面端**：从 Nimi Home 启动心相，会话自动跟随 Home 的登录账号。\n  - **网页端**：可通过 [Nimi 应用介绍页](https://nimi.ai/apps/inscape) 或 [心相网页版](https://inscape.nimi.xyz/) 登录 Nimi 账号使用；首次使用需在主 PC 的 Nimi Home 确认来源，并保持主 PC 的 Home 与 Runtime 在线。\n- 在窗口侧边点 **Nimi**，选择主电脑上的本地文字模型。不使用 AI 解读也可以写手记。\n\n---\n\n## 隐私、数据存储与自主管理\n\n- **数据去向与存储方式**：\n  - **桌面端与网页端**：成年确认、手记、关系观察、AI 解读与认知画像均保存在你主 PC Runtime 的应用私有存储中（按 Nimi 账号与应用注册隔离，通过 Nimi 管理），不会上传至发布者或第三方云端。你可以随时在心相的「设置与本机数据」中一键清空全部空间数据。\n  - **桌面受管容器偏好**：桌面受管容器技术目录中的非敏感界面偏好（如语言设置等浏览器本地存储）在卸载应用后可能保留。\n  - **旧测试版 SQLite 说明**：`0.1.9` 之前的原生测试版曾将数据存于独立 SQLite 目录（`~/Library/Application Support/nimi.inscape/` 或 `%APPDATA%/nimi.inscape/`）；本版本切至 Nimi 应用私有存储，不自动迁移旧测试版 SQLite 数据。\n- **完整的编辑与删除权**：手记和共同经历均可逐条编辑或永久删除。修改或删除原文时，基于旧内容生成的 AI 解读与该手记已采纳的画像校准会自动同步撤销。\n- **年龄语境确认与隔离保护**：当文本中出现可能涉及未成年人的年龄信息时，心相仅暂停对应 AI 请求并保留原文，请你确认它是否属于回忆、引用、假设或当前年龄。经确认的未成年人记录会移入隔离区，退出一切分析，并支持永久删除。\n\n---\n\n## 使用限制与帮助\n\n- 心相仅供成年人（18+）使用，提供结构化的自我探索与反思视角，不构成临床心理测量、医疗诊断或心理治疗。\n- **沟通改写**（把话说开）不处理涉及金钱安排、雇佣或职权、性同意以及最后通牒/决策施压的情境；拒答记录会留在本地历史中，便于你修改原文重试或删除。\n- 源码与问题反馈：[GitHub 仓库](https://github.com/nimiplatform/nimiapp-inscape) · [反馈问题](https://github.com/nimiplatform/nimiapp-inscape/issues)\n",
+        "tagline": "一件拿不定主意的事，带到内心圆桌，听听八种声音。",
         "highlights": [
           {
             "id": "roundtable",
@@ -226,9 +229,9 @@
       },
       "zh-CN": {
         "display_name": "心相",
-        "tagline": "一件拿不定主意的事，带到内心圆桌，听听八种声音。",
         "summary": "面向成年人的本地性格探索与日常反思工具，用认知功能视角理解自己和关系。",
         "introduction_markdown": "# 心相 Inscape 使用指南\n\n心相面向 18 岁及以上的成年人。写下一件今天发生的事，或一个拿不定主意的选择。可以只存成手记，也可以用本地模型，从荣格八种认知功能的角度回看这件事。\n\n---\n\n## 核心体验与上手流程\n\n### 1. 成年确认与可选起始类型\n- 首次进入前需确认你已年满 18 周岁，并理解心相是个人反思空间而非临床心理诊断工具。\n- 设定 16 型起始参考完全可选；暂时不确定也能留白，直接从日常生活片段开始探索。\n\n### 2. 从一件真实的小事开始（今日探索）\n- 在「今日探索」记录此刻的内心天气、翻开一张探索卡，或写下一段真实经历、情绪起伏与眼前的疑问。\n- 你可以把它作为纯粹的私密手记留存，也可以点击「**一起看看**」（感受的背面），邀请本机 AI 从认知功能角度提供多元解读。\n\n### 3. 八维内心圆桌\n- 面临纠结或重要抉择时，开启「**内心圆桌**」。\n- 聆听八种认知功能（Ni、Ne、Si、Se、Ti、Te、Fi、Fe）针对同一件事给出的不同视角与追问。\n- 对照这些声音，带走一个可以在现实生活中尝试的小实验，并在行动后标记尝试状态。\n\n### 4. 共鸣反馈与由你掌控的内在地图（关于自己）\n- 阅读 AI 解读后，你可以标记「这很像我」或「不太像我」，也可以随时改选或再次点击撤回。\n- **画像始终由你掌控**：日常反馈不会自动改写你的认知画像。只有当你主动发起校准请求、预览有界调整建议并明确点击接受时，画像才会更新。\n- 每条手记最多贡献一次已采纳的画像校准，重复打开不会叠加权重；任何已采纳的调整都可以随时撤回。\n\n### 5. 关系探索与沟通改写（关系之间）\n- 在「关系之间」记录你对成年伴侣、家人、朋友或同事的日常互动观察（每位添加对象均需确认年满 18 周岁）。\n- 对照双方的暂时认知功能视角复盘相处默契与错位，或在「**把话说开**」中将容易引发防备的草稿改写为三条温和、清晰、可复制的沟通表达。\n\n---\n\n## 本机模型与连接要求\n\n- **仅限本地文字模型**：心相的 AI 解读仅调用你在主 PC Runtime 中配置的**本地文字模型**（`text.generate`），不会回退或转发至云端模型。\n- **桌面端与托管网页端**：\n  - **桌面端**：从 Nimi Home 启动心相，会话自动跟随 Home 的登录账号。\n  - **网页端**：可通过 [Nimi 应用介绍页](https://nimi.ai/apps/inscape) 或 [心相网页版](https://inscape.nimi.xyz/) 登录 Nimi 账号使用；首次使用需在主 PC 的 Nimi Home 确认来源，并保持主 PC 的 Home 与 Runtime 在线。\n- 在窗口侧边点 **Nimi**，选择主电脑上的本地文字模型。不使用 AI 解读也可以写手记。\n\n---\n\n## 隐私、数据存储与自主管理\n\n- **数据去向与存储方式**：\n  - **桌面端与网页端**：成年确认、手记、关系观察、AI 解读与认知画像均保存在你主 PC Runtime 的应用私有存储中（按 Nimi 账号与应用注册隔离，通过 Nimi 管理），不会上传至发布者或第三方云端。你可以随时在心相的「设置与本机数据」中一键清空全部空间数据。\n  - **桌面受管容器偏好**：桌面受管容器技术目录中的非敏感界面偏好（如语言设置等浏览器本地存储）在卸载应用后可能保留。\n  - **旧测试版 SQLite 说明**：`0.1.9` 之前的原生测试版曾将数据存于独立 SQLite 目录（`~/Library/Application Support/nimi.inscape/` 或 `%APPDATA%/nimi.inscape/`）；本版本切至 Nimi 应用私有存储，不自动迁移旧测试版 SQLite 数据。\n- **完整的编辑与删除权**：手记和共同经历均可逐条编辑或永久删除。修改或删除原文时，基于旧内容生成的 AI 解读与该手记已采纳的画像校准会自动同步撤销。\n- **年龄语境确认与隔离保护**：当文本中出现可能涉及未成年人的年龄信息时，心相仅暂停对应 AI 请求并保留原文，请你确认它是否属于回忆、引用、假设或当前年龄。经确认的未成年人记录会移入隔离区，退出一切分析，并支持永久删除。\n\n---\n\n## 使用限制与帮助\n\n- 心相仅供成年人（18+）使用，提供结构化的自我探索与反思视角，不构成临床心理测量、医疗诊断或心理治疗。\n- **沟通改写**（把话说开）不处理涉及金钱安排、雇佣或职权、性同意以及最后通牒/决策施压的情境；拒答记录会留在本地历史中，便于你修改原文重试或删除。\n- 源码与问题反馈：[GitHub 仓库](https://github.com/nimiplatform/nimiapp-inscape) · [反馈问题](https://github.com/nimiplatform/nimiapp-inscape/issues)\n",
+        "tagline": "一件拿不定主意的事，带到内心圆桌，听听八种声音。",
         "highlights": [
           {
             "id": "roundtable",
@@ -253,48 +256,48 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/nimi.inscape/305ae5ca71a9f4e08758550a05f0a3590cfc4fb57bfd9b504badc1f224265439.png"
+        },
         "alt": {
           "en": "Inscape",
           "zh": "心相",
           "zh-CN": "心相"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/nimi.inscape/305ae5ca71a9f4e08758550a05f0a3590cfc4fb57bfd9b504badc1f224265439.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "Two profiles face each other across a blue valley as a winding river catches the sunrise.",
-          "zh": "两张蓝色侧影隔着山谷相望，朝阳照亮蜿蜒的河流。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/nimi.inscape/2b1197bb4e3a5078b5698729347a23d1614e8707dd7ec331dea27bb954c6e853.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.inscape/2b1197bb4e3a5078b5698729347a23d1614e8707dd7ec331dea27bb954c6e853.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimi.inscape/2b1197bb4e3a5078b5698729347a23d1614e8707dd7ec331dea27bb954c6e853.w480.webp",
             "w960": "https://media.nimi.ai/nimi.inscape/2b1197bb4e3a5078b5698729347a23d1614e8707dd7ec331dea27bb954c6e853.w960.webp"
           }
+        },
+        "alt": {
+          "en": "Two profiles face each other across a blue valley as a winding river catches the sunrise.",
+          "zh": "两张蓝色侧影隔着山谷相望，朝阳照亮蜿蜒的河流。"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "A path through wildflowers leads to a sunlit arch beneath a broad tree.",
-          "zh": "一条小径穿过野花草地，通向大树下洒满阳光的拱门。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/nimi.inscape/9316c0913b0df75bf3474f2fd0b2a2330fa35a98324e86f30319eadec0376999.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.inscape/9316c0913b0df75bf3474f2fd0b2a2330fa35a98324e86f30319eadec0376999.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimi.inscape/9316c0913b0df75bf3474f2fd0b2a2330fa35a98324e86f30319eadec0376999.w480.webp",
             "w960": "https://media.nimi.ai/nimi.inscape/9316c0913b0df75bf3474f2fd0b2a2330fa35a98324e86f30319eadec0376999.w960.webp"
           }
+        },
+        "alt": {
+          "en": "A path through wildflowers leads to a sunlit arch beneath a broad tree.",
+          "zh": "一条小径穿过野花草地，通向大树下洒满阳光的拱门。"
         },
         "focal_point": {
           "x": 0.69,
@@ -303,32 +306,6 @@
       },
       "showcase": [
         {
-          "alt": {
-            "en": "Eight perspectives appear under a dilemma about leadership and quiet mornings. The Visionary is selected.",
-            "zh": "两难情境下方列出八个视角，当前选中「远见者」，下方展开它的看法与追问。"
-          },
-          "default": {
-            "url": "https://media.nimi.ai/nimi.inscape/da34c979dc37362afb736786af4fdde763556c2c29c8403e286e4fccdaa69b74.webp",
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/nimi.inscape/da34c979dc37362afb736786af4fdde763556c2c29c8403e286e4fccdaa69b74.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.inscape/da34c979dc37362afb736786af4fdde763556c2c29c8403e286e4fccdaa69b74.w960.webp"
-            }
-          },
-          "locales": {
-            "zh": {
-              "url": "https://media.nimi.ai/nimi.inscape/38bfed012be33e5edf74ed846371181b2ca85e1141dfe0fa084e32092d294c67.webp",
-              "width": 1600,
-              "height": 900,
-              "media_type": "image/webp",
-              "variants": {
-                "w480": "https://media.nimi.ai/nimi.inscape/38bfed012be33e5edf74ed846371181b2ca85e1141dfe0fa084e32092d294c67.w480.webp",
-                "w960": "https://media.nimi.ai/nimi.inscape/38bfed012be33e5edf74ed846371181b2ca85e1141dfe0fa084e32092d294c67.w960.webp"
-              }
-            }
-          },
           "id": "roundtable",
           "kind": "poster",
           "target_carrier": "all",
@@ -340,35 +317,35 @@
           "caption": {
             "en": "A new role means more say in a team’s direction and less time to think alone. Hear what each side of that trade-off brings up.",
             "zh": "接下新职责，能参与团队决策，却可能少了独处的时间。换个视角，看看自己舍不得的到底是什么。"
-          }
-        },
-        {
+          },
           "alt": {
-            "en": "Eight bars show relative tendencies and confidence, with a practice card for introverted intuition.",
-            "zh": "左侧八条色带列出倾向和依据，右侧展示内倾直觉的说明和练习。"
+            "en": "Eight perspectives appear under a dilemma about leadership and quiet mornings. The Visionary is selected.",
+            "zh": "两难情境下方列出八个视角，当前选中「远见者」，下方展开它的看法与追问。"
           },
           "default": {
-            "url": "https://media.nimi.ai/nimi.inscape/5a446bdff45eda8c22bd934eca669e7b9e47305dd32f549cd91fe4a873e9bc5f.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.inscape/da34c979dc37362afb736786af4fdde763556c2c29c8403e286e4fccdaa69b74.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/nimi.inscape/5a446bdff45eda8c22bd934eca669e7b9e47305dd32f549cd91fe4a873e9bc5f.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.inscape/5a446bdff45eda8c22bd934eca669e7b9e47305dd32f549cd91fe4a873e9bc5f.w960.webp"
+              "w480": "https://media.nimi.ai/nimi.inscape/da34c979dc37362afb736786af4fdde763556c2c29c8403e286e4fccdaa69b74.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.inscape/da34c979dc37362afb736786af4fdde763556c2c29c8403e286e4fccdaa69b74.w960.webp"
             }
           },
           "locales": {
             "zh": {
-              "url": "https://media.nimi.ai/nimi.inscape/3d458a363392d910e95db8fae1fdc03b345975b29230ad9de0e55ea2d5ad14ae.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.inscape/38bfed012be33e5edf74ed846371181b2ca85e1141dfe0fa084e32092d294c67.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/nimi.inscape/3d458a363392d910e95db8fae1fdc03b345975b29230ad9de0e55ea2d5ad14ae.w480.webp",
-                "w960": "https://media.nimi.ai/nimi.inscape/3d458a363392d910e95db8fae1fdc03b345975b29230ad9de0e55ea2d5ad14ae.w960.webp"
+                "w480": "https://media.nimi.ai/nimi.inscape/38bfed012be33e5edf74ed846371181b2ca85e1141dfe0fa084e32092d294c67.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.inscape/38bfed012be33e5edf74ed846371181b2ca85e1141dfe0fa084e32092d294c67.w960.webp"
               }
             }
-          },
+          }
+        },
+        {
           "id": "inner-map",
           "kind": "poster",
           "target_carrier": "all",
@@ -380,35 +357,35 @@
           "caption": {
             "en": "Select a bar to read about a tendency, see how much evidence supports it and try a short exercise.",
             "zh": "点选一个倾向条，看看它有多少依据，再试试右侧的小练习。"
-          }
-        },
-        {
+          },
           "alt": {
-            "en": "An interaction journal and a draft about weekend plans sit side by side in Between Us.",
-            "zh": "「关系之间」左侧是共同经历，右侧是沟通草稿和关于周末计划的改写。"
+            "en": "Eight bars show relative tendencies and confidence, with a practice card for introverted intuition.",
+            "zh": "左侧八条色带列出倾向和依据，右侧展示内倾直觉的说明和练习。"
           },
           "default": {
-            "url": "https://media.nimi.ai/nimi.inscape/ab1a889b9a2b15960ec99b9b6dae2c846663b35650bb0a9489b766461e81c531.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.inscape/5a446bdff45eda8c22bd934eca669e7b9e47305dd32f549cd91fe4a873e9bc5f.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/nimi.inscape/ab1a889b9a2b15960ec99b9b6dae2c846663b35650bb0a9489b766461e81c531.w480.webp",
-              "w960": "https://media.nimi.ai/nimi.inscape/ab1a889b9a2b15960ec99b9b6dae2c846663b35650bb0a9489b766461e81c531.w960.webp"
+              "w480": "https://media.nimi.ai/nimi.inscape/5a446bdff45eda8c22bd934eca669e7b9e47305dd32f549cd91fe4a873e9bc5f.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.inscape/5a446bdff45eda8c22bd934eca669e7b9e47305dd32f549cd91fe4a873e9bc5f.w960.webp"
             }
           },
           "locales": {
             "zh": {
-              "url": "https://media.nimi.ai/nimi.inscape/aa4b7ac46a8e75c5f7209c78d201911b5ca8ff1c2e4eba0d20d5aa6e8e19d642.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.inscape/3d458a363392d910e95db8fae1fdc03b345975b29230ad9de0e55ea2d5ad14ae.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/nimi.inscape/aa4b7ac46a8e75c5f7209c78d201911b5ca8ff1c2e4eba0d20d5aa6e8e19d642.w480.webp",
-                "w960": "https://media.nimi.ai/nimi.inscape/aa4b7ac46a8e75c5f7209c78d201911b5ca8ff1c2e4eba0d20d5aa6e8e19d642.w960.webp"
+                "w480": "https://media.nimi.ai/nimi.inscape/3d458a363392d910e95db8fae1fdc03b345975b29230ad9de0e55ea2d5ad14ae.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.inscape/3d458a363392d910e95db8fae1fdc03b345975b29230ad9de0e55ea2d5ad14ae.w960.webp"
               }
             }
-          },
+          }
+        },
+        {
           "id": "rewrite",
           "kind": "poster",
           "target_carrier": "all",
@@ -420,58 +397,111 @@
           "caption": {
             "en": "In this example, a last-minute change of plans leads to a request to keep Sunday mornings free.",
             "zh": "示例里的两个人常常临时改计划。改写后的草稿把困扰说具体，也提出周日上午留白的请求。"
+          },
+          "alt": {
+            "en": "An interaction journal and a draft about weekend plans sit side by side in Between Us.",
+            "zh": "「关系之间」左侧是共同经历，右侧是沟通草稿和关于周末计划的改写。"
+          },
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.inscape/ab1a889b9a2b15960ec99b9b6dae2c846663b35650bb0a9489b766461e81c531.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/nimi.inscape/ab1a889b9a2b15960ec99b9b6dae2c846663b35650bb0a9489b766461e81c531.w480.webp",
+              "w960": "https://media.nimi.ai/nimi.inscape/ab1a889b9a2b15960ec99b9b6dae2c846663b35650bb0a9489b766461e81c531.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "width": 1600,
+              "height": 900,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.inscape/aa4b7ac46a8e75c5f7209c78d201911b5ca8ff1c2e4eba0d20d5aa6e8e19d642.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/nimi.inscape/aa4b7ac46a8e75c5f7209c78d201911b5ca8ff1c2e4eba0d20d5aa6e8e19d642.w480.webp",
+                "w960": "https://media.nimi.ai/nimi.inscape/aa4b7ac46a8e75c5f7209c78d201911b5ca8ff1c2e4eba0d20d5aa6e8e19d642.w960.webp"
+              }
+            }
           }
         }
       ]
-    }
+    },
+    "rev": 2,
+    "accent_color": "#526848",
+    "surface_tone": "light"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "nimi.inscape",
     "version": "0.1.11",
+    "display_name": "Inscape",
+    "summary": "A local-first personality exploration and daily reflection space for adults (18+), applying Jungian cognitive functions to self-understanding and relationships.",
     "readme_markdown": "# Inscape User Guide\n\nWrite about a moment from your day or a decision you are weighing. Inscape offers adults (18+) eight perspectives drawn from Jungian cognitive functions. You can keep an entry private as a note or ask for a local interpretation.\n\n---\n\n## Core Experience & Getting Started\n\n### 1. Adult Attestation & Optional Starting Type\n- On first launch, confirm that you are at least 18 years old and understand that Inscape is a personal reflection space rather than a psychological diagnostic tool.\n- Choosing an initial 16-type code is optional—you can leave it unset and begin directly from everyday moments.\n\n### 2. Start with a Real Moment (Today)\n- In **Today**, check in with your current inner weather, draw a curiosity card, or jot down a real moment, mixed feeling, or lingering question.\n- Save any entry as a plain private note, or choose **Let's look together** (**Behind the feeling**) to invite your local AI model to offer alternative cognitive-function readings.\n\n### 3. Eight-Voice Inner Roundtable\n- When facing a tough decision or inner tug-of-war, open **Inner roundtable**.\n- Listen to all eight cognitive-function perspectives (`Ni`, `Ne`, `Si`, `Se`, `Ti`, `Te`, `Fi`, `Fe`) weigh in on the same situation with distinct observations and questions.\n- Walk away with one tiny, concrete experiment you can try in daily life and mark it as tried afterward.\n\n### 4. Resonance Feedback & User-Controlled Inner Map (About Me)\n- Mark any AI reading as **This feels like me** or **Not quite me** (and toggle or withdraw your feedback anytime).\n- **You control your map**: everyday feedback never rewrites your cognitive profile automatically. Your map updates only when you explicitly request a calibration, preview the bounded adjustment, and confirm it.\n- Each note contributes at most one accepted calibration, and any accepted adjustment can be withdrawn at any time.\n\n### 5. Adult Relationships & Communication Drafts (Between Us)\n- Record personal observations and shared moments from adult-to-adult relationships (every added person requires an 18+ confirmation).\n- Compare tentative cognitive-function lenses to unpack misunderstandings, or open **Finding the words** to rewrite a tense draft into three clearer, non-confrontational options you can copy and adapt.\n\n---\n\n## Local AI & Connection Requirements\n\n- **Strictly Local Text Model**: Inscape runs AI reflections only through a **local text model** configured on your primary PC's Nimi Runtime (`text.generate`). It never falls back to or forwards your notes to cloud routes.\n- **Desktop & Hosted Web**:\n  - **Desktop**: Launch Inscape from Nimi Home. Your session follows Nimi Home's signed-in account.\n  - **Hosted Web**: Open [Inscape on Nimi](https://nimi.ai/apps/inscape) or [inscape.nimi.xyz](https://inscape.nimi.xyz/), sign in with your Nimi account, confirm the source once in Nimi Home on your primary PC, and keep your primary PC's Nimi Home and Runtime online.\n- Use the **Nimi** button at the edge of the window to select a local text model on your primary PC. You can write a note without asking for an AI reflection.\n\n---\n\n## Privacy, Data Storage & Controls\n\n- **Where Your Data Lives**:\n  - **Desktop & Hosted Web**: Adult attestation, field notes, relationships, AI readings, and your cognitive map are stored in your primary PC Runtime's private app storage (`nimi-mediated-default`), isolated by your Nimi account and app registration, and never uploaded to publisher or third-party cloud servers. You can clear the entire space at any time inside **Settings & local data**.\n  - **Desktop Managed Container Preferences**: Non-sensitive interface preferences stored in the desktop managed container's browser technical profile (such as language selection) may remain on disk after uninstalling the app.\n  - **Pre-0.1.9 Local SQLite Notice**: Earlier native pre-release builds stored data in a standalone SQLite database (`~/Library/Application Support/nimi.inscape/` or `%APPDATA%/nimi.inscape/`); version `0.1.9` switches Desktop to Nimi-mediated private app storage without automatic SQLite import.\n- **Full Edit & Delete Control**: Notes and shared moments can be edited or permanently deleted one by one. Editing or deleting a note automatically removes readings based on the old text and withdraws any accepted profile calibration from that note.\n- **Age-Context Review & Safeguards**: If text mentions an age that may refer to a minor, Inscape pauses only the related AI request so you can confirm whether it is a memory, quote, hypothetical, or current age. Confirmed under-18 records are quarantined out of all analysis and may be permanently deleted.\n\n---\n\n## Limitations & Help\n\n- Inscape is exclusively for adults (18+) and offers structured perspectives for reflection—not clinical psychological assessment, medical diagnosis, or therapy.\n- **Communication Rewrite** declines contexts involving money, employment or authority, sexual consent, or decision pressure/ultimatums. Refusals stay in local history so you can revise your wording or delete the record.\n- Source code and issue support: [GitHub Repository](https://github.com/nimiplatform/nimiapp-inscape) · [Report an Issue](https://github.com/nimiplatform/nimiapp-inscape/issues)\n",
     "release_notes_markdown": "## 0.1.11\n\n- The reflection workspace checks your current session when you return and stops using it if access is withdrawn.\n\n## 0.1.10\n\n- Open Nimi Center from a reflection to choose a local text model without leaving the draft.\n- Inscape settings keep profile consent, private records and deletion controls together.\n\n## 0.1.9 · Shared managed-web desktop carrier & bilingual storefront\n\n- Migrated Desktop distribution to the shared Nimi Managed Web Desktop Carrier (`managed-web-pnpm-vite`, `desktop-universal`) on App Tools `^0.16.0-rc.13`, removing the standalone Electron binary and local SQLite host.\n- Unified Desktop and Web persistence on Nimi-mediated private app storage (`nimi-mediated-default`, `RuntimeStoragePersistenceAdapter`) with adult attestation and quarantine fail-closed enforcement (pre-0.1.9 local SQLite files are not automatically imported).\n- Adopted published Nimi SDK 0.24 (`^0.24.0-rc.10`) and Kit 0.24 (`^0.24.0-rc.16`) with local-only `text.generate` AI config enforcement.\n- Added bilingual (`en` / `zh`) storefront presentation (`metadata.storefront`), localized user guides (`NIMI_APP.md` and `NIMI_APP.zh.md`), category (`lifestyle`), highlights, tags, and static real-UI cover & gallery media.\n\n## 0.1.8 · Published platform dependencies\n\nUses public npm SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.1 and nimi-coding 0.6.5 with frozen registry lockfiles. Local Nimi tarball overrides are removed; Desktop-supervised development and installed Apps use the same published carrier.\n\n# Inscape 0.1.7\n\n本版本仍为未发布候选。2026-09-30 源码修复与迭代：\n\n- 画像预览与提交共用有界贡献计算；无法准确实现的提案整份拒绝，单条手记不得更新 A_T。\n- 年龄文字先确认人物与当前年龄，支持语境误判纠正；仅在确认未成年后隔离。补本人停止分析、隔离失败恢复与重开恢复。\n- 本地数据格式硬切到版本 3；旧开发数据保留，不自动迁移。版本错误提供说明与确认清除入口。\n- 加入生产 CSP、严格开发 URL 校验和关系外键；清理空实现、死代码和旧文案，扩展 TypeScript 文案检查。\n- 采用与 Nimi Desktop 源码开发环境匹配的 SDK 0.19.0 / Kit 0.16.0 / App Tools 0.11.4 完整本地 npm 包，保留保守的 AI 标注声明。60 题首测独立迭代，独立观察和长期趋势目标继续保留。\n\n- 补充准确版本绑定的发布者声明：面向成年人，文字 AI 交互，沟通草稿可复制；当前提示与输出标识未在所有路径统一提供。\n- 声明随正常打包生成到应用信息，不代表 Nimi 安全认证。\n- 采用 Desktop Host profile 载体；SQLite 使用独立、已披露的应用数据目录。开发空间按注册隔离，旧文件不自动转换。\n\n此版本尚未发布或获得 Registry 准入。\n\n## 0.1.6\n\n本次候选版本扩展日常探索与本地记录管理：\n\n- 重新设计「今天」「关系」和「关于自己」，加入感受探索与八个认知功能视角的内心圆桌。\n- 保存 AI 解读、原文、共鸣反馈和拒答历史；支持逐条编辑、删除和复看记录。\n- 保存失败时可重试或返回编辑；切换页面保留未保存的解读。\n- 画像微调由用户主动请求并单独采纳，每条手记的单项变化上限为 0.10；支持撤回，过期建议会被拒绝。\n\n本地数据格式已更新，不兼容此前的开发数据。应用会保留旧文件并明确提示无法读取，不自动转换。\n\n同时接入 Nimi App v2 发行信息协议：\n\n- 随安装包提供应用图标、简介、使用说明、版本说明和许可证。\n- 携带应用已声明的 App Access、能力需求与存储方式。\n- 提供与包内同字节的信息资产，供 Nimi 在安装前展示应用信息。\n\n此文件是当前源码候选的版本说明；正式发布与 Registry 审核是独立步骤。\n",
-    "author": "Nimi Team",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 Nimi Team\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
+    "author": "Nimi Team",
+    "homepage_url": "https://github.com/nimiplatform/nimiapp-inscape",
+    "support_url": "https://github.com/nimiplatform/nimiapp-inscape/issues",
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "surface_tone": "light",
+    "access_mode": "auth-required",
     "app_access": [
       "runtime.consume"
+    ],
+    "ai_slots": [
+      {
+        "allowed_routes": [
+          "local"
+        ],
+        "capability_contract": "text.generate",
+        "label": "Local Text Model",
+        "local_only": true,
+        "required": true,
+        "slot_id": "main"
+      }
     ],
     "capability_contract_refs": [
       "text.generate"
     ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "safety_profile": {
-      "intended_audience": "adult",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "not-applicable"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": false,
         "sensitive_data_categories": [],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "adult"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -479,37 +509,29 @@
       "locales": {
         "en": {
           "display_name": "Inscape",
-          "summary": "A local-first personality exploration and daily reflection space for adults (18+), applying Jungian cognitive functions to self-understanding and relationships.",
-          "introduction_markdown": "# Inscape User Guide\n\nWrite about a moment from your day or a decision you are weighing. Inscape offers adults (18+) eight perspectives drawn from Jungian cognitive functions. You can keep an entry private as a note or ask for a local interpretation.\n\n---\n\n## Core Experience & Getting Started\n\n### 1. Adult Attestation & Optional Starting Type\n- On first launch, confirm that you are at least 18 years old and understand that Inscape is a personal reflection space rather than a psychological diagnostic tool.\n- Choosing an initial 16-type code is optional—you can leave it unset and begin directly from everyday moments.\n\n### 2. Start with a Real Moment (Today)\n- In **Today**, check in with your current inner weather, draw a curiosity card, or jot down a real moment, mixed feeling, or lingering question.\n- Save any entry as a plain private note, or choose **Let's look together** (**Behind the feeling**) to invite your local AI model to offer alternative cognitive-function readings.\n\n### 3. Eight-Voice Inner Roundtable\n- When facing a tough decision or inner tug-of-war, open **Inner roundtable**.\n- Listen to all eight cognitive-function perspectives (`Ni`, `Ne`, `Si`, `Se`, `Ti`, `Te`, `Fi`, `Fe`) weigh in on the same situation with distinct observations and questions.\n- Walk away with one tiny, concrete experiment you can try in daily life and mark it as tried afterward.\n\n### 4. Resonance Feedback & User-Controlled Inner Map (About Me)\n- Mark any AI reading as **This feels like me** or **Not quite me** (and toggle or withdraw your feedback anytime).\n- **You control your map**: everyday feedback never rewrites your cognitive profile automatically. Your map updates only when you explicitly request a calibration, preview the bounded adjustment, and confirm it.\n- Each note contributes at most one accepted calibration, and any accepted adjustment can be withdrawn at any time.\n\n### 5. Adult Relationships & Communication Drafts (Between Us)\n- Record personal observations and shared moments from adult-to-adult relationships (every added person requires an 18+ confirmation).\n- Compare tentative cognitive-function lenses to unpack misunderstandings, or open **Finding the words** to rewrite a tense draft into three clearer, non-confrontational options you can copy and adapt.\n\n---\n\n## Local AI & Connection Requirements\n\n- **Strictly Local Text Model**: Inscape runs AI reflections only through a **local text model** configured on your primary PC's Nimi Runtime (`text.generate`). It never falls back to or forwards your notes to cloud routes.\n- **Desktop & Hosted Web**:\n  - **Desktop**: Launch Inscape from Nimi Home. Your session follows Nimi Home's signed-in account.\n  - **Hosted Web**: Open [Inscape on Nimi](https://nimi.ai/apps/inscape) or [inscape.nimi.xyz](https://inscape.nimi.xyz/), sign in with your Nimi account, confirm the source once in Nimi Home on your primary PC, and keep your primary PC's Nimi Home and Runtime online.\n- Use the **Nimi** button at the edge of the window to select a local text model on your primary PC. You can write a note without asking for an AI reflection.\n\n---\n\n## Privacy, Data Storage & Controls\n\n- **Where Your Data Lives**:\n  - **Desktop & Hosted Web**: Adult attestation, field notes, relationships, AI readings, and your cognitive map are stored in your primary PC Runtime's private app storage (`nimi-mediated-default`), isolated by your Nimi account and app registration, and never uploaded to publisher or third-party cloud servers. You can clear the entire space at any time inside **Settings & local data**.\n  - **Desktop Managed Container Preferences**: Non-sensitive interface preferences stored in the desktop managed container's browser technical profile (such as language selection) may remain on disk after uninstalling the app.\n  - **Pre-0.1.9 Local SQLite Notice**: Earlier native pre-release builds stored data in a standalone SQLite database (`~/Library/Application Support/nimi.inscape/` or `%APPDATA%/nimi.inscape/`); version `0.1.9` switches Desktop to Nimi-mediated private app storage without automatic SQLite import.\n- **Full Edit & Delete Control**: Notes and shared moments can be edited or permanently deleted one by one. Editing or deleting a note automatically removes readings based on the old text and withdraws any accepted profile calibration from that note.\n- **Age-Context Review & Safeguards**: If text mentions an age that may refer to a minor, Inscape pauses only the related AI request so you can confirm whether it is a memory, quote, hypothetical, or current age. Confirmed under-18 records are quarantined out of all analysis and may be permanently deleted.\n\n---\n\n## Limitations & Help\n\n- Inscape is exclusively for adults (18+) and offers structured perspectives for reflection—not clinical psychological assessment, medical diagnosis, or therapy.\n- **Communication Rewrite** declines contexts involving money, employment or authority, sexual consent, or decision pressure/ultimatums. Refusals stay in local history so you can revise your wording or delete the record.\n- Source code and issue support: [GitHub Repository](https://github.com/nimiplatform/nimiapp-inscape) · [Report an Issue](https://github.com/nimiplatform/nimiapp-inscape/issues)\n"
+          "introduction_markdown": "# Inscape User Guide\n\nWrite about a moment from your day or a decision you are weighing. Inscape offers adults (18+) eight perspectives drawn from Jungian cognitive functions. You can keep an entry private as a note or ask for a local interpretation.\n\n---\n\n## Core Experience & Getting Started\n\n### 1. Adult Attestation & Optional Starting Type\n- On first launch, confirm that you are at least 18 years old and understand that Inscape is a personal reflection space rather than a psychological diagnostic tool.\n- Choosing an initial 16-type code is optional—you can leave it unset and begin directly from everyday moments.\n\n### 2. Start with a Real Moment (Today)\n- In **Today**, check in with your current inner weather, draw a curiosity card, or jot down a real moment, mixed feeling, or lingering question.\n- Save any entry as a plain private note, or choose **Let's look together** (**Behind the feeling**) to invite your local AI model to offer alternative cognitive-function readings.\n\n### 3. Eight-Voice Inner Roundtable\n- When facing a tough decision or inner tug-of-war, open **Inner roundtable**.\n- Listen to all eight cognitive-function perspectives (`Ni`, `Ne`, `Si`, `Se`, `Ti`, `Te`, `Fi`, `Fe`) weigh in on the same situation with distinct observations and questions.\n- Walk away with one tiny, concrete experiment you can try in daily life and mark it as tried afterward.\n\n### 4. Resonance Feedback & User-Controlled Inner Map (About Me)\n- Mark any AI reading as **This feels like me** or **Not quite me** (and toggle or withdraw your feedback anytime).\n- **You control your map**: everyday feedback never rewrites your cognitive profile automatically. Your map updates only when you explicitly request a calibration, preview the bounded adjustment, and confirm it.\n- Each note contributes at most one accepted calibration, and any accepted adjustment can be withdrawn at any time.\n\n### 5. Adult Relationships & Communication Drafts (Between Us)\n- Record personal observations and shared moments from adult-to-adult relationships (every added person requires an 18+ confirmation).\n- Compare tentative cognitive-function lenses to unpack misunderstandings, or open **Finding the words** to rewrite a tense draft into three clearer, non-confrontational options you can copy and adapt.\n\n---\n\n## Local AI & Connection Requirements\n\n- **Strictly Local Text Model**: Inscape runs AI reflections only through a **local text model** configured on your primary PC's Nimi Runtime (`text.generate`). It never falls back to or forwards your notes to cloud routes.\n- **Desktop & Hosted Web**:\n  - **Desktop**: Launch Inscape from Nimi Home. Your session follows Nimi Home's signed-in account.\n  - **Hosted Web**: Open [Inscape on Nimi](https://nimi.ai/apps/inscape) or [inscape.nimi.xyz](https://inscape.nimi.xyz/), sign in with your Nimi account, confirm the source once in Nimi Home on your primary PC, and keep your primary PC's Nimi Home and Runtime online.\n- Use the **Nimi** button at the edge of the window to select a local text model on your primary PC. You can write a note without asking for an AI reflection.\n\n---\n\n## Privacy, Data Storage & Controls\n\n- **Where Your Data Lives**:\n  - **Desktop & Hosted Web**: Adult attestation, field notes, relationships, AI readings, and your cognitive map are stored in your primary PC Runtime's private app storage (`nimi-mediated-default`), isolated by your Nimi account and app registration, and never uploaded to publisher or third-party cloud servers. You can clear the entire space at any time inside **Settings & local data**.\n  - **Desktop Managed Container Preferences**: Non-sensitive interface preferences stored in the desktop managed container's browser technical profile (such as language selection) may remain on disk after uninstalling the app.\n  - **Pre-0.1.9 Local SQLite Notice**: Earlier native pre-release builds stored data in a standalone SQLite database (`~/Library/Application Support/nimi.inscape/` or `%APPDATA%/nimi.inscape/`); version `0.1.9` switches Desktop to Nimi-mediated private app storage without automatic SQLite import.\n- **Full Edit & Delete Control**: Notes and shared moments can be edited or permanently deleted one by one. Editing or deleting a note automatically removes readings based on the old text and withdraws any accepted profile calibration from that note.\n- **Age-Context Review & Safeguards**: If text mentions an age that may refer to a minor, Inscape pauses only the related AI request so you can confirm whether it is a memory, quote, hypothetical, or current age. Confirmed under-18 records are quarantined out of all analysis and may be permanently deleted.\n\n---\n\n## Limitations & Help\n\n- Inscape is exclusively for adults (18+) and offers structured perspectives for reflection—not clinical psychological assessment, medical diagnosis, or therapy.\n- **Communication Rewrite** declines contexts involving money, employment or authority, sexual consent, or decision pressure/ultimatums. Refusals stay in local history so you can revise your wording or delete the record.\n- Source code and issue support: [GitHub Repository](https://github.com/nimiplatform/nimiapp-inscape) · [Report an Issue](https://github.com/nimiplatform/nimiapp-inscape/issues)\n",
+          "summary": "A local-first personality exploration and daily reflection space for adults (18+), applying Jungian cognitive functions to self-understanding and relationships."
         },
         "zh": {
           "display_name": "心相",
-          "summary": "面向成年人的本地性格探索与日常反思工具，用认知功能视角理解自己和关系。",
-          "introduction_markdown": "# 心相 Inscape 使用指南\n\n心相面向 18 岁及以上的成年人。写下一件今天发生的事，或一个拿不定主意的选择。可以只存成手记，也可以用本地模型，从荣格八种认知功能的角度回看这件事。\n\n---\n\n## 核心体验与上手流程\n\n### 1. 成年确认与可选起始类型\n- 首次进入前需确认你已年满 18 周岁，并理解心相是个人反思空间而非临床心理诊断工具。\n- 设定 16 型起始参考完全可选；暂时不确定也能留白，直接从日常生活片段开始探索。\n\n### 2. 从一件真实的小事开始（今日探索）\n- 在「今日探索」记录此刻的内心天气、翻开一张探索卡，或写下一段真实经历、情绪起伏与眼前的疑问。\n- 你可以把它作为纯粹的私密手记留存，也可以点击「**一起看看**」（感受的背面），邀请本机 AI 从认知功能角度提供多元解读。\n\n### 3. 八维内心圆桌\n- 面临纠结或重要抉择时，开启「**内心圆桌**」。\n- 聆听八种认知功能（Ni、Ne、Si、Se、Ti、Te、Fi、Fe）针对同一件事给出的不同视角与追问。\n- 对照这些声音，带走一个可以在现实生活中尝试的小实验，并在行动后标记尝试状态。\n\n### 4. 共鸣反馈与由你掌控的内在地图（关于自己）\n- 阅读 AI 解读后，你可以标记「这很像我」或「不太像我」，也可以随时改选或再次点击撤回。\n- **画像始终由你掌控**：日常反馈不会自动改写你的认知画像。只有当你主动发起校准请求、预览有界调整建议并明确点击接受时，画像才会更新。\n- 每条手记最多贡献一次已采纳的画像校准，重复打开不会叠加权重；任何已采纳的调整都可以随时撤回。\n\n### 5. 关系探索与沟通改写（关系之间）\n- 在「关系之间」记录你对成年伴侣、家人、朋友或同事的日常互动观察（每位添加对象均需确认年满 18 周岁）。\n- 对照双方的暂时认知功能视角复盘相处默契与错位，或在「**把话说开**」中将容易引发防备的草稿改写为三条温和、清晰、可复制的沟通表达。\n\n---\n\n## 本机模型与连接要求\n\n- **仅限本地文字模型**：心相的 AI 解读仅调用你在主 PC Runtime 中配置的**本地文字模型**（`text.generate`），不会回退或转发至云端模型。\n- **桌面端与托管网页端**：\n  - **桌面端**：从 Nimi Home 启动心相，会话自动跟随 Home 的登录账号。\n  - **网页端**：可通过 [Nimi 应用介绍页](https://nimi.ai/apps/inscape) 或 [心相网页版](https://inscape.nimi.xyz/) 登录 Nimi 账号使用；首次使用需在主 PC 的 Nimi Home 确认来源，并保持主 PC 的 Home 与 Runtime 在线。\n- 在窗口侧边点 **Nimi**，选择主电脑上的本地文字模型。不使用 AI 解读也可以写手记。\n\n---\n\n## 隐私、数据存储与自主管理\n\n- **数据去向与存储方式**：\n  - **桌面端与网页端**：成年确认、手记、关系观察、AI 解读与认知画像均保存在你主 PC Runtime 的应用私有存储中（按 Nimi 账号与应用注册隔离，通过 Nimi 管理），不会上传至发布者或第三方云端。你可以随时在心相的「设置与本机数据」中一键清空全部空间数据。\n  - **桌面受管容器偏好**：桌面受管容器技术目录中的非敏感界面偏好（如语言设置等浏览器本地存储）在卸载应用后可能保留。\n  - **旧测试版 SQLite 说明**：`0.1.9` 之前的原生测试版曾将数据存于独立 SQLite 目录（`~/Library/Application Support/nimi.inscape/` 或 `%APPDATA%/nimi.inscape/`）；本版本切至 Nimi 应用私有存储，不自动迁移旧测试版 SQLite 数据。\n- **完整的编辑与删除权**：手记和共同经历均可逐条编辑或永久删除。修改或删除原文时，基于旧内容生成的 AI 解读与该手记已采纳的画像校准会自动同步撤销。\n- **年龄语境确认与隔离保护**：当文本中出现可能涉及未成年人的年龄信息时，心相仅暂停对应 AI 请求并保留原文，请你确认它是否属于回忆、引用、假设或当前年龄。经确认的未成年人记录会移入隔离区，退出一切分析，并支持永久删除。\n\n---\n\n## 使用限制与帮助\n\n- 心相仅供成年人（18+）使用，提供结构化的自我探索与反思视角，不构成临床心理测量、医疗诊断或心理治疗。\n- **沟通改写**（把话说开）不处理涉及金钱安排、雇佣或职权、性同意以及最后通牒/决策施压的情境；拒答记录会留在本地历史中，便于你修改原文重试或删除。\n- 源码与问题反馈：[GitHub 仓库](https://github.com/nimiplatform/nimiapp-inscape) · [反馈问题](https://github.com/nimiplatform/nimiapp-inscape/issues)\n"
+          "introduction_markdown": "# 心相 Inscape 使用指南\n\n心相面向 18 岁及以上的成年人。写下一件今天发生的事，或一个拿不定主意的选择。可以只存成手记，也可以用本地模型，从荣格八种认知功能的角度回看这件事。\n\n---\n\n## 核心体验与上手流程\n\n### 1. 成年确认与可选起始类型\n- 首次进入前需确认你已年满 18 周岁，并理解心相是个人反思空间而非临床心理诊断工具。\n- 设定 16 型起始参考完全可选；暂时不确定也能留白，直接从日常生活片段开始探索。\n\n### 2. 从一件真实的小事开始（今日探索）\n- 在「今日探索」记录此刻的内心天气、翻开一张探索卡，或写下一段真实经历、情绪起伏与眼前的疑问。\n- 你可以把它作为纯粹的私密手记留存，也可以点击「**一起看看**」（感受的背面），邀请本机 AI 从认知功能角度提供多元解读。\n\n### 3. 八维内心圆桌\n- 面临纠结或重要抉择时，开启「**内心圆桌**」。\n- 聆听八种认知功能（Ni、Ne、Si、Se、Ti、Te、Fi、Fe）针对同一件事给出的不同视角与追问。\n- 对照这些声音，带走一个可以在现实生活中尝试的小实验，并在行动后标记尝试状态。\n\n### 4. 共鸣反馈与由你掌控的内在地图（关于自己）\n- 阅读 AI 解读后，你可以标记「这很像我」或「不太像我」，也可以随时改选或再次点击撤回。\n- **画像始终由你掌控**：日常反馈不会自动改写你的认知画像。只有当你主动发起校准请求、预览有界调整建议并明确点击接受时，画像才会更新。\n- 每条手记最多贡献一次已采纳的画像校准，重复打开不会叠加权重；任何已采纳的调整都可以随时撤回。\n\n### 5. 关系探索与沟通改写（关系之间）\n- 在「关系之间」记录你对成年伴侣、家人、朋友或同事的日常互动观察（每位添加对象均需确认年满 18 周岁）。\n- 对照双方的暂时认知功能视角复盘相处默契与错位，或在「**把话说开**」中将容易引发防备的草稿改写为三条温和、清晰、可复制的沟通表达。\n\n---\n\n## 本机模型与连接要求\n\n- **仅限本地文字模型**：心相的 AI 解读仅调用你在主 PC Runtime 中配置的**本地文字模型**（`text.generate`），不会回退或转发至云端模型。\n- **桌面端与托管网页端**：\n  - **桌面端**：从 Nimi Home 启动心相，会话自动跟随 Home 的登录账号。\n  - **网页端**：可通过 [Nimi 应用介绍页](https://nimi.ai/apps/inscape) 或 [心相网页版](https://inscape.nimi.xyz/) 登录 Nimi 账号使用；首次使用需在主 PC 的 Nimi Home 确认来源，并保持主 PC 的 Home 与 Runtime 在线。\n- 在窗口侧边点 **Nimi**，选择主电脑上的本地文字模型。不使用 AI 解读也可以写手记。\n\n---\n\n## 隐私、数据存储与自主管理\n\n- **数据去向与存储方式**：\n  - **桌面端与网页端**：成年确认、手记、关系观察、AI 解读与认知画像均保存在你主 PC Runtime 的应用私有存储中（按 Nimi 账号与应用注册隔离，通过 Nimi 管理），不会上传至发布者或第三方云端。你可以随时在心相的「设置与本机数据」中一键清空全部空间数据。\n  - **桌面受管容器偏好**：桌面受管容器技术目录中的非敏感界面偏好（如语言设置等浏览器本地存储）在卸载应用后可能保留。\n  - **旧测试版 SQLite 说明**：`0.1.9` 之前的原生测试版曾将数据存于独立 SQLite 目录（`~/Library/Application Support/nimi.inscape/` 或 `%APPDATA%/nimi.inscape/`）；本版本切至 Nimi 应用私有存储，不自动迁移旧测试版 SQLite 数据。\n- **完整的编辑与删除权**：手记和共同经历均可逐条编辑或永久删除。修改或删除原文时，基于旧内容生成的 AI 解读与该手记已采纳的画像校准会自动同步撤销。\n- **年龄语境确认与隔离保护**：当文本中出现可能涉及未成年人的年龄信息时，心相仅暂停对应 AI 请求并保留原文，请你确认它是否属于回忆、引用、假设或当前年龄。经确认的未成年人记录会移入隔离区，退出一切分析，并支持永久删除。\n\n---\n\n## 使用限制与帮助\n\n- 心相仅供成年人（18+）使用，提供结构化的自我探索与反思视角，不构成临床心理测量、医疗诊断或心理治疗。\n- **沟通改写**（把话说开）不处理涉及金钱安排、雇佣或职权、性同意以及最后通牒/决策施压的情境；拒答记录会留在本地历史中，便于你修改原文重试或删除。\n- 源码与问题反馈：[GitHub 仓库](https://github.com/nimiplatform/nimiapp-inscape) · [反馈问题](https://github.com/nimiplatform/nimiapp-inscape/issues)\n",
+          "summary": "面向成年人的本地性格探索与日常反思工具，用认知功能视角理解自己和关系。"
         },
         "zh-CN": {
           "display_name": "心相",
-          "summary": "面向成年人的本地性格探索与日常反思工具，用认知功能视角理解自己和关系。",
-          "introduction_markdown": "# 心相 Inscape 使用指南\n\n心相面向 18 岁及以上的成年人。写下一件今天发生的事，或一个拿不定主意的选择。可以只存成手记，也可以用本地模型，从荣格八种认知功能的角度回看这件事。\n\n---\n\n## 核心体验与上手流程\n\n### 1. 成年确认与可选起始类型\n- 首次进入前需确认你已年满 18 周岁，并理解心相是个人反思空间而非临床心理诊断工具。\n- 设定 16 型起始参考完全可选；暂时不确定也能留白，直接从日常生活片段开始探索。\n\n### 2. 从一件真实的小事开始（今日探索）\n- 在「今日探索」记录此刻的内心天气、翻开一张探索卡，或写下一段真实经历、情绪起伏与眼前的疑问。\n- 你可以把它作为纯粹的私密手记留存，也可以点击「**一起看看**」（感受的背面），邀请本机 AI 从认知功能角度提供多元解读。\n\n### 3. 八维内心圆桌\n- 面临纠结或重要抉择时，开启「**内心圆桌**」。\n- 聆听八种认知功能（Ni、Ne、Si、Se、Ti、Te、Fi、Fe）针对同一件事给出的不同视角与追问。\n- 对照这些声音，带走一个可以在现实生活中尝试的小实验，并在行动后标记尝试状态。\n\n### 4. 共鸣反馈与由你掌控的内在地图（关于自己）\n- 阅读 AI 解读后，你可以标记「这很像我」或「不太像我」，也可以随时改选或再次点击撤回。\n- **画像始终由你掌控**：日常反馈不会自动改写你的认知画像。只有当你主动发起校准请求、预览有界调整建议并明确点击接受时，画像才会更新。\n- 每条手记最多贡献一次已采纳的画像校准，重复打开不会叠加权重；任何已采纳的调整都可以随时撤回。\n\n### 5. 关系探索与沟通改写（关系之间）\n- 在「关系之间」记录你对成年伴侣、家人、朋友或同事的日常互动观察（每位添加对象均需确认年满 18 周岁）。\n- 对照双方的暂时认知功能视角复盘相处默契与错位，或在「**把话说开**」中将容易引发防备的草稿改写为三条温和、清晰、可复制的沟通表达。\n\n---\n\n## 本机模型与连接要求\n\n- **仅限本地文字模型**：心相的 AI 解读仅调用你在主 PC Runtime 中配置的**本地文字模型**（`text.generate`），不会回退或转发至云端模型。\n- **桌面端与托管网页端**：\n  - **桌面端**：从 Nimi Home 启动心相，会话自动跟随 Home 的登录账号。\n  - **网页端**：可通过 [Nimi 应用介绍页](https://nimi.ai/apps/inscape) 或 [心相网页版](https://inscape.nimi.xyz/) 登录 Nimi 账号使用；首次使用需在主 PC 的 Nimi Home 确认来源，并保持主 PC 的 Home 与 Runtime 在线。\n- 在窗口侧边点 **Nimi**，选择主电脑上的本地文字模型。不使用 AI 解读也可以写手记。\n\n---\n\n## 隐私、数据存储与自主管理\n\n- **数据去向与存储方式**：\n  - **桌面端与网页端**：成年确认、手记、关系观察、AI 解读与认知画像均保存在你主 PC Runtime 的应用私有存储中（按 Nimi 账号与应用注册隔离，通过 Nimi 管理），不会上传至发布者或第三方云端。你可以随时在心相的「设置与本机数据」中一键清空全部空间数据。\n  - **桌面受管容器偏好**：桌面受管容器技术目录中的非敏感界面偏好（如语言设置等浏览器本地存储）在卸载应用后可能保留。\n  - **旧测试版 SQLite 说明**：`0.1.9` 之前的原生测试版曾将数据存于独立 SQLite 目录（`~/Library/Application Support/nimi.inscape/` 或 `%APPDATA%/nimi.inscape/`）；本版本切至 Nimi 应用私有存储，不自动迁移旧测试版 SQLite 数据。\n- **完整的编辑与删除权**：手记和共同经历均可逐条编辑或永久删除。修改或删除原文时，基于旧内容生成的 AI 解读与该手记已采纳的画像校准会自动同步撤销。\n- **年龄语境确认与隔离保护**：当文本中出现可能涉及未成年人的年龄信息时，心相仅暂停对应 AI 请求并保留原文，请你确认它是否属于回忆、引用、假设或当前年龄。经确认的未成年人记录会移入隔离区，退出一切分析，并支持永久删除。\n\n---\n\n## 使用限制与帮助\n\n- 心相仅供成年人（18+）使用，提供结构化的自我探索与反思视角，不构成临床心理测量、医疗诊断或心理治疗。\n- **沟通改写**（把话说开）不处理涉及金钱安排、雇佣或职权、性同意以及最后通牒/决策施压的情境；拒答记录会留在本地历史中，便于你修改原文重试或删除。\n- 源码与问题反馈：[GitHub 仓库](https://github.com/nimiplatform/nimiapp-inscape) · [反馈问题](https://github.com/nimiplatform/nimiapp-inscape/issues)\n"
+          "introduction_markdown": "# 心相 Inscape 使用指南\n\n心相面向 18 岁及以上的成年人。写下一件今天发生的事，或一个拿不定主意的选择。可以只存成手记，也可以用本地模型，从荣格八种认知功能的角度回看这件事。\n\n---\n\n## 核心体验与上手流程\n\n### 1. 成年确认与可选起始类型\n- 首次进入前需确认你已年满 18 周岁，并理解心相是个人反思空间而非临床心理诊断工具。\n- 设定 16 型起始参考完全可选；暂时不确定也能留白，直接从日常生活片段开始探索。\n\n### 2. 从一件真实的小事开始（今日探索）\n- 在「今日探索」记录此刻的内心天气、翻开一张探索卡，或写下一段真实经历、情绪起伏与眼前的疑问。\n- 你可以把它作为纯粹的私密手记留存，也可以点击「**一起看看**」（感受的背面），邀请本机 AI 从认知功能角度提供多元解读。\n\n### 3. 八维内心圆桌\n- 面临纠结或重要抉择时，开启「**内心圆桌**」。\n- 聆听八种认知功能（Ni、Ne、Si、Se、Ti、Te、Fi、Fe）针对同一件事给出的不同视角与追问。\n- 对照这些声音，带走一个可以在现实生活中尝试的小实验，并在行动后标记尝试状态。\n\n### 4. 共鸣反馈与由你掌控的内在地图（关于自己）\n- 阅读 AI 解读后，你可以标记「这很像我」或「不太像我」，也可以随时改选或再次点击撤回。\n- **画像始终由你掌控**：日常反馈不会自动改写你的认知画像。只有当你主动发起校准请求、预览有界调整建议并明确点击接受时，画像才会更新。\n- 每条手记最多贡献一次已采纳的画像校准，重复打开不会叠加权重；任何已采纳的调整都可以随时撤回。\n\n### 5. 关系探索与沟通改写（关系之间）\n- 在「关系之间」记录你对成年伴侣、家人、朋友或同事的日常互动观察（每位添加对象均需确认年满 18 周岁）。\n- 对照双方的暂时认知功能视角复盘相处默契与错位，或在「**把话说开**」中将容易引发防备的草稿改写为三条温和、清晰、可复制的沟通表达。\n\n---\n\n## 本机模型与连接要求\n\n- **仅限本地文字模型**：心相的 AI 解读仅调用你在主 PC Runtime 中配置的**本地文字模型**（`text.generate`），不会回退或转发至云端模型。\n- **桌面端与托管网页端**：\n  - **桌面端**：从 Nimi Home 启动心相，会话自动跟随 Home 的登录账号。\n  - **网页端**：可通过 [Nimi 应用介绍页](https://nimi.ai/apps/inscape) 或 [心相网页版](https://inscape.nimi.xyz/) 登录 Nimi 账号使用；首次使用需在主 PC 的 Nimi Home 确认来源，并保持主 PC 的 Home 与 Runtime 在线。\n- 在窗口侧边点 **Nimi**，选择主电脑上的本地文字模型。不使用 AI 解读也可以写手记。\n\n---\n\n## 隐私、数据存储与自主管理\n\n- **数据去向与存储方式**：\n  - **桌面端与网页端**：成年确认、手记、关系观察、AI 解读与认知画像均保存在你主 PC Runtime 的应用私有存储中（按 Nimi 账号与应用注册隔离，通过 Nimi 管理），不会上传至发布者或第三方云端。你可以随时在心相的「设置与本机数据」中一键清空全部空间数据。\n  - **桌面受管容器偏好**：桌面受管容器技术目录中的非敏感界面偏好（如语言设置等浏览器本地存储）在卸载应用后可能保留。\n  - **旧测试版 SQLite 说明**：`0.1.9` 之前的原生测试版曾将数据存于独立 SQLite 目录（`~/Library/Application Support/nimi.inscape/` 或 `%APPDATA%/nimi.inscape/`）；本版本切至 Nimi 应用私有存储，不自动迁移旧测试版 SQLite 数据。\n- **完整的编辑与删除权**：手记和共同经历均可逐条编辑或永久删除。修改或删除原文时，基于旧内容生成的 AI 解读与该手记已采纳的画像校准会自动同步撤销。\n- **年龄语境确认与隔离保护**：当文本中出现可能涉及未成年人的年龄信息时，心相仅暂停对应 AI 请求并保留原文，请你确认它是否属于回忆、引用、假设或当前年龄。经确认的未成年人记录会移入隔离区，退出一切分析，并支持永久删除。\n\n---\n\n## 使用限制与帮助\n\n- 心相仅供成年人（18+）使用，提供结构化的自我探索与反思视角，不构成临床心理测量、医疗诊断或心理治疗。\n- **沟通改写**（把话说开）不处理涉及金钱安排、雇佣或职权、性同意以及最后通牒/决策施压的情境；拒答记录会留在本地历史中，便于你修改原文重试或删除。\n- 源码与问题反馈：[GitHub 仓库](https://github.com/nimiplatform/nimiapp-inscape) · [反馈问题](https://github.com/nimiplatform/nimiapp-inscape/issues)\n",
+          "summary": "面向成年人的本地性格探索与日常反思工具，用认知功能视角理解自己和关系。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "Local Text Model",
-        "local_only": true,
-        "allowed_routes": [
-          "local"
-        ]
+    "pc_target_releases": {
+      "desktop-universal": {
+        "version": "0.1.11",
+        "size": 1239154,
+        "os": "any",
+        "arch": "any",
+        "runtime_kind": "managed-web"
       }
-    ],
-    "carriers": [
-      "managed-web",
-      "web"
-    ],
-    "access_mode": "auth-required"
+    }
   }
 }

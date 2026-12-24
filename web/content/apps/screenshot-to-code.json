@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "io.github.nimiplatform.screenshot-to-code",
   "slug": "screenshot-to-code",
   "publisher_id": "nimi-official",
@@ -38,112 +39,60 @@
       "runtime_kind": "managed-web"
     }
   },
-  "displayed_version": "0.1.2",
-  "web": {
-    "url": "https://screenshot-to-code.nimi.xyz/",
-    "version": "0.1.2",
-    "client_id": "io.github.nimiplatform.screenshot-to-code.web",
-    "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          },
-          {
-            "modality": "image",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      }
-    }
-  },
   "capabilities": [
     "image.generate",
     "text.generate",
     "vision.locate"
   ],
+  "primary_genre": "creative-studio",
   "secondary_genres": [],
   "tag_ids": [
     "creativity",
     "image",
     "text"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-14T19:08:01.474Z",
-  "updated_at": "2026-12-14T19:08:01.474Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/screenshot-to-code",
-  "safety_summary": {
-    "version": "0.1.2",
-    "declared": true
-  },
-  "primary_genre": "creative-studio",
   "accent_color": "#4438AC",
   "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T19:08:01.474Z",
+  "published_at": "2026-12-14T19:08:01.474Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/3d0e38026f8e0a55acfa2e5c380827d01c858ef358ac4d69ec633fb65cc5742c.png"
+      },
       "alt": {
         "en": "Screenshot to Code",
         "zh": "Screenshot to Code 截图转代码"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/3d0e38026f8e0a55acfa2e5c380827d01c858ef358ac4d69ec633fb65cc5742c.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "A sketch library card beside the Screenshot to Code wordmark",
-        "zh": "截图转代码的应用名称旁是一张草图库卡片"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/aba4049a3667c8498014c17f619892bf43d4ecd64f920dbcca7fbe772e786eb3.png",
         "width": 1280,
         "height": 720,
         "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/aba4049a3667c8498014c17f619892bf43d4ecd64f920dbcca7fbe772e786eb3.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/aba4049a3667c8498014c17f619892bf43d4ecd64f920dbcca7fbe772e786eb3.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/aba4049a3667c8498014c17f619892bf43d4ecd64f920dbcca7fbe772e786eb3.w960.webp"
         }
+      },
+      "alt": {
+        "en": "A sketch library card beside the Screenshot to Code wordmark",
+        "zh": "截图转代码的应用名称旁是一张草图库卡片"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "The Sketch library reference with its blue Open sketches button",
-        "zh": "草图库参考图及蓝色的打开按钮"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/6c66fde03d5a0cf7c237db2c50c67c96d749e414059070c5dec7055b66af04ca.png",
         "width": 1680,
         "height": 720,
         "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/6c66fde03d5a0cf7c237db2c50c67c96d749e414059070c5dec7055b66af04ca.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/6c66fde03d5a0cf7c237db2c50c67c96d749e414059070c5dec7055b66af04ca.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/6c66fde03d5a0cf7c237db2c50c67c96d749e414059070c5dec7055b66af04ca.w960.webp"
@@ -152,13 +101,69 @@
       "focal_point": {
         "x": 0.7,
         "y": 0.5
+      },
+      "alt": {
+        "en": "The Sketch library reference with its blue Open sketches button",
+        "zh": "草图库参考图及蓝色的打开按钮"
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/screenshot-to-code",
+  "safety_summary": {
+    "version": "0.1.2",
+    "declared": true
+  },
+  "displayed_version": "0.1.2",
+  "web": {
+    "url": "https://screenshot-to-code.nimi.xyz/",
+    "version": "0.1.2",
+    "client_id": "io.github.nimiplatform.screenshot-to-code.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "image",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -169,11 +174,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.screenshot-to-code",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "creative-studio",
     "secondary_genres": [],
@@ -182,14 +187,12 @@
       "image",
       "text"
     ],
-    "accent_color": "#4438AC",
-    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "Screenshot to Code",
-        "tagline": "Give a screenshot a working interface.",
         "summary": "Start with a visual reference. Compare the generated page against it, point to a detail you want changed and inspect the HTML.",
         "introduction_markdown": "# Screenshot to Code\n\nTurn a screenshot into a page you can try, inspect and revise. Start with a reference you own, such as a sketch for a card, form or landing page.\n\n1. Open the desktop editor from Nimi Home or connect to your PC from the Web. In Nimi Center, choose a code model that accepts images and streamed tool calls. To add illustrations, choose an image model in Settings. To extract assets, choose a locator beside the extraction option after uploading a screenshot.\n2. In **New → Upload**, drop a PNG or JPEG, describe anything the image does not show, then choose **Generate Code**. The text and import tabs let you start from a description or existing markup instead.\n3. Try the preview at different sizes. Choose **Select & edit**, click a detail and ask for one specific change. Use **Versions** to compare revisions and **Code** to inspect the source before using it elsewhere.\n\n**Save and return.** In **Projects**, name a copy and choose **Save copy** to store the references, versions and pending edit instruction in your Nimi App storage. After reopening the editor, use **Projects → Open** to resume without a model call. Each saved copy can hold up to 16 MiB. The download button makes a ZIP with `index.html` and embedded images; external links still need a network connection. Saving a project and exporting its code are separate actions. To inspect model steps, enable **Settings → Record future model and tool calls** before generating. Recording is off by default. **View agent runs** then shows the prompts, visible responses, tool inputs and outputs, and final HTML stored in Nimi App storage. The run viewer lets you prune runs older than seven days.\n\n**Compare models.** To see two versions of a new page, choose a second code model with the Nimi button and check the comparison option before generating. Both models receive the same input and may charge separately. For a batch, follow **Settings → View agent runs → Run** to save a set of screenshots or text briefs. Choose model configurations and select **Run Evals**. Each selected model receives each selected input. The App saves attempt status and generated HTML in Nimi App storage. Open **Sessions** to review attempts and add notes, or **Compare** to inspect outputs for the same input. **Best of N** also accepts local HTML files and exports votes. After a timeout, review the attempt before starting another chargeable request.\n\n**Your inputs.** The selected model may receive your screenshots, prompts, prototype code and edit history. Cloud routes can incur provider charges. Remove private details and secrets first. Generated pages may contain scripts and load network resources. The editor isolates its preview; exported code runs outside that boundary. Review it before opening it with sensitive data or publishing it. The App does not publish a site for you.\n\n**Shared design systems.** Design systems are saved in your Nimi App storage and stay available across both the desktop and Web editors. Select the palette beside the output format to create or choose a design system. You can generate pages without a design system.\n\n**Desktop and Web access.** The desktop App uses Nimi on this PC. Hosted Web requires a registered HTTPS source, sign-in and approval on your primary PC. In Home, open the imported edition to return to a project saved in that installation. URL capture and screen recording require you to select a window and allow screen capture on your device.\n\n[Upstream project](https://github.com/abi/screenshot-to-code) by Abi Raja and contributors, under the [original MIT license](https://github.com/abi/screenshot-to-code/blob/main/LICENSE). [Help or report a problem](https://github.com/nimiplatform/screenshot-to-code/issues).\n",
+        "tagline": "Give a screenshot a working interface.",
         "highlights": [
           {
             "id": "rebuild",
@@ -207,9 +210,9 @@
       },
       "zh": {
         "display_name": "Screenshot to Code 截图转代码",
-        "tagline": "把一张截图变成能操作的页面。",
         "summary": "从参考图生成页面，查看 HTML 源码，再点选预览里的具体元素，告诉模型你想改哪里。",
         "introduction_markdown": "# Screenshot to Code 截图转代码\n\n把一张参考图变成可以操作的页面，再逐个修改细节。可以从自己画的卡片、表单或首页草图开始。\n\n1. 从 Nimi Home 打开桌面编辑器，或在网页上登录并连接主电脑。在 Nimi Center 选择支持图片输入和流式工具调用的代码生成模型。需要插图时，可在设置中选择图片生成模型；需要提取素材时，上传截图后可在提取选项旁选择定位模型。\n2. 进入 **New → Upload**，拖入 PNG 或 JPEG。用文字补充图上看不出的要求，再点 **Generate Code**。也可以从文字描述或已有 HTML 开始。\n3. 在不同尺寸下预览页面。选择 **Select & edit**，点选具体元素，例如一个按钮，说明只想改什么。用 **Versions** 对比修改前后，用 **Code** 检查源码。\n\n**保存和继续。** 在 **Projects** 给当前作品命名，点 **Save copy**，即可将参考图、各个版本和尚未发送的修改指令保存在 Nimi 应用存储中。重开后选 **Projects → Open** 就能继续，不会自动调用模型。每份副本上限为 16 MiB。下载按钮导出的是包含 `index.html` 和内嵌图片的 ZIP，外链资源仍需联网；导出源码和保存可继续编辑的项目是两件事。如需诊断，请在生成前启用 **Settings → Record future model and tool calls**，默认不记录。之后可在 **View agent runs** 查看保存在 Nimi 应用存储中的提示词、可见回复、工具输入输出和最终 HTML，可在查看器内清理七天以前的运行。\n\n**比较模型。** 点 Nimi 按钮选好第二个代码模型后，可在新建页面时勾选同时生成两版。两个模型都会收到相同的输入，可能分别计费。要批量测试，从 **Settings → View agent runs → Run** 进入批量评测，保存一组截图或文字任务，选择已配置的模型，再点 **Run Evals**。每个所选模型都会收到每项所选输入。运行状态和生成的 HTML 保存在 Nimi 应用存储里。可在 **Sessions** 查看成功与失败的尝试、记录备注，在 **Compare** 查看同一输入的成品。**Best of N** 也可以读取你选择的本地 HTML 并导出投票结果。超时后先检查运行记录，再决定是否发起新的付费请求。\n\n**你的输入会去哪里？** 截图、提示词、生成的代码和修改历史可能会交给所选模型处理；云端路线可能产生服务商费用。请先移除私人信息和密钥。生成的页面可能运行脚本、加载外部资源。编辑器里的预览经过隔离，导出的代码不再受这个边界保护，发布或接触敏感数据前请先检查。应用不会替你公开发布网站。\n\n**设计规范。** 设计规范直接保存在 Nimi 应用存储中，桌面版和网页版编辑器均可直接使用。点击输出格式旁的调色板，即可新建或选用一套配色、字体和布局要求。无需使用设计规范也可以生成页面。\n\n**桌面和网页。** 桌面版使用本机 Nimi。托管网页版需要已注册的 HTTPS 来源、账号登录和主 PC 授权。要继续编辑安装版里保存的作品，请从 Home 打开本地导入的应用。网址捕获及录屏需要你选择要共享的窗口，并允许系统捕获画面。\n\n本应用基于 Abi Raja 及贡献者的 [Screenshot to Code 原项目](https://github.com/abi/screenshot-to-code)，保留[原始 MIT 许可](https://github.com/abi/screenshot-to-code/blob/main/LICENSE)。[获取帮助或报告问题](https://github.com/nimiplatform/screenshot-to-code/issues)。\n",
+        "tagline": "把一张截图变成能操作的页面。",
         "highlights": [
           {
             "id": "rebuild",
@@ -228,43 +231,39 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/3d0e38026f8e0a55acfa2e5c380827d01c858ef358ac4d69ec633fb65cc5742c.png"
+        },
         "alt": {
           "en": "Screenshot to Code",
           "zh": "Screenshot to Code 截图转代码"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/3d0e38026f8e0a55acfa2e5c380827d01c858ef358ac4d69ec633fb65cc5742c.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "A sketch library card beside the Screenshot to Code wordmark",
-          "zh": "截图转代码的应用名称旁是一张草图库卡片"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/aba4049a3667c8498014c17f619892bf43d4ecd64f920dbcca7fbe772e786eb3.png",
           "width": 1280,
           "height": 720,
           "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/aba4049a3667c8498014c17f619892bf43d4ecd64f920dbcca7fbe772e786eb3.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/aba4049a3667c8498014c17f619892bf43d4ecd64f920dbcca7fbe772e786eb3.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/aba4049a3667c8498014c17f619892bf43d4ecd64f920dbcca7fbe772e786eb3.w960.webp"
           }
+        },
+        "alt": {
+          "en": "A sketch library card beside the Screenshot to Code wordmark",
+          "zh": "截图转代码的应用名称旁是一张草图库卡片"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "The Sketch library reference with its blue Open sketches button",
-          "zh": "草图库参考图及蓝色的打开按钮"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/6c66fde03d5a0cf7c237db2c50c67c96d749e414059070c5dec7055b66af04ca.png",
           "width": 1680,
           "height": 720,
           "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/6c66fde03d5a0cf7c237db2c50c67c96d749e414059070c5dec7055b66af04ca.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/6c66fde03d5a0cf7c237db2c50c67c96d749e414059070c5dec7055b66af04ca.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/6c66fde03d5a0cf7c237db2c50c67c96d749e414059070c5dec7055b66af04ca.w960.webp"
@@ -273,28 +272,28 @@
         "focal_point": {
           "x": 0.7,
           "y": 0.5
+        },
+        "alt": {
+          "en": "The Sketch library reference with its blue Open sketches button",
+          "zh": "草图库参考图及蓝色的打开按钮"
         }
       },
       "showcase": [
         {
-          "alt": {
-            "en": "The editor shows the uploaded card beside a working Sketch library preview.",
-            "zh": "编辑器左侧是上传的卡片，右侧是生成的草图库预览。"
-          },
+          "id": "generate",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/bf50ab239fae851e3277da837f1371d7960505a42408b9a1bfbe07d40f36ea2e.png",
             "width": 1600,
             "height": 900,
             "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/bf50ab239fae851e3277da837f1371d7960505a42408b9a1bfbe07d40f36ea2e.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/bf50ab239fae851e3277da837f1371d7960505a42408b9a1bfbe07d40f36ea2e.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/bf50ab239fae851e3277da837f1371d7960505a42408b9a1bfbe07d40f36ea2e.w960.webp"
             }
           },
-          "id": "generate",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
           "title": {
             "en": "First preview",
             "zh": "第一次生成"
@@ -302,27 +301,27 @@
           "caption": {
             "en": "The reference and its generated page in the desktop editor.",
             "zh": "桌面编辑器中的参考图与实际生成的页面。"
+          },
+          "alt": {
+            "en": "The editor shows the uploaded card beside a working Sketch library preview.",
+            "zh": "编辑器左侧是上传的卡片，右侧是生成的草图库预览。"
           }
         },
         {
-          "alt": {
-            "en": "The selection and instruction are visible next to the new Browse studies button.",
-            "zh": "左侧保留选中按钮的指令，右侧按钮文字已变为 Browse studies。"
-          },
+          "id": "edit",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/b99e8db3a01f63b7c26aaaff2056961da2bdebd45df5b4996a67528e0f6fb564.png",
             "width": 1600,
             "height": 900,
             "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/b99e8db3a01f63b7c26aaaff2056961da2bdebd45df5b4996a67528e0f6fb564.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/b99e8db3a01f63b7c26aaaff2056961da2bdebd45df5b4996a67528e0f6fb564.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/b99e8db3a01f63b7c26aaaff2056961da2bdebd45df5b4996a67528e0f6fb564.w960.webp"
             }
           },
-          "id": "edit",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
           "title": {
             "en": "A targeted revision",
             "zh": "点选后的第二版"
@@ -330,27 +329,27 @@
           "caption": {
             "en": "Selecting the button and asking for a label change produces version two.",
             "zh": "点选按钮并要求修改文字后生成了第二版。"
+          },
+          "alt": {
+            "en": "The selection and instruction are visible next to the new Browse studies button.",
+            "zh": "左侧保留选中按钮的指令，右侧按钮文字已变为 Browse studies。"
           }
         },
         {
-          "alt": {
-            "en": "A screenshot and the model response sit beside a Ceramic workshop preview with a green Reserve a seat button.",
-            "zh": "左侧是参考图和模型回复，右侧是陶艺工作坊预览，包含活动时间和绿色预约按钮。"
-          },
+          "id": "web-workshop",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/35a3a554fa72b116b2f6dff40d5d9ca93ec2bfdbede1f6819510d00dcab514a1.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/35a3a554fa72b116b2f6dff40d5d9ca93ec2bfdbede1f6819510d00dcab514a1.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/35a3a554fa72b116b2f6dff40d5d9ca93ec2bfdbede1f6819510d00dcab514a1.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.screenshot-to-code/35a3a554fa72b116b2f6dff40d5d9ca93ec2bfdbede1f6819510d00dcab514a1.w960.webp"
             }
           },
-          "id": "web-workshop",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
           "title": {
             "en": "A workshop booking card",
             "zh": "工作坊预约卡片"
@@ -358,68 +357,117 @@
           "caption": {
             "en": "The Web editor applies a design system from the desktop library to a screenshot of a fictional ceramics workshop.",
             "zh": "网页编辑器使用桌面设计库中的配色与排版要求，将虚构陶艺工作坊的截图生成为预约页面。"
+          },
+          "alt": {
+            "en": "A screenshot and the model response sit beside a Ceramic workshop preview with a green Reserve a seat button.",
+            "zh": "左侧是参考图和模型回复，右侧是陶艺工作坊预览，包含活动时间和绿色预约按钮。"
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#4438AC",
+    "surface_tone": "dark"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.screenshot-to-code",
     "version": "0.1.2",
+    "display_name": "Screenshot to Code",
+    "summary": "Start with a visual reference. Compare the generated page against it, point to a detail you want changed and inspect the HTML.",
     "readme_markdown": "# Screenshot to Code\n\nTurn a screenshot into a page you can try, inspect and revise. Start with a reference you own, such as a sketch for a card, form or landing page.\n\n1. Open the desktop editor from Nimi Home or connect to your PC from the Web. In Nimi Center, choose a code model that accepts images and streamed tool calls. To add illustrations, choose an image model in Settings. To extract assets, choose a locator beside the extraction option after uploading a screenshot.\n2. In **New → Upload**, drop a PNG or JPEG, describe anything the image does not show, then choose **Generate Code**. The text and import tabs let you start from a description or existing markup instead.\n3. Try the preview at different sizes. Choose **Select & edit**, click a detail and ask for one specific change. Use **Versions** to compare revisions and **Code** to inspect the source before using it elsewhere.\n\n**Save and return.** In **Projects**, name a copy and choose **Save copy** to store the references, versions and pending edit instruction in your Nimi App storage. After reopening the editor, use **Projects → Open** to resume without a model call. Each saved copy can hold up to 16 MiB. The download button makes a ZIP with `index.html` and embedded images; external links still need a network connection. Saving a project and exporting its code are separate actions. To inspect model steps, enable **Settings → Record future model and tool calls** before generating. Recording is off by default. **View agent runs** then shows the prompts, visible responses, tool inputs and outputs, and final HTML stored in Nimi App storage. The run viewer lets you prune runs older than seven days.\n\n**Compare models.** To see two versions of a new page, choose a second code model with the Nimi button and check the comparison option before generating. Both models receive the same input and may charge separately. For a batch, follow **Settings → View agent runs → Run** to save a set of screenshots or text briefs. Choose model configurations and select **Run Evals**. Each selected model receives each selected input. The App saves attempt status and generated HTML in Nimi App storage. Open **Sessions** to review attempts and add notes, or **Compare** to inspect outputs for the same input. **Best of N** also accepts local HTML files and exports votes. After a timeout, review the attempt before starting another chargeable request.\n\n**Your inputs.** The selected model may receive your screenshots, prompts, prototype code and edit history. Cloud routes can incur provider charges. Remove private details and secrets first. Generated pages may contain scripts and load network resources. The editor isolates its preview; exported code runs outside that boundary. Review it before opening it with sensitive data or publishing it. The App does not publish a site for you.\n\n**Shared design systems.** Design systems are saved in your Nimi App storage and stay available across both the desktop and Web editors. Select the palette beside the output format to create or choose a design system. You can generate pages without a design system.\n\n**Desktop and Web access.** The desktop App uses Nimi on this PC. Hosted Web requires a registered HTTPS source, sign-in and approval on your primary PC. In Home, open the imported edition to return to a project saved in that installation. URL capture and screen recording require you to select a window and allow screen capture on your device.\n\n[Upstream project](https://github.com/abi/screenshot-to-code) by Abi Raja and contributors, under the [original MIT license](https://github.com/abi/screenshot-to-code/blob/main/LICENSE). [Help or report a problem](https://github.com/nimiplatform/screenshot-to-code/issues).\n",
     "release_notes_markdown": "# Screenshot to Code 0.1.2\n\n- Keep your current edit when you connect or briefly lose the connection to the same workspace. Signing out, switching accounts or losing access clears the previous account’s editor.\n- Choose the code, comparison, image and asset extraction models in Nimi Center. The editor keeps your prompt when you change a model.\n- Compare two generated pages side by side, keep completed alternatives if another run fails, and retry a selected version.\n- Reopen saved projects with their references and pending edits. Export the HTML and embedded images as a ZIP.\n\nReview generated code and external links before sharing or running a page. Comparison requests can use two models and incur separate charges.\n",
-    "author": "Abi Raja and Screenshot to Code contributors; Nimi adaptation contributors",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2023 Abi Raja\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
+    "author": "Abi Raja and Screenshot to Code contributors; Nimi adaptation contributors",
+    "homepage_url": "https://github.com/nimiplatform/screenshot-to-code",
+    "support_url": "https://github.com/nimiplatform/screenshot-to-code/issues",
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "guest-preview",
     "app_access": [
       "runtime.consume"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Multimodal text and tool-calling model for generating and editing HTML prototypes.",
+        "label": "Code Generation",
+        "required": true,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "text.generate",
+        "description": "A second code generation model for explicit side-by-side versions and batch evaluations.",
+        "label": "Comparison model",
+        "required": false,
+        "slot_id": "compare"
+      },
+      {
+        "capability_contract": "image.generate",
+        "description": "Optional image generation and editing model for prototype illustrations and background masks.",
+        "label": "Image Generation",
+        "required": false,
+        "slot_id": "image"
+      },
+      {
+        "capability_contract": "vision.locate",
+        "description": "Optional vision localization model for cropping individual visual elements from screenshots.",
+        "label": "Asset Extraction",
+        "required": false,
+        "slot_id": "locate"
+      }
     ],
     "capability_contract_refs": [
       "text.generate",
       "image.generate",
       "vision.locate"
     ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "not-applicable"
           },
           {
-            "modality": "image",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "image",
             "publication_control": "not-applicable"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -427,46 +475,24 @@
       "locales": {
         "en": {
           "display_name": "Screenshot to Code",
-          "summary": "Start with a visual reference. Compare the generated page against it, point to a detail you want changed and inspect the HTML.",
-          "introduction_markdown": "# Screenshot to Code\n\nTurn a screenshot into a page you can try, inspect and revise. Start with a reference you own, such as a sketch for a card, form or landing page.\n\n1. Open the desktop editor from Nimi Home or connect to your PC from the Web. In Nimi Center, choose a code model that accepts images and streamed tool calls. To add illustrations, choose an image model in Settings. To extract assets, choose a locator beside the extraction option after uploading a screenshot.\n2. In **New → Upload**, drop a PNG or JPEG, describe anything the image does not show, then choose **Generate Code**. The text and import tabs let you start from a description or existing markup instead.\n3. Try the preview at different sizes. Choose **Select & edit**, click a detail and ask for one specific change. Use **Versions** to compare revisions and **Code** to inspect the source before using it elsewhere.\n\n**Save and return.** In **Projects**, name a copy and choose **Save copy** to store the references, versions and pending edit instruction in your Nimi App storage. After reopening the editor, use **Projects → Open** to resume without a model call. Each saved copy can hold up to 16 MiB. The download button makes a ZIP with `index.html` and embedded images; external links still need a network connection. Saving a project and exporting its code are separate actions. To inspect model steps, enable **Settings → Record future model and tool calls** before generating. Recording is off by default. **View agent runs** then shows the prompts, visible responses, tool inputs and outputs, and final HTML stored in Nimi App storage. The run viewer lets you prune runs older than seven days.\n\n**Compare models.** To see two versions of a new page, choose a second code model with the Nimi button and check the comparison option before generating. Both models receive the same input and may charge separately. For a batch, follow **Settings → View agent runs → Run** to save a set of screenshots or text briefs. Choose model configurations and select **Run Evals**. Each selected model receives each selected input. The App saves attempt status and generated HTML in Nimi App storage. Open **Sessions** to review attempts and add notes, or **Compare** to inspect outputs for the same input. **Best of N** also accepts local HTML files and exports votes. After a timeout, review the attempt before starting another chargeable request.\n\n**Your inputs.** The selected model may receive your screenshots, prompts, prototype code and edit history. Cloud routes can incur provider charges. Remove private details and secrets first. Generated pages may contain scripts and load network resources. The editor isolates its preview; exported code runs outside that boundary. Review it before opening it with sensitive data or publishing it. The App does not publish a site for you.\n\n**Shared design systems.** Design systems are saved in your Nimi App storage and stay available across both the desktop and Web editors. Select the palette beside the output format to create or choose a design system. You can generate pages without a design system.\n\n**Desktop and Web access.** The desktop App uses Nimi on this PC. Hosted Web requires a registered HTTPS source, sign-in and approval on your primary PC. In Home, open the imported edition to return to a project saved in that installation. URL capture and screen recording require you to select a window and allow screen capture on your device.\n\n[Upstream project](https://github.com/abi/screenshot-to-code) by Abi Raja and contributors, under the [original MIT license](https://github.com/abi/screenshot-to-code/blob/main/LICENSE). [Help or report a problem](https://github.com/nimiplatform/screenshot-to-code/issues).\n"
+          "introduction_markdown": "# Screenshot to Code\n\nTurn a screenshot into a page you can try, inspect and revise. Start with a reference you own, such as a sketch for a card, form or landing page.\n\n1. Open the desktop editor from Nimi Home or connect to your PC from the Web. In Nimi Center, choose a code model that accepts images and streamed tool calls. To add illustrations, choose an image model in Settings. To extract assets, choose a locator beside the extraction option after uploading a screenshot.\n2. In **New → Upload**, drop a PNG or JPEG, describe anything the image does not show, then choose **Generate Code**. The text and import tabs let you start from a description or existing markup instead.\n3. Try the preview at different sizes. Choose **Select & edit**, click a detail and ask for one specific change. Use **Versions** to compare revisions and **Code** to inspect the source before using it elsewhere.\n\n**Save and return.** In **Projects**, name a copy and choose **Save copy** to store the references, versions and pending edit instruction in your Nimi App storage. After reopening the editor, use **Projects → Open** to resume without a model call. Each saved copy can hold up to 16 MiB. The download button makes a ZIP with `index.html` and embedded images; external links still need a network connection. Saving a project and exporting its code are separate actions. To inspect model steps, enable **Settings → Record future model and tool calls** before generating. Recording is off by default. **View agent runs** then shows the prompts, visible responses, tool inputs and outputs, and final HTML stored in Nimi App storage. The run viewer lets you prune runs older than seven days.\n\n**Compare models.** To see two versions of a new page, choose a second code model with the Nimi button and check the comparison option before generating. Both models receive the same input and may charge separately. For a batch, follow **Settings → View agent runs → Run** to save a set of screenshots or text briefs. Choose model configurations and select **Run Evals**. Each selected model receives each selected input. The App saves attempt status and generated HTML in Nimi App storage. Open **Sessions** to review attempts and add notes, or **Compare** to inspect outputs for the same input. **Best of N** also accepts local HTML files and exports votes. After a timeout, review the attempt before starting another chargeable request.\n\n**Your inputs.** The selected model may receive your screenshots, prompts, prototype code and edit history. Cloud routes can incur provider charges. Remove private details and secrets first. Generated pages may contain scripts and load network resources. The editor isolates its preview; exported code runs outside that boundary. Review it before opening it with sensitive data or publishing it. The App does not publish a site for you.\n\n**Shared design systems.** Design systems are saved in your Nimi App storage and stay available across both the desktop and Web editors. Select the palette beside the output format to create or choose a design system. You can generate pages without a design system.\n\n**Desktop and Web access.** The desktop App uses Nimi on this PC. Hosted Web requires a registered HTTPS source, sign-in and approval on your primary PC. In Home, open the imported edition to return to a project saved in that installation. URL capture and screen recording require you to select a window and allow screen capture on your device.\n\n[Upstream project](https://github.com/abi/screenshot-to-code) by Abi Raja and contributors, under the [original MIT license](https://github.com/abi/screenshot-to-code/blob/main/LICENSE). [Help or report a problem](https://github.com/nimiplatform/screenshot-to-code/issues).\n",
+          "summary": "Start with a visual reference. Compare the generated page against it, point to a detail you want changed and inspect the HTML."
         },
         "zh": {
           "display_name": "Screenshot to Code 截图转代码",
-          "summary": "从参考图生成页面，查看 HTML 源码，再点选预览里的具体元素，告诉模型你想改哪里。",
-          "introduction_markdown": "# Screenshot to Code 截图转代码\n\n把一张参考图变成可以操作的页面，再逐个修改细节。可以从自己画的卡片、表单或首页草图开始。\n\n1. 从 Nimi Home 打开桌面编辑器，或在网页上登录并连接主电脑。在 Nimi Center 选择支持图片输入和流式工具调用的代码生成模型。需要插图时，可在设置中选择图片生成模型；需要提取素材时，上传截图后可在提取选项旁选择定位模型。\n2. 进入 **New → Upload**，拖入 PNG 或 JPEG。用文字补充图上看不出的要求，再点 **Generate Code**。也可以从文字描述或已有 HTML 开始。\n3. 在不同尺寸下预览页面。选择 **Select & edit**，点选具体元素，例如一个按钮，说明只想改什么。用 **Versions** 对比修改前后，用 **Code** 检查源码。\n\n**保存和继续。** 在 **Projects** 给当前作品命名，点 **Save copy**，即可将参考图、各个版本和尚未发送的修改指令保存在 Nimi 应用存储中。重开后选 **Projects → Open** 就能继续，不会自动调用模型。每份副本上限为 16 MiB。下载按钮导出的是包含 `index.html` 和内嵌图片的 ZIP，外链资源仍需联网；导出源码和保存可继续编辑的项目是两件事。如需诊断，请在生成前启用 **Settings → Record future model and tool calls**，默认不记录。之后可在 **View agent runs** 查看保存在 Nimi 应用存储中的提示词、可见回复、工具输入输出和最终 HTML，可在查看器内清理七天以前的运行。\n\n**比较模型。** 点 Nimi 按钮选好第二个代码模型后，可在新建页面时勾选同时生成两版。两个模型都会收到相同的输入，可能分别计费。要批量测试，从 **Settings → View agent runs → Run** 进入批量评测，保存一组截图或文字任务，选择已配置的模型，再点 **Run Evals**。每个所选模型都会收到每项所选输入。运行状态和生成的 HTML 保存在 Nimi 应用存储里。可在 **Sessions** 查看成功与失败的尝试、记录备注，在 **Compare** 查看同一输入的成品。**Best of N** 也可以读取你选择的本地 HTML 并导出投票结果。超时后先检查运行记录，再决定是否发起新的付费请求。\n\n**你的输入会去哪里？** 截图、提示词、生成的代码和修改历史可能会交给所选模型处理；云端路线可能产生服务商费用。请先移除私人信息和密钥。生成的页面可能运行脚本、加载外部资源。编辑器里的预览经过隔离，导出的代码不再受这个边界保护，发布或接触敏感数据前请先检查。应用不会替你公开发布网站。\n\n**设计规范。** 设计规范直接保存在 Nimi 应用存储中，桌面版和网页版编辑器均可直接使用。点击输出格式旁的调色板，即可新建或选用一套配色、字体和布局要求。无需使用设计规范也可以生成页面。\n\n**桌面和网页。** 桌面版使用本机 Nimi。托管网页版需要已注册的 HTTPS 来源、账号登录和主 PC 授权。要继续编辑安装版里保存的作品，请从 Home 打开本地导入的应用。网址捕获及录屏需要你选择要共享的窗口，并允许系统捕获画面。\n\n本应用基于 Abi Raja 及贡献者的 [Screenshot to Code 原项目](https://github.com/abi/screenshot-to-code)，保留[原始 MIT 许可](https://github.com/abi/screenshot-to-code/blob/main/LICENSE)。[获取帮助或报告问题](https://github.com/nimiplatform/screenshot-to-code/issues)。\n"
+          "introduction_markdown": "# Screenshot to Code 截图转代码\n\n把一张参考图变成可以操作的页面，再逐个修改细节。可以从自己画的卡片、表单或首页草图开始。\n\n1. 从 Nimi Home 打开桌面编辑器，或在网页上登录并连接主电脑。在 Nimi Center 选择支持图片输入和流式工具调用的代码生成模型。需要插图时，可在设置中选择图片生成模型；需要提取素材时，上传截图后可在提取选项旁选择定位模型。\n2. 进入 **New → Upload**，拖入 PNG 或 JPEG。用文字补充图上看不出的要求，再点 **Generate Code**。也可以从文字描述或已有 HTML 开始。\n3. 在不同尺寸下预览页面。选择 **Select & edit**，点选具体元素，例如一个按钮，说明只想改什么。用 **Versions** 对比修改前后，用 **Code** 检查源码。\n\n**保存和继续。** 在 **Projects** 给当前作品命名，点 **Save copy**，即可将参考图、各个版本和尚未发送的修改指令保存在 Nimi 应用存储中。重开后选 **Projects → Open** 就能继续，不会自动调用模型。每份副本上限为 16 MiB。下载按钮导出的是包含 `index.html` 和内嵌图片的 ZIP，外链资源仍需联网；导出源码和保存可继续编辑的项目是两件事。如需诊断，请在生成前启用 **Settings → Record future model and tool calls**，默认不记录。之后可在 **View agent runs** 查看保存在 Nimi 应用存储中的提示词、可见回复、工具输入输出和最终 HTML，可在查看器内清理七天以前的运行。\n\n**比较模型。** 点 Nimi 按钮选好第二个代码模型后，可在新建页面时勾选同时生成两版。两个模型都会收到相同的输入，可能分别计费。要批量测试，从 **Settings → View agent runs → Run** 进入批量评测，保存一组截图或文字任务，选择已配置的模型，再点 **Run Evals**。每个所选模型都会收到每项所选输入。运行状态和生成的 HTML 保存在 Nimi 应用存储里。可在 **Sessions** 查看成功与失败的尝试、记录备注，在 **Compare** 查看同一输入的成品。**Best of N** 也可以读取你选择的本地 HTML 并导出投票结果。超时后先检查运行记录，再决定是否发起新的付费请求。\n\n**你的输入会去哪里？** 截图、提示词、生成的代码和修改历史可能会交给所选模型处理；云端路线可能产生服务商费用。请先移除私人信息和密钥。生成的页面可能运行脚本、加载外部资源。编辑器里的预览经过隔离，导出的代码不再受这个边界保护，发布或接触敏感数据前请先检查。应用不会替你公开发布网站。\n\n**设计规范。** 设计规范直接保存在 Nimi 应用存储中，桌面版和网页版编辑器均可直接使用。点击输出格式旁的调色板，即可新建或选用一套配色、字体和布局要求。无需使用设计规范也可以生成页面。\n\n**桌面和网页。** 桌面版使用本机 Nimi。托管网页版需要已注册的 HTTPS 来源、账号登录和主 PC 授权。要继续编辑安装版里保存的作品，请从 Home 打开本地导入的应用。网址捕获及录屏需要你选择要共享的窗口，并允许系统捕获画面。\n\n本应用基于 Abi Raja 及贡献者的 [Screenshot to Code 原项目](https://github.com/abi/screenshot-to-code)，保留[原始 MIT 许可](https://github.com/abi/screenshot-to-code/blob/main/LICENSE)。[获取帮助或报告问题](https://github.com/nimiplatform/screenshot-to-code/issues)。\n",
+          "summary": "从参考图生成页面，查看 HTML 源码，再点选预览里的具体元素，告诉模型你想改哪里。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "Code Generation"
-      },
-      {
-        "slot_id": "compare",
-        "capability_contract": "text.generate",
-        "required": false,
-        "label": "Comparison model"
-      },
-      {
-        "slot_id": "image",
-        "capability_contract": "image.generate",
-        "required": false,
-        "label": "Image Generation"
-      },
-      {
-        "slot_id": "locate",
-        "capability_contract": "vision.locate",
-        "required": false,
-        "label": "Asset Extraction"
+    "pc_target_releases": {
+      "desktop-universal": {
+        "version": "0.1.2",
+        "size": 1239467,
+        "os": "any",
+        "arch": "any",
+        "runtime_kind": "managed-web"
       }
-    ],
-    "carriers": [
-      "managed-web",
-      "web"
-    ],
-    "access_mode": "guest-preview"
+    }
   }
 }

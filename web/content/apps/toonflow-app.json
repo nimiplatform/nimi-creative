@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "io.github.nimiplatform.toonflow-app",
   "slug": "toonflow-app",
   "publisher_id": "nimi-official",
@@ -45,8 +46,6 @@
       "runtime_kind": "native"
     }
   },
-  "displayed_version": "2.0.5",
-  "web": null,
   "capabilities": [
     "audio.synthesize",
     "image.generate",
@@ -55,6 +54,7 @@
     "video.generate",
     "vision.hand_landmarks"
   ],
+  "primary_genre": "video-media",
   "secondary_genres": [
     "creative-studio"
   ],
@@ -64,58 +64,48 @@
     "text",
     "editing"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-14T19:59:32.949Z",
-  "updated_at": "2026-12-14T19:59:32.949Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/Toonflow-app",
-  "safety_summary": {
-    "version": "2.0.5",
-    "declared": true
-  },
-  "primary_genre": "video-media",
   "accent_color": "#418AF7",
   "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T19:59:32.949Z",
+  "published_at": "2026-12-14T19:59:32.949Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/780e5ba8cac05c6d429f65225854fb72dcdb469159c51806f1a267b457a3eef0.png"
+      },
       "alt": {
         "en": "Toonflow",
         "zh": "Toonflow"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/780e5ba8cac05c6d429f65225854fb72dcdb469159c51806f1a267b457a3eef0.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "Toonflow logo beside a colored hand pose guide",
-        "zh": "Toonflow 标志和由彩色关节线构成的手势参考图"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/8c29453431f1b321e9246fd2eeefc8fdfbed4fb0f37e26fc35c3fc1a273499e0.webp",
         "width": 1280,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/8c29453431f1b321e9246fd2eeefc8fdfbed4fb0f37e26fc35c3fc1a273499e0.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/8c29453431f1b321e9246fd2eeefc8fdfbed4fb0f37e26fc35c3fc1a273499e0.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/8c29453431f1b321e9246fd2eeefc8fdfbed4fb0f37e26fc35c3fc1a273499e0.w960.webp"
         }
+      },
+      "alt": {
+        "en": "Toonflow logo beside a colored hand pose guide",
+        "zh": "Toonflow 标志和由彩色关节线构成的手势参考图"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "Toonflow storyboard canvas with a joint diagram and a violet surface texture",
-        "zh": "Toonflow 分镜工作室的手部关节图与紫色材质纹理"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/6b7ad64392c8422b812357ac36e7c48a138240042bff71b6f58ea412a4201c6f.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/6b7ad64392c8422b812357ac36e7c48a138240042bff71b6f58ea412a4201c6f.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/6b7ad64392c8422b812357ac36e7c48a138240042bff71b6f58ea412a4201c6f.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/6b7ad64392c8422b812357ac36e7c48a138240042bff71b6f58ea412a4201c6f.w960.webp"
@@ -124,13 +114,28 @@
       "focal_point": {
         "x": 0.57,
         "y": 0.48
+      },
+      "alt": {
+        "en": "Toonflow storyboard canvas with a joint diagram and a violet surface texture",
+        "zh": "Toonflow 分镜工作室的手部关节图与紫色材质纹理"
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/Toonflow-app",
+  "safety_summary": {
+    "version": "2.0.5",
+    "declared": true
+  },
+  "displayed_version": "2.0.5",
+  "web": null,
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -141,11 +146,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.toonflow-app",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "video-media",
     "secondary_genres": [
@@ -157,14 +162,12 @@
       "text",
       "editing"
     ],
-    "accent_color": "#418AF7",
-    "surface_tone": "dark",
     "locales": {
       "en": {
         "display_name": "Toonflow",
-        "tagline": "Storyboard a short film on one canvas.",
         "summary": "Write shots, extract hand pose references and turn textures into normal maps on a single storyboard canvas.",
         "introduction_markdown": "# Toonflow\n\nWrite a script, lay out shots, and collect visual references and voiceovers on one canvas. Each project's folder holds its editable text, images and videos so you can continue working or bring the files into an editor.\n\n## Make your first shot\n\n1. Use the Nimi button at the edge of the window to choose a model. For a text shot, open **Script & storyboard**. You can also open the model picker from a node with no model selected.\n2. Select **New project** and choose an empty folder. Double-click the canvas, add a **Text** node, describe the shot and select **Generate**. You can edit the result in the node.\n3. Add an **Image** node and upload a reference. Under **More**, use the hand skeleton tool in the drawing references menu to create a transparent pose guide. Use the photo-to-normal-map tool in the materials menu to preview texture detail, adjust strength, and choose OpenGL or DirectX. Each result becomes a separate image node you can compare with the original or download.\n\nOn desktop, the chat panel also supports writing. Choose a model that supports tool calls if you want the assistant to change the canvas. For pose references, use a clear image with visible palms and fingers.\n\n## Projects and privacy\n\nProject files and media stay on your primary computer. The folder picker shows their location. To back up a project, copy the entire folder. The web workspace requires a Nimi sign-in, Toonflow running on the primary computer, and permission in Nimi Home to access that workspace. You can keep editing a draft during a temporary disconnect and generate again after reconnecting. Signing out closes this workspace.\n\nLocal models process materials on your computer. Cloud models send the prompt and required references to the service you selected. Toonflow's optional business account and community services are separate from Nimi model settings. You can change usage reporting in privacy settings.\n\nSome audio, post-production and automation features require additional models or desktop tools. When reporting a problem, include your version, the entry you used and the error shown. You can keep private materials out of the report. [Report an issue](https://github.com/nimiplatform/Toonflow-app/issues)\n",
+        "tagline": "Storyboard a short film on one canvas.",
         "highlights": [
           {
             "id": "storyboard",
@@ -188,9 +191,9 @@
       },
       "zh": {
         "display_name": "Toonflow",
-        "tagline": "在一张画布上写剧本、排分镜。",
         "summary": "在分镜画布上写镜头、提取手势参考，把材质纹理制成法线图。画布与素材保存在项目文件夹里。",
         "introduction_markdown": "# Toonflow\n\n在一张画布上写剧本、排镜头、整理参考图和配音。每个镜头的文字、图片与视频都保存在项目文件夹里，可以继续编辑，也可以交给剪辑软件。\n\n## 做第一个镜头\n\n1. 点击窗口边缘的 Nimi 按钮，为「剧本与分镜」选择文本模型。节点还没有可用模型时，也可以在节点的模型列表中点击「选择模型」。\n2. 点击 **新建项目** 并选择空文件夹。双击画布空白处，添加 **文本** 节点，写下镜头要求，再点击 **生成**。正文可在节点内编辑。\n3. 添加 **图片** 节点并上传参考图。在 **更多** → **绘画参考** 选择 **画出手部骨架**，可以得到透明背景的手势参考图。在 **制作贴图** 选择 **照片转法线图**，可以预览纹理、调整强度，并选择 OpenGL 或 DirectX 格式。结果会作为新的图片节点保存，可以与原图对比或下载。\n\n桌面版也可以在对话面板中写作。要让助手直接操作画布，请选择支持工具调用的模型。提取手势时，请使用手掌清晰且遮挡较少的图片。\n\n## 项目和隐私\n\n项目和媒体保存在主电脑上。工作目录选择器显示实际位置；备份时请复制整个项目文件夹。网页版登录 Nimi 后，还需要主电脑上运行 Toonflow，并在 Nimi Home 授予网页所需的工作区权限。短暂断连时，当前草稿可继续编辑，恢复连接后可再次生成；退出应用会关闭当前工作区。\n\n本机模型在主电脑处理素材。选择云模型时，提示词及所需参考图会发送给所选服务。Toonflow 的可选业务账号和社区服务独立于 Nimi 模型设置；可以在隐私设置中调整用量统计。\n\n部分语音、后期处理和自动化功能还需要相应模型或桌面工具。遇到问题时，请附上版本、使用入口和界面显示的错误，不必上传私人素材。[问题反馈](https://github.com/nimiplatform/Toonflow-app/issues)\n",
+        "tagline": "在一张画布上写剧本、排分镜。",
         "highlights": [
           {
             "id": "storyboard",
@@ -215,43 +218,39 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/780e5ba8cac05c6d429f65225854fb72dcdb469159c51806f1a267b457a3eef0.png"
+        },
         "alt": {
           "en": "Toonflow",
           "zh": "Toonflow"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/780e5ba8cac05c6d429f65225854fb72dcdb469159c51806f1a267b457a3eef0.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "Toonflow logo beside a colored hand pose guide",
-          "zh": "Toonflow 标志和由彩色关节线构成的手势参考图"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/8c29453431f1b321e9246fd2eeefc8fdfbed4fb0f37e26fc35c3fc1a273499e0.webp",
           "width": 1280,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/8c29453431f1b321e9246fd2eeefc8fdfbed4fb0f37e26fc35c3fc1a273499e0.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/8c29453431f1b321e9246fd2eeefc8fdfbed4fb0f37e26fc35c3fc1a273499e0.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/8c29453431f1b321e9246fd2eeefc8fdfbed4fb0f37e26fc35c3fc1a273499e0.w960.webp"
           }
+        },
+        "alt": {
+          "en": "Toonflow logo beside a colored hand pose guide",
+          "zh": "Toonflow 标志和由彩色关节线构成的手势参考图"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "Toonflow storyboard canvas with a joint diagram and a violet surface texture",
-          "zh": "Toonflow 分镜工作室的手部关节图与紫色材质纹理"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/6b7ad64392c8422b812357ac36e7c48a138240042bff71b6f58ea412a4201c6f.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/6b7ad64392c8422b812357ac36e7c48a138240042bff71b6f58ea412a4201c6f.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/6b7ad64392c8422b812357ac36e7c48a138240042bff71b6f58ea412a4201c6f.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/6b7ad64392c8422b812357ac36e7c48a138240042bff71b6f58ea412a4201c6f.w960.webp"
@@ -260,26 +259,26 @@
         "focal_point": {
           "x": 0.57,
           "y": 0.48
+        },
+        "alt": {
+          "en": "Toonflow storyboard canvas with a joint diagram and a violet surface texture",
+          "zh": "Toonflow 分镜工作室的手部关节图与紫色材质纹理"
         }
       },
       "showcase": [
         {
-          "alt": {
-            "en": "Toonflow compares a hand photograph with colored segments and white joint markers.",
-            "zh": "Toonflow 桌面窗口左侧显示手部照片，右侧显示彩色连线和白色关节点。"
-          },
+          "id": "hand-reference",
+          "kind": "poster",
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/d2a63a6127aa027920b3b908a20193af82542c7bebb7ee644fab6349a2487611.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/d2a63a6127aa027920b3b908a20193af82542c7bebb7ee644fab6349a2487611.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/d2a63a6127aa027920b3b908a20193af82542c7bebb7ee644fab6349a2487611.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/d2a63a6127aa027920b3b908a20193af82542c7bebb7ee644fab6349a2487611.w960.webp"
             }
           },
-          "id": "hand-reference",
-          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": false,
           "title": {
@@ -289,25 +288,25 @@
           "caption": {
             "en": "The desktop comparison view shows a MediaPipe sample photo alongside the generated transparent skeleton.",
             "zh": "在桌面对比视图中查看 MediaPipe 示例手部照片与生成的透明骨架。"
+          },
+          "alt": {
+            "en": "Toonflow compares a hand photograph with colored segments and white joint markers.",
+            "zh": "Toonflow 桌面窗口左侧显示手部照片，右侧显示彩色连线和白色关节点。"
           }
         },
         {
-          "alt": {
-            "en": "A gray ridged texture and its blue-violet normal map in Toonflow’s material preview.",
-            "zh": "Toonflow 材质预览中，灰色纹理与蓝紫色法线图并排显示。"
-          },
+          "id": "normal-preview",
+          "kind": "poster",
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/4c0b694c8b112b78cbb24a8394e8a67dc5e33f2ee9c8e56f49d4264abd206faa.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/4c0b694c8b112b78cbb24a8394e8a67dc5e33f2ee9c8e56f49d4264abd206faa.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/4c0b694c8b112b78cbb24a8394e8a67dc5e33f2ee9c8e56f49d4264abd206faa.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/4c0b694c8b112b78cbb24a8394e8a67dc5e33f2ee9c8e56f49d4264abd206faa.w960.webp"
             }
           },
-          "id": "normal-preview",
-          "kind": "poster",
           "target_carrier": "hosted-web",
           "is_fictional_sample": true,
           "title": {
@@ -317,25 +316,25 @@
           "caption": {
             "en": "A procedural texture and its normal map appear side by side in the web workspace with relief strength selected.",
             "zh": "在网页工作区并排查看合成纹理和法线预览，按需要调整凹凸强度。"
+          },
+          "alt": {
+            "en": "A gray ridged texture and its blue-violet normal map in Toonflow’s material preview.",
+            "zh": "Toonflow 材质预览中，灰色纹理与蓝紫色法线图并排显示。"
           }
         },
         {
-          "alt": {
-            "en": "Toonflow canvas with a Chinese shot description",
-            "zh": "Toonflow 画布与中文镜头描述"
-          },
+          "id": "working-canvas",
+          "kind": "poster",
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/43302692ea3e141792c2ac37011739bb5fa40a771ee2b7f4fb66333b3adc4d86.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/43302692ea3e141792c2ac37011739bb5fa40a771ee2b7f4fb66333b3adc4d86.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/43302692ea3e141792c2ac37011739bb5fa40a771ee2b7f4fb66333b3adc4d86.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/43302692ea3e141792c2ac37011739bb5fa40a771ee2b7f4fb66333b3adc4d86.w960.webp"
             }
           },
-          "id": "working-canvas",
-          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": true,
           "title": {
@@ -345,25 +344,25 @@
           "caption": {
             "en": "A real desktop text node shows the generated station shot.",
             "zh": "实际桌面画布中的文本节点显示了生成的月台分镜。"
+          },
+          "alt": {
+            "en": "Toonflow canvas with a Chinese shot description",
+            "zh": "Toonflow 画布与中文镜头描述"
           }
         },
         {
-          "alt": {
-            "en": "A generated night platform with reflected lights and shot notes",
-            "zh": "生成的雨夜月台图像搭配分镜和音效提示"
-          },
+          "id": "station-study",
+          "kind": "poster",
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/fc8f1c9d085a4ba33156fcd4c0acec7b119922ce8022fe50c3dea81d420a8fa5.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/fc8f1c9d085a4ba33156fcd4c0acec7b119922ce8022fe50c3dea81d420a8fa5.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/fc8f1c9d085a4ba33156fcd4c0acec7b119922ce8022fe50c3dea81d420a8fa5.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.toonflow-app/fc8f1c9d085a4ba33156fcd4c0acec7b119922ce8022fe50c3dea81d420a8fa5.w960.webp"
             }
           },
-          "id": "station-study",
-          "kind": "poster",
           "target_carrier": "desktop",
           "is_fictional_sample": true,
           "title": {
@@ -373,20 +372,95 @@
           "caption": {
             "en": "The desktop image node generated this fictional station using the selected local model.",
             "zh": "桌面图像节点使用所选本机模型生成的虚构月台场景。"
+          },
+          "alt": {
+            "en": "A generated night platform with reflected lights and shot notes",
+            "zh": "生成的雨夜月台图像搭配分镜和音效提示"
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#418AF7",
+    "surface_tone": "dark"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.toonflow-app",
     "version": "2.0.5",
+    "display_name": "Toonflow",
+    "summary": "Write shots, extract hand pose references and turn textures into normal maps on a single storyboard canvas.",
     "readme_markdown": "# Toonflow\n\nWrite a script, lay out shots, and collect visual references and voiceovers on one canvas. Each project's folder holds its editable text, images and videos so you can continue working or bring the files into an editor.\n\n## Make your first shot\n\n1. Use the Nimi button at the edge of the window to choose a model. For a text shot, open **Script & storyboard**. You can also open the model picker from a node with no model selected.\n2. Select **New project** and choose an empty folder. Double-click the canvas, add a **Text** node, describe the shot and select **Generate**. You can edit the result in the node.\n3. Add an **Image** node and upload a reference. Under **More**, use the hand skeleton tool in the drawing references menu to create a transparent pose guide. Use the photo-to-normal-map tool in the materials menu to preview texture detail, adjust strength, and choose OpenGL or DirectX. Each result becomes a separate image node you can compare with the original or download.\n\nOn desktop, the chat panel also supports writing. Choose a model that supports tool calls if you want the assistant to change the canvas. For pose references, use a clear image with visible palms and fingers.\n\n## Projects and privacy\n\nProject files and media stay on your primary computer. The folder picker shows their location. To back up a project, copy the entire folder. The web workspace requires a Nimi sign-in, Toonflow running on the primary computer, and permission in Nimi Home to access that workspace. You can keep editing a draft during a temporary disconnect and generate again after reconnecting. Signing out closes this workspace.\n\nLocal models process materials on your computer. Cloud models send the prompt and required references to the service you selected. Toonflow's optional business account and community services are separate from Nimi model settings. You can change usage reporting in privacy settings.\n\nSome audio, post-production and automation features require additional models or desktop tools. When reporting a problem, include your version, the entry you used and the error shown. You can keep private materials out of the report. [Report an issue](https://github.com/nimiplatform/Toonflow-app/issues)\n",
     "release_notes_markdown": "# Toonflow 2.0.5 for Nimi\n\n- Open the appropriate Nimi Center model setting from a canvas node or tool menu.\n- Use a consistent model configuration throughout a task.\n- Keep project editing in the Toonflow workspace.\n",
-    "author": "HBAI-Ltd and Toonflow contributors",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 HBAI-Ltd\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
+    "author": "HBAI-Ltd and Toonflow contributors",
+    "homepage_url": "https://github.com/nimiplatform/Toonflow-app",
+    "support_url": "https://github.com/nimiplatform/Toonflow-app/issues",
+    "carriers": [
+      "native",
+      "web"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume",
+      "remote.tunnel"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Text generation and agent reasoning for scripts, shots, and storyboards.",
+        "label": "Script & Storyboard",
+        "required": true,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "image.generate",
+        "description": "Generate storyboard frames, characters, and concept art.",
+        "label": "Image Generation",
+        "required": false,
+        "slot_id": "image"
+      },
+      {
+        "capability_contract": "video.generate",
+        "description": "Turn prompts and frame references into animated video shots.",
+        "label": "Video Generation",
+        "required": false,
+        "slot_id": "video"
+      },
+      {
+        "capability_contract": "audio.synthesize",
+        "description": "Synthesize narration and character voiceovers.",
+        "label": "Voiceover Speech",
+        "required": false,
+        "slot_id": "voice"
+      },
+      {
+        "capability_contract": "vision.hand_landmarks",
+        "description": "Extract transparent hand joint guides from reference photos.",
+        "label": "Hand Pose Reference",
+        "required": false,
+        "slot_id": "hand-pose"
+      },
+      {
+        "capability_contract": "image.normal_map",
+        "description": "Generate OpenGL or DirectX surface normal maps from textures.",
+        "label": "Material Normal Map",
+        "required": false,
+        "slot_id": "normal-map"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "image.generate",
+      "video.generate",
+      "audio.synthesize",
+      "vision.hand_landmarks",
+      "image.normal_map"
+    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -397,75 +471,63 @@
         }
       ]
     },
-    "app_access": [
-      "runtime.consume",
-      "remote.tunnel"
-    ],
-    "capability_contract_refs": [
-      "text.generate",
-      "image.generate",
-      "video.generate",
-      "audio.synthesize",
-      "vision.hand_landmarks",
-      "image.normal_map"
-    ],
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
             "modality": "text",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
             "publication_control": "not-applicable"
           },
           {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
             "modality": "image",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
             "publication_control": "not-applicable"
           },
           {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
             "modality": "audio",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
             "publication_control": "not-applicable"
           },
           {
-            "modality": "video",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "video",
             "publication_control": "not-applicable"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [],
       "data_practices": {
+        "commercial_features": [
+          "purchase",
+          "advertising"
+        ],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [
           "usage-analytics"
         ],
-        "commercial_features": [
-          "purchase",
-          "advertising"
-        ],
         "third_party_account": "optional",
         "user_content_sharing": "private"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -473,58 +535,31 @@
       "locales": {
         "en": {
           "display_name": "Toonflow",
-          "summary": "Write shots, extract hand pose references and turn textures into normal maps on a single storyboard canvas.",
-          "introduction_markdown": "# Toonflow\n\nWrite a script, lay out shots, and collect visual references and voiceovers on one canvas. Each project's folder holds its editable text, images and videos so you can continue working or bring the files into an editor.\n\n## Make your first shot\n\n1. Use the Nimi button at the edge of the window to choose a model. For a text shot, open **Script & storyboard**. You can also open the model picker from a node with no model selected.\n2. Select **New project** and choose an empty folder. Double-click the canvas, add a **Text** node, describe the shot and select **Generate**. You can edit the result in the node.\n3. Add an **Image** node and upload a reference. Under **More**, use the hand skeleton tool in the drawing references menu to create a transparent pose guide. Use the photo-to-normal-map tool in the materials menu to preview texture detail, adjust strength, and choose OpenGL or DirectX. Each result becomes a separate image node you can compare with the original or download.\n\nOn desktop, the chat panel also supports writing. Choose a model that supports tool calls if you want the assistant to change the canvas. For pose references, use a clear image with visible palms and fingers.\n\n## Projects and privacy\n\nProject files and media stay on your primary computer. The folder picker shows their location. To back up a project, copy the entire folder. The web workspace requires a Nimi sign-in, Toonflow running on the primary computer, and permission in Nimi Home to access that workspace. You can keep editing a draft during a temporary disconnect and generate again after reconnecting. Signing out closes this workspace.\n\nLocal models process materials on your computer. Cloud models send the prompt and required references to the service you selected. Toonflow's optional business account and community services are separate from Nimi model settings. You can change usage reporting in privacy settings.\n\nSome audio, post-production and automation features require additional models or desktop tools. When reporting a problem, include your version, the entry you used and the error shown. You can keep private materials out of the report. [Report an issue](https://github.com/nimiplatform/Toonflow-app/issues)\n"
+          "introduction_markdown": "# Toonflow\n\nWrite a script, lay out shots, and collect visual references and voiceovers on one canvas. Each project's folder holds its editable text, images and videos so you can continue working or bring the files into an editor.\n\n## Make your first shot\n\n1. Use the Nimi button at the edge of the window to choose a model. For a text shot, open **Script & storyboard**. You can also open the model picker from a node with no model selected.\n2. Select **New project** and choose an empty folder. Double-click the canvas, add a **Text** node, describe the shot and select **Generate**. You can edit the result in the node.\n3. Add an **Image** node and upload a reference. Under **More**, use the hand skeleton tool in the drawing references menu to create a transparent pose guide. Use the photo-to-normal-map tool in the materials menu to preview texture detail, adjust strength, and choose OpenGL or DirectX. Each result becomes a separate image node you can compare with the original or download.\n\nOn desktop, the chat panel also supports writing. Choose a model that supports tool calls if you want the assistant to change the canvas. For pose references, use a clear image with visible palms and fingers.\n\n## Projects and privacy\n\nProject files and media stay on your primary computer. The folder picker shows their location. To back up a project, copy the entire folder. The web workspace requires a Nimi sign-in, Toonflow running on the primary computer, and permission in Nimi Home to access that workspace. You can keep editing a draft during a temporary disconnect and generate again after reconnecting. Signing out closes this workspace.\n\nLocal models process materials on your computer. Cloud models send the prompt and required references to the service you selected. Toonflow's optional business account and community services are separate from Nimi model settings. You can change usage reporting in privacy settings.\n\nSome audio, post-production and automation features require additional models or desktop tools. When reporting a problem, include your version, the entry you used and the error shown. You can keep private materials out of the report. [Report an issue](https://github.com/nimiplatform/Toonflow-app/issues)\n",
+          "summary": "Write shots, extract hand pose references and turn textures into normal maps on a single storyboard canvas."
         },
         "zh": {
           "display_name": "Toonflow",
-          "summary": "在分镜画布上写镜头、提取手势参考，把材质纹理制成法线图。画布与素材保存在项目文件夹里。",
-          "introduction_markdown": "# Toonflow\n\n在一张画布上写剧本、排镜头、整理参考图和配音。每个镜头的文字、图片与视频都保存在项目文件夹里，可以继续编辑，也可以交给剪辑软件。\n\n## 做第一个镜头\n\n1. 点击窗口边缘的 Nimi 按钮，为「剧本与分镜」选择文本模型。节点还没有可用模型时，也可以在节点的模型列表中点击「选择模型」。\n2. 点击 **新建项目** 并选择空文件夹。双击画布空白处，添加 **文本** 节点，写下镜头要求，再点击 **生成**。正文可在节点内编辑。\n3. 添加 **图片** 节点并上传参考图。在 **更多** → **绘画参考** 选择 **画出手部骨架**，可以得到透明背景的手势参考图。在 **制作贴图** 选择 **照片转法线图**，可以预览纹理、调整强度，并选择 OpenGL 或 DirectX 格式。结果会作为新的图片节点保存，可以与原图对比或下载。\n\n桌面版也可以在对话面板中写作。要让助手直接操作画布，请选择支持工具调用的模型。提取手势时，请使用手掌清晰且遮挡较少的图片。\n\n## 项目和隐私\n\n项目和媒体保存在主电脑上。工作目录选择器显示实际位置；备份时请复制整个项目文件夹。网页版登录 Nimi 后，还需要主电脑上运行 Toonflow，并在 Nimi Home 授予网页所需的工作区权限。短暂断连时，当前草稿可继续编辑，恢复连接后可再次生成；退出应用会关闭当前工作区。\n\n本机模型在主电脑处理素材。选择云模型时，提示词及所需参考图会发送给所选服务。Toonflow 的可选业务账号和社区服务独立于 Nimi 模型设置；可以在隐私设置中调整用量统计。\n\n部分语音、后期处理和自动化功能还需要相应模型或桌面工具。遇到问题时，请附上版本、使用入口和界面显示的错误，不必上传私人素材。[问题反馈](https://github.com/nimiplatform/Toonflow-app/issues)\n"
+          "introduction_markdown": "# Toonflow\n\n在一张画布上写剧本、排镜头、整理参考图和配音。每个镜头的文字、图片与视频都保存在项目文件夹里，可以继续编辑，也可以交给剪辑软件。\n\n## 做第一个镜头\n\n1. 点击窗口边缘的 Nimi 按钮，为「剧本与分镜」选择文本模型。节点还没有可用模型时，也可以在节点的模型列表中点击「选择模型」。\n2. 点击 **新建项目** 并选择空文件夹。双击画布空白处，添加 **文本** 节点，写下镜头要求，再点击 **生成**。正文可在节点内编辑。\n3. 添加 **图片** 节点并上传参考图。在 **更多** → **绘画参考** 选择 **画出手部骨架**，可以得到透明背景的手势参考图。在 **制作贴图** 选择 **照片转法线图**，可以预览纹理、调整强度，并选择 OpenGL 或 DirectX 格式。结果会作为新的图片节点保存，可以与原图对比或下载。\n\n桌面版也可以在对话面板中写作。要让助手直接操作画布，请选择支持工具调用的模型。提取手势时，请使用手掌清晰且遮挡较少的图片。\n\n## 项目和隐私\n\n项目和媒体保存在主电脑上。工作目录选择器显示实际位置；备份时请复制整个项目文件夹。网页版登录 Nimi 后，还需要主电脑上运行 Toonflow，并在 Nimi Home 授予网页所需的工作区权限。短暂断连时，当前草稿可继续编辑，恢复连接后可再次生成；退出应用会关闭当前工作区。\n\n本机模型在主电脑处理素材。选择云模型时，提示词及所需参考图会发送给所选服务。Toonflow 的可选业务账号和社区服务独立于 Nimi 模型设置；可以在隐私设置中调整用量统计。\n\n部分语音、后期处理和自动化功能还需要相应模型或桌面工具。遇到问题时，请附上版本、使用入口和界面显示的错误，不必上传私人素材。[问题反馈](https://github.com/nimiplatform/Toonflow-app/issues)\n",
+          "summary": "在分镜画布上写镜头、提取手势参考，把材质纹理制成法线图。画布与素材保存在项目文件夹里。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "Script & Storyboard"
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "2.0.5",
+        "size": 249004956,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
       },
-      {
-        "slot_id": "image",
-        "capability_contract": "image.generate",
-        "required": false,
-        "label": "Image Generation"
-      },
-      {
-        "slot_id": "video",
-        "capability_contract": "video.generate",
-        "required": false,
-        "label": "Video Generation"
-      },
-      {
-        "slot_id": "voice",
-        "capability_contract": "audio.synthesize",
-        "required": false,
-        "label": "Voiceover Speech"
-      },
-      {
-        "slot_id": "hand-pose",
-        "capability_contract": "vision.hand_landmarks",
-        "required": false,
-        "label": "Hand Pose Reference"
-      },
-      {
-        "slot_id": "normal-map",
-        "capability_contract": "image.normal_map",
-        "required": false,
-        "label": "Material Normal Map"
+      "windows-x86_64": {
+        "version": "2.0.5",
+        "size": 301325955,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
       }
-    ],
-    "carriers": [
-      "native",
-      "web"
-    ],
-    "access_mode": "auth-required"
+    }
   }
 }

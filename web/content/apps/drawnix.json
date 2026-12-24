@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "io.github.nimiplatform.drawnix",
   "slug": "drawnix",
   "publisher_id": "nimi-official",
@@ -38,53 +39,11 @@
       "runtime_kind": "managed-web"
     }
   },
-  "displayed_version": "0.0.5",
-  "web": {
-    "url": "https://drawnix.nimi.xyz/",
-    "version": "0.0.5",
-    "client_id": "io.github.nimiplatform.drawnix.web",
-    "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "present",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          },
-          {
-            "modality": "image",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": false,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      }
-    }
-  },
   "capabilities": [
     "image.generate",
     "text.generate"
   ],
+  "primary_genre": "creative-studio",
   "secondary_genres": [],
   "tag_ids": [
     "diagrams",
@@ -92,62 +51,56 @@
     "editing",
     "local-first"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-23T07:18:12.682Z",
-  "updated_at": "2026-12-23T07:18:12.682Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/drawnix",
-  "safety_summary": {
-    "version": "0.0.5",
-    "declared": true
-  },
-  "primary_genre": "creative-studio",
   "accent_color": "#7352E8",
   "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-23T07:18:12.682Z",
+  "published_at": "2026-12-23T07:18:12.682Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/11220983e6ce9df8ff2a1621eea6512b7882434b35c3ea9d2c2300ef421cde40.png"
+      },
       "alt": {
         "en": "Drawnix",
         "zh": "Drawnix 白板"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/11220983e6ce9df8ff2a1621eea6512b7882434b35c3ea9d2c2300ef421cde40.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "Drawnix beside a branching diagram in coral, violet and blue",
-        "zh": "Drawnix 标志和珊瑚红、紫色、蓝色的导图分支"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.png",
         "width": 1600,
         "height": 900,
         "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.w960.webp"
         }
+      },
+      "alt": {
+        "en": "Drawnix beside a branching diagram in coral, violet and blue",
+        "zh": "Drawnix 标志和珊瑚红、紫色、蓝色的导图分支"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "Drawnix beside a branching diagram in coral, violet and blue",
-        "zh": "Drawnix 标志和珊瑚红、紫色、蓝色的导图分支"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.png",
         "width": 1600,
         "height": 900,
         "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.png",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.w960.webp"
         }
+      },
+      "alt": {
+        "en": "Drawnix beside a branching diagram in coral, violet and blue",
+        "zh": "Drawnix 标志和珊瑚红、紫色、蓝色的导图分支"
       },
       "focal_point": {
         "x": 0.5,
@@ -155,10 +108,62 @@
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/drawnix",
+  "safety_summary": {
+    "version": "0.0.5",
+    "declared": true
+  },
+  "displayed_version": "0.0.5",
+  "web": {
+    "url": "https://drawnix.nimi.xyz/",
+    "version": "0.0.5",
+    "client_id": "io.github.nimiplatform.drawnix.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "image",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -169,11 +174,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.drawnix",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "creative-studio",
     "secondary_genres": [],
@@ -183,14 +188,12 @@
       "editing",
       "local-first"
     ],
-    "accent_color": "#7352E8",
-    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Drawnix",
-        "tagline": "Turn an outline into a map you can rearrange",
         "summary": "Sketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.",
         "introduction_markdown": "# Drawnix\n\nSketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.\n\n## Try it in your browser without signing in\n\n1. Press **M** to start a mind map on the board. If you already have an outline, open the assistant panel and paste it directly into the editable Markdown field.\n2. Use a heading for your topic and indented bullets for branches. Check the preview and choose **Insert to Board**. You can use your own text without requesting a model.\n\n## Data and limits\n\nThe guest canvas is saved in this browser. Export a .drawnix file from the app menu before clearing site data. A PNG or SVG is useful for sharing a picture of the board.\n\nModel requests and PC archives require a Nimi connection. Check any selected text or images before sharing them. Some Mermaid diagrams import as a single image.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/drawnix/issues) · [Nimi adaptation](https://github.com/nimiplatform/drawnix) · [Upstream project](https://github.com/plait-board/drawnix)\n",
+        "tagline": "Turn an outline into a map you can rearrange",
         "highlights": [
           {
             "id": "board-tip",
@@ -202,9 +205,9 @@
       },
       "zh": {
         "display_name": "Drawnix 白板",
-        "tagline": "把提纲变成能随手调整的思维导图",
         "summary": "在白板上画流程图，也可以粘贴 Markdown 提纲。先预览思维导图的分支，再放到画布上继续编辑。",
         "introduction_markdown": "# Drawnix 白板\n\n在白板上画流程图，也可以粘贴 Markdown 提纲。先预览思维导图的分支，再放到画布上继续编辑。\n\n## 无需登录，在浏览器中试用\n\n1. 按 **M** 在白板上新建思维导图。已有提纲时，可以打开助手面板，直接粘贴到可编辑的 Markdown 框里。\n2. 把主题写成标题，用缩进列表表示分支。检查预览后点击 **插入画布**。使用自己写好的文字无需调用模型。\n\n## 数据与限制\n\n访客画布保存在当前浏览器中。清除站点数据前请从应用菜单导出 .drawnix 文件。只需要分享画面时，可以导出 PNG 或 SVG。\n\n调用模型和保存到电脑需要连接 Nimi。分享前请核对选中的文字或图片。部分 Mermaid 图表会以整张图片的形式导入。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/drawnix/issues) · [Nimi 适配源码](https://github.com/nimiplatform/drawnix) · [上游项目](https://github.com/plait-board/drawnix)\n",
+        "tagline": "把提纲变成能随手调整的思维导图",
         "highlights": [
           {
             "id": "board-tip",
@@ -217,47 +220,47 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/11220983e6ce9df8ff2a1621eea6512b7882434b35c3ea9d2c2300ef421cde40.png"
+        },
         "alt": {
           "en": "Drawnix",
           "zh": "Drawnix 白板"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/11220983e6ce9df8ff2a1621eea6512b7882434b35c3ea9d2c2300ef421cde40.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "Drawnix beside a branching diagram in coral, violet and blue",
-          "zh": "Drawnix 标志和珊瑚红、紫色、蓝色的导图分支"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.w960.webp"
           }
+        },
+        "alt": {
+          "en": "Drawnix beside a branching diagram in coral, violet and blue",
+          "zh": "Drawnix 标志和珊瑚红、紫色、蓝色的导图分支"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "Drawnix beside a branching diagram in coral, violet and blue",
-          "zh": "Drawnix 标志和珊瑚红、紫色、蓝色的导图分支"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.png",
           "width": 1600,
           "height": 900,
           "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.png",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.drawnix/afb68a5c1e4b85f6a8950a8fa6025d02846733645a796f4a3ec248dd5da11104.w960.webp"
           }
+        },
+        "alt": {
+          "en": "Drawnix beside a branching diagram in coral, violet and blue",
+          "zh": "Drawnix 标志和珊瑚红、紫色、蓝色的导图分支"
         },
         "focal_point": {
           "x": 0.5,
@@ -266,24 +269,20 @@
       },
       "showcase": [
         {
-          "alt": {
-            "en": "Manually entered weekend market outline with a preview of its mind map in the Chinese editor",
-            "zh": "中文编辑器中的周末市集示例，左侧为手写提纲，右侧为导图预览"
-          },
+          "id": "outline",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/e04874f310f226c8b0a563799066b95d960bc3faed9c0b93d34ba7ebca3b85ac.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/e04874f310f226c8b0a563799066b95d960bc3faed9c0b93d34ba7ebca3b85ac.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.drawnix/e04874f310f226c8b0a563799066b95d960bc3faed9c0b93d34ba7ebca3b85ac.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.drawnix/e04874f310f226c8b0a563799066b95d960bc3faed9c0b93d34ba7ebca3b85ac.w960.webp"
             }
           },
-          "id": "outline",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
           "title": {
             "en": "Preview a written outline",
             "zh": "预览文字提纲"
@@ -291,27 +290,27 @@
           "caption": {
             "en": "Paste a heading and indented bullets into the Markdown editor. Check the branches in the preview before inserting the map.",
             "zh": "把标题和缩进列表粘贴到 Markdown 编辑框，在预览区检查分支层次，再插入画布。"
+          },
+          "alt": {
+            "en": "Manually entered weekend market outline with a preview of its mind map in the Chinese editor",
+            "zh": "中文编辑器中的周末市集示例，左侧为手写提纲，右侧为导图预览"
           }
         },
         {
-          "alt": {
-            "en": "Sample weekend market map on the whiteboard with branches for stalls, venue and activities",
-            "zh": "白板上的周末市集示例导图，分为摊位、场地和活动三组"
-          },
+          "id": "board",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/857e39780bbd38de211f42cf1fdbeef288141a9200f66750e73e0f8a662fc044.png",
             "width": 1440,
             "height": 810,
             "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.drawnix/857e39780bbd38de211f42cf1fdbeef288141a9200f66750e73e0f8a662fc044.png",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.drawnix/857e39780bbd38de211f42cf1fdbeef288141a9200f66750e73e0f8a662fc044.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.drawnix/857e39780bbd38de211f42cf1fdbeef288141a9200f66750e73e0f8a662fc044.w960.webp"
             }
           },
-          "id": "board",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
           "title": {
             "en": "Open the map on the board",
             "zh": "在画布上展开导图"
@@ -319,67 +318,102 @@
           "caption": {
             "en": "Insert the map and close the panel. Follow each branch from the main topic to individual tasks, then adjust the nodes as your plans change.",
             "zh": "插入导图后关闭面板。从中心主题沿分支查看各项任务，计划有变就继续调整节点。"
+          },
+          "alt": {
+            "en": "Sample weekend market map on the whiteboard with branches for stalls, venue and activities",
+            "zh": "白板上的周末市集示例导图，分为摊位、场地和活动三组"
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#7352E8",
+    "surface_tone": "light"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.drawnix",
     "version": "0.0.5",
+    "display_name": "Drawnix",
+    "summary": "Sketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.",
     "readme_markdown": "# Drawnix\n\nSketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.\n\n## Try it in your browser without signing in\n\n1. Press **M** to start a mind map on the board. If you already have an outline, open the assistant panel and paste it directly into the editable Markdown field.\n2. Use a heading for your topic and indented bullets for branches. Check the preview and choose **Insert to Board**. You can use your own text without requesting a model.\n\n## Data and limits\n\nThe guest canvas is saved in this browser. Export a .drawnix file from the app menu before clearing site data. A PNG or SVG is useful for sharing a picture of the board.\n\nModel requests and PC archives require a Nimi connection. Check any selected text or images before sharing them. Some Mermaid diagrams import as a single image.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/drawnix/issues) · [Nimi adaptation](https://github.com/nimiplatform/drawnix) · [Upstream project](https://github.com/plait-board/drawnix)\n",
     "release_notes_markdown": "# Drawnix 0.0.5 for Nimi\n\nThe whiteboard checks the active Nimi workspace when you return. Losing access stops the previous session from starting a new request.\n",
-    "author": "",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2024 Drawnix\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
+    "author": "",
+    "homepage_url": "https://github.com/nimiplatform/drawnix",
+    "support_url": "https://github.com/nimiplatform/drawnix/issues",
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "guest-preview",
     "app_access": [
       "runtime.consume"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Generate structured Markdown mind maps and Mermaid flowcharts from natural-language prompts, and expand or summarize selected canvas nodes.",
+        "label": "AI Mind Map & Flowchart Generator",
+        "required": true,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "image.generate",
+        "description": "Optional AI visual illustration generator that creates artwork and inserts it directly onto the Drawnix board.",
+        "label": "AI Board Illustration",
+        "required": false,
+        "slot_id": "illustration"
+      }
     ],
     "capability_contract_refs": [
       "text.generate",
       "image.generate"
     ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "present",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "not-applicable"
           },
           {
-            "modality": "image",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "image",
             "publication_control": "not-applicable"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": false,
         "sensitive_data_categories": [],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -387,34 +421,24 @@
       "locales": {
         "en": {
           "display_name": "Drawnix",
-          "summary": "Sketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.",
-          "introduction_markdown": "# Drawnix\n\nSketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.\n\n## Try it in your browser without signing in\n\n1. Press **M** to start a mind map on the board. If you already have an outline, open the assistant panel and paste it directly into the editable Markdown field.\n2. Use a heading for your topic and indented bullets for branches. Check the preview and choose **Insert to Board**. You can use your own text without requesting a model.\n\n## Data and limits\n\nThe guest canvas is saved in this browser. Export a .drawnix file from the app menu before clearing site data. A PNG or SVG is useful for sharing a picture of the board.\n\nModel requests and PC archives require a Nimi connection. Check any selected text or images before sharing them. Some Mermaid diagrams import as a single image.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/drawnix/issues) · [Nimi adaptation](https://github.com/nimiplatform/drawnix) · [Upstream project](https://github.com/plait-board/drawnix)\n"
+          "introduction_markdown": "# Drawnix\n\nSketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing.\n\n## Try it in your browser without signing in\n\n1. Press **M** to start a mind map on the board. If you already have an outline, open the assistant panel and paste it directly into the editable Markdown field.\n2. Use a heading for your topic and indented bullets for branches. Check the preview and choose **Insert to Board**. You can use your own text without requesting a model.\n\n## Data and limits\n\nThe guest canvas is saved in this browser. Export a .drawnix file from the app menu before clearing site data. A PNG or SVG is useful for sharing a picture of the board.\n\nModel requests and PC archives require a Nimi connection. Check any selected text or images before sharing them. Some Mermaid diagrams import as a single image.\n\n## Help and source\n\n[Get help](https://github.com/nimiplatform/drawnix/issues) · [Nimi adaptation](https://github.com/nimiplatform/drawnix) · [Upstream project](https://github.com/plait-board/drawnix)\n",
+          "summary": "Sketch a flowchart or paste Markdown notes into a whiteboard. Preview the branches of a mind map, place them on the canvas and keep editing."
         },
         "zh": {
           "display_name": "Drawnix 白板",
-          "summary": "在白板上画流程图，也可以粘贴 Markdown 提纲。先预览思维导图的分支，再放到画布上继续编辑。",
-          "introduction_markdown": "# Drawnix 白板\n\n在白板上画流程图，也可以粘贴 Markdown 提纲。先预览思维导图的分支，再放到画布上继续编辑。\n\n## 无需登录，在浏览器中试用\n\n1. 按 **M** 在白板上新建思维导图。已有提纲时，可以打开助手面板，直接粘贴到可编辑的 Markdown 框里。\n2. 把主题写成标题，用缩进列表表示分支。检查预览后点击 **插入画布**。使用自己写好的文字无需调用模型。\n\n## 数据与限制\n\n访客画布保存在当前浏览器中。清除站点数据前请从应用菜单导出 .drawnix 文件。只需要分享画面时，可以导出 PNG 或 SVG。\n\n调用模型和保存到电脑需要连接 Nimi。分享前请核对选中的文字或图片。部分 Mermaid 图表会以整张图片的形式导入。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/drawnix/issues) · [Nimi 适配源码](https://github.com/nimiplatform/drawnix) · [上游项目](https://github.com/plait-board/drawnix)\n"
+          "introduction_markdown": "# Drawnix 白板\n\n在白板上画流程图，也可以粘贴 Markdown 提纲。先预览思维导图的分支，再放到画布上继续编辑。\n\n## 无需登录，在浏览器中试用\n\n1. 按 **M** 在白板上新建思维导图。已有提纲时，可以打开助手面板，直接粘贴到可编辑的 Markdown 框里。\n2. 把主题写成标题，用缩进列表表示分支。检查预览后点击 **插入画布**。使用自己写好的文字无需调用模型。\n\n## 数据与限制\n\n访客画布保存在当前浏览器中。清除站点数据前请从应用菜单导出 .drawnix 文件。只需要分享画面时，可以导出 PNG 或 SVG。\n\n调用模型和保存到电脑需要连接 Nimi。分享前请核对选中的文字或图片。部分 Mermaid 图表会以整张图片的形式导入。\n\n## 帮助与源码\n\n[反馈问题](https://github.com/nimiplatform/drawnix/issues) · [Nimi 适配源码](https://github.com/nimiplatform/drawnix) · [上游项目](https://github.com/plait-board/drawnix)\n",
+          "summary": "在白板上画流程图，也可以粘贴 Markdown 提纲。先预览思维导图的分支，再放到画布上继续编辑。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "AI Mind Map & Flowchart Generator"
-      },
-      {
-        "slot_id": "illustration",
-        "capability_contract": "image.generate",
-        "required": false,
-        "label": "AI Board Illustration"
+    "pc_target_releases": {
+      "desktop-universal": {
+        "version": "0.0.5",
+        "size": 1965137,
+        "os": "any",
+        "arch": "any",
+        "runtime_kind": "managed-web"
       }
-    ],
-    "carriers": [
-      "managed-web",
-      "web"
-    ],
-    "access_mode": "guest-preview"
+    }
   }
 }

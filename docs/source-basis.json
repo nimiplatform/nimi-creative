@@ -1,7 +1,8 @@
 {
   "schema": 2,
-  "revision": "c2ed680d38b908daea1e88b45defd2021fdd33e1",
-  "previousRevision": null,
+  "revision": "eafaed2e59015dc350722812a25750ae1aef236a",
+  "previousRevision": "eafaed2e59015dc350722812a25750ae1aef236a",
+  "compared": true,
   "ownership": {
     "mainRepoOutputs": [
       "Active .nimi/spec/** authority unit IDs and owning files",
@@ -3881,7 +3882,7 @@
     },
     ".nimi/spec/platform/product-lifecycle.authority.yaml": {
       "kind": "file",
-      "sha256": "0a38581146b4ef428317d073699ab363ebba6417cf62ca00638cf9a6e15126de"
+      "sha256": "befb116a8de8dbaecceb223188c8349c621023da448638f320b499fe2655a9d9"
     },
     ".nimi/spec/platform/remote-clients.authority.yaml": {
       "kind": "file",
@@ -3953,7 +3954,7 @@
     },
     ".nimi/spec/runtime/service-operations.authority.yaml": {
       "kind": "file",
-      "sha256": "7003123c2feda8c8a3add7de1097dcd1f89dc136e3d91bdc9aa764f4a7ed1b8c"
+      "sha256": "c64b138d98357827e2afc368bea937a510bc1e67ca677553e050c5f01c5b26a7"
     },
     ".nimi/spec/sdks/client-core.authority.yaml": {
       "kind": "file",
@@ -3969,7 +3970,7 @@
     },
     "LOCAL_DEVELOPMENT.md": {
       "kind": "file",
-      "sha256": "c4a0209f8c9cb037a86156cff3f47776f48b03c65ca00e43ca78a775bd5a2151"
+      "sha256": "a1ac62e95a7bf5075545329600a19e0eb5a13026d313745636e0ea2fa2586162"
     },
     "PHILOSOPHY.md": {
       "kind": "file",
@@ -3981,11 +3982,11 @@
     },
     "README.md": {
       "kind": "file",
-      "sha256": "4a806784b64747ae131029c13d299b4150beab87feb29f14e91509106a235ad3"
+      "sha256": "2662d925030541f375175e1221b790361383bb477ae933e1982e897ba0793d04"
     },
     "README.zh-CN.md": {
       "kind": "file",
-      "sha256": "f431094b0c884e04c73f3e421909552865bbce5b47a983208c417da47b678ea6"
+      "sha256": "0643a61f5e71cbbae69968fbd8067ac05185cc0d27d3cb05cbe3e23bffdc9eae"
     },
     "VISION.md": {
       "kind": "file",
@@ -3997,7 +3998,7 @@
     },
     "app-tools/README.md": {
       "kind": "file",
-      "sha256": "25c688e97a5d3b7e4ee3e98acddb0e3d0cdf5d6235c9d8231b83811ba4190d5b"
+      "sha256": "4cf7947c5731acd5941893eae0aff6e61c65f9218d108b6f022d5c7e24a8ef22"
     },
     "app-tools/bin/nimi-app.mjs": {
       "kind": "file",
@@ -4081,15 +4082,15 @@
     },
     "app-tools/scripts/dev-shell.mjs": {
       "kind": "file",
-      "sha256": "bf26be41eef6e4e1bbcc8390e803a5a8fd7e13e79b54fe8763e9b25989c0e54c"
+      "sha256": "df4499bc35ffbca23d3189637da9365973643f2465417ca8940c52403352d0f0"
     },
     "app-tools/skills/nimi-app-lifecycle/SKILL.md": {
       "kind": "file",
-      "sha256": "2f067967e929da179820082b9ccd3faaaead0333c680d495ab464a762133bc90"
+      "sha256": "221b47771f209facc5834d8ec3bbf5c847492e429dab434918a5ac96fa66a435"
     },
     "app-tools/skills/nimi-app-lifecycle/references/adapt.md": {
       "kind": "file",
-      "sha256": "59fd8c07304202fa4aa392637254487db8e0e9034bbf52abbb46f1932099233c"
+      "sha256": "7908f035f3840566a71a9e4676b40b2b07af3bbca6427f2903ae5635ec2271fe"
     },
     "app-tools/skills/nimi-app-lifecycle/references/safety-declaration.md": {
       "kind": "file",
@@ -4105,11 +4106,11 @@
     },
     "apps/desktop/README.md": {
       "kind": "file",
-      "sha256": "56b304b05b684be5e32f2b9a360fe70d40407578c3c1881a28f714d117657a7b"
+      "sha256": "2e883d51a90cc0ad6bc1871bb72012f5b3d05c291e7c27f423aa221a72a5bad7"
     },
     "apps/desktop/src-electron/local-development-plan.ts": {
       "kind": "file",
-      "sha256": "db064bc17a0649a80fce38ea4247cdff269a5bdd3310aa83c04a77f787c64f09"
+      "sha256": "84347020db7b86ff986f4929d133ff427451020645062377314b82cb6182c05a"
     },
     "apps/desktop/src/shell/renderer/features/chat/home-partner-conversation.tsx": {
       "kind": "file",
@@ -4121,7 +4122,7 @@
     },
     "apps/harness/README.md": {
       "kind": "file",
-      "sha256": "ba023af4a3ab4719837d9caee42577422f8ec11dee728d37d903244f763f6772"
+      "sha256": "3b3dad9cc8d71cebd4a5f593ebadd24d92c17324192054ae2f7e0cbad206f5ca"
     },
     "apps/harness/src-electron/integration-tools.ts": {
       "kind": "file",
@@ -4133,7 +4134,7 @@
     },
     "apps/hosted-web/README.md": {
       "kind": "file",
-      "sha256": "b1a4b728246c716ce99b65b17e1206c33f75f72ae03a061f3b247c97cc3185ec"
+      "sha256": "f95efa741bafa1a52bc06ebc057b91031c677b7d6a2cca38e6d429c4a5eb6214"
     },
     "apps/lab/NIMI_APP.md": {
       "kind": "file",
@@ -4141,7 +4142,7 @@
     },
     "apps/lab/README.md": {
       "kind": "file",
-      "sha256": "90562843d797d3518f91637ebabdf2568d4990552b5e56f4a4f656e60810d0c6"
+      "sha256": "2830e6d049850f2257ffafc3b34f746cbf2aa732e52946c1980891132ac564cd"
     },
     "apps/lab/package.json": {
       "kind": "file",
@@ -4173,7 +4174,7 @@
     },
     "apps/web/README.md": {
       "kind": "file",
-      "sha256": "a656f8f3dcec52c26ac238865f14cbcaf77326ecf5f46cdae606f89673d2864a"
+      "sha256": "3bf638fe78d6083abda483fe3ff2ed9479838ae9c1abf7346befebfcc04ffdb3"
     },
     "apps/web/src/auth/account-center-model.ts": {
       "kind": "file",
@@ -4237,11 +4238,11 @@
     },
     "examples/remote-runtime-mobile/README.md": {
       "kind": "file",
-      "sha256": "03e210d0eb7d22dec3de82e5fd51d54de89c62563a2160b6f202893b59392a1e"
+      "sha256": "83945b6adbc00b1ae7f96d96b20d5c8611afb84a77f3929b9b4b55bf84ab58e9"
     },
     "examples/remote-runtime-web/README.md": {
       "kind": "file",
-      "sha256": "dc3f61750c859f687ec46f988a5da131c53fecda21d0eb0df45d83915d6f16f6"
+      "sha256": "af9ca3dd23452bfb14aa4c4ad80edd4d43457993f4dd4118a120a9372dfabb75"
     },
     "examples/sdk/01-first-call.ts": {
       "kind": "file",
@@ -4309,7 +4310,7 @@
     },
     "kit/README.md": {
       "kind": "file",
-      "sha256": "f073cbf30c27ae2409f2226b6623a0649d8b7279672b70f459bb2bcafc4e18b7"
+      "sha256": "01f35a249dd6b1431ae44a65ad8b2b86671f75f690b6b9b9ebde5aa79e939bf0"
     },
     "kit/features/agent-center/src/components/AgentCenterAIConfigSection.tsx": {
       "kind": "file",
@@ -4333,11 +4334,11 @@
     },
     "package.json": {
       "kind": "file",
-      "sha256": "1b879b6810984d70816d86e5b737acf569832b230c97506ab6937b3be5ff5e7a"
+      "sha256": "4f08a2ebe176520409821eae841cb9d53c70baa6e19ac644d173ee2cfc569f3d"
     },
     "packages/app-shell/README.md": {
       "kind": "file",
-      "sha256": "fd1e36aeba11c39781ead510e6fa626b9e5fbd522d166e5cf440925ab041058d"
+      "sha256": "b2c7be7dd1617730c157eb660bc78bcda2b581cf1cf6deb9de08a7a27e7d7149"
     },
     "packages/app-shell/android": {
       "kind": "directory",
@@ -4434,7 +4435,7 @@
     },
     "runtime/README.md": {
       "kind": "file",
-      "sha256": "0a42e1f0bb282b79932b204877a5bbfea5be2570c590c084f7b0c3bbadfbd448"
+      "sha256": "946aeaca1b52ad1f739e7d466bd321e283f7deddec47660186c0e00c86affdcf"
     },
     "runtime/catalog/local/offers.yaml": {
       "kind": "file",
@@ -4455,7 +4456,7 @@
     },
     "runtime/cmd/nimi/usage_text.go": {
       "kind": "file",
-      "sha256": "b9dfe36a5df3d69dd2f73fa941bf43ec3b7ac3c32032fafb99cc89e87459acb7"
+      "sha256": "c0b4d0cfcf8a41019e78e39a1b09a0816893ad429642e856f786279e09611564"
     },
     "runtime/internal/appaccess/declaration.go": {
       "kind": "file",
@@ -4560,7 +4561,7 @@
     },
     "scripts/check-docs-source.mjs": {
       "kind": "file",
-      "sha256": "041580d7e303b945290bd6795c2ff6b8b872ab8c28a4cbac6c71a56498302d5e"
+      "sha256": "c17fa2c5439c11c0f3c98d206d3cc3f711a0ccafb3a6aed23e6ded40609cff24"
     },
     "scripts/dev-app.mjs": {
       "kind": "file",
@@ -4572,11 +4573,11 @@
     },
     "scripts/lib/docs-source.mjs": {
       "kind": "file",
-      "sha256": "c522f1e067f7922deb2419805276da0a4368b993e4ba135d7dad01a63d3241db"
+      "sha256": "616273be82f9183dba301a453cbdaf7312618c03484ed599fdb764edbd7a36f7"
     },
     "sdks/typescript/adapters/vercel-ai/README.md": {
       "kind": "file",
-      "sha256": "3835e5a5a5efb2e06a7bf6fa8d6d88134857ea53ea52cd6ef44abe4307100800"
+      "sha256": "f4a1009650860b30e45051859d5d894fe9df745bc604d800cea21644e2164db7"
     },
     "sdks/typescript/adapters/vercel-ai/index.ts": {
       "kind": "file",

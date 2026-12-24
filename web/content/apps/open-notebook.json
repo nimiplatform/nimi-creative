@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "io.github.nimiplatform.open-notebook",
   "slug": "open-notebook",
   "publisher_id": "nimi-official",
@@ -46,97 +47,45 @@
       "runtime_kind": "native"
     }
   },
-  "displayed_version": "1.15.3",
-  "web": {
-    "url": "https://open-notebook.nimi.xyz/",
-    "version": "1.15.3",
-    "client_id": "io.github.nimiplatform.open-notebook.web",
-    "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          },
-          {
-            "modality": "audio",
-            "exposure": "exportable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "not-applicable"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "none",
-        "user_content_sharing": "none"
-      }
-    }
-  },
   "capabilities": [
     "audio.synthesize",
     "audio.transcribe",
     "text.embed",
     "text.generate"
   ],
+  "primary_genre": "research-learning",
   "secondary_genres": [],
   "tag_ids": [
     "research",
     "notes",
     "audio"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-14T19:52:05.919Z",
-  "updated_at": "2026-12-14T19:52:05.919Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/open-notebook",
-  "safety_summary": {
-    "version": "1.15.3",
-    "declared": true
-  },
-  "primary_genre": "research-learning",
   "accent_color": "#28695b",
   "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T19:52:05.919Z",
+  "published_at": "2026-12-14T19:52:05.919Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c501b489d695fb9746a7ac13190353f3bb9ce11bfaddf3ad832f8dbd556f93b3.png"
+      },
       "alt": {
         "en": "Open Notebook",
         "zh": "Open Notebook"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c501b489d695fb9746a7ac13190353f3bb9ce11bfaddf3ad832f8dbd556f93b3.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "Open Notebook beside an illustrated field journal with an egret and a sunrise count.",
-        "zh": "Open Notebook 与记录白鹭和观测计数的田野手册。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ef86a02e0bbe543cd70e8222f6a43fd7f934e5e9de8c4735a024ef18d86f6beb.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ef86a02e0bbe543cd70e8222f6a43fd7f934e5e9de8c4735a024ef18d86f6beb.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ef86a02e0bbe543cd70e8222f6a43fd7f934e5e9de8c4735a024ef18d86f6beb.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ef86a02e0bbe543cd70e8222f6a43fd7f934e5e9de8c4735a024ef18d86f6beb.w960.webp"
@@ -144,27 +93,27 @@
       },
       "locales": {
         "zh": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/83e6bcee0ae27cc0ecbd44138a98b443033a3577e518e2c3b6e8891444d6209c.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/83e6bcee0ae27cc0ecbd44138a98b443033a3577e518e2c3b6e8891444d6209c.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/83e6bcee0ae27cc0ecbd44138a98b443033a3577e518e2c3b6e8891444d6209c.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/83e6bcee0ae27cc0ecbd44138a98b443033a3577e518e2c3b6e8891444d6209c.w960.webp"
           }
         }
+      },
+      "alt": {
+        "en": "Open Notebook beside an illustrated field journal with an egret and a sunrise count.",
+        "zh": "Open Notebook 与记录白鹭和观测计数的田野手册。"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "An open field journal displays an egret study and two observation totals.",
-        "zh": "打开的田野手册展示白鹭和两个观测点的计数。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ce308e68458ae720a1c744a7a4abcc930b9510fab57484adbe5cde7c565e825b.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ce308e68458ae720a1c744a7a4abcc930b9510fab57484adbe5cde7c565e825b.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ce308e68458ae720a1c744a7a4abcc930b9510fab57484adbe5cde7c565e825b.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ce308e68458ae720a1c744a7a4abcc930b9510fab57484adbe5cde7c565e825b.w960.webp"
@@ -172,15 +121,19 @@
       },
       "locales": {
         "zh": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/1488cdf885fde0fada7cf904f6e7f5ad2fe1c516ffadce73846b0a0189bfeb4f.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/1488cdf885fde0fada7cf904f6e7f5ad2fe1c516ffadce73846b0a0189bfeb4f.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/1488cdf885fde0fada7cf904f6e7f5ad2fe1c516ffadce73846b0a0189bfeb4f.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/1488cdf885fde0fada7cf904f6e7f5ad2fe1c516ffadce73846b0a0189bfeb4f.w960.webp"
           }
         }
+      },
+      "alt": {
+        "en": "An open field journal displays an egret study and two observation totals.",
+        "zh": "打开的田野手册展示白鹭和两个观测点的计数。"
       },
       "focal_point": {
         "x": 0.56,
@@ -188,10 +141,62 @@
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/open-notebook",
+  "safety_summary": {
+    "version": "1.15.3",
+    "declared": true
+  },
+  "displayed_version": "1.15.3",
+  "web": {
+    "url": "https://open-notebook.nimi.xyz/",
+    "version": "1.15.3",
+    "client_id": "io.github.nimiplatform.open-notebook.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "audio",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -202,11 +207,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.open-notebook",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "research-learning",
     "secondary_genres": [],
@@ -215,14 +220,12 @@
       "notes",
       "audio"
     ],
-    "accent_color": "#28695b",
-    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Open Notebook",
-        "tagline": "Ask questions about the sources you collect.",
         "summary": "Privacy-first research workspace for organizing documents, web pages, and notes, asking grounded questions with clickable citations, and turning sources into multi-speaker podcasts via Nimi AI.",
         "introduction_markdown": "# Open Notebook\n\nKeep your sources, questions and notes together. Turn a collection of articles, documents or interviews into a research notebook, then follow citations from each answer back to the original passage.\n\n## Start with a source\n\n1. Open **Open Notebook** in Nimi Home and grant access. In **Notebooks**, create a notebook and add a document, a link or pasted text.\n2. Open **Nimi Center** from the side to choose a writing model. When a task needs a model, its button opens the corresponding setting. For each source, choose whether to include the full text, only its insights or nothing in the conversation.\n3. Ask a question, open a citation to check the answer and save the parts you need as a note. Use **Transformations** to apply the same summary or analysis instructions to several sources.\n\n## Search, transcribe and make a podcast\n\n- **Search** by keyword without building an index. For semantic search and **Ask**, select an embedding model and index your sources. After changing embedding models, open **Advanced** and rebuild the index so the new model can search older material.\n- **Import recordings** with a transcription model selected. To read figures or illustrated PDF pages, choose a writing model that accepts images and enable **Describe images and charts** in Settings.\n- **Podcasts** lets you choose speakers and voices, set the episode language and briefing, then generate, play or download an MP3. Select a narration model with the side button. Voice choices depend on that model.\n\n## On another device\n\nLeave Nimi Home and Open Notebook running on the PC that stores the notebook. Open the [web companion](https://open-notebook.nimi.xyz/), sign in with the same account and approve the connection on that PC. You can keep editing an open chat draft during a temporary disconnection. Reconnect to send it. Signing out closes the workspace on that device.\n\nThe desktop app targets Windows x64 and Apple Silicon Macs. Android is a development build.\n\n## Your data and costs\n\nYour notebooks, original files, chat history and recordings stay in your workspace on the PC. Opening a web link fetches that page. Downloads are saved on the device you use. Cloud models may receive the selected text, audio or images and incur charges. Check the source before relying on an answer. If a background task stops, review its status before starting another.\n\nOpen Notebook is adapted from [Luis Novo and contributors’ MIT-licensed project](https://github.com/lfnovo/open-notebook). [Report a problem](https://github.com/nimiplatform/open-notebook/issues) with the app version and steps to reproduce it. Remove private material from screenshots and logs.\n",
+        "tagline": "Ask questions about the sources you collect.",
         "highlights": [
           {
             "id": "figures",
@@ -246,9 +249,9 @@
       },
       "zh": {
         "display_name": "Open Notebook",
-        "tagline": "整理研究资料，带着问题查找原文。",
         "summary": "注重隐私的个人研究工作区：将论文、图表与笔记整理进本地笔记本，通过带引用的问答与跨资料检索核对依据，并将选定资料合成为多发言人播客。",
         "introduction_markdown": "# Open Notebook\n\n把文章、文档或访谈录音整理到同一个笔记本。围绕选中的资料提问，点开回答里的引用核对原文，再把有用的段落存成笔记。\n\n## 从第一份资料开始\n\n1. 从 Nimi Home 打开 **Open Notebook** 并允许访问。在「笔记本」里新建一本，上传文档、添加链接或粘贴文字。\n2. 点侧边的 **Nimi** 按钮选择文字模型。在对话中，可以逐份选择使用全文、仅使用已提炼的见解，或暂时排除这份资料。\n3. 输入问题，点击引用查看原文。要按相同要求整理多份资料，可以用「转换」保存常用的摘要或分析指令。\n\n## 检索、转写与播客\n\n- **关键词搜索**可以直接使用。按语义检索或跨资料提问时，请先选择嵌入模型并为资料建立索引。切换嵌入模型后，在「高级」里重建索引，才能用新模型搜索原有内容。\n- **导入录音**前请选择转写模型。要阅读图片和图表，请选择支持图片输入的文字模型，并在「设置」中开启「描述图片和图表」。\n- **制作播客**前，点侧边的 Nimi 按钮选择配音模型。在「播客」里为发言人挑选音色，设置单集语言与提纲，选好资料后生成、试听或下载 MP3。音色选项取决于当前配音模型。\n\n## 从其他设备访问\n\n在保存笔记本的电脑上保持 Nimi Home 和 Open Notebook 运行。用同一账号登录[网页版](https://open-notebook.nimi.xyz/)，再到电脑上允许连接。短暂断线时可以继续编辑当前对话草稿，重连后再发送。退出账号会关闭这台设备上的工作区。\n\n桌面端支持 Windows x64 和 Apple 芯片 Mac。Android 目前为开发版本。\n\n## 资料与费用\n\n笔记本、原始文件、聊天记录和音频保存在电脑的工作区里。导入链接时会访问对应网页。下载的文件保存在当前使用的设备上。云端模型可能收到所选文字、音频或图片并产生费用。引用答案前请核对来源。后台任务中断时，请先检查状态，再决定是否重新执行。\n\n本应用基于 Luis Novo 与贡献者以 MIT 许可发布的 [Open Notebook](https://github.com/lfnovo/open-notebook) 适配。[反馈问题](https://github.com/nimiplatform/open-notebook/issues)时请提供版本与复现步骤，分享截图或日志前去掉私人资料。\n",
+        "tagline": "整理研究资料，带着问题查找原文。",
         "highlights": [
           {
             "id": "figures",
@@ -273,27 +276,23 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c501b489d695fb9746a7ac13190353f3bb9ce11bfaddf3ad832f8dbd556f93b3.png"
+        },
         "alt": {
           "en": "Open Notebook",
           "zh": "Open Notebook"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c501b489d695fb9746a7ac13190353f3bb9ce11bfaddf3ad832f8dbd556f93b3.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "Open Notebook beside an illustrated field journal with an egret and a sunrise count.",
-          "zh": "Open Notebook 与记录白鹭和观测计数的田野手册。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ef86a02e0bbe543cd70e8222f6a43fd7f934e5e9de8c4735a024ef18d86f6beb.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ef86a02e0bbe543cd70e8222f6a43fd7f934e5e9de8c4735a024ef18d86f6beb.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ef86a02e0bbe543cd70e8222f6a43fd7f934e5e9de8c4735a024ef18d86f6beb.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ef86a02e0bbe543cd70e8222f6a43fd7f934e5e9de8c4735a024ef18d86f6beb.w960.webp"
@@ -301,27 +300,27 @@
         },
         "locales": {
           "zh": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/83e6bcee0ae27cc0ecbd44138a98b443033a3577e518e2c3b6e8891444d6209c.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/83e6bcee0ae27cc0ecbd44138a98b443033a3577e518e2c3b6e8891444d6209c.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/83e6bcee0ae27cc0ecbd44138a98b443033a3577e518e2c3b6e8891444d6209c.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/83e6bcee0ae27cc0ecbd44138a98b443033a3577e518e2c3b6e8891444d6209c.w960.webp"
             }
           }
+        },
+        "alt": {
+          "en": "Open Notebook beside an illustrated field journal with an egret and a sunrise count.",
+          "zh": "Open Notebook 与记录白鹭和观测计数的田野手册。"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "An open field journal displays an egret study and two observation totals.",
-          "zh": "打开的田野手册展示白鹭和两个观测点的计数。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ce308e68458ae720a1c744a7a4abcc930b9510fab57484adbe5cde7c565e825b.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ce308e68458ae720a1c744a7a4abcc930b9510fab57484adbe5cde7c565e825b.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ce308e68458ae720a1c744a7a4abcc930b9510fab57484adbe5cde7c565e825b.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/ce308e68458ae720a1c744a7a4abcc930b9510fab57484adbe5cde7c565e825b.w960.webp"
@@ -329,15 +328,19 @@
         },
         "locales": {
           "zh": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/1488cdf885fde0fada7cf904f6e7f5ad2fe1c516ffadce73846b0a0189bfeb4f.webp",
             "width": 1680,
             "height": 720,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/1488cdf885fde0fada7cf904f6e7f5ad2fe1c516ffadce73846b0a0189bfeb4f.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/1488cdf885fde0fada7cf904f6e7f5ad2fe1c516ffadce73846b0a0189bfeb4f.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/1488cdf885fde0fada7cf904f6e7f5ad2fe1c516ffadce73846b0a0189bfeb4f.w960.webp"
             }
           }
+        },
+        "alt": {
+          "en": "An open field journal displays an egret study and two observation totals.",
+          "zh": "打开的田野手册展示白鹭和两个观测点的计数。"
         },
         "focal_point": {
           "x": 0.56,
@@ -346,32 +349,6 @@
       },
       "showcase": [
         {
-          "alt": {
-            "en": "Open Notebook in a browser displaying the two counts from the uploaded field figure.",
-            "zh": "网页版来源详情列出上传图表中的两处白鹭计数。"
-          },
-          "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/f265a175ac90268c0f69c241173c64f6d0acfc81644a7f7339b988a42afc361f.webp",
-            "width": 1600,
-            "height": 900,
-            "media_type": "image/webp",
-            "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/f265a175ac90268c0f69c241173c64f6d0acfc81644a7f7339b988a42afc361f.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/f265a175ac90268c0f69c241173c64f6d0acfc81644a7f7339b988a42afc361f.w960.webp"
-            }
-          },
-          "locales": {
-            "zh": {
-              "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b4ec75312d21eeb30f9f84866fca3bc8326e8998aaf6ad4c5ebd5e4097f0a310.webp",
-              "width": 1600,
-              "height": 900,
-              "media_type": "image/webp",
-              "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b4ec75312d21eeb30f9f84866fca3bc8326e8998aaf6ad4c5ebd5e4097f0a310.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b4ec75312d21eeb30f9f84866fca3bc8326e8998aaf6ad4c5ebd5e4097f0a310.w960.webp"
-              }
-            }
-          },
           "id": "web-field-notes",
           "kind": "poster",
           "target_carrier": "hosted-web",
@@ -383,35 +360,35 @@
           "caption": {
             "en": "The browser opens the PC notebook’s description of a sunrise census: 18 egrets at the west hide and 11 at the east.",
             "zh": "在网页端查看电脑工作区生成的观测图描述，西侧记录了 18 只白鹭，东侧 11 只。"
-          }
-        },
-        {
-          "alt": {
-            "en": "A source detail window displaying the original field report.",
-            "zh": "来源详情窗口显示被引用的观测报告。"
           },
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/bbac5e56e497760195badc5727b109f28ccb5a442f239805254f4398f4674945.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/f265a175ac90268c0f69c241173c64f6d0acfc81644a7f7339b988a42afc361f.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/bbac5e56e497760195badc5727b109f28ccb5a442f239805254f4398f4674945.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/bbac5e56e497760195badc5727b109f28ccb5a442f239805254f4398f4674945.w960.webp"
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/f265a175ac90268c0f69c241173c64f6d0acfc81644a7f7339b988a42afc361f.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/f265a175ac90268c0f69c241173c64f6d0acfc81644a7f7339b988a42afc361f.w960.webp"
             }
           },
           "locales": {
             "zh": {
-              "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b5f589a78eaeb1ec621ec97dd4f56a3059510e0767f327a7c43a54aac8c1deaa.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b4ec75312d21eeb30f9f84866fca3bc8326e8998aaf6ad4c5ebd5e4097f0a310.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b5f589a78eaeb1ec621ec97dd4f56a3059510e0767f327a7c43a54aac8c1deaa.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b5f589a78eaeb1ec621ec97dd4f56a3059510e0767f327a7c43a54aac8c1deaa.w960.webp"
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b4ec75312d21eeb30f9f84866fca3bc8326e8998aaf6ad4c5ebd5e4097f0a310.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b4ec75312d21eeb30f9f84866fca3bc8326e8998aaf6ad4c5ebd5e4097f0a310.w960.webp"
               }
             }
           },
+          "alt": {
+            "en": "Open Notebook in a browser displaying the two counts from the uploaded field figure.",
+            "zh": "网页版来源详情列出上传图表中的两处白鹭计数。"
+          }
+        },
+        {
           "id": "citation",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -423,35 +400,35 @@
           "caption": {
             "en": "Follow a citation back to the field record behind an answer.",
             "zh": "点击回答中的引用，回到对应的资料片段。"
-          }
-        },
-        {
-          "alt": {
-            "en": "Search results grouped by source in the desktop workspace.",
-            "zh": "桌面搜索页面按来源展示命中结果。"
           },
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/808e97131b0b40c9b4a62125acfcde81a8a919a4336e9239e5d28dcb3e6a4746.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/bbac5e56e497760195badc5727b109f28ccb5a442f239805254f4398f4674945.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/808e97131b0b40c9b4a62125acfcde81a8a919a4336e9239e5d28dcb3e6a4746.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/808e97131b0b40c9b4a62125acfcde81a8a919a4336e9239e5d28dcb3e6a4746.w960.webp"
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/bbac5e56e497760195badc5727b109f28ccb5a442f239805254f4398f4674945.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/bbac5e56e497760195badc5727b109f28ccb5a442f239805254f4398f4674945.w960.webp"
             }
           },
           "locales": {
             "zh": {
-              "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/d35f95e3c67df56559860f5fef0300c110cee01d420192aed203a841b461d768.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b5f589a78eaeb1ec621ec97dd4f56a3059510e0767f327a7c43a54aac8c1deaa.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/d35f95e3c67df56559860f5fef0300c110cee01d420192aed203a841b461d768.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/d35f95e3c67df56559860f5fef0300c110cee01d420192aed203a841b461d768.w960.webp"
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b5f589a78eaeb1ec621ec97dd4f56a3059510e0767f327a7c43a54aac8c1deaa.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/b5f589a78eaeb1ec621ec97dd4f56a3059510e0767f327a7c43a54aac8c1deaa.w960.webp"
               }
             }
           },
+          "alt": {
+            "en": "A source detail window displaying the original field report.",
+            "zh": "来源详情窗口显示被引用的观测报告。"
+          }
+        },
+        {
           "id": "search",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -463,35 +440,35 @@
           "caption": {
             "en": "Locate matching material with keyword or semantic search.",
             "zh": "用关键词或语义检索找到相关资料。"
-          }
-        },
-        {
-          "alt": {
-            "en": "A generated research episode with an audio player.",
-            "zh": "研究播客列表显示音频播放器与生成的单集。"
           },
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/558ead49dd565faacc4650346608ea148e984c08f9259e7ae1f83061bc60db0b.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/808e97131b0b40c9b4a62125acfcde81a8a919a4336e9239e5d28dcb3e6a4746.webp",
             "variants": {
-              "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/558ead49dd565faacc4650346608ea148e984c08f9259e7ae1f83061bc60db0b.w480.webp",
-              "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/558ead49dd565faacc4650346608ea148e984c08f9259e7ae1f83061bc60db0b.w960.webp"
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/808e97131b0b40c9b4a62125acfcde81a8a919a4336e9239e5d28dcb3e6a4746.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/808e97131b0b40c9b4a62125acfcde81a8a919a4336e9239e5d28dcb3e6a4746.w960.webp"
             }
           },
           "locales": {
             "zh": {
-              "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c9cb54c654c4cae1e0ca149b49a3133f3aae1093523d9f93f08c43e7d15c783a.webp",
               "width": 1600,
               "height": 900,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/d35f95e3c67df56559860f5fef0300c110cee01d420192aed203a841b461d768.webp",
               "variants": {
-                "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c9cb54c654c4cae1e0ca149b49a3133f3aae1093523d9f93f08c43e7d15c783a.w480.webp",
-                "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c9cb54c654c4cae1e0ca149b49a3133f3aae1093523d9f93f08c43e7d15c783a.w960.webp"
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/d35f95e3c67df56559860f5fef0300c110cee01d420192aed203a841b461d768.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/d35f95e3c67df56559860f5fef0300c110cee01d420192aed203a841b461d768.w960.webp"
               }
             }
           },
+          "alt": {
+            "en": "Search results grouped by source in the desktop workspace.",
+            "zh": "桌面搜索页面按来源展示命中结果。"
+          }
+        },
+        {
           "id": "podcasts",
           "kind": "poster",
           "target_carrier": "desktop",
@@ -503,20 +480,102 @@
           "caption": {
             "en": "Play a multi-speaker briefing generated from selected sources.",
             "zh": "从选定资料生成多发言人播客，试听研究简报。"
+          },
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/558ead49dd565faacc4650346608ea148e984c08f9259e7ae1f83061bc60db0b.webp",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/558ead49dd565faacc4650346608ea148e984c08f9259e7ae1f83061bc60db0b.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/558ead49dd565faacc4650346608ea148e984c08f9259e7ae1f83061bc60db0b.w960.webp"
+            }
+          },
+          "locales": {
+            "zh": {
+              "width": 1600,
+              "height": 900,
+              "media_type": "image/webp",
+              "url": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c9cb54c654c4cae1e0ca149b49a3133f3aae1093523d9f93f08c43e7d15c783a.webp",
+              "variants": {
+                "w480": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c9cb54c654c4cae1e0ca149b49a3133f3aae1093523d9f93f08c43e7d15c783a.w480.webp",
+                "w960": "https://media.nimi.ai/io.github.nimiplatform.open-notebook/c9cb54c654c4cae1e0ca149b49a3133f3aae1093523d9f93f08c43e7d15c783a.w960.webp"
+              }
+            }
+          },
+          "alt": {
+            "en": "A generated research episode with an audio player.",
+            "zh": "研究播客列表显示音频播放器与生成的单集。"
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#28695b",
+    "surface_tone": "light"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.open-notebook",
     "version": "1.15.3",
+    "display_name": "Open Notebook",
+    "summary": "Privacy-first research workspace for organizing documents, web pages, and notes, asking grounded questions with clickable citations, and turning sources into multi-speaker podcasts via Nimi AI.",
     "readme_markdown": "# Open Notebook\n\nKeep your sources, questions and notes together. Turn a collection of articles, documents or interviews into a research notebook, then follow citations from each answer back to the original passage.\n\n## Start with a source\n\n1. Open **Open Notebook** in Nimi Home and grant access. In **Notebooks**, create a notebook and add a document, a link or pasted text.\n2. Open **Nimi Center** from the side to choose a writing model. When a task needs a model, its button opens the corresponding setting. For each source, choose whether to include the full text, only its insights or nothing in the conversation.\n3. Ask a question, open a citation to check the answer and save the parts you need as a note. Use **Transformations** to apply the same summary or analysis instructions to several sources.\n\n## Search, transcribe and make a podcast\n\n- **Search** by keyword without building an index. For semantic search and **Ask**, select an embedding model and index your sources. After changing embedding models, open **Advanced** and rebuild the index so the new model can search older material.\n- **Import recordings** with a transcription model selected. To read figures or illustrated PDF pages, choose a writing model that accepts images and enable **Describe images and charts** in Settings.\n- **Podcasts** lets you choose speakers and voices, set the episode language and briefing, then generate, play or download an MP3. Select a narration model with the side button. Voice choices depend on that model.\n\n## On another device\n\nLeave Nimi Home and Open Notebook running on the PC that stores the notebook. Open the [web companion](https://open-notebook.nimi.xyz/), sign in with the same account and approve the connection on that PC. You can keep editing an open chat draft during a temporary disconnection. Reconnect to send it. Signing out closes the workspace on that device.\n\nThe desktop app targets Windows x64 and Apple Silicon Macs. Android is a development build.\n\n## Your data and costs\n\nYour notebooks, original files, chat history and recordings stay in your workspace on the PC. Opening a web link fetches that page. Downloads are saved on the device you use. Cloud models may receive the selected text, audio or images and incur charges. Check the source before relying on an answer. If a background task stops, review its status before starting another.\n\nOpen Notebook is adapted from [Luis Novo and contributors’ MIT-licensed project](https://github.com/lfnovo/open-notebook). [Report a problem](https://github.com/nimiplatform/open-notebook/issues) with the app version and steps to reproduce it. Remove private material from screenshots and logs.\n",
     "release_notes_markdown": "# 1.15.3 — Research and narration across devices\n\n- Switch writing models in a notebook chat and continue asking about earlier answers without losing the conversation or its source references.\n- Choose writing, embedding, transcription and narration models in Nimi Center. Pick speakers and voices when preparing a podcast.\n- Keep editing a chat draft during a brief browser disconnection and send it after reconnecting to the notebook on your PC.\n- Includes the Open Notebook 1.16.0 update.\n\n# 1.15.2 — Bilingual Storefront, Offline `tiktoken` Cache & Podcast Language Menu Fix\n\n- Adds full bilingual (`en` / `zh`) Nimi App Storefront metadata, introductions (`NIMI_APP.md` and `NIMI_APP.zh.md`), `research-learning` category, highlights, tags, and static 16:9 product cover and gallery media packaged via `app-tools@0.16.0-rc.15` (`storefront-media.zip` distributed separately from `.nimiapp`).\n- Upgrades to `@nimiplatform/sdk` `0.24.0-rc.11`, `@nimiplatform/kit` `0.24.0-rc.18`, and `@nimiplatform/app-tools` `0.16.0-rc.15`, bundles the Electron main process as a pure single-file ESM module without redundant root `node_modules` staging, and packs `.nimiapp` with deterministic bounded Deflate compression.\n- Bundles a SHA-256-verified `o200k_base` `tiktoken` cache inside both source checkouts and packaged `notebook-worker` binaries so first-run context token counting works reliably offline without outbound downloads.\n- Fixes the podcast Episode Profile language selector by unifying `@radix-ui/react-dismissable-layer`, removing closed-state unmount delay, and supplying fallback language choices so pressing `Escape` closes only the menu without locking dialog pointer events.\n\n# 1.15.1 — Upstream 1.15.1 sync, workspace Integration & static Web companion\n\nSyncs upstream Open Notebook `v1.15.1` (`0c1e7abbd`) including duplicate source checks, grouped vector/text search, view-timestamp preservation, Docling vision endpoint settings, chat session guards, and podcast audio/speaker profile fixes while retaining Nimi SDK/Kit boundaries and Runtime `embedding_space`. Upgrades to public Nimi App Tools `0.16.0-rc.10`, SDK `0.24.0-rc.10`, and Kit/native `0.24.0-rc.16`, providing the `io.github.nimiplatform.open-notebook.workspace.v1` Integration surface required by the static-hosted Web companion (`open-notebook`).\n\n# 1.14.7 — Windows installed renderer startup\n\nForwards Windows `SystemRoot` to the packaged Next server's Electron utility\nprocess so its loopback listener can start. Other Host environment variables\nremain isolated. An early renderer exit now fails promptly; startup errors are\nshown and the Host exits instead of remaining windowless. A real Electron\nregression checks networking, environment isolation, stop and early exit.\nInstalled business acceptance is pending.\n\n# 1.14.6 — Windows worker support\n\nLoads the Python business modules before starting the blocking input reader, fixing the reproduced Windows numerical-DLL startup deadlock. Reuses the pinned, digest-verified SurrealDB executable instead of rewriting it while the App is running. Serialized Host failures keep their readable message during authorization polling. Uses public SDK 0.21.0, Kit/native 0.19.3 and App Tools 0.12.2. Windows supervised file processing, embeddings, cited chat and the packaged Python/SurrealDB startup checks passed. Installed acceptance of this candidate remains NOT-VERIFIED.\n\n# Nimi release 1.14.5 — Source Runtime support for Catalog Apps\n\nUpdates the frozen public npm dependency to Kit/native 0.19.2. The installed App keeps its published native carrier and can connect to a source-development Runtime when launched through Home. Native peer identity checks and Runtime-owned installed-source, session and App Access admission remain mandatory. Production Runtime trust remains unchanged; invalid source Runtime observations fail closed without fallback. SDK 0.21.0, App Tools 0.12.0 and the existing App business workflows are retained.\n\n# Nimi release 1.14.4\n\nUses published SDK 0.21.0, Kit 0.19.0 and App Tools 0.12.0 with frozen npm locks. Document/query embedding purposes and shared public speech Job observation are preserved. Fresh build hosts bootstrap uv, use managed Python 3.12 and prepare the pinned SurrealDB binary. Standard file URIs and episode paths work across declared macOS arm64 and Windows x86_64 targets. Signing discovery bounds concurrent file reads while retaining strict signature verification.\n\nReal Desktop-supervised source indexing, grounded chat and generated podcast playback were exercised on macOS. Windows interactive workflows remain NOT-VERIFIED.\n\n# Nimi 开发适配\n\n## 1.14.1\n\n- 修复安装版本的后端启动失败问题。\n- 启动失败后等待手动重试，避免反复创建后台进程。\n- 保留已有笔记本、模型配置与媒体存储。\n\n## 1.14.0\n\n- 保留 Open Notebook 的资料、笔记、检索、对话、转换和播客工作流。\n- 授权、模型配置与 AI 调用接入 Nimi SDK/Kit。\n- 向量索引保留 Runtime 的空间标识，避免混用不同模型的向量。\n- 当前不向其他 App 或 Agent 注册业务 Integration 操作。\n\n这份记录描述本地开发版本，不代表公开发布或 Catalog 安装验收。\n",
-    "author": "Luis Novo and Open Notebook contributors; Nimi adaptation contributors",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\nCopyright (c) 2024 Luis Novo\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
     },
+    "author": "Luis Novo and Open Notebook contributors; Nimi adaptation contributors",
+    "homepage_url": "https://github.com/nimiplatform/open-notebook",
+    "support_url": "https://github.com/nimiplatform/open-notebook/issues",
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume",
+      "remote.tunnel"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Primary model for source-grounded Q&A, transformations, figure reading, and podcast scripting.",
+        "label": "Research & Analysis",
+        "required": true,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "text.embed",
+        "description": "Optional embedding model for semantic search and source retrieval across notebooks.",
+        "label": "Semantic Search Embeddings",
+        "required": false,
+        "slot_id": "embed"
+      },
+      {
+        "capability_contract": "audio.transcribe",
+        "description": "Optional speech-to-text model for transcribing uploaded audio and video sources.",
+        "label": "Audio Transcription",
+        "required": false,
+        "slot_id": "transcribe"
+      },
+      {
+        "capability_contract": "audio.synthesize",
+        "description": "Optional speech synthesis model and voices for generating multi-speaker research podcasts.",
+        "label": "Podcast Narration",
+        "required": false,
+        "slot_id": "speech"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "text.embed",
+      "audio.transcribe",
+      "audio.synthesize"
+    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -532,52 +591,42 @@
         }
       ]
     },
-    "app_access": [
-      "runtime.consume",
-      "remote.tunnel"
-    ],
-    "capability_contract_refs": [
-      "text.generate",
-      "text.embed",
-      "audio.transcribe",
-      "audio.synthesize"
-    ],
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "not-applicable"
           },
           {
-            "modality": "audio",
+            "export_visible_marking": "absent",
             "exposure": "exportable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "audio",
             "publication_control": "not-applicable"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "none"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -585,47 +634,31 @@
       "locales": {
         "en": {
           "display_name": "Open Notebook",
-          "summary": "Privacy-first research workspace for organizing documents, web pages, and notes, asking grounded questions with clickable citations, and turning sources into multi-speaker podcasts via Nimi AI.",
-          "introduction_markdown": "# Open Notebook\n\nKeep your sources, questions and notes together. Turn a collection of articles, documents or interviews into a research notebook, then follow citations from each answer back to the original passage.\n\n## Start with a source\n\n1. Open **Open Notebook** in Nimi Home and grant access. In **Notebooks**, create a notebook and add a document, a link or pasted text.\n2. Open **Nimi Center** from the side to choose a writing model. When a task needs a model, its button opens the corresponding setting. For each source, choose whether to include the full text, only its insights or nothing in the conversation.\n3. Ask a question, open a citation to check the answer and save the parts you need as a note. Use **Transformations** to apply the same summary or analysis instructions to several sources.\n\n## Search, transcribe and make a podcast\n\n- **Search** by keyword without building an index. For semantic search and **Ask**, select an embedding model and index your sources. After changing embedding models, open **Advanced** and rebuild the index so the new model can search older material.\n- **Import recordings** with a transcription model selected. To read figures or illustrated PDF pages, choose a writing model that accepts images and enable **Describe images and charts** in Settings.\n- **Podcasts** lets you choose speakers and voices, set the episode language and briefing, then generate, play or download an MP3. Select a narration model with the side button. Voice choices depend on that model.\n\n## On another device\n\nLeave Nimi Home and Open Notebook running on the PC that stores the notebook. Open the [web companion](https://open-notebook.nimi.xyz/), sign in with the same account and approve the connection on that PC. You can keep editing an open chat draft during a temporary disconnection. Reconnect to send it. Signing out closes the workspace on that device.\n\nThe desktop app targets Windows x64 and Apple Silicon Macs. Android is a development build.\n\n## Your data and costs\n\nYour notebooks, original files, chat history and recordings stay in your workspace on the PC. Opening a web link fetches that page. Downloads are saved on the device you use. Cloud models may receive the selected text, audio or images and incur charges. Check the source before relying on an answer. If a background task stops, review its status before starting another.\n\nOpen Notebook is adapted from [Luis Novo and contributors’ MIT-licensed project](https://github.com/lfnovo/open-notebook). [Report a problem](https://github.com/nimiplatform/open-notebook/issues) with the app version and steps to reproduce it. Remove private material from screenshots and logs.\n"
+          "introduction_markdown": "# Open Notebook\n\nKeep your sources, questions and notes together. Turn a collection of articles, documents or interviews into a research notebook, then follow citations from each answer back to the original passage.\n\n## Start with a source\n\n1. Open **Open Notebook** in Nimi Home and grant access. In **Notebooks**, create a notebook and add a document, a link or pasted text.\n2. Open **Nimi Center** from the side to choose a writing model. When a task needs a model, its button opens the corresponding setting. For each source, choose whether to include the full text, only its insights or nothing in the conversation.\n3. Ask a question, open a citation to check the answer and save the parts you need as a note. Use **Transformations** to apply the same summary or analysis instructions to several sources.\n\n## Search, transcribe and make a podcast\n\n- **Search** by keyword without building an index. For semantic search and **Ask**, select an embedding model and index your sources. After changing embedding models, open **Advanced** and rebuild the index so the new model can search older material.\n- **Import recordings** with a transcription model selected. To read figures or illustrated PDF pages, choose a writing model that accepts images and enable **Describe images and charts** in Settings.\n- **Podcasts** lets you choose speakers and voices, set the episode language and briefing, then generate, play or download an MP3. Select a narration model with the side button. Voice choices depend on that model.\n\n## On another device\n\nLeave Nimi Home and Open Notebook running on the PC that stores the notebook. Open the [web companion](https://open-notebook.nimi.xyz/), sign in with the same account and approve the connection on that PC. You can keep editing an open chat draft during a temporary disconnection. Reconnect to send it. Signing out closes the workspace on that device.\n\nThe desktop app targets Windows x64 and Apple Silicon Macs. Android is a development build.\n\n## Your data and costs\n\nYour notebooks, original files, chat history and recordings stay in your workspace on the PC. Opening a web link fetches that page. Downloads are saved on the device you use. Cloud models may receive the selected text, audio or images and incur charges. Check the source before relying on an answer. If a background task stops, review its status before starting another.\n\nOpen Notebook is adapted from [Luis Novo and contributors’ MIT-licensed project](https://github.com/lfnovo/open-notebook). [Report a problem](https://github.com/nimiplatform/open-notebook/issues) with the app version and steps to reproduce it. Remove private material from screenshots and logs.\n",
+          "summary": "Privacy-first research workspace for organizing documents, web pages, and notes, asking grounded questions with clickable citations, and turning sources into multi-speaker podcasts via Nimi AI."
         },
         "zh": {
           "display_name": "Open Notebook",
-          "summary": "注重隐私的个人研究工作区：将论文、图表与笔记整理进本地笔记本，通过带引用的问答与跨资料检索核对依据，并将选定资料合成为多发言人播客。",
-          "introduction_markdown": "# Open Notebook\n\n把文章、文档或访谈录音整理到同一个笔记本。围绕选中的资料提问，点开回答里的引用核对原文，再把有用的段落存成笔记。\n\n## 从第一份资料开始\n\n1. 从 Nimi Home 打开 **Open Notebook** 并允许访问。在「笔记本」里新建一本，上传文档、添加链接或粘贴文字。\n2. 点侧边的 **Nimi** 按钮选择文字模型。在对话中，可以逐份选择使用全文、仅使用已提炼的见解，或暂时排除这份资料。\n3. 输入问题，点击引用查看原文。要按相同要求整理多份资料，可以用「转换」保存常用的摘要或分析指令。\n\n## 检索、转写与播客\n\n- **关键词搜索**可以直接使用。按语义检索或跨资料提问时，请先选择嵌入模型并为资料建立索引。切换嵌入模型后，在「高级」里重建索引，才能用新模型搜索原有内容。\n- **导入录音**前请选择转写模型。要阅读图片和图表，请选择支持图片输入的文字模型，并在「设置」中开启「描述图片和图表」。\n- **制作播客**前，点侧边的 Nimi 按钮选择配音模型。在「播客」里为发言人挑选音色，设置单集语言与提纲，选好资料后生成、试听或下载 MP3。音色选项取决于当前配音模型。\n\n## 从其他设备访问\n\n在保存笔记本的电脑上保持 Nimi Home 和 Open Notebook 运行。用同一账号登录[网页版](https://open-notebook.nimi.xyz/)，再到电脑上允许连接。短暂断线时可以继续编辑当前对话草稿，重连后再发送。退出账号会关闭这台设备上的工作区。\n\n桌面端支持 Windows x64 和 Apple 芯片 Mac。Android 目前为开发版本。\n\n## 资料与费用\n\n笔记本、原始文件、聊天记录和音频保存在电脑的工作区里。导入链接时会访问对应网页。下载的文件保存在当前使用的设备上。云端模型可能收到所选文字、音频或图片并产生费用。引用答案前请核对来源。后台任务中断时，请先检查状态，再决定是否重新执行。\n\n本应用基于 Luis Novo 与贡献者以 MIT 许可发布的 [Open Notebook](https://github.com/lfnovo/open-notebook) 适配。[反馈问题](https://github.com/nimiplatform/open-notebook/issues)时请提供版本与复现步骤，分享截图或日志前去掉私人资料。\n"
+          "introduction_markdown": "# Open Notebook\n\n把文章、文档或访谈录音整理到同一个笔记本。围绕选中的资料提问，点开回答里的引用核对原文，再把有用的段落存成笔记。\n\n## 从第一份资料开始\n\n1. 从 Nimi Home 打开 **Open Notebook** 并允许访问。在「笔记本」里新建一本，上传文档、添加链接或粘贴文字。\n2. 点侧边的 **Nimi** 按钮选择文字模型。在对话中，可以逐份选择使用全文、仅使用已提炼的见解，或暂时排除这份资料。\n3. 输入问题，点击引用查看原文。要按相同要求整理多份资料，可以用「转换」保存常用的摘要或分析指令。\n\n## 检索、转写与播客\n\n- **关键词搜索**可以直接使用。按语义检索或跨资料提问时，请先选择嵌入模型并为资料建立索引。切换嵌入模型后，在「高级」里重建索引，才能用新模型搜索原有内容。\n- **导入录音**前请选择转写模型。要阅读图片和图表，请选择支持图片输入的文字模型，并在「设置」中开启「描述图片和图表」。\n- **制作播客**前，点侧边的 Nimi 按钮选择配音模型。在「播客」里为发言人挑选音色，设置单集语言与提纲，选好资料后生成、试听或下载 MP3。音色选项取决于当前配音模型。\n\n## 从其他设备访问\n\n在保存笔记本的电脑上保持 Nimi Home 和 Open Notebook 运行。用同一账号登录[网页版](https://open-notebook.nimi.xyz/)，再到电脑上允许连接。短暂断线时可以继续编辑当前对话草稿，重连后再发送。退出账号会关闭这台设备上的工作区。\n\n桌面端支持 Windows x64 和 Apple 芯片 Mac。Android 目前为开发版本。\n\n## 资料与费用\n\n笔记本、原始文件、聊天记录和音频保存在电脑的工作区里。导入链接时会访问对应网页。下载的文件保存在当前使用的设备上。云端模型可能收到所选文字、音频或图片并产生费用。引用答案前请核对来源。后台任务中断时，请先检查状态，再决定是否重新执行。\n\n本应用基于 Luis Novo 与贡献者以 MIT 许可发布的 [Open Notebook](https://github.com/lfnovo/open-notebook) 适配。[反馈问题](https://github.com/nimiplatform/open-notebook/issues)时请提供版本与复现步骤，分享截图或日志前去掉私人资料。\n",
+          "summary": "注重隐私的个人研究工作区：将论文、图表与笔记整理进本地笔记本，通过带引用的问答与跨资料检索核对依据，并将选定资料合成为多发言人播客。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "Research & Analysis"
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "1.15.3",
+        "size": 298585706,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
       },
-      {
-        "slot_id": "embed",
-        "capability_contract": "text.embed",
-        "required": false,
-        "label": "Semantic Search Embeddings"
-      },
-      {
-        "slot_id": "transcribe",
-        "capability_contract": "audio.transcribe",
-        "required": false,
-        "label": "Audio Transcription"
-      },
-      {
-        "slot_id": "speech",
-        "capability_contract": "audio.synthesize",
-        "required": false,
-        "label": "Podcast Narration"
+      "windows-x86_64": {
+        "version": "1.15.3",
+        "size": 353993800,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
       }
-    ],
-    "carriers": [
-      "native",
-      "web",
-      "mobile"
-    ],
-    "access_mode": "auth-required"
+    }
   }
 }

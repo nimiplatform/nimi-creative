@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "io.github.nimiplatform.paperless-ai",
   "slug": "paperless-ai",
   "publisher_id": "nimi-official",
@@ -46,50 +47,12 @@
       "runtime_kind": "native"
     }
   },
-  "displayed_version": "4.8.5",
-  "web": {
-    "url": "https://paperless-ai.nimi.xyz/",
-    "version": "4.8.5",
-    "client_id": "io.github.nimiplatform.paperless-ai.web",
-    "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "automatic"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": true,
-        "sensitive_data_categories": [
-          "health",
-          "financial",
-          "government-identifier"
-        ],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "optional",
-        "user_content_sharing": "private"
-      }
-    }
-  },
   "capabilities": [
     "document.ocr",
     "text.embed",
     "text.generate"
   ],
+  "primary_genre": "research-learning",
   "secondary_genres": [],
   "tag_ids": [
     "local-first",
@@ -97,58 +60,48 @@
     "text",
     "automation"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-14T18:41:36.467Z",
-  "updated_at": "2026-12-14T18:41:36.467Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/paperless-ai",
-  "safety_summary": {
-    "version": "4.8.5",
-    "declared": true
-  },
-  "primary_genre": "research-learning",
   "accent_color": "#25545C",
   "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T18:41:36.467Z",
+  "published_at": "2026-12-14T18:41:36.467Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/73a1a5ae0ec2cae90f33b5c953f0888af4c70e2154ef479567e83951a9be6649.png"
+      },
       "alt": {
         "en": "Paperless-AI leaf",
         "zh": "Paperless-AI 蓝色叶片标志"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/73a1a5ae0ec2cae90f33b5c953f0888af4c70e2154ef479567e83951a9be6649.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "Paperless-AI beside a sample invoice",
-        "zh": "Paperless-AI 与一张示例发票"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/829ed449bef9abf70f992861074cd9cb6cf9d732334dc12ba9cf48a19ff1916a.webp",
         "width": 1280,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/829ed449bef9abf70f992861074cd9cb6cf9d732334dc12ba9cf48a19ff1916a.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/829ed449bef9abf70f992861074cd9cb6cf9d732334dc12ba9cf48a19ff1916a.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/829ed449bef9abf70f992861074cd9cb6cf9d732334dc12ba9cf48a19ff1916a.w960.webp"
         }
+      },
+      "alt": {
+        "en": "Paperless-AI beside a sample invoice",
+        "zh": "Paperless-AI 与一张示例发票"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "A sample archive invoice",
-        "zh": "档案库中的示例发票"
-      },
       "default": {
-        "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/7cbb56815c3c192173af0c536416ed656b0f5e998ca9b97d762206a05fa0f611.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/7cbb56815c3c192173af0c536416ed656b0f5e998ca9b97d762206a05fa0f611.webp",
         "variants": {
           "w480": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/7cbb56815c3c192173af0c536416ed656b0f5e998ca9b97d762206a05fa0f611.w480.webp",
           "w960": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/7cbb56815c3c192173af0c536416ed656b0f5e998ca9b97d762206a05fa0f611.w960.webp"
@@ -157,13 +110,65 @@
       "focal_point": {
         "x": 0.76,
         "y": 0.53
+      },
+      "alt": {
+        "en": "A sample archive invoice",
+        "zh": "档案库中的示例发票"
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/paperless-ai",
+  "safety_summary": {
+    "version": "4.8.5",
+    "declared": true
+  },
+  "displayed_version": "4.8.5",
+  "web": {
+    "url": "https://paperless-ai.nimi.xyz/",
+    "version": "4.8.5",
+    "client_id": "io.github.nimiplatform.paperless-ai.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "automatic"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [
+          "health",
+          "financial",
+          "government-identifier"
+        ],
+        "telemetry": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "private"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -174,11 +179,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "io.github.nimiplatform.paperless-ai",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "research-learning",
     "secondary_genres": [],
@@ -188,14 +193,12 @@
       "text",
       "automation"
     ],
-    "accent_color": "#25545C",
-    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Paperless-AI",
-        "tagline": "Find answers in your document archive",
         "summary": "Organize scanned and digital documents, review suggested metadata and find the source for an answer.",
         "introduction_markdown": "# Paperless-AI\n\nPaperless-AI helps you find things in your documents. Keep files in the built-in archive on your PC or connect to an existing Paperless-ngx library. You can review suggested titles, tags and dates, search the archive and follow a chat answer back to its source document.\n\n## Getting started\n\nOpen the desktop app and create the first Paperless administrator account. Choose the built-in archive to try a sample document. To use Paperless-ngx, enter the address and access token for your own instance. Add a document with no sensitive information first. Review suggested changes before applying them. Automatic processing can write changes to the selected archive.\n\n## Models and Web access\n\nUse the Nimi button at the edge of the window. Choose text generation for classification and chat, text embeddings for semantic search and document OCR for searchable scans. Enable **Make searchable PDFs** in the archive OCR settings to keep the original and its searchable copy. The Versions tab offers the PDF.\n\nPrompt rules and workflows use the same text model as classification and chat. Review and save any suspended workflow that used a separate model. Previously saved prompt ratings keep the name of the model you tested.\n\nFor browser access, leave the PC app open. Create a personal archive API key with MCP and the permissions your browser needs. Enter it in **Web access** on the desktop. The key stays in the desktop session. In Nimi Home, allow the relevant archive operations for the Web client. In the browser you can search, ask questions and open cited documents. Choose **More results** to continue a search or **Read more** to continue a long document. You can keep one answer on the primary PC for up to 15 minutes, or clear it immediately. It reopens only while you can still read the cited documents.\n\n## Privacy and storage\n\nArchive files, SQLite databases and the search index are kept on the PC. Paperless-ngx keeps its own originals. Back up the archive and its configuration before switching PCs or profiles. External mail, WebDAV, sharing and workflows use the destinations you configure. Document text or page images can reach a model when you request analysis.\n\nIn the built-in archive settings you can choose where files are stored. Use the desktop app for uploads, workflows and library administration.\n\nPaperless-AI is distributed under the MIT license. See the [upstream guides](https://github.com/clusterzx/paperless-ai/tree/main/docs/guide) for archive features and the [Nimi fork](https://github.com/nimiplatform/paperless-ai/issues) for help with this edition.\n",
+        "tagline": "Find answers in your document archive",
         "highlights": [
           {
             "id": "read",
@@ -213,9 +216,9 @@
       },
       "zh": {
         "display_name": "Paperless-AI 文档档案库",
-        "tagline": "从自己的文档中找到有出处的答案",
         "summary": "整理扫描件和电子文档，审阅分类建议，打开回答所引用的原件。",
         "introduction_markdown": "# Paperless-AI\n\n你可以把合同、账单和扫描件保存在电脑上的内置档案库，也可以接入已有的 Paperless-ngx。选中文档后可以审阅建议的标题、标签和日期，或在问答结果中打开引用的原文。\n\n## 第一次使用\n\n打开桌面应用，创建 Paperless 档案管理员账号。选择内置档案库，导入一份不含敏感信息的样本文档。使用已有 Paperless-ngx 时，填写自己的实例地址和访问令牌。先审阅建议，再应用更改。开启自动处理后，应用可以直接修改所选档案库中的元数据。\n\n## 模型和网页接入\n\n点窗口边缘的 Nimi 按钮选择模型。文本生成用于分类和问答，文本嵌入用于语义检索，扫描文字识别用于生成可搜索的文档。到档案的 OCR 设置开启「Make searchable PDFs」，识别后即可从「Versions → PDF」下载带文字层的副本。\n\n提示词规则和工作流与分类、问答使用同一个文本模型。若先前单独指定过模型，请复核并保存已暂停的工作流。历史评分仍会保留测试时的模型名称。\n\n浏览器接入时，请保持主电脑的应用运行。在档案中创建个人 API 密钥，选择 MCP 和所需的档案权限，再在桌面「Web access」中启用。密钥只在本次桌面会话中使用。在 Nimi Home 中为网页客户端允许所需操作。网页端可搜索档案、提问和打开引用文档。点「更多结果」继续查找，点「继续阅读」查看长文的下一部分。你可以在主电脑保留一条回答，最多 15 分钟，也可以立即清除。仍有权读取所有引用文档时，网页才会重新打开该回答。\n\n## 数据与帮助\n\n内置档案的原件、SQLite 数据库和搜索索引保存在主电脑。Paperless-ngx 模式的原件保存在所连接的实例中。切换电脑或归档配置前，请备份档案和设置。邮件、WebDAV、共享和工作流会访问你设置的目的地。请求分析时，文档文字或页面图像可能交给所选模型处理。\n\n可在内置档案设置中另选文件存放位置。上传、工作流和库权限管理请使用桌面应用。\n\n原作由 Clusterzx 和 Paperless-AI 贡献者以 MIT 协议发布。档案使用方法请参阅[上游指南](https://github.com/clusterzx/paperless-ai/tree/main/docs/guide)，此版本的问题请提交到[项目问题页](https://github.com/nimiplatform/paperless-ai/issues)。\n",
+        "tagline": "从自己的文档中找到有出处的答案",
         "highlights": [
           {
             "id": "read",
@@ -234,43 +237,39 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/73a1a5ae0ec2cae90f33b5c953f0888af4c70e2154ef479567e83951a9be6649.png"
+        },
         "alt": {
           "en": "Paperless-AI leaf",
           "zh": "Paperless-AI 蓝色叶片标志"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/73a1a5ae0ec2cae90f33b5c953f0888af4c70e2154ef479567e83951a9be6649.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "Paperless-AI beside a sample invoice",
-          "zh": "Paperless-AI 与一张示例发票"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/829ed449bef9abf70f992861074cd9cb6cf9d732334dc12ba9cf48a19ff1916a.webp",
           "width": 1280,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/829ed449bef9abf70f992861074cd9cb6cf9d732334dc12ba9cf48a19ff1916a.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/829ed449bef9abf70f992861074cd9cb6cf9d732334dc12ba9cf48a19ff1916a.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/829ed449bef9abf70f992861074cd9cb6cf9d732334dc12ba9cf48a19ff1916a.w960.webp"
           }
+        },
+        "alt": {
+          "en": "Paperless-AI beside a sample invoice",
+          "zh": "Paperless-AI 与一张示例发票"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "A sample archive invoice",
-          "zh": "档案库中的示例发票"
-        },
         "default": {
-          "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/7cbb56815c3c192173af0c536416ed656b0f5e998ca9b97d762206a05fa0f611.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/7cbb56815c3c192173af0c536416ed656b0f5e998ca9b97d762206a05fa0f611.webp",
           "variants": {
             "w480": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/7cbb56815c3c192173af0c536416ed656b0f5e998ca9b97d762206a05fa0f611.w480.webp",
             "w960": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/7cbb56815c3c192173af0c536416ed656b0f5e998ca9b97d762206a05fa0f611.w960.webp"
@@ -279,28 +278,28 @@
         "focal_point": {
           "x": 0.76,
           "y": 0.53
+        },
+        "alt": {
+          "en": "A sample archive invoice",
+          "zh": "档案库中的示例发票"
         }
       },
       "showcase": [
         {
-          "alt": {
-            "en": "Invoice text beside its chat answer",
-            "zh": "发票原文与问答并排展示"
-          },
+          "id": "document",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/8a6b9b77a48f5730771daa9ea671b2965078b082f2ab29ff931da6c141e1c292.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/8a6b9b77a48f5730771daa9ea671b2965078b082f2ab29ff931da6c141e1c292.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/8a6b9b77a48f5730771daa9ea671b2965078b082f2ab29ff931da6c141e1c292.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/8a6b9b77a48f5730771daa9ea671b2965078b082f2ab29ff931da6c141e1c292.w960.webp"
             }
           },
-          "id": "document",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
           "title": {
             "en": "Read the original",
             "zh": "核对原件"
@@ -308,27 +307,27 @@
           "caption": {
             "en": "A document chat reads the amount and due date on a sample invoice.",
             "zh": "单文档问答读出示例发票的金额和到期日。"
+          },
+          "alt": {
+            "en": "Invoice text beside its chat answer",
+            "zh": "发票原文与问答并排展示"
           }
         },
         {
-          "alt": {
-            "en": "Archive answer with the source invoice card",
-            "zh": "档案问答与引用的发票卡片"
-          },
+          "id": "archive",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/2aa677d91f5bd38bd70ca754f4128b4e719c2fc16b41a25839e0fc08c6a25a54.webp",
             "width": 1600,
             "height": 900,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/2aa677d91f5bd38bd70ca754f4128b4e719c2fc16b41a25839e0fc08c6a25a54.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/2aa677d91f5bd38bd70ca754f4128b4e719c2fc16b41a25839e0fc08c6a25a54.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/2aa677d91f5bd38bd70ca754f4128b4e719c2fc16b41a25839e0fc08c6a25a54.w960.webp"
             }
           },
-          "id": "archive",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": true,
           "title": {
             "en": "Follow the citation",
             "zh": "查看引用来源"
@@ -336,27 +335,27 @@
           "caption": {
             "en": "A hybrid archive search returns an answer with its invoice citation.",
             "zh": "混合检索找出相关发票，回答中附有来源。"
+          },
+          "alt": {
+            "en": "Archive answer with the source invoice card",
+            "zh": "档案问答与引用的发票卡片"
           }
         },
         {
-          "alt": {
-            "en": "Paperless-AI web archive showing a cited answer and the original sample invoice text",
-            "zh": "Paperless-AI 网页档案并排显示带引用的回答与示例发票原文"
-          },
+          "id": "web-archive",
+          "kind": "poster",
+          "target_carrier": "hosted-web",
+          "is_fictional_sample": true,
           "default": {
-            "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/fb6f10bc68f6797c30c6da1d3610740216e06261000eb1901c88cf756a7099ac.webp",
             "width": 1440,
             "height": 810,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/fb6f10bc68f6797c30c6da1d3610740216e06261000eb1901c88cf756a7099ac.webp",
             "variants": {
               "w480": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/fb6f10bc68f6797c30c6da1d3610740216e06261000eb1901c88cf756a7099ac.w480.webp",
               "w960": "https://media.nimi.ai/io.github.nimiplatform.paperless-ai/fb6f10bc68f6797c30c6da1d3610740216e06261000eb1901c88cf756a7099ac.w960.webp"
             }
           },
-          "id": "web-archive",
-          "kind": "poster",
-          "target_carrier": "hosted-web",
-          "is_fictional_sample": true,
           "title": {
             "en": "Check an answer in your browser",
             "zh": "在浏览器核对回答"
@@ -364,20 +363,72 @@
           "caption": {
             "en": "Ask about a sample invoice and open the source text beside the answer.",
             "zh": "向档案询问示例发票，在回答旁打开所引用的文档文字。"
+          },
+          "alt": {
+            "en": "Paperless-AI web archive showing a cited answer and the original sample invoice text",
+            "zh": "Paperless-AI 网页档案并排显示带引用的回答与示例发票原文"
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#25545C",
+    "surface_tone": "light"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.paperless-ai",
     "version": "4.8.5",
+    "display_name": "Paperless-AI",
+    "summary": "Organize scanned and digital documents, review suggested metadata and find the source for an answer.",
     "readme_markdown": "# Paperless-AI\n\nPaperless-AI helps you find things in your documents. Keep files in the built-in archive on your PC or connect to an existing Paperless-ngx library. You can review suggested titles, tags and dates, search the archive and follow a chat answer back to its source document.\n\n## Getting started\n\nOpen the desktop app and create the first Paperless administrator account. Choose the built-in archive to try a sample document. To use Paperless-ngx, enter the address and access token for your own instance. Add a document with no sensitive information first. Review suggested changes before applying them. Automatic processing can write changes to the selected archive.\n\n## Models and Web access\n\nUse the Nimi button at the edge of the window. Choose text generation for classification and chat, text embeddings for semantic search and document OCR for searchable scans. Enable **Make searchable PDFs** in the archive OCR settings to keep the original and its searchable copy. The Versions tab offers the PDF.\n\nPrompt rules and workflows use the same text model as classification and chat. Review and save any suspended workflow that used a separate model. Previously saved prompt ratings keep the name of the model you tested.\n\nFor browser access, leave the PC app open. Create a personal archive API key with MCP and the permissions your browser needs. Enter it in **Web access** on the desktop. The key stays in the desktop session. In Nimi Home, allow the relevant archive operations for the Web client. In the browser you can search, ask questions and open cited documents. Choose **More results** to continue a search or **Read more** to continue a long document. You can keep one answer on the primary PC for up to 15 minutes, or clear it immediately. It reopens only while you can still read the cited documents.\n\n## Privacy and storage\n\nArchive files, SQLite databases and the search index are kept on the PC. Paperless-ngx keeps its own originals. Back up the archive and its configuration before switching PCs or profiles. External mail, WebDAV, sharing and workflows use the destinations you configure. Document text or page images can reach a model when you request analysis.\n\nIn the built-in archive settings you can choose where files are stored. Use the desktop app for uploads, workflows and library administration.\n\nPaperless-AI is distributed under the MIT license. See the [upstream guides](https://github.com/clusterzx/paperless-ai/tree/main/docs/guide) for archive features and the [Nimi fork](https://github.com/nimiplatform/paperless-ai/issues) for help with this edition.\n",
     "release_notes_markdown": "# Paperless-AI 4.8.5 for Nimi\n\n- Prevent a library storage directory from being selected as an import folder when its path uses a linked parent directory.\n- Use Nimi Center to select models for document classification and chat, archive embeddings and local OCR.\n- Filter documents by custom fields. Review the proposed title, tags and dates before applying changes.\n- Prepare OCR in Nimi Home, then select the recognition languages available on your PC. Vision transcription also offers page size and temperature controls.\n\nUse a separate archive account for Paperless-AI. Sharing the archive with a browser requires permission and uses the access granted by your Paperless key.\n",
-    "author": "Clusterzx and Paperless-AI contributors",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2024 clusterzx\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
+    "author": "Clusterzx and Paperless-AI contributors",
+    "homepage_url": "https://github.com/nimiplatform/paperless-ai",
+    "support_url": "https://github.com/nimiplatform/paperless-ai/issues",
+    "carriers": [
+      "native",
+      "web"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume",
+      "integration.provide",
+      "integration.consume"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Analyze documents, suggest metadata, answer archive questions and transcribe scans.",
+        "label": "Classification & Chat",
+        "required": true,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "text.embed",
+        "description": "Embedding model for semantic search across indexed archive passages.",
+        "label": "Archive Embeddings",
+        "required": false,
+        "slot_id": "embed"
+      },
+      {
+        "capability_contract": "document.ocr",
+        "description": "Extract text and word positions from scanned PDFs and images.",
+        "label": "Document OCR",
+        "required": false,
+        "slot_id": "ocr"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "text.embed",
+      "document.ocr"
+    ],
     "storage_policy": {
       "kind": "app-owned-os-storage",
       "os_storage_disclosure": [
@@ -393,37 +444,26 @@
         }
       ]
     },
-    "app_access": [
-      "runtime.consume",
-      "integration.provide",
-      "integration.consume"
-    ],
-    "capability_contract_refs": [
-      "text.generate",
-      "text.embed",
-      "document.ocr"
-    ],
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "absent",
             "exposure": "publishable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "automatic"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": true,
         "sensitive_data_categories": [
           "health",
@@ -431,10 +471,11 @@
           "government-identifier"
         ],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "optional",
         "user_content_sharing": "private"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -442,40 +483,31 @@
       "locales": {
         "en": {
           "display_name": "Paperless-AI",
-          "summary": "Organize scanned and digital documents, review suggested metadata and find the source for an answer.",
-          "introduction_markdown": "# Paperless-AI\n\nPaperless-AI helps you find things in your documents. Keep files in the built-in archive on your PC or connect to an existing Paperless-ngx library. You can review suggested titles, tags and dates, search the archive and follow a chat answer back to its source document.\n\n## Getting started\n\nOpen the desktop app and create the first Paperless administrator account. Choose the built-in archive to try a sample document. To use Paperless-ngx, enter the address and access token for your own instance. Add a document with no sensitive information first. Review suggested changes before applying them. Automatic processing can write changes to the selected archive.\n\n## Models and Web access\n\nUse the Nimi button at the edge of the window. Choose text generation for classification and chat, text embeddings for semantic search and document OCR for searchable scans. Enable **Make searchable PDFs** in the archive OCR settings to keep the original and its searchable copy. The Versions tab offers the PDF.\n\nPrompt rules and workflows use the same text model as classification and chat. Review and save any suspended workflow that used a separate model. Previously saved prompt ratings keep the name of the model you tested.\n\nFor browser access, leave the PC app open. Create a personal archive API key with MCP and the permissions your browser needs. Enter it in **Web access** on the desktop. The key stays in the desktop session. In Nimi Home, allow the relevant archive operations for the Web client. In the browser you can search, ask questions and open cited documents. Choose **More results** to continue a search or **Read more** to continue a long document. You can keep one answer on the primary PC for up to 15 minutes, or clear it immediately. It reopens only while you can still read the cited documents.\n\n## Privacy and storage\n\nArchive files, SQLite databases and the search index are kept on the PC. Paperless-ngx keeps its own originals. Back up the archive and its configuration before switching PCs or profiles. External mail, WebDAV, sharing and workflows use the destinations you configure. Document text or page images can reach a model when you request analysis.\n\nIn the built-in archive settings you can choose where files are stored. Use the desktop app for uploads, workflows and library administration.\n\nPaperless-AI is distributed under the MIT license. See the [upstream guides](https://github.com/clusterzx/paperless-ai/tree/main/docs/guide) for archive features and the [Nimi fork](https://github.com/nimiplatform/paperless-ai/issues) for help with this edition.\n"
+          "introduction_markdown": "# Paperless-AI\n\nPaperless-AI helps you find things in your documents. Keep files in the built-in archive on your PC or connect to an existing Paperless-ngx library. You can review suggested titles, tags and dates, search the archive and follow a chat answer back to its source document.\n\n## Getting started\n\nOpen the desktop app and create the first Paperless administrator account. Choose the built-in archive to try a sample document. To use Paperless-ngx, enter the address and access token for your own instance. Add a document with no sensitive information first. Review suggested changes before applying them. Automatic processing can write changes to the selected archive.\n\n## Models and Web access\n\nUse the Nimi button at the edge of the window. Choose text generation for classification and chat, text embeddings for semantic search and document OCR for searchable scans. Enable **Make searchable PDFs** in the archive OCR settings to keep the original and its searchable copy. The Versions tab offers the PDF.\n\nPrompt rules and workflows use the same text model as classification and chat. Review and save any suspended workflow that used a separate model. Previously saved prompt ratings keep the name of the model you tested.\n\nFor browser access, leave the PC app open. Create a personal archive API key with MCP and the permissions your browser needs. Enter it in **Web access** on the desktop. The key stays in the desktop session. In Nimi Home, allow the relevant archive operations for the Web client. In the browser you can search, ask questions and open cited documents. Choose **More results** to continue a search or **Read more** to continue a long document. You can keep one answer on the primary PC for up to 15 minutes, or clear it immediately. It reopens only while you can still read the cited documents.\n\n## Privacy and storage\n\nArchive files, SQLite databases and the search index are kept on the PC. Paperless-ngx keeps its own originals. Back up the archive and its configuration before switching PCs or profiles. External mail, WebDAV, sharing and workflows use the destinations you configure. Document text or page images can reach a model when you request analysis.\n\nIn the built-in archive settings you can choose where files are stored. Use the desktop app for uploads, workflows and library administration.\n\nPaperless-AI is distributed under the MIT license. See the [upstream guides](https://github.com/clusterzx/paperless-ai/tree/main/docs/guide) for archive features and the [Nimi fork](https://github.com/nimiplatform/paperless-ai/issues) for help with this edition.\n",
+          "summary": "Organize scanned and digital documents, review suggested metadata and find the source for an answer."
         },
         "zh": {
           "display_name": "Paperless-AI 文档档案库",
-          "summary": "整理扫描件和电子文档，审阅分类建议，打开回答所引用的原件。",
-          "introduction_markdown": "# Paperless-AI\n\n你可以把合同、账单和扫描件保存在电脑上的内置档案库，也可以接入已有的 Paperless-ngx。选中文档后可以审阅建议的标题、标签和日期，或在问答结果中打开引用的原文。\n\n## 第一次使用\n\n打开桌面应用，创建 Paperless 档案管理员账号。选择内置档案库，导入一份不含敏感信息的样本文档。使用已有 Paperless-ngx 时，填写自己的实例地址和访问令牌。先审阅建议，再应用更改。开启自动处理后，应用可以直接修改所选档案库中的元数据。\n\n## 模型和网页接入\n\n点窗口边缘的 Nimi 按钮选择模型。文本生成用于分类和问答，文本嵌入用于语义检索，扫描文字识别用于生成可搜索的文档。到档案的 OCR 设置开启「Make searchable PDFs」，识别后即可从「Versions → PDF」下载带文字层的副本。\n\n提示词规则和工作流与分类、问答使用同一个文本模型。若先前单独指定过模型，请复核并保存已暂停的工作流。历史评分仍会保留测试时的模型名称。\n\n浏览器接入时，请保持主电脑的应用运行。在档案中创建个人 API 密钥，选择 MCP 和所需的档案权限，再在桌面「Web access」中启用。密钥只在本次桌面会话中使用。在 Nimi Home 中为网页客户端允许所需操作。网页端可搜索档案、提问和打开引用文档。点「更多结果」继续查找，点「继续阅读」查看长文的下一部分。你可以在主电脑保留一条回答，最多 15 分钟，也可以立即清除。仍有权读取所有引用文档时，网页才会重新打开该回答。\n\n## 数据与帮助\n\n内置档案的原件、SQLite 数据库和搜索索引保存在主电脑。Paperless-ngx 模式的原件保存在所连接的实例中。切换电脑或归档配置前，请备份档案和设置。邮件、WebDAV、共享和工作流会访问你设置的目的地。请求分析时，文档文字或页面图像可能交给所选模型处理。\n\n可在内置档案设置中另选文件存放位置。上传、工作流和库权限管理请使用桌面应用。\n\n原作由 Clusterzx 和 Paperless-AI 贡献者以 MIT 协议发布。档案使用方法请参阅[上游指南](https://github.com/clusterzx/paperless-ai/tree/main/docs/guide)，此版本的问题请提交到[项目问题页](https://github.com/nimiplatform/paperless-ai/issues)。\n"
+          "introduction_markdown": "# Paperless-AI\n\n你可以把合同、账单和扫描件保存在电脑上的内置档案库，也可以接入已有的 Paperless-ngx。选中文档后可以审阅建议的标题、标签和日期，或在问答结果中打开引用的原文。\n\n## 第一次使用\n\n打开桌面应用，创建 Paperless 档案管理员账号。选择内置档案库，导入一份不含敏感信息的样本文档。使用已有 Paperless-ngx 时，填写自己的实例地址和访问令牌。先审阅建议，再应用更改。开启自动处理后，应用可以直接修改所选档案库中的元数据。\n\n## 模型和网页接入\n\n点窗口边缘的 Nimi 按钮选择模型。文本生成用于分类和问答，文本嵌入用于语义检索，扫描文字识别用于生成可搜索的文档。到档案的 OCR 设置开启「Make searchable PDFs」，识别后即可从「Versions → PDF」下载带文字层的副本。\n\n提示词规则和工作流与分类、问答使用同一个文本模型。若先前单独指定过模型，请复核并保存已暂停的工作流。历史评分仍会保留测试时的模型名称。\n\n浏览器接入时，请保持主电脑的应用运行。在档案中创建个人 API 密钥，选择 MCP 和所需的档案权限，再在桌面「Web access」中启用。密钥只在本次桌面会话中使用。在 Nimi Home 中为网页客户端允许所需操作。网页端可搜索档案、提问和打开引用文档。点「更多结果」继续查找，点「继续阅读」查看长文的下一部分。你可以在主电脑保留一条回答，最多 15 分钟，也可以立即清除。仍有权读取所有引用文档时，网页才会重新打开该回答。\n\n## 数据与帮助\n\n内置档案的原件、SQLite 数据库和搜索索引保存在主电脑。Paperless-ngx 模式的原件保存在所连接的实例中。切换电脑或归档配置前，请备份档案和设置。邮件、WebDAV、共享和工作流会访问你设置的目的地。请求分析时，文档文字或页面图像可能交给所选模型处理。\n\n可在内置档案设置中另选文件存放位置。上传、工作流和库权限管理请使用桌面应用。\n\n原作由 Clusterzx 和 Paperless-AI 贡献者以 MIT 协议发布。档案使用方法请参阅[上游指南](https://github.com/clusterzx/paperless-ai/tree/main/docs/guide)，此版本的问题请提交到[项目问题页](https://github.com/nimiplatform/paperless-ai/issues)。\n",
+          "summary": "整理扫描件和电子文档，审阅分类建议，打开回答所引用的原件。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "Classification & Chat"
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "4.8.5",
+        "size": 180090387,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
       },
-      {
-        "slot_id": "embed",
-        "capability_contract": "text.embed",
-        "required": false,
-        "label": "Archive Embeddings"
-      },
-      {
-        "slot_id": "ocr",
-        "capability_contract": "document.ocr",
-        "required": false,
-        "label": "Document OCR"
+      "windows-x86_64": {
+        "version": "4.8.5",
+        "size": 217389084,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
       }
-    ],
-    "carriers": [
-      "native",
-      "web"
-    ],
-    "access_mode": "auth-required"
+    }
   }
 }

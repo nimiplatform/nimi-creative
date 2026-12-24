@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "app_id": "nimi.realm-world-studio",
   "slug": "realm-world-studio",
   "publisher_id": "nimi-official",
@@ -38,103 +39,59 @@
       "runtime_kind": "managed-web"
     }
   },
-  "displayed_version": "0.1.10",
-  "web": {
-    "url": "https://realm-world-studio.nimi.xyz/",
-    "version": "0.1.10",
-    "client_id": "nimi.realm-world-studio.web",
-    "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
-      "ai": {
-        "direct_interaction": true,
-        "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
-        "outputs": [
-          {
-            "modality": "text",
-            "exposure": "publishable",
-            "in_product_notice": "absent",
-            "export_visible_marking": "absent",
-            "machine_readable_marking": "absent",
-            "publication_control": "user-confirmed"
-          }
-        ]
-      },
-      "data_practices": {
-        "publisher_direct_external_network": false,
-        "sensitive_data_categories": [],
-        "telemetry": [],
-        "commercial_features": [],
-        "third_party_account": "none",
-        "user_content_sharing": "public"
-      }
-    }
-  },
   "capabilities": [
     "text.generate"
   ],
+  "primary_genre": "creative-studio",
   "secondary_genres": [],
   "tag_ids": [
     "creativity",
     "text",
     "editing"
   ],
-  "active_revision": 1,
-  "published_at": "2026-12-14T18:31:29.046Z",
-  "updated_at": "2026-12-14T18:31:29.046Z",
-  "blocked": false,
-  "license": "MIT",
-  "repository": "https://github.com/nimiplatform/nimiapp-realm-world-studio",
-  "safety_summary": {
-    "version": "0.1.10",
-    "declared": true
-  },
-  "primary_genre": "creative-studio",
   "accent_color": "#4258B8",
   "surface_tone": "light",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-14T18:31:29.046Z",
+  "published_at": "2026-12-14T18:31:29.046Z",
+  "blocked": false,
   "media": {
     "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/nimi.realm-world-studio/e64aedb23bab3cc3772e43eeb579517c116f4b27c69ff3a430c570c0f64bfab6.png"
+      },
       "alt": {
         "en": "Realm World Studio",
         "zh": "Realm World Studio",
         "zh-CN": "Realm World Studio"
-      },
-      "default": {
-        "url": "https://media.nimi.ai/nimi.realm-world-studio/e64aedb23bab3cc3772e43eeb579517c116f4b27c69ff3a430c570c0f64bfab6.png",
-        "width": 512,
-        "height": 512,
-        "media_type": "image/png"
       }
     },
     "capsule_wide": {
-      "alt": {
-        "en": "A hand draws a coastline on a map as an island city rises from the paper beside a compass.",
-        "zh": "罗盘旁，一只手在地图上勾勒海岸线，岛城从纸面上拔地而起。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/nimi.realm-world-studio/7397163e0e400cc414d72616d89796704f81ab492c6c5a0dec6348e82e2a5be7.webp",
         "width": 1600,
         "height": 900,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.realm-world-studio/7397163e0e400cc414d72616d89796704f81ab492c6c5a0dec6348e82e2a5be7.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimi.realm-world-studio/7397163e0e400cc414d72616d89796704f81ab492c6c5a0dec6348e82e2a5be7.w480.webp",
           "w960": "https://media.nimi.ai/nimi.realm-world-studio/7397163e0e400cc414d72616d89796704f81ab492c6c5a0dec6348e82e2a5be7.w960.webp"
         }
+      },
+      "alt": {
+        "en": "A hand draws a coastline on a map as an island city rises from the paper beside a compass.",
+        "zh": "罗盘旁，一只手在地图上勾勒海岸线，岛城从纸面上拔地而起。"
       }
     },
     "hero_banner": {
-      "alt": {
-        "en": "Sailboats pass beneath bridges that join white cliffside towns along a blue coast.",
-        "zh": "拱桥连起悬崖上的白色小镇，帆船在蔚蓝的海湾里穿行。"
-      },
       "default": {
-        "url": "https://media.nimi.ai/nimi.realm-world-studio/5137f25be8b54d6cdcf96c22f9c2d9d12b31227a1ebc90595f4df41f13e81d3a.webp",
         "width": 1680,
         "height": 720,
         "media_type": "image/webp",
+        "url": "https://media.nimi.ai/nimi.realm-world-studio/5137f25be8b54d6cdcf96c22f9c2d9d12b31227a1ebc90595f4df41f13e81d3a.webp",
         "variants": {
           "w480": "https://media.nimi.ai/nimi.realm-world-studio/5137f25be8b54d6cdcf96c22f9c2d9d12b31227a1ebc90595f4df41f13e81d3a.w480.webp",
           "w960": "https://media.nimi.ai/nimi.realm-world-studio/5137f25be8b54d6cdcf96c22f9c2d9d12b31227a1ebc90595f4df41f13e81d3a.w960.webp"
@@ -143,13 +100,61 @@
       "focal_point": {
         "x": 0.72,
         "y": 0.44
+      },
+      "alt": {
+        "en": "Sailboats pass beneath bridges that join white cliffside towns along a blue coast.",
+        "zh": "拱桥连起悬崖上的白色小镇，帆船在蔚蓝的海湾里穿行。"
       }
     }
   },
-  "schema_version": 2,
+  "license": "MIT",
+  "repository": "https://github.com/nimiplatform/nimiapp-realm-world-studio",
+  "safety_summary": {
+    "version": "0.1.10",
+    "declared": true
+  },
+  "displayed_version": "0.1.10",
+  "web": {
+    "url": "https://realm-world-studio.nimi.xyz/",
+    "version": "0.1.10",
+    "client_id": "nimi.realm-world-studio.web",
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "user-confirmed"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": false,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "public"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    }
+  },
   "detail_status": "published",
   "publisher": {
+    "schema_version": 2,
     "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
     "display_name": {
       "en": "Nimi",
       "zh": "Nimi 官方"
@@ -160,11 +165,11 @@
     },
     "website_url": "https://nimi.ai",
     "support_url": "https://github.com/nimiplatform",
-    "verification_tier": "first-party"
+    "verification_tier": "first-party",
+    "avatar": null
   },
   "storefront": {
     "app_id": "nimi.realm-world-studio",
-    "rev": 1,
     "default_locale": "en",
     "primary_genre": "creative-studio",
     "secondary_genres": [],
@@ -173,14 +178,12 @@
       "text",
       "editing"
     ],
-    "accent_color": "#4258B8",
-    "surface_tone": "light",
     "locales": {
       "en": {
         "display_name": "Realm World Studio",
-        "tagline": "Sketch a place, write its rules and meet the people who live there.",
         "summary": "Co-create world settings and character concepts with AI, review drafts, and create and organize your own Realm worlds.",
         "introduction_markdown": "# Realm World Studio User Guide\n\nDraft a world, describe its rules and places, and create characters who live there. You can write by hand or review suggestions before adding them to your draft.\n\n---\n\n## Workflow Overview\n\n### 1. Start from an Idea\n\n- Open **Create a world**, write a premise (for example, *\"an archipelago suspended above a sea of clouds by acoustic resonance\"*), and choose **Create draft**. You can also choose **Start with a blank page** to open the notebook directly.\n- Write settings in the notebook, or open **AI coauthor** and choose **Develop the world** to generate candidate suggestions. When ready, go to **Review & save** to save your world to Realm.\n- Use **Drafts** to find unfinished notebooks by name or idea. **My worlds** lists up to 50 recent worlds loaded from Realm, with search, visibility filtering, and sorting by last updated time or name.\n\n### 2. Refine the World Notebook\n\n- The notebook is organized into four core sections:\n  - **Core concept**: the world's atmosphere, era, and genre tone.\n  - **Rules & laws**: governing principles, taboos, and their costs.\n  - **Places & geography**: defining landmarks, cities, or ruins.\n  - **World characters**: key character concepts rooted in the world.\n- AI suggestions never overwrite your manuscript automatically. Review each suggestion and choose **Use this** selectively so only the ideas you approve enter your draft.\n\n### 3. Check Consistency and Rule Conflicts\n\n- Ask focused review questions (for example, *\"Do these two rules conflict under extreme conditions?\"* or *\"Give the leads of these two factions competing goals\"*).\n- Use AI consistency checks to spot contradictions and strengthen internal coherence.\n\n### 4. Review and Save to Realm\n\n- Inspect the full world on **Review & save** and choose its visibility (private by default).\n- Once confirmed, save the world as a canonical `WorldCore` record in Realm (saving writes only your world record and does not automatically publish it publicly). After saving the world, you can open its character concepts to review behavior declarations and save them as canonical **world characters**.\n\n---\n\n## Model & Configuration Requirements\n\nFor suggestions, choose a text model in **Nimi Center → AI Models**. If a model is missing, use **Choose text model**, then retry when ready. Wait for your draft to finish saving before you disconnect or sign out. Model installation and shared cloud connectors are managed in Nimi Home.\n\n- **`text.generate` (Text Generation)**: used for world development, rule refinement, character concepts, and consistency reviews.\n\n---\n\n## Local Data, Privacy & Limitations\n\n- **Local drafts & AI routing**: Drafts, AI proposals, and character concepts are stored in App private storage on the host PC serving your Runtime. Avoid editing the same draft in multiple windows at once, as edits are not merged automatically. UI language preference stored in browser local storage holds only non-sensitive preference state and may persist after uninstalling the App. AI coauthoring requires a configured text model; when using a Cloud route, the context needed for that request is sent to the selected provider.\n- **Realm sync & storage**: Reading and saving Realm records requires an active Runtime connection. Submissions use your current Nimi account; wait for Realm to confirm the save before proceeding.\n- **Account & connection**: The Desktop app opens from Nimi Home and follows the active Nimi account. The Web app opens from its app page (`https://nimi.ai/apps/realm-world-studio`), signs in through Nimi's official page, and connects to your account's primary Runtime without a separate studio account. Your PC Home and primary Runtime must stay running and reachable; the first connection from a new website origin requires one-time confirmation in Nimi Home (**Settings → Account Security → Remote access**).\n- **Creation eligibility**: Signing in to Nimi and opening the App does not automatically grant world-creation permission; Realm verifies your current account's eligibility before creating or updating a world.\n- **Disconnect & sign-out**: Losing connection or identity withdraws the private workspace without replaying AI or Realm writes; reconnecting loads saved records from storage. Closing the browser tab does not stop your PC Runtime, and a closed Studio window cannot receive open-draft requests.\n",
+        "tagline": "Sketch a place, write its rules and meet the people who live there.",
         "highlights": [
           {
             "id": "premise",
@@ -204,9 +207,9 @@
       },
       "zh": {
         "display_name": "Realm World Studio",
-        "tagline": "想象一个地方，写下它的规则，再认识住在那里的人。",
         "summary": "与 AI 共创世界设定与角色构想，审阅草稿，创建并整理自己的 Realm 世界。",
         "introduction_markdown": "# Realm World Studio 世界工坊\n\n一座以记忆为货币的城市，谁会是最富有的人？在世界工坊里，你可以从这样一个念头开始，写下规则、地点和角色，逐渐整理成一本世界手册。\n\n## 写下第一个世界\n\n1. 打开「创建世界」，写下灵感或选用下方的提示，点「创建草稿」。想直接写设定，也可以点「从空白开始」。\n2. 在手册里填写核心概念、规则与定律、地点与地理，记下生活在这里的角色。下次打开「创作草稿」，可以按名称或灵感找回手册。\n3. 想听听其他思路时，打开「AI 共创」，点「完善世界」。也可以提出具体问题，例如「如果记忆可以买卖，证人该怎么作证？」检查建议，挑选喜欢的内容加入草稿。\n4. 打开「审阅与保存」，检查设定和可见范围。默认是私密。确认保存后，请等 Realm 返回结果。世界保存成功后，可以继续审阅角色构想，逐个保存为世界角色。\n\n在「我的世界」中，可以搜索最近载入的最多 50 个世界，按可见范围筛选，或按名称和更新时间排序。要修改已经保存的世界，请先打开它，再点「起草修订版」。\n\n## 连接和模型\n\n桌面版从 Nimi Home 打开，使用当前账号。网页版从 [应用主页](https://nimi.ai/apps/realm-world-studio) 进入，通过 Nimi 官方页面登录。请保持主电脑上的 Nimi Home 和主 Runtime 运行且可以连接。新网站来源首次接入时，在主电脑的 **Settings → Account Security → Remote access** 中核对并允许连接。\n\n手写设定不需要调用模型。使用共创或一致性检查前，在 **Nimi Center → AI 模型** 选择文字模型。如果缺少模型，可点「选择文字模型」，或前往 Nimi Home 安装模型、连接云端服务。选择云端模型时，本次请求需要的设定会发给所选服务商。\n\n## 保存与隐私\n\n草稿、AI 建议和角色构想保存在提供 Runtime 的电脑上，使用应用私有存储。请避免在多个窗口同时编辑同一篇草稿，修改不会自动合并。语言偏好保存在浏览器本地，卸载应用后可能保留。\n\n读取和保存 Realm 记录需要连接 Runtime。Realm 会核对当前账号是否有资格创建或修改该世界。保存不会自动将世界公开。\n\n请等草稿保存完毕再退出。断线或登录失效时，私有工作区会收起。重新连接后会读取已保存的内容，之前的 AI 请求和写入操作不会自动重发。关闭网页后，电脑上的 Runtime 仍会运行，已关闭的窗口无法接收打开草稿的请求。\n",
+        "tagline": "想象一个地方，写下它的规则，再认识住在那里的人。",
         "highlights": [
           {
             "id": "premise",
@@ -230,9 +233,9 @@
       },
       "zh-CN": {
         "display_name": "Realm World Studio",
-        "tagline": "想象一个地方，写下它的规则，再认识住在那里的人。",
         "summary": "与 AI 共创世界设定与角色构想，审阅草稿，创建并整理自己的 Realm 世界。",
         "introduction_markdown": "# Realm World Studio (世界工坊) 使用指南\n\n从一条规则、一个地方或一个角色开始，写下世界设定。你可以自己写，也可以先查看共创建议，逐条决定是否加入草稿。\n\n---\n\n## 创作流程概览\n\n### 1. 从一个灵感念头开始\n\n- 进入「创建世界」，写下一句灵感，例如“一片靠声波共振悬浮在云海上的群岛”，再点击「创建草稿」。也可以点击「从空白开始」，直接打开手册。\n- 在草稿中写下设定，或到「AI 共创」点击「完善世界」获取建议。准备好后，到「审阅与保存」将设定保存至 Realm。\n- 在「创作草稿」可按名称或灵感找到未完成的手册。「我的世界」展示从 Realm 读取的最多 50 个世界，可以在这些记录中搜索、按可见范围筛选，以及按更新时间或名称排序。\n\n### 2. 世界手册细化\n- 手册分为四大模块：\n  - **核心概念**：世界的气质、历史时代与美学基调。\n  - **规则与定律**：主导这个世界运行的法则、禁忌或代价。\n  - **地点与地理**：具有标志性的地貌、城邦或遗迹。\n  - **世界角色**：生活在这个世界中的关键人物设定。\n- AI 的建议不会自动覆盖你的正文。你可以逐项点击**「加入草稿」**，在此基础上自由修改与打磨，只保留自己认可的设定。\n\n### 3. 一致性检查与规则冲突推敲\n- 提出具体的审阅问题（例如：“这两条规则在极端情况下是否有矛盾？”或“给这两个势力的主角设定相互冲突的目标”）。\n- 让 AI 协助排查逻辑漏洞，检验世界观的自洽性。\n\n### 4. 审阅并保存至 Realm\n- 在「审阅与保存」页面检查世界全貌，并设置可见范围（默认为私密）。\n- 确认无误后，即可将世界设定保存为 Realm 中的 `WorldCore` 记录（保存仅写入你的设定记录，不会自动公开收录）。世界保存成功后，你还可以继续将手册中的角色构想正式保存为**世界角色**。\n\n---\n\n## 模型与配置要求\n\n使用共创建议时，在 **Nimi Center → AI 模型** 中选择文字模型。遇到缺少模型的提示时，点「选择文字模型」，选好后再重试。在主电脑的 Nimi Home 中安装模型或连接云端服务。\n\n- **`text.generate`（文本生成）**：用于世界观展开、法则推敲、角色构思与一致性检查。\n\n---\n\n## 本地数据与隐私\n\n- **本地草稿与 AI 路由**：草稿、AI 建议与角色构思保存在提供服务的 PC 的 App 私有存储中。请避免同时用多个页面编辑同一草稿，修改不会自动合并。桌面受管容器技术目录中的界面语言偏好（浏览器本地存储）仅保存非敏感偏好，卸载应用后可能保留。使用 AI 共创时需确保所选模型能力可用；若选择 Cloud 路由，当次共创所需的上下文会发送给所选服务商。\n- **Realm 同步与存储说明**：读取与保存 Realm 记录需保持服务连接。设定通过当前账号提交；确认 Realm 返回保存成功后，再继续后续操作。\n\n- **账号与连接**：桌面版从 Nimi Home 打开并跟随当前账号；网页版从应用主页（https://nimi.ai/apps/realm-world-studio）进入，通过 Nimi 官方页面登录并连接此账号的主 Runtime，无需另建工坊账号。PC Home 和主 Runtime 必须保持运行并能直连；新网站来源首次接入需要在主 PC 的 Nimi Home（Settings → Account Security → Remote access）核对并允许一次。\n- **创建资格**：Nimi 登录和应用接入不自动授予世界创建资格；是否可以创建或修改某个世界，由 Realm 检查当前账号权限。\n- **断开与退出**：请等草稿保存完毕后再断开或退出。连接或身份失效会撤下私有视图，重新连接读取已保存内容；不会重放 AI 或 Realm 写入。网页关闭不会停止 PC Runtime，已关闭的工坊也不能继续接收打开草稿请求。\n",
+        "tagline": "想象一个地方，写下它的规则，再认识住在那里的人。",
         "highlights": [
           {
             "id": "premise",
@@ -257,44 +260,40 @@
     },
     "media": {
       "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/nimi.realm-world-studio/e64aedb23bab3cc3772e43eeb579517c116f4b27c69ff3a430c570c0f64bfab6.png"
+        },
         "alt": {
           "en": "Realm World Studio",
           "zh": "Realm World Studio",
           "zh-CN": "Realm World Studio"
-        },
-        "default": {
-          "url": "https://media.nimi.ai/nimi.realm-world-studio/e64aedb23bab3cc3772e43eeb579517c116f4b27c69ff3a430c570c0f64bfab6.png",
-          "width": 512,
-          "height": 512,
-          "media_type": "image/png"
         }
       },
       "capsule_wide": {
-        "alt": {
-          "en": "A hand draws a coastline on a map as an island city rises from the paper beside a compass.",
-          "zh": "罗盘旁，一只手在地图上勾勒海岸线，岛城从纸面上拔地而起。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/nimi.realm-world-studio/7397163e0e400cc414d72616d89796704f81ab492c6c5a0dec6348e82e2a5be7.webp",
           "width": 1600,
           "height": 900,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.realm-world-studio/7397163e0e400cc414d72616d89796704f81ab492c6c5a0dec6348e82e2a5be7.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimi.realm-world-studio/7397163e0e400cc414d72616d89796704f81ab492c6c5a0dec6348e82e2a5be7.w480.webp",
             "w960": "https://media.nimi.ai/nimi.realm-world-studio/7397163e0e400cc414d72616d89796704f81ab492c6c5a0dec6348e82e2a5be7.w960.webp"
           }
+        },
+        "alt": {
+          "en": "A hand draws a coastline on a map as an island city rises from the paper beside a compass.",
+          "zh": "罗盘旁，一只手在地图上勾勒海岸线，岛城从纸面上拔地而起。"
         }
       },
       "hero_banner": {
-        "alt": {
-          "en": "Sailboats pass beneath bridges that join white cliffside towns along a blue coast.",
-          "zh": "拱桥连起悬崖上的白色小镇，帆船在蔚蓝的海湾里穿行。"
-        },
         "default": {
-          "url": "https://media.nimi.ai/nimi.realm-world-studio/5137f25be8b54d6cdcf96c22f9c2d9d12b31227a1ebc90595f4df41f13e81d3a.webp",
           "width": 1680,
           "height": 720,
           "media_type": "image/webp",
+          "url": "https://media.nimi.ai/nimi.realm-world-studio/5137f25be8b54d6cdcf96c22f9c2d9d12b31227a1ebc90595f4df41f13e81d3a.webp",
           "variants": {
             "w480": "https://media.nimi.ai/nimi.realm-world-studio/5137f25be8b54d6cdcf96c22f9c2d9d12b31227a1ebc90595f4df41f13e81d3a.w480.webp",
             "w960": "https://media.nimi.ai/nimi.realm-world-studio/5137f25be8b54d6cdcf96c22f9c2d9d12b31227a1ebc90595f4df41f13e81d3a.w960.webp"
@@ -303,19 +302,23 @@
         "focal_point": {
           "x": 0.72,
           "y": 0.44
+        },
+        "alt": {
+          "en": "Sailboats pass beneath bridges that join white cliffside towns along a blue coast.",
+          "zh": "拱桥连起悬崖上的白色小镇，帆船在蔚蓝的海湾里穿行。"
         }
       },
       "showcase": [
         {
-          "alt": {
-            "en": "The Create a world page offers three prompts beneath a space for your idea, including a teahouse between two worlds.",
-            "zh": "创建世界页面的灵感输入框下方有三个起点，其中一个是「两个世界之间的茶馆」。"
-          },
+          "id": "inspiration",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": false,
           "default": {
-            "url": "https://media.nimi.ai/nimi.realm-world-studio/a46d773b111f10abb78bb1b49017dc55e5b370bbb686623bb3b658d6b8a5293b.webp",
             "width": 1344,
             "height": 756,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.realm-world-studio/a46d773b111f10abb78bb1b49017dc55e5b370bbb686623bb3b658d6b8a5293b.webp",
             "variants": {
               "w480": "https://media.nimi.ai/nimi.realm-world-studio/a46d773b111f10abb78bb1b49017dc55e5b370bbb686623bb3b658d6b8a5293b.w480.webp",
               "w960": "https://media.nimi.ai/nimi.realm-world-studio/a46d773b111f10abb78bb1b49017dc55e5b370bbb686623bb3b658d6b8a5293b.w960.webp"
@@ -323,30 +326,26 @@
           },
           "locales": {
             "zh": {
-              "url": "https://media.nimi.ai/nimi.realm-world-studio/f4ab6b8434ae83cff9f652ddad8ad8901b184e1bda2cc9ee449229fd41765b5e.webp",
               "width": 1344,
               "height": 756,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.realm-world-studio/f4ab6b8434ae83cff9f652ddad8ad8901b184e1bda2cc9ee449229fd41765b5e.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/nimi.realm-world-studio/f4ab6b8434ae83cff9f652ddad8ad8901b184e1bda2cc9ee449229fd41765b5e.w480.webp",
                 "w960": "https://media.nimi.ai/nimi.realm-world-studio/f4ab6b8434ae83cff9f652ddad8ad8901b184e1bda2cc9ee449229fd41765b5e.w960.webp"
               }
             },
             "zh-CN": {
-              "url": "https://media.nimi.ai/nimi.realm-world-studio/f4ab6b8434ae83cff9f652ddad8ad8901b184e1bda2cc9ee449229fd41765b5e.webp",
               "width": 1344,
               "height": 756,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.realm-world-studio/f4ab6b8434ae83cff9f652ddad8ad8901b184e1bda2cc9ee449229fd41765b5e.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/nimi.realm-world-studio/f4ab6b8434ae83cff9f652ddad8ad8901b184e1bda2cc9ee449229fd41765b5e.w480.webp",
                 "w960": "https://media.nimi.ai/nimi.realm-world-studio/f4ab6b8434ae83cff9f652ddad8ad8901b184e1bda2cc9ee449229fd41765b5e.w960.webp"
               }
             }
           },
-          "id": "inspiration",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": false,
           "title": {
             "en": "A teahouse between two worlds",
             "zh": "两个世界之间的茶馆"
@@ -354,18 +353,22 @@
           "caption": {
             "en": "Choose a starting point to fill in the first line. Change it as much as you like before creating the draft.",
             "zh": "选中一条灵感，它就会填入输入框。先改成自己的故事，再创建草稿。"
+          },
+          "alt": {
+            "en": "The Create a world page offers three prompts beneath a space for your idea, including a teahouse between two worlds.",
+            "zh": "创建世界页面的灵感输入框下方有三个起点，其中一个是「两个世界之间的茶馆」。"
           }
         },
         {
-          "alt": {
-            "en": "A public Realm world shows its Chinese synopsis and setting alongside the Draft improvements button.",
-            "zh": "Realm 公开世界「雾峡灯塔与鲸骨邮局」的简介和基础设定，右侧有「起草修订版」按钮。"
-          },
+          "id": "world-setting",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": false,
           "default": {
-            "url": "https://media.nimi.ai/nimi.realm-world-studio/88a0a1ecf1343c1c9ae4ce578a283bd18c94102dd9d9da6b14be1c821be62c20.webp",
             "width": 1344,
             "height": 756,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.realm-world-studio/88a0a1ecf1343c1c9ae4ce578a283bd18c94102dd9d9da6b14be1c821be62c20.webp",
             "variants": {
               "w480": "https://media.nimi.ai/nimi.realm-world-studio/88a0a1ecf1343c1c9ae4ce578a283bd18c94102dd9d9da6b14be1c821be62c20.w480.webp",
               "w960": "https://media.nimi.ai/nimi.realm-world-studio/88a0a1ecf1343c1c9ae4ce578a283bd18c94102dd9d9da6b14be1c821be62c20.w960.webp"
@@ -373,30 +376,26 @@
           },
           "locales": {
             "zh": {
-              "url": "https://media.nimi.ai/nimi.realm-world-studio/5f32de32a8da9efd3eec2214f5c74f84980d83338d754938dea9e095787d191b.webp",
               "width": 1344,
               "height": 756,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.realm-world-studio/5f32de32a8da9efd3eec2214f5c74f84980d83338d754938dea9e095787d191b.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/nimi.realm-world-studio/5f32de32a8da9efd3eec2214f5c74f84980d83338d754938dea9e095787d191b.w480.webp",
                 "w960": "https://media.nimi.ai/nimi.realm-world-studio/5f32de32a8da9efd3eec2214f5c74f84980d83338d754938dea9e095787d191b.w960.webp"
               }
             },
             "zh-CN": {
-              "url": "https://media.nimi.ai/nimi.realm-world-studio/5f32de32a8da9efd3eec2214f5c74f84980d83338d754938dea9e095787d191b.webp",
               "width": 1344,
               "height": 756,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.realm-world-studio/5f32de32a8da9efd3eec2214f5c74f84980d83338d754938dea9e095787d191b.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/nimi.realm-world-studio/5f32de32a8da9efd3eec2214f5c74f84980d83338d754938dea9e095787d191b.w480.webp",
                 "w960": "https://media.nimi.ai/nimi.realm-world-studio/5f32de32a8da9efd3eec2214f5c74f84980d83338d754938dea9e095787d191b.w960.webp"
               }
             }
           },
-          "id": "world-setting",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": false,
           "title": {
             "en": "The lighthouse and the whalebone post office",
             "zh": "雾峡灯塔与鲸骨邮局"
@@ -404,18 +403,22 @@
           "caption": {
             "en": "A post office in a foggy fjord accepts letters with no deadline. Read the saved setting and start a separate draft when you want to change it.",
             "zh": "雾峡里有一座专收「无截止日期慢信」的邮局。先读一遍已保存的设定，想改动时再单独起草修订版。"
+          },
+          "alt": {
+            "en": "A public Realm world shows its Chinese synopsis and setting alongside the Draft improvements button.",
+            "zh": "Realm 公开世界「雾峡灯塔与鲸骨邮局」的简介和基础设定，右侧有「起草修订版」按钮。"
           }
         },
         {
-          "alt": {
-            "en": "The World characters list shows four public profiles, including a postman, a ferry captain and a baker.",
-            "zh": "世界角色列表展示柏舟、埃米尔、哈康和莉芙四位公开角色的简介。"
-          },
+          "id": "characters",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": false,
           "default": {
-            "url": "https://media.nimi.ai/nimi.realm-world-studio/4701a5f1f74a739596c3e82cd7806fc1f3bb9163520c21862504282936e78dce.webp",
             "width": 1344,
             "height": 756,
             "media_type": "image/webp",
+            "url": "https://media.nimi.ai/nimi.realm-world-studio/4701a5f1f74a739596c3e82cd7806fc1f3bb9163520c21862504282936e78dce.webp",
             "variants": {
               "w480": "https://media.nimi.ai/nimi.realm-world-studio/4701a5f1f74a739596c3e82cd7806fc1f3bb9163520c21862504282936e78dce.w480.webp",
               "w960": "https://media.nimi.ai/nimi.realm-world-studio/4701a5f1f74a739596c3e82cd7806fc1f3bb9163520c21862504282936e78dce.w960.webp"
@@ -423,30 +426,26 @@
           },
           "locales": {
             "zh": {
-              "url": "https://media.nimi.ai/nimi.realm-world-studio/82d5aa082e731dc9692eace51dc4cda12da5ab0098829f07e5e3fe7a00e5eb8d.webp",
               "width": 1344,
               "height": 756,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.realm-world-studio/82d5aa082e731dc9692eace51dc4cda12da5ab0098829f07e5e3fe7a00e5eb8d.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/nimi.realm-world-studio/82d5aa082e731dc9692eace51dc4cda12da5ab0098829f07e5e3fe7a00e5eb8d.w480.webp",
                 "w960": "https://media.nimi.ai/nimi.realm-world-studio/82d5aa082e731dc9692eace51dc4cda12da5ab0098829f07e5e3fe7a00e5eb8d.w960.webp"
               }
             },
             "zh-CN": {
-              "url": "https://media.nimi.ai/nimi.realm-world-studio/82d5aa082e731dc9692eace51dc4cda12da5ab0098829f07e5e3fe7a00e5eb8d.webp",
               "width": 1344,
               "height": 756,
               "media_type": "image/webp",
+              "url": "https://media.nimi.ai/nimi.realm-world-studio/82d5aa082e731dc9692eace51dc4cda12da5ab0098829f07e5e3fe7a00e5eb8d.webp",
               "variants": {
                 "w480": "https://media.nimi.ai/nimi.realm-world-studio/82d5aa082e731dc9692eace51dc4cda12da5ab0098829f07e5e3fe7a00e5eb8d.w480.webp",
                 "w960": "https://media.nimi.ai/nimi.realm-world-studio/82d5aa082e731dc9692eace51dc4cda12da5ab0098829f07e5e3fe7a00e5eb8d.w960.webp"
               }
             }
           },
-          "id": "characters",
-          "kind": "poster",
-          "target_carrier": "desktop",
-          "is_fictional_sample": false,
           "title": {
             "en": "Meet the people of the fjord",
             "zh": "认识雾峡的居民"
@@ -454,60 +453,88 @@
           "caption": {
             "en": "A postman carries handwritten cards across the fjord. A ferryman knows the tides. Open a character to explore their place in the world.",
             "zh": "有人替鲸骨邮局派送手写明信片，有人开着渡轮往返雾峡两岸。点开角色，查看每个人在这个世界里的设定。"
+          },
+          "alt": {
+            "en": "The World characters list shows four public profiles, including a postman, a ferry captain and a baker.",
+            "zh": "世界角色列表展示柏舟、埃米尔、哈康和莉芙四位公开角色的简介。"
           }
         }
       ]
-    }
+    },
+    "rev": 1,
+    "accent_color": "#4258B8",
+    "surface_tone": "light"
   },
   "technical": {
+    "schema_version": 1,
+    "app_id": "nimi.realm-world-studio",
     "version": "0.1.10",
+    "display_name": "Realm World Studio",
+    "summary": "Co-create world settings and character concepts with AI, review drafts, and create and organize your own Realm worlds.",
     "readme_markdown": "# Realm World Studio User Guide\n\nDraft a world, describe its rules and places, and create characters who live there. You can write by hand or review suggestions before adding them to your draft.\n\n---\n\n## Workflow Overview\n\n### 1. Start from an Idea\n\n- Open **Create a world**, write a premise (for example, *\"an archipelago suspended above a sea of clouds by acoustic resonance\"*), and choose **Create draft**. You can also choose **Start with a blank page** to open the notebook directly.\n- Write settings in the notebook, or open **AI coauthor** and choose **Develop the world** to generate candidate suggestions. When ready, go to **Review & save** to save your world to Realm.\n- Use **Drafts** to find unfinished notebooks by name or idea. **My worlds** lists up to 50 recent worlds loaded from Realm, with search, visibility filtering, and sorting by last updated time or name.\n\n### 2. Refine the World Notebook\n\n- The notebook is organized into four core sections:\n  - **Core concept**: the world's atmosphere, era, and genre tone.\n  - **Rules & laws**: governing principles, taboos, and their costs.\n  - **Places & geography**: defining landmarks, cities, or ruins.\n  - **World characters**: key character concepts rooted in the world.\n- AI suggestions never overwrite your manuscript automatically. Review each suggestion and choose **Use this** selectively so only the ideas you approve enter your draft.\n\n### 3. Check Consistency and Rule Conflicts\n\n- Ask focused review questions (for example, *\"Do these two rules conflict under extreme conditions?\"* or *\"Give the leads of these two factions competing goals\"*).\n- Use AI consistency checks to spot contradictions and strengthen internal coherence.\n\n### 4. Review and Save to Realm\n\n- Inspect the full world on **Review & save** and choose its visibility (private by default).\n- Once confirmed, save the world as a canonical `WorldCore` record in Realm (saving writes only your world record and does not automatically publish it publicly). After saving the world, you can open its character concepts to review behavior declarations and save them as canonical **world characters**.\n\n---\n\n## Model & Configuration Requirements\n\nFor suggestions, choose a text model in **Nimi Center → AI Models**. If a model is missing, use **Choose text model**, then retry when ready. Wait for your draft to finish saving before you disconnect or sign out. Model installation and shared cloud connectors are managed in Nimi Home.\n\n- **`text.generate` (Text Generation)**: used for world development, rule refinement, character concepts, and consistency reviews.\n\n---\n\n## Local Data, Privacy & Limitations\n\n- **Local drafts & AI routing**: Drafts, AI proposals, and character concepts are stored in App private storage on the host PC serving your Runtime. Avoid editing the same draft in multiple windows at once, as edits are not merged automatically. UI language preference stored in browser local storage holds only non-sensitive preference state and may persist after uninstalling the App. AI coauthoring requires a configured text model; when using a Cloud route, the context needed for that request is sent to the selected provider.\n- **Realm sync & storage**: Reading and saving Realm records requires an active Runtime connection. Submissions use your current Nimi account; wait for Realm to confirm the save before proceeding.\n- **Account & connection**: The Desktop app opens from Nimi Home and follows the active Nimi account. The Web app opens from its app page (`https://nimi.ai/apps/realm-world-studio`), signs in through Nimi's official page, and connects to your account's primary Runtime without a separate studio account. Your PC Home and primary Runtime must stay running and reachable; the first connection from a new website origin requires one-time confirmation in Nimi Home (**Settings → Account Security → Remote access**).\n- **Creation eligibility**: Signing in to Nimi and opening the App does not automatically grant world-creation permission; Realm verifies your current account's eligibility before creating or updating a world.\n- **Disconnect & sign-out**: Losing connection or identity withdraws the private workspace without replaying AI or Realm writes; reconnecting loads saved records from storage. Closing the browser tab does not stop your PC Runtime, and a closed Studio window cannot receive open-draft requests.\n",
     "release_notes_markdown": "## 0.1.10\n\n- World Studio follows the active workspace when the connection changes. Previous access cannot be reused after sign-out.\n\n## 0.1.9\n\n- Open the writing model in Nimi Center from the notebook and return to the same world draft.\n- Review suggested changes in the editor before applying them. The notebook explains when a new request will replace a suggestion.\n\n## 0.1.7 · Hosted Web release & published 0.24 RC carrier\n\nAdopts published npm App Tools `0.16.0-rc.10`, SDK `0.24.0-rc.10`, Kit and matching native carrier `0.24.0-rc.16` with frozen registry lockfiles. Adds the hosted Web release entry (`public_slug: realm-world-studio`) sharing the scoped world/character drafting, Realm `WorldCore` authoring, AI co-creation, and activity workflows with Desktop. Includes per-draft concurrent save conflict protection and blank optional identity field handling on world writes. Desktop Catalog stays on `v0.1.6`; this release targets hosted Web (`web-v0.1.7`).\n\n## 0.1.6 · Published platform dependencies\n\nUses public npm SDK 0.21.0, Kit/native 0.19.3, App Tools 0.12.1 and nimi-coding 0.6.5 with frozen registry lockfiles. Local Nimi tarball overrides are removed; Desktop-supervised development and installed Apps use the same published carrier.\n\n# Realm World Studio 0.1.6 · 早期开发记录\n\n> 以下保留该版本早期候选的功能与验证记录，依赖组合描述的是当时环境。当前依赖以本页顶部的 Published platform dependencies 及仓库锁文件为准；依赖升级本身不代表下方未验证流程已重验。\n\nAI 共创生成的提案会作为待审阅事项出现在 Nimi 首页及其他可读取应用活动的应用中，点开即可回到对应草稿；完成审阅、替换提案或删除草稿后，事项会同步更新为已完成或已取消。事项只包含世界名称、任务类型和数量摘要，不包含草稿正文或 AI 候选内容。草稿保存成功后才会同步事项；未能同步时会提示并可立即重试。Nimi 会话变化（例如切换账户）时，Studio 会停止当前工作并请你重新打开。本版本改用 SDK 0.16 / Kit 0.12 配对并新增 `app.activity` 声明；发行与 Catalog 准入独立进行。\n\n# Realm World Studio 0.1.5\n\n补充受众、AI 文字输出及经用户确认公开世界资料的事实声明，供支持该字段的 Nimi 展示。保留 SDK 0.11 / Kit 0.7 配对；不新增业务能力或运行门禁。发行与 Catalog 准入独立进行，声明不构成安全认证。\n\n# Realm World Studio 0.1.4\n\n本次候选版本接入 Nimi App v2 发行信息协议：\n\n- 随安装包提供应用图标、简介、使用说明、版本说明和许可证。\n- 携带应用已声明的 App Access、能力需求与存储方式。\n- 提供与包内同字节的信息资产，供 Nimi 在安装前展示应用信息。\n\n此文件是当前源码候选的版本说明；正式发布与 Registry 审核是独立步骤。\n",
-    "author": "Nimi Team",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 Nimi Team\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     },
-    "storage_policy": {
-      "kind": "nimi-mediated-default",
-      "os_storage_disclosure": null
-    },
+    "author": "Nimi Team",
+    "homepage_url": "https://github.com/nimiplatform/nimiapp-realm-world-studio",
+    "support_url": "https://github.com/nimiplatform/nimiapp-realm-world-studio/issues",
+    "carriers": [
+      "managed-web",
+      "web"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "auth-required",
     "app_access": [
       "realm.data",
       "runtime.consume",
       "app.activity"
     ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "World settings, character concepts, and consistency reviews",
+        "label": "Worldbuilding",
+        "required": true,
+        "slot_id": "main"
+      }
+    ],
     "capability_contract_refs": [
       "text.generate"
     ],
+    "storage_policy": {
+      "kind": "nimi-mediated-default",
+      "os_storage_disclosure": null
+    },
     "safety_profile": {
-      "intended_audience": "general",
-      "content_descriptors": [],
-      "high_impact_decision_uses": [],
       "ai": {
         "direct_interaction": true,
         "interaction_notice": "absent",
-        "subject_notice": "not-applicable",
-        "risk_features": [],
         "outputs": [
           {
-            "modality": "text",
+            "export_visible_marking": "absent",
             "exposure": "publishable",
             "in_product_notice": "absent",
-            "export_visible_marking": "absent",
             "machine_readable_marking": "absent",
+            "modality": "text",
             "publication_control": "user-confirmed"
           }
-        ]
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
       },
+      "content_descriptors": [],
       "data_practices": {
+        "commercial_features": [],
         "publisher_direct_external_network": false,
         "sensitive_data_categories": [],
         "telemetry": [],
-        "commercial_features": [],
         "third_party_account": "none",
         "user_content_sharing": "public"
-      }
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
     },
     "admission_trust_tier": "first-party",
     "localization": {
@@ -515,33 +542,29 @@
       "locales": {
         "en": {
           "display_name": "Realm World Studio",
-          "summary": "Co-create world settings and character concepts with AI, review drafts, and create and organize your own Realm worlds.",
-          "introduction_markdown": "# Realm World Studio User Guide\n\nDraft a world, describe its rules and places, and create characters who live there. You can write by hand or review suggestions before adding them to your draft.\n\n---\n\n## Workflow Overview\n\n### 1. Start from an Idea\n\n- Open **Create a world**, write a premise (for example, *\"an archipelago suspended above a sea of clouds by acoustic resonance\"*), and choose **Create draft**. You can also choose **Start with a blank page** to open the notebook directly.\n- Write settings in the notebook, or open **AI coauthor** and choose **Develop the world** to generate candidate suggestions. When ready, go to **Review & save** to save your world to Realm.\n- Use **Drafts** to find unfinished notebooks by name or idea. **My worlds** lists up to 50 recent worlds loaded from Realm, with search, visibility filtering, and sorting by last updated time or name.\n\n### 2. Refine the World Notebook\n\n- The notebook is organized into four core sections:\n  - **Core concept**: the world's atmosphere, era, and genre tone.\n  - **Rules & laws**: governing principles, taboos, and their costs.\n  - **Places & geography**: defining landmarks, cities, or ruins.\n  - **World characters**: key character concepts rooted in the world.\n- AI suggestions never overwrite your manuscript automatically. Review each suggestion and choose **Use this** selectively so only the ideas you approve enter your draft.\n\n### 3. Check Consistency and Rule Conflicts\n\n- Ask focused review questions (for example, *\"Do these two rules conflict under extreme conditions?\"* or *\"Give the leads of these two factions competing goals\"*).\n- Use AI consistency checks to spot contradictions and strengthen internal coherence.\n\n### 4. Review and Save to Realm\n\n- Inspect the full world on **Review & save** and choose its visibility (private by default).\n- Once confirmed, save the world as a canonical `WorldCore` record in Realm (saving writes only your world record and does not automatically publish it publicly). After saving the world, you can open its character concepts to review behavior declarations and save them as canonical **world characters**.\n\n---\n\n## Model & Configuration Requirements\n\nFor suggestions, choose a text model in **Nimi Center → AI Models**. If a model is missing, use **Choose text model**, then retry when ready. Wait for your draft to finish saving before you disconnect or sign out. Model installation and shared cloud connectors are managed in Nimi Home.\n\n- **`text.generate` (Text Generation)**: used for world development, rule refinement, character concepts, and consistency reviews.\n\n---\n\n## Local Data, Privacy & Limitations\n\n- **Local drafts & AI routing**: Drafts, AI proposals, and character concepts are stored in App private storage on the host PC serving your Runtime. Avoid editing the same draft in multiple windows at once, as edits are not merged automatically. UI language preference stored in browser local storage holds only non-sensitive preference state and may persist after uninstalling the App. AI coauthoring requires a configured text model; when using a Cloud route, the context needed for that request is sent to the selected provider.\n- **Realm sync & storage**: Reading and saving Realm records requires an active Runtime connection. Submissions use your current Nimi account; wait for Realm to confirm the save before proceeding.\n- **Account & connection**: The Desktop app opens from Nimi Home and follows the active Nimi account. The Web app opens from its app page (`https://nimi.ai/apps/realm-world-studio`), signs in through Nimi's official page, and connects to your account's primary Runtime without a separate studio account. Your PC Home and primary Runtime must stay running and reachable; the first connection from a new website origin requires one-time confirmation in Nimi Home (**Settings → Account Security → Remote access**).\n- **Creation eligibility**: Signing in to Nimi and opening the App does not automatically grant world-creation permission; Realm verifies your current account's eligibility before creating or updating a world.\n- **Disconnect & sign-out**: Losing connection or identity withdraws the private workspace without replaying AI or Realm writes; reconnecting loads saved records from storage. Closing the browser tab does not stop your PC Runtime, and a closed Studio window cannot receive open-draft requests.\n"
+          "introduction_markdown": "# Realm World Studio User Guide\n\nDraft a world, describe its rules and places, and create characters who live there. You can write by hand or review suggestions before adding them to your draft.\n\n---\n\n## Workflow Overview\n\n### 1. Start from an Idea\n\n- Open **Create a world**, write a premise (for example, *\"an archipelago suspended above a sea of clouds by acoustic resonance\"*), and choose **Create draft**. You can also choose **Start with a blank page** to open the notebook directly.\n- Write settings in the notebook, or open **AI coauthor** and choose **Develop the world** to generate candidate suggestions. When ready, go to **Review & save** to save your world to Realm.\n- Use **Drafts** to find unfinished notebooks by name or idea. **My worlds** lists up to 50 recent worlds loaded from Realm, with search, visibility filtering, and sorting by last updated time or name.\n\n### 2. Refine the World Notebook\n\n- The notebook is organized into four core sections:\n  - **Core concept**: the world's atmosphere, era, and genre tone.\n  - **Rules & laws**: governing principles, taboos, and their costs.\n  - **Places & geography**: defining landmarks, cities, or ruins.\n  - **World characters**: key character concepts rooted in the world.\n- AI suggestions never overwrite your manuscript automatically. Review each suggestion and choose **Use this** selectively so only the ideas you approve enter your draft.\n\n### 3. Check Consistency and Rule Conflicts\n\n- Ask focused review questions (for example, *\"Do these two rules conflict under extreme conditions?\"* or *\"Give the leads of these two factions competing goals\"*).\n- Use AI consistency checks to spot contradictions and strengthen internal coherence.\n\n### 4. Review and Save to Realm\n\n- Inspect the full world on **Review & save** and choose its visibility (private by default).\n- Once confirmed, save the world as a canonical `WorldCore` record in Realm (saving writes only your world record and does not automatically publish it publicly). After saving the world, you can open its character concepts to review behavior declarations and save them as canonical **world characters**.\n\n---\n\n## Model & Configuration Requirements\n\nFor suggestions, choose a text model in **Nimi Center → AI Models**. If a model is missing, use **Choose text model**, then retry when ready. Wait for your draft to finish saving before you disconnect or sign out. Model installation and shared cloud connectors are managed in Nimi Home.\n\n- **`text.generate` (Text Generation)**: used for world development, rule refinement, character concepts, and consistency reviews.\n\n---\n\n## Local Data, Privacy & Limitations\n\n- **Local drafts & AI routing**: Drafts, AI proposals, and character concepts are stored in App private storage on the host PC serving your Runtime. Avoid editing the same draft in multiple windows at once, as edits are not merged automatically. UI language preference stored in browser local storage holds only non-sensitive preference state and may persist after uninstalling the App. AI coauthoring requires a configured text model; when using a Cloud route, the context needed for that request is sent to the selected provider.\n- **Realm sync & storage**: Reading and saving Realm records requires an active Runtime connection. Submissions use your current Nimi account; wait for Realm to confirm the save before proceeding.\n- **Account & connection**: The Desktop app opens from Nimi Home and follows the active Nimi account. The Web app opens from its app page (`https://nimi.ai/apps/realm-world-studio`), signs in through Nimi's official page, and connects to your account's primary Runtime without a separate studio account. Your PC Home and primary Runtime must stay running and reachable; the first connection from a new website origin requires one-time confirmation in Nimi Home (**Settings → Account Security → Remote access**).\n- **Creation eligibility**: Signing in to Nimi and opening the App does not automatically grant world-creation permission; Realm verifies your current account's eligibility before creating or updating a world.\n- **Disconnect & sign-out**: Losing connection or identity withdraws the private workspace without replaying AI or Realm writes; reconnecting loads saved records from storage. Closing the browser tab does not stop your PC Runtime, and a closed Studio window cannot receive open-draft requests.\n",
+          "summary": "Co-create world settings and character concepts with AI, review drafts, and create and organize your own Realm worlds."
         },
         "zh": {
           "display_name": "Realm World Studio",
-          "summary": "与 AI 共创世界设定与角色构想，审阅草稿，创建并整理自己的 Realm 世界。",
-          "introduction_markdown": "# Realm World Studio 世界工坊\n\n一座以记忆为货币的城市，谁会是最富有的人？在世界工坊里，你可以从这样一个念头开始，写下规则、地点和角色，逐渐整理成一本世界手册。\n\n## 写下第一个世界\n\n1. 打开「创建世界」，写下灵感或选用下方的提示，点「创建草稿」。想直接写设定，也可以点「从空白开始」。\n2. 在手册里填写核心概念、规则与定律、地点与地理，记下生活在这里的角色。下次打开「创作草稿」，可以按名称或灵感找回手册。\n3. 想听听其他思路时，打开「AI 共创」，点「完善世界」。也可以提出具体问题，例如「如果记忆可以买卖，证人该怎么作证？」检查建议，挑选喜欢的内容加入草稿。\n4. 打开「审阅与保存」，检查设定和可见范围。默认是私密。确认保存后，请等 Realm 返回结果。世界保存成功后，可以继续审阅角色构想，逐个保存为世界角色。\n\n在「我的世界」中，可以搜索最近载入的最多 50 个世界，按可见范围筛选，或按名称和更新时间排序。要修改已经保存的世界，请先打开它，再点「起草修订版」。\n\n## 连接和模型\n\n桌面版从 Nimi Home 打开，使用当前账号。网页版从 [应用主页](https://nimi.ai/apps/realm-world-studio) 进入，通过 Nimi 官方页面登录。请保持主电脑上的 Nimi Home 和主 Runtime 运行且可以连接。新网站来源首次接入时，在主电脑的 **Settings → Account Security → Remote access** 中核对并允许连接。\n\n手写设定不需要调用模型。使用共创或一致性检查前，在 **Nimi Center → AI 模型** 选择文字模型。如果缺少模型，可点「选择文字模型」，或前往 Nimi Home 安装模型、连接云端服务。选择云端模型时，本次请求需要的设定会发给所选服务商。\n\n## 保存与隐私\n\n草稿、AI 建议和角色构想保存在提供 Runtime 的电脑上，使用应用私有存储。请避免在多个窗口同时编辑同一篇草稿，修改不会自动合并。语言偏好保存在浏览器本地，卸载应用后可能保留。\n\n读取和保存 Realm 记录需要连接 Runtime。Realm 会核对当前账号是否有资格创建或修改该世界。保存不会自动将世界公开。\n\n请等草稿保存完毕再退出。断线或登录失效时，私有工作区会收起。重新连接后会读取已保存的内容，之前的 AI 请求和写入操作不会自动重发。关闭网页后，电脑上的 Runtime 仍会运行，已关闭的窗口无法接收打开草稿的请求。\n"
+          "introduction_markdown": "# Realm World Studio 世界工坊\n\n一座以记忆为货币的城市，谁会是最富有的人？在世界工坊里，你可以从这样一个念头开始，写下规则、地点和角色，逐渐整理成一本世界手册。\n\n## 写下第一个世界\n\n1. 打开「创建世界」，写下灵感或选用下方的提示，点「创建草稿」。想直接写设定，也可以点「从空白开始」。\n2. 在手册里填写核心概念、规则与定律、地点与地理，记下生活在这里的角色。下次打开「创作草稿」，可以按名称或灵感找回手册。\n3. 想听听其他思路时，打开「AI 共创」，点「完善世界」。也可以提出具体问题，例如「如果记忆可以买卖，证人该怎么作证？」检查建议，挑选喜欢的内容加入草稿。\n4. 打开「审阅与保存」，检查设定和可见范围。默认是私密。确认保存后，请等 Realm 返回结果。世界保存成功后，可以继续审阅角色构想，逐个保存为世界角色。\n\n在「我的世界」中，可以搜索最近载入的最多 50 个世界，按可见范围筛选，或按名称和更新时间排序。要修改已经保存的世界，请先打开它，再点「起草修订版」。\n\n## 连接和模型\n\n桌面版从 Nimi Home 打开，使用当前账号。网页版从 [应用主页](https://nimi.ai/apps/realm-world-studio) 进入，通过 Nimi 官方页面登录。请保持主电脑上的 Nimi Home 和主 Runtime 运行且可以连接。新网站来源首次接入时，在主电脑的 **Settings → Account Security → Remote access** 中核对并允许连接。\n\n手写设定不需要调用模型。使用共创或一致性检查前，在 **Nimi Center → AI 模型** 选择文字模型。如果缺少模型，可点「选择文字模型」，或前往 Nimi Home 安装模型、连接云端服务。选择云端模型时，本次请求需要的设定会发给所选服务商。\n\n## 保存与隐私\n\n草稿、AI 建议和角色构想保存在提供 Runtime 的电脑上，使用应用私有存储。请避免在多个窗口同时编辑同一篇草稿，修改不会自动合并。语言偏好保存在浏览器本地，卸载应用后可能保留。\n\n读取和保存 Realm 记录需要连接 Runtime。Realm 会核对当前账号是否有资格创建或修改该世界。保存不会自动将世界公开。\n\n请等草稿保存完毕再退出。断线或登录失效时，私有工作区会收起。重新连接后会读取已保存的内容，之前的 AI 请求和写入操作不会自动重发。关闭网页后，电脑上的 Runtime 仍会运行，已关闭的窗口无法接收打开草稿的请求。\n",
+          "summary": "与 AI 共创世界设定与角色构想，审阅草稿，创建并整理自己的 Realm 世界。"
         },
         "zh-CN": {
           "display_name": "Realm World Studio",
-          "summary": "与 AI 共创世界设定与角色构想，审阅草稿，创建并整理自己的 Realm 世界。",
-          "introduction_markdown": "# Realm World Studio (世界工坊) 使用指南\n\n从一条规则、一个地方或一个角色开始，写下世界设定。你可以自己写，也可以先查看共创建议，逐条决定是否加入草稿。\n\n---\n\n## 创作流程概览\n\n### 1. 从一个灵感念头开始\n\n- 进入「创建世界」，写下一句灵感，例如“一片靠声波共振悬浮在云海上的群岛”，再点击「创建草稿」。也可以点击「从空白开始」，直接打开手册。\n- 在草稿中写下设定，或到「AI 共创」点击「完善世界」获取建议。准备好后，到「审阅与保存」将设定保存至 Realm。\n- 在「创作草稿」可按名称或灵感找到未完成的手册。「我的世界」展示从 Realm 读取的最多 50 个世界，可以在这些记录中搜索、按可见范围筛选，以及按更新时间或名称排序。\n\n### 2. 世界手册细化\n- 手册分为四大模块：\n  - **核心概念**：世界的气质、历史时代与美学基调。\n  - **规则与定律**：主导这个世界运行的法则、禁忌或代价。\n  - **地点与地理**：具有标志性的地貌、城邦或遗迹。\n  - **世界角色**：生活在这个世界中的关键人物设定。\n- AI 的建议不会自动覆盖你的正文。你可以逐项点击**「加入草稿」**，在此基础上自由修改与打磨，只保留自己认可的设定。\n\n### 3. 一致性检查与规则冲突推敲\n- 提出具体的审阅问题（例如：“这两条规则在极端情况下是否有矛盾？”或“给这两个势力的主角设定相互冲突的目标”）。\n- 让 AI 协助排查逻辑漏洞，检验世界观的自洽性。\n\n### 4. 审阅并保存至 Realm\n- 在「审阅与保存」页面检查世界全貌，并设置可见范围（默认为私密）。\n- 确认无误后，即可将世界设定保存为 Realm 中的 `WorldCore` 记录（保存仅写入你的设定记录，不会自动公开收录）。世界保存成功后，你还可以继续将手册中的角色构想正式保存为**世界角色**。\n\n---\n\n## 模型与配置要求\n\n使用共创建议时，在 **Nimi Center → AI 模型** 中选择文字模型。遇到缺少模型的提示时，点「选择文字模型」，选好后再重试。在主电脑的 Nimi Home 中安装模型或连接云端服务。\n\n- **`text.generate`（文本生成）**：用于世界观展开、法则推敲、角色构思与一致性检查。\n\n---\n\n## 本地数据与隐私\n\n- **本地草稿与 AI 路由**：草稿、AI 建议与角色构思保存在提供服务的 PC 的 App 私有存储中。请避免同时用多个页面编辑同一草稿，修改不会自动合并。桌面受管容器技术目录中的界面语言偏好（浏览器本地存储）仅保存非敏感偏好，卸载应用后可能保留。使用 AI 共创时需确保所选模型能力可用；若选择 Cloud 路由，当次共创所需的上下文会发送给所选服务商。\n- **Realm 同步与存储说明**：读取与保存 Realm 记录需保持服务连接。设定通过当前账号提交；确认 Realm 返回保存成功后，再继续后续操作。\n\n- **账号与连接**：桌面版从 Nimi Home 打开并跟随当前账号；网页版从应用主页（https://nimi.ai/apps/realm-world-studio）进入，通过 Nimi 官方页面登录并连接此账号的主 Runtime，无需另建工坊账号。PC Home 和主 Runtime 必须保持运行并能直连；新网站来源首次接入需要在主 PC 的 Nimi Home（Settings → Account Security → Remote access）核对并允许一次。\n- **创建资格**：Nimi 登录和应用接入不自动授予世界创建资格；是否可以创建或修改某个世界，由 Realm 检查当前账号权限。\n- **断开与退出**：请等草稿保存完毕后再断开或退出。连接或身份失效会撤下私有视图，重新连接读取已保存内容；不会重放 AI 或 Realm 写入。网页关闭不会停止 PC Runtime，已关闭的工坊也不能继续接收打开草稿请求。\n"
+          "introduction_markdown": "# Realm World Studio (世界工坊) 使用指南\n\n从一条规则、一个地方或一个角色开始，写下世界设定。你可以自己写，也可以先查看共创建议，逐条决定是否加入草稿。\n\n---\n\n## 创作流程概览\n\n### 1. 从一个灵感念头开始\n\n- 进入「创建世界」，写下一句灵感，例如“一片靠声波共振悬浮在云海上的群岛”，再点击「创建草稿」。也可以点击「从空白开始」，直接打开手册。\n- 在草稿中写下设定，或到「AI 共创」点击「完善世界」获取建议。准备好后，到「审阅与保存」将设定保存至 Realm。\n- 在「创作草稿」可按名称或灵感找到未完成的手册。「我的世界」展示从 Realm 读取的最多 50 个世界，可以在这些记录中搜索、按可见范围筛选，以及按更新时间或名称排序。\n\n### 2. 世界手册细化\n- 手册分为四大模块：\n  - **核心概念**：世界的气质、历史时代与美学基调。\n  - **规则与定律**：主导这个世界运行的法则、禁忌或代价。\n  - **地点与地理**：具有标志性的地貌、城邦或遗迹。\n  - **世界角色**：生活在这个世界中的关键人物设定。\n- AI 的建议不会自动覆盖你的正文。你可以逐项点击**「加入草稿」**，在此基础上自由修改与打磨，只保留自己认可的设定。\n\n### 3. 一致性检查与规则冲突推敲\n- 提出具体的审阅问题（例如：“这两条规则在极端情况下是否有矛盾？”或“给这两个势力的主角设定相互冲突的目标”）。\n- 让 AI 协助排查逻辑漏洞，检验世界观的自洽性。\n\n### 4. 审阅并保存至 Realm\n- 在「审阅与保存」页面检查世界全貌，并设置可见范围（默认为私密）。\n- 确认无误后，即可将世界设定保存为 Realm 中的 `WorldCore` 记录（保存仅写入你的设定记录，不会自动公开收录）。世界保存成功后，你还可以继续将手册中的角色构想正式保存为**世界角色**。\n\n---\n\n## 模型与配置要求\n\n使用共创建议时，在 **Nimi Center → AI 模型** 中选择文字模型。遇到缺少模型的提示时，点「选择文字模型」，选好后再重试。在主电脑的 Nimi Home 中安装模型或连接云端服务。\n\n- **`text.generate`（文本生成）**：用于世界观展开、法则推敲、角色构思与一致性检查。\n\n---\n\n## 本地数据与隐私\n\n- **本地草稿与 AI 路由**：草稿、AI 建议与角色构思保存在提供服务的 PC 的 App 私有存储中。请避免同时用多个页面编辑同一草稿，修改不会自动合并。桌面受管容器技术目录中的界面语言偏好（浏览器本地存储）仅保存非敏感偏好，卸载应用后可能保留。使用 AI 共创时需确保所选模型能力可用；若选择 Cloud 路由，当次共创所需的上下文会发送给所选服务商。\n- **Realm 同步与存储说明**：读取与保存 Realm 记录需保持服务连接。设定通过当前账号提交；确认 Realm 返回保存成功后，再继续后续操作。\n\n- **账号与连接**：桌面版从 Nimi Home 打开并跟随当前账号；网页版从应用主页（https://nimi.ai/apps/realm-world-studio）进入，通过 Nimi 官方页面登录并连接此账号的主 Runtime，无需另建工坊账号。PC Home 和主 Runtime 必须保持运行并能直连；新网站来源首次接入需要在主 PC 的 Nimi Home（Settings → Account Security → Remote access）核对并允许一次。\n- **创建资格**：Nimi 登录和应用接入不自动授予世界创建资格；是否可以创建或修改某个世界，由 Realm 检查当前账号权限。\n- **断开与退出**：请等草稿保存完毕后再断开或退出。连接或身份失效会撤下私有视图，重新连接读取已保存内容；不会重放 AI 或 Realm 写入。网页关闭不会停止 PC Runtime，已关闭的工坊也不能继续接收打开草稿请求。\n",
+          "summary": "与 AI 共创世界设定与角色构想，审阅草稿，创建并整理自己的 Realm 世界。"
         }
       }
     },
-    "ai_slots": [
-      {
-        "slot_id": "main",
-        "capability_contract": "text.generate",
-        "required": true,
-        "label": "Worldbuilding"
+    "pc_target_releases": {
+      "desktop-universal": {
+        "version": "0.1.10",
+        "size": 471065,
+        "os": "any",
+        "arch": "any",
+        "runtime_kind": "managed-web"
       }
-    ],
-    "carriers": [
-      "managed-web",
-      "web"
-    ],
-    "access_mode": "auth-required"
+    }
   }
 }
