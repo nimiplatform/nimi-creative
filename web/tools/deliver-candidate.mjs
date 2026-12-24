@@ -56,6 +56,8 @@ for (const [key, expectedDigest] of Object.entries(manuscripts.sha256)) {
 const releaseIndex = readJson(path.join(root, 'content/releases/index.json'))
 const verifiedInstallers = {}
 for (const target of PRODUCT_TARGETS) {
+  const key = target === 'macos-arm64' ? 'mac' : 'windows'
+  if (!releaseIndex.checks?.[key]) continue
   const envPath = path.join(root, `content/releases/nimi-update-${target}.json`)
   const raw = fs.readFileSync(envPath)
   const envelope = JSON.parse(raw)
@@ -132,6 +134,10 @@ const git = (gitArgs) => {
 }
 
 const baseline = readJson(path.join(root, 'content/baseline.json'))
+assert.ok(
+  !baseline.workingTreeModified,
+  'Refusing to package a formal Web candidate from a dirty main-repo baseline (workingTreeModified=true)',
+)
 const revision = readJson(path.join(root, 'content/revision.json'))
 
 const manifest = {

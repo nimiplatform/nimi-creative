@@ -10,18 +10,57 @@ const args = rawArgs[0] === '--' ? rawArgs.slice(1) : rawArgs
 const source = args.find((a) => !a.startsWith('--'))
 if (!source) throw Error('Provide the Schema v2 handoff directory containing latest.json')
 const approve = args.includes('--apply')
+const allowDirtySource = args.includes('--allow-dirty-source')
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const sha256 = (b) => createHash('sha256').update(b).digest('hex')
 
 const latest = readJson(path.join(source, 'latest.json'))
 assert.equal(latest.schema, 2, 'Expected Schema v2 handoff latest.json')
-const base = path.resolve(source, latest.snapshot)
-assert.ok(base.startsWith(path.resolve(source, 'snapshots') + path.sep), 'Invalid snapshot path')
+const snapshotsRoot = path.resolve(source, 'snapshots')
+let base = path.resolve(source, latest.snapshot)
+assert.ok(base.startsWith(snapshotsRoot + path.sep), 'Invalid snapshot path')
+
+let expectedDomainDigest = latest.domains?.manuscripts?.domainDigest || null
+let resolvedSnapshotId = latest.id
+const selected = new Set(latest.selectedDomains || Object.keys(latest.domains || {}))
+if (!selected.has('manuscripts') || !fs.existsSync(path.join(base, 'manuscripts/manifest.json'))) {
+  // Boundary Rule 4: Trace unrefreshed manuscripts domain back to its inherited source snapshot.
+  const inherited = latest.inheritedDomains?.manuscripts
+  assert.ok(
+    inherited?.inheritedFromSnapshotId,
+    'manuscripts domain not selected in latest.json and no inheritedFromSnapshotId recorded',
+  )
+  resolvedSnapshotId = inherited.inheritedFromSnapshotId
+  expectedDomainDigest = inherited.domainDigest
+  base = path.resolve(snapshotsRoot, resolvedSnapshotId)
+  assert.ok(base.startsWith(snapshotsRoot + path.sep), 'Invalid inherited snapshot path')
+}
+
+const invPath = path.join(base, 'inventory.json')
+assert.ok(fs.existsSync(invPath), 'Missing inventory.json in resolved manuscripts snapshot: ' + resolvedSnapshotId)
+const invRaw = fs.readFileSync(invPath)
+if (resolvedSnapshotId === latest.id && latest.inventorySha256) {
+  assert.equal(sha256(invRaw), latest.inventorySha256, 'inventory.json SHA-256 mismatch')
+}
+const invParsed = JSON.parse(invRaw)
+const invMap = new Map(
+  Array.isArray(invParsed)
+    ? invParsed.map((e) => [e.path, e.sha256])
+    : Array.isArray(invParsed.files)
+      ? invParsed.files.map((e) => [e.path, e.sha256])
+      : Object.entries(invParsed),
+)
 
 const mmBuf = fs.readFileSync(path.join(base, 'manuscripts/manifest.json'))
+assert.equal(sha256(mmBuf), invMap.get('manuscripts/manifest.json'), 'manuscripts/manifest.json SHA-256 mismatch')
 const mm = JSON.parse(mmBuf)
-assert.equal(mm.domainDigest, latest.domains?.manuscripts?.domainDigest, 'manuscripts domainDigest mismatch')
+assert.equal(mm.domainDigest, expectedDomainDigest, 'manuscripts domainDigest mismatch')
+const workingTreeModified = Boolean(
+  mm.workingTreeModified ||
+    Object.values(mm.files || {}).some((f) => f?.workingTreeModified) ||
+    (resolvedSnapshotId === latest.id && latest.workingTreeModified),
+)
 
 const EXPECTED_PHILOSOPHY_ANCHORS = [
   'thesis',
@@ -99,7 +138,9 @@ const diff = targets.map((t) => ({
 console.log(
   JSON.stringify(
     {
-      snapshot: latest.id,
+      snapshot: resolvedSnapshotId,
+      tracedFromLatest: resolvedSnapshotId !== latest.id ? latest.id : null,
+      workingTreeModified,
       sourceRevision: mm.sourceRevision,
       domainDigest: mm.domainDigest,
       generatedAt: mm.generatedAt,
@@ -113,6 +154,11 @@ console.log(
 if (!approve) {
   console.log('Dry-run verification passed. Pass --apply to write verbatim mother texts and digest locks.')
 } else {
+  if (workingTreeModified && !allowDirtySource) {
+    throw Error(
+      'Refusing to --apply manuscripts exported from a dirty main-repo working tree (workingTreeModified=true). Commit main-repo changes or pass --allow-dirty-source for local rehearsal.',
+    )
+  }
   for (const item of targets) {
     const { buf } = verifiedBuffers.get(item.key)
     fs.writeFileSync(item.webFile, buf)
@@ -121,7 +167,7 @@ if (!approve) {
 
   const nextWebMeta = {
     revision: webMeta.revision,
-    sourceSnapshot: latest.id,
+    sourceSnapshot: resolvedSnapshotId,
     sourceRevision: mm.sourceRevision,
     domainDigest: mm.domainDigest,
     asOf: mm.generatedAt,
@@ -130,7 +176,7 @@ if (!approve) {
   }
   const nextDocsMeta = {
     revision: docsMeta.revision,
-    sourceSnapshot: latest.id,
+    sourceSnapshot: resolvedSnapshotId,
     sourceRevision: mm.sourceRevision,
     domainDigest: mm.domainDigest,
     asOf: mm.generatedAt,

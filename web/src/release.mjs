@@ -13,10 +13,16 @@ const cohort = JSON.parse(fs.readFileSync('content/baseline.json'))
 assert.equal(metadata.version, cohort.home)
 assert.equal(metadata.sourceRevision, cohort.sourceRevision)
 assert.equal(metadata.channel.toLowerCase(), policy.channel)
-for (const [id, target] of Object.entries({ mac: 'macos-arm64', windows: 'windows-amd64' })) {
+const KNOWN_TARGETS = { mac: 'macos-arm64', windows: 'windows-amd64' }
+const checkKeys = Object.keys(metadata.checks || {})
+for (const k of checkKeys) {
+  assert.ok(Object.hasOwn(KNOWN_TARGETS, k), `Unknown installer target key in releases/index.json: ${k}`)
+}
+for (const [id, target] of Object.entries(KNOWN_TARGETS)) {
+  const check = metadata.checks?.[id]
+  if (!check) continue
   const name = 'nimi-update-' + target + '.json'
   const bytes = fs.readFileSync('content/releases/' + name)
-  const check = metadata.checks[id]
   assert.equal(createHash('sha256').update(bytes).digest('hex'), check.manifestSHA256)
   const r = await authenticateProductEnvelope(JSON.parse(bytes))
   // Allow a readable archive of an expired release, with distribution disabled.
@@ -40,6 +46,7 @@ for (const [id, target] of Object.entries({ mac: 'macos-arm64', windows: 'window
     metadata: policy.endpoint + '/' + r.channel + '/' + target + '/latest.json',
   }
 }
-release.expiry = Math.min(...Object.values(release.platforms).map((a) => Date.parse(a.expires)))
-release.available = release.expiry > Date.now() && !metadata.withdrawn
+const platformExpiries = Object.values(release.platforms).map((a) => Date.parse(a.expires))
+release.expiry = platformExpiries.length ? Math.min(...platformExpiries) : 0
+release.available = platformExpiries.length > 0 && release.expiry > Date.now() && !metadata.withdrawn
 release.page = 'https://github.com/nimiplatform/nimi/releases/tag/nimi%2Fv' + release.version

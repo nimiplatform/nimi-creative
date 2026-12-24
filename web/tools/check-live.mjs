@@ -9,13 +9,17 @@ const json = (f) => JSON.parse(fs.readFileSync('content/' + f + '.json'))
 const revision = json('revision'),
   editions = json('editions')
 const base = 'https://nimi.ai/.well-known/nimi-apps'
+const reportDriftOnly = process.argv.includes('--report-drift')
 const issues = [],
+  versionDrift = [],
   report = {
     version: release.version,
     catalog: revision.revision,
+    liveCatalog: null,
     checked: new Date().toISOString(),
     feeds: [],
     details: 0,
+    versionDrift,
     issues,
   }
 const endpoints = new Set()
@@ -66,10 +70,14 @@ async function installers() {
 async function directory() {
   const checkHome = async () => {
     const latest = await get(base + '/home')
-    assert.equal(latest.revision, revision.revision, 'New catalog revision')
-    assert.deepEqual(latest.taxonomy.tags, json('taxonomy').tags, 'Taxonomy changed')
+    report.liveCatalog = latest.revision
+    if (!reportDriftOnly) {
+      assert.equal(latest.revision, revision.revision, 'New catalog revision')
+      assert.deepEqual(latest.taxonomy.tags, json('taxonomy').tags, 'Taxonomy changed')
+    }
+    return latest.revision
   }
-  await checkHome()
+  const activeRev = await checkHome()
   let cursor
   const listing = new Map()
   do {
@@ -78,13 +86,42 @@ async function directory() {
     endpoints.add(location)
     const batch = await get(location, 12 * 1024 * 1024)
     assert.equal(batch.schema_version, 2)
-    assert.equal(batch.revision, revision.revision)
+    assert.equal(batch.revision, activeRev)
     for (const entry of batch.products) {
       assert.ok(!listing.has(entry.slug))
       if (!entry.blocked) listing.set(entry.slug, entry)
     }
     cursor = batch.next
   } while (cursor)
+  if (reportDriftOnly) {
+    const liveSlugs = [...listing.keys()].sort()
+    const storedSlugs = revision.slugs.slice().sort()
+    for (const s of liveSlugs.filter((x) => !storedSlugs.includes(x))) {
+      versionDrift.push({ slug: s, status: 'added-in-live', staticPc: null, livePc: listing.get(s).pc_target_releases, staticWeb: null, liveWeb: listing.get(s).web?.version ?? null })
+    }
+    for (const s of storedSlugs.filter((x) => !liveSlugs.includes(x))) {
+      const stored = json('apps/' + s)
+      versionDrift.push({ slug: s, status: 'withdrawn-from-live', staticPc: stored.pc_target_releases, livePc: null, staticWeb: stored.web?.version ?? null, liveWeb: null })
+    }
+    for (const s of storedSlugs.filter((x) => listing.has(x))) {
+      const stored = json('apps/' + s)
+      const card = listing.get(s)
+      const pcSame = same(card.pc_target_releases, stored.pc_target_releases)
+      const webSame = (card.web?.version ?? null) === (stored.web?.version ?? null)
+      if (!pcSame || !webSame) {
+        versionDrift.push({
+          slug: s,
+          status: 'version-updated',
+          staticPc: Object.fromEntries(Object.entries(stored.pc_target_releases || {}).map(([t, v]) => [t, v.version])),
+          livePc: Object.fromEntries(Object.entries(card.pc_target_releases || {}).map(([t, v]) => [t, v.version])),
+          staticWeb: stored.web?.version ?? null,
+          liveWeb: card.web?.version ?? null,
+        })
+      }
+      report.details++
+    }
+    return
+  }
   assert.deepEqual([...listing.keys()].sort(), revision.slugs.slice().sort(), 'Published set changed')
   const queue = revision.slugs.slice()
   await Promise.all(
@@ -148,5 +185,9 @@ for (const r of all) if (r.status === 'rejected') issues.push(r.reason.message.s
 fs.mkdirSync('output', { recursive: true })
 report.feeds.sort()
 fs.writeFileSync('output/live.json', JSON.stringify(report, null, 2))
-console.log({ ...report, issues: issues.slice(0, 3) })
+console.log({
+  ...report,
+  ...(reportDriftOnly ? { driftCount: versionDrift.length } : {}),
+  issues: issues.slice(0, 3),
+})
 if (issues.length) process.exitCode = 1

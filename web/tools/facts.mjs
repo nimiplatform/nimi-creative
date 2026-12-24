@@ -20,11 +20,22 @@ const rows = apps.map((a) => {
   const link = 'https://nimi.ai/.well-known/nimi-apps/' + a.slug
   return `| [${a.name}](${link}) | [${pc}](../content/apps/${a.slug}.json) | ${version} · ${mode} | ${required.join(' / ') || '—'} · ${web.join(' / ') || '—'} | ${evidence} |`
 })
+const engineeringNote = baseline.workingTreeModified
+  ? `${baseline.engineering}（含未提交工作区改动基线）`
+  : baseline.engineering
+const platformLines = Object.values(release.platforms).length
+  ? Object.values(release.platforms)
+      .map(
+        (a) =>
+          `- [${a.name}](${a.url}) · ${a.size} 字节 · 最低 ${a.minimum} · [当前清单](${a.metadata}) · 本批到期 ${a.expires} · SHA-256 ${a.sha256}`,
+      )
+      .join('\n')
+  : '- 当前无激活的公开直链安装包（以官方 GitHub Releases 说明为准）'
 const summary = `# 发布事实对照 · Nimi Home ${release.version} ${release.channel}
 
 由 ${'`npm run facts`'} 从当前审定内容生成。完整安装、登录、推理、授权和发布端可用性仍由产品团队复核。
 
-- [产品 Release](${release.page}) 来自 ${baseline.sourceRevision}。工程与文档对应提交为 ${baseline.engineering}。
+- [产品 Release](${release.page}) 来自 ${baseline.sourceRevision}。工程与文档对应提交为 ${engineeringNote}。
 - 工程交付目录为 ${baseline.engineeringCatalog || baseline.catalog}。当前[公开目录](${revision.source})为 ${revision.revision}。两批分开记录。后续网页更新按公开目录和实际托管页的声明复核。
 - 网页复核批次 ${baseline.webChecked || baseline.asOf}。已知撤回优先，访客可操作范围按产品能力描述维护。
 - ${apps.length} 项发行，${total((a) => a.origin === 'open-source-adapted')} 项开源适配，${total((a) => a.origin === 'nimi-official')} 项原生，${total((a) => a.pc_targets.length)} 项有 PC 发行，${total((a) => a.web)} 个 Web 地址，${total((a) => a.webInfo?.mode === 'pc-app-tunnel')} 个通过 PC 应用隧道，${total((a) => a.guest)} 个已核实访客入口。可操作范围按下表逐项说明，打开入口不代表完成任务。
@@ -32,12 +43,7 @@ const summary = `# 发布事实对照 · Nimi Home ${release.version} ${release.
 
 ## 安装包
 
-${Object.values(release.platforms)
-  .map(
-    (a) =>
-      `- [${a.name}](${a.url}) · ${a.size} 字节 · 最低 ${a.minimum} · [当前清单](${a.metadata}) · 本批到期 ${a.expires} · SHA-256 ${a.sha256}`,
-  )
-  .join('\n')}
+${platformLines}
 
 Mac PKG 签名公证、Windows EXE 未签名的结论来自发行说明与工程交接。网站构建核验签名更新清单和发行字段。安装包整包检查来自工程侧。
 
