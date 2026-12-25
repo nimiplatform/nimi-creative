@@ -27,6 +27,7 @@ import {
 } from './release-lib.mjs'
 import {
   assertNoProductionWriteCredentials,
+  DOCS_ORIGIN,
   evaluateDocsProductionPreflight,
   executeDocsProductionRollback,
   LEGACY_PRE_W1_DOCS_DEPLOYMENT_ID,
@@ -38,6 +39,7 @@ import {
   snapshotDocsRollbackPointer,
   validateDocsPreviewBranch,
   validateDocsRollbackTarget,
+  verifyProductionCustomDomainWithRetry,
   W1_DOCS_CANDIDATE_TREE_SHA256,
   W1_DOCS_DIST_TREE_SHA256,
   W1_DOCS_LEGACY_UNPREFIXED_DIST_TREE_SHA256,
@@ -940,10 +942,154 @@ await check('verifies historical rollback against target version search chunks, 
     assert.equal(okRollback.activeProductionUuid, targetV1Deployment.id)
     assert.equal(okRollback.targetDistTreeSha256, v1DistTree)
     assert.equal(okRollback.referenceSource, 'prepared-verified-dist')
+
+    // (e) Post-rollback custom-domain (`DOCS_ORIGIN`) verification retries transient CDN propagation lag,
+    //     while non-custom-domain origins stay strict (no retry masking)
+    currentCanonicalUuid = initialLiveUuid
+    let rollbackCustomAttempts = 0
+    const rollbackSleeps = []
+    const rollbackLogs = []
+    await executeDocsProductionRollback({
+      targetUuid: targetV1Deployment.id,
+      expectedPreviousDeploymentId: initialLiveUuid,
+      requireExpectedPreviousDeploymentId: true,
+      preparedDistDir: v1DistDir,
+      verifyOrigin: DOCS_ORIGIN,
+      pagesApi: mockPagesApi,
+      verifyLive: async () => {
+        rollbackCustomAttempts += 1
+        if (rollbackCustomAttempts < 3) {
+          throw new assert.AssertionError({ message: '/agent.md SHA-256 mismatch' })
+        }
+      },
+      verifyRetryOptions: {
+        attempts: 4,
+        delayMs: 5000,
+        sleep: async (ms) => rollbackSleeps.push(ms),
+        log: (msg) => rollbackLogs.push(msg),
+      },
+    })
+    assert.equal(rollbackCustomAttempts, 3)
+    assert.deepEqual(rollbackSleeps, [5000, 5000])
+    assert.equal(rollbackLogs.length, 2)
+
+    currentCanonicalUuid = initialLiveUuid
+    let nonCustomAttempts = 0
+    await assert.rejects(
+      () =>
+        executeDocsProductionRollback({
+          targetUuid: targetV1Deployment.id,
+          expectedPreviousDeploymentId: initialLiveUuid,
+          requireExpectedPreviousDeploymentId: true,
+          preparedDistDir: v1DistDir,
+          verifyOrigin: 'https://ef16fe21.nimi-doc.pages.dev',
+          pagesApi: mockPagesApi,
+          verifyLive: async () => {
+            nonCustomAttempts += 1
+            throw new Error('/agent.md SHA-256 mismatch')
+          },
+          verifyRetryOptions: {
+            attempts: 4,
+            delayMs: 5000,
+            sleep: async () => {
+              throw new Error('Non-custom-domain origin must not sleep/retry')
+            },
+          },
+        }),
+      /\/agent\.md SHA-256 mismatch/,
+    )
+    assert.equal(nonCustomAttempts, 1)
   } finally {
     await server?.close()
     fs.rmSync(sandbox, { recursive: true, force: true })
   }
+})
+
+await check('verifyProductionCustomDomainWithRetry retries transient CDN propagation mismatches and rethrows final error when exhausted', async () => {
+  // 1. Immediate pass performs zero sleeps and zero retry logs
+  let immediateCalls = 0
+  const immediateSleeps = []
+  const immediateLogs = []
+  const immediateResult = await verifyProductionCustomDomainWithRetry(
+    async () => {
+      immediateCalls += 1
+      return 'ok-first-try'
+    },
+    {
+      attempts: 6,
+      delayMs: 5000,
+      sleep: async (ms) => immediateSleeps.push(ms),
+      log: (msg) => immediateLogs.push(msg),
+    },
+  )
+  assert.equal(immediateResult, 'ok-first-try')
+  assert.equal(immediateCalls, 1)
+  assert.deepEqual(immediateSleeps, [])
+  assert.deepEqual(immediateLogs, [])
+
+  // 2. Transient stale edge copy (SHA-256 mismatch, then HTTP 502) passes on attempt 3 and logs retries to stderr by default
+  let transientCalls = 0
+  const transientSleeps = []
+  const capturedStderr = []
+  const origConsoleError = console.error
+  console.error = (...msgArgs) => capturedStderr.push(msgArgs.join(' '))
+  try {
+    const recovered = await verifyProductionCustomDomainWithRetry(
+      async (attempt) => {
+        transientCalls += 1
+        if (attempt === 1) {
+          throw new assert.AssertionError({ message: '/agent.md SHA-256 mismatch\nactual !== expected' })
+        }
+        if (attempt === 2) {
+          throw new Error('/llms.txt status 502')
+        }
+        return 'ok-after-propagation'
+      },
+      {
+        attempts: 6,
+        delayMs: 5000,
+        sleep: async (ms) => transientSleeps.push(ms),
+      },
+    )
+    assert.equal(recovered, 'ok-after-propagation')
+  } finally {
+    console.error = origConsoleError
+  }
+  assert.equal(transientCalls, 3)
+  assert.deepEqual(transientSleeps, [5000, 5000])
+  assert.equal(capturedStderr.length, 2)
+  assert.match(capturedStderr[0], /attempt 1\/6.*\/agent\.md SHA-256 mismatch.*5000ms/)
+  assert.match(capturedStderr[1], /attempt 2\/6.*\/llms\.txt status 502.*5000ms/)
+
+  // 3. Exhausting all attempts throws the exact last error without sleeping after the final attempt
+  let exhaustedCalls = 0
+  const exhaustedSleeps = []
+  const exhaustedLogs = []
+  const finalErr = new assert.AssertionError({ message: '/agent.md SHA-256 mismatch (attempt 3)' })
+  await assert.rejects(
+    () =>
+      verifyProductionCustomDomainWithRetry(
+        async (attempt) => {
+          exhaustedCalls += 1
+          if (attempt < 3) throw new Error(`stale edge attempt ${attempt}`)
+          throw finalErr
+        },
+        {
+          attempts: 3,
+          delayMs: 2500,
+          sleep: async (ms) => exhaustedSleeps.push(ms),
+          log: (msg) => exhaustedLogs.push(msg),
+        },
+      ),
+    (err) => err === finalErr,
+  )
+  assert.equal(exhaustedCalls, 3)
+  assert.deepEqual(exhaustedSleeps, [2500, 2500])
+  assert.equal(exhaustedLogs.length, 2)
+
+  // 4. Invalid retry configuration fails fast
+  await assert.rejects(() => verifyProductionCustomDomainWithRetry(async () => {}, { attempts: 0 }), /positive integer/)
+  await assert.rejects(() => verifyProductionCustomDomainWithRetry(async () => {}, { delayMs: -1 }), /non-negative number/)
 })
 
 await check('enforces workflow privilege separation in docs-cloudflare.yml (zero write secrets in preflight or reference prep)', () => {

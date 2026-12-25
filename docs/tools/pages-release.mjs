@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import {
   collectDocsDistEntries,
@@ -775,6 +776,49 @@ function copyCleanVerifiedDist(srcDistDir, outDistDir) {
 }
 
 /**
+ * Retry post-deploy / post-rollback verification against the production custom domain (`DOCS_ORIGIN`)
+ * during transient Cloudflare Pages CDN edge propagation lag (e.g. stale edge cache returning prior
+ * SHA-256 digests, content, or HTTP errors for a few seconds after the immutable `.pages.dev` URL
+ * and `canonical_deployment` pointer have already switched).
+ *
+ * Never use this wrapper on the immutable `remote.url` check so real artifact/deploy bugs fail fast.
+ */
+export async function verifyProductionCustomDomainWithRetry(
+  verifyFn,
+  {
+    attempts = 6,
+    delayMs = 5000,
+    sleep = delay,
+    label = DOCS_ORIGIN,
+    log = (msg) => console.error(msg),
+  } = {},
+) {
+  assert.equal(typeof verifyFn, 'function', 'verifyFn must be a function')
+  assert.ok(Number.isInteger(attempts) && attempts >= 1, `attempts must be a positive integer, got ${attempts}`)
+  assert.ok(Number.isFinite(delayMs) && delayMs >= 0, `delayMs must be a non-negative number, got ${delayMs}`)
+  assert.equal(typeof sleep, 'function', 'sleep must be a function')
+  assert.equal(typeof log, 'function', 'log must be a function')
+
+  let lastErr
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await verifyFn(attempt)
+    } catch (err) {
+      lastErr = err
+      if (attempt >= attempts) break
+      const summary = String(err instanceof Error ? err.message || err.name : err)
+        .trim()
+        .split(/\r?\n/u)[0]
+      log(
+        `Custom-domain verification (${label}) failed on attempt ${attempt}/${attempts}: ${summary}; retrying in ${delayMs}ms for Cloudflare CDN propagation`,
+      )
+      await sleep(delayMs)
+    }
+  }
+  throw lastErr
+}
+
+/**
  * Execute credentialed Cloudflare Pages production rollback using ONLY an already-prepared,
  * tree-verified static reference directory (zero dependency installs, zero builds, zero archive unpacking,
  * zero subprocess execution), and re-verify `canonical_deployment.id` immediately before `POST /rollback`.
@@ -790,6 +834,7 @@ export async function executeDocsProductionRollback({
   pagesApi = (endpoint, method = 'GET') => callPagesApi(endpoint, method, { allowReadOnlyToken: false }),
   verifyLive = verifyLiveOrigin,
   verifyLegacy = verifyLegacyRollbackOrigin,
+  verifyRetryOptions = undefined,
   onAfterReferenceVerified = null,
 }) {
   const [target, initialProj] = await Promise.all([
@@ -850,10 +895,18 @@ export async function executeDocsProductionRollback({
     assert.equal(afterProj.canonical_deployment?.id, plan.targetId, 'Canonical deployment did not switch after rollback')
   }
 
-  if (plan.effectiveBaseline === 'legacy') {
-    await verifyLegacy(verifyOrigin)
+  const runOriginVerify = () =>
+    plan.effectiveBaseline === 'legacy'
+      ? verifyLegacy(verifyOrigin)
+      : verifyLive(verifyOrigin, { distDir: absPreparedDist, expectNoindex: false })
+
+  if (String(verifyOrigin || '').replace(/\/$/u, '') === DOCS_ORIGIN) {
+    await verifyProductionCustomDomainWithRetry(runOriginVerify, {
+      label: DOCS_ORIGIN,
+      ...verifyRetryOptions,
+    })
   } else {
-    await verifyLive(verifyOrigin, { distDir: absPreparedDist, expectNoindex: false })
+    await runOriginVerify()
   }
 
   return {
@@ -998,7 +1051,9 @@ async function main() {
     if (isProd) {
       const proj = await callPagesApi('', 'GET', { allowReadOnlyToken: false })
       assert.equal(proj.canonical_deployment?.id, remote.id, `Production canonical_deployment (${proj.canonical_deployment?.id}) != ${remote.id}`)
-      await verifyLiveOrigin(DOCS_ORIGIN, { distDir: path.resolve(distDir), expectNoindex: false })
+      await verifyProductionCustomDomainWithRetry(() =>
+        verifyLiveOrigin(DOCS_ORIGIN, { distDir: path.resolve(distDir), expectNoindex: false }),
+      )
     }
     console.log(
       JSON.stringify({
