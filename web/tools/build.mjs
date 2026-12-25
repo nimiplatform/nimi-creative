@@ -141,6 +141,14 @@ for (const code of langs) {
       const fragment = result.path.split('#')[1]
       if (!markup.includes('id="' + fragment + '"'))
         throw Error('Unresolved search destination ' + result.path)
+      if (result.path === 'platform#lab') {
+        result.tags = [
+          result.tags,
+          'AI 能力 能力实验室 能力体验 多模态 视觉 图像 视频 语音 音乐 文本 ai capabilities capability lab multimodal vision image video speech music text',
+        ]
+          .filter(Boolean)
+          .join(' ')
+      }
       index.push(result)
     }
     const key = p.path.split('/')[0]
@@ -149,7 +157,6 @@ for (const code of langs) {
         apps: 'apps',
         characters: 'characters',
         worlds: 'worlds',
-        examples: 'examples',
         collections: 'reading',
         works: 'reading',
         philosophy: 'reading',
@@ -161,6 +168,12 @@ for (const code of langs) {
       title: a?.name || p.title,
       kind: a?.kind || labels[key] || t('阅读', 'Reading'),
       group,
+      ...(a?.app_id
+        ? {
+            sensitiveAdult: Boolean(a.sensitiveAdult),
+            curatedRank: typeof a.curatedRank === 'number' ? a.curatedRank : 2000,
+          }
+        : {}),
       desc: p.desc,
       art: thumb(a?.icon || p.cover),
       tags: [
@@ -171,7 +184,13 @@ for (const code of langs) {
             ? 'API SDK AI coding 接入 适配 开发 app tools 接入应用 开发新应用 新建应用'
             : p.path === 'home'
               ? '试玩 演示 试玩间 免登录 demo trial preview playground 登录 login sign in 主机 账号 注册 home'
-              : undefined,
+              : p.path === 'platform'
+                ? 'AI 能力 能力实验室 多模态 模型切换 权限控制 平台 capabilities lab multimodal switch permission platform'
+                : p.path === 'capabilities'
+                  ? 'AI 能力 能力目录 能力列表 capabilities contracts'
+                  : p.path === 'compare'
+                    ? '对比 比较 应用对比 compare apps'
+                    : undefined,
         a?.app_id,
         a?.license,
         a?.upstream?.url,

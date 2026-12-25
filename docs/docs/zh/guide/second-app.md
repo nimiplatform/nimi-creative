@@ -17,7 +17,7 @@ description: "在 Home 里用一份模型做两件事。用 Open Notebook 核对
 
 做完[一页书练习](./notebook#read)后，打开 Open Notebook 的 **Nimi Center**，记下刚才回答问题用的模型和运行位置。还没试过本机或云端请求？先[让一个模型完成一次回答](./models#test)。
 
-在 Home 的 **应用** 里找 [NoteGen](https://nimi.ai/zh/apps/note-gen/)，核对发布者、权限后安装桌面版。只想写字的人可以先在它的网页访客模式编辑和下载 Markdown。下面要用到主电脑上的 AI 写作。
+在 Home 的 **应用** 里找 [NoteGen](https://nimi.ai/zh/apps/note-gen/)，核对发布者、权限后安装桌面版。只想写字的人可以先用它的网页直开应用编辑和下载 Markdown。下面要用到主电脑上的 AI 写作。
 
 ## 打开 NoteGen 的 Nimi Center {#next}
 

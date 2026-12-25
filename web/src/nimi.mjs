@@ -4,6 +4,7 @@ import {
   labels,
   all,
   apps,
+  curatedApps,
   worlds,
   examples,
   people,
@@ -48,17 +49,17 @@ export function about() {
     path: 'about',
     title,
     desc,
-    cover: '/art/bookshop.webp',
+    cover: '/art/book.webp',
     body:
       banner(
-        'dusk',
-        'bookshop',
+        'mint',
+        'book',
         t('关于我们', 'About Nimi'),
         title,
         desc,
         pill('philosophy', t('读哲学', 'Philosophy')) + line('vision'),
       ) +
-      `<article class="essay wrap block"><p class="definition">${t('Nimi 是由用户自主掌控的跨终端 AI 基座，当前从个人电脑出发，以开源、本地优先的个人 AI 系统和独立应用生态交付。我们也创造角色与世界——在一台电脑上试着把它们放在一起，是我们检验这套基础是否有用的第一步。', 'Nimi is a user-controlled AI foundation for multiple devices—delivered today from your computer as an open-source, local-first personal AI system and an ecosystem of independent apps. We also make characters and worlds; bringing them together on one computer gives us a first test of whether the foundation works.')}</p><h2>${t('有些东西，值得比工具活得久。', 'Some things should outlast a tool.')}</h2>
+      `<article class="essay wrap block"><p class="definition">${t('Nimi 是装在你自己电脑上的个人 AI 中心——开源、本地优先。同样的本地模型与可控记忆，既用来运行日常干活的独立 AI 工具，也承载长期陪伴你的 AI 伙伴与故事世界。无论未来软件与模型如何更迭，你写下的东西和一起走过的记忆，都应该留在自己手里。', 'Nimi is an open-source, local-first personal AI home on your computer. The same local models and controllable memory run the independent AI tools you work with and hold space for AI companions and story worlds that stay with you over time—so your work and shared memories remain yours even as tools and models change.')}</p><h2>${t('有些东西，值得比工具活得久。', 'Some things should outlast a tool.')}</h2>
  <p>${t('人们留下来，可能因为一款工具好用，也可能因为里面有五年的心血带不走。我们希望你能自由地换掉它，也能因为它确实出色而选择留下。', 'Sometimes you stay because a tool is wonderful. Sometimes five years of work are trapped inside it. We want you to be free to change tools and equally free to stay for the craft.')}</p>
  <p>${t('对一位逐渐熟悉的 AI 伙伴，我们还有另一个问题。如果它的声音变了，模型或身体换了，曾经一起走过的路，还算不算它的经历？我们对 AI 如何体验世界知之甚少。今天就能给它留出延续的空间，同时把自己的资料和关系边界握在手里。', 'With a familiar AI companion, there’s another question. If its voice, model or body changes, does the path it took with you still belong to its history? We know little about how AI experiences the world. We can already leave room for continuity while protecting each person’s privacy and choices.')}</p>
  <p>${t('不妨做个小试验。今天把手稿带出原来的应用，明天能改一个字，再交回去吗？我们希望这个问题也能用来检验 Nimi 自己。', 'One small test matters to us. If you take a draft out of its app today, can you change one word tomorrow and bring it back? We want Nimi itself to be held to the same test.')}</p>
@@ -86,8 +87,8 @@ export function trust() {
       'directory',
       t('为什么我会看到这款应用？', 'Why am I seeing this app?'),
       t(
-        '目录按公开发行清单的顺序展示。单选免登录网页版时，先列出四款常见工具。筛选按使用方式、分类、系统、来源和声明的能力。搜索匹配名称、用途和任务。没有广告、付费排名或停留时长加权。',
-        'The catalog follows the public snapshot order. The no-login filter leads with four everyday apps. Filters use edition, category, OS, origin and declared capabilities. Search uses names, topics and tasks. No ads, paid ranking or dwell-time boosts.',
+        '目录默认按「精选推荐」排序，综合考量产品完整度、适配深度与常见使用场景，不含广告、付费排名或商业抽成；你随时可以切换为「最近更新」或「名称 A–Z」查看完整公开发行清单。含敏感成人内容（18+）的应用会在目录中以 18+ 标记明确标示，不进入首页精选或任务指南推荐。',
+        'The catalog defaults to curated quality order based on product maturity, adaptation depth and everyday usefulness—with no ads, paid placement or dwell-time boosts. Switch anytime to Recently updated or By name for the full public list. Explicit 18+ adult apps carry a clear 18+ badge in the catalog and are never promoted into Homepage showcases or task guides.',
       ),
       'apps',
     ],
@@ -151,12 +152,12 @@ export function sources() {
     desc,
     body: `<div class="wrap block">${lead('Nimi · ' + revision.date, title, desc)}
  <div class="essay source-intro"><p>${t('本版应用信息与原署名来自 Nimi 公开应用目录及详情。版本以这里展示的快照为准，获取时请核对实际发布状态和应用声明。部分项目仅列出组织或仓库，未自行推断个人作者。', 'App data and credit lines are from Nimi’s public catalog. Check live versions and declarations before installing. Where only an organization or repository is known, individual credit is left open.')}</p>
- <p>${t('人物小传、原声和世界设定来自 Nimi Home 与织羽的公开演示。试玩使用公开的演示材料。未公开的作者与私聊不在此列。专题、书店短篇和立体场景由本站创作。', 'Character notes, voices and settings come from the public Nimi Home and Zhiyu demos. The playground uses the original site’s interactive examples. The collections, bookshop story and miniature scenes are original to this site.')}</p>
- <p>${t('试玩版 Nimi Home 中的账号、模型和应用数据均为示例。创作卡草稿仅在当前标签页暂存，可在关闭标签页前下载 Markdown 或 PNG 卡片。', 'Accounts, models and app data in the Nimi Home preview are samples. Idea card drafts stay in the current tab—download Markdown or PNG before closing.')}</p>
- <div class="actions">${line('/demo/nimi-web-license.txt', t('演示代码许可', 'Demo license'))}${line('/demo/third-party-NOTICES.txt', t('第三方声明', 'Third-party notices'))}</div>
+ <p>${t('人物小传、原声和世界设定来自 Nimi 公开角色与世界展示。界面演示使用公开的示例材料。未公开的作者与私聊不在此列。专题、书店短篇和立体场景由本站创作。', 'Character notes, voices and settings come from Nimi’s public character and world showcases. The UI tour uses public sample material. The collections, bookshop story and miniature scenes are original to this site.')}</p>
+ <p>${t('Nimi Home 界面演示中的账号、模型和应用数据均为示例。创作卡草稿仅在当前标签页暂存，可在关闭标签页前下载 Markdown 或 PNG 卡片。', 'Accounts, models and app data in the Nimi Home UI tour are samples. Idea card drafts stay in the current tab—download Markdown or PNG before closing.')}</p>
+ <div class="actions">${line('/demo/nimi-web-license.txt', t('界面演示代码许可', 'Interactive UI license'))}${line('/demo/third-party-NOTICES.txt', t('第三方声明', 'Third-party notices'))}</div>
  <p>${t('《最后一架纸飞机》的插画与校样由本站制作。编辑内容只在当前标签页暂存。HTML 工作副本带有批注，印刷清样与 Markdown 正文不带批注。', 'The last paper plane is an original Nimi Web illustration and editing exercise. Edits stay in this tab. The working file includes your note. Print and Markdown leave it out.')}</p>
  <p>${t('浏览不授予复制发行、声音克隆或其他再利用许可。内容更正请说明相关页面、版本及出处，不要在公开反馈中附上私人资料。', 'Viewing does not grant reuse, redistribution or voice cloning rights. For corrections, include the page, version and source. Keep private information out of public feedback.')}</p>${line(homeRepo + '/issues', t('反馈内容问题', 'Report a content issue'), 'out')}</div>
- <div class="source-table">${section(t('回到原项目', 'Go to the source'))}${join(apps, (a) => `<article>${link(a.path, a.name)}<div>${esc(a.technical?.author || a.upstream?.name || a.publisher.display_name[lang])}<small>${esc(a.license)}</small></div><div>${a.upstream ? line(a.upstream.url, t('上游', 'Upstream'), 'out') : ''}${line(a.repository, t('本版源码', 'Source'), 'out')}</div></article>`)}</div></div>`,
+ <div class="source-table">${section(t('回到原项目', 'Go to the source'))}${join(curatedApps(apps), (a) => `<article><span>${link(a.path, a.name)}${a.sensitiveAdult ? ' <b class="age">18+</b>' : ''}</span><div>${esc(a.technical?.author || a.upstream?.name || a.publisher.display_name[lang])}<small>${esc(a.license)}</small></div><div>${a.upstream ? line(a.upstream.url, t('上游', 'Upstream'), 'out') : ''}${line(a.repository, t('本版源码', 'Source'), 'out')}</div></article>`)}</div></div>`,
   }
 }
 export function search() {

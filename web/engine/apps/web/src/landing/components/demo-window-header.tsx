@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { X } from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
 
-export type DemoWindowClose = { label: string; onClose: () => void };
+export type DemoWindowClose = { label: string; onClose: () => void; variant?: 'close' | 'back' };
 
 /** Shared window chrome; closable windows expose both the window dot and an explicit accessible close control. */
 export function DemoWindowHeader({ title, navigation, children, close, iconSrc }: {
@@ -28,7 +28,7 @@ export function DemoWindowHeader({ title, navigation, children, close, iconSrc }
         aria-label={close.label}
         onClick={close.onClose}
       >
-        <X size={15} aria-hidden="true" />
+        {close.variant === 'back' ? <ArrowLeft size={14} aria-hidden="true" /> : <X size={15} aria-hidden="true" />}
         <span>{close.label}</span>
       </button>
     ) : null}

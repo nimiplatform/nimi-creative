@@ -210,7 +210,7 @@ test('Odd Bureau preview mounts the playground lobby on the app class names', ()
   assert.ok(html.includes('class="trouble-word"'));
   assert.ok(html.includes(`src="${content.photo.src}"`));
   assert.ok(html.includes(content.photo.name));
-  assert.ok(html.includes('AI 创作的试玩照片 · 开玩后，物品就会登场'));
+  assert.ok(html.includes('AI 创作的示例照片 · 开玩后，物品就会登场'));
   assert.ok(html.includes('class="selected" aria-pressed="true"'));
   assert.ok(html.includes('怪机器'));
   assert.ok(html.includes('罢工谈判'));

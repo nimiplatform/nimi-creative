@@ -186,8 +186,9 @@ watch(
     </template>
     <template #doc-footer-before
       ><aside class="back-path">
-        <a :href="web + 'apps/'">{{ t('发现应用', 'Browse apps') }} ↗</a
-        ><a :href="web + 'download/'">{{ t('下载 Home', 'Get Home') }} ↗</a
+        <a :href="web + 'apps/'">{{ t('应用商店', 'Apps') }} ↗</a
+        ><a :href="web + 'home/'">Nimi Home ↗</a
+        ><a :href="web + 'download/'">{{ t('下载 Nimi Home', 'Download Nimi Home') }} ↗</a
         ><a :href="web + 'help/'">{{ t('获取帮助', 'Get help') }} ↗</a>
       </aside></template
     >

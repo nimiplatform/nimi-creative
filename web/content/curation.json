@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "tiers": {
+    "S": [
+      "open-notebook",
+      "note-gen",
+      "meetily",
+      "next-ai-draw-io",
+      "presenton",
+      "nextchat"
+    ],
+    "A": [
+      "overtone",
+      "parentos",
+      "shijing",
+      "inscape",
+      "paperless-ai",
+      "data-formulator",
+      "openmontage",
+      "moneyprinterturbo",
+      "toonflow-app",
+      "prompt-optimizer",
+      "open-pencil",
+      "drawnix",
+      "bolt-diy",
+      "screenshot-to-code",
+      "openwhispr",
+      "deer-flow",
+      "voicestudio"
+    ],
+    "C": [
+      "deeptutor",
+      "jev-search",
+      "jev-ultrafast",
+      "circuitjs1",
+      "molstar",
+      "cboard",
+      "magicmirror",
+      "hydra",
+      "peri",
+      "parchment",
+      "youth-fantasy-engine",
+      "sillytavern",
+      "io-github-nimiplatform-ai-pose-gallery-zh"
+    ]
+  },
+  "homeShowcase": [
+    "open-notebook",
+    "note-gen",
+    "meetily",
+    "next-ai-draw-io",
+    "presenton",
+    "overtone"
+  ],
+  "nimiOriginals": [
+    "parentos",
+    "shijing",
+    "overtone",
+    "inscape"
+  ],
+  "guestTop": [
+    "note-gen",
+    "next-ai-draw-io",
+    "open-pencil",
+    "drawnix"
+  ]
+}

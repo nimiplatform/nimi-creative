@@ -81,8 +81,19 @@ try {
         for (const href of check.links) {
           const url = new URL(href)
           if ([origin, 'https://docs.nimi.ai'].includes(url.origin)) links.add(url.pathname + url.hash)
-          if (url.origin === 'https://nimi.ai' && /^\/(en|zh)\//.test(url.pathname))
-            cross.add(url.pathname + url.hash)
+          if (url.origin === 'https://nimi.ai') {
+            if (/^\/(en|zh)\//.test(url.pathname)) {
+              cross.add(url.pathname + url.hash)
+              if (current.startsWith('/zh/') !== url.pathname.startsWith('/zh/'))
+                errors.push([current, 'wrong web language', url.pathname + url.hash])
+            } else if (
+              !/^\/(account(\/|$)|login(\/|$)|register(\/|$)|api(\/|$)|\.well-known(\/|$))/.test(
+                url.pathname,
+              )
+            ) {
+              errors.push([current, 'unprefixed web link', url.pathname + url.hash])
+            }
+          }
         }
         await p.setViewportSize({ width: 340, height: 800 })
         await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
@@ -126,7 +137,7 @@ for (const lang of ['zh', 'en']) {
 }
 for (const page of publicPaths) {
   const html = fs.readFileSync('dist' + page + 'index.html', 'utf8')
-  for (const [, url] of html.matchAll(/href="(https:\/\/docs\.nimi\.ai\/[^"]*)"/g)) {
+  for (const [, url] of html.matchAll(/href="(https:\/\/docs\.nimi\.ai(?:[/?#][^"]*)?)"/g)) {
     const u = new URL(url)
     locales.add(u.pathname + u.hash)
     if (page.startsWith('/zh/') !== u.pathname.startsWith('/zh/'))

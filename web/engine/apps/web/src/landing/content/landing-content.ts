@@ -1104,7 +1104,7 @@ export type HeroDemoOddBureauPreview = {
   demo: { hostOnly: string; voice: string; dismiss: string };
 };
 
-export type HeroDemoSurface = 'home' | 'chat' | 'explore' | 'apps' | 'runtime' | 'cloud' | 'integrations' | 'downloads' | 'messages' | 'settings' | 'diagnostics';
+export type HeroDemoSurface = 'home' | 'chat' | 'explore' | 'apps' | 'runtime' | 'cloud' | 'connect' | 'integrations' | 'downloads' | 'messages' | 'settings' | 'diagnostics';
 
 export type FullHeroDemoAppPreview = {
   /** The outer landing language owns every preview's UI and authored sample content. */

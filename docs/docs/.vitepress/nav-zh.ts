@@ -1,7 +1,7 @@
 import type { DefaultTheme } from 'vitepress';
 
 export const navZh: DefaultTheme.NavItem[] = [
-  { text: '使用 Home', link: '/zh/guide/install', activeMatch: '^/zh/(guide|desktop|avatar)/' },
+  { text: 'Nimi Home', link: '/zh/guide/install', activeMatch: '^/zh/(guide|desktop|avatar)/' },
   {
     text: '开发应用',
     items: [

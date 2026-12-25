@@ -85,15 +85,17 @@ async function oldLinks(p) {
       )
       await p.locator('main h1').first().waitFor()
       if (to.includes('#')) await p.locator(':target').first().waitFor({ state: 'attached' })
-      if (from.endsWith('#hero-demo') || from.endsWith('#ownership-models'))
-        await p.frameLocator('.preview-dialog iframe').locator('.demo-home-frame').waitFor()
-      if (to.includes('app='))
-        await p.frameLocator('.preview-dialog iframe').locator('[data-demo-app-id]').waitFor()
-      if (from.endsWith('#ownership-models'))
+      if (from.endsWith('#hero-demo'))
+        await p.frameLocator('.preview-dialog iframe.live').locator('.demo-home-frame').waitFor()
+      if (from.endsWith('#ownership-models')) {
+        await p.frameLocator('[data-home-stage] iframe.live').locator('.demo-home-frame').waitFor()
         assert.match(
-          await p.locator('.preview-dialog iframe').getAttribute('src'),
-          /focus=text.generate/,
+          await p.locator('[data-home-stage] iframe.live').getAttribute('src'),
+          /focus=text\.generate/,
         )
+      }
+      if (to.includes('app='))
+        await p.frameLocator('[data-home-stage] iframe.live').locator('[data-demo-app-id]').waitFor()
       if (from.includes('from=')) await p.locator('[data-home-return]').waitFor()
       const count = from.includes('carrier=')
         ? listedMacWeb
@@ -239,11 +241,19 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         await click('.product-header .back')
         await p.waitForURL(/#app-open-notebook$/, { waitUntil: 'load' })
         assert.equal(await cards.count(), listedMacWeb)
+        const defaultCap = Math.min(18, published.length)
         await click('.catalog-find .reset')
         await p.waitForFunction(
           (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
-          published.length,
+          defaultCap,
         )
+        if (published.length > defaultCap) {
+          await click('[data-show-all-apps]')
+          await p.waitForFunction(
+            (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
+            published.length,
+          )
+        }
         await go('en/apps/?after=old&limit=4&tag=notes')
         await at('[data-page-change]').waitFor()
         assert.equal(await cards.count(), published.filter((a) => a.tag_ids.includes('notes')).length)
@@ -266,13 +276,18 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
       })
       await test('Home preview contained via /home/', async () => {
         await go('zh/home/#desktop')
-        await click('#desktop [data-surface=apps]')
-        const frame = p.frameLocator('.preview-dialog iframe')
+        const frame = p.frameLocator('[data-home-stage] iframe.live')
+        await frame.locator('.demo-home-frame').waitFor()
+        assert.equal(await p.locator('#desktop .home-surface-tabs').count(), 0)
+        const appsBtn = mobile
+          ? frame.locator('[data-mobile-nav-surface="apps"]')
+          : frame.getByRole('button', { name: '应用', exact: true })
+        await appsBtn.first()[mobile ? 'tap' : 'click']()
         await frame.locator('.demo-apps-workspace').waitFor()
-        await click('[data-share]')
+        await p.waitForFunction(() => new URL(location.href).searchParams.get('surface') === 'apps')
+        await click('#desktop [data-share]')
         assert.match(await p.evaluate(() => window.lastCopy), /\/zh\/home\/\?try=home&surface=apps/)
-        await click('[data-end]')
-        await p.waitForURL((u) => !u.searchParams.has('try'))
+        assert.equal(await p.locator('.preview-dialog[open]').count(), 0)
         assert.equal(current().pathname, '/zh/home/')
       })
       await test('two independent grants', async () => {
@@ -310,8 +325,9 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
           assert.ok(await at(key).evaluate((b) => b === document.activeElement))
         await click(key)
         await click('[data-model-home]')
-        const frame = p.frameLocator('.preview-dialog iframe')
+        const frame = p.frameLocator('[data-home-stage] iframe.live')
         await frame.locator('.demo-home-frame').waitFor()
+        await frame.getByText(/Nomic Embed Text/).first().waitFor()
         assert.match(await frame.locator('body').innerText(), /Nomic Embed Text/)
       })
       await test('two readers', async () => {
@@ -377,13 +393,13 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
       })
       await test('world address, keyboard and swipe', async () => {
         await go('zh/worlds/?frame=2')
-        assert.match(await attr('.world-reel .feature a', 'href'), /whalebone-post/)
+        assert.match(await attr('.world-reel .feature a', 'href'), /carp-lanterns/)
         await click('[data-dir="1"] span')
         assert.equal(current().searchParams.get('world'), 'cloudvein-oceans')
         await at('.reel-strip').press('ArrowLeft')
         assert.equal(current().searchParams.has('frame'), false)
-        assert.equal(current().searchParams.get('world'), 'whalebone-post')
-        assert.match(await attr('[data-language]', 'href'), /world=whalebone-post/)
+        assert.equal(current().searchParams.get('world'), 'carp-lanterns')
+        assert.match(await attr('[data-language]', 'href'), /world=carp-lanterns/)
         const box = await at('.reel-strip').boundingBox()
         await p.mouse.move(box.x + box.width * 0.64, box.y + 120)
         await p.mouse.down()

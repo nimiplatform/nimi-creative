@@ -158,9 +158,9 @@ const response = await fetch('/api/notes', { method: 'GET' });
 - `direct` 载体可以声明 `guest-preview`，由应用负责公开内容、临时数据的位置和清除方式。默认保留 `auth-required`。登录不会自动把浏览器草稿交给主电脑。
 - `pc-app-tunnel` 要求 `auth-required`。检查应用端后端、主机注册、账号与授权。页面能加载不能证明隧道能够使用。
 - 在新会话里试一次公开任务，再拒绝一次连接。确认私人数据没有提前出现，未提交的劳动仍然可取回。再用获准的测试账号验证授权、撤销与退出。
-- 记录网页地址、Web 版本和 Shell 版本、访客动作与边界。桌面版和网站试玩单独验收。
+- 记录网页地址、Web 版本和 Shell 版本、访客动作与边界。桌面版和网页样例单独验收。
 
-[查看已开放的访客入口](https://nimi.ai/zh/apps/?platform=guest#browse) · [按任务评估接入](/zh/start/develop-with-ai#audit)
+[浏览网页直开应用](https://nimi.ai/zh/apps/?platform=guest#browse) · [按任务评估接入](/zh/start/develop-with-ai#audit)
 
 ## Source Basis
 

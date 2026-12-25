@@ -1,6 +1,7 @@
 import { I } from './icons.js'
 const $ = (q) => document.querySelector(q)
 const t = (a, b) => (document.body.dataset.lang === 'zh' ? a : b)
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const worlds = JSON.parse($('#atlas-data').textContent)
 const strip = $('.reel-strip'),
   main = $('.world-reel .feature'),
@@ -97,8 +98,9 @@ function paint(i, save = true) {
     u.searchParams.set('world', w.id)
     history.replaceState(history.state, '', u)
     document.dispatchEvent(new Event('publicContext'))
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!reducedMotion()) {
       const direction = n === wrap(prior - 1) ? -1 : 1
+      main.getAnimations().forEach((a) => a.cancel())
       main.animate(
         [
           { transform: 'translateX(' + direction * 34 + 'px) scale(.973)', opacity: 0.72 },
@@ -106,6 +108,27 @@ function paint(i, save = true) {
         ],
         { duration: 310, easing: 'cubic-bezier(.15,.75,.15,1)' },
       )
+      for (const img of strip.querySelectorAll('.nearby img')) {
+        img.getAnimations().forEach((a) => a.cancel())
+        img.animate([{ opacity: 0.48 }, { opacity: 1 }], {
+          duration: 240,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        })
+      }
+      ;[...cast.children].forEach((item, idx) => {
+        item.animate(
+          [
+            { opacity: 0, transform: 'translateY(6px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          {
+            duration: 220,
+            delay: idx * 35,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards',
+          },
+        )
+      })
     }
   }
 }
@@ -144,17 +167,25 @@ strip.onpointermove = (e) => {
       return
     }
     strip.setPointerCapture(e.pointerId)
+    strip.classList.add('is-dragging')
   }
   const velocity = (e.clientX - (drag?.x ?? first.x)) / Math.max(1, e.timeStamp - (drag?.t ?? first.t))
   drag = { x: e.clientX, t: e.timeStamp, velocity }
   strip.style.setProperty('--swipe', Math.max(-110, Math.min(110, x * 0.42)) + 'px')
 }
-function end() {
+function end(snap = true) {
   first = drag = null
-  strip.style.removeProperty('--swipe')
+  if (snap) {
+    strip.classList.remove('is-dragging')
+    strip.style.removeProperty('--swipe')
+  } else {
+    strip.style.removeProperty('--swipe')
+    void strip.offsetWidth
+    strip.classList.remove('is-dragging')
+  }
 }
-strip.onpointercancel = end
-strip.onlostpointercapture = end
+strip.onpointercancel = () => end()
+strip.onlostpointercapture = () => end()
 strip.onpointerup = (e) => {
   if (!first || !drag) return end()
   const dx = e.clientX - first.x
@@ -162,11 +193,16 @@ strip.onpointerup = (e) => {
     e.timeStamp - drag.t < 85 &&
     Math.abs(drag.velocity) > 0.46 &&
     Math.sign(dx) === Math.sign(drag.velocity)
-  if (Math.abs(dx) > Math.min(92, strip.clientWidth * 0.14) || (Math.abs(dx) > 20 && flick))
-    paint(active + (dx > 0 ? -1 : 1))
+  const advance =
+    Math.abs(dx) > Math.min(92, strip.clientWidth * 0.14) || (Math.abs(dx) > 20 && flick)
   ignore = true
   setTimeout(() => (ignore = false), 350)
-  end()
+  if (advance) {
+    end(false)
+    paint(active + (dx > 0 ? -1 : 1))
+  } else {
+    end(true)
+  }
 }
 strip.addEventListener(
   'click',

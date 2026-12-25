@@ -9,7 +9,7 @@ import {
   Globe,
   UsersRound,
 } from 'lucide-react';
-import { Button, SearchField } from '@nimiplatform/kit/ui';
+import { AnimatePresence, Button, SearchField, motion, useNimiReducedMotion } from '@nimiplatform/kit/ui';
 import type { HeroDemo } from '../content/landing-content.js';
 import { getExploreWorlds, getExploreCharacters, getWorldCatalog, type ExploreCharacter, type ExploreWorld } from '../content/explore-demo-data.js';
 import { exploreTopics } from '../content/explore-topics.js';
@@ -46,6 +46,7 @@ export function DemoExploreSurface({
   onChat: (character: ExploreCharacter) => void;
 }) {
   const t = demoText(demo);
+  const reducedMotion = useNimiReducedMotion();
   const exploreWorlds: readonly ExploreWorld[] = getWorldCatalog(demo.appPreview.locale);
   const allWorlds = getExploreWorlds(demo.appPreview.locale);
   const exploreCharacters = getExploreCharacters(demo.appPreview.locale);
@@ -123,8 +124,21 @@ export function DemoExploreSurface({
     </Button>
   );
 
-  if (character)
-    return (
+  const subViewKey = character
+    ? `character:${character.id}`
+    : world
+      ? `world:${world.id}`
+      : partners
+        ? 'partners'
+        : discovering
+          ? 'characters'
+          : 'worlds';
+
+  const fadeTransition = { duration: reducedMotion ? 0 : 0.12, ease: [0.2, 0, 0, 1] as const };
+
+  let subView: React.ReactNode;
+  if (character) {
+    subView = (
       <div className="demo-explore-detail-scroll">
         {back(onBackToDiscovery ?? (() => openWorld(character.worldId)))}
         <div className="demo-explore-character-detail" data-tour-anchor="character">
@@ -157,10 +171,9 @@ export function DemoExploreSurface({
         </div>
       </div>
     );
-
-  if (world) {
+  } else if (world) {
     const paragraphs = world.story.split('\n\n');
-    return (
+    subView = (
       <div key={world.id} className="demo-explore-detail-scroll">
         {back(() => onNavigate('explore'))}
         <section className="demo-explore-world-overview">
@@ -249,11 +262,8 @@ export function DemoExploreSurface({
         </section>
       </div>
     );
-
-  }
-
-  if (partners)
-    return (
+  } else if (partners) {
+    subView = (
       <div className="demo-explore-root">
         <DemoExplorePartners
           demo={demo}
@@ -266,177 +276,199 @@ export function DemoExploreSurface({
         />
       </div>
     );
-
-  if (discovering) {
-    return (
+  } else if (discovering) {
+    subView = (
       <DemoExploreDiscovery demo={demo} navigation={nav} filters={filters}
         onFiltersChange={setFilters} onOpen={openCharacter} />
+    );
+  } else {
+    subView = (
+      <div className="demo-world-atlas demo-explore-root">
+        <header className="demo-world-atlas-header demo-world-atlas-header-combined">
+          <div className="demo-world-atlas-title">
+            {nav}
+            <span className="demo-world-atlas-count">
+              {t(`${exploreWorlds.length} 个世界`, `${exploreWorlds.length} worlds`)}
+            </span>
+          </div>
+          <div className="demo-world-atlas-tools">
+            <SearchField
+              className="demo-world-atlas-search"
+              aria-label={t('搜索世界', 'Search worlds')}
+              placeholder={t('搜索世界…', 'Search worlds…')}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onClear={() => setQuery('')}
+              clearLabel={t('清除', 'Clear')}
+            />
+          </div>
+        </header>
+        <div className="demo-explore-scroll">
+          <div className="demo-world-atlas-body">
+            {browse && (
+              <section
+                className="demo-world-atlas-hero"
+                aria-label={t('世界一瞥', 'World spotlight')}
+                aria-roledescription={t('轮播', 'Carousel')}
+              >
+                <div className="demo-world-atlas-hero-art">
+                  <button
+                    type="button"
+                    className="demo-world-atlas-hero-open"
+                    aria-label={t(`查看${spotlight.name}`, `View ${spotlight.name}`)}
+                    onClick={() => openWorld(spotlight.id)}
+                  >
+                    <span className="demo-world-atlas-image">
+                      <img src={spotlight.image} alt={spotlight.name} />
+                    </span>
+                  </button>
+                  <div className="demo-world-atlas-hero-progress">
+                    <span>
+                      {String(selected + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}
+                    </span>
+                    <div className="demo-world-atlas-hero-dots">
+                      {featured.map((item, index) => (
+                        <button
+                          type="button"
+                          key={item.id}
+                          aria-label={t(`展示${item.name}`, `Show ${item.name}`)}
+                          aria-current={selected === index ? 'true' : undefined}
+                          onClick={() => setSelected(index)}
+                        >
+                          <span />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="demo-world-atlas-hero-copy" aria-live="polite">
+                  <button
+                    type="button"
+                    className="demo-world-atlas-hero-copy-open"
+                    onClick={() => openWorld(spotlight.id)}
+                  >
+                    <h2>{spotlight.name}</h2>
+                    <p className="demo-world-atlas-description">{spotlight.description ?? spotlight.summary}</p>
+                  </button>
+                  <div className="demo-world-atlas-hero-actions">
+                    <div className="demo-world-atlas-arrows">
+                      <button
+                        type="button"
+                        aria-label={t('上一个世界', 'Previous world')}
+                        onClick={() => setSelected((selected + featured.length - 1) % featured.length)}
+                      >
+                        <ChevronLeft size={20} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={t('下一个世界', 'Next world')}
+                        onClick={() => setSelected((selected + 1) % featured.length)}
+                      >
+                        <ChevronRight size={20} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+            <nav className="demo-world-atlas-filters" aria-label={t('世界分类', 'World categories')}>
+              <button type="button" aria-pressed={topic === ''} onClick={() => setTopic('')}>
+                <Grid2X2 size={17} />
+                {t('全部世界', 'All worlds')}
+              </button>
+              <button type="button" aria-pressed={topic === 'favorites'} onClick={() => setTopic('favorites')}>
+                <Bookmark size={17} />
+                {t('我的收藏', 'Saved worlds')}
+              </button>
+              {exploreTopics.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  aria-pressed={topic === item.id}
+                  onClick={() => setTopic(item.id)}
+                >
+                  <item.icon size={17} />
+                  {t(item.zh, item.en)}
+                </button>
+              ))}
+            </nav>
+            <section className={`demo-world-atlas-section ${browse ? 'demo-world-discovery-section' : ''}`} data-tour-anchor="world-gallery">
+              <div className="demo-world-atlas-section-heading">
+                <div>
+                  <h2>
+                    {topic === 'favorites'
+                      ? t('我的收藏', 'Saved worlds')
+                      : query.trim()
+                        ? t('搜索结果', 'Search results')
+                        : topic
+                          ? t(
+                              exploreTopics.find((item) => item.id === topic)!.zh,
+                              exploreTopics.find((item) => item.id === topic)!.en,
+                            )
+                          : t('探索更多世界', 'Explore more worlds')}
+                  </h2>
+                  {browse && (
+                    <p>{t('按主题逛逛其他世界', 'Browse worlds by theme')}</p>
+                  )}
+                </div>
+              </div>
+              <div className={browse ? 'demo-world-discovery-grid' : 'demo-world-atlas-grid'}>
+                {results.map((item) => (
+                  <article key={item.id}>
+                    <button
+                      type="button"
+                      className={browse ? 'demo-world-discovery-link' : 'demo-world-album-link'}
+                      aria-label={t(`探索${item.name}`, `Explore ${item.name}`)}
+                      onClick={() => openWorld(item.id)}
+                    >
+                      <span className="demo-world-atlas-image">
+                        <img src={item.image} alt="" loading="lazy" />
+                      </span>
+                      <div className={browse ? 'demo-world-discovery-caption' : 'demo-world-album-caption'}>
+                        <div className="demo-world-discovery-copy">
+                          <h3>{item.name}</h3>
+                          {!browse && <p>{item.description ?? item.summary}</p>}
+                        </div>
+                        {browse && (
+                          <span className="demo-world-discovery-arrow">
+                            <ArrowRight size={18} />
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  </article>
+                ))}
+              </div>
+              {results.length === 0 && (
+                <p className="demo-empty">{t('没有符合条件的世界', 'No matching worlds')}</p>
+              )}
+            </section>
+          </div>
+        </div>
+      </div>
     );
   }
 
   return (
-    <div className="demo-world-atlas demo-explore-root">
-      <header className="demo-world-atlas-header demo-world-atlas-header-combined">
-        <div className="demo-world-atlas-title">
-          {nav}
-          <span className="demo-world-atlas-count">
-            {t(`${exploreWorlds.length} 个世界`, `${exploreWorlds.length} worlds`)}
-          </span>
-        </div>
-        <div className="demo-world-atlas-tools">
-          <SearchField
-            className="demo-world-atlas-search"
-            aria-label={t('搜索世界', 'Search worlds')}
-            placeholder={t('搜索世界…', 'Search worlds…')}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onClear={() => setQuery('')}
-            clearLabel={t('清除', 'Clear')}
-          />
-        </div>
-      </header>
-      <div className="demo-explore-scroll">
-        <div className="demo-world-atlas-body">
-          {browse && (
-            <section
-              className="demo-world-atlas-hero"
-              aria-label={t('世界一瞥', 'World spotlight')}
-              aria-roledescription={t('轮播', 'Carousel')}
-            >
-              <div className="demo-world-atlas-hero-art">
-                <button
-                  type="button"
-                  className="demo-world-atlas-hero-open"
-                  aria-label={t(`查看${spotlight.name}`, `View ${spotlight.name}`)}
-                  onClick={() => openWorld(spotlight.id)}
-                >
-                  <span className="demo-world-atlas-image">
-                    <img src={spotlight.image} alt={spotlight.name} />
-                  </span>
-                </button>
-                <div className="demo-world-atlas-hero-progress">
-                  <span>
-                    {String(selected + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}
-                  </span>
-                  <div className="demo-world-atlas-hero-dots">
-                    {featured.map((item, index) => (
-                      <button
-                        type="button"
-                        key={item.id}
-                        aria-label={t(`展示${item.name}`, `Show ${item.name}`)}
-                        aria-current={selected === index ? 'true' : undefined}
-                        onClick={() => setSelected(index)}
-                      >
-                        <span />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <div className="demo-world-atlas-hero-copy" aria-live="polite">
-                <button
-                  type="button"
-                  className="demo-world-atlas-hero-copy-open"
-                  onClick={() => openWorld(spotlight.id)}
-                >
-                  <h2>{spotlight.name}</h2>
-                  <p className="demo-world-atlas-description">{spotlight.description ?? spotlight.summary}</p>
-                </button>
-                <div className="demo-world-atlas-hero-actions">
-                  <div className="demo-world-atlas-arrows">
-                    <button
-                      type="button"
-                      aria-label={t('上一个世界', 'Previous world')}
-                      onClick={() => setSelected((selected + featured.length - 1) % featured.length)}
-                    >
-                      <ChevronLeft size={20} />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={t('下一个世界', 'Next world')}
-                      onClick={() => setSelected((selected + 1) % featured.length)}
-                    >
-                      <ChevronRight size={20} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
-          <nav className="demo-world-atlas-filters" aria-label={t('世界分类', 'World categories')}>
-            <button type="button" aria-pressed={topic === ''} onClick={() => setTopic('')}>
-              <Grid2X2 size={17} />
-              {t('全部世界', 'All worlds')}
-            </button>
-            <button type="button" aria-pressed={topic === 'favorites'} onClick={() => setTopic('favorites')}>
-              <Bookmark size={17} />
-              {t('我的收藏', 'Saved worlds')}
-            </button>
-            {exploreTopics.map((item) => (
-              <button
-                type="button"
-                key={item.id}
-                aria-pressed={topic === item.id}
-                onClick={() => setTopic(item.id)}
-              >
-                <item.icon size={17} />
-                {t(item.zh, item.en)}
-              </button>
-            ))}
-          </nav>
-          <section className={`demo-world-atlas-section ${browse ? 'demo-world-discovery-section' : ''}`} data-tour-anchor="world-gallery">
-            <div className="demo-world-atlas-section-heading">
-              <div>
-                <h2>
-                  {topic === 'favorites'
-                    ? t('我的收藏', 'Saved worlds')
-                    : query.trim()
-                      ? t('搜索结果', 'Search results')
-                      : topic
-                        ? t(
-                            exploreTopics.find((item) => item.id === topic)!.zh,
-                            exploreTopics.find((item) => item.id === topic)!.en,
-                          )
-                        : t('探索更多世界', 'Explore more worlds')}
-                </h2>
-                {browse && (
-                  <p>{t('更多精彩的世界，等待你去发现', 'More remarkable worlds await discovery')}</p>
-                )}
-              </div>
-            </div>
-            <div className={browse ? 'demo-world-discovery-grid' : 'demo-world-atlas-grid'}>
-              {results.map((item) => (
-                <article key={item.id}>
-                  <button
-                    type="button"
-                    className={browse ? 'demo-world-discovery-link' : 'demo-world-album-link'}
-                    aria-label={t(`探索${item.name}`, `Explore ${item.name}`)}
-                    onClick={() => openWorld(item.id)}
-                  >
-                    <span className="demo-world-atlas-image">
-                      <img src={item.image} alt="" loading="lazy" />
-                    </span>
-                    <div className={browse ? 'demo-world-discovery-caption' : 'demo-world-album-caption'}>
-                      <div className="demo-world-discovery-copy">
-                        <h3>{item.name}</h3>
-                        {!browse && <p>{item.description ?? item.summary}</p>}
-                      </div>
-                      {browse && (
-                        <span className="demo-world-discovery-arrow">
-                          <ArrowRight size={18} />
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                </article>
-              ))}
-            </div>
-            {results.length === 0 && (
-              <p className="demo-empty">{t('没有符合条件的世界', 'No matching worlds')}</p>
-            )}
-          </section>
-        </div>
-      </div>
+    <div className="relative h-full min-h-0">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={subViewKey}
+          className="h-full min-h-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: fadeTransition }}
+          exit={{
+            opacity: 0,
+            position: 'absolute',
+            inset: 0,
+            zIndex: 0,
+            pointerEvents: 'none',
+            transition: fadeTransition,
+          }}
+        >
+          {subView}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

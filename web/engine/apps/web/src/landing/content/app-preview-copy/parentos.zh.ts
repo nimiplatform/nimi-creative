@@ -298,6 +298,7 @@ export const parentosMessagesZh = {
   'parentos.settings.title': '设置',
   'parentos.settings.general': '通用',
   'parentos.settings.other': '其他',
+  'parentos.settings.account.name': '本机用户',
   'parentos.settings.account.note': '登录和账户切换由 Nimi 统一管理。',
   'parentos.settings.languageTitle': '界面语言',
   'parentos.settings.languageDesc': "切换 ParentOS 的界面显示语言。",

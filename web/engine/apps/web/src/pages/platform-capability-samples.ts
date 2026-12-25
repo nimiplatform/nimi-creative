@@ -46,7 +46,7 @@ export type CapabilitySample = Readonly<{
   usedApps: readonly CapabilityAppRef[];
 }>;
 
-const APP_ZHIYU: CapabilityAppRef = { name: { zh: '织羽', en: 'Zhiyu' }, icon: '/demo/zhiyu-icon.png' };
+const APP_ZHIYU: CapabilityAppRef = { name: { zh: '伙伴示例', en: 'Companion sample' }, icon: '/demo/zhiyu-icon.png' };
 const APP_VANE: CapabilityAppRef = { name: { zh: 'Vane', en: 'Vane' }, icon: '/demo/vane-icon.png' };
 const APP_VIDEOLINGO: CapabilityAppRef = { name: { zh: 'VideoLingo', en: 'VideoLingo' }, icon: '/demo/videolingo-icon.png' };
 const APP_VOICESTUDIO: CapabilityAppRef = { name: { zh: 'VoiceStudio', en: 'VoiceStudio' }, icon: '/demo/voicestudio-icon.png' };
@@ -251,7 +251,7 @@ export const CAPABILITY_SAMPLES: Readonly<Record<CapabilityId, CapabilitySample>
       en: 'Generated continuous water ripples and boat motion ready for storyboard timelines.',
     },
     facts: [
-      { label: { zh: '画面规格', en: 'Frame size' }, value: '512 × 288' },
+      { label: { zh: '画面规格', en: 'Frame size' }, value: '960 × 540' },
       { label: { zh: '封装格式', en: 'Format' }, value: 'MP4' },
     ],
     usedApps: [APP_OPENMONTAGE, APP_MONEYPRINTER],
@@ -266,11 +266,11 @@ export const CAPABILITY_SAMPLES: Readonly<Record<CapabilityId, CapabilitySample>
     sampleKind: 'runtime',
     input: {
       zh: '导入一段带原声的低分辨率短片，在本地显卡上执行跨帧超清增强。',
-      en: 'Drop in a low-resolution video clip with audio for local temporal 4× enhancement.',
+      en: 'Drop in a low-resolution video clip with audio for local temporal upscaling.',
     },
     result: {
       zh: '提升画面纹理的同时减少帧间闪烁，保留原有帧率与音轨。',
-      en: 'Improved frame detail with reduced flicker while keeping all 300 frames and original audio intact.',
+      en: 'Improved frame detail with reduced flicker while keeping original frame rate and audio intact.',
     },
     facts: [
       { label: { zh: '时序帧数', en: 'Verified clip' }, value: '300 frames' },
@@ -380,8 +380,8 @@ export const CAPABILITY_SAMPLES: Readonly<Record<CapabilityId, CapabilitySample>
       en: 'Select a short clip of clear speech.',
     },
     result: {
-      zh: 'Runtime 返回声纹向量和所属的声纹空间。应用可以在同一空间内比较向量，并自行管理说话人分组和归档。',
-      en: 'Runtime returns an embedding and its vector space. Apps can compare embeddings in the same space and manage speaker grouping and filing.',
+      zh: '本机服务返回声纹向量和所属的声纹空间。应用可以在同一空间内比较向量，并自行管理说话人分组和归档。',
+      en: 'Your local Nimi service returns an embedding and its vector space. Apps can compare embeddings in the same space and manage speaker grouping and filing.',
     },
     facts: [
       { label: { zh: '运行方式', en: 'Execution' }, value: { zh: '纯本机 ONNX', en: 'Local ONNX' } },

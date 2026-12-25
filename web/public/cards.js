@@ -34,7 +34,19 @@ const info = $('[data-inspiration]')
 let saved = true,
   request = 0,
   clipped = false,
-  origins = {}
+  origins = {},
+  activeKind = live()
+function settlePreview() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  canvas.getAnimations().forEach((a) => a.cancel())
+  canvas.animate(
+    [
+      { opacity: 0.86, transform: 'translateY(4px) scale(0.992)' },
+      { opacity: 1, transform: 'none' },
+    ],
+    { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+  )
+}
 const status = (text) => {
   state.textContent = text
 }
@@ -294,8 +306,11 @@ for (const k of types) {
     )
   }
   tab(k).addEventListener('click', () => {
+    const switched = k !== activeKind
+    activeKind = k
     renderContext()
     paintSoon()
+    if (switched) settlePreview()
     if (saved) status(hasText(k) ? t('已恢复当前草稿。', 'Draft restored.') : '')
   })
   form.oninput = persist
@@ -347,8 +362,11 @@ function download(blob, name) {
 themeButtons.forEach(
   (b, i) =>
     (b.onclick = () => {
-      models[live()].theme = i
+      const k = live()
+      const changed = models[k].theme !== i
+      models[k].theme = i
       persist()
+      if (changed) settlePreview()
     }),
 )
 $('[data-export-card]').onclick = async () => {
@@ -437,6 +455,7 @@ window.addEventListener('pageshow', (e) => {
       if (draft) set(JSON.parse(draft))
       else if (saved) set({ kind: k, theme: 0, source: '', fields: ['', '', ''] })
     } catch {}
+  activeKind = live()
   renderContext()
   paintSoon()
 })

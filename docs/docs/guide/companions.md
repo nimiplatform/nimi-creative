@@ -7,7 +7,7 @@ Ask a quick question on the Home screen. For a conversation you want to return t
 
 ## Public characters and personal companions {#character}
 
-[Character profiles](https://nimi.ai/en/characters/) show public descriptions. Some include voice samples. In the Zhiyu preview, read the opening and save your own text. Nothing is sent and no answer is generated. Check who can be added in Home. Closing a window or switching models does not itself delete committed conversation history. A new model can change the tone and quality of replies.
+[Character profiles](https://nimi.ai/en/characters/) show public stories and descriptions, and some include voice samples. To preview companion conversations and daily screens in your browser first, open the [Nimi Home UI tour](https://nimi.ai/en/home/#desktop) (it uses built-in sample data; nothing is sent and no model is called). Check who can be added in Home. Closing a window or switching models does not itself delete committed conversation history. A new model can change the tone and quality of replies.
 
 Long-term memories are managed separately for each companion. A cloud request can include relevant excerpts. Check the model and the context before sending.
 

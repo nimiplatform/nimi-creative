@@ -277,7 +277,7 @@ export function StoryPage({
               </span>
               <button type="button" className="story-button story-button-outline" onClick={() => openHome('apps')}>
                 <Blocks size={15} aria-hidden="true" />
-                {locale === 'zh' ? `试玩全部 ${session.demo.apps.items.length} 款应用` : `Try all ${session.demo.apps.items.length} apps`}
+                {locale === 'zh' ? `浏览全部 ${session.demo.apps.items.length} 款应用` : `Explore all ${session.demo.apps.items.length} apps`}
               </button>
             </div>
           </header>

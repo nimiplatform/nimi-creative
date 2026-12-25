@@ -37,7 +37,14 @@
   )
   let pending = null,
     undo = null,
-    storage = !standalone
+    storage = !standalone,
+    appendTimer = 0
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+  function clearAppendHighlight() {
+    clearTimeout(appendTimer)
+    appendTimer = 0
+    box.classList.remove('is-appended')
+  }
   // HTML metadata is local. Never include it in the address or clipboard.
 
   function validate(x) {
@@ -137,6 +144,7 @@
   }
   function restore(item) {
     const proof = validate(item)
+    clearAppendHighlight()
     box.value = proof.text
     memo.value = proof.note
     mark.checked = proof.checked
@@ -172,6 +180,7 @@
     cancel()
   }
   box.addEventListener('input', () => {
+    clearAppendHighlight()
     changed()
     undo = null
     mark.checked = false
@@ -211,11 +220,18 @@
     mark.checked = false
     view()
     save()
+    if (!reducedMotion()) {
+      clearAppendHighlight()
+      void box.offsetWidth
+      box.classList.add('is-appended')
+      appendTimer = setTimeout(clearAppendHighlight, 520)
+    }
     q('[data-undo]').focus({ preventScroll: true })
   }
   q('[data-undo]').onclick = () => {
     if (!undo) return
     const { text, checked } = undo
+    clearAppendHighlight()
     changed()
     undo = null
     box.value = text

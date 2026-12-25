@@ -1,7 +1,7 @@
 {
   "text.generate": {
     "name": "Text & multimodal",
-    "body": "Handles text, images, audio and video, with reasoning output, structured JSON and up to 64 tools.",
+    "body": "Handles text, images, audio and video, with reasoning output, structured JSON and tool calling.",
     "examples": [
       "Send a desk photo and ask for a natural description of the main object.",
       "Identified the ceramic mug’s bright orange glaze and curved handle."
@@ -58,7 +58,7 @@
     "name": "Visual pointing",
     "body": "Describe an object in plain words and return its coordinates in the image.",
     "examples": [
-      "Ask the model to locate the blue ceramic mug inside a 512 × 512 photo.",
+      "Ask the model to locate the blue ceramic mug in a desk photo.",
       "Placed the marker on the mug body so apps can read the coordinates directly."
     ]
   },
@@ -71,11 +71,11 @@
     ]
   },
   "video.upscale": {
-    "name": "4× video upscale",
+    "name": "Video upscaling",
     "body": "Upscale low-resolution clips locally with stable frames and original audio sync.",
     "examples": [
-      "Drop in a low-resolution video clip with audio for local temporal 4× enhancement.",
-      "Improved frame detail with reduced flicker while keeping all 300 frames and original audio intact."
+      "Drop in a low-resolution video clip with audio for local cross-frame enhancement.",
+      "Improved frame detail with reduced flicker while preserving the original frame rate and audio track."
     ]
   },
   "video.face_swap": {
@@ -115,7 +115,7 @@
     "body": "Extract speaker features from a short voice clip locally, without uploading the recording.",
     "examples": [
       "Select a short clip of clear speech.",
-      "Runtime returns an embedding and its vector space. Apps can compare embeddings in the same space and manage speaker grouping and filing."
+      "Your local Nimi service returns an embedding and its vector space. Apps can compare embeddings in the same space and manage speaker grouping and filing."
     ]
   },
   "audio.separate": {

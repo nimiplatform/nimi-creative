@@ -573,7 +573,7 @@ function VoiceCreateStage({ locale }: { locale: LandingLocale }) {
         <div className="platform-voice-wave-row">
           <AudioScrubBar
             className={`platform-audio-waveform is-mini is-emerald${playingOut ? ' is-playing' : ''}`}
-            ariaLabel={isZh ? '克隆声线播放进度' : 'Cloned voice playback progress'}
+            ariaLabel={isZh ? '示例声线播放进度' : 'Sample voice playback progress'}
             progress={player.progress}
             isPlaying={playingOut}
             onSeek={(frac) => player.seek(frac, VOICE_CREATE_OUT)}
@@ -594,7 +594,7 @@ function VoiceCreateStage({ locale }: { locale: LandingLocale }) {
 
         <div className="platform-voice-reuse-row">
           <small>{isZh ? '样音来源' : 'Source'}</small>
-          <span>{isZh ? '织羽 · xiake-voice.mp3' : 'Zhiyu · xiake-voice.mp3'}</span>
+          <span>{isZh ? '伙伴示例录音' : 'Companion sample clip'}</span>
         </div>
 
         <button
@@ -965,8 +965,8 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
     : phase === 'pivoted' || hasBargeIn
       ? (isZh ? '已截断旧回复并续答' : 'Sample response resumed')
       : phase === 'speaking'
-        ? 'STREAMING'
-        : 'FULL DUPLEX';
+        ? (isZh ? '正在回应' : 'STREAMING')
+        : (isZh ? '双向语音' : 'FULL DUPLEX');
 
   const bargeInButtonLabel = isInterrupting || phase === 'pivoted'
     ? (isZh ? '已触发插话打断 · 立刻让出话筒' : 'Barge-in active · Replied instantly')
@@ -987,7 +987,7 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
           <strong>{isZh ? '禾罐 · 通话模拟' : 'Heguan · Call simulation'}</strong>
           <span className="platform-stage-chip is-emerald">
             <Radio size={11} aria-hidden="true" />
-            DEMO · Full Duplex
+            {isZh ? '样例 · 双向语音' : 'SAMPLE · Full Duplex'}
           </span>
         </div>
         <div className="platform-realtime-actions">
@@ -1015,7 +1015,7 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
         <div className={`platform-realtime-lane${hasBargeIn || isInterrupting ? ' is-barge' : ''}`}>
           <div className="platform-realtime-lane-head">
             <small>{isZh ? '你 · 按键模拟插话' : 'You · Press to interrupt'}</small>
-            <code>{hasBargeIn || isInterrupting ? (isZh ? '已模拟插话' : 'Simulated interruption') : 'MIC OFF'}</code>
+            <code>{hasBargeIn || isInterrupting ? (isZh ? '已模拟插话' : 'Simulated interruption') : (isZh ? '未开麦克风' : 'MIC OFF')}</code>
           </div>
           <div className={`platform-audio-waveform is-mini${isInterrupting ? ' is-playing' : ''}`} aria-hidden="true">
             {SPECTRUM_HEIGHTS.slice(0, 34).map((h, idx) => (

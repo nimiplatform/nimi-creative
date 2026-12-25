@@ -42,7 +42,15 @@ export function SignalStudy({
   )
   return (
     <div className="signal">
-      <strong>{t('原理示意 · 无声', 'Interactive diagram · silent')}</strong>
+      <div className="signal-head">
+        <strong>{t('无声交互流程图', 'Silent workflow diagram')}</strong>
+        <span>
+          {t(
+            '仅演示步骤与参数变化 · 不播放音频，不发起任务',
+            'Visualizes workflow stages only · No audio playback or model run',
+          )}
+        </span>
+      </div>
       {separate ? (
         <>
           <p>

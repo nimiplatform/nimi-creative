@@ -7,7 +7,7 @@ export const inscapeMessagesZh = {
   'inscape.workspace.aboutMe': '关于自己',
   'inscape.workspace.fieldNotes': '探索手记',
   'inscape.workspace.gettingToKnowYourselfIsAnAdventure': '认识自己，是一段有趣的旅程。',
-  'inscape.workspace.sampleSpace18': '示例空间 · 18+',
+  'inscape.workspace.sampleSpace18': '示例空间',
   'inscape.main.mySpace': '我的空间 / ',
   'inscape.main.privateLocalFirst': '私密 · 本地优先',
   'inscape.main.aLittleCloserToYourself': '今天，也靠近自己一点。',
@@ -74,7 +74,7 @@ export const inscapeMessagesZh = {
   'inscape.relationships.title': '靠近彼此',
   'inscape.preview.name': 'Inscape 心相',
   'inscape.preview.notice':
-    '静态产品预览 · 面向成年人（18+）。探索内容与档案均为示例，不提供心理诊断，不保存个人资料。',
+    '静态产品预览 · 探索内容与档案均为示例，不提供心理诊断，不保存个人资料。',
   'inscape.roundtable.ni': "哪一种生活节奏更接近你想去的方向？",
   'inscape.roundtable.ne': "有没有一种新尝试，可以和你熟悉的习惯并存？",
   'inscape.roundtable.si': "上次开始一件新事时，什么让你感到安心？",

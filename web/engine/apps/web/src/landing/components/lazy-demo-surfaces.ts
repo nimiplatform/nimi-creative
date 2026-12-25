@@ -42,6 +42,7 @@ export const DemoExploreSurface = lazy(async () => {
   return { default: module.DemoExploreSurface };
 });
 
+export const DemoConnectSurface = lazy(async () => ({ default: (await import('./demo-connect.js')).DemoConnectSurface }));
 export const DemoIntegrationsSurface = lazy(async () => ({ default: (await import('./demo-connections.js')).DemoIntegrationsSurface }));
 export const DemoDownloadsSurface = lazy(async () => ({ default: (await import('./demo-system.js')).DemoDownloadsSurface }));
 export const DemoDiagnosticsSurface = lazy(async () => ({ default: (await import('./demo-system.js')).DemoDiagnosticsSurface }));

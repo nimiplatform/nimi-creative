@@ -1,11 +1,24 @@
 const $ = (q, p = document) => p.querySelector(q)
 const lang = document.body.dataset.lang,
   t = (zh, en) => (lang === 'zh' ? zh : en)
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+function pulse(el, cls, ms) {
+  if (!el || reducedMotion()) return
+  clearTimeout(el._pulseTimer)
+  el.classList.remove(cls)
+  void el.offsetWidth
+  el.classList.add(cls)
+  el._pulseTimer = setTimeout(() => {
+    el.classList.remove(cls)
+    el._pulseTimer = 0
+  }, ms)
+}
 function permissions(board) {
   const routes = [...board.querySelectorAll('[data-route]')],
     grant = $('[data-grant]', board),
     deny = $('[data-deny]', board),
-    word = $('[data-word]', board)
+    word = $('[data-word]', board),
+    scopeMap = $('.scope-map', board)
   let cloud = false,
     permit = 'waiting',
     delivered = false,
@@ -66,16 +79,19 @@ function permissions(board) {
         cloud = !!i
         permit = permit === 'yes' ? 'revoked' : 'waiting'
         render()
+        pulse(scopeMap, 'is-pulsing', 340)
       }),
   )
   grant.onclick = () => {
     permit = permit === 'yes' ? 'revoked' : 'yes'
     delivered = true
     render()
+    pulse(scopeMap, 'is-pulsing', 340)
   }
   deny.onclick = () => {
     permit = 'no'
     render()
+    pulse(scopeMap, 'is-pulsing', 340)
     grant.focus({ preventScroll: true })
   }
   word.onclick = () => {
@@ -83,10 +99,12 @@ function permissions(board) {
     render()
   }
   $('[data-reset-flow]', board).onclick = () => {
+    const hadChange = cloud || delivered || permit !== 'waiting'
     cloud = delivered = false
     permit = 'waiting'
     entry = true
     render()
+    if (hadChange) pulse(scopeMap, 'is-pulsing', 340)
   }
   render()
 }
@@ -96,7 +114,28 @@ if (dlg) {
   const data = JSON.parse($('#routes-data').textContent)
   const query = $('input', dlg),
     buttons = [...dlg.querySelectorAll('[data-list]')]
-  let current, kind, trigger
+  let current,
+    kind,
+    trigger,
+    closeTimer = 0,
+    drawerTurn = 0
+  function closeDrawer() {
+    if (!dlg.open || 'closing' in dlg.dataset) return
+    const seq = ++drawerTurn
+    clearTimeout(closeTimer)
+    if (reducedMotion()) {
+      delete dlg.dataset.closing
+      dlg.close()
+      return
+    }
+    dlg.dataset.closing = ''
+    closeTimer = setTimeout(() => {
+      closeTimer = 0
+      if (seq !== drawerTurn) return
+      delete dlg.dataset.closing
+      if (dlg.open) dlg.close()
+    }, 180)
+  }
   function update() {
     const local = kind === 'models',
       values = current[kind],
@@ -164,9 +203,13 @@ if (dlg) {
     preview.hidden = !current.sample
     preview.href =
       '/' + lang + '/home/?try=home&surface=runtime&focus=' + encodeURIComponent(id) + '#desktop'
+    ++drawerTurn
+    clearTimeout(closeTimer)
+    closeTimer = 0
+    delete dlg.dataset.closing
     query.value = ''
     update()
-    dlg.showModal()
+    if (!dlg.open) dlg.showModal()
     dlg.scrollTop = 0
   })
   buttons.forEach(
@@ -178,21 +221,30 @@ if (dlg) {
       }),
   )
   query.oninput = update
-  $('[data-model-close]').onclick = () => dlg.close()
+  $('[data-model-close]').onclick = closeDrawer
+  dlg.oncancel = (e) => {
+    e.preventDefault()
+    closeDrawer()
+  }
   dlg.addEventListener('click', (e) => {
-    if (e.target === dlg && e.target !== e.target.closest('.model-inside')) {
+    if (e.target === dlg) {
       const r = dlg.getBoundingClientRect()
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-        dlg.close()
+        closeDrawer()
     }
   })
-  dlg.onclose = () => trigger?.focus({ preventScroll: true })
+  dlg.onclose = () => {
+    clearTimeout(closeTimer)
+    closeTimer = 0
+    delete dlg.dataset.closing
+    trigger?.focus({ preventScroll: true })
+  }
 }
 const chooser = $('.decision-sheet')
 if (chooser) {
   const groups = Array.from(chooser.querySelectorAll('.mode-set'))
   const out = chooser.querySelectorAll('[data-computation]')
-  function choose(group, key) {
+  function choose(group, key, animate = true) {
     for (const b of group.children) b.setAttribute('aria-pressed', String(b.dataset.compute === key))
     const [primary, override] = groups.map(
       (el) => el.querySelector('[aria-pressed=true]').dataset.compute,
@@ -200,6 +252,7 @@ if (chooser) {
     const modes = [primary, override === 'auto' ? primary : override]
     modes.forEach((mode, i) => {
       const item = out[i]
+      const prev = item.dataset.computeMode
       item.dataset.computeMode = mode
       const action = i ? t('整理笔记', 'Organize notes') : t('总结选段', 'Summarize an excerpt')
       item.textContent =
@@ -208,6 +261,7 @@ if (chooser) {
         (mode === 'cloud'
           ? t('交给所选云服务商', 'Your cloud provider')
           : t('本机文字模型', 'Local text model'))
+      if (animate && prev && prev !== mode) pulse(item, 'is-updated', 260)
     })
     $('.route-result', chooser).textContent =
       (override === 'auto'
@@ -224,10 +278,10 @@ if (chooser) {
           ))
   }
   for (const group of groups)
-    for (const b of group.children) b.onclick = () => choose(group, b.dataset.compute)
+    for (const b of group.children) b.onclick = () => choose(group, b.dataset.compute, true)
   $('[data-route-clear]', chooser).onclick = () => {
-    choose(groups[0], 'local')
-    choose(groups[1], 'auto')
+    choose(groups[0], 'local', true)
+    choose(groups[1], 'auto', true)
   }
-  choose(groups[0], 'local')
+  choose(groups[0], 'local', false)
 }

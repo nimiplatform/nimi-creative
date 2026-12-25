@@ -43,7 +43,7 @@ try {
     await f.locator('textarea:visible').first().fill('今天海边的风怎么样？')
     await snap('reply')
     await go('/zh/play/?try=home')
-    await f.locator('.tour-strip').waitFor()
+    await p.frameLocator('[data-home-stage] iframe.live').locator('.demo-home-frame').waitFor()
     await snap('prototype')
     await go('d/zh/')
     await snap('handbook')

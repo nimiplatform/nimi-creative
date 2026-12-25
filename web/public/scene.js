@@ -95,9 +95,11 @@ function scene() {
       '</g>'
   }
   expression()
+  const coast = $('#coast')
   let visible = true
   new IntersectionObserver(([item]) => {
     visible = item.isIntersecting
+    coast?.classList.toggle('is-paused', !item.isIntersecting)
   }).observe(frame)
   let raf = 0
   window.addEventListener(
@@ -165,7 +167,7 @@ function scene() {
     ['discover', t('发现作品', 'Discover')],
     ['worlds/whalebone-post', t('鲸骨邮局', 'Whalebone Post')],
     ['characters/heguan', t('认识禾罐', 'Meet Heguan')],
-    ['home', t('预览桌面版', 'Nimi Home')],
+    ['home', t('界面演示', 'Nimi Home UI tour')],
   ]
   keyLinks.forEach(([href, label], i) => {
     const a = document.createElement('a')

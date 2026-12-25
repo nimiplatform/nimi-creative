@@ -285,9 +285,9 @@ export function createDemoUsers(locale: 'zh' | 'en') {
 export function createDemoSelf(locale: 'zh' | 'en'): HeroDemoAgent {
   return {
     id: 'human:self',
-    name: 'Halliday',
-    initial: 'H',
-    handle: '@halliday.demo',
+    name: locale === 'zh' ? '本机用户' : 'Local account',
+    initial: locale === 'zh' ? '本' : 'L',
+    handle: '@local.demo',
     avatarUrl: '/demo/users/halliday.svg',
     bio:
       locale === 'zh'

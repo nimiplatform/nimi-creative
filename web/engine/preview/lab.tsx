@@ -1,14 +1,18 @@
+import { useEffect } from 'react'
 import { PLATFORM_CAPABILITIES } from '../apps/web/src/pages/platform-capability-samples'
 import {
   PlatformCapabilityRichStage,
   PHASE1_RICH_CAPABILITIES,
 } from '../apps/web/src/pages/platform-capability-stages'
 import { PlatformCapabilityAudioStage } from '../apps/web/src/pages/platform-capability-audio-stages'
-import { query, lang } from './frame'
+import { query, lang, send } from './frame'
 const cap = Object.values(PLATFORM_CAPABILITIES)
   .flat()
   .find((k) => k === query.get('cap'))
 export default function Lab() {
+  useEffect(() => {
+    send('ready')
+  }, [])
   if (cap)
     return (
       <div className="story-site public-site-shell public-platform-page lab-view">

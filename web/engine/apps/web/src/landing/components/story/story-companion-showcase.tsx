@@ -271,7 +271,7 @@ export function StoryCompanionShowcase({
                         onClick={() => session.openPreview('nimi.utopia')}
                       >
                         <img loading="lazy" src="/demo/utopia-icon.png" alt="" width={16} height={16} />
-                        <span>{locale === 'zh' ? '展卷试玩 NimiUtopia' : 'Try NimiUtopia'}</span>
+                        <span>{locale === 'zh' ? '展卷浏览 NimiUtopia' : 'Explore NimiUtopia'}</span>
                         <ArrowUpRight size={13} aria-hidden="true" />
                       </button>
                     ) : null}

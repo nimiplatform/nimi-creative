@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown, KeyRound, SlidersHorizontal } from 'lucide-react';
 import { Button, OverlayShell, SearchField } from '@nimiplatform/kit/ui';
 import { isNimiBrowserManagedConnectorProfile } from '@nimiplatform/sdk/runtime';
@@ -12,17 +12,37 @@ function usableEndpoint(value: string) {
   } catch { return false; }
 }
 
-export function DemoCloudForm({ connection, connected, references, onSave, onRemove, onClose, t }: {
-  connection?: DemoConnection; connected: readonly string[]; references: number;
+export function DemoCloudForm({ open, mode = 'add', connection, connected, references, onSave, onRemove, onClose, t }: {
+  open: boolean; mode?: 'add' | 'edit'; connection?: DemoConnection; connected: readonly string[]; references: number;
   onSave: (value: DemoConnection) => void; onRemove: () => void; onClose: () => void; t: CloudText;
 }) {
-  const [providerId, setProviderId] = useState(connection?.provider ?? '');
+  // Preserve last open mode & connection during Kit's symmetric spring exit animation.
+  const cachedRef = useRef<{ mode: 'add' | 'edit'; connection?: DemoConnection }>({ mode, connection });
+  if (open) {
+    cachedRef.current = { mode, connection };
+  }
+  const activeMode = open ? mode : cachedRef.current.mode;
+  const activeConnection = open ? connection : cachedRef.current.connection;
+
+  const [providerId, setProviderId] = useState(activeConnection?.provider ?? '');
   const [query, setQuery] = useState('');
-  const [name, setName] = useState(connection?.name ?? '');
-  const [endpoint, setEndpoint] = useState(connection?.endpoint ?? '');
-  const [auth, setAuth] = useState(connection?.auth ?? '');
+  const [name, setName] = useState(activeConnection?.name ?? '');
+  const [endpoint, setEndpoint] = useState(activeConnection?.endpoint ?? '');
+  const [auth, setAuth] = useState(activeConnection?.auth ?? '');
   const [sampleKey, setSampleKey] = useState(false);
   const [removing, setRemoving] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    setProviderId(connection?.provider ?? '');
+    setQuery('');
+    setName(connection?.name ?? '');
+    setEndpoint(connection?.endpoint ?? '');
+    setAuth(connection?.auth ?? '');
+    setSampleKey(false);
+    setRemoving(false);
+  }, [open, mode, connection?.id]);
+
   const provider = providerId ? providerFor(providerId) : undefined;
   const options = provider ? authOptions(providerId) : [];
   const method = options.find(option => option.value === auth) ?? options[0];
@@ -39,18 +59,18 @@ export function DemoCloudForm({ connection, connected, references, onSave, onRem
     { title: t('其他服务', 'Other services'), items: matches.filter(p => !connected.includes(p.provider)) },
     { title: t('已连接过', 'Already connected'), items: matches.filter(p => connected.includes(p.provider)) },
   ].filter(group => group.items.length);
-  const hasKey = sampleKey || (connection && connection.auth === method?.value && connection.status !== 'credential');
+  const hasKey = sampleKey || (activeConnection && activeConnection.auth === method?.value && activeConnection.status !== 'credential');
   const validEndpoint = usableEndpoint(endpoint);
   const save = () => {
     if (!provider || !method || !validEndpoint || (!managed && !hasKey)) return;
     onSave({
-      id: connection?.id ?? crypto.randomUUID(), provider: providerId, name: name.trim() || provider.name,
+      id: activeConnection?.id ?? crypto.randomUUID(), provider: providerId, name: name.trim() || provider.name,
       endpoint: endpoint.trim(), auth: method.value,
-      status: managed && !hasKey ? 'credential' : connection && !sampleKey && endpoint.trim() === connection.endpoint && method.value === connection.auth ? connection.status : 'unchecked',
+      status: managed && !hasKey ? 'credential' : activeConnection && !sampleKey && endpoint.trim() === activeConnection.endpoint && method.value === activeConnection.auth ? activeConnection.status : 'unchecked',
     });
   };
-  return <OverlayShell open kind={connection ? 'drawer' : 'dialog'} size={connection ? 'sm' : 'md'} onClose={onClose}
-    title={connection ? t('编辑连接', 'Edit connection') : t('添加云服务', 'Add cloud service')} data-testid="demo-cloud-form">
+  return <OverlayShell open={open} kind={activeMode === 'edit' ? 'drawer' : 'dialog'} size={activeMode === 'edit' ? 'sm' : 'md'} onClose={onClose}
+    title={activeMode === 'edit' ? t('编辑连接', 'Edit connection') : t('添加云服务', 'Add cloud service')} data-testid="demo-cloud-form">
     <div className="cloud-form">
       {!provider ? <>
         <p>{t('选择要连接的服务，再按提示填写所需信息。', 'Choose a service, then fill in its connection details.')}</p>
@@ -71,11 +91,11 @@ export function DemoCloudForm({ connection, connected, references, onSave, onRem
         <Button size="sm" tone="secondary" onClick={onClose}>{t('取消', 'Cancel')}</Button>
       </> : <>
         <div className="cloud-form-title"><CloudProviderMark provider={provider} /><strong>{provider.name}</strong>
-          {!connection && <Button size="sm" tone="ghost" onClick={() => setProviderId('')}><ArrowLeft size={14} />{t('更换服务', 'Change service')}</Button>}
+          {!activeConnection && <Button size="sm" tone="ghost" onClick={() => setProviderId('')}><ArrowLeft size={14} />{t('更换服务', 'Change service')}</Button>}
         </div>
         <details className="cloud-advanced" key={providerId} open={!provider.defaultEndpoint}>
           <summary><SlidersHorizontal size={16} />{t('高级：端点与凭证类型', 'Advanced: endpoint and credential type')}<ChevronDown size={14} /></summary>
-          <div><label className="cloud-field">{t('服务商', 'Provider')}<select value={providerId} disabled={Boolean(connection)} onChange={e => choose(e.target.value)}>
+          <div><label className="cloud-field">{t('服务商', 'Provider')}<select value={providerId} disabled={Boolean(activeConnection)} onChange={e => choose(e.target.value)}>
             {cloudProviders.map(p => <option key={p.provider} value={p.provider}>{p.name}</option>)}
           </select></label>
           {!browserSignIn && <label className="cloud-field">{t('端点', 'Endpoint')}<input value={endpoint} type="url" spellCheck={false} placeholder="https://…" onChange={e => setEndpoint(e.target.value)} />
@@ -86,7 +106,7 @@ export function DemoCloudForm({ connection, connected, references, onSave, onRem
         </details>
         {!managed ? <div className="cloud-key-example">
           <label className="cloud-field">{t('API 密钥', 'API key')}<input type="password" readOnly value={sampleKey ? 'demo-only' : ''} autoComplete="off"
-            placeholder={connection ? t('留空保留已有凭据', 'Leave blank to keep the credential') : t('请使用下方的示例值', 'Use the sample value below')} /></label>
+            placeholder={activeConnection ? t('留空保留已有凭据', 'Leave blank to keep the credential') : t('请使用下方的示例值', 'Use the sample value below')} /></label>
           <Button size="sm" tone="secondary" disabled={sampleKey} onClick={() => setSampleKey(true)}><KeyRound size={14} />{sampleKey ? t('已填入示例值', 'Sample value filled in') : t('填入示例值', 'Use sample value')}</Button>
           <small>{t('网页只接受内置样例。真实密钥由桌面端的本机 Runtime 管理。', 'Only the built-in sample is used here. The desktop Runtime manages real credentials.')}</small>
         </div> : <div className="cloud-auth-note">
@@ -97,8 +117,8 @@ export function DemoCloudForm({ connection, connected, references, onSave, onRem
         <div className="cloud-form-actions"><Button size="sm" tone="primary" disabled={!validEndpoint || !method || (!managed && !hasKey)} onClick={save}>
           {managed && !hasKey ? t('预览待授权连接', 'Preview pending connection') : t("保存连接", "Save connection")}
         </Button><Button size="sm" tone="secondary" onClick={onClose}>{t('取消', 'Cancel')}</Button></div>
-        {connection && <div className="cloud-remove">
-          {removing ? <><p>{t(`移除「${connection.name}」？引用它的配置（${references}）将需要重新选择连接。`, `Remove “${connection.name}”? Its ${references} configuration references will need another connection.`)}</p>
+        {activeConnection && <div className="cloud-remove">
+          {removing ? <><p>{t(`移除「${activeConnection.name}」？引用它的配置（${references}）将需要重新选择连接。`, `Remove “${activeConnection.name}”? Its ${references} configuration references will need another connection.`)}</p>
             <Button size="sm" tone="secondary" onClick={onRemove}>{t('确认移除', 'Confirm removal')}</Button>
             <Button size="sm" tone="ghost" onClick={() => setRemoving(false)}>{t('取消', 'Cancel')}</Button></> :
             <Button size="sm" tone="ghost" onClick={() => setRemoving(true)}>{t('移除连接', 'Remove connection')}</Button>}

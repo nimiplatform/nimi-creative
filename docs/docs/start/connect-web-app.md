@@ -160,7 +160,7 @@ Start with a clean browser and list what the first screen needs. Require sign-in
 - Test a public action and decline a connection in a new browser session. Check that private material stays closed and that visitors can still recover their work. Use an approved test identity to check consent, revocation and sign-out.
 - Record the web origin, Web and Shell versions, guest action and boundary. Test the desktop release and the website sample independently.
 
-[Browse guest features](https://nimi.ai/en/apps/?platform=guest#browse) · [Assess a project](/start/develop-with-ai#audit)
+[Browse browser-ready apps](https://nimi.ai/en/apps/?platform=guest#browse) · [Assess a project](/start/develop-with-ai#audit)
 
 ## Source Basis
 

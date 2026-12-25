@@ -6,6 +6,7 @@
   overflow: clip;
   display: flex;
   align-items: center;
+  transition: color var(--dur-ambient) ease;
 }
 .skydome,
 .land,
@@ -33,7 +34,7 @@
 .after,
 .skydome {
   opacity: 0;
-  transition: opacity 0.75s ease;
+  transition: opacity var(--dur-ambient) ease;
 }
 .intro {
   position: relative;
@@ -88,6 +89,7 @@
   filter: contrast(0.42) brightness(1.52) sepia(0.18) hue-rotate(170deg) saturate(2.15);
   mix-blend-mode: screen;
   animation: breeze 14s ease-in-out alternate infinite;
+  transition: opacity var(--dur-ambient) ease;
 }
 .c1 {
   top: 15%;
@@ -115,6 +117,7 @@
   top: 41%;
   width: 9%;
   animation: drift 12s ease-in-out alternate infinite;
+  transition: opacity var(--dur-ambient) ease;
 }
 .ticks,
 .spark {
@@ -125,6 +128,7 @@
   left: 76.4%;
   width: 4.3%;
   transform: rotate(7deg);
+  transition: color var(--dur-ambient) ease;
 }
 .land .spark {
   width: 1.67%;
@@ -179,11 +183,11 @@
   height: 38px;
   background: #151613;
   border-radius: 50%;
-  transition: transform 0.45s;
+  transition: transform 0.42s var(--ease-paper);
   z-index: -1;
 }
 .shift i {
-  transition: color 0.35s;
+  transition: color var(--dur-slow) ease;
 }
 .shift[aria-pressed='true']:before {
   transform: translateX(42px);
@@ -248,8 +252,8 @@
   box-shadow: 0 4px 20px #17234322;
   font-size: 15px;
   transition:
-    opacity 0.2s,
-    transform 0.2s;
+    opacity var(--dur-fast) var(--ease-settle),
+    transform var(--dur-fast) var(--ease-settle);
   white-space: nowrap;
 }
 .tip.show {
@@ -294,7 +298,7 @@ footer .logo img {
 }
 .land .stars {
   opacity: 0;
-  transition: opacity 0.5s;
+  transition: opacity var(--dur-ambient) ease;
 }
 .night .land .stars {
   opacity: 1;
@@ -307,12 +311,6 @@ footer .logo img {
 @keyframes drift {
   to {
     transform: translate(-15%, 10%) rotate(-5deg);
-  }
-}
-@keyframes glint {
-  50% {
-    transform: scale(0.65);
-    opacity: 0.45;
   }
 }
 @media (max-width: 1100px) {

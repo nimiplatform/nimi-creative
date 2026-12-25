@@ -1,181 +1,181 @@
 {
   "actual": {
     "description": [
-      "免登录进入示例账本，浏览预算界面。",
+      "进入示例账本，浏览预算界面。",
       "Open the sample budget workspace without signing in."
     ]
   },
   "asbplayer": {
     "description": [
-      "免登录加载本地字幕并调整显示设置。",
+      "加载本地字幕并调整显示设置。",
       "Load local subtitles and adjust display settings without signing in."
     ]
   },
   "bolt-diy": {
     "description": [
-      "免登录起草页面需求、浏览项目侧栏。",
+      "起草页面需求、浏览项目侧栏。",
       "Draft a project brief and explore the workspace without signing in."
     ]
   },
   "calino": {
     "description": [
-      "免登录浏览与安排浏览器本地日历。",
+      "浏览与安排浏览器本地日历。",
       "View and edit a local browser calendar without signing in."
     ]
   },
   "cboard": {
     "description": [
-      "免登录使用沟通板选取与组合图卡。",
+      "使用沟通板选取与组合图卡。",
       "Select and combine symbol cards on the board without signing in."
     ]
   },
   "chatbox": {
     "description": [
-      "免登录查看提示词模板、起草消息。",
+      "查看提示词模板、起草消息。",
       "Browse prompt templates and draft messages without signing in."
     ]
   },
   "circuitjs1": {
     "description": [
-      "免登录打开电路仿真器与示波器视图。",
+      "打开电路仿真器与示波器视图。",
       "Inspect interactive circuits and oscilloscopes without signing in."
     ]
   },
   "deer-flow": {
     "description": [
-      "免登录阅读公开研究样例。",
+      "阅读公开研究样例。",
       "Read the public research sample without signing in."
     ]
   },
   "drawnix": {
     "description": [
-      "免登录打开白板，直接手绘、画流程图与思维导图。",
+      "打开白板，直接手绘、画流程图与思维导图。",
       "Open the whiteboard and draw diagrams or mind maps without signing in."
     ]
   },
   "gdevelop": {
     "description": [
-      "免登录进入游戏编辑器，浏览界面与示例。",
+      "进入游戏编辑器，浏览界面与示例。",
       "Explore the game editor interface without signing in."
     ]
   },
   "hydra": {
     "description": [
-      "免登录打开代码编辑器与视觉补丁库。",
+      "打开代码编辑器与视觉补丁库。",
       "Explore the live-coding editor and patch library without signing in."
     ]
   },
   "jev-search": {
     "description": [
-      "免登录浏览搜索界面、起草查询并切换主题。",
+      "浏览搜索界面、起草查询并切换主题。",
       "Explore the search interface, draft queries and switch themes without signing in."
     ]
   },
   "magicmirror": {
     "description": [
-      "免登录预览仪表板模块与布局设置。",
+      "预览仪表板模块与布局设置。",
       "Preview dashboard widgets and layout settings without signing in."
     ]
   },
   "molstar": {
     "description": [
-      "免登录查看 3D 分子结构与视图控制。",
+      "查看 3D 分子结构与视图控制。",
       "Inspect 3D molecular structures and viewer controls without signing in."
     ]
   },
   "next-ai-draw-io": {
     "description": [
-      "免登录起草流程图描述、查看提示词。",
+      "起草流程图描述、查看提示词。",
       "Draft diagram descriptions and inspect prompts without signing in."
     ]
   },
   "nextchat": {
     "description": [
-      "免登录阅读内置示例对话与角色设定。",
+      "阅读内置示例对话与角色设定。",
       "Read the built-in sample conversation without signing in."
     ]
   },
   "note-gen": {
     "description": [
-      "免登录编辑、预览并导出 Markdown 笔记。",
+      "编辑、预览并导出 Markdown 笔记。",
       "Edit, preview and export Markdown notes without signing in."
     ]
   },
   "open-pencil": {
     "description": [
-      "免登录编辑示例设计，保存可继续修改的 .fig 文件。",
+      "编辑示例设计，保存可继续修改的 .fig 文件。",
       "Edit the sample design and save an editable .fig file without signing in."
     ]
   },
   "opencut": {
     "description": [
-      "免登录操作样例时间线、选择镜头与逐帧查看。",
+      "操作样例时间线、选择镜头与逐帧查看。",
       "Explore a sample timeline, select clips and step through frames without signing in."
     ]
   },
   "opendaw": {
     "description": [
-      "免登录打开浏览器音频工作区。",
+      "打开浏览器音频工作区。",
       "Explore the browser audio workstation without signing in."
     ]
   },
   "parchment": {
     "description": [
-      "免登录游玩内置文字冒险或打开本地故事文件。",
+      "游玩内置文字冒险或打开本地故事文件。",
       "Play the built-in text adventure or open a local story file without signing in."
     ]
   },
   "peri": {
     "description": [
-      "免登录使用浏览器本地日历记录。",
+      "使用浏览器本地日历记录。",
       "Explore the local browser calendar without signing in."
     ]
   },
   "prompt-optimizer": {
     "description": [
-      "免登录编辑与暂存提示词草稿。",
+      "编辑与暂存提示词草稿。",
       "Edit and keep prompt drafts in your browser without signing in."
     ]
   },
   "qwerty-learner": {
     "description": [
-      "免登录选择词库章节，直接开始打字练习。",
+      "选择词库章节，直接开始打字练习。",
       "Choose a chapter and start typing practice without signing in."
     ]
   },
   "screenshot-to-code": {
     "description": [
-      "免登录查看内置示例、桌面与手机预览及 HTML 代码。",
+      "查看内置示例、桌面与手机预览及 HTML 代码。",
       "Inspect the built-in example, responsive previews and HTML without signing in."
     ]
   },
   "stage": {
     "description": [
-      "免登录浏览舞台与制作工作区。",
+      "浏览舞台与制作工作区。",
       "Explore the stage and production workspace without signing in."
     ]
   },
   "storybook": {
     "description": [
-      "免登录翻开内置分支短篇，直接试读故事。",
+      "翻开内置分支短篇，直接试读故事。",
       "Open and read a built-in interactive story without signing in."
     ]
   },
   "storyforge": {
     "description": [
-      "免登录进入小说写作工作区。",
+      "进入小说写作工作区。",
       "Explore the fiction writing workspace without signing in."
     ]
   },
   "trek": {
     "description": [
-      "免登录查看示例行程与旅行规划设置。",
+      "查看示例行程与旅行规划设置。",
       "Explore a sample itinerary and planning settings without signing in."
     ]
   },
   "youth-fantasy-engine": {
     "description": [
-      "免登录浏览示范互动项目。",
+      "浏览示范互动项目。",
       "Explore the sample interactive project without signing in."
     ]
   }

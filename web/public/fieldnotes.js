@@ -18,9 +18,11 @@ function measure(save = false) {
   slider.setAttribute('aria-valuetext', output.textContent)
   presets.forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.duration) === n))
   const bars = chart.querySelectorAll('i')
-  bars[0].style.width = 1000 / n + '%'
-  bars[1].style.width = 1100 / 18 + '%'
+  for (const bar of bars) bar.style.removeProperty('width')
+  bars[0].style.transform = 'scaleX(' + 10 / n + ')'
+  bars[1].style.transform = 'scaleX(' + 11 / 18 + ')'
   chart.querySelector('strong').textContent = rate
+  wrap.classList.toggle('is-flipped', west <= 11)
   caption.textContent =
     west > 11
       ? t(

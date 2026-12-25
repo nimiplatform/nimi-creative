@@ -1,15 +1,25 @@
 import { desktopFit } from './desktop.js'
 const box = document.querySelector('#reuse')
 if (box) {
-  const { list, names, tasks } = JSON.parse(box.querySelector('#pair-info').textContent)
+  const { list, names } = JSON.parse(box.querySelector('#pair-info').textContent)
   const t = (zh, en) => (document.body.dataset.lang === 'zh' ? zh : en)
   const $ = (s) => box.querySelector(s)
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+  function pulseClass(el, cls, ms) {
+    if (!el || reducedMotion()) return
+    clearTimeout(el._animTimer)
+    el.classList.remove(cls)
+    void el.offsetWidth
+    el.classList.add(cls)
+    el._animTimer = setTimeout(() => {
+      el.classList.remove(cls)
+      el._animTimer = 0
+    }, ms)
+  }
   const root = '/' + document.body.dataset.lang + '/'
   const path = new URL(location.href)
-  const picks = [...box.querySelectorAll('[data-pick]')]
   const select = [...box.querySelectorAll('select')]
   const slots = [...box.querySelectorAll('.duet-slot')]
-  const full = select.length === 2
   const lookup = (id) => list.find((a) => a.id === id)
   const start = ['open-notebook', 'note-gen']
   const current = start.map((s, i) => lookup(path.searchParams.get(['first', 'next'][i])) || lookup(s))
@@ -24,7 +34,6 @@ if (box) {
     )
     $('[data-unlisted]').hidden = false
   }
-  if (!full) current[0] = lookup(start[0])
   if (current[0] === current[1]) current[1] = lookup(current[0].id === start[1] ? start[0] : start[1])
   if (auto) auto.checked = path.searchParams.get('defaults') === '1'
   function show(changed = false) {
@@ -35,7 +44,6 @@ if (box) {
     const label = (keys) => keys.map((k) => names[k]).join(t('、', ', '))
     const query = new URLSearchParams({ first: a.id, next: b.id })
     if (auto?.checked) query.set('defaults', '1')
-    for (const el of picks) el.setAttribute('aria-pressed', String(el.dataset.pick === b.id))
     current.forEach((app, i) => {
       const slot = slots[i]
       const link = slot.querySelector('a')
@@ -68,18 +76,18 @@ if (box) {
         '总结可用文字模型。要把录音变成文字，另需语音转写。',
         'The text model can summarize. To turn audio into words, add speech transcription.',
       ),
-      'odd-bureau': t(
-        '文字模型可以推理。要在图里指出线索，另需视觉定位。',
-        'A text model can reason about clues. Pointing them out in a picture needs visual grounding.',
+      presenton: t(
+        '大纲与正文可用同一个文字模型。如需自动配图，再按需准备图像生成。',
+        'The same text model can draft outlines and slides. Add image generation if you want generated visuals.',
       ),
-      'realm-persona-studio': t(
-        '先用文字写设定。想要画像或声音，再分别准备图像生成和语音合成。',
-        'Write a character sketch first. A portrait needs image generation and a voice needs speech synthesis.',
+      overtone: t(
+        '写词与编排可用同一个文字模型。如需生成伴奏或人声，再按需准备音乐与音频能力。',
+        'The same text model can help with lyrics and structure. Add music and audio capabilities when generating tracks.',
       ),
     }
     $('[data-extra]').textContent = !commonOS
       ? t('请重新选择适合这台电脑的版本。', 'Choose editions for the same computer.')
-      : !full && tips[b.id]
+      : a.id === 'open-notebook' && tips[b.id]
         ? tips[b.id]
         : !b.need.length
           ? t('查看可选项，确认要用的功能。', 'Check optional requirements for the feature you want.')
@@ -93,27 +101,17 @@ if (box) {
     $('[data-caveat]').hidden = !needsAccount.length
     $('[data-caveat]').textContent =
       needsAccount.join(' · ') + t(' 另需第三方账号。', ' requires a separate third-party account.')
-    if (full) {
-      $('[data-rule]').textContent = auto.checked
-        ? t(
-            '首次打开时，相容的默认选择可以填入空项。已保存的选择保留。在 Nimi Center 确认后用一句短文试试。',
-            'Compatible defaults can fill empty slots on first open. Saved choices stay put. Check Nimi Center, then try a small task.',
-          )
-        : t(
-            '在第二款应用的 Nimi Center 逐项选择。模型不会自动获得第一款应用的文稿。',
-            'Choose each model in the second app’s Nimi Center. Your first app’s files stay separate.',
-          )
-      $('.duet-intro .pill').href = root + 'download/?app=' + a.id + '&next=' + b.id
-      $('.duet-intro .pill').hidden = !commonOS
-    } else {
-      const [href, label] = tasks[b.id]
-      const action = $('.duet-intro .pill')
-      action.href = href
-      action.firstChild.textContent = label
-      $('.duet-intro .actions .line').href = root + 'home/?' + query + '#reuse'
-      $('[data-work]').href = root + 'apps/' + b.id + '/#install'
-      $('[data-work]').firstChild.textContent = t('获取 ', 'Get ') + b.name + ' '
-    }
+    $('[data-rule]').textContent = auto?.checked
+      ? t(
+          '首次打开时，相容的默认选择可以填入空项，已保存的选择保留。在应用内的模型设置确认后，用一句短文试试。',
+          'Compatible defaults can fill empty model settings on first open. Saved choices stay put. Confirm in the app’s model settings, then try a small task.',
+        )
+      : t(
+          '在第二款应用内的模型设置逐项选择即可；模型不会自动读取第一款应用的文稿。',
+          'Choose each model in the second app’s model settings. Your first app’s files stay separate.',
+        )
+    $('.duet-intro .pill').href = root + 'download/?app=' + a.id + '&next=' + b.id
+    $('.duet-intro .pill').hidden = !commonOS
     box.dataset.ready = 'true'
     $('.duet-links a').href = root + 'compare/?ids=' + a.id + ',' + b.id
     if (changed) {
@@ -126,18 +124,14 @@ if (box) {
       document.dispatchEvent(new Event('previewState'))
     }
   }
-  picks.forEach(
-    (button) =>
-      (button.onclick = () => {
-        current[1] = lookup(button.dataset.pick)
-        show(true)
-      }),
-  )
   select.forEach(
     (el, i) =>
       (el.onchange = () => {
         current[i] = lookup(el.value)
         show(true)
+        pulseClass($('.duet-wire i'), 'is-pulsing', 280)
+        pulseClass(slots[i].querySelector('img'), 'is-fresh', 200)
+        pulseClass($('.duet-result'), 'is-fresh', 200)
       }),
   )
   if (auto) auto.onchange = () => show(true)

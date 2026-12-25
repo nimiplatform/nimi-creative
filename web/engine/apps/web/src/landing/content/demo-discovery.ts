@@ -13,7 +13,7 @@ export const discoveryTasks: Record<AppId, Labels> = {
   'nimi.storybook': ['在分支故事中选择自己的结局', 'Choose your own ending in a branching story'],
   'nimi.avatar': ['让伙伴以动态形象陪在桌面', 'Bring an animated companion to your desktop'],
   'nimi.lab': ['试一试模型能做什么', 'Try out a model and inspect the results'],
-  'nimi.inscape': ['从日记里读懂自己 · 18+', '18+ · Reflect on your journal entries'],
+  'nimi.inscape': ['从日记里读懂自己', 'Reflect on your journal entries'],
   'nimi.odd-bureau': ['让照片里的物件成为案件证人', 'Question the objects in a photo to solve a case'],
   'nimi.overtone': ['探索声音，比较不同版本', 'Explore sounds and compare takes'],
   'nimi.polyagent': ['用模拟资金检验策略', 'Test a strategy with virtual funds'],
@@ -64,54 +64,56 @@ export const discoveryTasks: Record<AppId, Labels> = {
 
 export const discoveryFeatures = [
   {
-    id: 'nimi.zhiyu', accent: '#176659', action: ['认识伙伴', 'Meet a companion'],
-    description: ['从不同世界的角色中，找到想深入了解的那一个。成为伙伴后，下次见面可以接着聊。',
-      'Meet characters from different worlds. Choose a companion and pick up the conversation next time.'],
+    id: 'io.github.nimiplatform.open-notebook', accent: '#1e5779', action: ['查看研究工作区', 'Explore workspace'],
+    description: ['把论文、网页与笔记整理到同一个笔记本，围绕原文提问并点击引用核对依据。',
+      'Bring papers, web pages and notes into one notebook with cited answers and audio overviews.'],
   },
   {
-    id: 'nimi.storybook', accent: '#8e4343', action: ['试读第一幕', 'Read the first scene'],
-    description: ['一张湿透的车票，一趟开往昨天的末班车。试读《末班车没有终点》，让你的选择决定下一幕。',
-      'A soaked ticket. A train bound for yesterday. Start “The last train has no terminus” and choose what happens next.'],
+    id: 'io.github.nimiplatform.note-gen', accent: '#2c5f4c', action: ['查看笔记样例', 'Explore notebook'],
+    description: ['记录日常想法，用自己的本地或云端模型整理、润色并随时导出标准 Markdown。',
+      'Capture ideas, summarize with your own local or cloud model, and export plain Markdown anytime.'],
   },
   {
-    id: 'nimi.odd-bureau', accent: '#95591f', action: ['调查早餐桌', 'Investigate the case'],
-    description: ['早餐桌上少了一瓣橘子。向杯子、时钟和书本收集证词，找出谁在说谎。',
-      'A slice of orange is missing from the breakfast table. Question the cup, the clock and the book to find out who’s lying.'],
-  },
-  {
-    id: 'io.github.nimiplatform.meetily', accent: '#356345', action: ['查看会议', 'Review the meeting'],
+    id: 'io.github.nimiplatform.meetily', accent: '#356345', action: ['查看会议纪要', 'Review meeting'],
     description: ['谁答应周五带来展架？顺着会议纪要回到发言原文，再整理出下一步要做的事。',
       'Who promised to bring the stand on Friday? Check the transcript against the meeting notes and write down the next steps.'],
   },
   {
-    id: 'io.github.nimiplatform.next-ai-draw-io', accent: '#116e77', action: ['编辑流程图', 'Edit the flowchart'],
+    id: 'io.github.nimiplatform.next-ai-draw-io', accent: '#116e77', action: ['编辑流程图', 'Edit flowchart'],
     description: ['描述一个过程，得到一张可编辑的流程图。调整节点，比较前后版本。',
       'Describe a process to get an editable flowchart. Adjust the steps and compare the two versions.'],
+  },
+  {
+    id: 'nimi.overtone', accent: '#5d457c', action: ['打开音乐工作台', 'Open studio'],
+    description: ['在声音坐标上找灵感，编排歌词与乐谱，把多个生成版本放在一起听出差别。',
+      'Explore moods on a sound pad, arrange lyrics and scores, and compare takes side by side.'],
   },
 ] satisfies { id: AppId; accent: string; action: Labels; description: Labels }[];
 
 export const discoveryShelves = [
   {
-    id: 'stories', title: ['故事与世界', 'Stories & worlds'],
-    apps: ['nimi.utopia', 'nimi.storybook', 'nimi.odd-bureau', 'nimi.realm-world-studio', 'nimi.zhiyu',
-      'nimi.realm-persona-studio', 'io.github.nimiplatform.airi', 'io.github.nimiplatform.shinsekai'],
+    id: 'work', title: ['工作与笔记', 'Work & notes'],
+    apps: ['io.github.nimiplatform.open-notebook', 'io.github.nimiplatform.note-gen', 'io.github.nimiplatform.meetily',
+      'io.github.nimiplatform.presenton', 'io.github.nimiplatform.paperless-ai', 'io.github.nimiplatform.nextchat',
+      'ai.nimi.openwhispr', 'io.github.nimiplatform.deer-flow', 'io.github.nimiplatform.chatbox'],
   },
   {
-    id: 'creative', title: ['创作与表达', 'Creativity & expression'],
-    apps: ['nimi.stage', 'io.github.nimiplatform.open-design', 'nimi.overtone', 'io.github.nimiplatform.next-ai-draw-io',
-      'openmontage.studio', 'io.github.nimiplatform.opencut', 'io.github.nimiplatform.open-pencil',
-      'nimiplatform.voicestudio', 'io.github.nimiplatform.toonflow-app', 'ai.nimi.videolingo'],
+    id: 'creative', title: ['创作、设计与音频', 'Creative, design & audio'],
+    apps: ['io.github.nimiplatform.next-ai-draw-io', 'nimi.overtone', 'io.github.nimiplatform.open-pencil',
+      'io.github.nimiplatform.opencut', 'openmontage.studio', 'moneyprinterturbo.studio',
+      'io.github.nimiplatform.screenshot-to-code', 'io.github.nimiplatform.bolt-diy',
+      'nimiplatform.voicestudio', 'io.github.nimiplatform.toonflow-app', 'nimi.stage'],
   },
   {
-    id: 'research', title: ['学习与研究', 'Learning & research'],
-    apps: ['io.github.nimiplatform.open-notebook', 'org.nimiplatform.deeptutor', 'io.github.nimiplatform.data-formulator',
-      'io.github.nimiplatform.readest', 'io.github.nimiplatform.anything-llm', 'io.github.nimiplatform.pdfmathtranslate',
-      'io.github.nimiplatform.weknora', 'nimiplatform.vane'],
+    id: 'lifestyle', title: ['日常、数据与探索', 'Everyday life & data'],
+    apps: ['nimi.parentos', 'nimi.shijing', 'nimi.inscape', 'io.github.nimiplatform.data-formulator',
+      'io.github.nimiplatform.prompt-optimizer', 'io.github.nimiplatform.jev-search',
+      'io.github.nimiplatform.jev-ultrafast'],
   },
   {
-    id: 'work', title: ['工作与协作', 'Work & collaboration'],
-    apps: ['io.github.nimiplatform.meetily', 'nimi.harness', 'io.github.nimiplatform.note-gen',
-      'io.github.nimiplatform.presenton', 'ai.nimi.openwhispr', 'io.github.nimiplatform.deer-flow',
-      'io.github.nimiplatform.paperless-ai', 'ai.nimi.dsh'],
+    id: 'stories', title: ['故事与世界创作', 'Stories & worlds'],
+    apps: ['nimi.storybook', 'nimi.odd-bureau', 'nimi.realm-world-studio', 'nimi.realm-persona-studio'],
   },
 ] satisfies { id: string; title: Labels; apps: AppId[] }[];
+
+export const conceptPreviewAppIds = ['nimi.zhiyu', 'nimi.utopia'] as const satisfies readonly AppId[];

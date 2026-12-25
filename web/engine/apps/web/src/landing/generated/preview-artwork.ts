@@ -613,11 +613,11 @@ export const previewArtwork: Record<string, {
           "en": "After breakfast"
         },
         "caption": {
-          "zh": "这是游戏自带的试玩照片。杯子、时钟和书可以成为不同玩法里的登场角色。",
+          "zh": "这是游戏自带的示例照片。杯子、时钟和书可以成为不同玩法里的登场角色。",
           "en": "This is the sample photo included in the game. Its mug, clock and book can take different roles in each activity."
         },
         "alt": {
-          "zh": "「早餐之后」试玩桌面上的蓝杯、书、时钟和橘子",
+          "zh": "「早餐之后」示例桌面上的蓝杯、书、时钟和橘子",
           "en": "The game’s breakfast photo with a blue mug, a book, a clock and an orange"
         },
         "default": {

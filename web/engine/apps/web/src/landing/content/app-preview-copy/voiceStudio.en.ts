@@ -63,7 +63,7 @@ export const voiceStudioMessagesEn = {
   'voiceStudio.take.sampleAudioTrackIllustration': 'Sample audio-track illustration',
   'voiceStudio.take.voiceStudioPrerecordedSampleAudio': 'VoiceStudio prerecorded sample audio',
   'voiceStudio.take.prerecordedDemoAudioNotGeneratedIn':
-    'Prerecorded demo audio · not generated in this session',
+    'Prerecorded sample audio · not generated in this session',
   'voiceStudio.profiles.searchSampleVoices': 'Search sample voices',
   'voiceStudio.profiles.search': 'Search…',
   'voiceStudio.profiles.useVoice': 'Use voice',

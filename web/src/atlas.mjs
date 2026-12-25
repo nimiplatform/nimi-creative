@@ -1,10 +1,10 @@
 import { t, lang, url, all, worlds } from './data.mjs'
 import { join, esc, img, thumb, I, line, link } from './view.mjs'
 
-// Stable IDs are used by new links. The first five positions retain the original ?frame= ordering.
+// Stable IDs are used by new links. Whalebone Post leads the featured reel.
 export const firstWorlds = [
-  'carp-lanterns',
   'whalebone-post',
+  'carp-lanterns',
   'cloudvein-oceans',
   'neon-kowloon-sector9',
   'pawprint-harbor-town',
@@ -31,8 +31,9 @@ export function worldReel() {
   }))
   const first = data[0]
   return `<section class="world-reel" id="worlds" aria-roledescription="${t('画廊', 'Gallery')}" aria-label="${t('世界展卷', 'Story worlds')}">
- <div class="wrap reel-head"><h1>${t('伙伴与世界', 'Characters & worlds')}</h1>
- <div>${line('#atlas', t('世界画册', 'World atlas'), 'down')}${line('characters', t('所有角色', 'All characters'))}</div></div>
+ <div class="wrap reel-head"><div class="reel-title"><h1>${t('伙伴与世界', 'Characters & worlds')}</h1>
+ <p class="reel-intro">${t('同一台电脑上的本地模型与可控记忆，既装日常干活的工具软件，也承载长期陪伴你的 AI 伙伴与故事世界。先在这里翻看设定、听听样音；安装 Nimi Home 后即可添加伙伴并开始对话。', 'The same local models and controllable memory on your computer power both everyday tools and AI companions with worlds of their own. Explore settings and voices here, then add companions inside Nimi Home.')}</p></div>
+ <div class="atlas-nav">${line('#atlas', t('世界画册', 'World atlas'), 'down')}${line('characters', t('所有角色', 'All characters'))}${line('discover', t('专题与漫游', 'Stories & walks'))}${line('create', t('创作卡片', 'Create'))}</div></div>
  <div class="reel-strip" tabindex="0" role="group" aria-label="${t('左右拖动或按方向键浏览', 'Drag or use the arrow keys to browse')}">
  <button class="nearby before" data-dir="-1" aria-label="${t('上一个世界', 'Previous world')}"><img alt="" draggable="false"><span>${I('left')}</span></button>
  <article class="feature"><a href="${first.url}" draggable="false"><img src="${first.image}" alt="" fetchpriority="high" draggable="false"/>

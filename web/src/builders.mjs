@@ -3,7 +3,21 @@ import { permissions, chooseModels, optionsLabel, routesPanel } from './access.m
 import { readingRoom, relay, codeShelf } from './exhibits.mjs'
 import { coding } from './coding.mjs'
 import { lab, launch, playable } from './experiences.mjs'
-import { t, lang, labels, homeRepo, discord, url, apps, all, docs, caps, read } from './data.mjs'
+import {
+  t,
+  lang,
+  labels,
+  homeRepo,
+  discord,
+  url,
+  apps,
+  curatedApps,
+  featuredAppsForCapability,
+  all,
+  docs,
+  caps,
+  read,
+} from './data.mjs'
 import {
   I,
   art,
@@ -76,7 +90,7 @@ export function create() {
       banner(
         'rose',
         'cup',
-        t('创作', 'Create'),
+        back('worlds'),
         title,
         desc,
         pill('#draft', t('写一张草稿', 'Try a draft'), 'down') +
@@ -140,72 +154,70 @@ const desk = () => [
   ],
 ]
 export function platform() {
-  const title = t('应用怎样共用<br>你的模型？', 'How apps share<br>your models'),
+  const capCount = Object.keys(caps).length
+  const title = t('AI 能力与可控运行', 'AI capabilities & local control'),
     desc = t(
-      '模型、记忆和身份由不同的部分负责。一款新应用可以复用你已经准备好的模型，同时把文件留在自己的工作区。',
-      'Models, memories and identity have separate jobs. A new app can use a model you already chose while keeping its files in its own workspace.',
+      '配好一次本地模型或云服务，多款应用就能按需调用文本、图像、视频、语音与音乐能力；模型运行位置和每一项应用权限都由你决定、随时可撤回。',
+      'Set up a local model or cloud service once to power text, image, video, speech and music across apps—while you choose where requests run and approve or revoke every permission.',
     )
   return {
     path: 'platform',
-    title: labels.platform,
+    title,
     desc,
     cover: '/art/plug.webp',
     body:
-      banner(
-        'sky',
-        'plug',
-        t('Nimi 平台', 'Nimi Platform'),
-        title,
-        desc,
-        pill('#lab', t('动手试一试', 'Try the lab'), 'down') +
-          line('#switch', t('试着换模型', 'Switch models'), 'down') +
-          line('#permission', t('试一次授权', 'Try a permission'), 'down'),
-      ) +
-      modelChoice() +
+      `<section class="platform-head"><div class="wrap">
+ <span class="eyebrow">${t('Nimi AI 能力 · 一次配好，全应用复用', 'Nimi AI Capabilities · Configure once, reuse everywhere')}</span>
+ <h1>${title}</h1>
+ <p>${t('配好一次本地模型或云服务，文本、图像、视频、语音与音乐能力即可跨应用复用；运行位置与每项应用权限都由你掌控。', 'Configure a local model or cloud service once to power text, image, video, speech and music across apps—while you control routing and every permission.')}</p>
+ <div class="platform-head-links">${line('#switch', t('本地与云端切换', 'Switch local & cloud'), 'down')}${line('#permission', t('权限逐项控制', 'Try permissions'), 'down')}${line('capabilities#list', t('全部 ' + capCount + ' 项能力目录', 'All ' + capCount + ' capabilities'))}</div>
+</div></section>` +
       lab() +
-      `<div class="wrap block" id="architecture">${section(t('一次请求背后', 'Behind a request'), line(docs + 'platform/', t('架构文档', 'Architecture'), 'out'))}<div class="grid divisions">${join(desk(), ([name, h, p, target], i) => `<article><span class="eyebrow">0${i + 1}　${h}</span><h3>${name}</h3><p>${p}</p>${line(target, t('继续了解', 'Read more'))}</article>`)}</div></div>
- ${permissions()}${routesPanel()}
- ${panel(
-   'continuity',
-   t('换掉其中一部分', 'When something changes'),
-   t(
-     '每次交接都有范围。能读到一份结果，未必能继续编辑原工程。',
-     'Reading an output and resuming an editable project are different kinds of continuity.',
-   ),
+      modelChoice() +
+      permissions() +
+      `<section class="wrap block platform-secondary" id="architecture">
+ <details class="platform-fold"><summary><span><span class="eyebrow">${t('技术概览', 'Architecture')}</span>${t('一次请求背后：Runtime、Cognition 与 Realm', 'Behind a request: Runtime, Cognition & Realm')}</span>${I('plus')}</summary>
+ <div class="fold-body"><div class="grid divisions">${join(desk(), ([name, h, p, target], i) => `<article><span class="eyebrow">0${i + 1}　${h}</span><h3>${name}</h3><p>${p}</p>${line(target, t('继续了解', 'Read more'))}</article>`)}</div>
+ <div class="actions">${line(docs + 'platform/', t('阅读架构文档', 'Architecture docs'), 'out')}</div></div></details></section>
+ ${routesPanel()}
+ <section class="wrap block platform-secondary" id="continuity">
+ <div class="section-head"><div><span class="eyebrow">${t('延伸阅读', 'Continuity')}</span><h2>${t('换掉其中一部分时，什么会留下？', 'When something changes, what stays?')}</h2></div>${line('trust#continuity', t('在信任页查看完整问答', 'Read full continuity guide'))}</div>
+ <details class="platform-fold"><summary><span>${t('展开查看换模型、换窗口与换设备的边界', 'Inspect boundaries for switching models, windows and devices')}</span>${I('plus')}</summary>
+ <div class="fold-body">${
    row(
      'help#exit',
      t('换模型', 'Switch a model'),
      t('保留已有材料，重新检查输出和索引。', 'Keep source materials. Recheck results and indexes.'),
    ) +
-     row(
-       'home#companion',
-       t('换窗口', 'Switch windows'),
-       t(
-         '用样例看一段对话怎样从织羽接到 Home。哪些内容能交给其他工具，要看具体接入和授权。',
-         'See a sample chat move between Zhiyu and Home. What another tool can receive depends on the integration and permissions.',
-       ),
-     ) +
-     row(
-       'help#network',
-       t('换设备', 'Switch devices'),
-       t(
-         '已授权的网页或 Android 客户端能直连主电脑。要求主机在线，不经中继。',
-         'An approved browser or Android client can connect directly to an online primary computer. No relay.',
-       ),
-     ) +
-     row(
-       'philosophy#continuity-dimensions',
-       t('查看五种延续方式', 'Five dimensions of continuity'),
-       t(
-         '成品、来源、可编辑工程、局部替换、约定范围内的迁移。',
-         'Preservation, provenance, editing, substitution and scoped migration.',
-       ),
+   row(
+     'characters/heguan#heguan-demo',
+     t('换窗口', 'Switch windows'),
+     t(
+       '用样例看一段角色对话如何在不同窗口间延续。哪些内容能交给其他工具，要看具体接入和授权。',
+       'See a sample character chat carry across windows. What another tool can receive depends on the integration and permissions.',
      ),
- )}
- ${callout(t('软件之外', 'Beyond software'), t('跨世界的共同历史、完整移动端和机器人物理载体，都在更远的愿景里。', 'Shared world history, a full mobile ecosystem and robotic bodies belong to a longer horizon.'), pill('vision'), 'mint')}`,
+   ) +
+   row(
+     'help#network',
+     t('换设备', 'Switch devices'),
+     t(
+       '已授权的网页或 Android 客户端能直连主电脑。要求主机在线，不经中继。',
+       'An approved browser or Android client can connect directly to an online primary computer. No relay.',
+     ),
+   ) +
+   row(
+     'philosophy#continuity-dimensions',
+     t('查看五种延续方式', 'Five dimensions of continuity'),
+     t(
+       '成品、来源、可编辑工程、局部替换、约定范围内的迁移。',
+       'Preservation, provenance, editing, substitution and scoped migration.',
+     ),
+   )
+ }</div></details></section>`,
   }
 }
 export function capabilities() {
+  const capCount = Object.keys(caps).length
   const title = labels.capabilities,
     desc = t(
       '按任务查找能力，查看哪些发行版声明会用到它。样例使用预设材料，实际可用性取决于应用版本和模型。',
@@ -228,16 +240,17 @@ export function capabilities() {
       }[k],
     ]),
   )
-  return {
-    path: 'capabilities',
-    title,
-    desc,
-    body: `<section class="wrap cap-head">${lead(back('platform'), title, desc, line('platform#lab', t('去能力实验室', 'Try the lab')) + line(docs + 'reference/capabilities', t('29 项能力参考', '29 capability contracts'), 'out'))}</section><section class="wrap block browse" data-browser id="list">
- ${filters(control('family', family, t('全部任务', 'All tasks')) + control('available', { yes: t('有应用声明', 'With listed apps'), no: t('暂无应用声明', 'No listed apps') }, t('全部范围', 'All entries')), line('platform#architecture', t('工作原理', 'Architecture')), t('搜能力、模型、服务商或应用', 'Search models, providers, tasks or apps'))}
- <div class="capabilities">${join(Object.entries(caps), ([k, v]) => {
-   const use = apps.filter((a) => a.capabilities.includes(k))
-   return `<article id="${k}" data-item data-family="${k.split('.')[0]}" data-available="${use.length ? 'yes' : 'no'}" data-text="${esc(k + ' ' + (v.sampleName || '') + ' ' + v.name + ' ' + v.body + ' ' + optionsLabel(k) + ' ' + use.map((a) => a.name + ' ' + a.alias).join(' '))}">
- <div><code>${k}</code><h2>${esc(v.name)}</h2>${playable(k) ? launch(k, t('看样例', 'Try sample'), 'quick') : ''}${copy(t('引用', 'Link'), '#' + k)}</div>
+  const allEntries = Object.entries(caps).map(([k, v]) => [
+    k,
+    v,
+    curatedApps(apps.filter((a) => a.capabilities.includes(k))),
+  ])
+  const activeCaps = allEntries.filter(([, , use]) => use.length > 0)
+  const reservedCaps = allEntries.filter(([, , use]) => use.length === 0)
+  const renderCap = ([k, v, use]) => {
+    const featured = featuredAppsForCapability(k, 4)
+    return `<article id="${k}" data-item data-family="${k.split('.')[0]}" data-available="${use.length ? 'yes' : 'no'}" data-text="${esc(k + ' ' + (v.sampleName || '') + ' ' + v.name + ' ' + v.body + ' ' + optionsLabel(k) + ' ' + use.map((a) => a.name + ' ' + a.alias).join(' '))}">
+ <div><code>${k}</code><h2>${esc(v.name)}</h2>${playable(k) ? launch(k, t('看样例', 'Inspect sample'), 'quick') : ''}${copy(t('引用', 'Link'), '#' + k)}</div>
  <div><p>${esc(v.body)}</p>${chooseModels(k)}${
    v.examples.length
      ? details(
@@ -246,8 +259,20 @@ export function capabilities() {
        )
      : ''
  }</div>
- <div>${use.length ? `<strong>${t('有此声明的应用', 'Declared by')} · ${use.length}</strong><div class="tags">${join(use.slice(0, 4), (a) => link(a.path, a.name, 'tag'))}</div>${line('apps?cap=' + k, t('筛选目录', 'See in catalog'))}` : `<small>${t('当前目录还没有发行版声明此能力。', 'No current release declares this capability.')}</small>`}</div></article>`
- })}</div></section>${routesPanel()}`,
+ <div>${use.length ? `<strong>${t('有此声明的应用', 'Declared by')} · ${use.length}</strong><div class="tags">${join(featured, (a) => link(a.path, a.name, 'tag'))}</div>${line('apps?cap=' + k, t('筛选目录', 'See in catalog'))}` : `<small>${t('当前目录还没有发行版声明此能力。', 'No current release declares this capability.')}</small>`}</div></article>`
+  }
+  return {
+    path: 'capabilities',
+    title,
+    desc,
+    body: `<section class="wrap cap-head">${lead(back('platform', labels.platform), title, desc, line('platform#lab', t('体验 20 项 AI 能力', 'Explore 20 AI capabilities')) + line(docs + 'reference/capabilities', t(capCount + ' 项能力参考', capCount + ' capability contracts'), 'out'))}</section><section class="wrap block browse" data-browser id="list">
+ ${filters(control('family', family, t('全部任务', 'All tasks')) + control('available', { yes: t('有应用声明', 'With listed apps'), no: t('暂无应用声明', 'No listed apps') }, t('全部范围', 'All entries')), line('platform#architecture', t('工作原理', 'Architecture')), t('搜能力、模型、服务商或应用', 'Search models, providers, tasks or apps'))}
+ <div class="capabilities">${join(activeCaps, renderCap)}</div>
+ ${
+   reservedCaps.length
+     ? `<details class="reserved-caps" id="reserved-capabilities"><summary><span>${t('开发者预留能力', 'Reserved developer capabilities')}<small>${t('以下 ' + reservedCaps.length + ' 项能力已在协议中预留，当前目录尚无公开发行应用声明', reservedCaps.length + ' capabilities reserved in the protocol with no listed catalog apps yet')}</small></span>${I('plus')}</summary><div class="capabilities">${join(reservedCaps, renderCap)}</div></details>`
+     : ''
+ }</section>${routesPanel()}`,
   }
 }
 export function developers() {
@@ -319,7 +344,7 @@ export function developers() {
         t('如果读者自己<br>带来了 AI 呢？', 'What if readers<br>bring their own AI?'),
         desc,
         pill('#adapt', t('评估接入', 'Plan integration'), 'down') +
-          line('#readers', t('看双窗口示例', 'Two-reader demo'), 'down') +
+          line('#readers', t('看双窗口示例', 'Two-reader example'), 'down') +
           line('platform', t('平台与能力', 'Platform & capabilities')),
       ) +
       `<div class="wrap jump">${join(

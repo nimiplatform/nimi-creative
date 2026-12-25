@@ -4,7 +4,6 @@ import { t, url, lang, alt, read, policy, homeRepo, docs, translate, labels } fr
 import { I, esc, link, line, copy, back, join, callout, pill } from './view.mjs'
 function rewrite(href) {
   href = href.replace(/^docs-site\//, '')
-  if (href === 'examples/') return url('examples')
   if (href.includes('docs.chatboxai.app/')) return 'https://docs.chatboxai.app/en/'
   if (href.includes('/blob/main/VISION.') || /^(?:\.\/)?VISION(\.zh-CN)?\.md$/.test(href)) return url('vision')
   if (href.includes('/blob/main/PHILOSOPHY') || /^(?:\.\/)?PHILOSOPHY(\.zh-CN)?\.md$/.test(href) || href.endsWith('philosophy.md'))

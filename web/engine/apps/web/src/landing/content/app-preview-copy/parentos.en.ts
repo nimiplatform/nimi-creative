@@ -313,6 +313,7 @@ export const parentosMessagesEn = {
   'parentos.settings.title': 'Settings',
   'parentos.settings.general': 'General',
   'parentos.settings.other': 'Other',
+  'parentos.settings.account.name': 'Local account',
   'parentos.settings.account.note': 'Nimi manages sign-in and account switching.',
   'parentos.settings.languageTitle': 'Interface language',
   'parentos.settings.languageDesc': "Change the display language across ParentOS.",

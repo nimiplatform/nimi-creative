@@ -7,7 +7,7 @@ description: "安装第一款应用。Nimi Home 0.4.0 Beta 使用指南。"
 
 ## 选择入口 {#edition}
 
-先看[应用目录](https://nimi.ai/zh/apps/)。手机上可以先把详情链接带到电脑。只想看界面，选本站试玩。想试真实软件的公开功能，筛选[网页访客体验](https://nimi.ai/zh/apps/?platform=guest#browse)。访客可以做什么由每款应用决定。
+先看[应用商店](https://nimi.ai/zh/apps/)。手机上可以先把详情链接带到电脑。只想先看桌面界面，打开 [Nimi Home 界面演示](https://nimi.ai/zh/home/#desktop)。想在浏览器直接体验真实软件的公开功能，筛选[网页直开](https://nimi.ai/zh/apps/?platform=guest#browse)应用。未登录时可以做什么由每款应用决定。
 
 ## 在 Home 里安装 {#install}
 

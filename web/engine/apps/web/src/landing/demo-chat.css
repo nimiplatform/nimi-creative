@@ -1,12 +1,169 @@
-/* Home chat composition over the same public Kit transcript, composer and Agent Center. */
+/* Home chat composition aligned with desktop ContactsPage: flush 248px ContactsSidebar + right conversation pane. */
 .demo-chat-root {
   position: relative;
   display: flex;
   height: 100%;
   min-height: 0;
-  padding-right: 76px;
-  gap: 12px;
+  padding-right: 0;
+  gap: 0;
   container-type: inline-size;
+}
+.demo-contacts-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+}
+.demo-contacts-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 10px 8px;
+  padding: 3px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--demo-border) 48%, transparent);
+}
+.demo-contacts-segmented button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--demo-muted);
+}
+.demo-contacts-segmented button small {
+  font-size: 10px;
+  opacity: 0.72;
+}
+.demo-contacts-segmented button[aria-selected='true'] {
+  background: var(--demo-card);
+  color: var(--nimi-text-primary);
+  box-shadow: 0 1px 3px #0f172a14;
+}
+.demo-contacts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.demo-contact-thread-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  text-align: left;
+  transition: background-color 140ms ease;
+}
+.demo-contact-thread-row:hover {
+  background: var(--nimi-action-ghost-hover);
+}
+.demo-contact-thread-row[aria-pressed='true'] {
+  background: var(--nimi-surface-active);
+}
+.demo-contact-thread-row > .demo-partner-avatar,
+.demo-contact-thread-row > .demo-chat-human-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.demo-contact-thread-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.demo-contact-thread-top,
+.demo-contact-thread-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.demo-contact-thread-top strong {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.demo-contact-thread-top time {
+  font-size: 10px;
+  color: var(--demo-muted);
+  flex-shrink: 0;
+}
+.demo-contact-thread-bottom small {
+  font-size: 11px;
+  color: var(--demo-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.demo-contact-unread {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--nimi-action-primary-bg);
+  color: #fff;
+  flex-shrink: 0;
+}
+.demo-chat-pane-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--demo-border);
+  background: var(--demo-card);
+  flex-shrink: 0;
+}
+.demo-chat-pane-peer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.demo-chat-pane-peer > .demo-partner-avatar {
+  width: 32px;
+  height: 32px;
+}
+.demo-chat-pane-peer strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.demo-chat-pane-peer small {
+  display: block;
+  font-size: 11px;
+  color: var(--demo-muted);
+}
+.demo-chat-mobile-list-btn {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--demo-border);
+  background: var(--home-well);
+  font-size: 12px;
+  font-weight: 560;
+  flex-shrink: 0;
+}
+.demo-chat-drawer-shell {
+  display: flex;
+  min-height: 0;
+  flex-shrink: 0;
 }
 .demo-chat-main {
   position: relative;
@@ -15,6 +172,7 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  background: var(--demo-card);
 }
 .demo-chat-main > [data-canonical-transcript-root] {
   min-height: 0;
@@ -231,12 +389,12 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: min(340px, calc(100cqw - 76px));
+  width: min(340px, calc(100cqw - 40px));
   min-height: 0;
   overflow: hidden;
-  background: var(--demo-panel);
-  border: 1px solid var(--demo-border);
-  border-radius: 18px;
+  background: var(--demo-sidebar-bg, var(--demo-panel));
+  border-left: 1px solid var(--demo-border);
+  border-radius: 0;
 }
 .demo-chat-sheet header {
   display: flex;
@@ -307,10 +465,11 @@
   line-height: 1.8;
 }
 .demo-chat-agent-center {
-  width: min(500px, calc(100cqw - 76px));
+  width: min(460px, calc(100cqw - 40px));
   min-height: 0;
   display: flex;
   flex-shrink: 0;
+  border-left: 1px solid var(--demo-border);
 }
 .demo-chat-agent-center > * {
   min-width: 0;
@@ -446,40 +605,44 @@
 .demo-chat-contact-lookup p {
   margin-top: 10px;
 }
-@container (max-width: 700px) {
+@container (max-width: 680px) {
+  .demo-contacts-sidebar {
+    display: none;
+  }
+  .demo-chat-root.is-mobile-list-open .demo-contacts-sidebar {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .demo-chat-root.is-mobile-list-open .demo-contacts-list {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .demo-chat-root.is-mobile-list-open .demo-chat-main {
+    display: none;
+  }
+  .demo-chat-mobile-list-btn {
+    display: inline-flex;
+  }
   .demo-chat-main.has-panel {
     display: none;
   }
+  .demo-chat-drawer-shell,
   .demo-chat-sheet,
   .demo-chat-agent-center {
     flex: 1;
-    width: auto;
+    width: 100%;
     min-width: 0;
   }
 }
 @container (max-width: 520px) {
-  .demo-chat-root {
-    padding-right: 54px;
-  }
-  .demo-chat-relationship-rail {
-    width: 44px;
-    right: 0;
-  }
-  .demo-chat-peer img,
-  .demo-chat-human-avatar {
-    width: 34px;
-    height: 34px;
-  }
-  .demo-chat-side-toggle .demo-chat-tool {
-    width: 38px;
-    height: 38px;
-  }
-  .demo-chat-side-toggle > span {
-    font-size: 9px;
-  }
-  .demo-chat-footnote {
-    left: 6px;
-    font-size: 8px;
+  .demo-chat-pane-header {
+    padding: 8px 10px;
   }
   .demo-chat-contacts-scroll {
     padding: 10px 0 22px;

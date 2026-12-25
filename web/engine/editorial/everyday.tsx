@@ -169,7 +169,7 @@ function Everyday({ lang }: { lang: Lang }) {
         </div>
       </div>
       <div className="life-rules">
-        <span className="eyebrow">{t('相处设置 · 本页演示', 'Companion settings · Demo')}</span>
+        <span className="eyebrow">{t('相处设置 · 本页示例', 'Companion settings · Sample')}</span>
         <h3>{t('什么时候，可以来打个招呼？', 'When is a hello welcome?')}</h3>
         <div className="life-clock">
           <button aria-pressed={!night} onClick={() => setNight(false)}>
@@ -185,7 +185,7 @@ function Everyday({ lang }: { lang: Lang }) {
         {setting(t('伙伴各自独处', 'Time apart'), solo, () => setSolo(!solo))}
         <div className="life-status" role="status">
           <b>
-            {hours}　
+            {hours}{' '}
             {night
               ? t('免打扰', 'Quiet hours')
               : greet
@@ -220,7 +220,7 @@ function Everyday({ lang }: { lang: Lang }) {
         <small>
           {t(
             '问候决定是否联系你，独处决定伙伴之间能否相遇。这里的选择只影响画卷。',
-            'Greetings affect contact with you. Time apart affects encounters between companions. These choices only change the demo.',
+            'Greetings affect contact with you. Time apart affects encounters between companions. These choices only affect this preview.',
           )}
         </small>
         <button
@@ -236,7 +236,7 @@ function Everyday({ lang }: { lang: Lang }) {
           }}
         >
           <RotateCcw size={15} />
-          {t('重置示例', 'Reset demo')}
+          {t('重置示例', 'Reset example')}
         </button>
       </div>
     </div>

@@ -29,7 +29,7 @@ export function DemoHomeComposer({ demo, partnerId, openChatRef, onOpenChat, onA
     ? t(`给${target.name}写一条消息…`, `Write a message to ${target.name}…`)
     : isThread
       ? t(`继续「${target.name}」…`, `Continue “${target.name}”…`)
-      : t(`想问什么，或交给${target.name}处理什么？`, `Ask ${target.name}, or hand over a task…`);
+      : c.prompt;
   const shortcuts = [
     { key: '@', label: c.friends, items: chat.people },
     { key: '~', label: c.partners, items: chat.agents },

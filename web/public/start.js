@@ -2,7 +2,8 @@ import { desktopPlan } from './desktop.js'
 // The app choice is a public slug. Device checks are purely advisory and never hide valid installers.
 const $ = (q) => document.querySelector(q),
   zh = document.body.dataset.lang === 'zh',
-  t = (z, e) => (zh ? z : e)
+  t = (z, e) => (zh ? z : e),
+  reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const meta = JSON.parse($('#installer-data').textContent)
 const device = $('[name=device]'),
   version = $('[name=version]'),
@@ -55,25 +56,38 @@ function describe() {
     link(top, meta.root + 'apps/', t('查目录', 'Find an app'))
     return
   }
+  const appList = next ? requested.name + t('、', ' and ') + next.name : requested.name
   const title = document.createElement('b')
-  title.textContent = requested.name + (next ? ' + ' + next.name : '')
+  title.textContent = t('已为你记下想安装的应用：' + appList, 'Saved for after install: ' + appList)
   const body = document.createElement('span')
   const webOnly = !plan.selected.length
   const setup = webOnly
     ? requested.guest
       ? t(
-          '该应用为网页版，浏览器免登录即可开始；这里下载的是 Nimi Home，供连接个人 AI 时使用。',
-          'This is a web app you can start without signing in. Install Nimi Home here when you want personal AI.',
+          '该应用支持浏览器免登录直开；装好 Nimi Home 后可在电脑上连接自己的 AI 模型。',
+          'This app is browser-ready without signing in. Install Nimi Home here when you want to connect your own AI models.',
         )
       : t(
-          '当前目录暂未列出这款应用的桌面安装包。这里提供的是主电脑所需的 Nimi Home。',
-          'No desktop package is listed in the catalog for this app. This installer sets up Nimi Home on your computer.',
+          '当前目录暂未列出这款应用的桌面安装包。这里下载的是电脑端 Nimi Home。',
+          'No desktop package is listed in the catalog for this app yet. This installer sets up Nimi Home on your computer.',
         )
-    : t(
-        '安装并打开 Nimi Home 后，在「应用」中搜索「' + requested.name + '」即可一键安装。',
-        'Install and open Nimi Home, then search for “' + requested.name + '” in Apps to install it.',
-      ) +
-      (fitText ? ' ' + fitText : '')
+    : next
+      ? t(
+          '装好 Nimi Home 后，在「应用」里搜索「' +
+            requested.name +
+            '」和「' +
+            next.name +
+            '」即可一键安装。',
+          'After installing Nimi Home, search for “' +
+            requested.name +
+            '” and “' +
+            next.name +
+            '” in Apps for one-click install.',
+        ) + (fitText ? ' ' + fitText : '')
+      : t(
+          '装好 Nimi Home 后，在「应用」里搜索「' + requested.name + '」即可一键安装。',
+          'After installing Nimi Home, search for “' + requested.name + '” in Apps for one-click install.',
+        ) + (fitText ? ' ' + fitText : '')
   body.textContent = [unavailable, setup].filter(Boolean).join(' ')
   const image = new Image(46, 46)
   image.alt = ''
@@ -85,7 +99,7 @@ function describe() {
     link(
       top,
       meta.root + 'compare/?ids=' + requested.id + ',' + next.id,
-      t('对照两款应用', 'Compare apps'),
+      t('对比两款应用', 'Compare apps'),
     )
   else link(top, meta.root + 'apps/' + requested.id + '/', t('返回应用介绍', 'Back to app'))
   if (requested.guest) {
@@ -97,14 +111,54 @@ function describe() {
     web.textContent = t('先打开网页版 ↗', 'Open web app ↗')
     top.append(web)
   }
+  fetch(meta.root + 'previews.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((previews) => {
+      if (!previews || !top.isConnected) return
+      const match = Object.entries(previews).find(
+        ([, entry]) => entry?.type === 'app' && entry.path === 'apps/' + requested.id,
+      )
+      if (match) {
+        link(
+          top,
+          meta.root + 'home/?try=home&app=' + encodeURIComponent(match[0]) + '#desktop',
+          t('先看界面演示', 'Preview in Nimi Home'),
+        )
+      } else {
+        link(top, meta.root + 'home/#desktop', t('看 Nimi Home 界面演示', 'See Nimi Home UI tour'))
+      }
+    })
+    .catch(() => {})
+}
+const verBox = $('[data-ver]'),
+  verText = $('[data-ver] p'),
+  clearBtn = $('[data-reset-check]')
+let lastSig = ''
+clearBtn.onclick = () => {
+  if (picked) {
+    location.assign(meta.root + 'download/')
+    return
+  }
+  device.value = version.value = ''
+  offline.checked = false
+  refresh()
+  device.focus()
 }
 function refresh() {
   const d = device.value,
     system = meta.requirements[d],
     valid = meta.available && Date.now() < meta.expiry
+  const sig = JSON.stringify([valid, d, version.value, offline.checked, picked, nextId])
+  if (sig === lastSig) return
+  lastSig = sig
   $('#expired').hidden = valid
-  $('[data-ver]').hidden = !system
-  $('[data-ver] p').textContent = system || ''
+  if (system) {
+    if (verText.textContent !== system) verText.textContent = system
+    if (verBox.hidden) verBox.hidden = false
+  } else {
+    if (!verBox.hidden) verBox.hidden = true
+    if (verText.textContent) verText.textContent = ''
+  }
   const { available, missing } = plan.bySystem[d] || { available: [], missing: [] }
   const mismatch = missing.length > 0
   const names = (apps) => apps.map((app) => app.name).join(t('、', ' and '))
@@ -123,8 +177,8 @@ function refresh() {
     card.classList.toggle('compatible', !!selected && d === key)
     const absent = meta.requirements[key] ? plan.bySystem[key]?.missing || [] : []
     const reqNode = card.querySelector('[data-requirement]')
-    if (reqNode)
-      reqNode.textContent = absent.length
+    if (reqNode) {
+      const nextReq = absent.length
         ? t(
             '提示：' + names(absent) + ' 暂无此系统的桌面版（仍可下载 Nimi Home 用于其他应用）。',
             'Note: ' +
@@ -133,10 +187,12 @@ function refresh() {
               ' no desktop edition for this OS (you can still install Nimi Home for other apps).',
           )
         : ''
+      if (reqNode.textContent !== nextReq) reqNode.textContent = nextReq
+    }
   }
   out.classList.toggle('mismatch', blocked)
-  out.replaceChildren()
-  const say = (z, e) => (out.textContent = t(z, e))
+  const frag = document.createDocumentFragment()
+  const say = (z, e) => frag.append(t(z, e))
   if (!valid)
     say(
       '请先在发行页核对新版本与兼容性。',
@@ -154,29 +210,30 @@ function refresh() {
     )
   else if (d === 'phone')
     say(
-      '手机可以直接使用免登录网页应用和在线试玩。运行自己的本地 AI 环境需要一台支持的主电脑。',
-      'Use web apps and online preview on your phone. A supported computer is needed for your own AI host.',
+      '手机可以直接打开网页直开应用，或查看 Nimi Home 界面演示。运行自己的本地 AI 环境需要一台支持的电脑。',
+      'Open browser-ready web apps or explore the Nimi Home UI tour on your phone. A supported computer is needed to run your own local AI host.',
     )
-  else if (d === 'other' || !d) out.textContent = first
+  else if (d === 'other' || !d) frag.append(first)
   else if (!system)
     say(
       '当前系统暂未提供官方安装包，仍可为其他电脑下载上方安装包，或查看原项目支持的平台。',
       'No official installer is available for this OS yet. You can still download for another computer above.',
     )
   else if (mismatch) {
-    out.textContent =
+    frag.append(
       names(missing) +
-      t(
-        ' 没有这个平台的桌面版。',
-        missing.length === 1
-          ? ' has no desktop edition for this system.'
-          : ' have no desktop editions for this system.',
-      )
+        t(
+          ' 没有这个平台的桌面版。',
+          missing.length === 1
+            ? ' has no desktop edition for this system.'
+            : ' have no desktop editions for this system.',
+        ),
+    )
     if (available.length) {
       const a = available[0]
-      out.append(t(' ' + a.name + ' 有对应版本。', ' ' + a.name + ' is available on this platform.'))
+      frag.append(t(' ' + a.name + ' 有对应版本。', ' ' + a.name + ' is available on this platform.'))
       link(
-        out,
+        frag,
         meta.root + 'download/?app=' + a.id + '#check',
         t('仅查看 ' + a.name + ' 的安装条件', 'Check ' + a.name + ' alone'),
       )
@@ -191,8 +248,18 @@ function refresh() {
       '符合所列系统条件。还需核对所选本地模型的硬件要求。',
       'Your system meets these requirements. Check hardware needs for your chosen local models too.',
     )
-    link(out, '#' + d, t('定位安装包', 'Jump to installer'))
-  } else out.textContent = first
+    const jump = document.createElement('a')
+    jump.className = 'line'
+    jump.href = '#' + d
+    jump.textContent = t('定位安装包', 'Jump to installer')
+    jump.onclick = (e) => {
+      const target = $('#' + d)
+      if (!target) return
+      e.preventDefault()
+      target.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' })
+    }
+    frag.append(jump)
+  } else frag.append(first)
   if (valid && blocked) {
     if (requested) {
       if (mismatch && !offline.checked && version.value !== 'no') {
@@ -212,16 +279,16 @@ function refresh() {
           const reason = document.createElement('p')
           reason.textContent = match.reason
           node.append(reason)
-          out.append(node)
+          frag.append(node)
         }
         link(
-          out,
+          frag,
           meta.root + 'apps/?os=' + (d === 'mac' ? 'macos' : 'windows') + '#browse',
           t('查看适用这台电脑的应用', 'Browse apps for this computer'),
         )
       }
       link(
-        out,
+        frag,
         meta.root + 'apps/' + (missing[0] || requested).id + '/#install',
         next
           ? t('查看其他版本与来源', 'Other editions and sources') +
@@ -229,23 +296,13 @@ function refresh() {
               (missing[0] || requested).name
           : t('回到应用介绍与来源', 'Back to app & sources'),
       )
-    } else link(out, meta.root + 'home/#desktop', t('在线试玩 Nimi Home', 'Try Nimi Home online'))
+    } else link(frag, meta.root + 'home/#desktop', t('查看 Nimi Home 界面演示', 'Explore the Nimi Home UI tour'))
   }
-  const clear = $('[data-reset-check]')
-  clear.hidden = !blocked && !d && !offline.checked && !picked
-  clear.textContent = picked
+  out.replaceChildren(frag)
+  clearBtn.hidden = !blocked && !d && !offline.checked && !picked
+  clearBtn.textContent = picked
     ? t('清除应用筛选', 'Clear app context')
     : t('重置核对条件', 'Reset check')
-  clear.onclick = () => {
-    if (picked) {
-      location.assign(meta.root + 'download/')
-      return
-    }
-    device.value = version.value = ''
-    offline.checked = false
-    refresh()
-    device.focus()
-  }
 }
 device.onchange = () => {
   version.value = ''

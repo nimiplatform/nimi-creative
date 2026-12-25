@@ -15,14 +15,23 @@ export const vocabulary = {
   world: '世界观 冒险 世界设定 worldbuilding build a world',
   prototype: '做网站 做网页 生成网页 网页设计 build a site web design',
 }
+const appSynonyms = {
+  'note-gen': '做笔记 写笔记 记笔记 markdown take notes note taking',
+  'next-ai-draw-io': '画图 流程图 架构图 原型图 draw diagram flowchart architecture',
+  drawnix: '画图 流程图 思维导图 白板 draw whiteboard mindmap flowchart',
+  presenton: 'PPT 幻灯片 演示文稿 做PPT slides presentation powerpoint',
+  meetily: '会议 纪要 会议纪要 会议记录 会议转写 meeting notes transcript',
+  overtone: '音乐 编曲 写歌 配乐 作曲 music compose song audio',
+  nextchat: '聊天 对话 多模态对话 助手 chat conversation assistant',
+  storybook: '读书 读故事 read a book',
+}
 export function purpose(a) {
   return [
     ...a.tag_ids.map((k) => topics.get(k)),
     ...activities()
       .filter((task) => task.options.some((o) => o.app.id === a.id))
       .flatMap((o) => [o.name, vocabulary[o.id]]),
-    a.id === 'note-gen' ? '做笔记 写笔记 记笔记 markdown take notes note taking' : '',
-    a.id === 'storybook' ? '读书 读故事 read a book' : '',
+    appSynonyms[a.id] || '',
   ].join(' ')
 }
 export const characterWords = (c) =>

@@ -14,16 +14,16 @@ export function interactiveSections() {
       t('换工具、断网或账号失效时先做什么。', 'What to do when access changes.'),
       '继续工作 服务中断 恢复 退出 数据主权 continuity recover keep work',
     ],
-    ...(apps.some((a) => a.guest && ['note-gen', 'storybook', 'open-pencil', 'drawnix'].includes(a.id))
+    ...(apps.some((a) => a.guest && ['note-gen', 'next-ai-draw-io', 'open-pencil', 'drawnix'].includes(a.id))
       ? [
           [
             '#in-browser',
-            t('免登录用网页应用', 'Use a web app without signing in'),
+            t('浏览器直接打开网页应用', 'Open browser-ready web apps'),
             t(
-              '写笔记、画白板、改设计或读故事，打开浏览器即可开始。',
-              'Write, draw, edit designs or read a story right in your browser.',
+              '写笔记、画流程图、改设计或画白板，浏览器直接打开即可开始。',
+              'Write notes, draw diagrams, edit designs or sketch right in your browser.',
             ),
-            '访客 网页应用 guest preview 无需安装',
+            '访客 网页应用 网页直开 guest preview 无需安装',
           ],
         ]
       : []),
@@ -46,9 +46,9 @@ export function interactiveSections() {
 
     [
       'home#desktop',
-      t('在线试玩 Nimi Home', 'Try Nimi Home online'),
-      t('无需安装，在浏览器中探索 55 款交互样例、模型配置与伙伴对话。', 'Explore 55 interactive app samples, models and companions in your browser.'),
-      'Home 试玩 演示 桌面模拟 home demo playground try',
+      t('浏览 Nimi Home 界面演示', 'Explore the Nimi Home UI tour'),
+      t('无需安装，在浏览器中翻看 Nimi Home 桌面界面、模型配置、应用与伙伴设定。', 'Explore the Nimi Home desktop interface, models, apps and companions in your browser.'),
+      'Home 界面演示 界面导览 试玩 演示 桌面模拟 home demo playground tour preview',
     ],
     [
       'home#everyday',
@@ -84,7 +84,7 @@ export function interactiveSections() {
         '用样例材料观察输入和输出，查阅模型和服务商。',
         'Inspect sample inputs, outputs, models and providers.',
       ),
-      '能力演示 多模态 AI Capabilities model demos',
+      '能力 能力演示 能力实验室 多模态 视觉 视频 语音 音乐 文本 AI Capabilities model demos lab multimodal',
     ],
     [
       'developers#readers',

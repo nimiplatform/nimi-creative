@@ -121,7 +121,7 @@ export function DemoCloudSurface({ demo, target }: { demo: HeroDemo; target?: st
           {current.status === 'checked' && <small>{t("上次检查：今天 10:24", "Last checked today at 10:24")}</small>}
           <p>{t('当前账户的连接。', 'Connection for the current account.')} {current.auth === 'api_key' && t('用量由服务商计费。', 'Usage is billed by the provider.')}</p>
           <p>{current.status === 'credential' ? t('凭据尚未配置。', 'Credentials have not been configured.') :
-            t("凭据已保存。经 Nimi 调用时，由本机 Runtime 托管，应用不会取得服务密钥。", "Credentials saved. For calls through Nimi, the on-device Runtime holds them; apps do not receive the provider key.")}</p>
+            t("凭据已保存。经 Nimi 调用时，由电脑上的本机服务托管，应用不会取得服务密钥。", "Credentials saved. For calls through Nimi, your local Nimi service holds them; apps do not receive the provider key.")}</p>
           <details><summary>{t('计费与数据说明', 'Billing & data details')}</summary><p>{t('云端推理会将所需内容发送给所选服务商。实际费用、数据处理与保留规则由服务商决定。', 'Cloud inference sends the necessary content to the chosen provider. Its billing and data policies apply.')}</p></details>
         </section>
         <section className="cloud-card" key={current.id}>
@@ -149,10 +149,32 @@ export function DemoCloudSurface({ demo, target }: { demo: HeroDemo; target?: st
       </> : <section className="cloud-first-run" data-tour-anchor="cloud-catalog"><Cloud size={36} /><h2>{t('还没有连接云服务', 'No cloud services connected')}</h2>
         <p>{t('添加服务商后，可以查看模型并为应用选择配置。', 'Add a provider to browse its models and choose a configuration for an app.')}</p>{addButton}</section>}
     </div>
-    {(panel?.type === 'add' || (panel?.type === 'edit' && current)) && <DemoCloudForm connection={panel.type === 'edit' ? current : undefined}
-      connected={cloud.connections.map(item => item.provider)} references={refs.length} onSave={saveConnection} onRemove={removeConnection} onClose={() => setPanel(null)} t={t} />}
-    {panel?.type === 'history' && <DemoCloudHistory connection={panel.scoped ? current : undefined} initialDays={panel.days} t={t} onClose={() => setPanel(null)} />}
-    {panel?.type === 'use' && current && <DemoCloudUseDialog key={panel.model.id} connection={current} model={panel.model}
-      demo={demo} t={t} onClose={() => setPanel(null)} onChoose={use => openSetup(use, 'catalog')} />}
+    <DemoCloudForm
+      open={panel?.type === 'add' || (panel?.type === 'edit' && Boolean(current))}
+      mode={panel?.type === 'edit' ? 'edit' : 'add'}
+      connection={panel?.type === 'edit' ? current : undefined}
+      connected={cloud.connections.map(item => item.provider)}
+      references={refs.length}
+      onSave={saveConnection}
+      onRemove={removeConnection}
+      onClose={() => setPanel(null)}
+      t={t}
+    />
+    <DemoCloudHistory
+      open={panel?.type === 'history'}
+      connection={panel?.type === 'history' && panel.scoped ? current : undefined}
+      initialDays={panel?.type === 'history' ? panel.days : 7}
+      t={t}
+      onClose={() => setPanel(null)}
+    />
+    <DemoCloudUseDialog
+      open={panel?.type === 'use' && Boolean(current)}
+      connection={current}
+      model={panel?.type === 'use' ? panel.model : undefined}
+      demo={demo}
+      t={t}
+      onClose={() => setPanel(null)}
+      onChoose={use => openSetup(use, 'catalog')}
+    />
   </div>;
 }

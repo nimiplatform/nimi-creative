@@ -3,7 +3,7 @@ export const shijingMessagesEn = {
   'shijing.appName': 'ShiJing',
   'shijing.brandName': 'ShiJing',
   'shijing.brandTagline': 'SHIJING · OS',
-  'shijing.accountName': 'Demo user',
+  'shijing.accountName': 'Sample user',
   'shijing.accountMenuLabel': 'Account menu',
   'shijing.navAriaLabel': 'ShiJing mirrors',
   'shijing.methodProfiles.baziZipingV1.label': 'BaZi (Ziping)',

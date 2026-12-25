@@ -4,14 +4,14 @@ import type { LandingLocale } from '../i18n/locale.js';
 // Presentation snapshot of the App manifests. These rows describe the demos,
 // never an installed package, a published release or a Registry listing.
 export const previewGenres = {
-  'companions-chat': ['伙伴与对话', 'Companions & chat'],
-  'creative-studio': ['创作与设计', 'Creative studio'],
+  'companions-chat': ['伙伴与对话', 'Chat & companions'],
+  'creative-studio': ['创作与设计', 'Creative & design'],
   'research-learning': ['研究与学习', 'Research & learning'],
   'ai-agents': ['智能体', 'AI agents'],
-  'audio-music': ['声音与音乐', 'Audio & music'],
-  'video-media': ['视频与媒体', 'Video & media'],
-  'ai-games': ['互动体验', 'Interactive stories & games'],
-  'lifestyle': ['生活', 'Lifestyle'],
+  'audio-music': ['音频与音乐', 'Audio & music'],
+  'video-media': ['视频与影像', 'Video & media'],
+  'ai-games': ['游戏与世界', 'Games & stories'],
+  'lifestyle': ['生活与个人', 'Everyday life'],
   'productivity': ['效率', 'Productivity'],
 } as const;
 
@@ -31,7 +31,7 @@ export const previewApps = [
     capabilities: ['text.generate'],
   },
   {
-    id: 'nimi.parentos', icon: 'parentos', genre: 'lifestyle', version: '0.1.12', preview: 'individual',
+    id: 'nimi.parentos', icon: 'parentos', genre: 'lifestyle', version: '0.1.14', preview: 'individual',
     zh: ['ParentOS 成长底稿', '把日常观察、阶段提醒和一次次测量整理到孩子自己的档案里。桌面端保存在本机，网页端需要连接在线的主电脑。'],
     en: ['ParentOS', 'Bring everyday observations, stage reminders and measurements into each child’s own record. Desktop stores its records locally. The web edition connects to your online primary PC.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'app.activity'],
@@ -52,7 +52,7 @@ export const previewApps = [
     capabilities: ['video.portrait.animate', 'realtime.interact', 'video.transform', 'video.upscale', 'image.generate', 'video.generate', 'audio.synthesize', 'voice.create', 'audio.sound_effect.generate'],
   },
   {
-    id: 'nimi.storybook', icon: 'storybook', genre: 'ai-games', version: '0.1.11', preview: 'individual',
+    id: 'nimi.storybook', icon: 'storybook', genre: 'ai-games', version: '0.1.14', preview: 'individual',
     zh: ['Storybook', '从书架挑选故事，通过选择走向不同结局，也可以在创作室编写自己的分支故事。'],
     en: ['Storybook', 'Read and create interactive stories where characters, choices, and narrative move together.'],
     formats: ['pc', 'web'], access: ['runtime.consume'],
@@ -73,21 +73,21 @@ export const previewApps = [
     capabilities: [],
   },
   {
-    id: 'nimi.inscape', icon: 'inscape', genre: 'lifestyle', version: '0.1.9', preview: 'individual',
-    zh: ['Inscape 心相', '从日常笔记和真实困惑开始，借助荣格八维探索自我和人际关系。仅供成年人（18 岁以上）使用。'],
-    en: ['Inscape', 'A local-first personality exploration and daily reflection space for adults (18+), applying Jungian cognitive functions to self-understanding and relationships.'],
+    id: 'nimi.inscape', icon: 'inscape', genre: 'lifestyle', version: '0.1.11', preview: 'individual',
+    zh: ['Inscape 心相', '从日常笔记和真实困惑开始，借助荣格八维探索自我和人际关系。'],
+    en: ['Inscape', 'A local-first personality exploration and daily reflection space applying Jungian cognitive functions to self-understanding and relationships.'],
     formats: ['pc', 'web'], access: ['runtime.consume'],
     capabilities: ['text.generate'],
   },
   {
-    id: 'nimi.odd-bureau', icon: 'odd-bureau', genre: 'ai-games', version: '0.1.6', preview: 'individual',
+    id: 'nimi.odd-bureau', icon: 'odd-bureau', genre: 'ai-games', version: '0.1.7', preview: 'individual',
     zh: ['奇物局', '用自带的「早餐之后」或拍一张自己的照片，把桌上的物件变成证人、会发声的器件和有条件要谈的演员。'],
     en: ['Odd Bureau', 'Play with the included breakfast scene or a photo of your own. Everyday objects become witnesses, musical contraptions and actors with demands.'],
     formats: ['pc', 'web'], access: ['runtime.consume'],
     capabilities: ['vision.locate', 'text.generate', 'audio.synthesize'],
   },
   {
-    id: 'nimi.overtone', icon: 'overtone', genre: 'audio-music', version: '0.1.10', preview: 'individual',
+    id: 'nimi.overtone', icon: 'overtone', genre: 'audio-music', version: '0.1.13', preview: 'individual',
     zh: ['Nimi Overtone', '在声音坐标上探索曲风，编排歌词和段落，对比不同版本，编辑 ABC 或 MIDI 乐谱。'],
     en: ['Nimi Overtone', 'Explore sounds on a coordinate pad, arrange lyrics, compare takes and edit ABC or MIDI scores.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume'],
@@ -101,28 +101,28 @@ export const previewApps = [
     capabilities: [],
   },
   {
-    id: 'nimi.realm-persona-studio', icon: 'persona-studio', genre: 'creative-studio', version: '0.1.8', preview: 'individual',
+    id: 'nimi.realm-persona-studio', icon: 'persona-studio', genre: 'creative-studio', version: '0.1.10', preview: 'individual',
     zh: ['Realm Persona Studio', '创作角色设定，挑选肖像、试听声音，检查草稿再同步到 Realm。'],
     en: ['Realm Persona Studio', 'Create and manage your own Realm Personas—shape character lore, visual candidates, voice auditions, and local drafts before syncing profiles to Realm.'],
     formats: ['pc', 'web', 'mobile'], access: ['realm.data', 'runtime.consume'],
     capabilities: ['text.generate', 'image.generate', 'audio.synthesize'],
   },
   {
-    id: 'nimi.realm-world-studio', icon: 'world-studio', genre: 'creative-studio', version: '0.1.8', preview: 'individual',
+    id: 'nimi.realm-world-studio', icon: 'world-studio', genre: 'creative-studio', version: '0.1.10', preview: 'individual',
     zh: ['Realm World Studio', '为世界设计地点、规则和角色，逐条审阅建议，整理自己的世界草稿。'],
     en: ['Realm World Studio', 'Co-create world settings and character concepts with AI, review drafts, and create and organize your own Realm worlds.'],
     formats: ['pc', 'web'], access: ['realm.data', 'runtime.consume', 'app.activity'],
     capabilities: ['text.generate'],
   },
   {
-    id: 'nimi.shijing', icon: 'shijing', genre: 'lifestyle', version: '0.1.12', preview: 'individual',
+    id: 'nimi.shijing', icon: 'shijing', genre: 'lifestyle', version: '0.1.14', preview: 'individual',
     zh: ['时镜 ShiJing', '排出四柱和紫微命盘，结合节气观察个人节律，按需查看解读。'],
     en: ['ShiJing', 'Deterministic Four Pillars, Ziwei, and 24 Solar Terms chart calculations paired with AI-assisted personal rhythm reflection.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'app.activity'],
     capabilities: ['text.generate'],
   },
   {
-    id: 'io.github.nimiplatform.ai-pose-gallery-zh', icon: 'ai-pose-gallery-zh', genre: 'creative-studio', version: '2.0.0', preview: 'creative',
+    id: 'io.github.nimiplatform.ai-pose-gallery-zh', icon: 'ai-pose-gallery-zh', genre: 'creative-studio', version: '2.0.3', preview: 'creative',
     zh: ['AI 角色参考与合成工作台', '在电脑图库中搭配姿势、服装和人像，查看拼图，再用所选模型生成图像。浏览器可连接同一个工作台。'],
     en: ['Pose & Character Atlas', 'Combine poses, outfits and portraits from your PC library, preview the sheet and generate a character. The browser connects to that same workspace.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
@@ -143,21 +143,21 @@ export const previewApps = [
     capabilities: ['text.generate', 'text.embed', 'text.rerank', 'image.generate', 'audio.transcribe', 'audio.synthesize'],
   },
   {
-    id: 'io.github.nimiplatform.bolt-diy', icon: 'bolt-diy', genre: 'creative-studio', version: '1.0.4', preview: 'creative',
+    id: 'io.github.nimiplatform.bolt-diy', icon: 'bolt-diy', genre: 'creative-studio', version: '1.0.6', preview: 'creative',
     zh: ['bolt.diy', '讨论代码，用构建模式修改项目文件，在工作台中预览结果。'],
     en: ['bolt.diy', 'Discuss code, use Build to edit project files, and preview the result in the workbench.'],
     formats: ['pc', 'web'], access: ['runtime.consume'],
     capabilities: ['text.generate'],
   },
   {
-    id: 'io.github.nimiplatform.chatbox', icon: 'chatbox', genre: 'productivity', version: '0.0.1', preview: 'knowledge',
+    id: 'io.github.nimiplatform.chatbox', icon: 'chatbox', genre: 'productivity', version: '0.0.3', preview: 'knowledge',
     zh: ['Chatbox', '围绕文档和图片提问，回看对话，或根据描述生成图片。'],
     en: ['Chatbox', 'Chat about documents and images, revisit a conversation, or create an image from a description.'],
     formats: ['pc', 'web'], access: ['runtime.consume'],
     capabilities: ['text.generate', 'image.generate'],
   },
   {
-    id: 'io.github.nimiplatform.data-formulator', icon: 'data-formulator', genre: 'research-learning', version: '0.1.0', preview: 'knowledge',
+    id: 'io.github.nimiplatform.data-formulator', icon: 'data-formulator', genre: 'research-learning', version: '0.1.2', preview: 'knowledge',
     zh: ['Data Formulator', '导入数据，与 AI 分析助手共同探索。在分析线程中回看图表、核对计算，并从已有结果继续追问。'],
     en: ['Data Formulator', 'Import data, explore it with an AI analyst, and follow the charts and calculations in a branching Data Thread.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'remote.tunnel'],
@@ -178,8 +178,8 @@ export const previewApps = [
     capabilities: ['text.generate', 'text.embed', 'audio.synthesize', 'audio.transcribe', 'image.generate', 'video.generate'],
   },
   {
-    id: 'io.github.nimiplatform.deer-flow', icon: 'deer-flow', genre: 'ai-agents', version: '2.3.0-dev', preview: 'knowledge',
-    zh: ['DeerFlow', '在主 PC 上按项目整理研究资料，通过会话追问，并直接打开智能体生成的文档。'],
+    id: 'io.github.nimiplatform.deer-flow', icon: 'deer-flow', genre: 'ai-agents', version: '2.3.2', preview: 'knowledge',
+    zh: ['DeerFlow', '在主电脑上按项目整理研究资料，通过会话追问，并直接打开智能体生成的文档。'],
     en: ['DeerFlow', 'Ask questions, organize research in projects and open files prepared by your agent on the primary PC.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
     capabilities: ['text.generate', 'image.generate', 'video.generate', 'music.generate', 'audio.synthesize', 'audio.transcribe'],
@@ -192,14 +192,14 @@ export const previewApps = [
     capabilities: ['text.generate', 'text.embed', 'image.generate', 'audio.transcribe'],
   },
   {
-    id: 'io.github.nimiplatform.jev-search', icon: 'jev-search', genre: 'research-learning', version: '0.1.3', preview: 'individual',
-    zh: ['Jev Search', '用自然语言跨引擎搜索网页。Jev Search 自动挑选信息源、时间范围与各引擎检索词，并对 Search1API 返回的链接按相关性排序，不生成拼接答案。AI 判定通过 Nimi text.decide 执行，网页检索需配置你自己的 Search1API 密钥。'],
-    en: ['Jev Search', 'Search the web in plain language. Jev Search picks sources, time ranges and search terms, then ranks the links Search1API returns, with no generated answers. AI judgments use Nimi text.decide as configured in Nimi, web search needs your own Search1API key.'],
+    id: 'io.github.nimiplatform.jev-search', icon: 'jev-search', genre: 'research-learning', version: '0.1.5', preview: 'individual',
+    zh: ['Jev Search', '用自然语言跨引擎搜索网页。Jev Search 自动挑选信息源、时间范围与各引擎检索词，并对 Search1API 返回的链接按相关性排序，不生成拼接答案。AI 筛选由你配置的决策模型完成，网页检索需配置你自己的 Search1API 密钥。'],
+    en: ['Jev Search', 'Search the web in plain language. Jev Search picks sources, time ranges and search terms, then ranks the links Search1API returns, with no generated answers. AI ranking uses your chosen decision model in Nimi; web search needs your own Search1API key.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
     capabilities: ['text.decide'],
   },
   {
-    id: 'io.github.nimiplatform.jev-ultrafast', icon: 'jev-ultrafast', genre: 'ai-agents', version: '0.1.4', preview: 'individual',
+    id: 'io.github.nimiplatform.jev-ultrafast', icon: 'jev-ultrafast', genre: 'ai-agents', version: '0.1.5', preview: 'individual',
     zh: ['Jev Ultrafast', '给电脑浏览器一个目标，检查模型选中的控件以及每次操作后的页面变化。取得权限后，也可以在网页端接着查看同一任务。'],
     en: ['Jev Ultrafast', 'Give your PC browser a goal, inspect the model’s choice and see how each action changes the page. Review the same task from a permitted Web client.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
@@ -214,7 +214,7 @@ export const previewApps = [
   },
   {
     id: 'io.github.nimiplatform.mealie', icon: 'mealie', genre: 'lifestyle', version: '3.31.1-nimi.1', preview: 'workspace',
-    zh: ['Mealie 家庭食谱本', '把食谱存进主 PC 的厨房，安排每天做什么，再把需要的食材加入购物清单。'],
+    zh: ['Mealie 家庭食谱本', '把食谱存进主电脑的厨房，安排每天做什么，再把需要的食材加入购物清单。'],
     en: ['Mealie', 'Keep recipes in your PC kitchen, plan what to cook and take the ingredients to your shopping list.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
     capabilities: ['text.generate', 'audio.transcribe'],
@@ -227,7 +227,7 @@ export const previewApps = [
     capabilities: ['audio.transcribe', 'text.generate'],
   },
   {
-    id: 'moneyprinterturbo.studio', icon: 'moneyprinter', genre: 'video-media', version: '0.1.2', preview: 'individual',
+    id: 'moneyprinterturbo.studio', icon: 'moneyprinter', genre: 'video-media', version: '0.1.5', preview: 'individual',
     zh: ['MoneyPrinterTurbo', '在电脑或浏览器中编写脚本，搭配图片、视频、配音和定时字幕。让主电脑完成 1080p 渲染，随后预览或保存 MP4 和阶段素材。'],
     en: ['MoneyPrinterTurbo', 'Write in the browser or on your PC, then combine pictures, clips, narration, and timed captions. Your primary PC renders the 1080p video and keeps the MP4 and intermediate files ready to preview or save.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'remote.tunnel', 'integration.provide'],
@@ -241,14 +241,14 @@ export const previewApps = [
     capabilities: ['text.generate'],
   },
   {
-    id: 'io.github.nimiplatform.nextchat', icon: 'nextchat', genre: 'companions-chat', version: '2.16.1', preview: 'knowledge',
+    id: 'io.github.nimiplatform.nextchat', icon: 'nextchat', genre: 'companions-chat', version: '2.16.2', preview: 'knowledge',
     zh: ['NextChat', '在同一处保存对话、角色面具和绘画记录。让助手朗读回答，进行实时语音对话，或导出聊天记录，稍后继续。'],
-    en: ['NextChat', 'Chat with AI, reuse prompt masks, generate images and revisit conversations.'],
+    en: ['NextChat', 'Keep chats, prompt masks, and generated images in one place. Listen to spoken replies, start a real-time voice conversation, or export chats to continue later.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
     capabilities: ['text.generate', 'image.generate', 'audio.synthesize', 'realtime.interact'],
   },
   {
-    id: 'io.github.nimiplatform.note-gen', icon: 'note-gen', genre: 'research-learning', version: '0.40.1', preview: 'knowledge',
+    id: 'io.github.nimiplatform.note-gen', icon: 'note-gen', genre: 'research-learning', version: '0.40.2', preview: 'knowledge',
     zh: ['NoteGen', '在 Markdown 工作区收集想法，为写作、知识检索和语音任务选择模型。'],
     en: ['NoteGen', 'Collect ideas in a Markdown workspace and choose models for writing, knowledge search and speech.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
@@ -262,7 +262,7 @@ export const previewApps = [
     capabilities: ['text.generate', 'image.generate', 'video.generate', 'audio.synthesize', 'audio.sound_effect.generate', 'music.generate'],
   },
   {
-    id: 'io.github.nimiplatform.open-notebook', icon: 'open-notebook', genre: 'research-learning', version: '1.15.3-nimi.1', preview: 'individual',
+    id: 'io.github.nimiplatform.open-notebook', icon: 'open-notebook', genre: 'research-learning', version: '1.15.3', preview: 'individual',
     zh: ['Open Notebook', '注重隐私的个人研究工作区：将论文、图表与笔记整理进本地笔记本，通过带引用的问答与跨资料检索核对依据，并将选定资料合成为多发言人播客。'],
     en: ['Open Notebook', 'Privacy-first research workspace for organizing documents, web pages, and notes, asking grounded questions with clickable citations, and turning sources into multi-speaker podcasts via Nimi AI.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'remote.tunnel'],
@@ -276,28 +276,28 @@ export const previewApps = [
     capabilities: ['text.generate'],
   },
   {
-    id: 'io.github.nimiplatform.opencut', icon: 'opencut', genre: 'video-media', version: '0.1.0', preview: 'creative',
+    id: 'io.github.nimiplatform.opencut', icon: 'opencut', genre: 'video-media', version: '0.1.1', preview: 'creative',
     zh: ['OpenCut', '在同一条时间线上剪辑视频与音频，并将语音转为可编辑字幕。'],
     en: ['OpenCut', 'Edit video and audio on a multitrack timeline and turn speech into editable captions.'],
     formats: ['pc', 'web'], access: ['runtime.consume'],
     capabilities: ['audio.transcribe'],
   },
   {
-    id: 'openmontage.studio', icon: 'openmontage', genre: 'video-media', version: '0.1.4', preview: 'individual',
+    id: 'openmontage.studio', icon: 'openmontage', genre: 'video-media', version: '0.1.5', preview: 'individual',
     zh: ['OpenMontage', '先改剧本、审阅每个分镜和配图，试听旁白后再交给主电脑合成 720p 视频。'],
     en: ['OpenMontage', 'Produce narrated videos from source footage and generated media, with transcription, subtitles and local rendering powered by Nimi.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'remote.tunnel'],
     capabilities: ['text.generate', 'image.generate', 'audio.synthesize', 'audio.transcribe', 'video.generate', 'music.generate'],
   },
   {
-    id: 'ai.nimi.openwhispr', icon: 'openwhispr', genre: 'audio-music', version: '1.12.0', preview: 'individual',
+    id: 'ai.nimi.openwhispr', icon: 'openwhispr', genre: 'audio-music', version: '1.12.10', preview: 'individual',
     zh: ['OpenWhispr', '由 Nimi AI 驱动的桌面语音听写、多说话人会议笔记、音频转写与基于笔记的 AI 对话应用。'],
     en: ['OpenWhispr', 'Desktop voice dictation, multi-speaker meeting notes, audio transcription, and note-grounded AI chat powered by Nimi AI.'],
     formats: ['pc'], access: ['runtime.consume'],
     capabilities: ['audio.transcribe', 'text.generate', 'text.embed', 'audio.speaker.embed'],
   },
   {
-    id: 'io.github.nimiplatform.paperless-ai', icon: 'paperless-ai', genre: 'research-learning', version: '4.8.3-nimi.1', preview: 'knowledge',
+    id: 'io.github.nimiplatform.paperless-ai', icon: 'paperless-ai', genre: 'research-learning', version: '4.8.5', preview: 'knowledge',
     zh: ['Paperless-AI 文档档案库', '整理扫描件和电子文档，审阅分类建议，打开回答所引用的原件。'],
     en: ['Paperless-AI', 'Organize scanned and digital documents, review suggested metadata and find the source for an answer.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'integration.provide', 'integration.consume'],
@@ -311,14 +311,14 @@ export const previewApps = [
     capabilities: ['text.generate', 'document.layout', 'document.ocr'],
   },
   {
-    id: 'io.github.nimiplatform.presenton', icon: 'presenton', genre: 'creative-studio', version: '0.9.12-beta.2', preview: 'individual',
+    id: 'io.github.nimiplatform.presenton', icon: 'presenton', genre: 'creative-studio', version: '0.9.12', preview: 'individual',
     zh: ['Presenton', '输入主题或导入文档，逐页修改文字与版式，从电脑工作区导出 PowerPoint 或 PDF。'],
     en: ['Presenton', 'Create slides from a short brief or a document, refine their text and layouts, and export PowerPoint or PDF from your PC workspace.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'remote.tunnel'],
     capabilities: ['text.generate', 'image.generate', 'text.embed'],
   },
   {
-    id: 'io.github.nimiplatform.prompt-optimizer', icon: 'prompt-optimizer', genre: 'creative-studio', version: '2.18.0', preview: 'knowledge',
+    id: 'io.github.nimiplatform.prompt-optimizer', icon: 'prompt-optimizer', genre: 'creative-studio', version: '2.18.3', preview: 'knowledge',
     zh: ['Prompt Optimizer 提示词优化器', '把想法写成提示词，比较不同版本和模型的回答。在图像和视频工作区生成作品，把值得复用的提示词存入收藏。'],
     en: ['Prompt Optimizer', 'Draft prompts, compare versions and models, and generate images or video. Keep the prompts worth reusing in Favorites.'],
     formats: ['pc', 'web'], access: ['runtime.consume'],
@@ -346,7 +346,7 @@ export const previewApps = [
     capabilities: ['text.generate'],
   },
   {
-    id: 'io.github.nimiplatform.screenshot-to-code', icon: 'screenshot-to-code', genre: 'creative-studio', version: '0.1.1', preview: 'creative',
+    id: 'io.github.nimiplatform.screenshot-to-code', icon: 'screenshot-to-code', genre: 'creative-studio', version: '0.1.2', preview: 'creative',
     zh: ['Screenshot to Code 截图转代码', '从参考图生成页面，查看 HTML 源码，再点选预览里的具体元素，告诉模型你想改哪里。'],
     en: ['Screenshot to Code', 'Start with a visual reference. Compare the generated page against it, point to a detail you want changed and inspect the HTML.'],
     formats: ['pc', 'web'], access: ['runtime.consume'],
@@ -360,14 +360,14 @@ export const previewApps = [
     capabilities: ['text.generate'],
   },
   {
-    id: 'org.nimiplatform.sillytavern', icon: 'sillytavern', genre: 'companions-chat', version: '1.19.9-nimi.2', preview: 'individual',
+    id: 'org.nimiplatform.sillytavern', icon: 'sillytavern', genre: 'companions-chat', version: '1.19.9', preview: 'individual',
     zh: ['SillyTavern', '为角色设定来历、语气与开场白，使用 Nimi 模型与他们交谈。你可以修改回复、续写场景，或回到电脑上的角色库接着聊。'],
     en: ['SillyTavern', 'Build character cards and give each story a setting. Chat with your Nimi models, shape the next reply, and keep the conversation in your PC library.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'remote.tunnel'],
     capabilities: ['text.generate', 'text.embed', 'image.generate', 'audio.synthesize', 'audio.transcribe', 'text.decide'],
   },
   {
-    id: 'io.github.nimiplatform.toonflow-app', icon: 'toonflow-app', genre: 'video-media', version: '2.0.2', preview: 'creative',
+    id: 'io.github.nimiplatform.toonflow-app', icon: 'toonflow-app', genre: 'video-media', version: '2.0.5', preview: 'creative',
     zh: ['Toonflow', '在分镜画布上写镜头、提取手势参考，把材质纹理制成法线图。画布与素材保存在项目文件夹里。'],
     en: ['Toonflow', 'Write shots, extract hand pose references and turn textures into normal maps on a single storyboard canvas.'],
     formats: ['pc', 'web'], access: ['runtime.consume', 'remote.tunnel'],
@@ -388,7 +388,7 @@ export const previewApps = [
     capabilities: ['audio.transcribe', 'text.generate', 'text.annotate', 'audio.separate', 'audio.synthesize', 'voice.create'],
   },
   {
-    id: 'nimiplatform.voicestudio', icon: 'voicestudio', genre: 'audio-music', version: '0.5.9', preview: 'individual',
+    id: 'nimiplatform.voicestudio', icon: 'voicestudio', genre: 'audio-music', version: '0.5.13', preview: 'individual',
     zh: ['VoiceStudio', '在电脑上创建声线、转写录音、编排有声书或为视频配音。浏览器连接这台电脑后，也能使用同一个声音工作区。'],
     en: ['VoiceStudio', 'Work with voices, transcribe recordings, narrate chapters and dub video in a PC audio workspace. A connected browser can work with that same PC.'],
     formats: ['pc', 'web', 'mobile'], access: ['runtime.consume', 'remote.tunnel'],
@@ -405,12 +405,142 @@ export const previewApps = [
 
 export type PreviewApp = (typeof previewApps)[number];
 
+/** Only genuinely adult/sensitive apps carry an 18+ badge in the tour. */
+export const SENSITIVE_ADULT_APP_IDS: ReadonlySet<string> = new Set([
+  'org.nimiplatform.sillytavern',
+  'io.github.nimiplatform.ai-pose-gallery-zh',
+]);
+
+export type CatalogStatus = 'published' | 'concept' | 'unpublished';
+
+/** 34 published Storefront apps surfaced in default App Center shelves & browse grid. */
+export const PUBLISHED_APP_IDS: ReadonlySet<string> = new Set([
+  'io.github.nimiplatform.open-notebook',
+  'io.github.nimiplatform.note-gen',
+  'io.github.nimiplatform.meetily',
+  'io.github.nimiplatform.next-ai-draw-io',
+  'io.github.nimiplatform.presenton',
+  'io.github.nimiplatform.nextchat',
+  'nimi.overtone',
+  'nimi.parentos',
+  'nimi.shijing',
+  'nimi.inscape',
+  'io.github.nimiplatform.paperless-ai',
+  'io.github.nimiplatform.data-formulator',
+  'openmontage.studio',
+  'moneyprinterturbo.studio',
+  'io.github.nimiplatform.toonflow-app',
+  'io.github.nimiplatform.prompt-optimizer',
+  'io.github.nimiplatform.open-pencil',
+  'io.github.nimiplatform.bolt-diy',
+  'io.github.nimiplatform.screenshot-to-code',
+  'ai.nimi.openwhispr',
+  'io.github.nimiplatform.deer-flow',
+  'nimiplatform.voicestudio',
+  'io.github.nimiplatform.opencut',
+  'io.github.nimiplatform.chatbox',
+  'nimi.stage',
+  'nimi.odd-bureau',
+  'nimi.storybook',
+  'nimi.realm-world-studio',
+  'nimi.realm-persona-studio',
+  'io.github.nimiplatform.jev-search',
+  'io.github.nimiplatform.jev-ultrafast',
+  'org.nimiplatform.deeptutor',
+  'org.nimiplatform.sillytavern',
+  'io.github.nimiplatform.ai-pose-gallery-zh',
+]);
+
+/** High-fidelity concept previews kept reachable via deep links and a clearly labeled strip. */
+export const CONCEPT_APP_IDS: ReadonlySet<string> = new Set([
+  'nimi.zhiyu',
+  'nimi.utopia',
+]);
+
+export function catalogStatusOf(appId: string): CatalogStatus {
+  if (PUBLISHED_APP_IDS.has(appId)) return 'published';
+  if (CONCEPT_APP_IDS.has(appId)) return 'concept';
+  return 'unpublished';
+}
+
+// Published Tier S / A / B / C apps rank ahead of concept & unpublished samples and 18+ apps.
+const CURATED_APP_ORDER: readonly PreviewApp['id'][] = [
+  // Published Tier S
+  'io.github.nimiplatform.open-notebook',
+  'io.github.nimiplatform.note-gen',
+  'io.github.nimiplatform.meetily',
+  'io.github.nimiplatform.next-ai-draw-io',
+  'io.github.nimiplatform.presenton',
+  'io.github.nimiplatform.nextchat',
+  // Published Tier A
+  'nimi.overtone',
+  'nimi.parentos',
+  'nimi.shijing',
+  'nimi.inscape',
+  'io.github.nimiplatform.paperless-ai',
+  'io.github.nimiplatform.data-formulator',
+  'openmontage.studio',
+  'moneyprinterturbo.studio',
+  'io.github.nimiplatform.toonflow-app',
+  'io.github.nimiplatform.prompt-optimizer',
+  'io.github.nimiplatform.open-pencil',
+  'io.github.nimiplatform.bolt-diy',
+  'io.github.nimiplatform.screenshot-to-code',
+  'ai.nimi.openwhispr',
+  'io.github.nimiplatform.deer-flow',
+  'nimiplatform.voicestudio',
+  // Published Tier B
+  'io.github.nimiplatform.opencut',
+  'io.github.nimiplatform.chatbox',
+  'nimi.stage',
+  'nimi.odd-bureau',
+  'nimi.storybook',
+  'nimi.realm-world-studio',
+  'nimi.realm-persona-studio',
+  // Published Tier C (non-sensitive)
+  'io.github.nimiplatform.jev-search',
+  'io.github.nimiplatform.jev-ultrafast',
+  'org.nimiplatform.deeptutor',
+  // Published Tier C (18+ sensitive)
+  'org.nimiplatform.sillytavern',
+  'io.github.nimiplatform.ai-pose-gallery-zh',
+  // Concept previews
+  'nimi.zhiyu',
+  'nimi.utopia',
+  // Unpublished tour examples (quarantined from default shelves)
+  'io.github.nimiplatform.mealie',
+  'io.github.nimiplatform.reactive-resume',
+  'io.github.nimiplatform.resume-matcher',
+  'io.github.nimiplatform.readest',
+  'io.github.nimiplatform.pdfmathtranslate',
+  'io.github.nimiplatform.anything-llm',
+  'io.github.nimiplatform.weknora',
+  'nimiplatform.vane',
+  'ai.nimi.videolingo',
+  'io.github.nimiplatform.open-design',
+  'io.github.nimiplatform.dyad',
+  'ai.nimi.dsh',
+  'io.github.nimiplatform.airi',
+  'io.github.nimiplatform.shinsekai',
+  'nimi.harness',
+  'nimi.avatar',
+  'nimi.polyagent',
+  'nimi.lab',
+  'langcore-live2d-studio',
+];
+
+const CURATED_APP_RANK = new Map<string, number>(CURATED_APP_ORDER.map((id, i) => [id, i]));
+
+export function previewAppRank(appId: string): number {
+  return CURATED_APP_RANK.get(appId) ?? CURATED_APP_ORDER.length;
+}
+
 const additionalCapabilities: Record<string, [string, string]> = {
-  'video.portrait.animate': ['肖像表演', 'Portrait performance'],
+  'video.portrait.animate': ['人像驱动', 'Portrait animation'],
   'video.transform': ['视频变换', 'Video transformation'],
-  'audio.sound_effect.generate': ['音效生成', 'Sound effects'],
-  'text.rerank': ['结果重排', 'Reranking'],
-  'document.ocr': ['文字识别', 'Text recognition'],
+  'audio.sound_effect.generate': ['生成音效', 'Sound effects'],
+  'text.rerank': ['文本重排', 'Text reranking'],
+  'document.ocr': ['文档识别', 'Optical character recognition'],
   'document.layout': ['文档版面分析', 'Document layout'],
   'vision.hand_landmarks': ['手部关键点', 'Hand landmarks'],
   'image.normal_map': ['法线贴图', 'Normal maps'],
@@ -431,14 +561,18 @@ export function localizedPreviewApps(locale: LandingLocale) {
   const labels = new Map(createHomeDemoContent(locale).capabilities.map(({ id, label }) => [id, label]));
   const index = locale === 'zh' ? 0 : 1;
   for (const [key, names] of Object.entries(additionalCapabilities)) labels.set(key, names[index]);
-  return previewApps.map(({ id, icon, genre, version, formats, capabilities, access, zh, en }) => {
-    const [name, task] = locale === 'zh' ? zh : en;
-    const ai = capabilities.map(key => ({ key, label: labels.get(key)!, localOnly: isLocalOnly(id, key) }));
-    return {
-      id, name, task, version, genre, formats, capabilities: ai, access,
-      iconSrc: icon === 'avatar' ? '/logo.svg' : '/demo/' + icon + '-icon.png',
-      tags: [previewGenres[genre][index]],
-      searchText: [zh[0], en[0], id, task, ...previewGenres[genre], ...capabilities, ...ai.map(c => c.label)].join(' ').toLowerCase(),
-    };
-  });
+  return previewApps
+    .map(({ id, icon, genre, version, formats, capabilities, access, zh, en }) => {
+      const [name, task] = locale === 'zh' ? zh : en;
+      const ai = capabilities.map(key => ({ key, label: labels.get(key)!, localOnly: isLocalOnly(id, key) }));
+      const sensitiveAdult = SENSITIVE_ADULT_APP_IDS.has(id);
+      const catalogStatus = catalogStatusOf(id);
+      return {
+        id, name, task, version, genre, formats, capabilities: ai, access, sensitiveAdult, catalogStatus,
+        iconSrc: icon === 'avatar' ? '/logo.svg' : '/demo/' + icon + '-icon.png',
+        tags: [previewGenres[genre][index]],
+        searchText: [zh[0], en[0], id, task, ...previewGenres[genre], ...capabilities, ...ai.map(c => c.label)].join(' ').toLowerCase(),
+      };
+    })
+    .sort((a, b) => previewAppRank(a.id) - previewAppRank(b.id));
 }

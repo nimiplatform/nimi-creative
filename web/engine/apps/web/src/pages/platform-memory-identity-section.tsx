@@ -608,7 +608,7 @@ export function PlatformMemoryIdentitySection({
                         onClick={() => setMemoryForgotten((prev) => !prev)}
                       >
                         {memoryForgotten ? <RotateCcw size={13} aria-hidden="true" /> : <Trash2 size={13} aria-hidden="true" />}
-                        <span>{memoryForgotten ? (isZh ? '恢复演示' : 'Reset demo') : (isZh ? '彻底遗忘' : 'Forget')}</span>
+                        <span>{memoryForgotten ? (isZh ? '重置示例' : 'Reset example') : (isZh ? '彻底遗忘' : 'Forget')}</span>
                       </button>
                     </div>
                   </div>

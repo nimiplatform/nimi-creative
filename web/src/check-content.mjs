@@ -1,11 +1,13 @@
 import { strict as assert } from 'node:assert'
 import fs from 'node:fs'
-import { read, revision } from './data.mjs'
+import { isSensitiveAdult, read, revision } from './data.mjs'
+import { activities } from './activities.mjs'
 import { release } from './release.mjs'
 const json = (file) => JSON.parse(read(file))
 const guestTasks = json('content/guest-tasks.json')
 const firstUse = json('content/first-use.json')
 const editions = json('content/editions.json')
+const curation = json('content/curation.json')
 const basis = json('content/baseline.json')
 const materials = json('content/media.json')
 const mapping = json('engine/preview-map.json')
@@ -132,6 +134,65 @@ export function checkCatalog(snapshot) {
       }
     }
   }
+  const slugSet = new Set(revision.slugs)
+  const seenTiered = new Set()
+  for (const tier of ['S', 'A', 'C']) {
+    for (const slug of curation.tiers?.[tier] || []) {
+      assert.ok(slugSet.has(slug), 'Unknown curated slug in tier ' + tier + ': ' + slug)
+      assert.ok(!seenTiered.has(slug), 'Duplicate curated slug: ' + slug)
+      seenTiered.add(slug)
+    }
+  }
+  const appBySlug = new Map(revision.slugs.map((s) => [s, json('content/apps/' + s + '.json')]))
+  for (const slug of [...(curation.tiers?.S || []), ...(curation.tiers?.A || [])]) {
+    const a = appBySlug.get(slug)
+    assert.ok(!isSensitiveAdult(a), 'Sensitive 18+ app cannot be placed in Tier S/A: ' + slug)
+    const ed = editions[slug]
+    assert.ok(
+      !(a.pc_targets.length === 0 && ed?.mode === 'pc-app-tunnel'),
+      'Tunnel app without desktop package cannot be placed in Tier S/A: ' + slug,
+    )
+  }
+  for (const slug of curation.homeShowcase || []) {
+    assert.ok(slugSet.has(slug), 'Unknown homeShowcase slug: ' + slug)
+    const a = appBySlug.get(slug)
+    assert.ok(!isSensitiveAdult(a), 'Sensitive app cannot be on homeShowcase: ' + slug)
+    assert.ok(a.pc_targets.length > 0, 'homeShowcase app must have desktop support: ' + slug)
+  }
+  for (const slug of curation.nimiOriginals || []) {
+    assert.ok(slugSet.has(slug), 'Unknown nimiOriginals slug: ' + slug)
+    const a = appBySlug.get(slug)
+    assert.equal(a.origin, 'nimi-official', 'nimiOriginals entry must be nimi-official: ' + slug)
+    assert.ok(!isSensitiveAdult(a), 'Sensitive app cannot be in nimiOriginals: ' + slug)
+    assert.ok(a.pc_targets.length > 0, 'nimiOriginals app must have desktop support: ' + slug)
+  }
+  for (const slug of curation.guestTop || []) {
+    assert.ok(slugSet.has(slug), 'Unknown guestTop slug: ' + slug)
+    assert.ok(!isSensitiveAdult(appBySlug.get(slug)), 'Sensitive app cannot be in guestTop: ' + slug)
+  }
+  for (const file of [
+    'src/view.mjs',
+    'src/data.mjs',
+    'src/first-task.mjs',
+    'src/journal.mjs',
+    'src/use.mjs',
+    'src/reuse.mjs',
+    'src/catalog.mjs',
+    'src/builders.mjs',
+    'src/experiences.mjs',
+    'src/access.mjs',
+    'src/choice.mjs',
+    'src/activities.mjs',
+    'src/nimi.mjs',
+    'src/continue.mjs',
+    'src/exhibits.mjs',
+    'src/worlds.mjs',
+    'src/folio.mjs',
+    'src/atlas.mjs',
+    'src/practices.mjs',
+  ]) {
+    assert.ok(!read(file).includes('试玩'), 'Retired term "试玩" leaked into ' + file)
+  }
   return {
     release: release.version,
     directDownloads: release.available,
@@ -165,6 +226,11 @@ export function checkLanguage({ apps, people, worlds, examples, caps, previews }
     for (const key of a.capabilities) assert.ok(caps[key]?.name, a.slug + ' / ' + key)
   const scripts = people.filter((p) => p.demo)
   assert.equal(new Set(scripts.map((p) => p.demo)).size, scripts.length, 'Duplicate public role key')
+  for (const task of activities()) {
+    for (const { app } of task.options) {
+      assert.ok(!app.sensitiveAdult, 'Sensitive 18+ app cannot be featured in task guide: ' + task.id + ' / ' + app.id)
+    }
+  }
   assert.ok(
     people.every(
       (p) =>

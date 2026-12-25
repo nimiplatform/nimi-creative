@@ -1,7 +1,6 @@
 import fs from 'node:fs'
 import { lang, t, all, read, docs, apps } from './data.mjs'
 import { I, join, img, art, copy, pill, line, esc, thumb, link } from './view.mjs'
-import { launch } from './experiences.mjs'
 
 function resolveExhibitModule(id) {
   const files = fs
@@ -24,11 +23,10 @@ ${copy(t('分享双窗口示例', 'Share this example'), 'readers')}</div></div>
 ${exhibit('readers')}
 <div class="ex-ends">${line('#adapt', t('评估你的应用', 'Assess your project'), 'down')}${line(docs + 'start/connect-web-app', t('Web 接入文档', 'Connect a web app'), 'out')}${line('platform#permission', t('试着撤回访问', 'Try revoking access'))}</div></div></section>`
 export function everyday() {
-  return `<section class="life" id="everyday"><div class="wrap"><div class="ex-title"><div><span class="eyebrow">NimiUtopia　/　${t('日常画卷', 'Life on the island')}</span><h2>${t('你不在的时候，禾罐在做什么？', 'What does Heguan do in the quiet hours?')}</h2></div>
- <div><p>${t('这是开发中独立生活空间应用 Utopia 的示例。启用自主生活后，主电脑上的 Runtime 无需安装 Utopia 即可在设定范围内推进伙伴日常；在这里，让海水涨上来，或者去极地等一场极光。', 'A sample from Utopia, an independent life-space app in development. With autonomous life enabled, Runtime on your PC keeps companion routines going even without Utopia installed—here, bring in the tide or watch the aurora at the polar station.')}</p>
- ${copy(t('分享这处风景', 'Share this scene'), 'everyday')}</div></div>
+  return `<section class="life life-compact" id="everyday"><div class="wrap"><div class="ex-title"><div><span class="eyebrow">${t('概念预览 · 开发中独立生活空间', 'Concept preview · Life-space app in development')}</span><h2>${t('你不在的时候，禾罐在做什么？', 'What does Heguan do in the quiet hours?')}</h2></div>
+ <div><p>${t('这是开发中独立生活空间的概念示例：看看如何给伙伴设定作息与免打扰时段，或换一处天气与风景。', 'A concept preview of a life-space app in development: try setting quiet hours for a companion or switching weather and scenery.')}</p></div></div>
  ${exhibit('everyday')}
- <div class="ex-ends">${launch('home', t('试玩 Nimi Home', 'Try Nimi Home'), 'line')}${line('characters/heguan', t('去认识禾罐', 'Meet Heguan'))}${line('worlds', t('翻看世界画册', 'Browse worlds'))}</div></div></section>`
+ <div class="ex-ends">${line('characters/heguan', t('去认识禾罐', 'Meet Heguan'))}${line('worlds', t('翻看伙伴与世界', 'Browse worlds'))}</div></div></section>`
 }
 export const relay = () => {
   const input = [
@@ -42,7 +40,7 @@ export const relay = () => {
       ),
       t('阅读器 · 第 17 页', 'Reader · Page 17'),
       'As the tide fell, eleven pools appeared in the shallows.',
-      t('阅读样例', 'Reading demo'),
+      t('阅读样例', 'Reading sample'),
     ],
     [
       'examples/pdfmathtranslate',

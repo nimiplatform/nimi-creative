@@ -180,7 +180,7 @@ export function HomeCompanionBento({ locale }: { locale: LandingLocale }) {
                   onClick={() => setForgotPigmentNote((prev) => !prev)}
                 >
                   {forgotPigmentNote ? <RotateCcw size={12} aria-hidden="true" /> : <Trash2 size={12} aria-hidden="true" />}
-                  <span>{forgotPigmentNote ? (isZh ? '重置演示' : 'Reset demo') : (isZh ? '忘掉这条' : 'Forget')}</span>
+                  <span>{forgotPigmentNote ? (isZh ? '重置示例' : 'Reset example') : (isZh ? '忘掉这条' : 'Forget')}</span>
                 </button>
               </div>
 

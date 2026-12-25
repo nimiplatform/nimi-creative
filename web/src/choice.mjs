@@ -22,7 +22,7 @@ export function modelChoice() {
    (
      a,
      i,
-   ) => `<div class="computer-row"><div><a href="/${t('zh', 'en')}/${a.path}/">${img(thumb(a.icon))}${a.name} ${I('out')}</a>${
+   ) => `<div class="computer-row"><div><a href="/${t('zh', 'en')}/${a.path}/">${img(thumb(a.icon))}${a.name} ${I('right')}</a>${
      i
        ? options(
            [
@@ -39,5 +39,5 @@ export function modelChoice() {
  <div class="route-result" role="status"></div><button type="button" data-route-clear class="line">${I('refresh')}${t('重置示例', 'Reset example')}</button>
  </div></div>
  <div class="actions after-switch">${line('home#reuse', t('比较两款软件', 'Check another pair'))}${line('works/paper-plane', t('亲手改一页校样，再停掉云端', 'Edit a page, then disconnect'))}${line('trust#continuity', t('换了工具，什么会留下？', 'What will I keep?'))}${line(docs + 'guide/continue#model', t('更换前要做什么', 'Before you switch'))}</div>
- <p class="decision-note">${t('本页只比较方案。在 Home，账号默认配置可以填入相容的空项，改它不会覆盖应用已保存的选择。换文字模型不会替你搬运文稿，生成结果可能变化。换向量模型还可能要重建索引。', 'This is a planning exercise. In Home, account defaults can fill compatible empty slots. Changing them leaves saved app settings in place. A model change can alter answers without moving your documents. Changing an embedding model can require a new index.')}</p></section>`
+ <p class="decision-note">${t('本页只比较方案。在 Home，账号默认配置可以填入相容的空项，改它不会覆盖应用已保存的选择。换文字模型不会替你搬运文稿，生成结果可能变化。换向量模型还可能要重建索引。', 'This is a planning exercise. In Home, account defaults can fill compatible empty model settings. Changing them leaves saved app settings in place. A model change can alter answers without moving your documents. Changing an embedding model can require a new index.')}</p></section>`
 }

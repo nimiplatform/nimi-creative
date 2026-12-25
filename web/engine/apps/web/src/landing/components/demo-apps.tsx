@@ -1,10 +1,10 @@
 import { lazy, Suspense, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ChevronRight, Ellipsis, Play } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Ellipsis, Layers, PackageCheck, Play, Sparkles } from 'lucide-react';
 import { Button, IconButton, NimiOverlayContainer, NimiTabs, Popover, PopoverContent, PopoverTrigger, ScrollArea, SearchField } from '@nimiplatform/kit/ui';
 import { AppDiscovery, useDiscoveryImages, useDiscoveryView, type DiscoveryApp } from '@nimiplatform/storefront-ui';
-import type { DemoAppTab } from '../content/demo-navigation.js';
+import type { DemoAppTab, PreviewScreen } from '../content/demo-navigation.js';
 import type { HeroDemo, HeroDemoAppItem } from '../content/landing-content.js';
-import { discoveryFeatures, discoveryShelves, discoveryTasks } from '../content/demo-discovery.js';
+import { conceptPreviewAppIds, discoveryFeatures, discoveryShelves, discoveryTasks } from '../content/demo-discovery.js';
 import { previewGenres } from '../content/preview-apps.js';
 import { AppArtworkIcon } from './demo-app-artwork.js';
 import { DemoAppOverview, discoveryMedia } from './demo-app-media.js';
@@ -12,6 +12,18 @@ import { DemoAppAccess } from './demo-app-access.js';
 import { DemoErrorBoundary } from './demo-error-boundary.js';
 
 const AppAbout = lazy(() => import('./demo-app-about.js'));
+
+const SAMPLE_INSTALLED_IDS = new Set([
+  'io.github.nimiplatform.open-notebook',
+  'io.github.nimiplatform.note-gen',
+  'io.github.nimiplatform.meetily',
+  'io.github.nimiplatform.next-ai-draw-io',
+  'io.github.nimiplatform.presenton',
+  'io.github.nimiplatform.nextchat',
+  'nimi.overtone',
+  'nimi.parentos',
+  'nimi.shijing',
+]);
 
 // Home moves between an embedded window and a dialog. Keep its menus inside
 // that same focus and dismissal boundary when the window moves.
@@ -33,7 +45,7 @@ function AppDetails({ app, apps, locale, tab, onTabChange, onBack, onLaunch }: {
   tab: DemoAppTab;
   onTabChange: (tab: DemoAppTab) => void;
   onBack: () => void;
-  onLaunch: (id: string) => void;
+  onLaunch: (id: string, screen?: PreviewScreen) => void;
 }) {
   const zh = locale === 'zh';
   const group = useId();
@@ -55,7 +67,14 @@ function AppDetails({ app, apps, locale, tab, onTabChange, onBack, onLaunch }: {
       </Button>
       <header className="demo-app-detail-summary" data-tour-anchor="app">
         <AppArtworkIcon item={app} size="lg" />
-        <h3>{app.name}</h3>
+        <h3>
+          {app.name}
+          {app.sensitiveAdult && (
+            <span className="demo-badge-18 ml-2 align-middle" aria-label={zh ? '仅限 18 岁以上' : 'Adults 18+'}>
+              18+
+            </span>
+          )}
+        </h3>
         <p>{app.task}</p>
         <div className="demo-app-detail-actions">
           <Button tone="primary" data-tour-anchor="launch" aria-label={apps.launchLabel} onClick={() => onLaunch(app.id)}>
@@ -121,7 +140,7 @@ function AppDetails({ app, apps, locale, tab, onTabChange, onBack, onLaunch }: {
 type AppsProps = {
   apps: HeroDemo['apps'];
   preview: HeroDemo['appPreview'];
-  onLaunch: (appId: string, screen?: 'discovery') => void;
+  onLaunch: (appId: string, screen?: PreviewScreen) => void;
 };
 
 export type AppSelection = { appId?: string; tab: DemoAppTab };
@@ -156,20 +175,43 @@ function DemoDiscovery({ apps, preview, onLaunch }: AppsProps) {
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState('');
   const [format, setFormat] = useState('');
+  const [libraryScope, setLibraryScope] = useState<'all' | 'installed'>('all');
   const view = useDiscoveryView();
   const scroller = useRef<HTMLElement>(null);
   const deferIcon = useDiscoveryImages();
   const zh = preview.locale === 'zh';
   const index = zh ? 0 : 1;
-  const needle = query.toLowerCase().trim();
-  const filtered = Boolean(needle || genre || format);
-  const clear = () => { setQuery(''); setFormat(''); setGenre(''); };
-  useLayoutEffect(() => {
-    scroller.current!.scrollTop = 0;
-    view.offsets.current.clear();
-  }, [view.mode, view.offsets, query, genre, format]);
 
-  const byId = new Map(apps.items.map(item => {
+  // Decision 3: default App Center shelves & browse grid surface ONLY the 34 published Storefront apps.
+  const publishedItems = apps.items.filter(item => item.catalogStatus === 'published');
+  const installedItems = publishedItems.filter(item => SAMPLE_INSTALLED_IDS.has(item.id));
+  const conceptItems = conceptPreviewAppIds
+    .map(id => apps.items.find(item => item.id === id))
+    .filter((item): item is HeroDemoAppItem => Boolean(item));
+  const scopeItems = libraryScope === 'installed' ? installedItems : publishedItems;
+
+  const needle = query.toLowerCase().trim();
+  const filtered = Boolean(needle || genre || format || libraryScope === 'installed');
+  const clear = () => { setQuery(''); setFormat(''); setGenre(''); setLibraryScope('all'); };
+  useLayoutEffect(() => {
+    if (scroller.current) scroller.current.scrollTop = 0;
+    view.offsets.current.clear();
+  }, [view.mode, view.offsets, query, genre, format, libraryScope]);
+
+  const byId = new Map(publishedItems.map(item => {
+    const statusParts: ReactNode[] = [];
+    if (item.sensitiveAdult) {
+      statusParts.push(
+        <span key="18+" className="demo-badge-18" aria-label={zh ? '仅限 18 岁以上' : 'Adults 18+'}>
+          18+
+        </span>,
+      );
+    }
+    if (!item.formats.length) {
+      statusParts.push(
+        <span key="independent">{zh ? '独立项目演示' : 'Independent project'}</span>,
+      );
+    }
     const card: DiscoveryApp = {
       id: item.id,
       name: item.name,
@@ -177,64 +219,193 @@ function DemoDiscovery({ apps, preview, onLaunch }: AppsProps) {
       ...discoveryMedia(item, preview.locale),
       defaultLocale: 'en',
       icon: <AppArtworkIcon item={item} size="xs" defer={deferIcon} />,
-      status: !item.formats.length ? (zh ? '独立项目演示' : 'Independent project') : undefined,
+      status: statusParts.length ? <>{statusParts}</> : undefined,
       actionLabel: apps.launchLabel,
       onOpen: () => onLaunch(item.id, 'discovery'),
     };
     return [item.id, card] as const;
   }));
-  const features = discoveryFeatures.map(({ id, accent, description, action }) => ({
-    app: { ...byId.get(id)!, accent, status: zh ? '交互演示' : 'Interactive demo' },
-    description: description[index],
-    actionLabel: action[index],
-  }));
-  const shelves = discoveryShelves.map(shelf => ({
-    id: shelf.id, title: shelf.title[index], items: shelf.apps.map(id => byId.get(id)!),
-  }));
+
+  const features = discoveryFeatures
+    .filter(item => byId.has(item.id))
+    .map(({ id, accent, description, action }) => ({
+      app: { ...byId.get(id)!, accent, status: zh ? '界面演示' : 'UI sample' },
+      description: description[index],
+      actionLabel: action[index],
+    }));
+
+  const shelves = discoveryShelves
+    .map(shelf => ({
+      id: shelf.id,
+      title: shelf.title[index],
+      items: shelf.apps.map(id => byId.get(id)).filter((item): item is DiscoveryApp => Boolean(item)),
+    }))
+    .filter(shelf => shelf.items.length > 0);
+
   const shelf = shelves.find(item => item.id === view.shelfId);
-  const results = !filtered && shelf ? shelf.items : apps.items.filter(item => (
+  const results = !filtered && shelf ? shelf.items : scopeItems.filter(item => (
     (!shelf || shelf.items.some(app => app.id === item.id)) &&
     (!genre || item.genre === genre) && (!format || item.formats.some(f => f === format)) &&
     (!needle || item.searchText.includes(needle) || discoveryTasks[item.id][index].toLowerCase().includes(needle) ||
       features.some(({ app, description }) => app.id === item.id && description.toLowerCase().includes(needle)))
   )).map(item => byId.get(item.id)!);
+
+  const genreCounts = new Map<string, number>();
+  for (const item of publishedItems) {
+    genreCounts.set(item.genre, (genreCounts.get(item.genre) ?? 0) + 1);
+  }
+  const availableGenres = Object.entries(previewGenres).filter(([value]) => (genreCounts.get(value) ?? 0) > 0);
+
   return (
-    <section className="demo-apps-overview" aria-label={apps.title} ref={scroller}>
-      <div className="demo-discovery-page">
-        <header className="demo-discovery-heading">
-          <h2>{zh ? '探索应用' : 'Explore apps'}</h2>
-          <span>{zh ? `${apps.items.length} 款交互样例 · 实际支持请查官网应用目录` : 'Interactive samples · Check the public catalog for actual editions'}</span>
-        </header>
-        <AppDiscovery
-          language={preview.locale} apps={results} features={features} shelves={shelves} view={view}
-          filtered={filtered} onClear={clear}
-          resultTitle={shelf?.title ?? (needle ? (zh ? '搜索结果' : 'Search results') : undefined)}
-          genre={{
-            value: genre, onChange: setGenre, options: [
-              { value: '', label: zh ? '全部分类' : 'All categories' },
-              ...Object.entries(previewGenres).map(([value, labels]) => ({ value, label: labels[index] })),
-            ],
-          }}
-          platform={{
-            value: format, onChange: setFormat, options: [
-              { value: '', label: zh ? '全部示例' : 'All samples' },
-              { value: 'pc', label: 'PC' },
-              { value: 'web', label: 'Web' },
-              { value: 'mobile', label: zh ? '移动界面示例' : 'Mobile sample' },
-            ],
-          }}
-          search={(
-            <SearchField value={query} onChange={event => setQuery(event.target.value)}
-              onKeyDown={event => {
-                if (event.key === 'Enter' && !event.nativeEvent.isComposing) results[0]?.onOpen();
+    <div className="demo-workspace demo-apps-shell">
+      <aside className="demo-module-sidebar demo-apps-sidebar" aria-label={zh ? '应用库导航' : 'App library'}>
+        <h2>{apps.title}</h2>
+        <div className="demo-apps-scope-tabs" role="group" aria-label={zh ? '应用范围' : 'Library scope'}>
+          <button
+            type="button"
+            aria-pressed={libraryScope === 'all'}
+            onClick={() => {
+              setLibraryScope('all');
+              setGenre('');
+            }}
+          >
+            <Layers size={13} aria-hidden="true" />
+            <span>{zh ? `示例库 (${publishedItems.length})` : `Catalog (${publishedItems.length})`}</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={libraryScope === 'installed'}
+            onClick={() => {
+              setLibraryScope('installed');
+              setGenre('');
+            }}
+          >
+            <PackageCheck size={13} aria-hidden="true" />
+            <span>{zh ? `已安装 (${installedItems.length})` : `Installed (${installedItems.length})`}</span>
+          </button>
+        </div>
+        <div className="demo-sidebar-scroll">
+          <p className="demo-sidebar-label">{zh ? '已安装示例' : 'Installed samples'}</p>
+          {installedItems.map(item => (
+            <button
+              key={item.id}
+              type="button"
+              className="demo-module-row demo-apps-installed-row"
+              onClick={() => onLaunch(item.id, 'discovery')}
+            >
+              <AppArtworkIcon item={item} size="xs" />
+              <span>
+                <strong>{item.name}</strong>
+              </span>
+            </button>
+          ))}
+          <p className="demo-sidebar-label">{zh ? '按分类浏览' : 'Browse by category'}</p>
+          <button
+            type="button"
+            className="demo-module-row"
+            aria-pressed={genre === '' && libraryScope === 'all'}
+            onClick={() => {
+              setLibraryScope('all');
+              setGenre('');
+            }}
+          >
+            <span><strong>{zh ? '全部分类' : 'All categories'}</strong></span>
+            <small className="ml-auto tabular-nums">{publishedItems.length}</small>
+          </button>
+          {availableGenres.map(([value, labels]) => (
+            <button
+              key={value}
+              type="button"
+              className="demo-module-row"
+              aria-pressed={genre === value}
+              onClick={() => {
+                setLibraryScope('all');
+                setGenre(value);
               }}
-              onClear={() => setQuery('')} clearLabel={zh ? '清除搜索' : 'Clear search'}
-              placeholder={zh ? '搜索应用' : 'Search apps'} aria-label={apps.searchPlaceholder}
-              className="h-8 min-h-8 min-w-0 gap-1.5 rounded-lg px-2"
-              trailing={<span role="status" aria-label={results.length + apps.countSuffix} className="demo-muted tabular-nums">{results.length}</span>} />
+            >
+              <span><strong>{labels[index]}</strong></span>
+              <small className="ml-auto tabular-nums">{genreCounts.get(value)}</small>
+            </button>
+          ))}
+        </div>
+      </aside>
+      <section className="demo-apps-overview min-w-0 flex-1" aria-label={apps.title} ref={scroller}>
+        <div className="demo-discovery-page">
+          <header className="demo-discovery-heading">
+            <h2>{libraryScope === 'installed' ? (zh ? '已安装示例' : 'Installed samples') : (zh ? '探索应用' : 'Explore apps')}</h2>
+            <span>{zh ? `${publishedItems.length} 款已上架应用样例 · 实际版本与平台请查官网应用目录` : `${publishedItems.length} published app samples · Check the public catalog for live editions`}</span>
+          </header>
+          <AppDiscovery
+            language={preview.locale} apps={results} features={features} shelves={shelves} view={view}
+            filtered={filtered} onClear={clear}
+            resultTitle={
+              libraryScope === 'installed'
+                ? (zh ? '已安装示例' : 'Installed samples')
+                : shelf?.title ?? (needle ? (zh ? '搜索结果' : 'Search results') : undefined)
+            }
+            genre={{
+              value: genre, onChange: setGenre, options: [
+                { value: '', label: zh ? '全部分类' : 'All categories' },
+                ...availableGenres.map(([value, labels]) => ({ value, label: labels[index] })),
+              ],
+            }}
+            platform={{
+              value: format, onChange: setFormat, options: [
+                { value: '', label: zh ? '全部示例' : 'All samples' },
+                { value: 'pc', label: 'PC' },
+                { value: 'web', label: 'Web' },
+                { value: 'mobile', label: zh ? '移动界面示例' : 'Mobile sample' },
+              ],
+            }}
+            search={(
+              <SearchField value={query} onChange={event => setQuery(event.target.value)}
+                onKeyDown={event => {
+                  if (event.key === 'Enter' && !event.nativeEvent.isComposing) results[0]?.onOpen();
+                }}
+                onClear={() => setQuery('')} clearLabel={zh ? '清除搜索' : 'Clear search'}
+                placeholder={zh ? '搜索应用' : 'Search apps'} aria-label={apps.searchPlaceholder}
+                className="h-8 min-h-8 min-w-0 gap-1.5 rounded-lg px-2"
+                trailing={<span role="status" aria-label={results.length + apps.countSuffix} className="demo-muted tabular-nums">{results.length}</span>} />
+            )}
+          />
+          {conceptItems.length > 0 && (
+            <section className="demo-concept-strip" aria-label={zh ? '概念样例' : 'Concept previews'}>
+              <div className="demo-concept-strip-head">
+                <div>
+                  <h3>
+                    <Sparkles size={14} aria-hidden="true" />
+                    <span>{zh ? '概念样例' : 'Concept previews'}</span>
+                  </h3>
+                  <p className="demo-muted">
+                    {zh
+                      ? 'Nimi 伙伴生态的早期探索原型，暂未列入当前应用发行目录。'
+                      : 'Early companion ecosystem prototypes not yet listed in the release catalog.'}
+                  </p>
+                </div>
+              </div>
+              <div className="demo-concept-strip-grid">
+                {conceptItems.map(item => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="demo-concept-card"
+                    data-view-key={`catalog:${item.id}`}
+                    data-app-id={item.id}
+                    onClick={() => onLaunch(item.id, item.id === 'nimi.zhiyu' ? 'companion' : 'discovery')}
+                  >
+                    <AppArtworkIcon item={item} size="xs" />
+                    <span className="min-w-0 flex-1 text-left">
+                      <strong>{item.name}</strong>
+                      <small>{discoveryTasks[item.id][index]}</small>
+                    </span>
+                    <span className="demo-concept-tag">{zh ? '概念样例' : 'Concept'}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
           )}
-        />
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }

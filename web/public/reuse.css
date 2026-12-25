@@ -60,6 +60,10 @@
   font-size: 14px;
   min-height: 39px;
   padding: 5px 1.05em;
+  transition:
+    background-color 180ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color 180ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color 180ms ease;
 }
 .duet-picks button[aria-pressed='true'] {
   background: var(--ink);
@@ -101,6 +105,22 @@
   border-radius: 24%;
   margin: 0 auto 12px;
   filter: drop-shadow(0 4px 3px #3e230624);
+  transition:
+    opacity 200ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 200ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1));
+}
+@keyframes slotSettle {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.duet-slot img.is-fresh {
+  animation: slotSettle 180ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1));
 }
 @media (max-width: 560px) {
   .duet-slot > a i {
@@ -144,12 +164,42 @@
   padding: 5px;
   box-sizing: content-box;
 }
+@keyframes wirePulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.duet-wire i.is-pulsing {
+  animation: wirePulse 260ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
 .duet-result {
   background: #caebd6;
   border: 1px solid;
   border-radius: 14px;
   padding: 16px 19px;
   line-height: 1.48;
+  transition:
+    background-color 200ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 200ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1));
+}
+@keyframes resultSettle {
+  0% {
+    opacity: 0.72;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.duet-result.is-fresh {
+  animation: resultSettle 180ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .duet-result b {
   font-size: clamp(17px, 1.35vw, 22px);
@@ -198,6 +248,15 @@
   padding: 0 15px;
   min-height: 40px;
   cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color 200ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform 200ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+@media (hover: hover) {
+  .change-app:hover {
+    background: #fff4d1;
+  }
 }
 .change-app:focus-within {
   outline: 3px solid #4d58fd;
@@ -208,13 +267,18 @@
   align-items: center;
   gap: 8px;
 }
-.change-app select {
+.change-app select,
+.duet-slot select {
   position: absolute;
   inset: 0;
   opacity: 0;
   cursor: pointer;
   width: 100%;
   font-size: 16px;
+  transition:
+    opacity 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
 }
 .duet[data-kind='all'] .duet-slot span {
   font-size: 15px;

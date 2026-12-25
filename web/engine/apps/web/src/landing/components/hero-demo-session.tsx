@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { MotionConfig } from 'motion/react';
 import type { ConversationCanonicalMessage } from '@nimiplatform/kit/features/chat/types';
 import { loadLandingContent, type HeroDemo, type HeroDemoSurface } from '../content/landing-content.js';
 import { createCoreHeroDemo } from '../content/core-hero-demo.js';
@@ -15,6 +16,7 @@ import type { ExploreCharacter } from '../content/explore-demo-data.js';
 import { materializeChatMessages, resolveDemoChatTarget } from '../content/demo-chat-model.js';
 import type { DemoDestination, PreviewDestination, PreviewScreen } from '../content/demo-navigation.js';
 import { reduceDemoNavigation } from '../content/demo-navigation.js';
+import '../demo-home.css';
 import type { DemoPreferences } from './demo-settings.js';
 import { DemoSessionContext } from './hero-demo-context.js';
 import { createExploreAgent, toLocalAgentDemoPartner, withDiscoveryPartners } from '../content/local-agent-demo-data.js';
@@ -258,12 +260,15 @@ export function HeroDemoSessionProvider({
   children: ReactNode;
   section?: number;
 }) {
-  useEffect(() => { void import('../demo-home.css'); }, []);
   const session = useDemoSession(
     demo,
     { surface: initialSurface, target: initialTarget, view: initialView },
     section,
     initialPreview,
   );
-  return <DemoSessionContext.Provider value={session}>{children}</DemoSessionContext.Provider>;
+  return (
+    <MotionConfig reducedMotion={session.preferences.reducedMotion ? 'always' : 'user'}>
+      <DemoSessionContext.Provider value={session}>{children}</DemoSessionContext.Provider>
+    </MotionConfig>
+  );
 }

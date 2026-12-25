@@ -5,6 +5,7 @@ const $ = (q, p = document) => p.querySelector(q),
   list = (q, p = document) => [...p.querySelectorAll(q)]
 const { lang: l, page } = document.body.dataset
 const t = (zh, en) => (l === 'zh' ? zh : en)
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const normalize = (s) =>
   s
     .toLowerCase()
@@ -69,13 +70,30 @@ function select(buttons, n) {
   buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === n))
 }
 const notice = $('#notice')
-let timer,
+let noticeTimer,
+  noticeFadeTimer,
   chapter = '',
   cited = ''
+function clearNotice(instant = false) {
+  clearTimeout(noticeTimer)
+  clearTimeout(noticeFadeTimer)
+  if (instant || reducedMotion() || !notice.textContent) {
+    notice.classList.remove('is-leaving')
+    notice.textContent = ''
+    return
+  }
+  notice.classList.add('is-leaving')
+  noticeFadeTimer = setTimeout(() => {
+    notice.classList.remove('is-leaving')
+    notice.textContent = ''
+  }, 160)
+}
 function report(text) {
-  clearTimeout(timer)
+  clearTimeout(noticeTimer)
+  clearTimeout(noticeFadeTimer)
+  notice.classList.remove('is-leaving')
   notice.textContent = text
-  timer = setTimeout(() => (notice.textContent = ''), 2400)
+  noticeTimer = setTimeout(() => clearNotice(), 2400)
 }
 function translate() {
   for (const a of list('[data-language]')) {
@@ -106,29 +124,90 @@ document.addEventListener('focusin', (e) => {
 window.addEventListener('resize', () => {
   if (innerWidth > 1100) expand(false)
 })
+let modalLifecycle = 0,
+  modalTrigger = null
+function closeModal({ restoreFocus = true } = {}) {
+  if (!modal.open || 'closing' in modal.dataset) return
+  const turn = ++modalLifecycle
+  const triggerEl = restoreFocus ? modalTrigger : null
+  const finish = () => {
+    delete modal.dataset.closing
+    if (modal.open) modal.close()
+    if (triggerEl?.isConnected && triggerEl !== document.body)
+      triggerEl.focus({ preventScroll: true })
+    if (turn === modalLifecycle) modalTrigger = null
+  }
+  if (reducedMotion()) {
+    finish()
+    return
+  }
+  modal.dataset.closing = ''
+  setTimeout(() => {
+    if (turn !== modalLifecycle) return
+    finish()
+  }, 185)
+}
 function dialog(title, cls, content) {
+  modalLifecycle++
+  delete modal.dataset.closing
+  if (!modal.open && document.activeElement instanceof HTMLElement)
+    modalTrigger = document.activeElement
   modal.className = cls
   modal.innerHTML =
     `<div class="modal-top"><h2 id="dialog-name"></h2><button type="button" class="circle" aria-label="${t('关闭', 'Close')}" data-close>${I('close')}</button></div>` +
     content
   $('#dialog-name').textContent = title
-  $('[data-close]').onclick = () => modal.close()
-  modal.showModal()
+  $('[data-close]', modal).onclick = () => closeModal()
+  if (!modal.open) modal.showModal()
   modal.scrollTop = 0
 }
+modal.addEventListener('cancel', (e) => {
+  e.preventDefault()
+  closeModal()
+})
+modal.addEventListener('close', () => {
+  delete modal.dataset.closing
+})
 modal.addEventListener('click', (e) => {
   if (e.target !== modal) return
   const r = modal.getBoundingClientRect()
   if (e.clientX < r.left || e.clientY < r.top || e.clientX > r.right || e.clientY > r.bottom)
-    modal.close()
+    closeModal()
 })
 let clipboardSerial = 0
+const copyOriginals = new WeakMap()
+const copyTimers = new WeakMap()
+function markCopied(btn) {
+  if (!btn || !btn.isConnected) return
+  if (!copyOriginals.has(btn)) copyOriginals.set(btn, btn.innerHTML)
+  clearTimeout(copyTimers.get(btn))
+  const original = copyOriginals.get(btn)
+  const hadText = btn.textContent.trim().length > 0
+  const iconFirst = btn.firstChild?.nodeType === 1 && btn.firstChild.matches('i[data-i]')
+  btn.classList.add('is-copied')
+  if (!hadText) {
+    btn.innerHTML = I('check')
+  } else if (iconFirst) {
+    btn.innerHTML = `${I('check')}<span>${t('已复制', 'Copied')}</span>`
+  } else {
+    btn.innerHTML = `<span>${t('已复制', 'Copied')}</span>${I('check')}`
+  }
+  copyTimers.set(
+    btn,
+    setTimeout(() => {
+      if (btn.isConnected && copyOriginals.has(btn)) btn.innerHTML = original
+      btn.classList.remove('is-copied')
+      copyOriginals.delete(btn)
+      copyTimers.delete(btn)
+    }, 1600),
+  )
+}
 document.addEventListener(
   'click',
   (e) => {
     if (e.target.closest('[data-step],[data-tab]')) {
       clipboardSerial++
-      notice.textContent = ''
+      clearNotice(true)
     }
   },
   true,
@@ -139,7 +218,10 @@ async function copy(text, trigger) {
     seq === clipboardSerial && (!trigger || (trigger.isConnected && !trigger.closest('[hidden]')))
   try {
     await navigator.clipboard.writeText(text)
-    if (current()) report(t('已复制', 'Copied'))
+    if (current()) {
+      report(t('已复制', 'Copied'))
+      markCopied(trigger)
+    }
   } catch {
     if (!current()) return
     dialog(t('请选择并复制', 'Select and copy'), 'manual', '<textarea readonly></textarea>')
@@ -165,7 +247,7 @@ document.addEventListener('click', (e) => {
         copyLink.parentElement.scrollIntoView({ behavior: 'instant', block: 'start' })
       }
     }
-    copy(dest.href)
+    copy(dest.href, copyLink)
   }
   if (btn) copy(document.getElementById(btn.dataset.clipboard).innerText, btn)
 })
@@ -247,7 +329,11 @@ function scroll() {
           const b = a.getBoundingClientRect(),
             p = a.parentElement,
             r = p.getBoundingClientRect()
-          if (b.top < r.top || b.bottom > r.bottom) p.scrollTop += b.top - r.top - 60
+          if (b.top < r.top || b.bottom > r.bottom)
+            p.scrollTo({
+              top: p.scrollTop + (b.top - r.top - 60),
+              behavior: reducedMotion() ? 'auto' : 'smooth',
+            })
         }
       }
     }
@@ -255,6 +341,36 @@ function scroll() {
 }
 scroll()
 window.addEventListener('scroll', scroll, { passive: true })
+function smoothJumpTo(hash, closeMobileToc = false) {
+  const id = decodeURIComponentSafe(hash.slice(1))
+  const target = id ? document.getElementById(id) : null
+  if (!target) return false
+  if (closeMobileToc && $('.mobile-toc')) $('.mobile-toc').open = false
+  if (reducedMotion()) {
+    if (location.hash !== hash) location.hash = hash
+    target.scrollIntoView({ block: 'start', behavior: 'auto' })
+    return true
+  }
+  const startY = scrollY
+  if (location.hash !== hash) location.hash = hash
+  window.scrollTo({ top: startY, behavior: 'instant' })
+  target.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  return true
+}
+for (const nav of list('.margin .toc')) {
+  nav.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return
+    const a = e.target.closest('a[href^="#"]')
+    if (!a) return
+    if (smoothJumpTo(a.hash, false)) e.preventDefault()
+  })
+}
+for (const backTop of list('.read-next a[href="#main"]')) {
+  backTop.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return
+    if (smoothJumpTo('#main', false)) e.preventDefault()
+  })
+}
 if ($('.mobile-toc')) {
   const jump = $('.jump-contents')
   jump.onclick = () => {
@@ -267,10 +383,7 @@ if ($('.mobile-toc')) {
     const a = e.target.closest('a')
     if (!a) return
     e.preventDefault()
-    $('.mobile-toc').open = false
-    const target = document.getElementById(a.hash.slice(1))
-    location.hash = a.hash
-    target.scrollIntoView({ block: 'start' })
+    smoothJumpTo(a.hash, true)
   }
   const resizeText = (large) => {
     document.body.classList.toggle('large', large)
@@ -351,7 +464,16 @@ async function data(file) {
 async function setupIndex(root, mini = false) {
   const input = $('input', root),
     box = $('.results', root)
-  if (!mini && !input.value) input.value = params.get('q') || ''
+  if (!mini && input) {
+    if (!input.value) input.value = params.get('q') || ''
+    const fullPlaceholder = input.placeholder
+    const shortPlaceholder = t('搜应用、角色、世界、文档…', 'Search apps, worlds, docs…')
+    const syncPlaceholder = () => {
+      input.placeholder = innerWidth <= 520 ? shortPlaceholder : fullPlaceholder
+    }
+    syncPlaceholder()
+    window.addEventListener('resize', syncPlaceholder)
+  }
   const feedback = $('.search-summary', root)
   let pending = false
   input.onkeydown = (e) => {
@@ -388,20 +510,35 @@ async function setupIndex(root, mini = false) {
     }
   }
   const suggestions = [
-    'download',
     'apps',
     'home',
-    'help',
-    'characters/wen-xi',
+    'platform#lab',
+    'download',
+    'capabilities',
     'worlds',
-    'vision',
     'developers',
-    'works/bookshop',
+    'help',
   ]
-  function update() {
+  const PAGE_SIZE = 24
+  let shown = PAGE_SIZE
+  let lastFilterKey = ''
+  let moreBox = null
+  if (!mini) {
+    moreBox = el('div', '', 'search-more')
+    moreBox.hidden = true
+    box.after(moreBox)
+  }
+  const searchRank = (r) =>
+    typeof r.curatedRank === 'number' ? r.curatedRank : r.sensitiveAdult ? 9000 : 1500
+  function update(keepScroll = false) {
     const original = normalize(input.value)
     const q =
       original.replace(/^(?:我想|我要|我该|请问|怎样|怎么|如何|哪里可以|能不能)+/u, '') || original
+    const filterKey = q + '\0' + group
+    if (filterKey !== lastFilterKey) {
+      shown = PAGE_SIZE
+      lastFilterKey = filterKey
+    }
     const routes = {
       登录: 'home',
       登陆: 'home',
@@ -417,8 +554,36 @@ async function setupIndex(root, mini = false) {
       安装包: 'download',
       install: 'download',
       download: 'download',
-      权限: 'trust',
-      授权: 'trust',
+      权限: 'platform#permission',
+      授权: 'platform#permission',
+      permission: 'platform#permission',
+      permissions: 'platform#permission',
+      能力: 'platform#lab',
+      ai能力: 'platform#lab',
+      能力实验室: 'platform#lab',
+      多模态: 'platform#lab',
+      capabilitylab: 'platform#lab',
+      ailab: 'platform#lab',
+      能力目录: 'capabilities',
+      capabilities: 'capabilities',
+      平台: 'platform',
+      platform: 'platform',
+      对比: 'compare',
+      比较: 'compare',
+      compare: 'compare',
+      画图: 'apps/next-ai-draw-io',
+      流程图: 'apps/next-ai-draw-io',
+      diagram: 'apps/next-ai-draw-io',
+      flowchart: 'apps/next-ai-draw-io',
+      ppt: 'apps/presenton',
+      幻灯片: 'apps/presenton',
+      slides: 'apps/presenton',
+      会议: 'apps/meetily',
+      会议纪要: 'apps/meetily',
+      meeting: 'apps/meetily',
+      音乐: 'apps/overtone',
+      编曲: 'apps/overtone',
+      music: 'apps/overtone',
       许可: 'sources',
       离开: 'trust#change-shutdown',
       离开nimi: 'trust#change-shutdown',
@@ -474,15 +639,23 @@ async function setupIndex(root, mini = false) {
           !['the', 'to', 'for', 'my', 'with', 'an', 'is', 'do', 'how', 'can'].includes(x),
       )
       .map(normalize)
+    const allowAdult =
+      /(?:silly|tavern|pose|18|成人|合成)/i.test(input.value) ||
+      /(?:silly|tavern|pose|18|成人|合成)/i.test(q)
     const rows = entries
       .filter((r) => !group || group === r.group)
       .map((r) => {
         const title = normalize(r.title),
           alias = normalize(r.alias || '')
-        const score = !q
+        const sugIdx = suggestions.indexOf(r.path)
+        const rawScore = !q
           ? mini
-            ? suggestions.length - suggestions.indexOf(r.path)
-            : 1
+            ? sugIdx >= 0
+              ? suggestions.length - sugIdx
+              : 0
+            : !group && sugIdx >= 0
+              ? 20 + suggestions.length - sugIdx
+              : 1
           : r.path === direct
             ? 24
             : title === q || alias === q
@@ -503,21 +676,38 @@ async function setupIndex(root, mini = false) {
                           )
                         ? 2
                         : 0
+        const score =
+          rawScore > 0 && r.sensitiveAdult && !allowAdult ? Math.max(0.5, rawScore - 8) : rawScore
         return [r, score]
       })
       .filter(([r, score]) => score > 0 && (!mini || q || suggestions.includes(r.path)))
-      .sort((a, b) => b[1] - a[1])
+      .sort((a, b) => b[1] - a[1] || searchRank(a[0]) - searchRank(b[0]))
+    const limit = mini ? (q ? 8 : suggestions.length) : shown
+    const visible = rows.slice(0, limit)
     box.replaceChildren()
     feedback.textContent =
       !q && mini
         ? t('常用入口', 'Quick links')
-        : rows.length
-          ? t('找到 ' + rows.length + ' 项', rows.length + (rows.length === 1 ? ' result' : ' results'))
-          : t(
-              '没有结果。试试另一种说法，或清除筛选。',
-              'No matches. Try a different term or clear the filters.',
+        : !q && !group && !mini && rows.length > visible.length
+          ? t(
+              '常用入口与精选 · 显示前 ' + visible.length + ' / 共 ' + rows.length + ' 项',
+              'Quick links & featured · Showing ' + visible.length + ' of ' + rows.length,
             )
-    for (const [r] of rows.slice(0, mini ? 7 : rows.length)) {
+          : rows.length
+            ? !mini && rows.length > visible.length
+              ? t(
+                  '找到 ' + rows.length + ' 项（显示前 ' + visible.length + ' 项）',
+                  'Showing ' + visible.length + ' of ' + rows.length + ' results',
+                )
+              : t(
+                  '找到 ' + rows.length + ' 项',
+                  rows.length + (rows.length === 1 ? ' result' : ' results'),
+                )
+            : t(
+                '没有结果。试试另一种说法，或清除筛选。',
+                'No matches. Try a different term or clear the filters.',
+              )
+    for (const [r] of visible) {
       const a = el('a', '')
       a.href =
         r.group === 'docs'
@@ -535,19 +725,47 @@ async function setupIndex(root, mini = false) {
         a.append(ico)
       }
       const copy = el('div', '')
-      copy.append(el('strong', r.title), el('small', r.desc))
+      const heading = el('strong', r.title)
+      if (r.sensitiveAdult) heading.append(' ', el('b', '18+', 'age'))
+      copy.append(heading, el('small', r.desc))
       a.append(copy, el('b', groups[r.group]))
       if (a.pathname === location.pathname)
         a.onclick = () => {
-          if (modal.open) modal.close()
+          if (modal.open) closeModal({ restoreFocus: false })
         }
       box.append(a)
     }
+    if (moreBox) {
+      const remaining = rows.length - visible.length
+      if (remaining > 0) {
+        moreBox.hidden = false
+        const nextBtn = el(
+          'button',
+          t('显示更多（剩余 ' + remaining + ' 项）', 'Show more (' + remaining + ' more)'),
+          'pill outline',
+        )
+        nextBtn.type = 'button'
+        nextBtn.onclick = () => {
+          shown += PAGE_SIZE
+          update(true)
+        }
+        const allBtn = el('button', t('显示全部', 'Show all'), 'line')
+        allBtn.type = 'button'
+        allBtn.onclick = () => {
+          shown = rows.length
+          update(true)
+        }
+        moreBox.replaceChildren(nextBtn, allBtn)
+      } else {
+        moreBox.hidden = true
+        moreBox.replaceChildren()
+      }
+    }
     if (mini)
       $('[data-more]', root).href = url('search') + '?q=' + encodeURIComponent(input.value.trim())
-    box.scrollTop = 0
+    if (keepScroll !== true) box.scrollTop = 0
   }
-  input.oninput = update
+  input.oninput = () => update()
   input.onkeydown = (e) => {
     if (e.isComposing) return
     if (e.key === 'Enter') {
@@ -569,10 +787,14 @@ function search() {
     return
   }
   expand(false)
+  const finderPlaceholder =
+    innerWidth <= 520
+      ? t('搜应用、角色、世界…', 'Search apps, worlds…')
+      : t('应用、人物、世界、文章…', 'Apps, characters, worlds, essays…')
   dialog(
     t('搜索 Nimi', 'Search Nimi'),
     'finder',
-    `<div class="query">${I('search')}<input type="search" aria-label="${t('搜索', 'Search')}" placeholder="${t('应用、人物、世界、文章…', 'Apps, characters, worlds, essays…')}" autocomplete="off"></div><p class="search-summary" role="status"></p><div class="results"></div><a href="${url('search')}" data-more class="line">${t('完整搜索', 'See all results')}${I('right')}</a>`,
+    `<div class="query">${I('search')}<input type="search" aria-label="${t('搜索', 'Search')}" placeholder="${finderPlaceholder}" autocomplete="off"></div><p class="search-summary" role="status"></p><div class="results"></div><a href="${url('search')}" data-more class="line">${t('完整搜索', 'See all results')}${I('right')}</a>`,
   )
   $('input', modal).focus()
   setupIndex(modal, true)
@@ -590,8 +812,9 @@ document.addEventListener('keydown', (e) => {
   }
   if (
     (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) &&
-    !document.querySelector('dialog[open]') &&
+    !document.querySelector('dialog[open]:not([data-closing])') &&
     !document.body.classList.contains('lab-expanded') &&
+    !document.body.classList.contains('home-expanded') &&
     !e.target.matches('input,textarea,select')
   ) {
     e.preventDefault()
@@ -602,8 +825,22 @@ for (const browser of list('[data-browser]')) {
   const form = $('form', browser)
   const items = list('[data-item]', browser)
   const catalog = page === 'apps'
+  const pageLimit = page === 'apps' ? 18 : page === 'worlds' || page === 'characters' ? 12 : 0
+  let showAllBtn = pageLimit
+    ? $('[data-show-all-apps], [data-show-all-worlds], [data-show-all-people]', browser)
+    : null
+  const moreWrap = pageLimit
+    ? showAllBtn?.closest('[data-catalog-more]') || $('[data-catalog-more]', browser) || null
+    : null
+  if (!showAllBtn && moreWrap) showAllBtn = $('button', moreWrap)
+  let expanded = false
+  if (catalog && /^#app-[a-z0-9-]+$/i.test(location.hash)) {
+    const targetCard = $(location.hash, browser)
+    if (targetCard && items.indexOf(targetCard) >= pageLimit) expanded = true
+  }
   const more = $('.more-filters', form),
     advanced = $('#conditions', form)
+  const sceneButtons = catalog ? list('[data-scene-filter]', browser) : []
   if (more)
     more.onclick = () =>
       more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'))
@@ -620,34 +857,53 @@ for (const browser of list('[data-browser]')) {
     if (catalog) {
       const sort = form.elements.namedItem('sort').value
       const guest = form.elements.namedItem('platform').value === 'guest'
+      const curPlatform = form.elements.namedItem('platform').value
+      const curGenre = form.elements.namedItem('genre').value
       browser.classList.toggle('show-guest', guest)
       browser.classList.toggle('custom-order', !!sort || !!query)
+      for (const btn of sceneButtons) {
+        const f = btn.dataset.sceneFilter
+        const activeScene = !f
+          ? !curPlatform && !curGenre && !query
+          : f === 'platform=' + curPlatform || f === 'genre=' + curGenre
+        btn.setAttribute('aria-pressed', String(activeScene))
+      }
       const signature = JSON.stringify([guest, sort, query])
       if (previousOrder !== signature) {
         const order = items.slice()
+        const rankOf = (x) => {
+          const v = x.dataset.curatedRank
+          return v !== undefined && v !== '' ? Number(v) : 2000
+        }
+        const curated = (a, b) =>
+          rankOf(a) - rankOf(b) || $('h3', a).textContent.localeCompare($('h3', b).textContent, l)
         if (sort === 'name')
           order.sort((a, b) => $('h3', a).textContent.localeCompare($('h3', b).textContent, l))
-        if (sort === 'updated')
+        else if (sort === 'updated')
           order.sort(
             (a, b) =>
-              Date.parse(b.dataset.updated) - Date.parse(a.dataset.updated) ||
-              a.dataset.id.localeCompare(b.dataset.id),
+              Date.parse(b.dataset.updated) - Date.parse(a.dataset.updated) || curated(a, b),
           )
-        if (!sort && !query && guest) {
+        else if (guest && !query) {
           const rank = (a) => Number(a.dataset.guestOrder) || Infinity
-          order.sort((a, b) => rank(a) - rank(b))
-        }
-        if (!sort && query) {
-          const priority = (a) =>
-            /^(笔记|记笔记|notes)$/.test(query) && a.dataset.id === 'note-gen'
-              ? 4
-              : normalize(a.dataset.name).includes(query)
-                ? 3
-                : /读书|读懂一篇论文|论文|readapaper|readabook/.test(query) &&
-                    a.dataset.id === 'open-notebook'
-                  ? 2
-                  : 0
-          order.sort((a, b) => priority(b) - priority(a))
+          order.sort((a, b) => rank(a) - rank(b) || curated(a, b))
+        } else if (query) {
+          const priority = (a) => {
+            if (/^(记|写)?(笔记|notes)$/.test(query) && a.dataset.id === 'note-gen') return 4
+            if (/会议|meeting/.test(query) && a.dataset.id === 'meetily') return 4
+            if (/画图|流程图|架构图|flowchart|diagram/.test(query) && a.dataset.id === 'next-ai-draw-io')
+              return 4
+            if (/ppt|幻灯片|演示文稿|slides/.test(query) && a.dataset.id === 'presenton') return 4
+            if (/音乐|编曲|写歌|配乐|music/.test(query) && a.dataset.id === 'overtone') return 4
+            if (/^(聊天|对话|ai聊天|ai对话|chat)$/.test(query) && a.dataset.id === 'nextchat') return 4
+            if (normalize(a.dataset.name).includes(query)) return 3
+            if (/读书|读懂一篇论文|论文|readapaper|readabook/.test(query) && a.dataset.id === 'open-notebook')
+              return 2
+            return 0
+          }
+          order.sort((a, b) => priority(b) - priority(a) || curated(a, b))
+        } else {
+          order.sort(curated)
         }
         $('.app-grid').append(...order)
         previousOrder = signature
@@ -658,23 +914,52 @@ for (const browser of list('[data-browser]')) {
       for (const entry of list('select', form))
         entry.parentElement.classList.toggle('chosen', !!entry.value)
     }
-    for (const [name, v] of fields) remember(name, v)
-    let n = 0
-    for (const it of items) {
-      it.hidden = !fields.every(
+    for (const [name, v] of fields) if (name !== 'sensitive') remember(name, v)
+    const hasFilter = fields.some(([k, v]) => Boolean(v && k !== 'sensitive'))
+    const currentItems = catalog ? list('[data-item]', browser) : items
+    const matched = []
+    for (const it of currentItems) {
+      const matchesFilters = fields.every(
         ([k, v]) =>
           !v ||
           k === 'sort' ||
+          k === 'sensitive' ||
           (k === 'q'
             ? topic
               ? it.dataset.tag.split(' ').includes(topic)
               : normalize(it.dataset.text).includes(normalize(v))
             : (it.dataset[k] || '').split(' ').includes(v)),
       )
-      if (!it.hidden) n++
+      if (matchesFilters) matched.push(it)
+      it.hidden = !matchesFilters
+    }
+    const reserved = $('details.reserved-caps', browser)
+    if (reserved) {
+      const reservedMatches = list('[data-item]:not([hidden])', reserved).length
+      reserved.hidden = hasFilter && reservedMatches === 0
+      if (hasFilter && reservedMatches > 0) reserved.open = true
+    }
+    const n = matched.length
+    const capped = Boolean(
+      pageLimit && (showAllBtn || moreWrap) && !expanded && !hasFilter && n > pageLimit,
+    )
+    if (capped) {
+      for (let i = pageLimit; i < matched.length; i++) matched[i].hidden = true
+    }
+    if (pageLimit) {
+      if (moreWrap) moreWrap.hidden = !capped
+      if (showAllBtn) {
+        showAllBtn.hidden = !capped
+        showAllBtn.textContent =
+          page === 'apps'
+            ? t('展开全部 ' + n + ' 款应用', 'Show all ' + n + ' apps')
+            : page === 'worlds'
+              ? t('展开全部 ' + n + ' 个世界', 'Show all ' + n + ' worlds')
+              : t('展开全部 ' + n + ' 位角色', 'Show all ' + n + ' characters')
+      }
     }
     if (catalog) {
-      const context = new URLSearchParams(fields.filter(([, v]) => v))
+      const context = new URLSearchParams(fields.filter(([k, v]) => v && k !== 'sensitive'))
       for (const key of ['ids', 'layout']) if (params.has(key)) context.set(key, params.get(key))
       for (const it of items) {
         const a = $('a', it),
@@ -684,17 +969,64 @@ for (const browser of list('[data-browser]')) {
         a.href = to.href
       }
     }
-    $('[data-total]', browser).textContent = t('共 ' + n + ' 项', n + (n === 1 ? ' result' : ' results'))
+    $('[data-total]', browser).textContent = capped
+      ? t('精选 ' + pageLimit + ' / 共 ' + n + ' 项', 'Featured ' + pageLimit + ' of ' + n)
+      : t('共 ' + n + ' 项', n + (n === 1 ? ' result' : ' results'))
     $('.empty', browser).hidden = n !== 0
+  }
+  let revealTimer = 0
+  if (showAllBtn) {
+    showAllBtn.onclick = () => {
+      const previouslyHidden = new Set(list('[data-item]', browser).filter((it) => it.hidden))
+      expanded = true
+      update()
+      if (!reducedMotion()) {
+        const revealed = list('[data-item]:not([hidden])', browser).filter((it) =>
+          previouslyHidden.has(it),
+        )
+        if (revealed.length) {
+          clearTimeout(revealTimer)
+          revealed.forEach((card, i) => {
+            card.style.setProperty('--stagger', Math.min(i * 14, 180) + 'ms')
+            card.classList.add('is-revealed')
+          })
+          revealTimer = setTimeout(() => {
+            revealed.forEach((card) => {
+              card.classList.remove('is-revealed')
+              card.style.removeProperty('--stagger')
+            })
+          }, 450)
+        }
+      }
+    }
   }
   for (const field of form.elements)
     if (field.name) {
-      field.value = params.get(field.name) || ''
-      if (field.tagName === 'SELECT' && field.selectedIndex < 0) {
-        field.value = ''
-        remember(field.name, '')
+      if (field.type === 'checkbox') {
+        field.checked = params.get(field.name) === field.value
+      } else {
+        field.value = params.get(field.name) || ''
+        if (field.tagName === 'SELECT' && field.selectedIndex < 0) {
+          field.value = ''
+          remember(field.name, '')
+        }
       }
     }
+  for (const btn of sceneButtons) {
+    btn.onclick = () => {
+      form.elements.namedItem('platform').value = ''
+      form.elements.namedItem('genre').value = ''
+      form.elements.namedItem('q').value = ''
+      const f = btn.dataset.sceneFilter
+      if (f) {
+        const [k, v] = f.split('=')
+        if (form.elements.namedItem(k)) form.elements.namedItem(k).value = v
+      } else {
+        expanded = false
+      }
+      update()
+    }
+  }
   form.onsubmit = (e) => {
     e.preventDefault()
     update()
@@ -703,6 +1035,9 @@ for (const browser of list('[data-browser]')) {
   form.oninput = update
   form.onchange = update
   form.onreset = () => {
+    expanded = false
+    const reserved = $('details.reserved-caps', browser)
+    if (reserved) reserved.open = false
     if (more) more.setAttribute('aria-expanded', 'false')
     setTimeout(update)
   }
@@ -779,6 +1114,8 @@ async function compare() {
     const ids = current.map((a) => a.id).join(',')
     remember('ids', ids)
     if (comp) {
+      const presetBox = $('.compare-presets')
+      if (presetBox) presetBox.hidden = current.length > 0
       const picker = $('[name=add]')
       list('option', picker).forEach((o) => (o.disabled = has(o.value)))
       picker.value = ''
@@ -791,12 +1128,24 @@ async function compare() {
       const contracts = (a) => [...new Set([...(a.required || []), ...(additional(a)?.requires || [])])]
       const d = deviceSelect.value
       const supported = (a) => !d || a.platforms.includes(d)
+      const isGuestWeb = (a) =>
+        a.guest || /(网页直开|免登录网页版|browser-ready|no-login web)/i.test(a.checks?.[0]?.[1] || '')
       const deviceCopy = (a) =>
         d === 'phone'
-          ? t(
-              '手机可用本站样例，正式 AI 操作需要主电脑。',
-              'Use the sample here. AI operations need a host computer.',
-            )
+          ? isGuestWeb(a)
+            ? t(
+                '支持网页直开，可在手机浏览器先体验基础功能；连接个人 AI 模型需要主电脑。',
+                'Browser-ready: try basic features on your phone. Personal AI models require a host computer.',
+              )
+            : a.platforms.includes('web')
+              ? t(
+                  '网页版需登录并连接已运行 Nimi Home 的主电脑，仅用手机无法独立运行。',
+                  'Web edition requires signing in and connecting to a host computer running Nimi Home.',
+                )
+              : t(
+                  '仅提供电脑桌面版，需要在 macOS 或 Windows 主电脑上通过 Nimi Home 安装。',
+                  'Desktop-only app. Install via Nimi Home on a supported macOS or Windows computer.',
+                )
           : !supported(a)
             ? t('所选平台没有对应发行版。', 'No release on this platform.')
             : d === 'web'
@@ -896,14 +1245,14 @@ async function compare() {
                 !supported(a)
                   ? t('当前设备条件不符', 'Device requirements unmet')
                   : !a.required && !additional(a)
-                    ? t('没有桌面声明', 'No desktop manifest')
+                    ? t('没有桌面声明', 'No desktop declaration')
                     : !contracts(a).length
-                      ? t('未列必需项', 'No required slots listed')
+                      ? t('未列必需项', 'No required models listed')
                       : missing.length
                         ? t('还需核对 ', 'Check ') + missing.map((k) => caps[k] || k).join(' · ')
                         : !a.required
-                          ? t('任务能力已选，桌面声明未知', 'Task covered, no desktop manifest')
-                          : t('已选能力覆盖必需项', 'Selected capabilities cover required slots'),
+                          ? t('任务能力已选，桌面声明未知', 'Task covered, no desktop declaration')
+                          : t('已选能力覆盖必需项', 'Selected capabilities cover required capabilities'),
               ),
             )
             return e
@@ -957,6 +1306,10 @@ async function compare() {
       results()
       for (const a of current)
         $('.comparison').append(list('[data-compare]').find((o) => o.dataset.compare === a.id))
+      const isEmptyCell = (val) => {
+        const s = String(val ?? '').trim()
+        return !s || s === '—' || s === '-' || s === '未列出' || /^none listed$/i.test(s)
+      }
       const matrix = $('.matrix')
       matrix.hidden = current.length < 2
       if (!matrix.hidden) {
@@ -965,12 +1318,20 @@ async function compare() {
         for (const a of current) header.append(el('th', a.name))
         const table = $('table', matrix)
         table.replaceChildren(header)
+        let visibleRows = 0
         current[0].checks.forEach(([title], i) => {
+          const values = current.map((a) => a.checks[i]?.[1] ?? '')
+          if (values.every(isEmptyCell)) return
           const row = el('tr', '')
           row.append(el('th', title))
-          for (const a of current) row.append(el('td', a.checks[i][1]))
+          for (const val of values) row.append(el('td', val))
           table.append(row)
+          visibleRows++
         })
+        if (visibleRows === 0) matrix.hidden = true
+        requestAnimationFrame(() => matrix._syncScroll?.())
+      } else {
+        matrix.classList.remove('has-scroll-right')
       }
       const shared = current[0]?.caps
         .filter((c) => current.every((a) => a.caps.includes(c)))
@@ -992,10 +1353,11 @@ async function compare() {
             )
     } else {
       tray.hidden = !current.length
-      const picked = $('[data-picked]')
+      const picked = $('[data-picked]', tray)
       picked.replaceChildren()
       for (const a of current) {
         const b = el('button', '')
+        b.type = 'button'
         b.setAttribute('aria-label', t('移除 ', 'Remove ') + a.name)
         const img = el('img', '')
         img.src = a.icon
@@ -1005,13 +1367,77 @@ async function compare() {
         b.onclick = () => remove(a.id)
         picked.append(b)
       }
-      $('a', tray).href = url('compare') + '?ids=' + ids
+      let summary = $('[data-tray-summary]', tray)
+      if (!summary) {
+        summary = el('span', '', 'tray-summary')
+        summary.dataset.traySummary = ''
+        picked.after(summary)
+      }
+      const names = current.map((a) => a.name).join(t('、', ', '))
+      summary.textContent = current.length
+        ? t('已选 ' + current.length + '/3：' + names, 'Selected ' + current.length + '/3: ' + names)
+        : ''
+      const compareLink = $('a', tray)
+      compareLink.href = url('compare') + '?ids=' + ids
+      compareLink.innerHTML =
+        (current.length ? t('开始对比', 'Compare now') : t('查看对比', 'Compare')) + I('right')
       document.dispatchEvent(new Event('picked'))
       list('[data-add]').forEach((b) => b.setAttribute('aria-pressed', has(b.dataset.add)))
     }
   }
   if (comp) {
+    const matrix = $('.matrix')
+    const matrixWrap = matrix ? $('.table-wrap', matrix) : null
+    if (matrix && matrixWrap) {
+      const hint = el(
+        'span',
+        t('左右滑动查看全部应用 →', 'Swipe horizontally to compare all apps →'),
+        'matrix-hint',
+      )
+      hint.hidden = true
+      matrixWrap.before(hint)
+      const syncScroll = () => {
+        if (matrix.hidden) return
+        const scrollable = matrixWrap.scrollWidth > matrixWrap.clientWidth + 2
+        const moreRight = matrixWrap.scrollLeft + matrixWrap.clientWidth < matrixWrap.scrollWidth - 2
+        hint.hidden = !scrollable
+        matrix.classList.toggle('has-scroll-right', scrollable && moreRight)
+      }
+      matrixWrap.addEventListener('scroll', syncScroll, { passive: true })
+      window.addEventListener('resize', syncScroll)
+      matrix._syncScroll = syncScroll
+    }
     if (taskSelect.value) $('.model-check').open = true
+    const presetBox = $('.compare-presets')
+    if (presetBox) {
+      for (const btn of list('[data-compare-preset]', presetBox)) {
+        btn.onclick = () => {
+          const nextIds = (btn.dataset.comparePreset || '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)
+          const nextApps = [...new Set(nextIds)]
+            .map((id) => apps.find((a) => a.id === id))
+            .filter(Boolean)
+            .slice(0, 3)
+          if (nextApps.length) {
+            const apply = () => {
+              current = nextApps
+              update()
+            }
+            if (typeof document.startViewTransition === 'function' && !reducedMotion()) {
+              try {
+                document.startViewTransition(apply)
+              } catch {
+                apply()
+              }
+            } else {
+              apply()
+            }
+          }
+        }
+      }
+    }
     $('[name=add]').onchange = (e) => {
       if (e.target.value) add(e.target.value)
     }
@@ -1054,13 +1480,21 @@ for (const widget of list('[data-carousel],[data-gallery]')) {
   const thumbs = list('[data-frame]', widget)
   let n = 0
   function go(next, save = true) {
+    const prev = n
+    const delta = next - prev
     n = (next + frames.length) % frames.length
+    if (save && n === prev) return
+    widget.style.setProperty(
+      '--slide-dx',
+      !save || reducedMotion() ? '0px' : (delta < 0 ? -12 : 12) + 'px',
+    )
     frames.forEach((f, i) => (f.hidden = i !== n))
     select(thumbs, n)
     if (thumbs.length) {
       const tray = thumbs[n].parentElement
-      tray.scrollLeft =
+      const left =
         thumbs[n].offsetLeft - tray.offsetLeft - (tray.clientWidth - thumbs[n].clientWidth) / 2
+      tray.scrollTo({ left, behavior: !save || reducedMotion() ? 'auto' : 'smooth' })
     }
     if (save) remember('frame', n ? String(n + 1) : '')
   }
@@ -1109,42 +1543,80 @@ for (const box of list('.listen')) {
     track = $('input', box),
     label = $('time', box)
   const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0')
-  function sync() {
-    const active = !audio.paused
-    btn.setAttribute('aria-pressed', active)
-    btn.setAttribute('aria-label', active ? t('暂停试听', 'Pause voice') : t('播放声音', 'Play voice'))
-    if (audio.duration) {
+  let raf = 0
+  const stopRaf = () => {
+    if (raf) {
+      cancelAnimationFrame(raf)
+      raf = 0
+    }
+  }
+  const updateProgress = () => {
+    if (audio.duration && Number.isFinite(audio.duration)) {
+      const pct = Math.min(100, Math.max(0, (audio.currentTime / audio.duration) * 100))
       label.textContent = fmt(audio.currentTime) + ' / ' + fmt(Math.round(audio.duration))
-      track.value = (audio.currentTime / audio.duration) * 100
+      track.value = pct
+      track.style.setProperty('--progress', pct.toFixed(2) + '%')
+    } else {
+      track.style.setProperty('--progress', '0%')
+    }
+  }
+  const tick = () => {
+    raf = 0
+    if (audio.paused || audio.ended || !box.isConnected) return
+    updateProgress()
+    raf = requestAnimationFrame(tick)
+  }
+  function sync() {
+    const active = !audio.paused && !audio.ended
+    box.classList.toggle('is-playing', active)
+    btn.setAttribute('aria-pressed', String(active))
+    btn.setAttribute('aria-label', active ? t('暂停试听', 'Pause voice') : t('播放声音', 'Play voice'))
+    updateProgress()
+    if (active) {
+      if (!raf) raf = requestAnimationFrame(tick)
+    } else {
+      stopRaf()
     }
   }
   audio.ontimeupdate = audio.onloadedmetadata = audio.onpause = audio.onplay = audio.onended = sync
   sync()
   track.oninput = () => {
-    if (audio.duration) audio.currentTime = (audio.duration * Number(track.value)) / 100
+    const pct = Math.min(100, Math.max(0, Number(track.value) || 0))
+    track.style.setProperty('--progress', pct.toFixed(2) + '%')
+    if (audio.duration && Number.isFinite(audio.duration)) {
+      audio.currentTime = (audio.duration * pct) / 100
+      label.textContent = fmt(audio.currentTime) + ' / ' + fmt(Math.round(audio.duration))
+    }
   }
   btn.onclick = async () => {
     if (!audio.paused) {
       audio.pause()
       return
     }
-    list('audio').forEach((a) => a.pause())
+    list('audio').forEach((a) => {
+      if (a !== audio) a.pause()
+    })
     try {
       await audio.play()
     } catch {
       report(t('样音暂时无法播放', 'Voice sample unavailable'))
     }
   }
-  window.addEventListener('pagehide', () => audio.pause())
+  window.addEventListener('pagehide', () => {
+    stopRaf()
+    audio.pause()
+  })
 }
 function simulate() {
   if ($('.chat-box')) {
     const box = $('.chat-box'),
+      demo = $('#heguan-demo') || box.closest('section'),
       setting = list('[data-place]'),
       images = list('.islands img')
     let place = 0,
       step = 0,
-      answer = 0
+      answer = 0,
+      freshTimer = 0
     const ideas = [
       [
         t('两只海鸥', 'Two gulls'),
@@ -1165,11 +1637,12 @@ function simulate() {
         t('蘸一点白釉，朝砖坯轻轻一弹。', 'A flick of white glaze against the dark tile.'),
       ],
     ]
-    function draw() {
+    function draw(animate = false) {
       const set = ideas[place]
+      if (demo) demo.dataset.placeTone = String(place)
       select(setting, place)
-      images.forEach((im, i) => (im.hidden = i !== place))
-      box.innerHTML = `<b>${step === 2 ? 'Nimi Home' : t('织羽', 'Zhiyu')} · ${t('禾罐', 'Heguan')}</b><p>${step === 0 ? t('这块砖上还空着一角。你想画点什么？', 'There’s a little space left. What should I paint?') : step === 1 ? t('好。', 'All right. ') + set[answer + 2] : t('你刚才选了', 'You picked ') + set[answer] + t('。', '. ') + set[answer + 2]}</p><div class="actions"></div>`
+      if (images.length > 1) images.forEach((im, i) => (im.hidden = i !== place))
+      box.innerHTML = `<b>${step === 2 ? 'Nimi Home' : t('对话示例', 'Chat sample')} · ${t('禾罐', 'Heguan')}</b><p>${step === 0 ? t('这块砖上还空着一角。你想画点什么？', 'There’s a little space left. What should I paint?') : step === 1 ? t('好。', 'All right. ') + set[answer + 2] : t('你刚才选了', 'You picked ') + set[answer] + t('。', '. ') + set[answer + 2]}</p><div class="actions"></div>`
       const actions = $('.actions', box)
       const options =
         step === 0
@@ -1182,43 +1655,70 @@ function simulate() {
         btn.onclick = (e) => {
           if (!step) answer = i
           step = (step + 1) % 3
-          draw()
+          draw(true)
           if (!e.detail) $('button', box).focus()
         }
         actions.append(btn)
       })
+      if (animate && !reducedMotion()) {
+        clearTimeout(freshTimer)
+        box.classList.remove('is-fresh')
+        void box.offsetWidth
+        box.classList.add('is-fresh')
+        freshTimer = setTimeout(() => box.classList.remove('is-fresh'), 240)
+      }
     }
     setting.forEach(
       (b, i) =>
         (b.onclick = () => {
           place = i
           step = 0
-          draw()
+          draw(true)
         }),
     )
-    draw()
+    draw(false)
   }
   const m = $('[data-memory]')
   if (m) {
     const input = $('input', m),
       label = $('label', m),
+      saveBtn = $('[data-save]', m),
+      forgetBtn = $('[data-forget]', m),
+      restoreBtn = $('[data-restore]', m),
       msg = $('[aria-live]', m),
       initial = input.value
-    $('[data-save]').onclick = () => {
+    saveBtn.onclick = () => {
       msg.textContent = input.value.trim()
         ? t('模拟记忆已更正。原句仍在。', 'Memory corrected. The original remains.')
         : t('请填写内容，或选择遗忘。', 'Enter text or choose Forget.')
     }
-    $('[data-forget]').onclick = () => {
+    forgetBtn.onclick = () => {
       input.value = ''
-      label.hidden = $('[data-save]').hidden = $('[data-forget]').hidden = true
+      input.disabled = true
+      input.placeholder = t('已遗忘 · 原对话仍在', 'Forgotten · Original chat remains')
+      label.setAttribute('aria-disabled', 'true')
+      m.classList.add('is-forgotten')
+      saveBtn.hidden = forgetBtn.hidden = true
       msg.textContent = t('模拟记忆已删除，原对话仍在。', 'Memory removed. The original chat remains.')
     }
-    $('[data-restore]').onclick = () => {
+    restoreBtn.onclick = () => {
+      input.disabled = false
+      input.placeholder = ''
       input.value = initial
-      label.hidden = $('[data-save]').hidden = $('[data-forget]').hidden = false
+      label.removeAttribute('aria-disabled')
+      m.classList.remove('is-forgotten')
+      saveBtn.hidden = forgetBtn.hidden = false
       msg.textContent = ''
     }
   }
 }
 simulate()
+const ambientTargets = list('#future, .banner .ornament, .start-here .ornament, .fiction .dusk')
+if (ambientTargets.length && typeof IntersectionObserver === 'function') {
+  const ambientObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('is-paused', !entry.isIntersecting)
+    }
+  })
+  for (const target of ambientTargets) ambientObserver.observe(target)
+}

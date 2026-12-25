@@ -116,11 +116,12 @@ try {
     await p.getByText(/Some selections are missing/).waitFor()
   })
   await test('editions-and-section-links', async (p, go) => {
+    const mpt = JSON.parse(await fs.readFile('content/apps/moneyprinterturbo.json', 'utf8'))
     await go('en/apps/moneyprinterturbo/#source')
     await p.locator('#source[open]').waitFor()
     const table = await p.locator('#install').innerText()
-    assert.match(table, /0.1.4/)
-    assert.match(table, /0.1.3/)
+    assert.ok(table.includes(mpt.technical.version), 'Missing desktop version ' + mpt.technical.version)
+    assert.ok(table.includes(mpt.web.version), 'Missing web version ' + mpt.web.version)
     await p.locator('.change-lang').tap()
     await p.waitForURL(/zh.*#source/)
     assert.ok(await p.locator('#source').evaluate((d) => d.open))
@@ -130,15 +131,14 @@ try {
   })
   await test('in-preview-markdown-export-without-outer-desk', async (p, go) => {
     await go('en/home/?try=home&app=io.github.nimiplatform.note-gen')
-    const frame = p.frameLocator('.preview-dialog iframe')
+    const frame = p.frameLocator('[data-home-stage] iframe.live')
     await frame.locator('.kp-note textarea').fill('Exported cleanly inside Home preview.')
     const [file] = await Promise.all([
       p.waitForEvent('download'),
       frame.getByText('↓ Markdown', { exact: true }).tap(),
     ])
     assert.equal(await fs.readFile(await file.path(), 'utf8'), 'Exported cleanly inside Home preview.')
-    await p.locator('[data-end]').tap()
-    await p.locator('.preview-dialog').waitFor({ state: 'hidden' })
+    assert.equal(await p.locator('.preview-dialog[open]').count(), 0)
     // No outer-website desk.js recovery panel or toast.
     assert.equal(await p.locator('.local-work').count(), 0)
     assert.equal(await p.locator('#work-return').count(), 0)

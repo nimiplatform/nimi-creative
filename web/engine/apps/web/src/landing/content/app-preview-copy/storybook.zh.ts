@@ -233,7 +233,7 @@ export const storybookMessagesZh = {
   'storybook.studioProject.name': '记忆的旧书店',
   'storybook.studioProject.premise':
     '这家旧书店出售的不是书，而是别人遗忘的记忆。你在一叠待销毁的记忆中看到了自己的童年。',
-  'storybook.studioProject.status': '可以试玩',
+  'storybook.studioProject.status': '可体验',
   'storybook.settings.accountName': 'Nimi 已连接',
   'storybook.settings.accountNote':
     '在下方选择叙事模型，就可以改编故事、编排分支，也可以在游玩时与角色交谈。',

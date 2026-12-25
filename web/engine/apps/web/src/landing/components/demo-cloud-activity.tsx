@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button, OverlayShell } from '@nimiplatform/kit/ui';
 import { cloudCalls, type CloudText, type DemoConnection } from '../content/demo-cloud-data.js';
 
@@ -29,16 +29,28 @@ export function DemoCloudUsage({ connection, t, openHistory }: {
   </div>;
 }
 
-export function DemoCloudHistory({ connection, initialDays, t, onClose }: {
-  connection?: DemoConnection; initialDays: number; t: CloudText; onClose: () => void;
+export function DemoCloudHistory({ open, connection, initialDays, t, onClose }: {
+  open: boolean; connection?: DemoConnection; initialDays: number; t: CloudText; onClose: () => void;
 }) {
+  const cachedConnectionRef = useRef<DemoConnection | undefined>(connection);
+  if (open) {
+    cachedConnectionRef.current = connection;
+  }
+  const activeConnection = open ? connection : cachedConnectionRef.current;
+
   const [days, setDays] = useState(initialDays);
-  const [filter, setFilter] = useState(connection?.id ?? '');
+  const [filter, setFilter] = useState(activeConnection?.id ?? '');
+  useEffect(() => {
+    if (!open) return;
+    setDays(initialDays);
+    setFilter(connection?.id ?? '');
+  }, [open, initialDays, connection?.id]);
+
   const rows = cloudCalls.filter(call => (!filter || call.connectionId === filter) && call.ageHours < days * 24);
-  return <OverlayShell open kind="drawer" size="lg" onClose={onClose} title={t('调用记录', 'Call history')} data-testid="demo-cloud-history">
+  return <OverlayShell open={open} kind="drawer" size="lg" onClose={onClose} title={t('调用记录', 'Call history')} data-testid="demo-cloud-history">
     <div className="cloud-form"><p>{t('当前账户在本机记录的云端调用，最多保留 7 天。这里展示样例记录。', 'Cloud calls recorded for this account on this device, for up to seven days. The records shown here are examples.')}</p>
       <Period days={days} select={setDays} t={t} />
-      {filter && <p>{connection?.name ?? filter} <Button size="sm" tone="ghost" onClick={() => setFilter('')}>{t('清除筛选', 'Clear filter')}</Button></p>}
+      {filter && <p>{activeConnection?.name ?? filter} <Button size="sm" tone="ghost" onClick={() => setFilter('')}>{t('清除筛选', 'Clear filter')}</Button></p>}
       {rows.length ? <ul className="cloud-rows">{rows.map(row => <li key={row.id}><div><strong>{row.source}</strong>
         <small>{t('文字生成', 'Text generation')} · {row.model} · {t(`${row.ageHours} 小时前`, `${row.ageHours} hours ago`)}</small>
         <small>{row.failed ? t('服务商限制了此次请求；暂无用量数据。', 'Provider rate limit reached. No usage data reported.') : t(`输入 ${row.input} · 输出 ${row.output}`, `Input ${row.input} · Output ${row.output}`)}</small>

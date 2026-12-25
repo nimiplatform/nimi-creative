@@ -297,7 +297,7 @@ function TextGenerateStage({ locale }: { locale: LandingLocale }) {
           {tab === 'tool' && (
             <div className="platform-vision-tool-panel">
               <div className="platform-tool-step">
-                <span className="platform-tool-tag">CALL #1 / 64</span>
+                <span className="platform-tool-tag">{isZh ? '调用 #1' : 'CALL #1'}</span>
                 <code>desk.catalog_object</code>
               </div>
               <pre className="platform-vision-code-panel is-compact">
@@ -309,7 +309,7 @@ function TextGenerateStage({ locale }: { locale: LandingLocale }) {
               </pre>
               <div className="platform-tool-result">
                 <Check size={13} aria-hidden="true" />
-                <span>{isZh ? '结构化参数校验通过 · 已写入应用上下文' : 'Schema verified · Returned to app context'}</span>
+                <span>{isZh ? '结构化参数校验通过 · 已写入应用上下文' : 'Structured output checked · Returned to app context'}</span>
               </div>
             </div>
           )}
@@ -490,7 +490,7 @@ function TextEmbedStage({ locale }: { locale: LandingLocale }) {
           <i aria-hidden="true" />
           {active.badge}
         </span>
-        <code>768-dim · cosine</code>
+        <code>{isZh ? '768 维语义相似度' : '768-dim · cosine'}</code>
       </div>
     </div>
   );
@@ -618,10 +618,10 @@ function TextAnnotateStage({ locale }: { locale: LandingLocale }) {
   const isZh = locale === 'zh';
 
   const tokens = [
-    { word: 'The next', pos: 'DET · ADJ', root: false },
-    { word: 'train', pos: 'NOUN · ROOT', root: true },
-    { word: 'leaves', pos: 'VERB · PRED', root: false },
-    { word: 'at 10:00.', pos: 'PREP · TIME', root: false },
+    { word: 'The next', pos: isZh ? '限定·形容' : 'DET · ADJ', root: false },
+    { word: 'train', pos: isZh ? '核心名词' : 'NOUN · ROOT', root: true },
+    { word: 'leaves', pos: isZh ? '谓语动词' : 'VERB · PRED', root: false },
+    { word: 'at 10:00.', pos: isZh ? '介词·时间' : 'PREP · TIME', root: false },
   ];
 
   return (
@@ -635,7 +635,7 @@ function TextAnnotateStage({ locale }: { locale: LandingLocale }) {
         <div className="platform-annotate-top-controls">
           <span className="platform-stage-pill is-dark">
             <Film size={11} aria-hidden="true" />
-            VideoLingo · Offline
+            {isZh ? 'VideoLingo · 本地离线' : 'VideoLingo · Offline'}
           </span>
           <div className="platform-annotate-toggle" role="group" aria-label={isZh ? '对比字幕断句方式' : 'Compare subtitle split'}>
             <button
@@ -740,7 +740,7 @@ function ImageUpscaleStage({ locale }: { locale: LandingLocale }) {
         beforeLabel={isZh ? '1× 低清输入' : '1× Low-Res Input'}
         afterLabel={isZh ? '清晰参考图' : 'Sharp reference'}
         dragHint={isZh ? '拖动滑块，细看陶杯釉点、亚麻织纹与蕨叶露珠重建' : 'Drag slider to inspect ceramic speckles, linen weave & dewdrops'}
-        ariaLabel={isZh ? '拖动滑块对比 低清图与参考画质' : 'Drag slider to compare blurred and sharp images'}
+        ariaLabel={isZh ? '拖动滑块对比低清图与参考画质' : 'Drag slider to compare blurred and sharp images'}
         position={split}
         onPositionChange={setSplit}
       />
@@ -863,7 +863,7 @@ function VisionLocateStage({ locale }: { locale: LandingLocale }) {
           ))}
         </div>
         <div className="platform-locate-readout">
-          <small>{isZh ? '锁定坐标 (归一化)' : 'Locked Coords (Norm)'}</small>
+          <small>{isZh ? '锁定坐标（归一化）' : 'Locked Coords (Norm)'}</small>
           <strong>{active.coords}</strong>
         </div>
       </div>
@@ -1149,7 +1149,7 @@ function VideoFaceSwapStage({ locale }: { locale: LandingLocale }) {
         />
         <span className="platform-stage-pill is-tl is-emerald">
           <span className="platform-rec-dot" aria-hidden="true" />
-          DEMO · 960 × 540
+          {isZh ? '样例 · 960 × 540' : 'SAMPLE · 960 × 540'}
         </span>
         <span className="platform-monitor-caption is-secure">
           <ShieldCheck size={12} aria-hidden="true" />

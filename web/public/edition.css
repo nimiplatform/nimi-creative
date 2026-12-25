@@ -321,6 +321,9 @@
   font-size: 15px;
   font-weight: 650;
   border-radius: 22px;
+  transition:
+    background-color var(--dur-fast) var(--ease-detent),
+    color var(--dur-fast) var(--ease-detent);
 }
 .mode-set button[aria-pressed='true'] {
   background: var(--ink);
@@ -349,9 +352,26 @@
   padding: 10px 14px;
   border-radius: 10px;
   margin: 14px 0 0;
+  transition:
+    background-color var(--dur-base) ease,
+    color var(--dur-base) ease;
 }
 .computer-row p[data-compute-mode='cloud'] {
   background: #ffdf88;
+}
+@keyframes valueSettle {
+  0% {
+    transform: scale(0.985);
+  }
+  55% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: none;
+  }
+}
+.computer-row p[data-computation].is-updated {
+  animation: valueSettle var(--dur-base) var(--ease-paper) both;
 }
 .route-result {
   font-size: 16px;
@@ -549,7 +569,7 @@
     0 5px #cabda2,
     0 10px #fff9e9,
     0 18px 27px #16413530;
-  transition: transform 0.24s;
+  transition: transform var(--dur-base) var(--ease-paper);
 }
 .plane-tease:before {
   content: '';
@@ -675,11 +695,6 @@
   }
   .press-after p {
     font-size: 17px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .plane-tease {
-    transition: none;
   }
 }
 .decision-before {

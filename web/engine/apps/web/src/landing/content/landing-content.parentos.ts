@@ -573,7 +573,7 @@ export const createParentosPreviewContent = (t: PreviewTranslate): HeroDemoParen
     title: t('parentos.settings.title'),
     general: t('parentos.settings.general'),
     other: t('parentos.settings.other'),
-    account: { name: 'Halliday', note: t('parentos.settings.account.note') },
+    account: { name: t('parentos.settings.account.name'), note: t('parentos.settings.account.note') },
     languageTitle: t('parentos.settings.languageTitle'),
     languageDesc: t('parentos.settings.languageDesc'),
     sections: [

@@ -87,6 +87,10 @@
   border-radius: 30px;
   padding: 7px 14px;
   font-size: 14px;
+  transition:
+    background-color 160ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color 160ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color 160ms var(--ease-detent, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 .times button[aria-pressed='true'] {
   background: #173f38;
@@ -115,14 +119,34 @@
   text-align: right;
 }
 .bird-data i {
+  width: 100%;
   height: 18px;
   background: #316455;
   display: block;
   border-radius: 0 6px 6px 0;
-  transition: width 0.3s;
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 280ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .bird-data div:last-child i {
   background: #c6562b;
+  transform: scaleX(0.6111);
+}
+.sighting [data-observation] {
+  border-left: 3px solid transparent;
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  margin-left: -14px;
+  background-color: transparent;
+  transition:
+    background-color 260ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 260ms var(--ease-paper, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 260ms ease;
+}
+#field.is-flipped [data-observation] {
+  background-color: #fde3a7;
+  border-left-color: #c6562b;
+  color: #4f200e;
 }
 .sighting small {
   font-size: 14px;
@@ -152,7 +176,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bird-data i {
+  .bird-data i,
+  .times button,
+  .sighting [data-observation] {
     transition: none;
   }
 }

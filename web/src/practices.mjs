@@ -35,7 +35,10 @@ export function dataRows(a) {
     p = d?.data_practices
   if (!p) return []
   return [
-    [t('适用人群', 'Audience'), describe(d.intended_audience)],
+    [
+      t('适用人群', 'Audience'),
+      a.id === 'parentos' ? t('面向家长（成年监护人）', 'For parents (adult caregivers)') : describe(d.intended_audience),
+    ],
     [t('内容提示', 'Content descriptors'), declared(d.content_descriptors)],
     [t('敏感数据类别', 'Sensitive data categories'), declared(p.sensitive_data_categories)],
     [t('高影响决策用途', 'High-impact uses'), declared(d.high_impact_decision_uses)],
@@ -64,7 +67,7 @@ export function comparisonRows(a) {
     [
       t('网页入口', 'Web access'),
       a.guest
-        ? t('免登录网页版', 'No-login web app')
+        ? t('网页直开', 'Browser-ready')
         : a.canOpenWeb
           ? a.webInfo.mode === 'pc-app-tunnel'
             ? t('需登录并保持电脑端应用运行', 'Sign in and keep desktop app running')
@@ -74,19 +77,19 @@ export function comparisonRows(a) {
             : t('无网页版', 'No web edition'),
     ],
     [
-      t('网页版必需能力', 'Required web slots'),
+      t('网页版必需能力', 'Required web capabilities'),
       a.webInfo?.slots
         .filter((s) => s.required)
         .map((s) => caps[s.capabilityContract]?.name || s.capabilityContract)
-        .join(' · ') || (a.web ? t('未列必需项', 'No required slots listed') : '—'),
+        .join(' · ') || (a.web ? t('未列必需项', 'No required models listed') : '—'),
     ],
     [
-      t('桌面版必需能力', 'Required desktop slots'),
+      t('桌面版必需能力', 'Required desktop capabilities'),
       slots?.length
         ? slots
             .filter((s) => s.required)
             .map((s) => caps[s.capability_contract]?.name || s.capability_contract)
-            .join(' · ') || t('未列必需项', 'No required slots listed')
+            .join(' · ') || t('未列必需项', 'No required models listed')
         : t('无桌面声明', 'No desktop declaration'),
     ],
     [t('第三方账号', 'Third-party account'), p ? describe(p.third_party_account) : '—'],

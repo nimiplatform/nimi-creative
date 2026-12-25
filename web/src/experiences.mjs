@@ -1,14 +1,25 @@
-import { lang, t, url, labels, read, all, apps, examples, caps, people } from './data.mjs'
+import {
+  lang,
+  t,
+  url,
+  labels,
+  read,
+  all,
+  apps,
+  featuredAppsForCapability,
+  examples,
+  caps,
+  people,
+} from './data.mjs'
 import { I, thumb, join, img, line, link, pill, esc, section, control, filters } from './view.mjs'
 const source = JSON.parse(read('engine/preview-map.json'))
 const appsByRoute = Object.fromEntries(
   Object.entries(source.previews).map(([id, p]) => [p.slice(0, -1), id]),
 )
-export const previewCount = Object.keys(source.previews).length
 export const playable = (key) => Object.hasOwn(source.capabilities, key)
 export const hasPreview = (path) => Object.hasOwn(appsByRoute, path)
 export const demoID = (path) => appsByRoute[path] || path
-export const launch = (path, label = t('试玩', 'Try it'), cls = 'pill', joiner = '') => {
+export const launch = (path, label = t('查看界面演示', 'Explore the UI tour'), cls = 'pill', joiner = '') => {
   if (path.startsWith('apps/') && !hasPreview(path)) return ''
   const id = demoID(path)
   return `<button class="launch ${cls}" type="button" data-try="${esc(id)}" aria-haspopup="dialog" ${joiner ? 'aria-label="' + esc(joiner) + '"' : ''}>${I('play')}<span>${esc(label)}</span></button>`
@@ -32,8 +43,8 @@ export const hints = () => ({
     'Switch between the field brief and its source table.',
   ),
   inscape: t(
-    '18+ · 试着从两个角度看待同一个选择。请用虚构材料。',
-    '18+ · Use a fictional decision to explore two perspectives.',
+    '试着从两个角度看待同一个选择。请用虚构材料。',
+    'Use a fictional decision to explore two perspectives.',
   ),
   'io-github-nimiplatform-ai-pose-gallery-zh': t(
     '18+ · 为同一个人像换姿势和服装，核对参考组合。',
@@ -96,8 +107,8 @@ export const hints = () => ({
     'Review an invoice before applying the suggested metadata.',
   ),
   parentos: t(
-    '18+ · 只用样例档案，翻看成长随记里的一天。',
-    '18+ · Explore a day in the sample family journal.',
+    '只用样例档案，翻看成长随记里的一天。',
+    'Explore a day in the sample family journal.',
   ),
   presenton: t(
     '添加一张示例幻灯片，进入演示视图检查它。',
@@ -287,7 +298,7 @@ export function experiences() {
     if (!c.demo) continue
     registry['meet:' + c.id] = {
       path: c.path,
-      name: t('织羽 · ', 'Zhiyu · ') + c.name,
+      name: t('伙伴示例 · ', 'Companion sample · ') + c.name,
       person: c.demo,
       type: 'cast',
       tip: t(
@@ -298,48 +309,85 @@ export function experiences() {
   }
   registry.home = {
     path: 'home',
-    name: t('Nimi Home 试玩', 'Nimi Home preview'),
+    name: t('Nimi Home 界面演示', 'Nimi Home UI tour'),
     type: 'home',
     tip: t(
-      '在试玩版 Nimi Home 中自由探索 55 款交互样例、模型配置与伙伴对话（使用示例数据）。',
-      'Explore 55 interactive app samples, model settings and companions inside Nimi Home (sample data).',
+      '浏览器内互动演示，使用内置示例数据，不连接你的电脑或模型。',
+      'Interactive UI tour with sample data—no sign-in, no PC connection and no model calls.',
     ),
   }
   return registry
 }
-const splitModes = () => [
-  ['home', 'Nimi Home', t('浏览桌面总览与伙伴对话', 'Browse the Home workspace & chat')],
-  ['apps', labels.apps, t('探索 55 款交互应用样例', 'Explore 55 interactive app samples')],
+const homeStageTop = () => `<div class="home-stage-top">
+ <span class="home-stage-title-wrap"><strong id="home-stage-title" data-home-title>Nimi Home</strong><span class="home-live-pill" data-home-live-state><i class="live-dot" aria-hidden="true"></i><span>${t('实时交互演示', 'Live interactive')}</span></span></span>
+ <div class="home-stage-actions">
+  <button type="button" class="stage-btn" data-share title="${t('复制演示链接', 'Copy tour link')}" aria-label="${t('复制演示链接', 'Copy tour link')}">${I('link')}</button>
+  <button type="button" class="stage-btn" data-reload title="${t('重置演示', 'Reset tour')}" aria-label="${t('重置演示', 'Reset tour')}">${I('refresh')}</button>
+  <button type="button" class="stage-btn home-zoom-btn" data-zoom-home aria-expanded="false">${I('expand')}<span>${t('放大', 'Expand')}</span></button>
+ </div>
+</div>`
+const homePoster = (loading = 'lazy') =>
+  `<picture class="home-poster-pic"><source media="(max-width: 640px)" srcset="/tour/${lang}-mobile.webp"><img class="home-poster" src="/tour/${lang}-0.webp" alt="${esc(t('Nimi Home 桌面首页界面预览', 'Nimi Home desktop workspace preview'))}" width="1432" height="816" loading="${loading}" decoding="async"></picture>`
+export function homeDesk() {
+  const src = `/window.html?lang=${lang}&view=home`
+  return `<section id="desktop" class="home-band"><div class="wrap block">
+ <div class="section-head"><div><span class="eyebrow">${t('Nimi Home 界面演示 · 无需安装', 'Nimi Home UI tour · No install')}</span><h2>${t('直接体验 Nimi Home 桌面', 'Try the Nimi Home desktop live')}</h2></div></div>
+ <div class="home-stage" data-home-stage data-home-auto="1" data-home-src="${esc(src)}">
+ ${homeStageTop()}
+ <div class="home-frame">${homePoster('eager')}</div>
+ <div class="home-stage-info"><p class="stage-hint">${t('浏览器内互动演示，使用内置示例数据，不连接你的电脑或模型。', 'Interactive UI tour with sample data—no sign-in, no PC connection and no model calls.')}</p><a class="line stage-detail" data-detail href="${url('download')}">${t('下载 Nimi Home', 'Download Nimi Home')}${I('right')}</a><span class="stage-status" role="status"></span></div>
+ </div>
+ <div class="home-stage-next">${line('platform#lab', t('体验 20 项 AI 能力', 'Explore 20 AI capabilities'))}${line('platform#permission', t('权限逐项控制', 'Permissions control'))}</div></div></section>`
+}
+export function homeFacade() {
+  const src = `/window.html?lang=${lang}&view=home`
+  return `<section id="home-preview" class="wrap block home-facade-section">
+ <div class="section-head"><div><span class="eyebrow">${t('Nimi Home 桌面端 · 免费开源', 'Nimi Home Desktop · Free & open source')}</span><h2>${t('先看看装在你电脑上的 Nimi Home', 'See Nimi Home on your computer')}</h2></div>${line('home#desktop', t('深入了解 Nimi Home', 'Explore Nimi Home'))}</div>
+ <div class="home-stage home-facade" data-home-stage data-home-facade="1" data-home-auto="viewport" data-home-src="${esc(src)}">
+ ${homeStageTop()}
+ <div class="home-frame">${homePoster('lazy')}</div>
+ <div class="home-stage-info"><p class="stage-hint">${t('直接点击画面体验完整桌面，使用内置示例数据，不连接你的电脑或模型。', 'Click anywhere inside to explore live with built-in sample data—no sign-in or PC connection.')}</p><div class="home-stage-links"><a class="line stage-detail" data-detail href="${url('home#desktop')}">${t('深入了解 Nimi Home', 'Explore Nimi Home')}${I('right')}</a>${line('download', t('下载 Nimi Home', 'Download Nimi Home'))}</div><span class="stage-status" role="status"></span></div>
+ </div></section>`
+}
+const labGroups = () => [
   [
-    'explore',
-    t('认识伙伴', 'Meet a companion'),
-    t('从故事世界里发现角色', 'Discover characters from story worlds'),
+    'vision',
+    t('视觉与图像', 'Vision & image'),
+    ['vision.locate', 'image.generate', 'image.upscale', 'image.face_swap'],
+  ],
+  ['video', t('视频', 'Video'), ['video.generate', 'video.upscale', 'video.face_swap']],
+  [
+    'speech',
+    t('语音与实时', 'Speech & live'),
+    ['audio.transcribe', 'audio.synthesize', 'voice.create', 'audio.speaker.embed', 'realtime.interact'],
   ],
   [
-    'runtime',
-    t('模型与服务', 'Models & services'),
-    t('查看本地模型和云服务配置', 'Explore local models and cloud services'),
+    'music',
+    t('音乐与音频', 'Music & audio'),
+    ['music.generate', 'music.transcribe', 'audio.separate', 'audio.voice.convert'],
   ],
   [
-    'integrations',
-    t('连接与授权', 'Connections'),
-    t('查看应用与远程访问权限', 'Inspect app and remote access grants'),
+    'text',
+    t('文本与推理', 'Text & reasoning'),
+    ['text.generate', 'text.embed', 'text.decide', 'text.annotate'],
   ],
 ]
-export function homeDesk() {
-  return `<section id="desktop" class="wrap home-entrances"><div><span class="eyebrow">${t('交互试玩 · 无需安装', 'Interactive preview · No install')}</span><h2>${t('在线试玩 Nimi Home', 'Try Nimi Home online')}</h2>
- <p>${t('无需注册和下载，在浏览器里直接感受 Nimi Home 的完整交互——自由浏览 55 款应用样例、切换本地与云端模型、认识伙伴与管理授权。', 'Explore Nimi Home in your browser without signing in—browse 55 interactive app samples, inspect local and cloud models, meet companions and check permissions.')}</p>
- <div class="actions">${launch('home', t('试玩 Nimi Home', 'Try Nimi Home'))}${line('download', t('下载正式桌面版', 'Download desktop app'))}</div></div>
- <div>${join(splitModes(), ([key, label, tip]) => `<button class="desk-choice" data-try="home" data-surface="${key}" aria-haspopup="dialog"><b>${label}</b><span>${tip}</span>${I('right')}</button>`)}</div>
- </section>`
-}
-export function lab() {
+export function lab({ home = false } = {}) {
+  const groups = labGroups()
   const choices = Object.keys(source.capabilities)
-  return `<section class="lab-band" id="lab"><div class="wrap block">
- <div class="section-head"><h2>${t('从一张照片开始，试试 AI 能做什么。', 'Start with a photo. See what AI can do.')}</h2>${line('capabilities#list', t('完整目录', 'Full list'), 'down')}</div>
- <div class="instrument" data-lab><div class="instrument-picks">${join(['vision.locate', 'image.upscale', 'text.generate', 'image.generate', 'audio.transcribe'], (key) => `<button data-sample-key="${key}" aria-pressed="${key === 'vision.locate'}">${key === 'text.generate' ? t('图文理解', 'Photo to text') : caps[key].name}</button>`)}
- ${control('sample', Object.fromEntries(choices.map((k) => [k, caps[k].name])), t('全部 ' + choices.length + ' 项', 'All ' + choices.length))}</div>
- <div class="instrument-body"><div class="lab-frame"></div><div class="lab-words"><span class="eyebrow">${t('预设样例', 'Sample material')}</span><h3></h3><p></p><div class="try-tip"></div><div class="use-examples"></div><button class="line options-link" data-option="" aria-haspopup="dialog" hidden></button><div class="actions"><button class="line" data-zoom-lab>${I('expand')}${t('放大', 'Expand')}</button><button class="line" data-copy="lab">${I('link')}${t('复制链接', 'Copy link')}</button><a class="line" data-lab-link>${t('查能力声明', 'See declarations')}${I('right')}</a></div></div></div></div>
+  const capCount = Object.keys(caps).length
+  const grouped = groups.flatMap(([, , keys]) => keys)
+  if (grouped.length !== choices.length || choices.some((k) => !grouped.includes(k)))
+    throw Error('Review capability lab groups')
+  const head = home
+    ? `<div class="section-head"><div><span class="eyebrow">${t('多模态 AI 能力 · 一次配好，多款应用复用', 'Multimodal AI · Configure once, reuse across apps')}</span><h2>${t('文本、图像、视频、语音、音乐——20 项能力直接试', 'Explore 20 AI capabilities across text, image, video, speech & music')}</h2></div><div class="lab-head-actions">${line('platform', t('模型切换与权限控制', 'Model routing & permissions'))}${line('capabilities#list', t('全部 ' + capCount + ' 项能力', 'All ' + capCount + ' capabilities'))}</div></div>`
+    : `<div class="section-head"><h2>${t('20 项常用 AI 能力现场看效果', 'Try 20 everyday AI capabilities live')}</h2>${line('capabilities#list', t('查看全部 ' + capCount + ' 项能力目录', 'See all ' + capCount + ' capabilities'), 'right')}</div>`
+  return `<section class="lab-band${home ? ' lab-home' : ''}" id="lab"><div class="wrap block">
+ ${head}
+ <div class="instrument" data-lab><div class="instrument-picks">
+ <div class="cap-tabs" role="group" aria-label="${t('能力分类', 'Capability categories')}">${join(groups, ([gid, label, keys]) => `<button type="button" data-cap-tab="${gid}" aria-pressed="${gid === 'vision'}">${label} <b>${keys.length}</b></button>`)}</div>
+ <div class="cap-board">${join(groups, ([gid, label, keys]) => `<div class="cap-group${gid === 'vision' ? ' is-active' : ''}" data-cap-group="${gid}"><div class="cap-group-head"><span>${label}</span><b>${keys.length}</b></div><div class="cap-group-list">${join(keys, (key) => `<button type="button" data-sample-key="${key}" aria-pressed="${key === 'vision.locate'}">${esc(caps[key].name)}</button>`)}</div></div>`)}</div></div>
+ <div class="instrument-body"><div class="lab-frame"></div><div class="lab-words"><span class="eyebrow">${t('预设样例', 'Sample material')}</span><h3></h3><p></p><div class="try-tip"></div><div class="use-examples"></div><button type="button" class="line options-link" data-option="" aria-haspopup="dialog" aria-label="${esc(t('查看本地模型与云服务', 'Inspect local models and cloud providers'))}" hidden></button><div class="actions"><button type="button" class="line" data-zoom-lab>${I('expand')}${t('放大', 'Expand')}</button><button type="button" class="line" data-copy="lab">${I('link')}${t('复制链接', 'Copy link')}</button><a class="line" data-lab-link>${t('查能力声明', 'See declarations')}${I('right')}</a></div></div></div></div>
  <script type="application/json" id="lab-info">${JSON.stringify(
    Object.fromEntries(
      choices.map((k) => [
@@ -347,11 +395,13 @@ export function lab() {
        {
          name: caps[k].name,
          body: caps[k].body,
-         uses: apps
-           .filter((a) => a.capabilities.includes(k))
-           .slice(0, 2)
-           .map((a) => ({ name: a.name, path: a.path })),
-         tip: tips()[k] || t('无声交互图解。不提供录音。', 'Interactive diagram without recordings.'),
+         uses: featuredAppsForCapability(k, 2).map((a) => ({ name: a.name, path: a.path })),
+         tip:
+           tips()[k] ||
+           t(
+             '无声交互图解：可操作控件了解步骤与原理，不输出音频。',
+             'Silent interactive workflow diagram—use the controls to inspect each step (no audio output).',
+           ),
        },
      ]),
    ),

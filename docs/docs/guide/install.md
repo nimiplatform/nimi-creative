@@ -3,7 +3,7 @@ description: "Install Nimi Home · Nimi Home 0.4.0 Beta guide."
 ---
 # Install Nimi Home
 
-Install on the computer that will run your AI. You need internet access and a Nimi account for first sign-in. On a phone or tablet, you can [try web apps with guest access](https://nimi.ai/en/apps/?platform=guest#browse).
+Install on the computer that will run your AI. You need internet access and a Nimi account for first sign-in. On a phone or tablet, you can [try browser-ready web apps](https://nimi.ai/en/apps/?platform=guest#browse).
 
 ## Choose an installer {#device}
 

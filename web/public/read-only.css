@@ -35,12 +35,25 @@ button,
 .lab.memory,
 .product-preview .touchpoint,
 .stage-info,
+.home-stage-top,
+.home-stage-info,
+.home-facade-overlay,
 .tray,
 [data-installer],
 .compare-bar,
 .desk-choice,
 .reels {
   display: none !important;
+}
+.home-frame {
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+}
+.home-poster {
+  position: static !important;
+  width: 100%;
+  height: auto !important;
+  display: block;
 }
 .gallery [data-zoom] {
   display: block !important;

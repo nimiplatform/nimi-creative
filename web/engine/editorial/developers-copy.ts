@@ -88,12 +88,12 @@ export const DEVELOPERS_PAGE_COPY = {
   },
   en: {
     dualWindow: {
-      stepTag: '01 · Interactive Demo',
+      stepTag: '01 · Interactive Example',
       title: 'One public URL, two completely separate personal backends',
       lead: 'Two readers open the exact same static site at reader.example. The author stores nobody’s books or keys—each browser connects directly to that person’s own backend.',
-      regionLabel: 'Two-window personal backend demo: reader.example',
+      regionLabel: 'Two-window personal backend example: reader.example',
       originHost: 'reader.example',
-      originBadge: 'Shared static frontend · Interactive demo',
+      originBadge: 'Shared static frontend · Interactive example',
       originCaption: 'Each reader keeps a separate library and credentials in this example.',
       branchCaption: 'One page, two separate computers',
       windowA: {
@@ -104,7 +104,7 @@ export const DEVELOPERS_PAGE_COPY = {
         modeAriaLabel: 'Switch Reader A’s model route',
         summarizeButton: 'Summarize chapter',
         summarizingButton: 'Reading the chapter…',
-        illustrativeBadge: 'Illustrative demo data',
+        illustrativeBadge: 'Illustrative sample data',
         books: [
           { id: 'ch4', tag: 'History', title: 'River Migrations · Ch. 4', active: true },
           { id: 'novel', tag: 'Novel', title: 'Edge of Stars · Notes', active: false },

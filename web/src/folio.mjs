@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import { docs, lang, t, url, read } from './data.mjs'
-import { line, link, esc, I, copy, pill } from './view.mjs'
+import { back, line, link, esc, I, copy, pill } from './view.mjs'
 
 export const folioPath = 'works/paper-plane'
 const plate = '/art/paper-plane.jpg'
@@ -10,16 +10,6 @@ const alt = () =>
     '纸飞机飞过海边的小学，操场边的树投下长长的影子。',
     'A paper plane flies past a school clock, above the running track by the sea.',
   )
-export function invitation() {
-  return `<section class="paper-invite" id="tomorrow"><div class="wrap">
- <div><span class="eyebrow">${t('一份能带走的校样', 'A proof you can keep')}</span>
- <h2>${t('明天，还能<br>接着写吗？', 'Can you pick up<br>where you left off?')}</h2>
- <p>${t('毕业纪念册只差最后一句。写到一半，试着停掉云端服务。你改过的字、留给自己的批注，能不能一起带走？', 'The yearbook needs one last line. Try switching off the cloud service halfway through. Can you keep your edits and the note you wrote to yourself?')}</p>
- <div class="actions">${pill(folioPath, t('改一页纪念册', 'Edit a page'))}${line('trust#continuity', t('如果换掉 Nimi 呢？', 'What if I leave Nimi?'))}</div></div>
- <a class="plane-tease" href="${url(folioPath)}" aria-label="${title()}"><span>${t('毕业纪念册', 'Yearbook')} <b>17</b></span>
- <img src="${plate}" alt="" width="1440" height="720" loading="lazy"/>
- <em>${title()}<i aria-hidden="true">✳</i></em></a></div></section>`
-}
 function work() {
   return `<div id="paper-work" class="pw" data-lang="${lang}" data-service="cloud">
  <div class="pw-grid">
@@ -116,6 +106,7 @@ export function folio() {
     ],
     body: `<section class="paper-studio">
   <div class="wrap">
+  ${back('trust#continuity', t('信任与延续', 'Trust & continuity'))}
   <header class="press-heading"><div><span class="eyebrow">${t('Nimi 网站原创　 /　毕业纪念册', 'A Nimi Web original　 /　The yearbook')}</span>
   <h1>${t('还差最后一句。', 'One last line.')}</h1></div>
   <div><p>${t('在图注里写下纸飞机的落点，再试着停用云端。你可以真的编辑和下载。模型建议是预先写好的，不会发送你的文字。', 'Give the plane a landing place, then switch off the cloud. You can edit and download the page. Model suggestions are prewritten. Your words stay on this device.')}</p>${copy(t('分享原始校样', 'Share the original'))}</div></header>

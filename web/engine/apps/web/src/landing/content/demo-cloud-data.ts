@@ -3,7 +3,7 @@ import type { ProviderCatalogEntry } from '@nimiplatform/sdk/runtime/wire-types'
 import { ADMITTED_PROVIDERS, PROVIDER_CAPABILITIES, type AdmittedCapability, type AdmittedInventoryMode } from '../generated/index.js';
 import { cloudModelCatalog, type DemoCloudModel } from '../generated/cloud-model-catalog.js';
 import type { LandingLocale } from '../i18n/locale.js';
-import { isLocalOnly, previewApps } from './preview-apps.js';
+import { isLocalOnly, previewAppRank, previewApps } from './preview-apps.js';
 import { CAPABILITY_LABELS } from '../../pages/informational-content.js';
 import type { HeroDemo } from './landing-content.js';
 
@@ -109,6 +109,7 @@ export function ownerOptions(capability: string, t: CloudText) {
     ...(capability === 'text.generate' ? [{ id: 'nimi.desktop', name: 'Nimi Chat' }] : []),
     ...previewApps
       .filter(app => app.capabilities.some(key => key === capability) && !isLocalOnly(app.id, capability))
+      .sort((a, b) => previewAppRank(a.id) - previewAppRank(b.id))
       .map(app => ({ id: app.id, name: t(app.zh[0], app.en[0]) })),
     { id: 'local-agent', name: t('智能体共享配置', 'Shared agent configuration') },
   ];

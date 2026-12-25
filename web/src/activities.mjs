@@ -21,41 +21,6 @@ import { webLaunch } from './first-task.mjs'
 export function activities() {
   const items = [
     [
-      'character',
-      t('做一个自己的角色', 'Create a character'),
-      t(
-        '先听第一句问候。把名字遮住，还能听出是谁说的吗？',
-        'Read the greeting without the name. Can you still tell who’s speaking?',
-      ),
-      'characters/wen-xi',
-      [
-        [
-          'realm-persona-studio',
-          t(
-            '起草人物设定，逐句推敲语气，选一段声音。',
-            'Write a profile, refine a greeting and audition a voice.',
-          ),
-          ['text.generate', 'audio.synthesize'],
-        ],
-        [
-          'realm-world-studio',
-          t(
-            '如果想先确定这个人住在哪里，从世界和人物关系写起。',
-            'Start here for the setting and relationships that shape a character.',
-          ),
-          ['text.generate'],
-        ],
-        [
-          'io-github-nimiplatform-ai-pose-gallery-zh',
-          t(
-            '只想定造型？组合姿势与服装参考，再生成人物图。限成年人。',
-            'For appearance, combine pose and clothing references. Adults only.',
-          ),
-          ['image.generate'],
-        ],
-      ],
-    ],
-    [
       'paper',
       t('读懂一篇论文', 'Read a paper'),
       t(
@@ -73,50 +38,18 @@ export function activities() {
           ['text.generate'],
         ],
         [
-          'deeptutor',
-          t(
-            '需要一步步理解推导时，从带出处的解题过程开始。网页版需连接主电脑。',
-            'Use worked examples to follow the reasoning. Web access needs a host PC.',
-          ),
-          ['text.generate'],
-        ],
-        [
           'paperless-ai',
           t(
-            '如果手里是扫描资料，先识别文字，再查档案。',
-            'For scans, recognize text first and then search the archive.',
+            '如果手里是扫描资料和 PDF 档案，先识别文字，再查原件。',
+            'For scans and PDF archives, recognize text first and then search the originals.',
           ),
           ['document.ocr', 'text.generate'],
         ],
-      ],
-    ],
-    [
-      'captions',
-      t('为视频做字幕', 'Caption a video'),
-      t(
-        '选一段十秒的对白，试着把第一句的起点移到说话人开口的那一帧。',
-        'Take ten seconds of dialogue. Align the first caption with the first spoken frame.',
-      ),
-      'capabilities#audio.transcribe',
-      [
         [
-          'opencut',
-          t('在剪辑时间线上转写和校对字幕。', 'Transcribe and edit captions on the video timeline.'),
-          ['audio.transcribe'],
-        ],
-        [
-          'openmontage',
+          'note-gen',
           t(
-            '适合从旁白和镜头开始，按语音长度校准字幕。',
-            'Start with a voice track and shots, then adjust captions to speech length.',
-          ),
-          ['audio.transcribe'],
-        ],
-        [
-          'moneyprinterturbo',
-          t(
-            '如果还没有成片，可以先从脚本制作短片。',
-            'Start from a script when you don’t have a finished video yet.',
+            '把读论文时的摘录与想法直接整理成 Markdown 笔记。',
+            'Turn reading excerpts and thoughts directly into organized Markdown notes.',
           ),
           ['text.generate'],
         ],
@@ -158,38 +91,6 @@ export function activities() {
       ],
     ],
     [
-      'stories',
-      t('写一篇有分支的故事', 'Write a branching story'),
-      t(
-        '让两条路抵达同一个地方，但各自带回不同的消息。',
-        'Let two paths lead to the same place carrying different news.',
-      ),
-      'works/bookshop',
-      [
-        [
-          'storybook',
-          t(
-            '读现有分支不需要模型。想把文字改编为故事，在创作间选择文字模型。',
-            'Read existing branches without a model. Choose a text model for adaptation in the studio.',
-          ),
-          ['text.generate'],
-        ],
-        [
-          'realm-world-studio',
-          t('先写共同的地理、规则和人物设定。', 'Develop the geography, rules and cast first.'),
-          ['text.generate'],
-        ],
-        [
-          'sillytavern',
-          t(
-            '从角色卡即兴对话中寻找情节。限成年人。',
-            'Improvise with a character card to find a plot. Adults only.',
-          ),
-          ['text.generate'],
-        ],
-      ],
-    ],
-    [
       'chart',
       t('把观察记录画成图', 'Visualize field notes'),
       t(
@@ -199,51 +100,57 @@ export function activities() {
       'collections/fieldnotes',
       [
         [
-          'data-formulator',
-          t(
-            '有结构化数据时，选字段、画图并核对计算。',
-            'Choose fields, chart your table and check calculations.',
-          ),
-          ['text.generate'],
-        ],
-        [
           'next-ai-draw-io',
           t(
-            '想解释过程时，把一段文字变成可编辑的流程图。',
-            'Turn a process description into an editable diagram.',
+            '把流程描述或文档直接变成可编辑的流程图与架构图。',
+            'Turn a process description or document into an editable diagram.',
           ),
           ['text.generate'],
         ],
         [
           'presenton',
-          t('将成果整理成能继续编辑的演示文稿。', 'Present the result as editable slides.'),
+          t('把思路或资料整理成可逐页编辑的 PPT 演示文稿。', 'Turn notes or a brief into editable slides.'),
+          ['text.generate'],
+        ],
+        [
+          'data-formulator',
+          t(
+            '有结构化表格数据时，选字段、画图并核对计算。',
+            'Choose fields, chart your table and check calculations.',
+          ),
           ['text.generate'],
         ],
       ],
     ],
     [
-      'world',
-      t('给一个世界定规则', 'Set the rules of a world'),
+      'captions',
+      t('为视频做字幕', 'Caption a video'),
       t(
-        '假如寄出去的信十年后才送达，谁会来这里写信？',
-        'Who would come here to write a letter that arrives in ten years?',
+        '选一段十秒的对白，试着把第一句的起点移到说话人开口的那一帧。',
+        'Take ten seconds of dialogue. Align the first caption with the first spoken frame.',
       ),
-      'worlds/whalebone-post',
+      'capabilities#audio.transcribe',
       [
         [
-          'realm-world-studio',
-          t('整理世界的地点、规则和居民。', 'Organize places, rules and residents.'),
+          'openmontage',
+          t(
+            '从旁白、实拍片段和分镜出发，自动按语音时长校准字幕并合成短片。',
+            'Start with voice tracks and shots, then align captions to speech length.',
+          ),
+          ['audio.transcribe'],
+        ],
+        [
+          'moneyprinterturbo',
+          t(
+            '还没有成片时，可以从脚本、配音与字幕一站式合成短片。',
+            'Start from a script when you need narration, visuals and captions together.',
+          ),
           ['text.generate'],
         ],
         [
-          'realm-persona-studio',
-          t('从一位居民的开场白检查规则是否具体。', 'Test the premise in one resident’s opening line.'),
-          ['text.generate'],
-        ],
-        [
-          'storybook',
-          t('把规则变成一个读者必须做的选择。', 'Use a branch to put the rule to the test.'),
-          ['text.generate'],
+          'opencut',
+          t('在轻量时间线上剪辑片段并校对字幕。', 'Trim clips and edit captions on a timeline.'),
+          ['audio.transcribe'],
         ],
       ],
     ],
@@ -282,6 +189,99 @@ export function activities() {
         ],
       ],
     ],
+    [
+      'stories',
+      t('写一篇有分支的故事', 'Write a branching story'),
+      t(
+        '让两条路抵达同一个地方，但各自带回不同的消息。',
+        'Let two paths lead to the same place carrying different news.',
+      ),
+      'works/bookshop',
+      [
+        [
+          'storybook',
+          t(
+            '读现有分支不需要模型。想把文字改编为故事，在创作间选择文字模型。',
+            'Read existing branches without a model. Choose a text model for adaptation in the studio.',
+          ),
+          ['text.generate'],
+        ],
+        [
+          'realm-world-studio',
+          t('先写共同的地理、规则和人物设定。', 'Develop the geography, rules and cast first.'),
+          ['text.generate'],
+        ],
+        [
+          'storyforge',
+          t(
+            '按章节推进长篇故事，把正文里的人物名字直接连回角色档案。',
+            'Draft longer stories chapter by chapter while keeping character names linked to their profiles.',
+          ),
+          ['text.generate'],
+        ],
+      ],
+    ],
+    [
+      'character',
+      t('做一个自己的角色', 'Create a character'),
+      t(
+        '先听第一句问候。把名字遮住，还能听出是谁说的吗？',
+        'Read the greeting without the name. Can you still tell who’s speaking?',
+      ),
+      'characters/wen-xi',
+      [
+        [
+          'realm-persona-studio',
+          t(
+            '起草人物设定，逐句推敲语气，选一段声音。',
+            'Write a profile, refine a greeting and audition a voice.',
+          ),
+          ['text.generate', 'audio.synthesize'],
+        ],
+        [
+          'realm-world-studio',
+          t(
+            '如果想先确定这个人住在哪里，从世界和人物关系写起。',
+            'Start here for the setting and relationships that shape a character.',
+          ),
+          ['text.generate'],
+        ],
+        [
+          'voicestudio',
+          t(
+            '想先给角色打磨声线和台词朗读？在声音工坊调试音色与对白样本。',
+            'Want to shape the character’s voice first? Audition voices and dialogue lines in VoiceStudio.',
+          ),
+          ['audio.synthesize', 'voice.create'],
+        ],
+      ],
+    ],
+    [
+      'world',
+      t('给一个世界定规则', 'Set the rules of a world'),
+      t(
+        '假如寄出去的信十年后才送达，谁会来这里写信？',
+        'Who would come here to write a letter that arrives in ten years?',
+      ),
+      'worlds/whalebone-post',
+      [
+        [
+          'realm-world-studio',
+          t('整理世界的地点、规则和居民。', 'Organize places, rules and residents.'),
+          ['text.generate'],
+        ],
+        [
+          'realm-persona-studio',
+          t('从一位居民的开场白检查规则是否具体。', 'Test the premise in one resident’s opening line.'),
+          ['text.generate'],
+        ],
+        [
+          'storybook',
+          t('把规则变成一个读者必须做的选择。', 'Use a branch to put the rule to the test.'),
+          ['text.generate'],
+        ],
+      ],
+    ],
   ]
   return items.map(([id, name, desc, subject, rows]) => {
     const options = rows.map(([slug, reason, requires]) => {
@@ -306,16 +306,16 @@ export function taskPage(task) {
   const { name, id, options, subject } = task
   return {
     ...task,
-    body: `<div class="wrap block task-page">${back('discover')}${lead(t('按需要选择', 'Choose by task'), name, task.desc, copy())}
+    body: `<div class="wrap block task-page">${back('apps')}${lead(t('按场景选择', 'Choose by task'), name, task.desc, copy())}
  <div class="route-choices">${join(
    options,
    (
      { app: a, reason, requires },
      i,
    ) => `<article><a href="${url(a.path)}">${img(thumb(a.art, 680), a.name)}</a>
- <div><span class="eyebrow">${i === 0 ? t('先试这一款', 'Try this first') : t('另一种需要', 'Another approach')}</span><h2>${a.name}</h2><p>${reason}</p>
- <small>${t('这一步可用', 'For this step')} · ${requires.map((k) => caps[k].name).join(' · ')}</small>
- <div class="actions">${a.guest ? webLaunch(a) + line(a.path, t('查看应用', 'View app')) : pill(a.path, t('查看应用', 'View app')) + (a.canOpenWeb ? webLaunch(a, false) : '')}</div></div></article>`,
+ <div><span class="eyebrow">${i === 0 ? t('优先推荐', 'Recommended first') : t('另一种方式', 'Another approach')}</span><h2>${a.name}</h2><p>${reason}</p>
+ <small>${t('主要用到', 'Uses')} · ${requires.map((k) => caps[k].name).join(' · ')}</small>
+ <div class="actions">${a.guest ? webLaunch(a) + line(a.path, t('查看应用', 'View app')) : pill(a.path, t('查看应用与安装', 'View app & install'))}</div></div></article>`,
  )}</div>
  <div class="actions">${pill('compare?task=' + id + '&ids=' + options.map((o) => o.app.id).join(','), t('检查我的设备和模型', 'Check device & models'))}${line(subject, t('看一个相关实例', 'See an example'))}</div>
  <p class="note">${t('按这件事的具体步骤选出。正式使用前请核对每款应用与模型的条件。', 'Selected for specific steps in this task. Check app and model requirements before working with your files.')}</p></div>`,

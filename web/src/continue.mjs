@@ -69,11 +69,11 @@ function questions() {
       t('撤回一个权限，会影响别的工作吗？', 'Does revoking access interrupt other work?'),
       t(
         '撤回一项独立授权会影响依赖它的操作。其他应用自己的授权可以保留。共用的服务停止、账号退出，影响面则可能更大。已经交付的结果不会被自动收回。',
-        'Revoking one grant affects operations that depend on it. Other apps can retain separate grants. Stopping a shared service or signing out can affect more than one task. Delivered results are not recalled.',
+        'Revoking one permission affects operations that depend on it. Other apps can retain separate permissions. Stopping a shared service or signing out can affect more than one task. Delivered results are not recalled.',
       ),
       t(
         '在示例里撤回翻译权限，看看查词和已经得到的译文。',
-        'Revoke translation in the demo. Check the glossary and the earlier translation.',
+        'Try revoking translation in the walkthrough. Check the glossary and the earlier translation.',
       ),
       'platform#permission',
       t('试一次撤回', 'Try revocation'),
@@ -84,7 +84,7 @@ function questions() {
       t('暂时断网和账号失效，有什么区别？', 'Is losing a connection like losing an account?'),
       t(
         '暂时离线时，可信登录、有效授权和已准备好的本地依赖可以支持部分工作。主动退出、切换账号、确认吊销或封禁会中止本地任务和应用会话。文件仍在硬盘上，也可能需要身份才能重新打开。',
-        'A trusted local identity, valid grants and prepared dependencies can support some offline work. Signing out, switching accounts, confirmed revocation or suspension ends local tasks and app sessions. Files on disk can still require an identity to reopen.',
+        'A trusted local identity, valid permissions and prepared dependencies can support some offline work. Signing out, switching accounts, confirmed revocation or suspension ends local tasks and app sessions. Files on disk can still require an identity to reopen.',
       ),
       t(
         '遇到异常先保留现场，核对同一账号的状态。不要用注销账号来测试。',

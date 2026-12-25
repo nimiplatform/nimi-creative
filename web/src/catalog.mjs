@@ -1,6 +1,6 @@
 import { purpose } from './find.mjs'
 import { guestOrder, editionInfo, webScope, webLaunch } from './first-task.mjs'
-import { activities, connections } from './activities.mjs'
+import { activities, connections, taskList } from './activities.mjs'
 import { profile as safety, quickChecks, dataRows, setupClass } from './practices.mjs'
 import {
   lang,
@@ -8,6 +8,7 @@ import {
   url,
   read,
   apps,
+  curatedApps,
   genres,
   caps,
   deviceNames,
@@ -30,6 +31,7 @@ import {
   banner,
   callout,
   details,
+  section,
   tiles,
   panel,
   control,
@@ -45,33 +47,48 @@ export const platforms = (a) => a.platforms.map((k) => deviceNames()[k]).join(' 
 const capNames = () => Object.fromEntries(Object.entries(caps).map(([k, v]) => [k, v.name]))
 const mode = (a) => (a.origin === 'community' ? 'community' : a.upstream ? 'adapted' : 'native')
 const taxonomy = JSON.parse(read('content/taxonomy.json'))
+const scenePills = () => [
+  ['all', t('全部精选', 'Featured'), ''],
+  ['research-learning', t('研究与学习', 'Research & learning'), 'genre=research-learning'],
+  ['creative-studio', t('创作与设计', 'Creative & design'), 'genre=creative-studio'],
+  ['audio-music', t('音频与音乐', 'Audio & music'), 'genre=audio-music'],
+  ['video-media', t('视频与影像', 'Video & media'), 'genre=video-media'],
+  ['lifestyle', t('生活与个人', 'Everyday life'), 'genre=lifestyle'],
+  ['companions-chat', t('伙伴与对话', 'Companions & chat'), 'genre=companions-chat'],
+  ['guest', t('网页直开', 'Browser-ready'), 'platform=guest'],
+]
 function appFilters() {
   const tags = Object.fromEntries(taxonomy.tags.map((x) => [x.id, x.label[lang]]))
   const families = {
-    guest: t('网页免登录', 'Web · No sign-in'),
-    web: t('网页版', 'Web'),
-    desktop: t('桌面版', 'Desktop'),
+    guest: t('网页直开', 'Browser-ready'),
+    web: t('支持网页版', 'Web edition'),
+    desktop: t('电脑桌面版', 'Desktop edition'),
   }
-  return `<form class="filters catalog-find" role="search">
- ${field(t('按名称、用途或作者查找', 'Search by app, task or author'))}
+  return `<div class="scene-pills" role="group" aria-label="${t('按常见场景筛选', 'Filter by scene')}">${join(
+    scenePills(),
+    ([id, label, filter]) =>
+      `<button type="button" class="scene-pill" data-scene="${id}" data-scene-filter="${filter}" aria-pressed="${id === 'all'}">${esc(label)}</button>`,
+  )}</div>
+ <form class="filters catalog-find" role="search">
+ ${field(t('按名称、用途或场景搜索', 'Search by app, task or topic'))}
  ${control('platform', families, t('全部方式', 'All editions'))}
  ${control('genre', genres, t('全部分类', 'All categories'))}
  <button type="button" class="line more-filters" aria-expanded="false" aria-controls="conditions">${I('filter')}${t('更多筛选', 'More filters')} <span></span></button>
- ${control('sort', { updated: t('最近更新', 'Recently updated'), name: t('名称排序', 'By name') }, t('目录顺序', 'Catalog order'))}
+ ${control('sort', { updated: t('最近更新', 'Recently updated'), name: t('名称 A–Z', 'By name') }, t('精选推荐', 'Featured'))}
  <button type="reset" class="reset" aria-label="${t('清空所有筛选', 'Clear all filters')}">${I('refresh')}</button>
  <div id="conditions">
  ${control('os', { macos: 'macOS', windows: 'Windows' }, t('电脑系统', 'Desktop OS'))}
  ${control('tag', tags, t('使用场景', 'Topics'))}
  ${control('cap', capNames(), t('全部能力', 'All capabilities'))}
  ${control('origin', { native: t('Nimi 原生', 'Nimi originals'), adapted: t('开源适配', 'Adaptations'), community: t('社区作品', 'Community') }, t('所有来源', 'All origins'))}
- ${control('setup', { text: t('桌面仅需文字模型', 'Text required only'), optional: t('桌面未列必需项', 'No required desktop slots'), noaccount: t('声明无第三方账号', 'No third-party account'), needaccount: t('需第三方账号', 'Needs third-party account') }, t('使用条件', 'Requirements'))}
+ ${control('setup', { text: t('桌面仅需文字模型', 'Text required only'), optional: t('桌面未列必需项', 'No required desktop models'), noaccount: t('无需第三方账号', 'No third-party account'), needaccount: t('需第三方账号', 'Needs third-party account') }, t('使用条件', 'Requirements'))}
  </div></form>
  <p class="note" data-page-change hidden>${t('目录已更新。保留了有效筛选，从匹配结果的第一项开始显示。', 'The catalog has changed. Showing all matching results from the start.')}</p>
- <p class="guest-find-note note">${t('以下应用支持免登录在浏览器中直接使用或预览，精选四款常见工具排在最前。', 'These web apps open without signing in. Four everyday picks appear first.')}</p>
- <div class="list-meta"><span aria-live="polite" data-total></span>${line('trust#directory', t('如何收录与排序', 'Listing policy'))}</div>${empty()}`
+ <p class="guest-find-note note">${t('以下应用支持在浏览器免登录直接打开体验基础功能；如需连接自己的 AI 模型或使用桌面版，可搭配 Nimi Home。', 'These web apps open directly without signing in. Connect Nimi Home later for your own models or desktop editions.')}</p>
+ <div class="list-meta"><span aria-live="polite" data-total></span>${line('trust#directory', t('精选与收录原则', 'Curation & listing policy'))}</div>${empty()}`
 }
 
-const badge = (a) => (safety(a)?.intended_audience === 'adult' ? '<b class="age">18+</b>' : '')
+const badge = (a) => (a.sensitiveAdult ? '<b class="age">18+</b>' : '')
 const pcReq = () => t('桌面版统一通过 Nimi Home 安装。', 'Install desktop apps through Nimi Home.')
 const webReq = () =>
   t(
@@ -97,30 +114,24 @@ const tags = (a) =>
     purpose(a),
   ].join(' ')
 function cardPlatforms(a) {
-  const parts = []
-  if (a.guest) parts.push(t('网页免登录', 'Web (no sign-in)'))
-  else if (a.canOpenWeb)
-    parts.push(
-      a.webInfo.mode === 'pc-app-tunnel'
-        ? t('网页需主电脑运行', 'Web (via PC app)')
-        : t('网页需登录', 'Web (sign-in)'),
-    )
-  if (a.platforms.includes('mac')) parts.push('macOS')
-  if (a.platforms.includes('windows')) parts.push('Windows')
-  return parts.join(' · ')
+  const os = []
+  if (a.platforms.includes('mac')) os.push('macOS')
+  if (a.platforms.includes('windows')) os.push('Windows')
+  if (!os.length && a.guest) return t('仅网页版', 'Web only')
+  if (!os.length && a.canOpenWeb) return t('桌面包准备中', 'Desktop package in progress')
+  if (os.length === 1) return t('仅 ' + os[0], os[0] + ' only')
+  return os.join(' · ')
 }
 function cardCondition(a) {
   if (a.guest)
-    return `<b class="guest-mark">${t('免登录网页版', 'Web · No sign-in')}</b><small class="scope-preview">${esc(webScope(a))}</small>`
-  if (a.canOpenWeb && a.webInfo.mode === 'direct')
-    return `<b class="card-cond">${t('网页需登录 · 连接主电脑 Home', 'Web · Sign in & connect Home PC')}</b>`
-  if (a.canOpenWeb && a.webInfo.mode === 'pc-app-tunnel')
-    return `<b class="card-cond">${a.pc_targets.length ? t('网页需登录 · 主电脑运行本应用', 'Web · Sign in & run PC app') : t('网页需登录并连主电脑 · 暂缺桌面包', 'Web · Sign in & PC app (no package)')}</b>`
-  return `<b class="card-cond">${t('仅桌面版 · 通过 Nimi Home 安装', 'Desktop only · Install via Home')}</b>`
+    return `<b class="guest-mark">${t('网页直开', 'Browser-ready')}</b><small class="scope-preview">${esc(webScope(a))}</small>`
+  if (!a.pc_targets.length && a.canOpenWeb && a.webInfo.mode === 'pc-app-tunnel')
+    return `<b class="card-cond">${t('网页版（需电脑端运行）', 'Web edition (host app required)')}</b>`
+  return `<b class="card-cond">${t('通过 Nimi Home 安装', 'Install via Nimi Home')}</b>`
 }
 export const appCard = (
   a,
-) => `<article class="app-card" id="app-${a.id}" data-guest-order="${guestOrder(a)}" data-tag="${a.tag_ids.join(' ')}" data-updated="${esc(a.updated_at)}" data-os="${a.platforms
+) => `<article class="app-card" id="app-${a.id}" data-tier="${a.tier}" data-curated-rank="${a.curatedRank}" data-sensitive="${a.sensitiveAdult ? 'true' : 'false'}" data-guest-order="${guestOrder(a)}" data-tag="${a.tag_ids.join(' ')}" data-updated="${esc(a.updated_at)}" data-os="${a.platforms
   .filter((k) => k !== 'web')
   .map((k) => (k === 'mac' ? 'macos' : k))
   .join(
@@ -128,15 +139,16 @@ export const appCard = (
   )}" data-item data-text="${esc(tags(a))}" data-setup="${setupClass(a)}" data-name="${esc(a.name + ' ' + a.alias)}" data-genre="${[a.primary_genre, ...a.secondary_genres].join(' ')}" data-platform="${[a.pc_targets.length ? 'desktop' : '', a.canOpenWeb ? 'web' : '', a.guest ? 'guest' : ''].join(' ')}" data-origin="${mode(a)}" data-cap="${a.capabilities.join(' ')}" data-id="${a.id}">
 <a href="${url(a.path)}"><div class="cover">${img(thumb(a.art, 680), a.media.capsule_wide.alt?.[lang] || '')}${badge(a)}</div>
 <div class="ap-name">${img(thumb(a.icon))}<div><h3>${esc(a.name)}</h3><small>${a.kind} · ${a.originLabel}</small></div></div><p>${esc(a.line)}</p>${cardCondition(a)}</a>
-<div class="app-meta"><span>${cardPlatforms(a)}</span><div class="card-actions">${a.canOpenWeb && (a.guest || a.webInfo.mode === 'direct') ? `<a class="launch quick" target="_blank" rel="noopener noreferrer" href="${esc(a.web.url)}" aria-label="${esc(t('打开网页版 ', 'Open web app ') + a.name)}">${t('打开网页版', 'Open web')} ${I('out')}</a>` : ''}<button data-add="${a.id}" aria-pressed="false" aria-label="${esc(t('对比 ', 'Compare ') + a.name)}">${I('plus')}${I('check')}${t('对比', 'Compare')}</button></div></div></article>`
+<div class="app-meta"><span>${cardPlatforms(a)}</span><div class="card-actions">${a.canOpenWeb && a.guest ? `<a class="launch quick" target="_blank" rel="noopener noreferrer" href="${esc(a.web.url)}" aria-label="${esc(t('打开网页版 ', 'Open web app ') + a.name)}">${t('打开网页版', 'Open web app')} ${I('out')}</a>` : ''}<button data-add="${a.id}" aria-pressed="false" aria-label="${esc(t('对比 ', 'Compare ') + a.name)}">${I('plus')}${I('check')}${t('对比', 'Compare')}</button></div></div></article>`
 export const tray = () =>
   `<div class="tray" hidden><div data-picked></div><button class="clear-picks" aria-label="${t('清空对比', 'Clear selection')}">${I('close')}</button>${pill('compare', t('查看对比', 'Compare'))}</div>`
 export function catalog() {
-  const title = t('应用目录', 'App catalog'),
+  const title = t('应用商店', 'Apps'),
     desc = t(
-      '找一款适合手头工作的应用。支持网页直开或通过 Nimi Home 安装桌面版，也可以挑选最多三款放一起对比。',
-      'Find a tool for the job. Open web apps directly, install desktop editions through Nimi Home, or compare up to three side by side.',
+      '挑一款适合手头工作的应用。默认按精选推荐排序，所有桌面版均可通过 Nimi Home 一键安装并共用你配好的 AI 模型。',
+      'Pick a tool for what you are working on. Sorted by curated quality—install any desktop edition through Nimi Home and reuse the AI models you already set up.',
     )
+  const ordered = curatedApps(apps)
   return {
     path: 'apps',
     title,
@@ -149,12 +161,14 @@ export function catalog() {
         t('Nimi 应用', 'Nimi apps'),
         title,
         desc,
-        line('apps?platform=guest#browse', t('免登录用网页版', 'No-login web apps')) +
-          line('discover#tasks', t('按任务找工具', 'Find by task')),
+        line('platform#lab', t('体验 20 项 AI 能力', 'Explore 20 AI capabilities')) +
+          line('compare', t('对比应用', 'Compare apps')),
       ) +
+      `<section class="wrap catalog-tasks catalog-tasks-top" id="tasks-guide">${section(t('按任务挑应用', 'Pick by task'), line('discover#tasks', t('全部任务指南', 'All task guides')))}${taskList()}</section>` +
       `<section id="browse" class="wrap block browse" data-browser>${appFilters()}
  <div class="layout-switch" role="group" aria-label="${t('显示方式', 'Layout')}"><button data-layout="list">${t('紧凑列表', 'List')}</button><button data-layout="grid">${t('封面', 'Covers')}</button></div>
- <div class="grid app-grid">${join(apps, appCard)}</div>${tray()}<div class="note">${t('目录快照更新于', 'Reviewed catalog snapshot')} · ${revision.date}（<code>${revision.revision.slice(0, 8)}</code>）　${t('Nimi Home 与托管网页端会持续接收已审核的最新版本。', 'Nimi Home and hosted web editions serve the latest approved releases continuously.')}　${pcReq()}${webReq()}</div></section>` +
+ <div class="grid app-grid">${join(ordered, appCard)}</div>
+ <div class="catalog-more" data-catalog-more hidden><button type="button" class="pill outline" data-show-all-apps>${t('展开全部 ' + ordered.length + ' 款应用', 'Show all ' + ordered.length + ' apps')}</button></div>${tray()}<div class="note">${t('目录快照更新于', 'Reviewed catalog snapshot')} · ${revision.date}（<code>${revision.revision.slice(0, 8)}</code>）　${pcReq()}${webReq()}</div></section>` +
       callout(
         t('正在做自己的应用？', 'Building an app?'),
         t(
@@ -172,12 +186,12 @@ const byCopyright = {
   'io-github-nimiplatform-ai-pose-gallery-zh': 'Anhao',
 }
 const access = () => ({
-  'runtime.consume': t('使用运行时能力', 'Use Runtime capabilities'),
-  'remote.tunnel': t('远程连接', 'Remote connection'),
-  'integration.provide': t('向外提供操作', 'Offer operations'),
-  'integration.consume': t('调用集成操作', 'Call integrations'),
-  'app.activity': t('应用活动', 'App activity'),
-  'realm.data': t('Realm 数据', 'Realm data'),
+  'runtime.consume': t('调用 Nimi AI 能力', 'Uses AI models via Nimi'),
+  'remote.tunnel': t('支持浏览器远程连回主电脑', 'Remote access to your PC'),
+  'integration.provide': t('向其他应用提供工具', 'Provides tools to other apps'),
+  'integration.consume': t('调用其他应用工具', 'Calls other app tools'),
+  'app.activity': t('应用动态提醒', 'Activity & reminders'),
+  'realm.data': t('Realm 账号数据', 'Realm account data'),
 })
 const releases = (a) =>
   Object.entries(a.pc_target_releases || {})
@@ -197,11 +211,12 @@ const storage = (a) =>
       ? t('由 Nimi 管理', 'Managed by Nimi')
       : t('未单独声明', 'No separate declaration')
 
-// Unified 4-category action rules:
+// Unified honest action hierarchy:
 // 1. Guest Web (30): primary = Open web, secondary = Desktop install (if desktop)
-// 2. Auth Direct Web (10): primary = Open web (note sign-in + Home PC), secondary = Desktop install
-// 3. Auth PC-App Tunnel Web (7): primary = Desktop install (if desktop), secondary = Open web;
-//    if no desktop package listed (e.g. DeepTutor), primary = Open web + honest source note
+// 2. Desktop + Host-Required Web (Direct Auth or PC-App Tunnel, 16): primary = Desktop install,
+//    secondary = outline Web app (requires PC online)
+// 3. Desktop-less PC-App Tunnel (1, DeepTutor): muted status "桌面包准备中",
+//    secondary outline Web app (requires desktop app) + Source project link
 // 4. Desktop Only (4): primary = Desktop install
 function firstUse(a) {
   const desk = a.pc_targets.length > 0
@@ -218,31 +233,33 @@ function firstUse(a) {
       (desk
         ? t(' 需要完整本机能力时，可通过 Nimi Home 安装桌面版。', ' Install the desktop edition through Nimi Home for full local features.')
         : t(' 使用 AI 辅助功能时需连接 Nimi。', ' Connect Nimi when using AI features.'))
-  } else if (isDirectAuth) {
+  } else if ((isDirectAuth || isTunnel) && desk) {
     actions =
-      webLaunch(a, true, false) +
-      (desk ? pill('#install', t('桌面版安装', 'Desktop install'), 'down', 'outline') : '')
-    note =
-      webScope(a) +
-      (desk ? t(' 也可在 Nimi Home 中安装桌面版。', ' Or install the desktop edition in Nimi Home.') : '')
-  } else if (isTunnel) {
-    if (desk) {
-      actions = pill('#install', t('桌面版安装', 'Desktop install'), 'down') + webLaunch(a, true, true)
-      note = t(
-        '通过 Nimi Home 安装桌面版；网页版需登录 Nimi 并保持主电脑上的应用运行。',
-        'Install the desktop edition in Nimi Home. The web edition requires signing in and keeping the desktop app running on your PC.',
-      )
-    } else {
-      actions =
-        webLaunch(a, true, false) +
-        link(a.repository, t('查看源项目', 'Source project'), 'pill outline', 'out')
-      note = t(
-        '网页版需登录 Nimi 并连接主电脑上运行的 ' + a.name + '。当前目录暂未上架桌面安装包，请查看源项目了解获取方式。',
-        'The web edition requires signing in and connecting to ' +
-          a.name +
-          ' on your PC. No desktop installer is listed in this catalog yet—check the source project.',
-      )
-    }
+      pill('#install', t('桌面版安装', 'Desktop install'), 'down') +
+      webLaunch(a, true, true, t('网页版（需电脑在线）', 'Web app (requires PC online)'))
+    note = isTunnel
+      ? t(
+          '通过 Nimi Home 安装桌面版；网页版需登录 Nimi 并保持主电脑上的应用运行。',
+          'Install the desktop edition in Nimi Home. The web edition requires signing in and keeping the desktop app running on your PC.',
+        )
+      : t(
+          '通过 Nimi Home 安装桌面版；网页版需登录 Nimi 并连接在线的主电脑。',
+          'Install the desktop edition in Nimi Home. The web edition requires signing in and connecting to your online PC.',
+        )
+  } else if (isTunnel && !desk) {
+    actions =
+      `<span class="status-pill">${t('桌面包准备中', 'Desktop package in progress')}</span>` +
+      webLaunch(a, true, true, t('打开网页版（需电脑端运行）', 'Open web app (requires desktop app)')) +
+      link(a.repository, t('查看源项目', 'Source project'), 'line', 'out')
+    note = t(
+      '当前目录暂未上架桌面安装包，请先查看源项目了解获取方式。网页版需登录 Nimi 并连接主电脑上运行的 ' + a.name + '。',
+      'No desktop installer is listed in this catalog yet—check the source project first. The web edition requires signing in and connecting to ' +
+        a.name +
+        ' running on your PC.',
+    )
+  } else if (isDirectAuth) {
+    actions = webLaunch(a, true, true, t('网页版（需电脑在线）', 'Web app (requires PC online)'))
+    note = webScope(a)
   } else if (desk) {
     actions = pill('#install', t('桌面版安装', 'Desktop install'), 'down')
     note = t(
@@ -259,7 +276,7 @@ function firstUse(a) {
  `
 }
 function trial(a) {
-  return `<div class="product-preview"><div class="hero-art">${img(thumb(a.hero, 1050), a.media.hero_banner?.alt?.[lang] || a.name, '', true)}</div></div>`
+  return `<div class="product-preview"><div class="hero-art">${img(thumb(a.art, 1050), a.media.capsule_wide?.alt?.[lang] || a.name, '', true)}</div></div>`
 }
 
 const dl = (rows) =>
@@ -304,26 +321,47 @@ export function modelLinks(a) {
 }
 const accessText = (a) =>
   a.technical?.app_access?.map((key) => `<li>${access()[key] || key} <code>${key}</code></li>`).join('')
+const accessPlain = (a) =>
+  a.technical?.app_access?.map((key) => `<li>${access()[key] || key}</li>`).join('')
 const disclosure = (name, o) => (o ? details(name, `<pre>${esc(JSON.stringify(o, null, 2))}</pre>`) : '')
+function threeThings(a) {
+  const tech = a.technical
+  const data = safety(a)
+  const unknown = t('未提供此项', 'Not specified')
+  const reqCaps = (tech?.ai_slots || [])
+    .filter((s) => s.required)
+    .map((s) => caps[s.capability_contract]?.name || s.capability_contract)
+  const accountLabel =
+    {
+      optional: t('可选（不强求）', 'Optional'),
+      none: t('不需要', 'Not needed'),
+      required: t('需要另行配置', 'Required'),
+    }[data?.data_practices?.third_party_account] || unknown
+  return `<aside class="three-things">
+ <div class="three-things-head"><span class="eyebrow">${t('使用前先看这三件事', 'Three things to know first')}</span>${line('#permissions', t('查看完整权限与数据声明', 'Full permissions & data'), 'down')}</div>
+ <dl class="three-things-grid">
+  <div><dt>${t('需要的 AI 能力', 'AI capability needed')}</dt><dd>${reqCaps.length ? esc([...new Set(reqCaps)].join(' · ')) : t('按功能按需选用，不强求预先配齐', 'Optional per feature')}</dd></div>
+  <div><dt>${t('数据存在哪里', 'Where data stays')}</dt><dd>${storage(a)}</dd></div>
+  <div><dt>${t('是否要另注册账号', 'Separate account')}</dt><dd>${accountLabel}</dd></div>
+ </dl></aside>`
+}
 function declaration(a) {
   const tech = a.technical
   const data = safety(a)
   const unknown = t('未提供此项', 'Not specified')
   return `<div class="copybody">
  ${quickChecks(a)}
- <h3>${t('声明的访问范围', 'Declared access')}</h3>
- <p>${t('安装和授权是分开的。应用声明需要一项能力，不会因此获得你所有的文件或密钥。', 'Installation and permission are separate. Declaring a capability does not grant access to all your files or keys.')}</p>
- ${accessText(a) ? `<ul>${accessText(a)}</ul>` : `<p>${t('没有单独的桌面权限清单。请核对网页声明与连接请求。', 'Check the web declaration and connection request. No separate desktop manifest is listed.')}</p>`}
  <h3>${t('模型与能力', 'Models & capabilities')}</h3><div class="tags">${modelLinks(a)}</div>
- ${tech?.ai_slots?.length ? dl(tech.ai_slots.map((v) => [esc(v.slot_id), esc(caps[v.capability_contract]?.name || v.capability_contract) + ' · ' + (v.required ? t('必需', 'Required') : t('可选', 'Optional'))])) : ''}
- <p>${t('以上为此版本的能力声明。使用云模型可能另行计费。', 'These are declarations for this edition. Cloud models may incur separate charges.')} ${line('help#model-cost', t('费用说明', 'Costs'))}</p>
- <h3>${t('数据与服务', 'Data & services')}</h3>
- ${dl([[t('存储方式', 'Storage'), storage(a)], [t('发行方直接外联', 'Direct publisher network access'), data?.data_practices?.publisher_direct_external_network == null ? unknown : data.data_practices.publisher_direct_external_network ? t('声明有', 'Declared') : t('声明无', 'Declared absent')], [t('第三方账号', 'Third-party account'), { optional: t('可选', 'Optional'), none: t('无', 'None'), required: t('必需', 'Required') }[data?.data_practices?.third_party_account] || unknown], ...dataRows(a)])}
- <p>${t('云模型可能将请求内容传给提供方。换用本地模型时，仍需查看应用自身的网络行为。', 'Cloud inference may send your request to the provider. Even with local models, check how this app uses the network.')}</p></div>
+ <p>${t('安装和授权是分开的，应用只能调用你批准的能力；使用云模型时按服务商规则计费。', 'Installation and permission stay separate—apps only use capabilities you approve. Cloud models are billed by your provider.')} ${line('help#model-cost', t('费用说明', 'Costs'))}</p>
+ </div>
  ${editionInfo(a)}
  ${details(
-   t('查阅原始技术声明', 'Inspect original declarations'),
+   t('查阅权限明细与原始技术声明', 'Inspect permissions & original declarations'),
    `
+ ${accessText(a) ? `<h4>${t('声明的访问范围', 'Declared access')}</h4><ul>${accessText(a)}</ul>` : ''}
+ ${tech?.ai_slots?.length ? `<h4>${t('模型槽位明细', 'Model slots')}</h4>` + dl(tech.ai_slots.map((v) => [esc(v.slot_id), esc(caps[v.capability_contract]?.name || v.capability_contract) + ' · ' + (v.required ? t('必需', 'Required') : t('可选', 'Optional'))])) : ''}
+ <h4>${t('数据与服务细节', 'Data & service details')}</h4>
+ ${dl([[t('发行方直接外联', 'Direct publisher network access'), data?.data_practices?.publisher_direct_external_network == null ? unknown : data.data_practices.publisher_direct_external_network ? t('声明有', 'Declared') : t('声明无', 'Declared absent')], ...dataRows(a)])}
  ${disclosure(t('本机存储声明', 'Storage declaration'), tech?.storage_policy)}
  ${disclosure(t('桌面安全声明', 'Desktop safety declaration'), tech?.safety_profile)}
  ${disclosure(t('网页安全声明', 'Web safety declaration'), a.web?.safety_profile)}
@@ -389,39 +427,58 @@ export function appDetail(a) {
     body: `
  <section class="product-header" style="--brand:${/^#[a-f0-9]{6}$/i.test(a.accent_color) ? a.accent_color : '#5197ec'}">
  <div class="wrap">${back('apps')}<div class="product-intro">
- <div><div class="identity">${img(thumb(a.icon), '', '', true)}<div><div class="eyebrow">${a.kind} · ${a.originLabel} ${badge(a)}</div><h1>${esc(a.name)}</h1></div></div>
- <p class="pitch">${esc(a.summary)}</p><div class="provenance">${a.upstream ? repoLink(a.upstream.url, a.upstream.url.replace('https://github.com/', '')) + ' · ' : ''}${esc(a.publisher.display_name[lang])} ${a.upstream ? t('适配', 'adaptation') : t('发行', 'release')} · ${esc(a.license)}</div>
+ <div><div class="identity">${img(thumb(a.icon), '', '', true)}<div><div class="eyebrow">${a.kind} · ${a.originLabel} ${badge(a)}${!a.sensitiveAdult && safety(a)?.intended_audience === 'adult' ? ' · ' + (a.id === 'parentos' ? t('面向家长', 'For parents') : t('面向成年人', 'For adults')) : ''}</div><h1>${esc(a.name)}</h1></div></div>
+ <p class="pitch">${esc(a.summary)}</p><div class="provenance">${esc(a.publisher.display_name[lang])} ${a.upstream ? t('适配 · 开源软件', 'adaptation · Open source') : t('原生应用', 'original app')} · <a href="#source">${t('查看源码与许可', 'Source & license')}</a></div>
  ${firstUse(a)}</div>
  ${trial(a)}
  </div></div></section>
  <div class="wrap jump">${line('#tour', t('看应用', 'Tour'), 'down')}${line('#install', t('获取与安装', 'Get started'), 'down')}${line('#guide', t('使用指南', 'Guide'), 'down')}${line('#permissions', t('权限与数据', 'Permissions'), 'down')}${line('#source', t('来源与版本', 'Provenance'), 'down')}${link('compare?ids=' + a.id, t('添加对比', 'Compare'), '', 'plus')}</div>
  <section id="tour" class="wrap block split-story"><div><h2>${esc(a.line)}</h2>${join(local.highlights || [], (h, i) => `<div class="highlight"><b>0${i + 1}</b><div><h3>${esc(h.title)}</h3><p>${esc(h.description)}</p></div></div>`)}</div>
  ${gallery(a.shots, a.name)}</section>
- <div class="wash"><div class="wrap block reader-grid">${install(a)}<div class="guide"><h2>${t('了解这款应用', 'About this app')}</h2>
+ <div class="wash"><div class="wrap block">${threeThings(a)}<div class="reader-grid">${install(a)}<div class="guide"><h2>${t('了解这款应用', 'About this app')}</h2>
  <details id="guide" class="product-fold"><summary><span>${t('使用指南', 'User guide')}<small>${t('工作步骤、配置与限制', 'Workflow, setup and limitations')}</small></span>${I('plus')}</summary><div class="prose">${guide}</div></details>
  <details id="permissions" class="product-fold"><summary><span>${t('权限与数据', 'Permissions & data')}<small>${t('需要的模型、数据存储和对外连接', 'Models, storage and network access')}</small></span>${I('plus')}</summary>${declaration(a)}</details>
  <details id="source" class="product-fold"><summary><span>${t('来源与版本', 'Provenance')}<small>${t('作者、适配、许可与反馈', 'Credits, license and support')}</small></span>${I('plus')}</summary>${sourceTable(a)}
  ${tech?.license?.text ? details(t('查看许可原文', 'Full license'), `<pre>${esc(tech.license.text)}</pre>`) : ''}
  ${notes ? details(t('发行说明 · 原文', 'Release notes · original'), `<div class="prose">${markdown(notes, 2)}</div>`) : ''}
  ${line('sources', t('资料与更新方式', 'About this catalog'))}</details>
- </div></div></div>
+ </div></div></div></div>
  ${connections(a)}
  ${related(a).length ? panel('near', t('相关工具', 'Related tools'), '', tiles(related(a))) : ''}`,
   }
 }
 export function comparison() {
-  const title = t('比较应用', 'Compare apps')
+  const title = t('对比应用', 'Compare apps')
   const desc = t(
     '最多选三款。比较安装条件、原作者、模型和权限，再决定要用哪一款。',
     'Pick up to three apps to compare requirements, origins, models and permissions.',
   )
+  const ordered = curatedApps(apps)
+  const presets = [
+    [
+      'open-notebook,note-gen,paperless-ai',
+      t('读论文与整理笔记', 'Papers & notes'),
+      'Open Notebook · NoteGen · Paperless-AI',
+    ],
+    [
+      'next-ai-draw-io,open-pencil,drawnix',
+      t('流程图、白板与设计', 'Diagrams & design'),
+      'Next AI Draw.io · OpenPencil · Drawnix',
+    ],
+    [
+      'overtone,opendaw,voicestudio',
+      t('音乐创作与声音工坊', 'Music & voice'),
+      'Overtone · openDAW · VoiceStudio',
+    ],
+  ]
   return {
     path: 'compare',
     title,
     desc,
     body: `<section class="wrap block compare">
  ${back('apps')}<h1>${title}</h1><p class="deck">${desc}</p>
- <div class="compare-bar">${control('add', Object.fromEntries(apps.map((a) => [a.id, a.name])), t('添加一款应用', 'Add an app'))}${copy(t('分享这组对比', 'Share comparison'))}</div>
+ <div class="compare-bar">${control('add', Object.fromEntries(ordered.map((a) => [a.id, a.name + (a.sensitiveAdult ? ' (18+)' : '')])), t('添加一款应用', 'Add an app'))}${copy(t('分享这组对比', 'Share comparison'))}</div>
+ <div class="compare-presets" data-compare-presets><span class="eyebrow">${t('一键对比热门组合', 'Quick compare presets')}</span><div class="preset-chips">${join(presets, ([ids, label, sub]) => `<button type="button" class="preset-chip" data-compare-preset="${ids}"><b>${esc(label)}</b><small>${esc(sub)}</small></button>`)}</div></div>
  <div class="task-picker"><div><label>${t('我要做什么', 'My task')}${control('task', Object.fromEntries(activities().map((o) => [o.id, o.name])), t('自由对比', 'Compare freely'))}</label><label>${t('我的设备', 'My device')}${control('device', { mac: 'Mac · Apple silicon', windows: 'Windows x64', web: t('网页 · 已有主电脑', 'Web with host'), phone: t('只有手机', 'Phone only') }, t('不限制', 'Any device'))}</label></div><div data-options></div><div data-verdict aria-live="polite"></div></div>
  <details class="model-check" hidden><summary>${t('已有的模型，能接着用吗？', 'Can I keep using my models?')}${I('plus')}</summary>
 <p>${t('勾选你已经准备好的能力，核对桌面必需项和所选任务用到的能力。勾选仅在本标签页暂存，不会加入分享链接。本页不会探测电脑或连接模型。', 'Select the capabilities you already have. Check desktop requirements and the selected task. Selections stay in this tab and out of shared links. No device scan or model connection.')}</p>
@@ -433,11 +490,11 @@ export function comparison() {
  <div class="matrix" hidden><div class="table-wrap" tabindex="0"><table></table></div>
  <small>${t('按发行方声明对比。未列必需能力不等于所有操作都能离线完成。', 'Based on publisher declarations. An empty required list does not mean every feature works offline.')}</small></div>
 <div class="comparison">${join(
-      apps,
+      ordered,
       (
         a,
       ) => `<article hidden data-compare="${a.id}"><button class="icon" aria-label="${esc(t('移除 ', 'Remove ') + a.name)}" data-remove>${I('close')}</button>
- ${img(thumb(a.icon))}<h2>${esc(a.name)}</h2><p>${esc(a.line)}</p>${line(a.path, t('查看应用', 'View app'))}
+ ${img(thumb(a.icon))}<h2>${esc(a.name)}${a.sensitiveAdult ? ' ' + badge(a) : ''}</h2><p>${esc(a.line)}</p>${line(a.path, t('查看应用', 'View app'))}
  ${dl([
    [t('平台', 'Platforms'), cardPlatforms(a)],
    [t('来源', 'Origin'), a.originLabel],
@@ -448,7 +505,7 @@ export function comparison() {
        .join('<br>'),
    ],
    [t('存储', 'Storage'), storage(a)],
-   [t('授权', 'Access'), `<ul>${accessText(a) || '—'}</ul>`],
+   [t('授权', 'Access'), `<ul>${accessPlain(a) || '—'}</ul>`],
    [t('许可', 'License'), esc(a.license)],
    [t('原作', 'Origin project'), repoLink(srcLink(a))],
  ])}<div class="tags">${modelLinks(a)}</div></article>`,

@@ -1,5 +1,5 @@
 import { playable } from './experiences.mjs'
-import { lang, read, t, apps, caps, all } from './data.mjs'
+import { lang, read, t, featuredAppsForCapability, caps, all } from './data.mjs'
 import { esc, join, line, link, copy, I, img, thumb } from './view.mjs'
 const reference = JSON.parse(read('content/model-options.json'))
 const choices = (id) => reference.routes[id] || { models: [], providers: [] }
@@ -18,9 +18,7 @@ export function routesPanel() {
         ...choices(id),
         sample: playable(id),
         title: caps[id].name,
-        uses: apps
-          .filter((a) => a.capabilities.includes(id))
-          .map((a) => ({ path: a.path, name: a.name })),
+        uses: featuredAppsForCapability(id).map((a) => ({ path: a.path, name: a.name })),
       },
     ]),
   )
@@ -38,10 +36,10 @@ export function routesPanel() {
 }
 export function permissions() {
   return `<section class="perm" id="permission"><div class="wrap">
- <header class="perm-heading"><div><span class="eyebrow">${t('授权演示 · 没有真实文件传输', 'Permissions demo · No files sent')}</span>
+ <header class="perm-heading"><div><span class="eyebrow">${t('权限示意 · 没有真实文件传输', 'Permissions walkthrough · No files sent')}</span>
  <h2>${t('谁能读到<br>这份论文？', 'Who can read <br>this paper?')}</h2></div>
  <div><p>${t('让翻译器读一份 PDF，给术语工具一个词。撤回其中一项，看看哪份结果还在，谁还能继续工作。', 'Give a translator one PDF and a glossary one word. Revoke either permission. See what remains and who can still work.')}</p>
- ${copy(t('分享演示', 'Share demo'), 'permission')}</div></header>
+ ${copy(t('分享示例', 'Share example'), 'permission')}</div></header>
  <div id="routing" class="permit-board">
  <div class="paper-dock"><div class="slip">
  <div class="slip-cap"><span>${t('个人书库', 'Private library')}</span><span>PDF　/　17</span></div>
@@ -53,13 +51,13 @@ export function permissions() {
  <div class="permission-editor">
  <div class="permit-row"><div><b>${t('翻译器', 'Translator')}</b><small>${t('只读《潮间带观察》.pdf', 'Read Intertidal Notes.pdf only')}</small></div><span data-badge></span></div>
  <div class="route-toggle" role="group" aria-label="${t('推理位置', 'Run translation on')}"><button data-route="pc" aria-pressed="true">${I('monitor')} ${t('本机模型', 'Local model')}</button><button data-route="cloud" aria-pressed="false">${I('cloud')} ${t('云端服务', 'Cloud provider')}</button></div>
- <div class="scope-map"><span>PDF</span>${I('right')}<span>Runtime</span>${I('right')}<strong data-endpoint></strong></div>
+ <div class="scope-map"><span>PDF</span>${I('right')}<span>${t('Nimi 本地服务', 'Local Nimi service')}</span>${I('right')}<strong data-endpoint></strong></div>
  <div class="outcome" role="status"></div>
  <div class="actions"><button class="pill" data-grant></button><button class="line" data-deny>${t('拒绝', 'Decline')}</button></div>
  <div class="lexicon"><div class="permit-row"><div><b>${t('术语工具', 'Glossary')}</b><small>${t('只读选中的词 · pools', 'Selected word only · pools')}</small></div><span data-word-status></span></div>
  <p data-definition role="status"></p><button class="line" data-word></button></div>
- <button class="line" data-reset-flow>${I('refresh')}${t('重置演示', 'Reset demo')}</button>
+ <button class="line" data-reset-flow>${I('refresh')}${t('重置示例', 'Reset example')}</button>
  </div></div>
- <div class="trace-note"><p>${t('示例结果已预写。真实协作需要各方实现相应操作并取得许可。撤回会阻止后续访问，无法取回已发送给第三方的材料。', 'The outputs are prewritten. Real collaboration requires compatible operations and consent. Revoking access stops future requests. It cannot recall material already delivered.')}</p>${line('developers#relay', t('沿着论文看交接', 'Follow the paper'))}${line('developers#proof', t('查看工程依据', 'Check the code'))}</div>
+ <div class="trace-note"><p>${t('示例结果已预写。真实协作需要各方实现相应操作并取得许可。撤回会阻止后续访问，无法取回已发送给第三方的材料。', 'The outputs are prewritten. Real collaboration requires compatible operations and consent. Revoking access stops future requests. It cannot recall material already delivered.')}</p>${line('trust#data', t('隐私与数据边界', 'Privacy & data boundaries'))}${line('help#exit-2', t('撤回权限帮助', 'Revoking permissions'))}</div>
  </div></section>`
 }

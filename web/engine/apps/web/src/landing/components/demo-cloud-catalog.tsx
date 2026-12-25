@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Bot, Cloud, Search } from 'lucide-react';
 import { Button, OverlayShell, SearchField } from '@nimiplatform/kit/ui';
 import { capabilityLabel, modelsFor, ownerOptions, providerFor, type CloudText, type CloudUse, type DemoCloudModel, type DemoConnection } from '../content/demo-cloud-data.js';
@@ -45,33 +45,49 @@ export function DemoCloudCatalog({ connection, demo, t, onConfigure }: {
   </div>;
 }
 
-export function DemoCloudUseDialog({ connection, model, demo, t, onClose, onChoose }: {
-  connection: DemoConnection; model: DemoCloudModel; demo: HeroDemo; t: CloudText;
+export function DemoCloudUseDialog({ open, connection, model, demo, t, onClose, onChoose }: {
+  open: boolean; connection?: DemoConnection; model?: DemoCloudModel; demo: HeroDemo; t: CloudText;
   onClose: () => void; onChoose: (use: CloudUse) => void;
 }) {
-  const [cap, setCap] = useState(model.capabilities[0]!);
+  const cachedRef = useRef<{ connection: DemoConnection; model: DemoCloudModel } | null>(null);
+  if (open && connection && model) {
+    cachedRef.current = { connection, model };
+  }
+  const activeConnection = (open && connection) ? connection : cachedRef.current?.connection;
+  const activeModel = (open && model) ? model : cachedRef.current?.model;
+
+  const [cap, setCap] = useState(activeModel?.capabilities[0] ?? '');
   const [query, setQuery] = useState('');
-  const owners = ownerOptions(cap, t);
+  useEffect(() => {
+    if (!open || !model) return;
+    setCap(model.capabilities[0] ?? '');
+    setQuery('');
+  }, [open, model?.id]);
+
+  const effectiveCap = cap || activeModel?.capabilities[0] || '';
+  const owners = effectiveCap ? ownerOptions(effectiveCap, t) : [];
   const visible = owners.filter(owner => owner.name.toLowerCase().includes(query.trim().toLowerCase()));
-  return <OverlayShell open kind="dialog" size="md" onClose={onClose} data-testid="demo-cloud-use"
+  return <OverlayShell open={open && Boolean(activeConnection && activeModel)} kind="dialog" size="md" onClose={onClose} data-testid="demo-cloud-use"
     title={t('选择使用这个模型的应用', 'Choose an app for this model')}>
-    <div className="cloud-form">
-      <p className="cloud-model-token"><Cloud size={16} />{model.label}</p>
-      {model.capabilities.length > 1 ? <label className="cloud-field">{t('能力', 'Capability')}<select value={cap} onChange={e => { setCap(e.target.value); setQuery(''); }}>
-        {model.capabilities.map(id => <option key={id} value={id}>{capabilityLabel(id, demo)}</option>)}
-      </select></label> : <small>{capabilityLabel(cap, demo)}</small>}
-      {owners.length > 6 && <SearchField value={query} onChange={e => setQuery(e.currentTarget.value)} onClear={() => setQuery('')}
-        aria-label={t('搜索应用或智能体配置', 'Search apps or agent configuration')} placeholder={t('搜索应用或智能体配置', 'Search apps or agent configuration')} />}
-      <div className="cloud-owner-list">{visible.map(owner => {
-        const icon = demo.apps.items.find(app => app.id === owner.id)?.iconSrc;
-        return <button type="button" key={owner.id} onClick={() => onChoose({ owner: owner.id, capability: cap, connectionId: connection.id, model: model.id })}>
-          {icon ? <img src={icon} alt="" /> : owner.id === 'local-agent' ? <Bot /> : <span>{owner.name.slice(0, 1)}</span>}
-          <strong>{owner.name}</strong><ArrowRight size={15} />
-        </button>;
-      })}</div>
-      {!visible.length && <p className="cloud-empty"><Search size={16} /> {t('没有匹配的使用方。', 'No matching consumers.')}</p>}
-      <p className="cloud-muted">{t('先选择要用于何处，下一步再确认模型并保存。此处不会发起 AI 请求。', 'Choose where to use it. Review and save the model in the next step. No AI request is sent here.')}</p>
-      <Button size="sm" tone="ghost" onClick={onClose}>{t('取消', 'Cancel')}</Button>
-    </div>
+    {activeConnection && activeModel ? (
+      <div className="cloud-form">
+        <p className="cloud-model-token"><Cloud size={16} />{activeModel.label}</p>
+        {activeModel.capabilities.length > 1 ? <label className="cloud-field">{t('能力', 'Capability')}<select value={effectiveCap} onChange={e => { setCap(e.target.value); setQuery(''); }}>
+          {activeModel.capabilities.map(id => <option key={id} value={id}>{capabilityLabel(id, demo)}</option>)}
+        </select></label> : <small>{capabilityLabel(effectiveCap, demo)}</small>}
+        {owners.length > 6 && <SearchField value={query} onChange={e => setQuery(e.currentTarget.value)} onClear={() => setQuery('')}
+          aria-label={t('搜索应用或智能体配置', 'Search apps or agent configuration')} placeholder={t('搜索应用或智能体配置', 'Search apps or agent configuration')} />}
+        <div className="cloud-owner-list">{visible.map(owner => {
+          const icon = demo.apps.items.find(app => app.id === owner.id)?.iconSrc;
+          return <button type="button" key={owner.id} onClick={() => onChoose({ owner: owner.id, capability: effectiveCap, connectionId: activeConnection.id, model: activeModel.id })}>
+            {icon ? <img src={icon} alt="" /> : owner.id === 'local-agent' ? <Bot /> : <span>{owner.name.slice(0, 1)}</span>}
+            <strong>{owner.name}</strong><ArrowRight size={15} />
+          </button>;
+        })}</div>
+        {!visible.length && <p className="cloud-empty"><Search size={16} /> {t('没有匹配的使用方。', 'No matching consumers.')}</p>}
+        <p className="cloud-muted">{t('先选择要用于何处，下一步再确认模型并保存。此处不会发起 AI 请求。', 'Choose where to use it. Review and save the model in the next step. No AI request is sent here.')}</p>
+        <Button size="sm" tone="ghost" onClick={onClose}>{t('取消', 'Cancel')}</Button>
+      </div>
+    ) : null}
   </OverlayShell>;
 }

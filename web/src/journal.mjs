@@ -1,8 +1,9 @@
 import { folioPath } from './folio.mjs'
-import { guestShelf, webLaunch } from './first-task.mjs'
+import { homeShowcase, webLaunch } from './first-task.mjs'
+import { homeFacade, lab } from './experiences.mjs'
+import { routesPanel } from './access.mjs'
 import { fieldnotes } from './fieldnotes.mjs'
 import { taskList } from './activities.mjs'
-import { launch } from './experiences.mjs'
 import {
   read,
   baseline,
@@ -151,34 +152,34 @@ export function collection(c) {
   }
 }
 export function discover() {
-  const title = t('随处都是起点。', 'Start anywhere.'),
+  const title = t('专题、短篇与漫游', 'Stories, walks & reading'),
     desc = t(
-      '找一款软件、遇见一个角色，或读一篇关于未来的长文。',
-      'Find an app, meet a character or settle in for a long read.',
+      '沿着专题认识角色与世界，读一则互动短篇，或翻开关于工具与延续的长文。',
+      'Follow editorial walks across worlds and characters, read interactive fiction, or settle in for a long essay.',
     )
   return {
     path: 'discover',
     title: labels.discover,
     desc,
     body: `<section class="wrap block discover-intro">
- <div><h1>${title}</h1><form action="${url('search')}" class="discover-search">${field(t('搜应用、角色、世界或能力', 'Search apps, people, worlds or capabilities'))}<button class="circle" aria-label="${labels.search}">${I('right')}</button></form>
- <div class="tags">${join(['apps', 'home', 'characters', 'worlds', 'capabilities'], (k) => link(k, k === 'home' ? 'Nimi Home' : labels[k], 'tag'))}</div></div>
+ <div><span class="eyebrow">${t('专题与阅读', 'Stories & reading')}</span><h1>${title}</h1><p class="deck">${desc}</p>
+ <div class="tags">${join(['worlds', 'characters', 'create', 'apps', 'philosophy'], (k) => link(k, labels[k], 'tag'))}</div></div>
  <div class="fan">${join(['characters/ye-xiaoman', 'characters/wen-xi', 'characters/leng-qi'], (k) => `<a href="${url(k)}">${img(all[k].art, all[k].name, '', true)}</a>`)}</div></section>
- <div class="wrap block tasks" id="tasks">${section(t('今天想做什么？', 'What are you working on?'), line('apps'))}
- ${taskList()}</div>
  <section class="wash"><div class="wrap block">${section(t('三条散步路线', 'Three walks to take'))}${tiles(collections())}</div></section>
  <div class="wrap block">${section(t('坐下来读一读', 'Settle in to read'))}
  ${row(folioPath, t('最后一架纸飞机', 'The last paper plane'), t('改一页毕业纪念册，把它带到没有网络的地方接着写。', 'Edit a yearbook page and keep working on it offline.'), t('互动作品', 'Interactive'))}
  ${row('works/bookshop', t('读一则互动短篇', 'Read a short story'), t('《书店的最后一盏灯》 · Nimi 网站原创', 'The Bookshop’s Last Light · A Nimi Web original'), t('作品', 'Story'))}
  ${row('philosophy', t('想想为什么工具应当可换', 'Consider what should outlive a tool'), labels.philosophy, t('原文', 'Essay'))}
- </div>`,
+ </div>
+ <div class="wrap block tasks" id="tasks">${section(t('按场景找应用', 'Find apps by task'), line('apps', t('进入应用商店', 'Open app catalog')))}
+ ${taskList()}</div>`,
   }
 }
 export function home() {
   const name = t('Nimi · 让 AI 真正属于你', 'Nimi · Make AI truly yours')
   const desc = t(
-    'Nimi 是运行在你电脑上的个人 AI 系统。在 Nimi Home 准备好模型，就可以在不同应用里使用它，也可以和你的 AI 伙伴相处。',
-    'Nimi is a personal AI system for your computer. Set up models in Nimi Home, reuse them across apps, and stay with your AI companions.',
+    '装在你电脑上的个人 AI 中心。配一次本地或云端模型，就能一键安装并使用几十款开源与原生 AI 应用，也能和你的 AI 伙伴日常聊天。',
+    'A personal AI home on your computer. Set up a local or cloud model once, install dozens of open-source AI apps, and stay with your AI companions.',
   )
   const names = {
     lang,
@@ -196,34 +197,34 @@ export function home() {
   const intro = t('让 <b>AI</b> 真正<br>属于<span>你', 'Make AI<br>truly <span>yours')
   const pillars = [
     [
-      t('01 · 共用模型', '01 · Shared models'),
-      t('模型集中准备，按能力复用。', 'Set up models once. Reuse across compatible apps.'),
+      t('一次配好，多款复用', 'Configure once, reuse everywhere'),
+      t('文本、图像、语音到音乐，跨应用共用模型', 'One model setup across text, image, speech and music'),
       t(
-        '在 Nimi Home 配好本地模型或云服务后，需要同一能力的兼容应用（如 Open Notebook 与 NoteGen 共用文字模型）可在分别授权后直接选用，不必重复下载本地模型或到处填写密钥。',
-        'Configure a local model or cloud service in Nimi Home. Compatible apps that need the same capability—such as Open Notebook and NoteGen sharing a text model—can use it after separate approval, without redownloading or retyping keys.',
+        '在电脑上装一个免费本地模型，或填一次自己的云端接口。之后装笔记、画图、会议转写或做音乐的软件，直接复用同一套能力，不用到处重复下载和填密钥。',
+        'Download a local model or connect your cloud service once in Nimi Home. Notes, diagrams, meeting transcripts and music apps reuse it without repeated keys or setup.',
       ),
-      'home#reuse',
-      t('比较两款应用如何共用模型', 'Check model reuse across two apps'),
+      [
+        ['platform#switch', t('看看本地与云端怎样切换', 'Compare local & cloud routing')],
+        ['home#reuse', t('看看两款软件怎样共用模型', 'See how two apps share a model')],
+      ],
     ],
     [
-      t('02 · 本机与权限', '02 · Local host & grants'),
-      t('本机运行，权限按项管理。', 'Local host, explicit per-app grants.'),
+      t('默认本机，权限清晰', 'Local by default, clear permissions'),
+      t('装在自己电脑，每项权限逐一批准', 'Runs on your computer, with revocable permissions'),
       t(
-        '桌面应用通过 Nimi Home 安装并单独授权；使用本地模型时推理在主电脑完成（选云服务时请求会发往服务商）。网络可直连时，经批准的网页应用也可连接主电脑，权限随时可撤回。',
-        'Install and approve desktop apps individually in Nimi Home. Local models run on your computer (cloud services receive requests you send). Over a direct network path, approved web apps can connect to your host PC, and grants stay revocable.',
+        '所有桌面应用通过 Nimi Home 一键安装并单独授权，用完随时可以撤回。出门在外，也可以安全连回自己的电脑继续刚才的工作。',
+        'Install and approve each desktop app individually in Nimi Home, and revoke access anytime. Away from your desk, connect back to your computer over a direct link.',
       ),
-      'platform#permission',
-      t('了解授权与运行机制', 'How permissions work'),
+      [['platform#permission', t('试试逐项批准与撤回权限', 'Try granting & revoking permissions')]],
     ],
     [
-      t('03 · 伙伴与延续', '03 · Companions & continuity'),
-      t('工具会换，记录与作品由你掌握。', 'Tools change. Keep control of your work.'),
+      t('记忆与伙伴留给自己', 'Your memories & companions stay yours'),
+      t('既装干活的软件，也住着 AI 伙伴', 'One local home for tools and AI companions'),
       t(
-        '在 Home 直接和 AI 伙伴相处，长期记忆可随时查阅、更正或忘掉（使用云模型时相关记忆可能发往服务商）。优先把文档与导出留在手里，换模型或换工具时不必从零开始。',
-        'Chat with AI companions in Home with memories you can inspect, edit or remove (cloud models may receive relevant memories). Keep exportable files in your hands so changing models or tools does not lock you in.',
+        '同一台电脑上的本机模型与可控记忆，既装干活的软件，也住着长期陪伴你的 AI 伙伴。笔记、作品与伙伴记忆都留在自己手里，随时可查看、导出或更正。',
+        'The same local models and controllable memory on your computer run your everyday tools and hold space for AI companions over time—inspect, export or edit what is kept anytime.',
       ),
-      'home#companion',
-      t('了解伙伴与本机记忆', 'Companions & memory'),
+      [['home#companion', t('了解伙伴与记忆', 'Companions & memory')]],
     ],
   ]
   return {
@@ -233,44 +234,49 @@ export function home() {
     cls: 'front',
     body: `<section id="coast">
  ${scene}<div class="intro wrap"><h1>${intro}<svg viewBox="0 0 250 32" preserveAspectRatio="none" aria-hidden="true"><path d="M5 26Q99 2 231 9L152 22Q201 15 245 22"/></svg></span>${t('。', '.')}</h1>
- <p>${t('Nimi 是运行在你电脑上的个人 AI 系统。<br>在 Nimi Home 准备好模型，就可以在不同应用里使用它，<br>也可以和你的 AI 伙伴相处。', 'Nimi is a personal AI system for your computer. Set up a model in Nimi Home, use it across independent apps, and stay with your AI companions.')}</p>
- <div class="actions">${pill('download', t('下载 Nimi Home', 'Download Nimi Home'), 'download', 'to-desktop')}${pill('#in-browser', t('先用网页应用', 'Try web apps'), 'down', 'to-web')}${launch('home', t('试玩 Nimi Home', 'Try Nimi Home'), 'pill outline')}</div>
- <small>${t('Home ' + baseline.home + ' Beta · Apple 芯片 Mac（macOS 26+）或 Windows x64', 'Home ' + baseline.home + ' beta · Apple silicon (macOS 26+) or Windows x64')}</small></div>
+ <p>${t('装在你电脑上的个人 AI 中心。<br>配一次模型，就能装几十款开源与原生 AI 应用，<br>也能和属于你的 AI 伙伴日常聊天。', 'A personal AI home on your computer. Set up a local or cloud model once, run dozens of open-source AI apps, and chat with your own AI companions.')}</p>
+ <div class="actions">${pill('download', t('下载 Nimi Home', 'Download Nimi Home'), 'download', 'to-desktop')}${pill('#home-preview', t('体验桌面界面', 'Explore desktop'), 'down', 'to-web')}${pill('apps', t('浏览应用', 'Browse apps'), 'right', 'outline')}</div>
+ <small>${t('免费开源 · 支持 macOS 与 Windows · Home ' + baseline.home + ' Beta', 'Free & open source · macOS & Windows · Home ' + baseline.home + ' beta')} · <a href="${url('home#desktop')}">${t('查看 Nimi Home 界面演示', 'Nimi Home UI tour')}</a></small></div>
  <div class="weather wide"><button class="shift" aria-label="${t('切换到夜晚', 'Nightfall')}" aria-pressed="false">${I('sun')}${I('moon')}</button></div></section>
  <script type="application/json" id="screen-map">${read('src/screen.json')}</script>
- <div class="front-start">${guestShelf(apps)}</div>
+ ${homeFacade()}
+ <div class="front-start">${homeShowcase(apps)}</div>
+ ${lab({ home: true })}
  <section class="wrap block why-nimi" id="why-nimi">
- ${section(t('为什么使用 Nimi？', 'Why Nimi?'), line('home', t('了解 Nimi Home', 'Explore Nimi Home')))}
- <div class="grid why-grid">${join(pillars, ([kicker, heading, body, target, label]) => `<article><span class="eyebrow">${kicker}</span><h3>${heading}</h3><p>${body}</p>${line(target, label)}</article>`)}</div>
+ ${section(t('为什么通过 Nimi Home 来用这些软件？', 'Why run your apps through Nimi Home?'), line('download', t('下载 Nimi Home', 'Download Nimi Home')))}
+ <div class="grid why-grid">${join(pillars, ([kicker, heading, body, links]) => `<article><span class="eyebrow">${kicker}</span><h3>${heading}</h3><p>${body}</p><div class="pillar-links">${join(links, ([target, label]) => line(target, label))}</div></article>`)}</div>
  </section>
- <section class="wash"><div class="wrap block" id="discover">${section(t('伙伴、世界与创造', 'Companions, worlds & craft'), line('worlds', t('浏览伙伴与世界', 'Explore worlds')))}
+ <section class="wash"><div class="wrap block" id="discover">${section(t('不止是工具：伙伴与世界', 'Beyond tools: companions & worlds'), line('worlds', t('浏览伙伴与世界', 'Explore worlds')))}
  ${tiles(
-   ['apps/open-notebook', 'characters/wen-xi', 'apps/odd-bureau'].map((key, i) => {
+   ['characters/wen-xi', 'worlds/whalebone-post', 'characters/heguan'].map((key, i) => {
      const obj = all[key]
      return {
        ...obj,
-       art: i ? obj.art : obj.hero,
        line: [
-         t(
-           '西岸 18 只，东岸 11 只。看看 Open Notebook 怎样整理一张观测图。',
-           '18 on one bank, 11 on the other. See how Open Notebook reads a field figure.',
-         ),
          t(
            '辞掉投行的工作来海边休息，没忍住，给海鸥做了张报表。',
            'She came to escape investment banking. She ended up making spreadsheets for seagulls.',
          ),
-         obj.line,
+         t(
+           '雾峡灯塔旁的一间邮局，允许你把一封信搁上十年再寄出。',
+           'A coastal post office beside the lighthouse where a letter can wait ten years.',
+         ),
+         t(
+           '在海岛小屋里慢慢画砖的陶偶伙伴，有自己的作息和声音。',
+           'A glazed potter companion with their own daily rhythm and voice.',
+         ),
        ][i],
      }
    }),
    'featured',
  )}
- <div class="actions">${line('create', t('开始创作卡片', 'Start creating'))}${line('developers', t('开发者接入', 'For developers'))}${line('discover', t('更多专题与作品', 'More stories & works'))}</div></div></section>
+ <div class="actions">${line('home#companion', t('了解伙伴与记忆', 'Companions & memory'))}${line('discover', t('更多专题与阅读', 'Stories & reading'))}</div></div></section>
  <section class="dusk" id="future"><div class="stars"></div><div class="wrap split block"><div><span class="eyebrow">${t('Nimi 的愿景', 'Our vision')}</span>
  <h2>${t('十年后，<br>在那间书店见。', 'Meet me at the bookshop in ten years.')}</h2>
  <p>${t('想象你在一座虚构的城市开了间书店。一位陌生作者笔下的角色来做店员。你们一起办过一次展览。十年后，电脑、模型、看展的软件都换过了，店还在。你们各自记得那一天，记得的细节却不太一样。', 'Imagine opening a bookshop in a fictional city. Someone else’s character works behind the counter. Together you put on an exhibition. Ten years later the computers, models and software have changed. The shop is still there. You both remember that day, though you remember different things.')}</p>
  <p>${t('这样的世界还在远方。我们希望人的作品、创作者的心血、AI 伙伴自己的经历，都有机会延续。', 'There’s a long way to go. We want a world where your work, a creator’s craft and an AI companion’s experiences can all endure.')}</p>
- <div class="actions">${pill('works/bookshop', t('读一则书店短篇', 'Read the short story'))}${line('about', t('为什么做 Nimi', 'Why Nimi'))}</div></div>${art('bookshop')}</div></section>`,
+ <div class="actions">${pill('download', t('下载 Nimi Home', 'Download Nimi Home'), 'download')}${line('works/bookshop', t('读一则书店短篇', 'Read the short story'))}${line('about', t('为什么做 Nimi', 'Why Nimi'))}</div></div>${art('bookshop')}</div></section>
+ ${routesPanel()}`,
   }
 }
 export function fiction() {

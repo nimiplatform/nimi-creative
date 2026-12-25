@@ -5,18 +5,21 @@ import { NimiMotionProvider } from '@nimiplatform/kit/ui'
 import { DemoErrorBoundary } from '../apps/web/src/landing/components/demo-error-boundary'
 import '../apps/web/src/foundation.css'
 import './window.css'
-import { query, lang, send, exit } from './frame'
+import { query, lang, exit } from './frame'
 const WindowBody = lazy(() => (query.has('cap') ? import('./lab') : import('./workspace')))
 function Experience() {
   useEffect(() => {
-    send('ready')
     function cancel(e: KeyboardEvent) {
-      if (
-        e.key === 'Escape' &&
-        !e.defaultPrevented &&
-        !document.querySelector('[role=dialog],dialog[open],[role=listbox]')
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      const blockers = document.querySelectorAll(
+        '[role=dialog],dialog[open],[role=listbox],[data-demo-nested-dialog],[role=menu],[data-demo-app-id]',
       )
-        exit()
+      for (const el of blockers) {
+        if (el.getAttribute('data-state') === 'closed') continue
+        if (el.closest('[aria-hidden="true"]')) continue
+        return
+      }
+      exit()
     }
     window.addEventListener('keydown', cancel)
     return () => window.removeEventListener('keydown', cancel)

@@ -3,7 +3,7 @@ description: "第一次安装 Nimi Home。Nimi Home 0.4.0 Beta 使用指南。"
 ---
 # 第一次安装 Nimi Home
 
-在准备运行 AI 的那台电脑上安装。第一次需要联网和 Nimi 账号。使用手机或平板时，可以先[试用开放访客功能的网页应用](https://nimi.ai/zh/apps/?platform=guest#browse)。
+在准备运行 AI 的那台电脑上安装。第一次需要联网和 Nimi 账号。使用手机或平板时，可以先[打开网页直开应用](https://nimi.ai/zh/apps/?platform=guest#browse)。
 
 ## 选择正确的安装包 {#device}
 

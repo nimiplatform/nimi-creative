@@ -36,14 +36,25 @@ try {
           await p.setViewportSize(
             l === 'zh' ? { width: 1320, height: 838 } : { width: 390, height: 844 },
           )
-          const win = p.frameLocator('.preview-dialog iframe')
-          if (item.type === 'cap') {
+          const isCap = item.type === 'cap'
+          const hostSel = isCap ? '.preview-dialog' : '[data-home-stage]'
+          const win = p.frameLocator(
+            isCap ? '.preview-dialog iframe' : '[data-home-stage] iframe.live',
+          )
+          if (isCap) {
             await p.goto(base + '/' + l + '/capabilities/', { waitUntil: 'domcontentloaded' })
-            await p.locator('[data-try="' + id + '"]').first().click()
+            const trigger = p.locator('[data-try="' + id + '"]').first()
+            await trigger.waitFor({ state: 'attached' })
+            await trigger.evaluate((el) => {
+              for (let cur = el.closest('details'); cur; cur = cur.parentElement?.closest('details')) {
+                cur.open = true
+              }
+            })
+            await trigger.click()
             await win.locator('[data-sample="' + id + '"]').waitFor()
           } else if (item.type === 'home') {
-            await p.goto(base + '/' + l + '/home/', { waitUntil: 'domcontentloaded' })
-            await p.locator('[data-try="home"]').first().click()
+            await p.goto(base + '/' + l + '/home/#desktop', { waitUntil: 'domcontentloaded' })
+            await p.locator('[data-home-stage]').scrollIntoViewIfNeeded()
             await win.locator('.demo-home-frame').waitFor()
           } else {
             await p.goto(base + '/' + l + '/home/?try=home&app=' + encodeURIComponent(id), {
@@ -52,7 +63,7 @@ try {
             await win.locator('[data-demo-app-id="' + id + '"]').waitFor()
           }
           await win.locator('.tour-load-state').waitFor({ state: 'detached' })
-          await p.locator('.preview-dialog .warming').waitFor({ state: 'detached' })
+          await p.locator(hostSel + ' .warming').waitFor({ state: 'detached' })
           if (!(await win.locator('#root').evaluate((n) => n.innerText.trim().length > 12)))
             errors.push('empty')
           if (
@@ -61,8 +72,10 @@ try {
               .evaluate(() => document.documentElement.scrollWidth - innerWidth > 2)
           )
             errors.push('width')
-          await p.locator('[data-end]').click()
-          await p.waitForURL((u) => !u.searchParams.has('try'))
+          if (isCap) {
+            await p.locator('[data-end]').click()
+            await p.waitForURL((u) => !u.searchParams.has('try'))
+          }
         } catch (e) {
           errors.push(e.message.slice(0, 140))
         }

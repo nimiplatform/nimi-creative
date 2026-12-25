@@ -50,7 +50,7 @@
      "p",
      {},
      [
-      "发布状态更新于 2026 年 12 月 13 日"
+      "发布状态更新于 2026 年 12 月 23 日"
      ]
     ]
    ]
@@ -805,7 +805,7 @@
         [
          "a",
          {
-          "href": "https://docs.nimi.ai"
+          "href": "https://docs.nimi.ai/zh/"
          },
          [
           "文档",
@@ -813,7 +813,7 @@
            "span",
            {},
            [
-            "https://docs.nimi.ai"
+            "https://docs.nimi.ai/zh/"
            ]
           ]
          ]

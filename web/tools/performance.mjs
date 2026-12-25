@@ -51,7 +51,7 @@ try {
         )
         await page.goto(base + '/' + path)
         let previewMs
-        if (path.includes('try=home') || path.endsWith('#lab')) {
+        if (path.includes('try=home') || path.endsWith('#lab') || path.endsWith('#desktop')) {
           // Check each frame instead of including the driver's exponential retry delays.
           await page.waitForFunction(
             (selector) => {
@@ -61,7 +61,9 @@ try {
                 !document.querySelector('.warming')
               )
             },
-            path.includes('try=home') ? '.demo-home-frame' : '[data-sample]',
+            path.includes('try=home') || path.endsWith('#desktop')
+              ? '.demo-home-frame'
+              : '[data-sample]',
             { timeout: 9000 },
           )
           previewMs = await page.evaluate(() => Math.round(performance.now()))

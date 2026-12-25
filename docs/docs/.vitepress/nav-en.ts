@@ -1,7 +1,7 @@
 import type { DefaultTheme } from 'vitepress';
 
 export const navEn: DefaultTheme.NavItem[] = [
-  { text: 'Use Home', link: '/guide/install', activeMatch: '^/(guide|desktop|avatar)/' },
+  { text: 'Nimi Home', link: '/guide/install', activeMatch: '^/(guide|desktop|avatar)/' },
   {
     text: 'Build',
     items: [

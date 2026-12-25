@@ -1,10 +1,11 @@
-import { ArrowLeft, ArrowRight, Check, PanelLeft, Send, X } from 'lucide-react';
-import { DemoHomeSurface, DemoMessages } from './demo-home.js';
-import { cn } from '@nimiplatform/kit/ui';
+import { ArrowLeft, ArrowRight, PanelLeft, Send, X } from 'lucide-react';
+import { DemoHomeSurface, DemoMessages, DemoMessagesDrawer, DemoQuickJumpModal } from './demo-home.js';
+import { AnimatePresence, cn, motion, useNimiReducedMotion } from '@nimiplatform/kit/ui';
 import {
   DemoAppsSurface,
   DemoCloudSetup,
   DemoCloudSurface,
+  DemoConnectSurface,
   DemoDiagnosticsSurface,
   DemoDownloadsSurface,
   DemoExploreSurface,
@@ -111,9 +112,13 @@ export function HeroDemoView({ expanded, windowTitle, windowActions, windowClose
     addExplorePartner,
     submitTo,
   } = useHeroDemoSession();
+  const reducedMotion = useNimiReducedMotion() || preferences.reducedMotion;
   const [continuityMode, setContinuityMode] = useState<'zhiyu' | 'home'>('home');
   const [guideDismissed, setGuideDismissed] = useState(false);
   const [completedHandoff, setCompletedHandoff] = useState(false);
+  const [quickJumpOpen, setQuickJumpOpen] = useState(false);
+  const [messagesDrawerOpen, setMessagesDrawerOpen] = useState(false);
+  const [chatVisited, setChatVisited] = useState(false);
   const focusChatComposer = useRef(false);
   const chatSurfaceRef = useCallback((node: HTMLDivElement | null) => {
     if (!node || !focusChatComposer.current) return;
@@ -122,6 +127,7 @@ export function HeroDemoView({ expanded, windowTitle, windowActions, windowClose
   }, []);
   const [navigating, startNavigation] = useTransition();
   const handleNavigate = useCallback((nextSurface: HeroDemoSurface, target?: string) => {
+    if (nextSurface === 'chat') setChatVisited(true);
     startNavigation(() => {
       navigate(nextSurface, target);
       onSurfaceNavigate?.();
@@ -130,10 +136,28 @@ export function HeroDemoView({ expanded, windowTitle, windowActions, windowClose
 
   const activeSurface = surfaceOverride ?? surface;
   const showInlineZhiyu = Boolean(continuitySwitcher && continuityMode === 'zhiyu');
+  const inlineAppActive = Boolean(inlinePreview && preview);
+
   useLayoutEffect(() => {
     // A visitor can leave chat while its first download is still pending.
     if (activeSurface !== 'chat' || showInlineZhiyu) focusChatComposer.current = false;
   }, [activeSurface, showInlineZhiyu]);
+
+  // Global Ctrl+K / Cmd+K Quick Jump listener inside the Nimi Home window.
+  useEffect(() => {
+    if (showInlineZhiyu) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        event.stopPropagation();
+        setMessagesDrawerOpen(false);
+        setQuickJumpOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showInlineZhiyu]);
+
   const activeContinuityTab: 'zhiyu' | 'home-chat' | 'home-overview' = showInlineZhiyu
     ? 'zhiyu'
     : activeSurface === 'chat' && selectedChatTargetId === continuitySwitcher?.partnerId
@@ -168,10 +192,6 @@ export function HeroDemoView({ expanded, windowTitle, windowActions, windowClose
     const timer = window.setTimeout(() => setGuideDismissed(true), 5500);
     return () => window.clearTimeout(timer);
   }, [showHeroGuide, heroGuideStep]);
-
-  if (inlinePreview && preview) return <DemoAppPreview opened={preview} inline
-    guiding={guideStep !== undefined} apps={demo.apps} preview={demo.appPreview}
-    onClose={closePreview} onBody={onPreviewBody} />;
 
   const effectiveWindowTitle = showInlineZhiyu && continuitySwitcher
     ? continuitySwitcher.zhiyuWindowTitle
@@ -214,6 +234,24 @@ export function HeroDemoView({ expanded, windowTitle, windowActions, windowClose
       continuitySwitcher.sampleReply,
     );
   };
+
+  const openAppFromSurface = useCallback((appId: string) => {
+    if (continuitySwitcher && appId === 'nimi.zhiyu') openZhiyu();
+    else openPreview(appId, appId === 'nimi.zhiyu' ? 'companion' : undefined);
+  }, [continuitySwitcher, openPreview]);
+
+  const openChatFromHome = useCallback((id: string, text?: string, reply?: string) => {
+    if (text && id.startsWith('human:')) {
+      setComposerDrafts(previous => ({ ...previous, [id]: text }));
+    } else if (text) {
+      const fallbackReply = demo.appPreview.locale === 'zh'
+        ? '这是浏览器里的 Nimi Home 界面演示，不连接你的电脑或真实模型。下载安装 Nimi Home 后，你的提问会直接交给自己选定的本地或云端模型回答；现在可以先点左侧「应用」、「AI 能力」或「云服务」逛逛桌面端界面。'
+        : 'This is an interactive UI tour in your browser—no real models are connected. In the desktop Nimi Home app, your message goes straight to your chosen local or cloud model. Explore Apps, AI Capabilities, or Cloud Services on the left to see how it fits together.';
+      submitTo(id, { text }, reply ?? fallbackReply);
+    }
+    focusChatComposer.current = true;
+    handleNavigate('chat', id);
+  }, [demo.appPreview.locale, handleNavigate, setComposerDrafts, submitTo]);
 
   const continuityBar = continuitySwitcher ? (
     <div className="story-continuity-bar" data-testid="hero-continuity-bar">
@@ -307,11 +345,15 @@ export function HeroDemoView({ expanded, windowTitle, windowActions, windowClose
     </div>
   ) : null;
 
+  const unreadMessagesCount = messages.filter(item => item.unread).length;
+  const surfaceTransition = { duration: reducedMotion ? 0 : 0.12, ease: [0.2, 0, 0, 1] as const };
+  const appOverlayTransition = { duration: reducedMotion ? 0 : 0.18, ease: [0.2, 0, 0, 1] as const };
+
   const windowFrame = (
     <div
-      className={cn('hero-demo-frame demo-home-frame', expanded && 'flex h-full min-h-0 flex-col')}
+      className={cn('hero-demo-frame demo-home-frame relative', expanded && 'flex h-full min-h-0 flex-col')}
       data-demo-overview={activeSurface === 'home' && !showInlineZhiyu ? true : undefined}
-      data-demo-stage={!showInlineZhiyu && (activeSurface === 'home' || activeSurface === 'explore') ? activeSurface : undefined}
+      data-demo-stage={!showInlineZhiyu ? activeSurface : undefined}
       data-demo-owns-scroll="true"
       data-demo-interactive="true"
       data-demo-theme={preferences.theme}
@@ -356,159 +398,241 @@ export function HeroDemoView({ expanded, windowTitle, windowActions, windowClose
           </Suspense>
         </div>
       ) : (
-        <>
-      <DemoWindowHeader
-        title={effectiveWindowTitle}
-        iconSrc={effectiveWindowIcon}
-        close={windowClose}
-        navigation={<>
-          <button
-            type="button"
-            className="demo-icon-button"
-            aria-label={demo.home.back}
-            disabled={position === 0}
-            onClick={() => goHistory(-1)}
+        <div className="demo-shell-underlay flex min-h-0 flex-1 flex-col" inert={inlineAppActive || undefined}>
+          <DemoWindowHeader
+            title={effectiveWindowTitle}
+            iconSrc={effectiveWindowIcon}
+            close={windowClose}
+            navigation={<>
+              <button
+                type="button"
+                className="demo-icon-button"
+                aria-label={demo.home.back}
+                disabled={position === 0}
+                onClick={() => goHistory(-1)}
+              >
+                <ArrowLeft size={17} />
+              </button>
+              <button
+                type="button"
+                className="demo-icon-button"
+                aria-label={demo.appPreview.locale === 'zh' ? '前进' : 'Forward'}
+                disabled={position === history.length - 1}
+                onClick={() => goHistory(1)}
+              >
+                <ArrowRight size={17} />
+              </button>
+              <button
+                type="button"
+                className="demo-icon-button demo-sidebar-toggle"
+                aria-label={demo.appPreview.locale === 'zh' ? '切换侧栏' : 'Toggle sidebar'}
+                aria-pressed={sidebar}
+                onClick={() => setSidebar(!sidebar)}
+              >
+                <PanelLeft size={17} />
+              </button>
+            </>}
           >
-            <ArrowLeft size={17} />
-          </button>
-          <button
-            type="button"
-            className="demo-icon-button"
-            aria-label={demo.appPreview.locale === 'zh' ? '前进' : 'Forward'}
-            disabled={position === history.length - 1}
-            onClick={() => goHistory(1)}
-          >
-            <ArrowRight size={17} />
-          </button>
-          <button
-            type="button"
-            className="demo-icon-button demo-sidebar-toggle"
-            aria-label={demo.appPreview.locale === 'zh' ? '切换侧栏' : 'Toggle sidebar'}
-            aria-pressed={sidebar}
-            onClick={() => setSidebar(!sidebar)}
-          >
-            <PanelLeft size={17} />
-          </button>
-        </>}
-      >
-        {windowHeaderChildren}
-      </DemoWindowHeader>
-      <div className="px-3 pt-2 md:hidden">
-        <DemoSurfaceSwitcher demo={demo} surface={activeSurface} onSelect={handleNavigate} />
-      </div>
-      <div
-        className={
-          expanded
-            ? 'demo-window-body flex min-h-0 flex-1'
-            : 'demo-window-body flex h-[520px] md:h-[620px] lg:h-[min(720px,80vh)] xl:h-[min(780px,82vh)] 2xl:h-[min(840px,84vh)]'
-        }
-      >
-        {sidebar && (
-          <div className="hidden md:flex">
-            <DemoRail demo={demo} surface={activeSurface} onSelect={handleNavigate} />
+            {windowHeaderChildren}
+          </DemoWindowHeader>
+          <div className="demo-mobile-nav-wrap md:hidden">
+            <DemoSurfaceSwitcher demo={demo} surface={activeSurface} onSelect={handleNavigate} />
           </div>
-        )}
-        <div className="demo-window-content min-w-0 flex-1" aria-busy={navigating || undefined} inert={navigating}>
-          <Suspense
-            fallback={<div className="tour-load-state" aria-busy="true">{demo.nav[activeSurface]}</div>}
+          <div
+            className={
+              expanded
+                ? 'demo-window-body flex min-h-0 flex-1'
+                : 'demo-window-body flex h-[520px] md:h-[620px] lg:h-[min(720px,80vh)] xl:h-[min(780px,82vh)] 2xl:h-[min(840px,84vh)]'
+            }
           >
-            <div
-              key={`${homeRevision}:${activeSurface}:${activeSurface === 'explore' || activeSurface === 'chat' ? '' : current.target ?? ''}`}
-              ref={activeSurface === 'chat' ? chatSurfaceRef : undefined}
-              data-demo-surface
-              className="demo-surface-enter h-full min-h-0"
-            >
-              {activeSurface === 'home' && (
-                <DemoHomeSurface
+            {sidebar && (
+              <div className="hidden md:flex">
+                <DemoRail
                   demo={demo}
-                  messages={messages}
-                  openChatRef={openChatRef}
-                  partnerId={continuitySwitcher?.partnerId}
-                  guideHighlightAppId={showHeroGuide && heroGuideStep === 'open-zhiyu' ? 'nimi.zhiyu' : undefined}
-                  onOpenApp={(appId) => {
-                    if (continuitySwitcher && appId === 'nimi.zhiyu') openZhiyu();
-                    else openPreview(appId);
+                  surface={activeSurface}
+                  unreadMessages={unreadMessagesCount}
+                  hasUnreadChat={!chatVisited}
+                  messagesOpen={messagesDrawerOpen}
+                  onToggleMessages={() => {
+                    setQuickJumpOpen(false);
+                    setMessagesDrawerOpen((open) => !open);
                   }}
-                  onOpenChat={(id, text) => {
-                    if (text && id.startsWith('human:')) {
-                      setComposerDrafts(previous => ({ ...previous, [id]: text }));
-                    } else if (text) {
-                      submitTo(id, { text });
-                    }
-                    focusChatComposer.current = true;
-                    handleNavigate('chat', id);
-                  }}
-                  onNavigate={handleNavigate}
-                  onRead={readMessage}
-                  onHide={hideMessage}
+                  onSelect={handleNavigate}
                 />
-              )}
-              {activeSurface === 'chat' && (
-                <DemoSessionChat
-                  key={selectedChatTargetId === EXAMPLE_LOG ? current.view ?? 'log' : 'chat'}
-                  targetId={selectedChatTargetId}
-                  logExample={selectedChatTargetId === EXAMPLE_LOG ? riskCopy : undefined}
-                />
-              )}
-              {activeSurface === 'explore' && (
-                <DemoExploreSurface
-                  demo={demo}
-                  target={current.target}
-                  onBackToDiscovery={history[position - 1]?.target === 'characters' ? () => goHistory(-1) : undefined}
-                  onNavigate={handleNavigate}
-                  onAddPartner={addExplorePartner}
-                  onChat={(character) => {
-                    addExplorePartner(character);
-                    handleNavigate('chat', character.id);
-                  }}
-                />
-              )}
-              {activeSurface === 'apps' && (
-                <DemoAppsSurface
-                  key={current.view}
-                  apps={demo.apps}
-                  preview={demo.appPreview}
-                  onLaunch={openPreview}
-                  initialTab={current.view === 'draft' ? undefined : current.view}
-                  initialAppId={current.surface === 'apps' ? current.target : undefined}
-                />
-              )}
-              {activeSurface === 'runtime' && (current.target?.startsWith('cloud-setup/') ?
-                <DemoCloudSetup target={current.target} demo={demo} /> :
-                <DemoRuntimeSurface demo={demo} initialCapability={current.target} onNavigate={handleNavigate} />)}
-              {activeSurface === 'cloud' && <DemoCloudSurface demo={demo} target={current.target} />}
-              {activeSurface === 'integrations' && <DemoIntegrationsSurface demo={demo} target={current.target} />}
-              {activeSurface === 'messages' && (
-                <DemoMessages
-                  full
-                  demo={demo}
-                  messages={messages}
-                  onNavigate={handleNavigate}
-                  onRead={readMessage}
-                  onHide={hideMessage}
-                />
-              )}
-              {activeSurface === 'downloads' && <DemoDownloadsSurface demo={demo} onNavigate={handleNavigate} />}
-              {activeSurface === 'diagnostics' && <DemoDiagnosticsSurface demo={demo} target={current.target} />}
-              {activeSurface === 'settings' && (
-                <DemoSettingsSurface
-                  demo={demo}
-                  target={current.target}
-                  preferences={preferences}
-                  onPreferences={setPreferences}
-                  onLocale={changeLocale}
-                />
-              )}
+              </div>
+            )}
+            <div className="demo-window-content min-w-0 flex-1" aria-busy={navigating || undefined} inert={navigating || undefined}>
+              <Suspense
+                fallback={<div className="tour-load-state" aria-busy="true">{demo.nav[activeSurface]}</div>}
+              >
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={`${homeRevision}:${activeSurface}:${activeSurface === 'explore' || activeSurface === 'chat' ? '' : current.target ?? ''}`}
+                    ref={activeSurface === 'chat' ? chatSurfaceRef : undefined}
+                    data-demo-surface
+                    className="h-full min-h-0"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1, transition: surfaceTransition }}
+                    exit={{
+                      opacity: 0,
+                      position: 'absolute',
+                      inset: 0,
+                      zIndex: 0,
+                      pointerEvents: 'none',
+                      transition: surfaceTransition,
+                    }}
+                  >
+                    {activeSurface === 'home' && (
+                      <DemoHomeSurface
+                        demo={demo}
+                        messages={messages}
+                        openChatRef={openChatRef}
+                        partnerId={continuitySwitcher?.partnerId}
+                        guideHighlightAppId={showHeroGuide && heroGuideStep === 'open-zhiyu' ? 'nimi.zhiyu' : undefined}
+                        messagesOpen={messagesDrawerOpen}
+                        onOpenQuickJump={() => {
+                          setMessagesDrawerOpen(false);
+                          setQuickJumpOpen(true);
+                        }}
+                        onOpenMessages={() => {
+                          setQuickJumpOpen(false);
+                          setMessagesDrawerOpen((open) => !open);
+                        }}
+                        onOpenApp={openAppFromSurface}
+                        onOpenChat={openChatFromHome}
+                        onNavigate={handleNavigate}
+                        onRead={readMessage}
+                        onHide={hideMessage}
+                      />
+                    )}
+                    {activeSurface === 'chat' && (
+                      <DemoSessionChat
+                        key={selectedChatTargetId === EXAMPLE_LOG ? current.view ?? 'log' : 'chat'}
+                        targetId={selectedChatTargetId}
+                        logExample={selectedChatTargetId === EXAMPLE_LOG ? riskCopy : undefined}
+                      />
+                    )}
+                    {activeSurface === 'explore' && (
+                      <DemoExploreSurface
+                        demo={demo}
+                        target={current.target}
+                        onBackToDiscovery={history[position - 1]?.target === 'characters' ? () => goHistory(-1) : undefined}
+                        onNavigate={handleNavigate}
+                        onAddPartner={addExplorePartner}
+                        onChat={(character) => {
+                          addExplorePartner(character);
+                          handleNavigate('chat', character.id);
+                        }}
+                      />
+                    )}
+                    {activeSurface === 'apps' && (
+                      <DemoAppsSurface
+                        key={current.view}
+                        apps={demo.apps}
+                        preview={demo.appPreview}
+                        onLaunch={openPreview}
+                        initialTab={current.view === 'draft' ? undefined : current.view}
+                        initialAppId={current.surface === 'apps' ? current.target : undefined}
+                      />
+                    )}
+                    {activeSurface === 'runtime' && (current.target?.startsWith('cloud-setup/') ?
+                      <DemoCloudSetup target={current.target} demo={demo} /> :
+                      <DemoRuntimeSurface demo={demo} initialCapability={current.target} onNavigate={handleNavigate} />)}
+                    {activeSurface === 'cloud' && <DemoCloudSurface demo={demo} target={current.target} />}
+                    {activeSurface === 'connect' && <DemoConnectSurface demo={demo} />}
+                    {activeSurface === 'integrations' && <DemoIntegrationsSurface demo={demo} target={current.target} />}
+                    {activeSurface === 'messages' && (
+                      <DemoMessages
+                        full
+                        demo={demo}
+                        messages={messages}
+                        onNavigate={handleNavigate}
+                        onRead={readMessage}
+                        onHide={hideMessage}
+                      />
+                    )}
+                    {activeSurface === 'downloads' && <DemoDownloadsSurface demo={demo} onNavigate={handleNavigate} />}
+                    {activeSurface === 'diagnostics' && <DemoDiagnosticsSurface demo={demo} target={current.target} />}
+                    {activeSurface === 'settings' && (
+                      <DemoSettingsSurface
+                        demo={demo}
+                        target={current.target}
+                        preferences={preferences}
+                        onPreferences={setPreferences}
+                        onLocale={changeLocale}
+                      />
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </Suspense>
             </div>
-          </Suspense>
+          </div>
         </div>
-      </div>
-        </>
       )}
-      {!disablePreviewModal && (
-        <DemoAppPreview key={preview?.screen === 'discovery' ? preview.appId : undefined} opened={preview}
-          guiding={Boolean(preview?.guided) && guideStep !== undefined} apps={demo.apps} preview={demo.appPreview} onClose={closePreview}
-          onBody={onPreviewBody} caption={previewCaption} headerActions={previewHeaderActions} />
+
+      {inlinePreview && (
+        <AnimatePresence>
+          {preview && (
+            <motion.div
+              key={`inline-app:${preview.appId}`}
+              className="demo-inline-app-overlay"
+              initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.98 }}
+              animate={{ opacity: 1, scale: 1, transition: appOverlayTransition }}
+              exit={{
+                opacity: 0,
+                scale: reducedMotion ? 1 : 0.98,
+                pointerEvents: 'none',
+                transition: appOverlayTransition,
+              }}
+            >
+              <DemoAppPreview
+                opened={preview}
+                inline
+                guiding={guideStep !== undefined}
+                apps={demo.apps}
+                preview={demo.appPreview}
+                onClose={closePreview}
+                onBody={onPreviewBody}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
+
+      {!inlinePreview && !disablePreviewModal && (
+        <DemoAppPreview
+          key={preview?.screen === 'discovery' ? preview.appId : undefined}
+          opened={preview}
+          guiding={Boolean(preview?.guided) && guideStep !== undefined}
+          apps={demo.apps}
+          preview={demo.appPreview}
+          onClose={closePreview}
+          onBody={onPreviewBody}
+          caption={previewCaption}
+          headerActions={previewHeaderActions}
+        />
+      )}
+
+      {!showInlineZhiyu && (
+        <>
+          <DemoQuickJumpModal
+            open={quickJumpOpen}
+            demo={demo}
+            onNavigate={handleNavigate}
+            onOpenApp={openAppFromSurface}
+            onOpenChat={openChatFromHome}
+            onClose={() => setQuickJumpOpen(false)}
+          />
+          <DemoMessagesDrawer
+            open={messagesDrawerOpen}
+            demo={demo}
+            messages={messages}
+            onNavigate={handleNavigate}
+            onRead={readMessage}
+            onHide={hideMessage}
+            onClose={() => setMessagesDrawerOpen(false)}
+          />
+        </>
       )}
     </div>
   );

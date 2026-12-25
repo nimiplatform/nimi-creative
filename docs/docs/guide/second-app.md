@@ -17,7 +17,7 @@ You’ve just checked a source in Open Notebook. You prefer writing in NoteGen. 
 
 After the [bookstore exercise](./notebook#read), open **Nimi Center** in Open Notebook. Note the model and where it ran. If you haven’t tried either route, [get a first reply](./models#test).
 
-In Home, go to **Apps**, find [NoteGen](https://nimi.ai/en/apps/note-gen/), review the publisher and permissions, then install its desktop edition. For plain Markdown you can already edit and download a file in the guest web app. Here you’ll use AI writing on your primary computer.
+In Home, go to **Apps**, find [NoteGen](https://nimi.ai/en/apps/note-gen/), review the publisher and permissions, then install its desktop edition. For plain Markdown you can already edit and download a file in the browser-ready web app. Here you’ll use AI writing on your primary computer.
 
 ## Open Nimi Center in NoteGen {#next}
 

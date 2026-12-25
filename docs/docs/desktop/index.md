@@ -8,7 +8,7 @@ For a first install, [check the file, sign in and choose a storage folder](/guid
 
 ## Get your first reply
 
-1. [Download the desktop beta](https://github.com/nimiplatform/nimi/releases/tag/nimi%2Fv0.4.0) for an Apple Silicon Mac with macOS 26+ or a Windows x64 PC from build 10.0.19041.
+1. [Download Nimi Home](https://nimi.ai/en/download/) for an Apple Silicon Mac with macOS 26+ or a Windows x64 PC from build 10.0.19041 (or review the release record on [GitHub Releases](https://github.com/nimiplatform/nimi/releases/tag/nimi%2Fv0.4.0)).
 2. Open **Nimi Home** and select **Sign In**. Complete sign-in and any two-factor verification in the system browser. Return to Home. Your password stays in the browser and the local Runtime keeps credentials in protected storage.
 3. Open **AI Capabilities**. [Prepare a local text model or connect a cloud service](/desktop/local-ai). Cloud requests can send relevant context to the provider and incur charges.
 4. Ask a short question on the Home screen. To keep talking to a particular companion, open [a companion conversation](/desktop/conversations) instead. Home supports companion chat on its own. A separate chat or desktop display app is optional.
@@ -28,7 +28,7 @@ For a first install, [check the file, sign in and choose a storage folder](/guid
 
 ## What can I do in a browser?
 
-Sign in to [Nimi Home Web](https://nimi.ai/account) to manage your profile, friends, privacy, security, sessions, and account data, explore worlds and characters, or [open published web apps](https://nimi.ai/account/apps). Start primary-PC binding from Desktop Home, then confirm and manage it on [the Runtime page](https://nimi.ai/account/runtime).
+Sign in to [Account](https://nimi.ai/account) to manage your profile, friends, privacy, security, sessions, and account data, explore worlds and characters, or [open published web apps](https://nimi.ai/account/apps). Start primary-PC binding from Desktop Home, then confirm and manage it on [the Runtime page](https://nimi.ai/account/runtime).
 
 When remote management is configured and approved in Desktop Home, [the Runtime page](https://nimi.ai/account/runtime) lets you inspect service status, pause or resume approved sources, adjust existing app model settings or stop Runtime. Closing the browser ends only that connection. **If you stop Runtime, restart it on the computer itself.**
 

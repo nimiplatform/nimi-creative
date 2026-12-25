@@ -20,11 +20,11 @@
 
 ### 参考开源第三方适配与生态应用
 
-想找独立开发的 Nimi 应用或开源适配案例，可以按用途浏览[生态项目索引](https://github.com/nimiplatform/nimi/blob/main/README.zh-CN.md#生态实践)。要查看已审核上架的版本、支持的桌面系统和可用的网页入口，请到[应用目录](https://nimi.ai/apps)。
+想找独立开发的 Nimi 应用或开源适配案例，可以按用途浏览[生态项目索引](https://github.com/nimiplatform/nimi/blob/main/README.zh-CN.md#生态实践)。要查看已审核上架的版本、支持的桌面系统和可用的网页入口，请到[应用商店](https://nimi.ai/zh/apps/)。
 
 - **[Readest](https://github.com/nimiplatform/readest)**：电子书阅读器，桌面端通过 [`library-provider.ts`](https://github.com/nimiplatform/readest/blob/nimi/apps/readest-app/src/services/nimi/library-provider.ts) 开放本机书库，授权网页端通过 [`library-integration.ts`](https://github.com/nimiplatform/readest/blob/nimi/apps/readest-app/src/services/nimi/library-integration.ts) 跨端直读。
 - **[PDFMathTranslate](https://github.com/nimiplatform/PDFMathTranslate)**：科学论文双语 PDF 翻译，通过 [`document-provider.ts`](https://github.com/nimiplatform/PDFMathTranslate/blob/nimi/src-electron/document-provider.ts) 向其他授权应用开放文档翻译操作，并按 `consumerRef` 隔离调用方数据。
-- **[语核酱 Live2D Studio](https://github.com/nimiplatform/langcore-live2d-studio)**：独立仓库维护 [`schema_version: 2` 清单](https://github.com/nimiplatform/langcore-live2d-studio/blob/nimi/nimi.app.yaml)，并通过 [GitHub Releases](https://github.com/nimiplatform/langcore-live2d-studio/releases) 同时交付桌面包、Hosted Web 与 Storefront 资产。
+- **[语核酱 Live2D Studio](https://github.com/nimiplatform/langcore-live2d-studio)**：独立仓库维护 [`schema_version: 2` 清单](https://github.com/nimiplatform/langcore-live2d-studio/blob/nimi/nimi.app.yaml)，演示如何通过 [GitHub Releases](https://github.com/nimiplatform/langcore-live2d-studio/releases) 组织桌面包、Hosted Web 与 Storefront 资产（目前仅作仓库参考示例，尚未上架当前公开应用商店目录）。
 - **[Overtone](https://github.com/nimiplatform/nimiapp-overtone)**：本地优先的多模态音乐创作工坊，演示音乐生成、人声分轨、自动扒谱（MIDI）与参考录音换声组合。
 
 ### 参考专项功能

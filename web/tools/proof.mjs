@@ -142,7 +142,9 @@ try {
         }
         if (name === 'philosophy') await page.locator('#p5').evaluate((e) => e.scrollIntoView())
         if (['home-apps', 'home-sample', 'meet'].includes(name)) {
-          const frame = page.frameLocator('.preview-dialog iframe')
+          const frame = page.frameLocator(
+            name === 'home-apps' ? '[data-home-stage] iframe.live' : '.preview-dialog iframe',
+          )
           await frame
             .locator(name === 'meet' ? '.demo-zhiyu-discovery h2' : '.demo-home-frame')
             .first()

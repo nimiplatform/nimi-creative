@@ -7,6 +7,46 @@ export const revision = get('revision')
 export const langs = ['zh', 'en']
 export const baseline = get('baseline')
 const editions = get('editions')
+export const curation = get('curation')
+const tierOrder = { S: 0, A: 1, B: 2, C: 3 }
+const tierLookup = new Map()
+const rankLookup = new Map()
+let rankCounter = 1
+for (const tier of ['S', 'A', 'C']) {
+  for (const slug of curation.tiers[tier] || []) {
+    tierLookup.set(slug, tier)
+    rankLookup.set(slug, tierOrder[tier] * 1000 + rankCounter++)
+  }
+}
+export const isSensitiveAdult = (a) => {
+  const sp = a.technical?.safety_profile || a.web?.safety_profile
+  return !!(
+    sp?.intended_audience === 'adult' &&
+    Array.isArray(sp?.content_descriptors) &&
+    sp.content_descriptors.some((d) => ['sexual-content', 'violence'].includes(d))
+  )
+}
+export const isDesktopLessTunnel = (a) =>
+  a.pc_targets.length === 0 && a.webInfo?.mode === 'pc-app-tunnel'
+export function curatedApps(
+  list = apps,
+  { excludeSensitive = false, excludeTunnelOnly = false } = {},
+) {
+  return list
+    .filter(
+      (a) =>
+        (!excludeSensitive || !a.sensitiveAdult) &&
+        (!excludeTunnelOnly || !isDesktopLessTunnel(a)),
+    )
+    .slice()
+    .sort((a, b) => a.curatedRank - b.curatedRank || a.name.localeCompare(b.name, lang))
+}
+export function featuredAppsForCapability(cap, limit = 0) {
+  const matching = apps.filter((a) => a.capabilities.includes(cap))
+  const preferred = curatedApps(matching, { excludeSensitive: true, excludeTunnelOnly: true })
+  const list = preferred.length ? preferred : curatedApps(matching, { excludeSensitive: true })
+  return limit > 0 ? list.slice(0, limit) : list
+}
 const raw = revision.slugs.map((s) => get('apps/' + s))
 const ids = get('addresses')
 function stableId(type, key) {
@@ -46,14 +86,13 @@ export function select(l) {
   labels = {
     '': t('首页', 'Home'),
     tasks: t('任务指南', 'Task guides'),
-    play: t('试玩间', 'Playground'),
     discover: t('发现', 'Discover'),
     apps: t('应用', 'Apps'),
     worlds: t('伙伴与世界', 'Worlds'),
     characters: t('角色', 'Characters'),
     create: t('创作', 'Create'),
     developers: t('开发者', 'Developers'),
-    platform: t('平台', 'Platform'),
+    platform: t('AI 能力', 'AI Capabilities'),
     download: t('下载', 'Download'),
     help: t('帮助', 'Help'),
     home: t('使用 Nimi Home', 'Using Nimi Home'),
@@ -64,7 +103,6 @@ export function select(l) {
     terms: t('服务条款', 'Terms of Service'),
     privacy: t('隐私政策', 'Privacy Policy'),
     'code-signing': t('代码签名政策', 'Code signing policy'),
-    examples: t('示例集', 'Showcase'),
     search: t('搜索', 'Search'),
     compare: t('对比应用', 'Compare apps'),
     capabilities: t('能力目录', 'Capabilities'),
@@ -73,9 +111,9 @@ export function select(l) {
   }
   genres = {
     'research-learning': t('研究与学习', 'Research & learning'),
-    'creative-studio': t('创作与设计', 'Creative tools'),
+    'creative-studio': t('创作与设计', 'Creative & design'),
     'ai-games': t('游戏与世界', 'Games & stories'),
-    'companions-chat': t('伙伴与对话', 'Chat & companions'),
+    'companions-chat': t('伙伴与对话', 'Companions & chat'),
     lifestyle: t('生活与个人', 'Everyday life'),
     'video-media': t('视频与影像', 'Video & media'),
     'audio-music': t('音频与音乐', 'Audio & music'),
@@ -132,6 +170,12 @@ export function select(l) {
       'Image upscaling',
       '提高图像分辨率。可用倍率、细节与硬件要求因模型而异。',
       'Increase image resolution. Scale, detail and hardware needs vary by model.',
+    ],
+    'video.upscale': [
+      '视频超清',
+      'Video upscaling',
+      '提高低分辨率视频清晰度并尽量保持帧间稳定与原片音画同步。具体效果与硬件要求因模型而异。',
+      'Enhance low-resolution video locally while preserving frame stability and audio sync. Results and hardware needs vary by model.',
     ],
     'video.face_swap': [
       '视频人像融合',
@@ -238,11 +282,17 @@ export function select(l) {
       onPC('windows-x86_64') && 'windows',
       canOpenWeb && 'web',
     ].filter(Boolean)
+    const sensitiveAdult = isSensitiveAdult(a)
+    const tier = tierLookup.get(a.slug) || 'B'
+    const curatedRank = rankLookup.has(a.slug) ? rankLookup.get(a.slug) : tierOrder.B * 1000
     return {
       ...a,
       webInfo,
       canOpenWeb,
       guest: canOpenWeb && webInfo.access === 'guest-preview',
+      tier,
+      curatedRank,
+      sensitiveAdult,
       id,
       path: 'apps/' + id,
       name: a.names[lang],
@@ -350,7 +400,7 @@ export function select(l) {
         tag: group.map((g) => topics[g]).join(' · '),
         tags: ['portraits', ...group],
         people: list,
-        kind: t('织羽世界', 'Zhiyu setting'),
+        kind: t('故事世界', 'Story world'),
         alias: t(en, zh)[i].name,
         line: info.summary,
         intro: info.summary,
@@ -367,7 +417,7 @@ export function select(l) {
         ? ['portraits']
         : w.tag.split(' · ').map((n) => Object.keys(topics).find((k) => topics[k] === n)),
       people: list,
-      kind: w.extra ? t('织羽人物志', 'Zhiyu portraits') : t('故事世界', 'Story world'),
+      kind: t('故事世界', 'Story world'),
     }
   })
   people = worlds.flatMap((w) => w.people)
@@ -396,15 +446,16 @@ export function select(l) {
 }
 export const related = (app) =>
   apps
-    .filter((a) => a.id !== app.id)
+    .filter((a) => a.id !== app.id && (!a.sensitiveAdult || app.sensitiveAdult))
     .map((a) => ({
       a,
       score:
         Number(a.primary_genre === app.primary_genre) * 5 +
-        a.capabilities.filter((k) => app.capabilities.includes(k) && k !== 'text.generate').length,
+        a.capabilities.filter((k) => app.capabilities.includes(k) && k !== 'text.generate').length +
+        (a.tier === 'S' ? 2 : a.tier === 'A' ? 1 : a.tier === 'C' ? -2 : 0),
     }))
     .filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score || a.a.name.localeCompare(b.a.name, lang))
+    .sort((a, b) => b.score - a.score || a.a.curatedRank - b.a.curatedRank || a.a.name.localeCompare(b.a.name, lang))
     .slice(0, 3)
     .map((v) => v.a)
 export const deviceNames = () => ({ mac: 'macOS', windows: 'Windows', web: t('网页版', 'Web') })

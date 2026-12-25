@@ -20,11 +20,11 @@ Pick the smallest example that exercises the behavior you need. Most apps can st
 
 ### Learn from adapted open-source & ecosystem apps
 
-Browse the [project index](https://github.com/nimiplatform/nimi/blob/main/README.md#ecosystem-examples) for independent Nimi apps and open-source adaptations. For reviewed releases, supported desktop platforms and published Web apps, check the [app directory](https://nimi.ai/apps).
+Browse the [project index](https://github.com/nimiplatform/nimi/blob/main/README.md#ecosystem-examples) for independent Nimi apps and open-source adaptations. For reviewed releases, supported desktop platforms and published Web apps, check [Apps](https://nimi.ai/en/apps/).
 
 - **[Readest](https://github.com/nimiplatform/readest)**: Ebook reader whose desktop host exposes your local library via [`library-provider.ts`](https://github.com/nimiplatform/readest/blob/nimi/apps/readest-app/src/services/nimi/library-provider.ts) for direct consumption by the [web client](https://github.com/nimiplatform/readest/blob/nimi/apps/readest-app/src/services/nimi/library-integration.ts).
 - **[PDFMathTranslate](https://github.com/nimiplatform/PDFMathTranslate)**: Bilingual scientific PDF translation exposed to peer apps via [`document-provider.ts`](https://github.com/nimiplatform/PDFMathTranslate/blob/nimi/src-electron/document-provider.ts) with `consumerRef` caller isolation.
-- **[LangCore Live2D Studio](https://github.com/nimiplatform/langcore-live2d-studio)**: Standalone [`schema_version: 2` manifest](https://github.com/nimiplatform/langcore-live2d-studio/blob/nimi/nimi.app.yaml) publishing desktop bundles, Hosted Web, and Storefront assets via [GitHub Releases](https://github.com/nimiplatform/langcore-live2d-studio/releases).
+- **[LangCore Live2D Studio](https://github.com/nimiplatform/langcore-live2d-studio)**: Standalone [`schema_version: 2` manifest](https://github.com/nimiplatform/langcore-live2d-studio/blob/nimi/nimi.app.yaml) illustrating how to structure desktop bundles, Hosted Web, and Storefront assets via [GitHub Releases](https://github.com/nimiplatform/langcore-live2d-studio/releases) (repository reference only; not currently listed in the live public storefront catalog).
 - **[Overtone](https://github.com/nimiplatform/nimiapp-overtone)**: Local-first multimodal music studio combining music generation, stem separation, audio-to-MIDI transcription, and voice conversion.
 
 ### Choose a specialized reference

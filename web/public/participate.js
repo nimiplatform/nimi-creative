@@ -5,30 +5,50 @@ const $ = (q, p = document) => p.querySelector(q)
 const all = (q, p = document) => [...p.querySelectorAll(q)]
 const { lang, page } = document.body.dataset
 const t = (zh, en) => (lang === 'zh' ? zh : en)
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 function uri(route) {
   const [p, hash] = route.split('#')
   return '/' + lang + '/' + (p ? p + '/' : '') + (hash ? '#' + hash : '')
 }
-const title = (name) => t('试玩 · ', 'Preview · ') + name
+const title = (name) => t('界面演示 · ', 'UI tour · ') + name
 const selected = (key) => new URL(location.href).searchParams.get(key)
+const safeId = (val) => (typeof val === 'string' && /^[a-z0-9._-]+$/i.test(val) ? val : '')
 const plain = (s) => {
   const a = document.createElement('span')
   a.textContent = s
   return a.innerHTML
 }
-const surfaces = ['home', 'apps', 'runtime', 'explore', 'integrations', 'cloud', 'chat']
-function focusOf(view) {
-  const key = selected('focus')
-  if (!key || !data || !Object.hasOwn(data, key)) return
-  if ((view === 'runtime' && data[key].type === 'cap') || (view === 'apps' && data[key].type === 'app'))
-    return key
+const surfaces = [
+  'home',
+  'explore',
+  'apps',
+  'runtime',
+  'cloud',
+  'connect',
+  'integrations',
+  'chat',
+  'downloads',
+  'messages',
+  'settings',
+  'diagnostics',
+]
+function focusOf(view, explicitFocus) {
+  const key = explicitFocus !== undefined ? explicitFocus : selected('focus')
+  if (!key) return ''
+  if (data) {
+    if (!Object.hasOwn(data, key)) return ''
+    if ((view === 'runtime' && data[key].type === 'cap') || (view === 'apps' && data[key].type === 'app'))
+      return key
+    return ''
+  }
+  return (view === 'runtime' || view === 'apps') && safeId(key) ? key : ''
 }
 function nestedAppOf() {
   const key = selected('app')
   if (!key || !data || !Object.hasOwn(data, key)) return ''
   return data[key].type === 'app' ? key : ''
 }
-const target = (id, kind, view, appId = '', person = '') => {
+const target = (id, kind, view, appId = '', person = '', focus) => {
   if (kind === 'cap') return '/window.html?' + new URLSearchParams({ lang, cap: id })
   const params = new URLSearchParams({ lang })
   if (appId) {
@@ -36,16 +56,73 @@ const target = (id, kind, view, appId = '', person = '') => {
     params.set('app', appId)
     if (person) params.set('person', person)
   } else {
-    params.set('view', view || 'home')
-    if (focusOf(view)) params.set('focus', focusOf(view))
+    const effectiveView = view || 'home'
+    params.set('view', effectiveView)
+    const focused = focusOf(effectiveView, focus)
+    if (focused) params.set('focus', focused)
   }
   return '/window.html?' + params
 }
 const cast = (name, attrs, label = name) =>
   `<button type="button" class="stage-btn" title="${label}" aria-label="${label}" ${attrs}>${I(name)}</button>`
+function syncLangLinks(loc) {
+  all('[data-language]').forEach((a) => {
+    const u = new URL(a.href)
+    u.search = loc.search
+    a.href = u
+  })
+}
+function setStatus(notice, content, duration = 4300) {
+  if (!notice) return
+  clearTimeout(notice._statusTimer)
+  clearTimeout(notice._fadeTimer)
+  if (!content) {
+    if (reducedMotion() || !notice.childNodes.length) {
+      notice.classList.remove('is-leaving')
+      notice.replaceChildren()
+      return
+    }
+    notice.classList.add('is-leaving')
+    notice._fadeTimer = setTimeout(() => {
+      notice.classList.remove('is-leaving')
+      notice.replaceChildren()
+    }, 160)
+    return
+  }
+  notice.classList.remove('is-leaving')
+  if (typeof content === 'string') notice.textContent = content
+  else notice.replaceChildren(content)
+  if (duration > 0) {
+    notice._statusTimer = setTimeout(() => setStatus(notice, null, 0), duration)
+  }
+}
+function dismissWarming(parent) {
+  if (!parent) return
+  const wait = $('.warming', parent)
+  const posterWrap = $('.home-poster-pic', parent) || $('.home-poster', parent)
+  const overlay = $('.home-facade-overlay', parent)
+  if (wait?._timeout) clearTimeout(wait._timeout)
+  if (reducedMotion()) {
+    wait?.remove()
+    posterWrap?.remove()
+    overlay?.remove()
+    return
+  }
+  if (wait && !wait.classList.contains('is-ready')) {
+    wait.classList.add('is-ready')
+    setTimeout(() => wait.remove(), 170)
+  }
+  if (posterWrap && !posterWrap.classList.contains('is-ready')) {
+    posterWrap.classList.add('is-ready')
+    setTimeout(() => posterWrap.remove(), 280)
+  }
+  overlay?.remove()
+}
+
 const stage = document.createElement('dialog')
 stage.className = 'preview-dialog'
 stage.setAttribute('aria-labelledby', 'play-title')
+stage.tabIndex = -1
 document.body.append(stage)
 let data,
   active,
@@ -106,20 +183,35 @@ function clearDrafts() {
     } catch {}
   }
 }
-function makeFrame(where, id, kind, name, view, appId = '', person = '') {
+function makeFrame(where, id, kind, name, view, appId = '', person = '', focus, keepPoster = false) {
   const iframe = document.createElement('iframe')
   iframe.className = 'live'
   iframe.title = title(name)
   iframe.setAttribute('allow', "camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'")
   iframe.referrerPolicy = 'no-referrer'
-  iframe.src = target(id, kind, view, appId, person)
+  iframe.src = target(id, kind, view, appId, person, focus)
   const wait = document.createElement('div')
   wait.className = 'warming'
   wait.setAttribute('role', 'status')
   wait.innerHTML = `<b>${t('正在打开', 'Opening')} ${plain(name)}…</b>`
-  where.replaceChildren(wait, iframe)
-  setTimeout(() => {
+  if (keepPoster) {
+    const overlay = $('.home-facade-overlay', where)
+    if (overlay) {
+      if (reducedMotion()) overlay.remove()
+      else {
+        overlay.classList.add('is-leaving')
+        setTimeout(() => overlay.remove(), 180)
+      }
+    }
+    all('iframe.live, .warming', where).forEach((node) => node.remove())
+    where.append(wait, iframe)
+  } else {
+    where.replaceChildren(wait, iframe)
+  }
+  wait._timeout = setTimeout(() => {
     if (!wait.isConnected) return
+    const inHomeStage = Boolean(where.closest('[data-home-stage]'))
+    if (inHomeStage) $('[data-home-live-state]', homeStage)?.classList.remove('is-warming')
     wait.innerText = t(
       '暂时没能打开。请检查连接。',
       'Could not open the preview. Check your connection.',
@@ -127,37 +219,55 @@ function makeFrame(where, id, kind, name, view, appId = '', person = '') {
     const retry = document.createElement('button')
     retry.className = 'line'
     retry.textContent = t('再试一次', 'Retry')
-    retry.onclick = () => makeFrame(where, id, kind, name, view, appId, person)
+    retry.onclick = () => {
+      if (inHomeStage) setHomeLiveState('warming')
+      const next = makeFrame(where, id, kind, name, view, appId, person, focus, keepPoster)
+      if (inHomeStage) inlineState.frame = next
+    }
     wait.append(retry)
   }, 12000)
   return iframe
 }
 function shut() {
-  ++lifecycle
+  const turn = ++lifecycle
   const viewed = active === 'home' && nested && data[nested]?.released ? data[nested] : null
-  stage.close()
-  if (viewed && lastTrigger?.isConnected) {
-    let next = $('#from-home')
-    if (!next) {
-      next = document.createElement('a')
-      next.id = 'from-home'
-      next.className = 'line'
-    }
-    next.href = uri(viewed.path)
-    next.textContent = t('刚刚看过 · ', 'Just viewed · ') + viewed.name + ' →'
-    const holder = lastTrigger.closest('.intro,.desk-poster,.launch-home div,.actions')
-    const reference = holder?.classList.contains('intro') ? $('small', holder) : holder || lastTrigger
-    reference.after(next)
-  }
-  stage.replaceChildren()
-  stage.classList.remove('pan')
+  const trigger = lastTrigger
   active = null
   nested = ''
-  if (lastTrigger?.isConnected) lastTrigger.focus({ preventScroll: true })
   lastTrigger = null
+  const finish = () => {
+    if (stage.open) stage.close()
+    delete stage.dataset.closing
+    if (viewed && trigger?.isConnected) {
+      let next = $('#from-home')
+      if (!next) {
+        next = document.createElement('a')
+        next.id = 'from-home'
+        next.className = 'line'
+      }
+      next.href = uri(viewed.path)
+      next.textContent = t('刚刚看过 · ', 'Just viewed · ') + viewed.name + ' →'
+      const holder = trigger.closest('.intro,.desk-poster,.launch-home div,.actions')
+      const reference = holder?.classList.contains('intro') ? $('small', holder) : holder || trigger
+      reference.after(next)
+    }
+    stage.replaceChildren()
+    stage.classList.remove('pan')
+    if (trigger?.isConnected) trigger.focus({ preventScroll: true })
+    if (!ownerKey()) observeHomeViewport()
+  }
+  if (!stage.open || reducedMotion()) {
+    finish()
+    return
+  }
+  stage.dataset.closing = ''
+  setTimeout(() => {
+    if (turn !== lifecycle) return
+    finish()
+  }, 185)
 }
 function leave() {
-  if (!stage.open) return
+  if (!stage.open || 'closing' in stage.dataset) return
   shut()
   if (history.state?.playPreview) {
     history.back()
@@ -170,11 +280,8 @@ function leave() {
   clean.searchParams.delete('app')
   history.replaceState(history.state, '', clean)
   document.dispatchEvent(new Event('previewState'))
-  document.querySelectorAll('[data-language]').forEach((a) => {
-    const u = new URL(a.href)
-    u.search = clean.search
-    a.href = u
-  })
+  syncLangLinks(clean)
+  observeHomeViewport()
 }
 stage.oncancel = (e) => {
   e.preventDefault()
@@ -190,7 +297,11 @@ const setDetail = (key) => {
   if (!item) return
   nested = active === 'home' && key !== 'home' ? key : ''
   $('#play-title', stage).textContent =
-    nested && active === 'home' ? 'Nimi Home / ' + item.name : item.name
+    nested && active === 'home'
+      ? 'Nimi Home / ' + item.name
+      : key === 'home'
+        ? 'Nimi Home'
+        : item.name
   const hint = $('.stage-hint', stage)
   const dest = $('[data-detail]', stage)
   if (item.type === 'cap') {
@@ -222,10 +333,16 @@ const setDetail = (key) => {
 }
 async function show(rawId, view = 'home', explicitApp = '') {
   const turn = ++lifecycle
+  delete stage.dataset.closing
+  if (inlineState.observer) {
+    inlineState.observer.disconnect()
+    inlineState.observer = null
+  }
   if (!stage.open) {
-    stage.innerHTML = `<div class="stage-top"><h2 id="play-title">${t('载入试玩', 'Loading preview')}</h2><div class="stage-controls">${cast('close', 'data-end', t('退出试玩', 'Close preview'))}</div></div>`
+    stage.innerHTML = `<div class="stage-top"><h2 id="play-title">${t('载入界面演示', 'Loading UI tour')}</h2><div class="stage-controls">${cast('close', 'data-end', t('关闭界面演示', 'Close UI tour'))}</div></div>`
     $('[data-end]', stage).onclick = leave
     stage.showModal()
+    stage.focus({ preventScroll: true })
   }
   try {
     await registry()
@@ -276,44 +393,54 @@ async function show(rawId, view = 'home', explicitApp = '') {
   stage.dataset.mode = isCap ? 'cap' : 'home'
   const startKey = appId || id
   stage.innerHTML = `<div class="stage-top">
- <span class="stage-sample">${I('play')} ${isCap ? t('能力样例', 'Sample') : t('交互试玩', 'Preview')}</span>
- <h2 id="play-title">${plain(data[startKey].name)}</h2>
+ <span class="stage-sample">${I('monitor')} ${isCap ? t('能力样例', 'Sample') : t('界面演示', 'UI tour')}</span>
+ <h2 id="play-title">${plain(startKey === 'home' ? 'Nimi Home' : data[startKey].name)}</h2>
  <div class="stage-controls">
  ${!isCap ? `<a class="stage-download" href="${uri('download')}">${t('下载 Nimi Home', 'Download Nimi Home')}${I('download')}</a>` : ''}
- ${cast('link', 'data-share', t('复制试玩链接', 'Copy preview link'))}
- ${cast('refresh', 'data-reload', t('重新试玩', 'Start over'))}
+ ${cast('link', 'data-share', t('复制演示链接', 'Copy tour link'))}
+ ${cast('refresh', 'data-reload', t('重置演示', 'Reset tour'))}
  ${!isCap ? cast('monitor', 'data-pan aria-pressed="false"', t('切换宽屏视图', 'Toggle wide view')) : ''}
- ${cast('close', 'data-end', t('退出试玩', 'Close preview'))}
+ ${cast('close', 'data-end', t('关闭界面演示', 'Close UI tour'))}
  </div></div>
  <div class="stage-bed"></div>
  <div class="stage-info"><p class="stage-hint"></p><a class="line" data-detail></a></div>
  <div role="status" class="stage-status"></div>`
   const bed = $('.stage-bed')
   setDetail(startKey)
-  makeFrame(bed, id, isCap ? 'cap' : 'home', data[startKey].name, effectiveView, appId, person)
+  makeFrame(
+    bed,
+    id,
+    isCap ? 'cap' : 'home',
+    startKey === 'home' ? 'Nimi Home' : data[startKey].name,
+    effectiveView,
+    appId,
+    person,
+  )
   const close = $('[data-end]', stage)
   close.onclick = leave
-  close.focus({ preventScroll: true })
+  stage.focus({ preventScroll: true })
   const reload = $('[data-reload]', stage)
   reload.onclick = () => {
+    const notice = $('.stage-status', stage)
     if (!reload.hasAttribute('data-confirm')) {
       reload.dataset.confirm = ''
       reload.title = t('再按一次确认', 'Press again to confirm')
-      $('.stage-status', stage).textContent = t(
-        '再按一次会清空这次试玩。',
-        'Press again to reset this preview.',
+      setStatus(
+        notice,
+        t('再按一次会重置这次界面演示。', 'Press again to reset this UI tour.'),
+        3200,
       )
       setTimeout(() => {
-        if (reload.isConnected) {
+        if (reload.isConnected && reload.hasAttribute('data-confirm')) {
           delete reload.dataset.confirm
-          $('.stage-status', stage).textContent = ''
-          reload.title = reload.getAttribute('aria-label')
+          reload.title = reload.getAttribute('aria-label') || ''
         }
       }, 3200)
       return
     }
     delete reload.dataset.confirm
-    $('.stage-status', stage).textContent = ''
+    reload.title = reload.getAttribute('aria-label') || ''
+    setStatus(notice, null, 0)
     if (!isCap) clearDrafts()
     setDetail(startKey)
     makeFrame(bed, id, isCap ? 'cap' : 'home', data[startKey].name, effectiveView, appId, person)
@@ -341,25 +468,378 @@ async function show(rawId, view = 'home', explicitApp = '') {
     const notice = $('.stage-status', stage)
     try {
       await navigator.clipboard.writeText(link.href)
-      notice.textContent = t('已复制入口，不含操作记录。', 'Copied without your session.')
+      setStatus(notice, t('已复制入口，不含操作记录。', 'Copied without your session.'), 4300)
     } catch {
       const input = document.createElement('input')
       input.value = link.href
       input.readOnly = true
-      input.setAttribute('aria-label', t('试玩链接', 'Preview link'))
-      notice.replaceChildren(input)
+      input.setAttribute('aria-label', t('演示链接', 'Tour link'))
+      setStatus(notice, input, 4300)
       input.select()
     }
-    setTimeout(() => notice.replaceChildren(), 4300)
   }
 }
+
+// Inline Nimi Home stage (/home/#desktop auto-mount & Homepage / viewport auto-mount).
+const homeStage = $('[data-home-stage]')
+const defaultHomeHint = homeStage ? $('.stage-hint', homeStage)?.textContent || '' : ''
+const inlineState = {
+  mounted: false,
+  ready: false,
+  surface: 'home',
+  focus: '',
+  app: '',
+  lastSyncedSurface: 'home',
+  pendingSurface: null,
+  expectSurface: '',
+  expectTimer: null,
+  frame: null,
+  observer: null,
+}
+function setHomeLiveState(state) {
+  if (!homeStage) return
+  const pill = $('[data-home-live-state]', homeStage)
+  if (!pill) return
+  const label = $('span', pill)
+  const warming = state === 'warming'
+  pill.classList.toggle('is-warming', warming)
+  pill.classList.toggle('is-live', !warming)
+  if (label) {
+    label.textContent = warming
+      ? t('正在唤醒…', 'Starting…')
+      : t('实时交互演示', 'Live interactive')
+  }
+}
+function observeHomeViewport() {
+  if (
+    !homeStage ||
+    homeStage.dataset.homeAuto !== 'viewport' ||
+    inlineState.mounted ||
+    inlineState.observer ||
+    stage.open
+  )
+    return
+  inlineState.observer = new IntersectionObserver(
+    ([entry]) => {
+      if (
+        entry.isIntersecting &&
+        entry.intersectionRatio >= 0.19 &&
+        !inlineState.mounted &&
+        !stage.open
+      ) {
+        mountHomeStage({ surface: inlineState.surface, focus: inlineState.focus, app: inlineState.app })
+      }
+    },
+    { rootMargin: '0px', threshold: 0.2 },
+  )
+  inlineState.observer.observe(homeStage)
+}
+function setHomeTabs(surface) {
+  if (!homeStage) return
+  const tabs = all('[data-home-surface]', homeStage)
+  if (!tabs.length) return
+  tabs.forEach((btn) => {
+    const key = btn.dataset.homeSurface || btn.dataset.surface
+    btn.setAttribute('aria-pressed', String(key === surface))
+  })
+}
+function setInlineDetail(key) {
+  if (!homeStage || !data) return
+  const item = data[key]
+  if (!item) return
+  const isNested = key !== 'home'
+  inlineState.app = isNested ? key : ''
+  const heading = $('[data-home-title], #home-stage-title', homeStage)
+  if (heading) {
+    heading.textContent = isNested ? 'Nimi Home / ' + item.name : 'Nimi Home'
+  }
+  const hint = $('.stage-hint', homeStage)
+  const dest = $('[data-detail]', homeStage)
+  if (isNested) {
+    if (hint) {
+      hint.textContent = item.released
+        ? item.tip
+        : item.tip + t('（示例应用，暂未列入当前发行目录）', ' (Sample app, not yet in the release catalog)')
+    }
+    if (dest) {
+      if (item.released) {
+        dest.hidden = false
+        dest.href = uri(item.path)
+        dest.innerHTML = plain(t('查看应用介绍', 'View app details')) + I('right')
+      } else {
+        dest.hidden = true
+        dest.removeAttribute('href')
+        dest.textContent = ''
+      }
+    }
+  } else {
+    if (hint) hint.textContent = defaultHomeHint || item.tip
+    if (dest) {
+      dest.hidden = false
+      dest.href = uri(page === 'home' ? 'download' : 'home#desktop')
+      dest.innerHTML =
+        plain(
+          page === 'home'
+            ? t('下载 Nimi Home', 'Download Nimi Home')
+            : t('深入了解 Nimi Home', 'Explore Nimi Home'),
+        ) + I('right')
+    }
+  }
+}
+function applyInlineActive(rawId) {
+  const nextApp = rawId || ''
+  inlineState.app = nextApp
+  const update = () => {
+    if (inlineState.app !== nextApp) return
+    setInlineDetail(owns(nextApp) ? nextApp : 'home')
+  }
+  if (data) update()
+  else registry().then(update).catch(() => {})
+}
+function syncHomeUrl(surface, focus = '', app = '') {
+  if (page !== 'home') return
+  const loc = new URL(location.href)
+  if (app) {
+    loc.searchParams.set('try', 'home')
+    loc.searchParams.set('app', app)
+    loc.searchParams.delete('surface')
+    loc.searchParams.delete('focus')
+  } else if (surface && surface !== 'home') {
+    loc.searchParams.set('try', 'home')
+    loc.searchParams.set('surface', surface)
+    if (focus) loc.searchParams.set('focus', focus)
+    else loc.searchParams.delete('focus')
+    loc.searchParams.delete('app')
+  } else {
+    if (loc.searchParams.get('try') === 'home') loc.searchParams.delete('try')
+    loc.searchParams.delete('surface')
+    loc.searchParams.delete('focus')
+    loc.searchParams.delete('app')
+  }
+  inlineState.lastSyncedSurface = surface || 'home'
+  if (loc.href === location.href) return
+  history.replaceState(history.state, '', loc)
+  document.dispatchEvent(new Event('previewState'))
+  syncLangLinks(loc)
+}
+function sendSurfaceToHome(surface, focus = '', app = '') {
+  const payload = {
+    channel: 'nimi-demo',
+    type: 'set-surface',
+    surface,
+    focus: focus || '',
+    app: app || '',
+  }
+  if (!inlineState.ready || !inlineState.frame?.contentWindow) {
+    inlineState.pendingSurface = payload
+    return
+  }
+  inlineState.pendingSurface = null
+  inlineState.frame.contentWindow.postMessage(payload, location.origin)
+}
+function mountHomeStage({ surface = 'home', focus = '', app = '', forceReload = false } = {}) {
+  if (!homeStage) return
+  const frameBox = $('.home-frame', homeStage)
+  if (!frameBox) return
+  const appId = app || ''
+  const effectiveView = appId ? 'apps' : surfaces.includes(surface) ? surface : 'home'
+  const effectiveFocus = appId ? '' : focus || ''
+  inlineState.surface = effectiveView
+  inlineState.focus = effectiveFocus
+  inlineState.app = appId
+  inlineState.lastSyncedSurface = effectiveView
+  setHomeTabs(effectiveView)
+  if (inlineState.observer) {
+    inlineState.observer.disconnect()
+    inlineState.observer = null
+  }
+  homeStage.classList.add('is-hydrated')
+  homeStage.dataset.homeHydrated = '1'
+  if (inlineState.mounted && !forceReload && inlineState.frame?.isConnected) {
+    inlineState.expectSurface = effectiveView
+    clearTimeout(inlineState.expectTimer)
+    inlineState.expectTimer = setTimeout(() => (inlineState.expectSurface = ''), 500)
+    sendSurfaceToHome(effectiveView, effectiveFocus, appId)
+    return
+  }
+  inlineState.mounted = true
+  inlineState.ready = false
+  inlineState.pendingSurface = null
+  setHomeLiveState('warming')
+  const label = appId && owns(appId) ? data[appId].name : 'Nimi Home'
+  inlineState.frame = makeFrame(
+    frameBox,
+    'home',
+    'home',
+    label,
+    effectiveView,
+    appId,
+    '',
+    effectiveFocus,
+    true,
+  )
+  registry()
+    .then(() => {
+      const currentKey = inlineState.app && owns(inlineState.app) ? inlineState.app : 'home'
+      setInlineDetail(currentKey)
+    })
+    .catch(() => {})
+}
+function zoomHome(wide) {
+  if (!homeStage) return
+  if (wide && !inlineState.mounted) {
+    mountHomeStage({ surface: inlineState.surface, focus: inlineState.focus, app: inlineState.app })
+  }
+  document.body.classList.toggle('home-expanded', wide)
+  const zoom = $('[data-zoom-home]', homeStage)
+  if (zoom) {
+    const label = wide ? t('收起', 'Done') : t('放大', 'Expand')
+    zoom.innerHTML = I(wide ? 'close' : 'expand') + '<span>' + label + '</span>'
+    zoom.setAttribute('aria-expanded', String(wide))
+    zoom.setAttribute(
+      'aria-label',
+      wide ? t('退出全屏', 'Exit fullscreen') : t('放大界面演示', 'Expand UI tour'),
+    )
+    zoom.title = label
+  }
+  // Keep the iframe mounted; reparenting a live document resets its state.
+  const ancestors = new Set()
+  for (let cur = homeStage; cur && cur !== document.body; cur = cur.parentElement) ancestors.add(cur)
+  for (const el of all('body > header, body > footer')) el.inert = wide
+  for (let cur = homeStage.parentElement; cur && cur !== document.body; cur = cur.parentElement) {
+    for (const sibling of cur.children) {
+      if (!ancestors.has(sibling)) sibling.inert = wide
+    }
+  }
+  zoom?.focus({ preventScroll: true })
+  if (!wide) homeStage.scrollIntoView({ block: 'center' })
+}
+if (homeStage) {
+  const frameBox = $('.home-frame', homeStage)
+  if (frameBox) {
+    frameBox.addEventListener('click', () => {
+      if (!inlineState.mounted) {
+        mountHomeStage({ surface: inlineState.surface, focus: inlineState.focus, app: inlineState.app })
+      }
+    })
+  }
+  all('[data-home-surface]', homeStage).forEach((btn) => {
+    btn.onclick = () => {
+      const nextSurface = btn.dataset.homeSurface || btn.dataset.surface || 'home'
+      setHomeTabs(nextSurface)
+      inlineState.surface = nextSurface
+      inlineState.focus = ''
+      inlineState.app = ''
+      if (data) setInlineDetail('home')
+      syncHomeUrl(nextSurface)
+      if (!inlineState.mounted) {
+        mountHomeStage({ surface: nextSurface })
+      } else {
+        inlineState.expectSurface = nextSurface
+        clearTimeout(inlineState.expectTimer)
+        inlineState.expectTimer = setTimeout(() => (inlineState.expectSurface = ''), 500)
+        sendSurfaceToHome(nextSurface, '', '')
+      }
+    }
+  })
+  const zoomBtn = $('[data-zoom-home]', homeStage)
+  if (zoomBtn) {
+    zoomBtn.onclick = () => zoomHome(!document.body.classList.contains('home-expanded'))
+  }
+  const reloadBtn = $('[data-reload]', homeStage)
+  if (reloadBtn) {
+    reloadBtn.onclick = () => {
+      if (!inlineState.mounted) {
+        mountHomeStage({ surface: inlineState.surface, focus: inlineState.focus, app: inlineState.app })
+        return
+      }
+      const notice = $('.stage-status', homeStage)
+      if (!reloadBtn.hasAttribute('data-confirm')) {
+        reloadBtn.dataset.confirm = ''
+        reloadBtn.title = t('再按一次确认', 'Press again to confirm')
+        setStatus(
+          notice,
+          t('再按一次会重置这次界面演示。', 'Press again to reset this UI tour.'),
+          3200,
+        )
+        setTimeout(() => {
+          if (reloadBtn.isConnected && reloadBtn.hasAttribute('data-confirm')) {
+            delete reloadBtn.dataset.confirm
+            reloadBtn.title = reloadBtn.getAttribute('aria-label') || ''
+          }
+        }, 3200)
+        return
+      }
+      delete reloadBtn.dataset.confirm
+      reloadBtn.title = reloadBtn.getAttribute('aria-label') || ''
+      setStatus(notice, null, 0)
+      clearDrafts()
+      mountHomeStage({
+        surface: inlineState.surface,
+        focus: inlineState.focus,
+        app: inlineState.app,
+        forceReload: true,
+      })
+    }
+  }
+  const shareBtn = $('[data-share]', homeStage)
+  if (shareBtn) {
+    shareBtn.onclick = async () => {
+      const link = new URL(location.href)
+      link.search = ''
+      link.hash = ''
+      link.pathname = uri('home')
+      link.searchParams.set('try', 'home')
+      if (inlineState.app) {
+        link.searchParams.set('app', inlineState.app)
+      } else if (inlineState.surface && inlineState.surface !== 'home') {
+        link.searchParams.set('surface', inlineState.surface)
+        if (inlineState.focus) link.searchParams.set('focus', inlineState.focus)
+      }
+      const notice = $('.stage-status', homeStage)
+      try {
+        await navigator.clipboard.writeText(link.href)
+        setStatus(notice, t('已复制入口，不含操作记录。', 'Copied without your session.'), 4300)
+      } catch {
+        const input = document.createElement('input')
+        input.value = link.href
+        input.readOnly = true
+        input.setAttribute('aria-label', t('演示链接', 'Tour link'))
+        setStatus(notice, input, 4300)
+        input.select()
+      }
+    }
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return
+    if (document.body.classList.contains('home-expanded')) {
+      e.preventDefault()
+      zoomHome(false)
+    } else if (homeStage.contains(document.activeElement)) {
+      const zoom = $('[data-zoom-home]', homeStage)
+      if (zoom && document.activeElement !== zoom) {
+        e.preventDefault()
+        zoom.focus({ preventScroll: true })
+      }
+    }
+  })
+}
+
 function begin(trigger) {
   const id = trigger.dataset.try,
     view = trigger.dataset.surface || 'home',
-    appId = trigger.dataset.app || ''
+    appId = trigger.dataset.app || '',
+    focus = trigger.dataset.focus || ''
+  if (page === 'home' && homeStage && id === 'home') {
+    all('audio').forEach((sound) => sound.pause())
+    syncHomeUrl(appId ? 'apps' : view, focus, appId)
+    mountHomeStage({ surface: view, focus, app: appId })
+    $('#desktop')?.scrollIntoView({ block: 'start' })
+    return
+  }
   const loc = new URL(location.href)
   loc.searchParams.set('try', id)
-  if (trigger.dataset.focus) loc.searchParams.set('focus', trigger.dataset.focus)
+  if (focus) loc.searchParams.set('focus', focus)
   else loc.searchParams.delete('focus')
   if (appId) loc.searchParams.set('app', appId)
   else loc.searchParams.delete('app')
@@ -377,10 +857,54 @@ document.addEventListener('click', (e) => {
     begin(trigger)
   }
 })
+function homeQueryState() {
+  const tryVal = selected('try')
+  const rawSurface = selected('surface')
+  const rawApp = selected('app')
+  const rawFocus = selected('focus')
+  const hasParams = tryVal === 'home' || Boolean(rawSurface) || Boolean(rawApp) || Boolean(rawFocus)
+  const app = safeId(rawApp || '')
+  const surface = app ? 'apps' : surfaces.includes(rawSurface) ? rawSurface : 'home'
+  const focus = app ? '' : safeId(rawFocus || '')
+  return { hasParams, surface, focus, app }
+}
 function sync() {
-  if (ownerKey())
-    show(ownerKey(), surfaces.includes(selected('surface')) ? selected('surface') : 'home', selected('app') || '')
-  else if (stage.open) shut()
+  const key = ownerKey()
+  if (page === 'home' && homeStage) {
+    if (key && key !== 'home') {
+      show(key, surfaces.includes(selected('surface')) ? selected('surface') : 'home', selected('app') || '')
+      return
+    }
+    if (stage.open && !('closing' in stage.dataset)) shut()
+    const q = homeQueryState()
+    if (q.hasParams) {
+      mountHomeStage({ surface: q.surface, focus: q.focus, app: q.app })
+      $('#desktop')?.scrollIntoView({ block: 'start' })
+    } else if (homeStage.dataset.homeAuto === '1' && !inlineState.mounted && !inlineState.observer) {
+      inlineState.observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !inlineState.mounted) {
+            mountHomeStage({ surface: 'home' })
+          }
+        },
+        { rootMargin: '200px' },
+      )
+      inlineState.observer.observe(homeStage)
+    }
+    return
+  }
+  if (key) {
+    if (inlineState.observer) {
+      inlineState.observer.disconnect()
+      inlineState.observer = null
+    }
+    show(key, surfaces.includes(selected('surface')) ? selected('surface') : 'home', selected('app') || '')
+  } else {
+    if (stage.open && !('closing' in stage.dataset)) shut()
+    if (homeStage && homeStage.dataset.homeAuto === 'viewport') {
+      observeHomeViewport()
+    }
+  }
 }
 window.addEventListener('popstate', sync)
 window.addEventListener('pageshow', (e) => {
@@ -392,7 +916,9 @@ window.addEventListener('message', (e) => {
   const target = all('iframe.live').find((f) => f.contentWindow === e.source)
   if (!target) return
   const inModal = stage.contains(target)
-  if (inModal && e.data.type === 'download-reply' && active === 'home') {
+  const inHomeStage = Boolean(target.closest('[data-home-stage]'))
+  const isHomeFrame = (inModal && active === 'home') || inHomeStage
+  if (isHomeFrame && e.data.type === 'download-reply') {
     // Keep the download in the outer document. The embedded window cannot navigate to a Blob.
     const text = e.data.detail
     if (typeof text !== 'string' || !text.trim()) return
@@ -403,11 +929,11 @@ window.addEventListener('message', (e) => {
     setTimeout(() => URL.revokeObjectURL(a.href), 30000)
     return
   }
-  if (inModal && e.data.type === 'work-edited' && active === 'home') {
+  if (isHomeFrame && e.data.type === 'work-edited') {
     if (validDraft(e.data)) saveDraft(e.data)
     return
   }
-  if (inModal && e.data.type === 'editor-ready' && active === 'home') {
+  if (isHomeFrame && e.data.type === 'editor-ready') {
     const draft = readDraft(e.data.app)
     if (draft)
       target.contentWindow?.postMessage(
@@ -422,14 +948,68 @@ window.addEventListener('message', (e) => {
       )
     return
   }
-  if (e.data.type === 'ready') $('.warming', target.parentElement)?.remove()
+  if (e.data.type === 'ready') {
+    dismissWarming(target.parentElement)
+    if (inHomeStage) {
+      inlineState.ready = true
+      setHomeLiveState('live')
+      if (inlineState.pendingSurface && target.contentWindow) {
+        const queued = inlineState.pendingSurface
+        inlineState.pendingSurface = null
+        target.contentWindow.postMessage(queued, location.origin)
+      }
+    }
+    return
+  }
   if (e.data.type === 'exit') {
     if (inModal) leave()
-    else if (document.body.classList.contains('lab-expanded')) zoomLab(false)
-    else $('.instrument-picks select')?.focus({ preventScroll: true })
+    else if (inHomeStage) {
+      if (document.body.classList.contains('home-expanded')) zoomHome(false)
+      else {
+        const targetBtn =
+          $('[data-zoom-home]', homeStage) ||
+          $('[data-reload]', homeStage) ||
+          $('[data-share]', homeStage)
+        targetBtn?.focus({ preventScroll: true })
+      }
+    } else if (document.body.classList.contains('lab-expanded')) {
+      if ($('#model-drawer')?.open) return
+      zoomLab(false)
+    } else $('[data-sample-key][aria-pressed="true"]')?.focus({ preventScroll: true })
+    return
   }
-  if (inModal && e.data.type === 'active' && active === 'home')
-    setDetail(owns(e.data.detail) ? e.data.detail : 'home')
+  if (isHomeFrame && e.data.type === 'surface') {
+    const payload =
+      typeof e.data.detail === 'string'
+        ? { surface: e.data.detail }
+        : e.data.detail && typeof e.data.detail === 'object'
+          ? e.data.detail
+          : {}
+    const nextSurface = surfaces.includes(payload.surface) ? payload.surface : ''
+    if (inModal && nextSurface) {
+      activeView = nextSurface
+    } else if (inHomeStage && nextSurface) {
+      if (inlineState.expectSurface && nextSurface !== inlineState.expectSurface) return
+      if (inlineState.expectSurface && nextSurface === inlineState.expectSurface) {
+        inlineState.expectSurface = ''
+        clearTimeout(inlineState.expectTimer)
+      }
+      inlineState.surface = nextSurface
+      if (typeof payload.focus === 'string') inlineState.focus = payload.focus
+      if (typeof payload.app === 'string' && payload.app !== inlineState.app) {
+        applyInlineActive(payload.app)
+      }
+      setHomeTabs(nextSurface)
+      if (!inlineState.app && nextSurface !== inlineState.lastSyncedSurface) {
+        syncHomeUrl(nextSurface, inlineState.focus, '')
+      }
+    }
+    return
+  }
+  if (isHomeFrame && e.data.type === 'active') {
+    if (inModal) setDetail(owns(e.data.detail) ? e.data.detail : 'home')
+    else if (inHomeStage) applyInlineActive(e.data.detail)
+  }
 })
 if (page === 'capabilities' && location.hash === '#lab' && !selected('try')) {
   const url = new URL(uri('platform#lab'), location.origin)
@@ -444,7 +1024,9 @@ function zoomLab(wide) {
   zoom.innerHTML = I(wide ? 'close' : 'expand') + (wide ? t('收起', 'Restore') : t('放大', 'Expand'))
   zoom.setAttribute('aria-expanded', wide)
   // Keep the iframe mounted; reparenting a live document resets all the controls.
-  for (const e of all('body > header,body > footer,main > :not(.lab-band),.lab-band .section-head'))
+  for (const e of all(
+    'body > header,body > footer,main > :not(.lab-band):not(#model-drawer),.lab-band .section-head',
+  ))
     e.inert = wide
   zoom.focus({ preventScroll: true })
   if (!wide) lab.scrollIntoView({ block: 'center' })
@@ -453,8 +1035,10 @@ if (lab) {
   const samples = JSON.parse($('#lab-info').textContent)
   const modelRoutes = JSON.parse($('#routes-data').textContent)
   const chooser = $('[data-option]', lab)
-  const choice = $('select', lab),
-    buttons = all('[data-sample-key]', lab)
+  const buttons = all('[data-sample-key]', lab)
+  const groups = all('[data-cap-group]', lab)
+  const tabs = all('[data-cap-tab]', lab)
+  let settleTimer = 0
   function paint(id, save = false) {
     const obj = samples[id]
     if (!obj) return
@@ -482,9 +1066,22 @@ if (lab) {
       use.append(a)
     }
     $('[data-lab-link]').href = uri('capabilities#' + id)
-    choice.value = buttons.some((b) => b.dataset.sampleKey === id) ? '' : id
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sampleKey === id)))
+    const activeGroup = buttons.find((b) => b.dataset.sampleKey === id)?.closest('[data-cap-group]')
+    const gid = activeGroup?.dataset.capGroup || ''
+    groups.forEach((g) => g.classList.toggle('is-active', g === activeGroup))
+    tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.capTab === gid)))
     makeFrame($('.lab-frame'), id, 'cap', obj.name)
+    if (save && !reducedMotion()) {
+      const words = $('.lab-words', lab)
+      if (words) {
+        clearTimeout(settleTimer)
+        words.classList.remove('is-settling')
+        void words.offsetWidth
+        words.classList.add('is-settling')
+        settleTimer = setTimeout(() => words.classList.remove('is-settling'), 200)
+      }
+    }
     if (save) {
       const loc = new URL(location.href)
       loc.searchParams.set('sample', id)
@@ -510,10 +1107,21 @@ if (lab) {
   )
   observer.observe(lab)
   buttons.forEach((btn) => (btn.onclick = () => paint(btn.dataset.sampleKey, true)))
-  choice.onchange = () => paint(choice.value || 'vision.locate', true)
+  tabs.forEach(
+    (tab) =>
+      (tab.onclick = () => {
+        const group = groups.find((g) => g.dataset.capGroup === tab.dataset.capTab)
+        const current = group?.querySelector('[data-sample-key][aria-pressed="true"]')
+        const first = current || group?.querySelector('[data-sample-key]')
+        if (first) paint(first.dataset.sampleKey, true)
+      }),
+  )
   $('[data-zoom-lab]').onclick = () => zoomLab(!document.body.classList.contains('lab-expanded'))
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.body.classList.contains('lab-expanded')) zoomLab(false)
+    if (e.key === 'Escape' && document.body.classList.contains('lab-expanded')) {
+      if ($('#model-drawer')?.open || e.target?.closest?.('#model-drawer')) return
+      zoomLab(false)
+    }
   })
 }
 
@@ -522,11 +1130,21 @@ if (page === 'apps') {
   const shelf = $('.app-grid'),
     picker = $('.layout-switch')
   const media = matchMedia('(max-width:640px)')
-  function choose(mode) {
-    shelf.classList.toggle('rows-mode', mode === 'list')
+  let switchTimer = 0
+  function choose(mode, animate = false) {
+    const nextList = mode === 'list'
+    const changed = shelf.classList.contains('rows-mode') !== nextList
+    shelf.classList.toggle('rows-mode', nextList)
     all('[data-layout]').forEach((b) =>
       b.setAttribute('aria-pressed', String(b.dataset.layout === mode)),
     )
+    if (animate && changed && !reducedMotion()) {
+      clearTimeout(switchTimer)
+      shelf.classList.remove('is-switching')
+      void shelf.offsetWidth
+      shelf.classList.add('is-switching')
+      switchTimer = setTimeout(() => shelf.classList.remove('is-switching'), 180)
+    }
   }
   const layout = () => choose(selected('layout') || (media.matches ? 'list' : 'grid'))
   layout()
@@ -538,7 +1156,7 @@ if (page === 'apps') {
         loc.searchParams.set('layout', b.dataset.layout)
         history.replaceState(history.state, '', loc)
         document.dispatchEvent(new Event('previewState'))
-        choose(b.dataset.layout)
+        choose(b.dataset.layout, true)
       }),
   )
   $('.list-meta').append(picker)
@@ -552,14 +1170,22 @@ if ($('[data-browser]')) {
   document.body.append(filter)
   const tray = $('.tray')
   const refresh = () => {
-    const y = tray && !tray.hidden ? tray.getBoundingClientRect().top : Infinity
+    const trayVisible = Boolean(tray && !tray.hidden)
+    const trayRect = trayVisible ? tray.getBoundingClientRect() : null
+    const trayNear = Boolean(trayRect && trayRect.bottom > 0 && trayRect.top < innerHeight - 106)
     filter.hidden =
       top.getBoundingClientRect().bottom > 25 ||
       $('[data-browser]').getBoundingClientRect().bottom < 100 ||
-      y < innerHeight - 90
+      trayNear ||
+      (trayVisible && innerWidth <= 640)
   }
   if (tray)
-    new MutationObserver(refresh).observe(tray, { attributes: true, attributeFilter: ['hidden'] })
+    new MutationObserver(refresh).observe(tray, {
+      attributes: true,
+      attributeFilter: ['hidden'],
+      childList: true,
+      subtree: true,
+    })
   addEventListener('resize', refresh)
   refresh()
   addEventListener('scroll', refresh, { passive: true })

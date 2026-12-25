@@ -247,7 +247,7 @@ export function DemoSettingsSurface({
           {section === 'troubleshooting' && (
             <>
               <h2>{t('运行状态', 'Service status')}</h2>
-              {['Runtime', 'Realm', 'Nimi Home'].map((name) => (
+              {[t('本机服务', 'Local service'), 'Realm', 'Nimi Home'].map((name) => (
                 <Setting key={name} label={name}>
                   <span className="demo-success">{t('正常', 'Healthy')}</span>
                 </Setting>
@@ -266,9 +266,9 @@ export function DemoSettingsSurface({
               <details>
                 <summary>{t("查看日志", "View log")}</summary>
                 <pre className="demo-log">
-                  14:20:00 [demo] Runtime healthy
+                  14:20:00 [sample] Local service ready
                   <br />
-                  14:20:01 [demo] Home ready
+                  14:20:01 [sample] Home ready
                 </pre>
               </details>
             </>

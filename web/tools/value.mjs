@@ -105,7 +105,7 @@ for (const [engine, api] of Object.entries({ chromium, webkit, firefox })) {
         const field = at('.catalog-find input')
         const ids = () => p.locator('.app-card:visible').evaluateAll((a) => a.map((v) => v.dataset.id))
         await field.fill('读懂一篇论文')
-        assert.deepEqual(await ids(), ['open-notebook', 'deeptutor', 'paperless-ai'])
+        assert.deepEqual(await ids(), ['open-notebook', 'note-gen', 'paperless-ai'])
         await field.fill('读书')
         assert.equal((await ids())[0], 'open-notebook')
         await field.fill('笔记')
@@ -115,7 +115,7 @@ for (const [engine, api] of Object.entries({ chromium, webkit, firefox })) {
         assert.deepEqual((await ids()).sort(), notes.sort())
         await go('/zh/apps/?platform=guest#browse')
         const keys = await ids()
-        assert.deepEqual(keys.slice(0, 4), ['note-gen', 'open-pencil', 'storybook', 'drawnix'])
+        assert.deepEqual(keys.slice(0, 4), ['note-gen', 'next-ai-draw-io', 'open-pencil', 'drawnix'])
         assert.ok(keys.includes('note-gen') && !keys.includes('open-notebook'))
         for (const key of keys) {
           assert.equal(guests[key]?.access, 'guest-preview')

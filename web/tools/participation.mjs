@@ -4,13 +4,8 @@ import assert from 'node:assert/strict'
 
 export async function participate({ p, go, click, check, test, wait, awaitURL, mobile, name }) {
   const press = (locator) => locator.first()[mobile ? 'tap' : 'click']()
-  const frame = p.frameLocator('.preview-dialog iframe')
-  const panel = p.locator('.preview-dialog')
-  const close = async () => {
-    await click('[data-end]')
-    await panel.waitFor({ state: 'hidden' })
-    await p.waitForURL((u) => !u.searchParams.has('try'))
-  }
+  const homeStage = p.locator('[data-home-stage]')
+  const homeFrame = p.frameLocator('[data-home-stage] iframe.live')
   const file = async (sel) => {
     const dl = p.waitForEvent('download').catch(() => null)
     await sel()
@@ -20,57 +15,204 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
   }
   await test('home-session', async () => {
     await go('zh/')
-    await click('.intro [data-try="home"]')
-    await frame.locator('.demo-home-frame').waitFor()
-    // Default 3-step Zhiyu guide should no longer block Nimi Home preview.
-    assert.equal(await frame.locator('.tour-strip').count(), 0)
-    assert.equal(await frame.locator('.story-continuity-bar').count(), 0)
-    if (mobile) await frame.locator('select').first().selectOption({ label: '应用' })
-    else await press(frame.getByRole('button', { name: '应用', exact: true }))
-    await press(frame.locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]'))
-    await frame.locator('.kp-note').waitFor()
-    await check('#play-title', /Nimi Home \/ NoteGen/i)
-    assert.match(await p.locator('[data-detail]').getAttribute('href'), /\/zh\/apps\/note-gen\//)
-    if (!mobile) await check('.stage-download', /下载 Nimi Home/)
-    // Verify preview dialog has no horizontal clipping and outer controls stay fully inside viewport.
-    const layout = await p.evaluate(() => {
-      const d = document.querySelector('.preview-dialog')
-      const vw = window.innerWidth
-      const vh = window.innerHeight
-      const box = (sel) => {
-        const el = d?.querySelector(sel)
-        if (!el) return null
-        const r = el.getBoundingClientRect()
-        return {
-          left: r.left,
-          right: r.right,
-          top: r.top,
-          bottom: r.bottom,
-          width: r.width,
-          height: r.height,
-        }
-      }
-      return {
-        vw,
-        vh,
-        overflow: d ? d.scrollWidth - d.clientWidth : 999,
-        end: box('[data-end]'),
-        share: box('[data-share]'),
-        detail: box('[data-detail]'),
-      }
-    })
-    assert.ok(layout.overflow <= 1, 'Preview dialog clipped horizontally: ' + JSON.stringify(layout))
-    for (const key of ['end', 'share', 'detail']) {
-      const r = layout[key]
-      assert.ok(
-        r && r.width > 0 && r.height > 0 && r.left >= -1 && r.right <= layout.vw + 1 && r.top >= -1 && r.bottom <= layout.vh + 1,
-        'Control out of viewport (' + key + '): ' + JSON.stringify(layout),
-      )
+    assert.equal(await p.locator('.intro [data-try="home"]').count(), 0)
+    // Top nav (desktop header nav / mobile #menu) exposes dedicated AI 能力 entry.
+    const capNav = p.locator(
+      mobile ? '#menu a[href="/zh/platform/"]' : 'header nav a[href="/zh/platform/"]',
+    )
+    assert.equal(await capNav.count(), 1)
+    assert.match((await capNav.first().textContent()) || '', /AI 能力/)
+    if (mobile) {
+      await click('.menu')
+      await capNav.first().waitFor()
+      await p.keyboard.press('Escape')
+      await p.locator('#menu').waitFor({ state: 'hidden' })
+    } else {
+      assert.equal(await capNav.first().isVisible(), true)
     }
-    // Verify Home preview internal session note persistence across closing and reopening the app.
-    const noteBox = frame.locator('.kp-note textarea')
+    // Homepage places #home-preview -> #apps-showcase -> #lab -> #why-nimi in order,
+    // and starts at y=0 with 0 live iframes (facade + lazy-mounted #lab).
+    assert.equal(
+      await p.evaluate(() => {
+        const preview = document.querySelector('#home-preview')
+        const showcase = document.querySelector('#apps-showcase')
+        const labSection = document.querySelector('#lab')
+        const why = document.querySelector('#why-nimi')
+        return Boolean(
+          preview &&
+            showcase &&
+            labSection &&
+            why &&
+            preview.compareDocumentPosition(showcase) & Node.DOCUMENT_POSITION_FOLLOWING &&
+            showcase.compareDocumentPosition(labSection) & Node.DOCUMENT_POSITION_FOLLOWING &&
+            labSection.compareDocumentPosition(why) & Node.DOCUMENT_POSITION_FOLLOWING,
+        )
+      }),
+      true,
+    )
+    assert.equal(await p.locator('iframe.live').count(), 0)
+    assert.equal(await p.locator('#home-preview iframe.live').count(), 0)
+    assert.equal(await p.locator('.home-facade-overlay').count(), 0)
+    assert.equal(await p.locator('#home-preview [data-home-live-state]').count(), 1)
+    // Homepage #home-preview auto-mounts inline iframe.live on scroll with zero center overlay or click barrier.
+    const facade = p.locator('#home-preview [data-home-stage]')
+    await facade.scrollIntoViewIfNeeded()
+    assert.equal(await facade.locator('.home-surface-tabs').count(), 0)
+    assert.equal(await facade.locator('[data-home-surface]').count(), 0)
+    assert.equal(await p.locator('.preview-dialog[open]').count(), 0)
+    const previewFrame = p.frameLocator('#home-preview iframe.live')
+    await previewFrame.locator('.demo-home-frame').waitFor()
+    await p.locator('#home-preview .warming').waitFor({ state: 'detached' })
+    await p.locator('#home-preview .home-poster-pic').waitFor({ state: 'detached' })
+    assert.equal(await p.locator('.preview-dialog[open]').count(), 0)
+    const previewNav = (surface) =>
+      mobile
+        ? previewFrame.locator(`[data-mobile-nav-surface="${surface}"]`)
+        : previewFrame.getByRole('button', { name: surface === 'apps' ? '应用' : '首页', exact: true })
+    await press(previewNav('apps'))
+    await previewFrame.locator('.demo-apps-workspace').waitFor()
+    // Homepage embeds the interactive 20-capability #lab below #apps-showcase; scrolling into view
+    // auto-mounts iframe.live + [data-option="vision.locate"] with zero clicks required.
+    const homeLab = p.locator('#lab [data-lab]')
+    await homeLab.scrollIntoViewIfNeeded()
+    await homeLab.locator('iframe.live').waitFor()
+    await homeLab.locator('[data-option="vision.locate"]').waitFor()
+    await p
+      .frameLocator('#lab [data-lab] iframe.live')
+      .locator('[data-sample="vision.locate"]')
+      .waitFor()
+    assert.equal(await homeLab.locator('iframe.live').count(), 1)
+
+    // /zh/home/#desktop auto-mounts inline [data-home-stage] iframe.live without double nav bars.
+    await go('zh/home/#desktop')
+    await homeStage.scrollIntoViewIfNeeded()
+    await homeFrame.locator('.demo-home-frame').waitFor()
+    await p.locator('[data-home-stage] .warming').waitFor({ state: 'detached' })
+    assert.equal(await p.locator('.preview-dialog[open]').count(), 0)
+    assert.equal(await p.locator('nav.jump').count(), 0)
+    assert.equal(await homeStage.locator('.home-surface-tabs').count(), 0)
+    assert.equal(await homeStage.locator('[data-home-surface]').count(), 0)
+    await check('#home-stage-title', /^Nimi Home$/)
+    assert.equal(await homeStage.locator('[data-share]').count(), 1)
+    assert.equal(await homeStage.locator('[data-reload]').count(), 1)
+    assert.equal(await homeStage.locator('[data-zoom-home]').count(), 1)
+    // Default 3-step Zhiyu guide should no longer block Nimi Home preview.
+    assert.equal(await homeFrame.locator('.tour-strip').count(), 0)
+    assert.equal(await homeFrame.locator('.story-continuity-bar').count(), 0)
+
+    // Inner nav (mobile capsule pill vs desktop rail) switches surfaces with zero iframe reload.
+    const innerNav = (surface) =>
+      mobile
+        ? homeFrame.locator(`[data-mobile-nav-surface="${surface}"]`)
+        : homeFrame.getByRole('button', { name: surface === 'apps' ? '应用' : '首页', exact: true })
+    await p.evaluate(() => {
+      const win = document.querySelector('[data-home-stage] iframe.live')?.contentWindow
+      if (win) win.__nimiInlineAlive = 'kept'
+    })
+    await press(innerNav('apps'))
+    await homeFrame.locator('.demo-apps-workspace').waitFor()
+    await p.waitForFunction(() => new URL(location.href).searchParams.get('surface') === 'apps')
+    assert.equal(
+      await p.evaluate(
+        () =>
+          document.querySelector('[data-home-stage] iframe.live')?.contentWindow
+            ?.__nimiInlineAlive,
+      ),
+      'kept',
+    )
+    await press(innerNav('home'))
+    await homeFrame.locator('.demo-apps-workspace').waitFor({ state: 'detached' })
+    await p.waitForFunction(() => !new URL(location.href).searchParams.get('surface'))
+    assert.equal(
+      await p.evaluate(
+        () =>
+          document.querySelector('[data-home-stage] iframe.live')?.contentWindow
+            ?.__nimiInlineAlive,
+      ),
+      'kept',
+    )
+
+    // [data-zoom-home] toggles fullscreen expand/collapse and Escape restores inline view.
+    await press(homeStage.locator('[data-zoom-home]'))
+    assert.equal(await p.evaluate(() => document.body.classList.contains('home-expanded')), true)
+    assert.equal(await homeStage.locator('[data-zoom-home]').getAttribute('aria-expanded'), 'true')
+    await press(homeStage.locator('[data-zoom-home]'))
+    assert.equal(await p.evaluate(() => document.body.classList.contains('home-expanded')), false)
+    assert.equal(await homeStage.locator('[data-zoom-home]').getAttribute('aria-expanded'), 'false')
+    await press(homeStage.locator('[data-zoom-home]'))
+    assert.equal(await p.evaluate(() => document.body.classList.contains('home-expanded')), true)
+    await p.keyboard.press('Escape')
+    await p.waitForFunction(() => !document.body.classList.contains('home-expanded'))
+    assert.equal(await homeStage.locator('[data-zoom-home]').getAttribute('aria-expanded'), 'false')
+    assert.equal(
+      await p.evaluate(
+        () =>
+          document.querySelector('[data-home-stage] iframe.live')?.contentWindow
+            ?.__nimiInlineAlive,
+      ),
+      'kept',
+    )
+
+    // Switch back to Apps via inner nav and open NoteGen inside Home.
+    await press(innerNav('apps'))
+    await homeFrame.locator('.demo-apps-workspace').waitFor()
+    await press(homeFrame.locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]:visible'))
+    await homeFrame.locator('.kp-note').waitFor()
+    await check('#home-stage-title', /Nimi Home \/ NoteGen/i)
+    assert.match(
+      await homeStage.locator('[data-detail]').getAttribute('href'),
+      /\/zh\/apps\/note-gen\//,
+    )
+
+    // Verify inline stage has no horizontal clipping and outer controls stay inside viewport.
+    const checkLayout = async (requireVertical) => {
+      const layout = await p.evaluate(() => {
+        const d = document.querySelector('[data-home-stage]')
+        const vw = window.innerWidth
+        const vh = window.innerHeight
+        const box = (sel) => {
+          const el = d?.querySelector(sel)
+          if (!el) return null
+          const r = el.getBoundingClientRect()
+          return {
+            left: r.left,
+            right: r.right,
+            top: r.top,
+            bottom: r.bottom,
+            width: r.width,
+            height: r.height,
+          }
+        }
+        return {
+          vw,
+          vh,
+          overflow: d ? d.scrollWidth - d.clientWidth : 999,
+          zoom: box('[data-zoom-home]'),
+          share: box('[data-share]'),
+          reload: box('[data-reload]'),
+          detail: box('[data-detail]'),
+        }
+      })
+      assert.ok(layout.overflow <= 1, 'Home stage clipped horizontally: ' + JSON.stringify(layout))
+      for (const key of ['zoom', 'share', 'reload', 'detail']) {
+        const r = layout[key]
+        assert.ok(
+          r &&
+            r.width > 0 &&
+            r.height > 0 &&
+            r.left >= -1 &&
+            r.right <= layout.vw + 1 &&
+            (!requireVertical || (r.top >= -1 && r.bottom <= layout.vh + 1)),
+          'Control out of viewport (' + key + '): ' + JSON.stringify(layout),
+        )
+      }
+    }
+    await checkLayout(false)
+
+    // Verify Home preview internal session note persistence across Escape/close and reopen.
+    const noteBox = homeFrame.locator('.kp-note textarea')
     await noteBox.fill('Home session note kept across close.')
-    await click('[data-share]')
+    await press(homeStage.locator('[data-share]'))
     const shared = await p.evaluate(() => window.testCopy)
     assert.match(shared, /\/zh\/home\/\?try=home&app=io\.github\.nimiplatform\.note-gen$/)
     const waitNoteValue = async (expected) => {
@@ -93,27 +235,45 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
         expected,
       )
     }
-    await press(frame.locator('.demo-window-explicit-close'))
-    await frame.locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]').first().waitFor()
-    await press(frame.locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]').first())
+
+    // Pressing Escape inside NoteGen closes NoteGen FIRST while keeping Nimi Home open (and expanded).
+    await press(homeStage.locator('[data-zoom-home]'))
+    assert.equal(await p.evaluate(() => document.body.classList.contains('home-expanded')), true)
+    await checkLayout(true)
+    await press(noteBox)
+    await noteBox.focus()
+    await p.keyboard.press('Escape')
+    await homeFrame
+      .locator('[data-demo-app-id="io.github.nimiplatform.note-gen"]')
+      .waitFor({ state: 'detached' })
+    await homeFrame
+      .locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]:visible')
+      .first()
+      .waitFor()
+    assert.equal(await p.evaluate(() => document.body.classList.contains('home-expanded')), true)
+    await press(homeStage.locator('[data-zoom-home]'))
+    assert.equal(await p.evaluate(() => document.body.classList.contains('home-expanded')), false)
+
+    await press(
+      homeFrame.locator('[data-view-key="catalog:io.github.nimiplatform.note-gen"]:visible').first(),
+    )
     await waitNoteValue('Home session note kept across close.')
-    await press(frame.locator('.demo-window-explicit-close'))
-    await frame.locator('[data-view-key="catalog:nimi.zhiyu"]').first().waitFor()
-    // Unlisted sample stays explorable inside Home with no get-app CTA.
-    await press(frame.locator('[data-view-key="catalog:nimi.zhiyu"]').first())
-    await frame.locator('[data-demo-app-id="nimi.zhiyu"]').waitFor()
-    await p.locator('[data-detail]').waitFor({ state: 'hidden' })
-    await check('#play-title', /Nimi Home \/ 织羽/)
-    await press(frame.locator('.demo-window-explicit-close'))
-    await close()
+    await press(homeFrame.locator('.demo-window-explicit-close'))
+    await homeFrame.locator('[data-view-key="catalog:nimi.zhiyu"]:visible').first().waitFor()
+    // Unlisted concept sample stays explorable inside Home with no get-app CTA.
+    await press(homeFrame.locator('[data-view-key="catalog:nimi.zhiyu"]:visible').first())
+    await homeFrame.locator('[data-demo-app-id="nimi.zhiyu"]').waitFor()
+    await homeStage.locator('[data-detail]').waitFor({ state: 'hidden' })
+    await check('#home-stage-title', /Nimi Home \/ 织羽/)
+    await press(homeFrame.locator('.demo-window-explicit-close'))
     assert.equal(await p.locator('.local-work').count(), 0)
     assert.equal(await p.locator('#work-return').count(), 0)
-    // Re-opening the shared link keeps the visitor inside Nimi Home preview and restores tab note.
+    // Re-opening the shared link keeps the visitor inside inline Nimi Home preview and restores note.
     await p.goto(shared)
+    assert.equal(await p.locator('.preview-dialog[open]').count(), 0)
     await waitNoteValue('Home session note kept across close.')
-    await press(frame.locator('.demo-window-explicit-close'))
-    await frame.locator('[data-view-key="catalog:nimi.zhiyu"]').first().waitFor()
-    await close()
+    await press(homeFrame.locator('.demo-window-explicit-close'))
+    await homeFrame.locator('[data-view-key="catalog:nimi.zhiyu"]:visible').first().waitFor()
   })
   await test('observation', async () => {
     await go('zh/collections/fieldnotes/#field')
@@ -138,22 +298,41 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     await go('zh/apps/open-notebook/')
     assert.equal(await p.locator('[data-try]').count(), 0)
     assert.equal(await p.locator('.product-intro .actions a.pill').first().getAttribute('href'), '#install')
-    await go('zh/apps/odd-bureau/')
     assert.equal(
-      await p.locator('.product-intro .actions a.pill').first().getAttribute('href'),
-      'https://odd-bureau.nimi.xyz/',
+      await p
+        .locator('.product-intro .actions a.pill.outline[href="https://open-notebook.nimi.xyz/"]')
+        .count(),
+      1,
+    )
+    await go('zh/apps/odd-bureau/')
+    assert.equal(await p.locator('.product-intro .actions a.pill').first().getAttribute('href'), '#install')
+    assert.equal(
+      await p
+        .locator('.product-intro .actions a.pill.outline[href="https://odd-bureau.nimi.xyz/"]')
+        .count(),
+      1,
     )
     await check('.start-spec', /主电脑/)
     await go('zh/apps/deeptutor/')
+    assert.equal(await p.locator('.product-intro .actions a.pill:not(.outline)').count(), 0)
+    await check('.product-intro .actions .status-pill', /桌面包准备中/)
     assert.equal(
-      await p.locator('.product-intro .actions a.pill').first().getAttribute('href'),
-      'https://deeptutor.nimi.xyz/',
+      await p
+        .locator('.product-intro .actions a.pill.outline[href="https://deeptutor.nimi.xyz/"]')
+        .count(),
+      1,
+    )
+    assert.equal(
+      await p
+        .locator('.product-intro .actions a.line[href="https://github.com/nimiplatform/DeepTutor"]')
+        .count(),
+      1,
     )
     await check('.start-spec', /暂未上架桌面安装包/)
     await go('zh/play/')
     await p.waitForURL(/\/zh\/home\/\?try=home/)
-    await frame.locator('.demo-home-frame').waitFor()
-    await close()
+    await homeFrame.locator('.demo-home-frame').waitFor()
+    assert.equal(await p.locator('.preview-dialog[open]').count(), 0)
   })
   await test('lab', async () => {
     await go('zh/platform/#lab')
@@ -161,21 +340,57 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     await press(lab.getByText('玳瑁眼镜', { exact: true }))
     assert.match(await lab.locator('.platform-locate-readout').innerText(), /0.729/)
     await click('[data-zoom-lab]')
+    assert.equal(await p.evaluate(() => document.body.classList.contains('lab-expanded')), true)
     assert.match(await lab.locator('.platform-locate-readout').innerText(), /0.729/)
+    await click('[data-lab] [data-option]')
+    await wait('#model-drawer[open]')
+    assert.deepEqual(
+      await p.locator('#model-drawer').evaluate((d) => ({ open: d.open, inert: d.inert })),
+      { open: true, inert: false },
+    )
+    await click('#model-drawer [data-list="providers"]')
+    assert.equal(
+      await p.locator('#model-drawer [data-list="providers"]').getAttribute('aria-pressed'),
+      'true',
+    )
+    await p.keyboard.press('Escape')
+    await p.locator('#model-drawer').waitFor({ state: 'hidden' })
+    assert.equal(await p.evaluate(() => document.body.classList.contains('lab-expanded')), true)
     await click('[data-zoom-lab]')
+    assert.equal(await p.evaluate(() => document.body.classList.contains('lab-expanded')), false)
     await click('[data-sample-key="image.upscale"]')
     await lab.locator('input[type=range]').press('End')
     assert.equal(await lab.locator('input[type=range]').inputValue(), '94')
-    await p.selectOption('[name=sample]', 'video.face_swap')
+    if (mobile) await click('[data-cap-tab="video"]')
+    await click('[data-sample-key="video.face_swap"]')
     await press(lab.locator('.frame-change'))
     await lab.locator('input[type=range]').press('Home')
     assert.equal(await lab.locator('input[type=range]').inputValue(), '6')
-    await p.selectOption('[name=sample]', 'audio.separate')
+    if (mobile) await click('[data-cap-tab="music"]')
+    await click('[data-sample-key="audio.separate"]')
     await press(lab.locator('.signal button'))
     assert.equal(await lab.locator('.signal button').first().getAttribute('aria-pressed'), 'false')
     await click('.change-lang')
     await awaitURL(/en\/platform\/\?sample=audio\.separate/)
     await lab.locator('.signal button').first().waitFor()
+    if (!mobile) {
+      // Desktop /zh/platform/ (no #lab hash) places [data-lab] above the fold and auto-mounts
+      // vision.locate without manual scrolling.
+      await go('zh/platform/')
+      assert.equal(await p.evaluate(() => window.scrollY), 0)
+      assert.equal(
+        await p.locator('header nav a[href="/zh/platform/"]').getAttribute('aria-current'),
+        'page',
+      )
+      const box = await p.locator('[data-lab]').boundingBox()
+      assert.ok(
+        box && box.y < 360,
+        'Expected [data-lab] above the fold on /zh/platform/, got ' + JSON.stringify(box),
+      )
+      await p.locator('[data-lab] [data-option="vision.locate"]').waitFor()
+      await lab.locator('[data-sample="vision.locate"]').waitFor()
+      assert.equal(await p.evaluate(() => window.scrollY), 0)
+    }
   })
   await test('task-fit', async () => {
     await go('zh/discover/#tasks')

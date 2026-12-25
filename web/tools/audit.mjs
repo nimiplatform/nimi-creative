@@ -29,10 +29,15 @@ try {
           await p.goto(base + path, { waitUntil: 'domcontentloaded' })
           await p.evaluate(() => document.fonts.ready)
           // The lab populates the model chooser on first intersection, after DOMContentLoaded.
-          // Check its actual accessible controls, then restore the starting view for screenshots.
-          if (/^\/(zh|en)\/platform\/$/.test(path)) {
+          // Check its actual accessible controls on both / and /platform/, then restore y=0 for screenshots.
+          if (/^\/(zh|en)\/(platform\/)?$/.test(path)) {
             await p.locator('[data-lab]').scrollIntoViewIfNeeded()
             await p.locator('[data-lab] [data-option="vision.locate"]').waitFor({ state: 'attached' })
+            await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+          }
+          if (/^\/(zh|en)\/home\/$/.test(path)) {
+            await p.locator('[data-home-stage]').scrollIntoViewIfNeeded()
+            await p.locator('[data-home-stage] iframe.live').waitFor({ state: 'attached' })
             await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
           }
           const result = await p.evaluate(() => {
@@ -46,10 +51,13 @@ try {
               media: all('img[src],audio[src],script[src],link[rel="stylesheet"]').map(
                 (e) => e.src || e.href,
               ),
-              invalid: all('img:not([alt]),button:not([aria-label]),a:not([aria-label])')
+              invalid: all(
+                'img:not([alt]),iframe:not([title]),iframe[title=""],button:not([aria-label]),a:not([aria-label])',
+              )
                 .filter(
                   (e) =>
                     e.tagName === 'IMG' ||
+                    e.tagName === 'IFRAME' ||
                     (!e.textContent.trim() && !e.querySelector('img[alt]:not([alt=""])')),
                 )
                 .slice(0, 3)

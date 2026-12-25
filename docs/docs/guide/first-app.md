@@ -7,7 +7,7 @@ description: "Install your first app · Nimi Home 0.4.0 Beta guide."
 
 ## Choose an entry {#edition}
 
-Start with the [catalog](https://nimi.ai/en/apps/). On a phone, save the app link for your computer. A website sample lets you explore an interface. For working guest features, [filter web apps](https://nimi.ai/en/apps/?platform=guest#browse). Each author determines the guest experience.
+Start with [Apps](https://nimi.ai/en/apps/). On a phone, save the app link for your computer. To explore the desktop interface first, open the [Nimi Home UI tour](https://nimi.ai/en/home/#desktop). To try real software right in your browser, filter for [Browser-ready](https://nimi.ai/en/apps/?platform=guest#browse) apps. Each author determines what works before sign-in.
 
 ## Install in Home {#install}
 

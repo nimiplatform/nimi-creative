@@ -15,8 +15,8 @@ type AccessInfo = {
 const accessInfo: Record<AccessDomain, AccessInfo> = {
   'runtime.consume': {
     icon: Sparkles,
-    zh: ['AI 运行时', '通过 Nimi 调用应用所需的 AI 能力。'],
-    en: ['AI runtime', 'Use AI capabilities through Nimi.'],
+    zh: ['AI 能力调用', '通过 Nimi 调用应用所需的 AI 能力。'],
+    en: ['AI capabilities', 'Use AI capabilities through Nimi.'],
   },
   'app.activity': {
     icon: Bell,
@@ -75,13 +75,13 @@ const accessInfo: Record<AccessDomain, AccessInfo> = {
   },
   'integration.consume': {
     icon: Plug,
-    zh: ['集成服务', '使用外部服务，具体连接和操作需在「集成」中单独授权。'],
-    en: ['Integration services', 'Use external services. Connections and actions require separate approval in Integrations.'],
+    zh: ['外部连接', '使用外部服务，具体连接和操作需在「连接」中单独授权。'],
+    en: ['External connections', 'Use external services. Connections and actions require separate approval in Connect.'],
   },
   'integration.provide': {
     icon: Share2,
-    zh: ['提供集成工具与服务', '向 Nimi 提供本应用的工具或服务，长期许可在「集成」中管理。'],
-    en: ['Provide integration tools', 'Offer tools and services to Nimi. Manage ongoing permissions in Integrations.'],
+    zh: ['提供应用工具', '向 Nimi 提供本应用的工具或服务，长期许可在「连接」中管理。'],
+    en: ['Provide app tools', 'Offer tools and services to Nimi. Manage ongoing permissions in Connect.'],
   },
   'remote.tunnel': {
     icon: Radio,
@@ -95,7 +95,7 @@ export function DemoAppAccess({ app, locale }: { app: HeroDemoAppItem; locale: '
   const capabilities = new Intl.ListFormat(locale).format(app.capabilities.map(({ label }) => label.toLowerCase()));
   return (
     <div className="demo-app-access" data-tour-anchor="access">
-      <h2>{zh ? '声明的 Nimi Access' : 'Declared Nimi Access'}</h2>
+      <h2>{zh ? '声明的访问权限' : 'Declared Nimi Access'}</h2>
       <InlineAlert tone="info" icon={<Info size={16} aria-hidden="true" />}>
         {zh ? '以下为应用声明，预览不会授予任何权限。'
           : 'The app requests the access listed below. This preview grants no permissions.'}

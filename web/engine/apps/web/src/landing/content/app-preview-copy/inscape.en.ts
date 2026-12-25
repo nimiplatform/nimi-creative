@@ -10,7 +10,7 @@ export const inscapeMessagesEn = {
   'inscape.workspace.fieldNotes': 'Field notes',
   'inscape.workspace.gettingToKnowYourselfIsAnAdventure':
     'Getting to know yourself is an adventure.',
-  'inscape.workspace.sampleSpace18': 'Sample space · 18+',
+  'inscape.workspace.sampleSpace18': 'Sample space',
   'inscape.main.mySpace': 'My space / ',
   'inscape.main.privateLocalFirst': 'Private · local first',
   'inscape.main.aLittleCloserToYourself': 'A little closer to yourself.',
@@ -84,7 +84,7 @@ export const inscapeMessagesEn = {
   'inscape.relationships.title': 'A little closer',
   'inscape.preview.name': 'Inscape',
   'inscape.preview.notice':
-    'Static product preview · for adults (18+). Reflections and profiles are examples, not psychological diagnoses. No personal data is saved.',
+    'Static product preview · Reflections and profiles are examples, not psychological diagnoses. No personal data is saved.',
   'inscape.roundtable.ni': "Which rhythm brings you closer to the life you picture?",
   'inscape.roundtable.ne': "What new activity could fit alongside a familiar habit?",
   'inscape.roundtable.si': "What helped you settle in the last time you tried something new?",

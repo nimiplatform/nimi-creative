@@ -46,18 +46,59 @@ try {
             issues,
             height: document.body.scrollHeight,
             overflow: document.documentElement.scrollWidth - innerWidth,
+            verticalOverflow:
+              document.documentElement.scrollHeight - document.documentElement.clientHeight,
           }
         })
-        if (data.issues.length || data.overflow > 2) console.log(id, width, data)
+        if (data.issues.length || data.overflow > 2 || (width >= 600 && data.verticalOverflow > 2))
+          console.log(id, width, data)
         records.push({ id, lang, width, ...data })
         await p.screenshot({ path: folder + '/' + width + '-' + id + '.jpg', quality: 82 })
       }
       await p.close()
     }),
   )
+  for (const lang of ['zh', 'en']) {
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+    try {
+      await p.goto(base + '/' + lang + '/platform/?sample=text.annotate#lab', {
+        waitUntil: 'domcontentloaded',
+      })
+      await p.locator('[data-lab]').scrollIntoViewIfNeeded()
+      const frame = p.frameLocator('.lab-frame iframe')
+      await frame.locator('[data-sample="text.annotate"]').waitFor({ timeout: 6000 })
+      await p.evaluate(() => document.fonts.ready)
+      await p.waitForTimeout(100)
+      const frameMetrics = await p.locator('.lab-frame iframe').evaluate(async (el) => {
+        const doc = el.contentDocument?.documentElement
+        if (!doc) return { height: 0, overflow: 999, verticalOverflow: 999 }
+        await el.contentDocument.fonts?.ready
+        return {
+          height: doc.scrollHeight,
+          overflow: doc.scrollWidth - doc.clientWidth,
+          verticalOverflow: doc.scrollHeight - doc.clientHeight,
+        }
+      })
+      const record = {
+        id: 'text.annotate',
+        lang,
+        width: 1440,
+        frame: true,
+        issues: [],
+        ...frameMetrics,
+      }
+      if (record.overflow > 2 || record.verticalOverflow > 2) console.log('frame', lang, record)
+      records.push(record)
+    } finally {
+      await p.close()
+    }
+  }
 } finally {
   await b.close()
   await fs.writeFile(folder + '/report.json', JSON.stringify(records, null, 2))
 }
-assert.equal(records.filter((r) => r.issues.length || r.overflow > 2).length, 0)
+const bad = records.filter(
+  (r) => r.issues.length || r.overflow > 2 || (r.width >= 600 && r.verticalOverflow > 2),
+)
+assert.equal(bad.length, 0, JSON.stringify(bad, null, 2))
 console.log(records.length, 'passed')

@@ -16,7 +16,7 @@ export const moneyPrinterMessagesEn = {
   'moneyPrinter.rail.primaryNavigation': 'Primary navigation',
   'moneyPrinter.rail.appSettings': "Business settings",
   'moneyPrinter.rail.startWithAStory': 'Start with a story.',
-  'moneyPrinter.rail.staticDemoWorkspace': 'Static demo workspace',
+  'moneyPrinter.rail.staticDemoWorkspace': 'Static preview workspace',
   'moneyPrinter.topbar.newVideo': 'New video',
   'moneyPrinter.topbar.1RecordFinalVideo': " · 1 video · {stage}",
   'moneyPrinter.topbar.sampleParametersKept': "Hide settings",
