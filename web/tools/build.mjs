@@ -7,6 +7,7 @@ import { activities, taskPage } from '../src/activities.mjs'
 import { experiences, hasPreview } from '../src/experiences.mjs'
 import { comparisonRows } from '../src/practices.mjs'
 import fs from 'node:fs'
+import { sep } from 'node:path'
 import {
   select,
   apps,
@@ -47,8 +48,10 @@ function write(file, text) {
   fs.writeFileSync(out + file, text)
   written.add(file)
 }
+const assetPaths = (root) =>
+  fs.readdirSync(root, { recursive: true }).map((file) => file.split(sep).join('/'))
 write('/icons.js', read('src/icons.mjs'))
-for (const file of fs.readdirSync('public', { recursive: true })) {
+for (const file of assetPaths('public')) {
   if (!fs.statSync('public/' + file).isFile()) continue
   const target = out + '/' + file
   fs.mkdirSync(target.slice(0, target.lastIndexOf('/')), { recursive: true })
@@ -57,7 +60,7 @@ for (const file of fs.readdirSync('public', { recursive: true })) {
 }
 // The island exports only the demo window and its lazy chunks. Keep asset URLs
 // from the original products; the build must fail if they shadow a site file.
-for (const file of fs.readdirSync('engine/dist', { recursive: true })) {
+for (const file of assetPaths('engine/dist')) {
   const from = 'engine/dist/' + file
   if (!fs.statSync(from).isFile()) continue
   if (written.has('/' + file)) throw Error('Overlapping experience asset: ' + file)

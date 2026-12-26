@@ -128,7 +128,7 @@
   "displayed_version": "2.16.2",
   "web": {
     "url": "https://nextchat.nimi.xyz/",
-    "version": "2.16.5",
+    "version": "2.16.7",
     "client_id": "io.github.nimiplatform.nextchat.web",
     "safety_profile": {
       "ai": {

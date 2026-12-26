@@ -110,6 +110,17 @@
     ]
   },
   {
+    "slug": "donetick",
+    "names": [
+      "Donetick 家庭家务与维护排程",
+      "Donetick"
+    ],
+    "first": [
+      "在 Tasks 里找到回收垃圾的示例任务，看看下次哪天做、轮到谁。",
+      "In Tasks, find the sample recycling chore. Check when it’s due next and whose turn it is."
+    ]
+  },
+  {
     "slug": "drawnix",
     "names": [
       "Drawnix 白板",
@@ -129,6 +140,28 @@
     "first": [
       "打开一个示例项目，检查场景中对象与事件的关系。",
       "Explore a sample project and check how objects relate to events in a scene."
+    ]
+  },
+  {
+    "slug": "glance",
+    "names": [
+      "Glance 个人仪表盘",
+      "Glance"
+    ],
+    "first": [
+      "在 Home 页的 Today's Focus 里加一条待办。切到 Startpage 查看书签，再回到 Home 找到刚才的待办。",
+      "Add a task to Today's Focus on Home. Switch to Startpage to browse the bookmarks, then return to Home and find your task."
+    ]
+  },
+  {
+    "slug": "homebox",
+    "names": [
+      "Homebox 家庭物品资产管理",
+      "Homebox"
+    ],
+    "first": [
+      "在厨房里添加一把咖啡壶，记下容量。保存后搜索“咖啡壶”，打开档案核对容量和存放位置。",
+      "Add a coffee pot to the kitchen and note its capacity. Save it, search for “coffee pot,” then open the record to check its capacity and location."
     ]
   },
   {

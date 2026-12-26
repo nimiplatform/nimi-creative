@@ -1,5 +1,6 @@
 // Machine-readable starting points are derived from the same prompts and version table.
 import fs from 'node:fs';
+import { sep } from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 const root = 'docs/.vitepress/dist/';
@@ -7,6 +8,7 @@ const origin = 'https://docs.nimi.ai';
 const routes = fs
   .readdirSync(root, { recursive: true })
   .filter((x) => x.endsWith('.html') && x !== '404.html')
+  .map((x) => x.split(sep).join('/'))
   .sort()
   .map((x) => {
     const pathname = '/' + x.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');

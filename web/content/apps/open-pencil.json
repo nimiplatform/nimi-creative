@@ -23,11 +23,30 @@
     "url": "https://github.com/open-pencil/open-pencil"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
+  "pc_targets": [
+    "macos-aarch64",
+    "windows-x86_64"
+  ],
+  "pc_target_releases": {
+    "macos-aarch64": {
+      "version": "0.18.6",
+      "size": 146279682,
+      "os": "macos",
+      "arch": "arm64",
+      "runtime_kind": "native"
+    },
+    "windows-x86_64": {
+      "version": "0.18.6",
+      "size": 186027867,
+      "os": "windows",
+      "arch": "x86_64",
+      "runtime_kind": "native"
+    }
+  },
   "capabilities": [
     "text.generate"
   ],
@@ -98,10 +117,10 @@
   "license": "MIT",
   "repository": "https://github.com/nimiplatform/open-pencil",
   "safety_summary": {
-    "version": "0.18.5",
+    "version": "0.18.6",
     "declared": true
   },
-  "displayed_version": null,
+  "displayed_version": "0.18.6",
   "web": {
     "url": "https://open-pencil.nimi.xyz/",
     "version": "0.18.5",
@@ -148,7 +167,7 @@
       "intended_audience": "general"
     }
   },
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "schema_version": 2,
     "publisher_id": "nimi-official",
@@ -330,5 +349,152 @@
     "accent_color": "#167C76",
     "surface_tone": "dark"
   },
-  "technical": null
+  "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.open-pencil",
+    "version": "0.18.6",
+    "display_name": "OpenPencil",
+    "summary": "Open a design file, adjust components and typography, then export selected layers as artwork or code.",
+    "readme_markdown": "# OpenPencil\n\nOpen a Figma (.fig) or Pencil (.pen) file, or start with a blank canvas. Select a frame to adjust its size or spacing. You can edit text, export a selection as a PNG or SVG, or copy layers as JSX.\n\nIn a browser, choose **Open sample** to try the editor without signing in. In Demo.fig, expand **1 · Hello** and **Heading**, select **Title**, and press Enter to change the text. Press Escape to finish editing. Add an export for the selected layer, preview it, then download the PNG.\n\n## Design with Nimi\n\n- **Desktop** uses Nimi Home on this computer. Sign in there and launch OpenPencil from Home.\n- **Web** requires a connection to your primary PC for model requests. Sign in, connect to the PC and confirm first access in Nimi Home. Keep the PC online. If you cancel sign-in, your draft and selection stay in place.\n\nOpen Nimi Center at the edge of the editor and choose a design model that supports tools. Select a layer and describe a change in chat. Review the result on the canvas and undo any edits you don’t want to keep.\n\nYour chosen model receives the text and images needed for the request. You can select separate models for design reviews, image input and conversation titles. Converting a bitmap to editable paths requires a model that accepts images.\n\n## Save and share\n\nThe desktop app keeps drafts, chat history and settings in OpenPencil’s local app data. The Web editor stores them separately in the current browser for this site. Save an editable file before switching devices or browsers, signing out or clearing local data. If your browser cannot save changes in place, it downloads a new file.\n\nTo bring a design into the Web editor, keep the desktop app open on your primary PC and allow the document connection in Nimi Home. Choose **Open copy from PC** in the browser, then select a file on the PC. The browser receives only that file (up to 256 MiB). Save changes separately. They won’t update the original.\n\nAnyone with a collaboration room link can access the shared document. Cloud documents use the OpenPencil Cloud service you connect separately.\n\nDanila Poyarkov and the OpenPencil contributors develop the editor under the MIT License. OpenPencil Cloud uses the Apache License 2.0. [Help and issue reports](https://github.com/nimiplatform/nimi/issues)\n",
+    "release_notes_markdown": "# OpenPencil 0.18.6 for Nimi\n\n- Publish dual-platform desktop packages via `@nimiplatform/app-tools@0.18.4` and the extended-timeout Apple Silicon build workflow.\n\n# OpenPencil 0.18.5 for Nimi\n\n- Cancelling sign-in preserves the design prompt, attached images and layer selection. Press Escape to return to the canvas without clearing the selection.\n\n# OpenPencil 0.18.4 for Nimi\n\n- The editor refreshes workspace access when a connection changes, keeping model requests tied to the current session.\n\n# OpenPencil 0.18.3 for Nimi\n\nEdit Figma and Pencil documents on the canvas, review the layers and export your selection. Choose individual models in Nimi Center for design tools, reviews, images and conversation titles. Inspect changes on the canvas and undo a suggestion if it misses the mark.\n\nThe Web editor can work with a connected PC. Keep the desktop app open when using PC documents. Text and images in a request go to the model you select.\n",
+    "license": {
+      "identifier": "MIT",
+      "text": "MIT License\n\nCopyright (c) 2026 Danila Poyarkov and OpenPencil contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    "author": "Danila Poyarkov and OpenPencil contributors",
+    "homepage_url": "https://github.com/nimiplatform/open-pencil",
+    "support_url": "https://github.com/nimiplatform/nimi/issues",
+    "carriers": [
+      "native",
+      "web"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "guest-preview",
+    "app_access": [
+      "runtime.consume",
+      "integration.provide",
+      "integration.consume"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Edit the canvas in chat with a model that supports tools.",
+        "label": "Design Model",
+        "required": true,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "text.generate",
+        "description": "Review a selection and suggest changes. An image-capable model can also inspect the rendered layout.",
+        "label": "Design review",
+        "required": false,
+        "slot_id": "review"
+      },
+      {
+        "capability_contract": "text.generate",
+        "description": "Inspect screenshots and convert bitmaps to editable paths. Choose a model that accepts images.",
+        "label": "Image input",
+        "required": false,
+        "slot_id": "vision"
+      },
+      {
+        "capability_contract": "text.generate",
+        "description": "Name a conversation from its first exchange.",
+        "label": "Conversation titles",
+        "required": false,
+        "slot_id": "fast"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate"
+    ],
+    "storage_policy": {
+      "kind": "app-owned-os-storage",
+      "os_storage_disclosure": [
+        {
+          "expected_size_band": "Varies with canvas size and embedded images.",
+          "path_pattern": "User-selected design documents and exports",
+          "purpose": "Open and save editable designs, images and code exports."
+        },
+        {
+          "expected_size_band": "Kilobytes for settings to hundreds of megabytes for artwork.",
+          "path_pattern": "OpenPencil renderer profile or browser origin storage",
+          "purpose": "Remember editor preferences, chats, drafts and recovery data on this device."
+        }
+      ]
+    },
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "user-confirmed"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "image",
+            "publication_control": "user-confirmed"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
+      "data_practices": {
+        "commercial_features": [
+          "subscription"
+        ],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "OpenPencil",
+          "introduction_markdown": "# OpenPencil\n\nOpen a Figma (.fig) or Pencil (.pen) file, or start with a blank canvas. Select a frame to adjust its size or spacing. You can edit text, export a selection as a PNG or SVG, or copy layers as JSX.\n\nIn a browser, choose **Open sample** to try the editor without signing in. In Demo.fig, expand **1 · Hello** and **Heading**, select **Title**, and press Enter to change the text. Press Escape to finish editing. Add an export for the selected layer, preview it, then download the PNG.\n\n## Design with Nimi\n\n- **Desktop** uses Nimi Home on this computer. Sign in there and launch OpenPencil from Home.\n- **Web** requires a connection to your primary PC for model requests. Sign in, connect to the PC and confirm first access in Nimi Home. Keep the PC online. If you cancel sign-in, your draft and selection stay in place.\n\nOpen Nimi Center at the edge of the editor and choose a design model that supports tools. Select a layer and describe a change in chat. Review the result on the canvas and undo any edits you don’t want to keep.\n\nYour chosen model receives the text and images needed for the request. You can select separate models for design reviews, image input and conversation titles. Converting a bitmap to editable paths requires a model that accepts images.\n\n## Save and share\n\nThe desktop app keeps drafts, chat history and settings in OpenPencil’s local app data. The Web editor stores them separately in the current browser for this site. Save an editable file before switching devices or browsers, signing out or clearing local data. If your browser cannot save changes in place, it downloads a new file.\n\nTo bring a design into the Web editor, keep the desktop app open on your primary PC and allow the document connection in Nimi Home. Choose **Open copy from PC** in the browser, then select a file on the PC. The browser receives only that file (up to 256 MiB). Save changes separately. They won’t update the original.\n\nAnyone with a collaboration room link can access the shared document. Cloud documents use the OpenPencil Cloud service you connect separately.\n\nDanila Poyarkov and the OpenPencil contributors develop the editor under the MIT License. OpenPencil Cloud uses the Apache License 2.0. [Help and issue reports](https://github.com/nimiplatform/nimi/issues)\n",
+          "summary": "Open a design file, adjust components and typography, then export selected layers as artwork or code."
+        },
+        "zh": {
+          "display_name": "OpenPencil",
+          "introduction_markdown": "# OpenPencil\n\n打开 Figma（.fig）或 Pencil（.pen）文件，或从空白画布开始。选中画框即可调整大小和间距。你还可以修改文字，将选区导出为 PNG 或 SVG 图片，或将图层复制为 JSX 代码。\n\n在浏览器中选择「打开示例设计」，无需登录就能试用。在 Demo.fig 图层列表中依次展开「1 · Hello」和「Heading」，选中「Title」，按回车键修改文字。按 Esc 结束编辑，为选中的图层添加导出设置，预览后下载 PNG 图片。\n\n## 用 Nimi 辅助设计\n\n- **桌面版**通过本机的 Nimi Home 使用模型。请先登录 Nimi Home，再从中启动 OpenPencil。\n- **网页版**使用模型时需要连接主电脑。请先登录并连接主电脑，首次接入时在 Nimi Home 中确认。使用期间请保持主电脑在线。取消登录后，聊天草稿和图层选区都会保留。\n\n点编辑器边缘的 Nimi 按钮，在 Nimi 中心选择支持工具调用的设计模型。选中图层，在聊天面板描述想修改的内容。你可以在画布上查看结果并撤销更改。\n\n请求所需的文字和图片会发给所选模型。设计审查、图片分析和自动生成对话标题可以分别选择模型。将位图转换为可编辑路径需要支持图片输入的模型。\n\n## 保存与分享\n\n桌面版将草稿、聊天记录和设置保存在本机的 OpenPencil 应用数据中。网页版将这些内容单独保存在当前浏览器的站点数据中。更换设备或浏览器、退出登录或清除本地数据前，请先保存一份可编辑的设计文件。如果浏览器不支持原地保存，修改后的文件会下载为新副本。\n\n要在网页版使用「从主电脑打开副本」，请在主电脑上保持 OpenPencil 桌面版运行，并在 Nimi Home 中允许文档连接。浏览器只会收到你在主电脑上选定的文件（最大 256 MiB）。修改后请另存，原文件不会随之更新。\n\n获得协作房间链接的人可以访问共享文档。云文档保存在你单独连接的 OpenPencil Cloud 服务中。\n\nOpenPencil 编辑器由 Danila Poyarkov 与 OpenPencil 贡献者开发，采用 MIT 许可证。OpenPencil Cloud 采用 Apache 2.0 许可证。[帮助与问题反馈](https://github.com/nimiplatform/nimi/issues)\n",
+          "summary": "打开设计文件，调整组件与文字排版，再将选中的图层导出为图片或代码。"
+        }
+      }
+    },
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "0.18.6",
+        "size": 146279682,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
+      },
+      "windows-x86_64": {
+        "version": "0.18.6",
+        "size": 186027867,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
+      }
+    }
+  }
 }

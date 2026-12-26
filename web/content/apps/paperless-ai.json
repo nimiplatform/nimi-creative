@@ -33,15 +33,15 @@
   ],
   "pc_target_releases": {
     "macos-aarch64": {
-      "version": "4.8.5",
-      "size": 180090387,
+      "version": "4.8.7",
+      "size": 178813202,
       "os": "macos",
       "arch": "arm64",
       "runtime_kind": "native"
     },
     "windows-x86_64": {
-      "version": "4.8.5",
-      "size": 217389084,
+      "version": "4.8.7",
+      "size": 217577911,
       "os": "windows",
       "arch": "x86_64",
       "runtime_kind": "native"
@@ -120,10 +120,10 @@
   "license": "MIT",
   "repository": "https://github.com/nimiplatform/paperless-ai",
   "safety_summary": {
-    "version": "4.8.5",
+    "version": "4.8.7",
     "declared": true
   },
-  "displayed_version": "4.8.5",
+  "displayed_version": "4.8.7",
   "web": {
     "url": "https://paperless-ai.nimi.xyz/",
     "version": "4.8.5",
@@ -378,11 +378,11 @@
   "technical": {
     "schema_version": 1,
     "app_id": "io.github.nimiplatform.paperless-ai",
-    "version": "4.8.5",
+    "version": "4.8.7",
     "display_name": "Paperless-AI",
     "summary": "Organize scanned and digital documents, review suggested metadata and find the source for an answer.",
     "readme_markdown": "# Paperless-AI\n\nPaperless-AI helps you find things in your documents. Keep files in the built-in archive on your PC or connect to an existing Paperless-ngx library. You can review suggested titles, tags and dates, search the archive and follow a chat answer back to its source document.\n\n## Getting started\n\nOpen the desktop app and create the first Paperless administrator account. Choose the built-in archive to try a sample document. To use Paperless-ngx, enter the address and access token for your own instance. Add a document with no sensitive information first. Review suggested changes before applying them. Automatic processing can write changes to the selected archive.\n\n## Models and Web access\n\nUse the Nimi button at the edge of the window. Choose text generation for classification and chat, text embeddings for semantic search and document OCR for searchable scans. Enable **Make searchable PDFs** in the archive OCR settings to keep the original and its searchable copy. The Versions tab offers the PDF.\n\nPrompt rules and workflows use the same text model as classification and chat. Review and save any suspended workflow that used a separate model. Previously saved prompt ratings keep the name of the model you tested.\n\nFor browser access, leave the PC app open. Create a personal archive API key with MCP and the permissions your browser needs. Enter it in **Web access** on the desktop. The key stays in the desktop session. In Nimi Home, allow the relevant archive operations for the Web client. In the browser you can search, ask questions and open cited documents. Choose **More results** to continue a search or **Read more** to continue a long document. You can keep one answer on the primary PC for up to 15 minutes, or clear it immediately. It reopens only while you can still read the cited documents.\n\n## Privacy and storage\n\nArchive files, SQLite databases and the search index are kept on the PC. Paperless-ngx keeps its own originals. Back up the archive and its configuration before switching PCs or profiles. External mail, WebDAV, sharing and workflows use the destinations you configure. Document text or page images can reach a model when you request analysis.\n\nIn the built-in archive settings you can choose where files are stored. Use the desktop app for uploads, workflows and library administration.\n\nPaperless-AI is distributed under the MIT license. See the [upstream guides](https://github.com/clusterzx/paperless-ai/tree/main/docs/guide) for archive features and the [Nimi fork](https://github.com/nimiplatform/paperless-ai/issues) for help with this edition.\n",
-    "release_notes_markdown": "# Paperless-AI 4.8.5 for Nimi\n\n- Prevent a library storage directory from being selected as an import folder when its path uses a linked parent directory.\n- Use Nimi Center to select models for document classification and chat, archive embeddings and local OCR.\n- Filter documents by custom fields. Review the proposed title, tags and dates before applying changes.\n- Prepare OCR in Nimi Home, then select the recognition languages available on your PC. Vision transcription also offers page size and temperature controls.\n\nUse a separate archive account for Paperless-AI. Sharing the archive with a browser requires permission and uses the access granted by your Paperless key.\n",
+    "release_notes_markdown": "# Paperless-AI 4.8.7 for Nimi\n\n- Keep the HTTP dispatcher timeout test compatible with `NODE_USE_ENV_PROXY=1` (`EnvHttpProxyAgent`) and publish dual-platform desktop packages via `@nimiplatform/app-tools@0.18.4`.\n\n# Paperless-AI 4.8.6 for Nimi\n\n- Keep your current document and unfinished question open during a brief Web disconnection.\n- Close the archive when you sign out, lose access or switch accounts. Opening it again requires a live connection.\n\n# Paperless-AI 4.8.5 for Nimi\n\n- Prevent a library storage directory from being selected as an import folder when its path uses a linked parent directory.\n- Use Nimi Center to select models for document classification and chat, archive embeddings and local OCR.\n- Filter documents by custom fields. Review the proposed title, tags and dates before applying changes.\n- Prepare OCR in Nimi Home, then select the recognition languages available on your PC. Vision transcription also offers page size and temperature controls.\n\nUse a separate archive account for Paperless-AI. Sharing the archive with a browser requires permission and uses the access granted by your Paperless key.\n",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2024 clusterzx\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
@@ -495,15 +495,15 @@
     },
     "pc_target_releases": {
       "macos-aarch64": {
-        "version": "4.8.5",
-        "size": 180090387,
+        "version": "4.8.7",
+        "size": 178813202,
         "os": "macos",
         "arch": "arm64",
         "runtime_kind": "native"
       },
       "windows-x86_64": {
-        "version": "4.8.5",
-        "size": 217389084,
+        "version": "4.8.7",
+        "size": 217577911,
         "os": "windows",
         "arch": "x86_64",
         "runtime_kind": "native"

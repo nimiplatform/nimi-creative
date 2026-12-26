@@ -23,11 +23,30 @@
     "url": "https://github.com/HKUDS/DeepTutor"
   },
   "distribution_modes": [
+    "desktop",
     "hosted-web"
   ],
   "bundled_target": null,
-  "pc_targets": [],
-  "pc_target_releases": {},
+  "pc_targets": [
+    "macos-aarch64",
+    "windows-x86_64"
+  ],
+  "pc_target_releases": {
+    "macos-aarch64": {
+      "version": "1.6.27",
+      "size": 458296197,
+      "os": "macos",
+      "arch": "arm64",
+      "runtime_kind": "native"
+    },
+    "windows-x86_64": {
+      "version": "1.6.27",
+      "size": 515343046,
+      "os": "windows",
+      "arch": "x86_64",
+      "runtime_kind": "native"
+    }
+  },
   "capabilities": [
     "audio.synthesize",
     "audio.transcribe",
@@ -104,10 +123,10 @@
   "license": "Apache-2.0",
   "repository": "https://github.com/nimiplatform/DeepTutor",
   "safety_summary": {
-    "version": "1.6.24",
+    "version": "1.6.27",
     "declared": true
   },
-  "displayed_version": null,
+  "displayed_version": "1.6.27",
   "web": {
     "url": "https://deeptutor.nimi.xyz/",
     "version": "1.6.24",
@@ -168,7 +187,7 @@
       "intended_audience": "general"
     }
   },
-  "detail_status": "storefront_only",
+  "detail_status": "published",
   "publisher": {
     "schema_version": 2,
     "publisher_id": "nimi-official",
@@ -457,5 +476,180 @@
     "accent_color": "#367CA2",
     "surface_tone": "dark"
   },
-  "technical": null
+  "technical": {
+    "schema_version": 1,
+    "app_id": "org.nimiplatform.deeptutor",
+    "version": "1.6.27",
+    "display_name": "DeepTutor",
+    "summary": "Ask questions, study readings with citations and keep the explanations worth revisiting in your PC learning workspace.",
+    "readme_markdown": "# DeepTutor\n\nWork through a problem, ask a question about a reading, or turn a useful answer into a study note. DeepTutor keeps your conversations, notebooks, source documents and learning tasks in its workspace on your PC.\n\n## Start a study session\n\nChoose a text model in **Nimi Center**. Ask a question in **Chat**. Open the conversation later from the sidebar, or save the explanation in a notebook.\n\nTo ask questions about a document, choose an embedding model, add the document to a knowledge base and finish indexing it. Re-index your materials if you change the embedding model. Speech, image and video tasks each need a model for that feature. Choose a voice in **Nimi Center** for read-aloud and lesson narration. You can also choose separate speakers for an audio overview.\n\n## Continue in a browser\n\nKeep DeepTutor and Nimi Home running on the PC that holds your materials. Sign in to the Web app with the same Nimi account, then approve the DeepTutor remote tunnel source in Nimi Home (**Remote Access**) bound to your PC DeepTutor installation. Remote access operates on your personal single-owner PC workspace.\n\nThe browser uses the PC workspace for learning tasks. You can edit an unsent question during a brief disconnection and send it after reconnecting. Signing out closes that Web workspace. Your saved conversations and materials stay on the PC. Removing the program leaves its learning data in place.\n\n## Models and privacy\n\nLocal model routes process prompts on your device. With a cloud route, the configured provider receives the question and any excerpts or files needed for that task. Search services and tools such as video rendering may require additional setup on the PC.\n\nCheck the connection and the selected models in **Nimi Center**. For questions about a document, check its indexing status in **Knowledge Center**. Product issues can be reported in the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).\n",
+    "release_notes_markdown": "# 1.6.27 — Dual-platform desktop release\n\n- Relax the concurrent KB stall-guard test timing window for virtualized CI runners without weakening the regression check, and publish dual-platform packages via `@nimiplatform/app-tools@0.18.4`.\n\n# 1.6.25 — Learning workspace access\n\n- Keep editing an unsent question while the browser reconnects to the same workspace.\n- Close the old workspace when access ends or you switch accounts. On Android, open your study session once the connection is ready.\n\n# 1.6.24 — Study sessions across desktop and Web\n\n- Continue a lesson with a different writing model. The new model can use earlier questions and answers in the same conversation.\n- Choose models and read-aloud voices in Nimi Center. You can still choose different speakers for audio overviews.\n- Keep an unsent question while the browser is disconnected and send it after reconnecting to your PC workspace.\n- Includes the DeepTutor 1.7.6 update.\n\n# 1.6.22 — Frozen Python namespace-package fix, pure-main slimming & Deflate packaging\n\n- Fixes frozen PyInstaller builds (`scripts/deeptutor-backend.spec`) to enumerate PEP 420 namespace packages under `deeptutor/` (including `deeptutor/agents/research/request_config.py`) that `collect_submodules(\"deeptutor\")` previously skipped, and adds an isolated `/health/ready` frozen-backend smoke gate during production packaging.\n- Retains the full upstream HKUDS/DeepTutor `v1.7.4` (`341af371b`) sync, Nimi 0.24 prerelease cohort (`@nimiplatform/app-tools` `0.16.0-rc.15`, `@nimiplatform/sdk` `0.24.0-rc.11`, `@nimiplatform/kit` `0.24.0-rc.18`, Electron 45), pure single-file Electron main bundle, deterministic bounded Deflate `.nimiapp` packaging, and bilingual storefront (`en` / `zh`).\n\n# 1.6.21 — Upstream 1.7.4 sync, pure-main slimming, Deflate packaging & bilingual storefront\n\n- Syncs upstream HKUDS/DeepTutor `v1.7.4` (`341af371b`) into the Nimi fork, bringing the updated workspace layout, Task Board (`/kanban`), Learning Journal, Calendar, Creations, and File Preview while retaining all Nimi AI/media boundaries (`text.generate`, `text.embed`, `audio.synthesize`, `audio.transcribe`, `image.generate`, `video.generate`).\n- Upgrades to the public Nimi 0.24 prerelease cohort (`@nimiplatform/app-tools` `0.16.0-rc.15`, `@nimiplatform/sdk` `0.24.0-rc.11`, `@nimiplatform/kit` `0.24.0-rc.18`, `@nimiplatform/nimi-coding` `0.7.0`, Electron 45) with frozen public npm dependencies.\n- Bundles the Electron main process as a pure single-file module without redundant root `node_modules` staging (preserving `deeptutor-backend` and `deeptutor-web` standalone resources) and packs `.nimiapp` with deterministic bounded Deflate compression.\n- Adds bilingual Nimi storefront presentation (`en` / `zh`) with localized introductions (`NIMI_APP.md`, `NIMI_APP.zh.md`), category (`research-learning`), tags, highlights, and real-UI cover and gallery assets.\n- Prepares the PC workspace provider (`deeptutor.workspace.v3`) for future separately admitted hosted Web access; hosted Web release remains a separate step.\n\n# 1.6.18 — Windows knowledge-index startup\n\nInstalled Windows acceptance passed on October 14 using the complete local\npackage from 1b518953 and installed Nimi 0.2.4-rc.1 (5936ee1d2). Home updated\nthe Imported source from 1.6.17 to 1.6.18 while retaining the original 696-byte\nChinese document and failed knowledge-base state. Retry indexing completed as\nReady with a 1024-dimensional index. A real LlamaIndex retrieval and model turn\nreturned ST-Q58-7429, 贺澜, the 13-minute interval, seven observations per workday\nand MISSING correctly. It distinguished the Cedar Ledger module from a protocol\nand the report deadline from an observation start time, and did not invent the\nmissing budget or team size. The answer was saved to the notebook\n`Windows 安装版松塔 Q58 验收`. After normal close and Home relaunch, the answer,\none notebook record and Ready index remained. The annotated v1.6.18 tag points\nto that tested implementation. The [formal release](https://github.com/nimiplatform/DeepTutor/releases/tag/v1.6.18)\nis immutable and published for both targets; its exact packages, source licenses\nand build provenance passed Registry preparation. [Candidate #100](https://github.com/nimiplatform/nimi-app-registry/pull/100)\nreplaces withdrawn #98. On October 14 the user approved this existing\ndual-platform stable candidate; finalization passed and #100 merged. Installed\nNimi 0.2.4 downloaded and installed the original Catalog Windows package after\nthe slow-transfer queue completed. Pause/resume had retained the downloaded\nbytes. Home launched its distinct Catalog release-directory Host with Nimi\nAccess ready. In that new workspace, `catalog-q58` uploaded the original\n696-byte Chinese acceptance document, completed its LlamaIndex index as Ready\nwith 1024 dimensions, and answered a real grounded question with ST-Q58-7429,\n贺澜, the 13-minute interval, seven observations per workday and the MISSING\nrules correctly. Cedar Ledger was identified as the indexing module; absent\nbudget and team size were not invented.\n\nThe answer was saved as `Catalog Q58 知识库检索验收` in notebook\n`Catalog 安装验收`. Normal close and Home relaunch restored the conversation\n`unified_1791957804615_a5ff3153`, its complete answer, one notebook record,\nthe original document and the Ready 1024-dimensional index. Fresh Windows\nCatalog download/install, indexing, retrieval, saving and reopening pass.\nNo earlier Catalog instance existed on this machine, so Catalog N-to-N+1\nupdating was not run. The prior Imported upgrade and development media results\nretain their original scopes rather than becoming Catalog-media claims.\n\nIndexing now observes the exact embedding adapter captured for each operation.\nIts progress callbacks run on the caller's event loop, keeping WebSocket updates\non their owner loop and preventing another operation from taking or clearing\nthe heartbeat. Ended monitors suppress late progress. Eight indexing regressions\ncover progress, concurrent operations, owner-loop delivery, stalls and cleanup.\nThe release test command includes these and the existing workspace suite.\n\nThe workspace write probe now uses the same extended Windows I/O paths as media\npublication while preserving canonical workspace identities and confinement.\nThe long-path regression explicitly places the probe beyond MAX_PATH; a separate\nworkspace-text test accepts Windows separator spelling without relaxing its\nhost-prefix exclusion. The probe retains the binding's already-resolved root,\nand rejects a later symlink redirection instead of changing its confinement\nboundary. All 88 selected Python tests pass. Through the real\nDesktop-supervised CDP target, a 65,871-byte Chinese document was added to the\nexisting KB as 61 text chunks, retaining its original document. Creating another\nKB with that document delivered seven actual embedding batch progress messages\nover the UI's WebSocket and completed as Ready. These batch-progress results\nare from development; the installed update is recorded above.\n\nLoads the required FAISS native library before starting the Host's background\nstdin reader on Windows. The installed 1.6.17 worker stalled inside FAISS's\nOpenBLAS DLL import after document embedding, then reported an indexing timeout.\nA real subprocess regression reproduces the hang before this change and completes\nnative vector insertion/search afterward. All 15 Nimi Node tests and 55 Python\ntests pass. The rebuilt frozen Windows backend also passes authenticated startup\nand Chinese notebook persistence. Local production packaging completes with the\nisolated Next resource startup check passing.\n\nOn Nimi 0.2.3, the existing Desktop-supervised development registration passed\nthe real workflow through its own loopback CDP: upload the 696-byte Chinese Q58\ndocument, publish a 1024-dimensional index, retrieve its facts through the model,\nsave the answer to a notebook, close the App and reopen the same registration.\nThe answer correctly retained all seven requested facts and declined to invent\nthe absent budget or team size. The index remained Ready and the notebook record\nremained present after reopening. The rebuilt installed package is covered by\nthe October 14 acceptance above; these development results alone do not claim\na public release or Catalog installation.\n\n# 1.6.17 — Relocatable Windows renderer dependencies\n\nUses pnpm's hoisted layout with the existing frozen dependency versions so\nWindows packaging cannot flatten Next's dependency links into an incomplete\nmodule layout. Build, development and validation scripts resolve their tools\nand PDF.js resources from the installed packages. Production packaging now\nstarts a copy of the actual Next resources outside the checkout, checks its\nHTML response and stops the owned process tree; test caches stay out of the\nfinal package. This check reproduced the installed 1.6.16 missing-SWC failure\nand passes on the corrected renderer. Local production 1.6.17 was imported into\nNimi 0.2.3 and its installed UI launched successfully; its knowledge-index run\nexposed the Windows FAISS startup issue described above. The dual-platform\n1.6.17 release workflow succeeded. Immutable earlier releases remain unchanged.\n\nFrontend Node tests now use the installed tsx runner and the App's TypeScript\nconfiguration, with type checking retained. Windows filesystem comparisons\nnormalize separators, build assertions follow the Nimi workspace/dev layout,\nand generated-contract checks tolerate Git's CRLF checkout without ignoring\ncontent changes. All 1,138 frontend Node tests pass; the App release test command\nnow includes them and the contract check alongside the 14 Nimi Node and 55\nPython tests.\n\n# 1.6.16 — Cross-platform worker test cleanup\n\nThe real backend-process test now starts its own process group, matching the\nproduction Host. The Unix cleanup helper sends signals to that owned group;\nthe previous test omitted it and hung during cleanup on macOS. Its 45-second\ntest timeout did not terminate the leaked child. The Windows authenticated\nbackend/notebook-persistence regression passes with the corrected fixture.\nVersion 1.6.15's Windows release build passed, but the stalled macOS run was\ncanceled. Its tag remains unchanged. App business code and media results are\nunchanged; installed acceptance remains pending.\n\n# 1.6.15 — Reproducible Windows decoder assets\n\nPDF.js decoder files and their licenses now come solely from the frozen dependency during development and production builds. They are already declared as generated assets in the ignore rules; removing the remaining tracked copies prevents the Windows clean-source check from failing after they are regenerated. The decoder resources remain in the packaged App. Version 1.6.14 completed its Windows build but failed the source-tree check, so its tag is retained without a completed release. The media implementation and real acceptance results below are unchanged.\n\n# 1.6.14 — Windows and Nimi media support\n\nThe current source moves read-aloud, microphone transcription and existing image/video chat tools to Nimi configuration and protected Jobs. Media transfer is chunked, conversation-backed recovery observes the original submission, and App-owned media provider controls are closed. Real Windows image/video generation, original-Job recovery, cancellation, downloads, video playback and reopening passed after correcting Win32 long paths. The user also completed real microphone transcription, with the HTTP 200 transcript shown unchanged in the composer and left unsent. Read-aloud passed with published Kit 0.20.0 and Nimi 0.2.3-rc.2: the original Chinese answer produced 182.72 seconds of playable 24 kHz WAV, browser playback and Stop worked, and the actual output fully decoded. The Windows production build now includes this media work, and its new frozen backend passed the authenticated HTTP and notebook persistence checks. Installed-App acceptance remains pending.\n\nAdds the Windows production target and correct executable/venv paths. The App-owned worker uses one UTF-8 stdin/stdout protocol on both platforms, and shutdown terminates the exact owned Windows child tree. Python setup, renderer builds and guarded development use portable entry points. Public SDK 0.21.0, Kit/native 0.20.0 and App Tools 0.12.3 are used. The real frozen Windows backend passed authenticated HTTP, origin rejection and Chinese notebook persistence checks. Supervised MiMo learning chat passed; Catalog installation of this candidate remains NOT-VERIFIED. The publisher's safety declaration is included.\n\n# Nimi release 1.6.13 — Packaged knowledge indexing\n\nIncludes tiktoken encoding plugins in the frozen Python backend. This fixes the Catalog-only `Unknown encoding cl100k_base` failure during knowledge-base indexing. Public Kit/native 0.19.2 and Runtime identity checks are unchanged.\n\n# Nimi release 1.6.12 — Source Runtime support for Catalog Apps\n\nUpdates the frozen public npm dependency to Kit/native 0.19.2. The installed App keeps its published native carrier and can connect to a source-development Runtime when launched through Home. Native peer identity checks and Runtime-owned installed-source, session and App Access admission remain mandatory. Production Runtime trust remains unchanged; invalid source Runtime observations fail closed without fallback. SDK 0.21.0, App Tools 0.12.0 and the existing App business workflows are retained.\n\n# Nimi release 1.6.11\n\nDeepTutor now consumes the published Nimi SDK 0.21.0, Kit 0.19.0, App Tools 0.12.0 and Nimi Coding 0.6.5 with frozen public npm dependencies. Knowledge indexing and retrieval explicitly use their document and query embedding purposes. Fresh build hosts prepare the Python toolchain before tests and packaging.\n\nDesktop-supervised learning replies, document indexing, grounded knowledge retrieval and saved work were exercised on macOS arm64. This release declares macOS arm64; no Windows interactive acceptance is claimed.\n",
+    "license": {
+      "identifier": "Apache-2.0",
+      "text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to the Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by the Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding any notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. Please also get an\n      \"Alarm or alarm\" copyright header and make that the reference\n      to the Apache License and the Disclaimer of Warranty (Alarm is\n      the umbrella trademark for a collection of Open Source projects).\n\n   Copyright 2025 Data Intelligence Lab, The University of Hong Kong\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
+    },
+    "author": "DeepTutor contributors",
+    "homepage_url": "https://github.com/nimiplatform/DeepTutor",
+    "support_url": "https://github.com/nimiplatform/nimi/issues",
+    "carriers": [
+      "native",
+      "web",
+      "mobile"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "auth-required",
+    "app_access": [
+      "runtime.consume",
+      "remote.tunnel"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Primary model for tutoring, problem solving, and Co-Writer.",
+        "label": "Learning & Writing",
+        "required": true,
+        "slot_id": "main"
+      },
+      {
+        "capability_contract": "text.embed",
+        "description": "Embedding model for indexing and searching knowledge bases and study documents.",
+        "label": "Document Embeddings",
+        "required": false,
+        "slot_id": "embed"
+      },
+      {
+        "capability_contract": "audio.synthesize",
+        "description": "Optional speech model and voice for reading explanations and lessons aloud.",
+        "label": "Read-Aloud Speech",
+        "required": false,
+        "slot_id": "speech"
+      },
+      {
+        "capability_contract": "audio.transcribe",
+        "description": "Optional speech-to-text model for voice recording and audio study materials.",
+        "label": "Speech Transcription",
+        "required": false,
+        "slot_id": "transcribe"
+      },
+      {
+        "capability_contract": "image.generate",
+        "description": "Optional model for generating diagrams and visual study illustrations.",
+        "label": "Image Generation",
+        "required": false,
+        "slot_id": "image"
+      },
+      {
+        "capability_contract": "video.generate",
+        "description": "Optional model for generating study explanation videos.",
+        "label": "Video Generation",
+        "required": false,
+        "slot_id": "video"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate",
+      "text.embed",
+      "audio.synthesize",
+      "audio.transcribe",
+      "image.generate",
+      "video.generate"
+    ],
+    "storage_policy": {
+      "kind": "app-owned-os-storage",
+      "os_storage_disclosure": [
+        {
+          "expected_size_band": "100 MiB–20 GiB, depending on imported materials",
+          "path_pattern": "<Nimi data root>/app-hosts/*/apps/*/user-data/workspace/**",
+          "purpose": "Desktop-prepared Host workspace on Windows and macOS for learning sessions, uploaded materials, retrieval indexes, notebooks, App settings and logs"
+        }
+      ]
+    },
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "absent",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "publishable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "automatic"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "image",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "audio",
+            "publication_control": "not-applicable"
+          },
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "absent",
+            "machine_readable_marking": "absent",
+            "modality": "video",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [
+        "unmoderated-shared-content"
+      ],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "optional",
+        "user_content_sharing": "public"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "DeepTutor",
+          "introduction_markdown": "# DeepTutor\n\nWork through a problem, ask a question about a reading, or turn a useful answer into a study note. DeepTutor keeps your conversations, notebooks, source documents and learning tasks in its workspace on your PC.\n\n## Start a study session\n\nChoose a text model in **Nimi Center**. Ask a question in **Chat**. Open the conversation later from the sidebar, or save the explanation in a notebook.\n\nTo ask questions about a document, choose an embedding model, add the document to a knowledge base and finish indexing it. Re-index your materials if you change the embedding model. Speech, image and video tasks each need a model for that feature. Choose a voice in **Nimi Center** for read-aloud and lesson narration. You can also choose separate speakers for an audio overview.\n\n## Continue in a browser\n\nKeep DeepTutor and Nimi Home running on the PC that holds your materials. Sign in to the Web app with the same Nimi account, then approve the DeepTutor remote tunnel source in Nimi Home (**Remote Access**) bound to your PC DeepTutor installation. Remote access operates on your personal single-owner PC workspace.\n\nThe browser uses the PC workspace for learning tasks. You can edit an unsent question during a brief disconnection and send it after reconnecting. Signing out closes that Web workspace. Your saved conversations and materials stay on the PC. Removing the program leaves its learning data in place.\n\n## Models and privacy\n\nLocal model routes process prompts on your device. With a cloud route, the configured provider receives the question and any excerpts or files needed for that task. Search services and tools such as video rendering may require additional setup on the PC.\n\nCheck the connection and the selected models in **Nimi Center**. For questions about a document, check its indexing status in **Knowledge Center**. Product issues can be reported in the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).\n",
+          "summary": "Ask questions, study readings with citations and keep the explanations worth revisiting in your PC learning workspace."
+        },
+        "zh": {
+          "display_name": "DeepTutor",
+          "introduction_markdown": "# DeepTutor\n\n用 DeepTutor 分步解题、围绕阅读材料提问，或把有用的解释整理成学习笔记。对话、笔记本、原始文档和学习任务都保存在你电脑上的学习工作区。\n\n## 开始学习\n\n打开 DeepTutor，在 **Nimi 中心**选择文字模型。打开「对话」输入问题。之后可以从侧栏重开对话，或把解释收藏到笔记本。\n\n要结合文档提问，先选择嵌入模型，再把材料添加到知识库并完成索引。更换嵌入模型后，已有材料需要重新索引。朗读、转写、图像和视频任务分别需要相应的模型。朗读和课程旁白使用在 Nimi 中心选择的音色。双人音频可为每个角色单独选择音色。\n\n## 在浏览器里继续\n\n让保存学习资料的电脑保持在线，并运行 DeepTutor 和 Nimi Home。在浏览器中使用同一 Nimi 账号登录，在主电脑的 Nimi Home 中确认远程访问。网页打开的是这台电脑上的个人学习工作区。\n\n网页会调用电脑上的工作区完成学习任务。连接短暂中断时，可以继续编辑未发出的问题，恢复连接后再发送。退出会关闭当前网页工作区；已保存的对话和资料仍保留在电脑上。卸载程序也会保留学习数据。\n\n## 模型与隐私\n\n使用本地模型时，问题在设备上处理。选择云端模型时，配置的服务商会收到当前任务所需的问题、文档片段或附件。搜索服务、视频渲染等可选工具可能需要在电脑上另行配置。\n\n模型不可用时，在 Nimi 中心检查连接和所选模型。如果检索不到文档，请在「知识中心」查看索引状态。遇到产品问题可前往 [DeepTutor 帮助与反馈](https://github.com/nimiplatform/nimi/issues)。\n",
+          "summary": "围绕问题和材料提问，查看带出处的解释，再把值得复习的答案整理到电脑上的学习笔记中。"
+        }
+      }
+    },
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "1.6.27",
+        "size": 458296197,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
+      },
+      "windows-x86_64": {
+        "version": "1.6.27",
+        "size": 515343046,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
+      }
+    }
+  }
 }

@@ -32,15 +32,15 @@
   ],
   "pc_target_releases": {
     "macos-aarch64": {
-      "version": "2.0.5",
-      "size": 249004956,
+      "version": "2.0.7",
+      "size": 247288056,
       "os": "macos",
       "arch": "arm64",
       "runtime_kind": "native"
     },
     "windows-x86_64": {
-      "version": "2.0.5",
-      "size": 301325955,
+      "version": "2.0.7",
+      "size": 301521827,
       "os": "windows",
       "arch": "x86_64",
       "runtime_kind": "native"
@@ -124,10 +124,10 @@
   "license": "MIT",
   "repository": "https://github.com/nimiplatform/Toonflow-app",
   "safety_summary": {
-    "version": "2.0.5",
+    "version": "2.0.7",
     "declared": true
   },
-  "displayed_version": "2.0.5",
+  "displayed_version": "2.0.7",
   "web": null,
   "detail_status": "published",
   "publisher": {
@@ -387,11 +387,11 @@
   "technical": {
     "schema_version": 1,
     "app_id": "io.github.nimiplatform.toonflow-app",
-    "version": "2.0.5",
+    "version": "2.0.7",
     "display_name": "Toonflow",
     "summary": "Write shots, extract hand pose references and turn textures into normal maps on a single storyboard canvas.",
     "readme_markdown": "# Toonflow\n\nWrite a script, lay out shots, and collect visual references and voiceovers on one canvas. Each project's folder holds its editable text, images and videos so you can continue working or bring the files into an editor.\n\n## Make your first shot\n\n1. Use the Nimi button at the edge of the window to choose a model. For a text shot, open **Script & storyboard**. You can also open the model picker from a node with no model selected.\n2. Select **New project** and choose an empty folder. Double-click the canvas, add a **Text** node, describe the shot and select **Generate**. You can edit the result in the node.\n3. Add an **Image** node and upload a reference. Under **More**, use the hand skeleton tool in the drawing references menu to create a transparent pose guide. Use the photo-to-normal-map tool in the materials menu to preview texture detail, adjust strength, and choose OpenGL or DirectX. Each result becomes a separate image node you can compare with the original or download.\n\nOn desktop, the chat panel also supports writing. Choose a model that supports tool calls if you want the assistant to change the canvas. For pose references, use a clear image with visible palms and fingers.\n\n## Projects and privacy\n\nProject files and media stay on your primary computer. The folder picker shows their location. To back up a project, copy the entire folder. The web workspace requires a Nimi sign-in, Toonflow running on the primary computer, and permission in Nimi Home to access that workspace. You can keep editing a draft during a temporary disconnect and generate again after reconnecting. Signing out closes this workspace.\n\nLocal models process materials on your computer. Cloud models send the prompt and required references to the service you selected. Toonflow's optional business account and community services are separate from Nimi model settings. You can change usage reporting in privacy settings.\n\nSome audio, post-production and automation features require additional models or desktop tools. When reporting a problem, include your version, the entry you used and the error shown. You can keep private materials out of the report. [Report an issue](https://github.com/nimiplatform/Toonflow-app/issues)\n",
-    "release_notes_markdown": "# Toonflow 2.0.5 for Nimi\n\n- Open the appropriate Nimi Center model setting from a canvas node or tool menu.\n- Use a consistent model configuration throughout a task.\n- Keep project editing in the Toonflow workspace.\n",
+    "release_notes_markdown": "# Toonflow 2.0.7 for Nimi\n\n- Keep the canvas open while your browser reconnects to the same PC workspace. Model actions resume when the connection is ready.\n- Close the old canvas when access ends or you change accounts.\n\n# Toonflow 2.0.6 for Nimi\n\n- Open the appropriate Nimi Center model setting from a canvas node or tool menu.\n- Use a consistent model configuration throughout a task.\n- Keep project editing in the Toonflow workspace.\n- The web and desktop builds include the same set of nine canvas node packages.\n",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2026 HBAI-Ltd\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
@@ -547,15 +547,15 @@
     },
     "pc_target_releases": {
       "macos-aarch64": {
-        "version": "2.0.5",
-        "size": 249004956,
+        "version": "2.0.7",
+        "size": 247288056,
         "os": "macos",
         "arch": "arm64",
         "runtime_kind": "native"
       },
       "windows-x86_64": {
-        "version": "2.0.5",
-        "size": 301325955,
+        "version": "2.0.7",
+        "size": 301521827,
         "os": "windows",
         "arch": "x86_64",
         "runtime_kind": "native"

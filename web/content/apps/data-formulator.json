@@ -33,15 +33,15 @@
   ],
   "pc_target_releases": {
     "macos-aarch64": {
-      "version": "0.1.2",
-      "size": 339327398,
+      "version": "0.1.3",
+      "size": 338031537,
       "os": "macos",
       "arch": "arm64",
       "runtime_kind": "native"
     },
     "windows-x86_64": {
-      "version": "0.1.2",
-      "size": 390801634,
+      "version": "0.1.3",
+      "size": 392329437,
       "os": "windows",
       "arch": "x86_64",
       "runtime_kind": "native"
@@ -119,10 +119,10 @@
   "license": "MIT",
   "repository": "https://github.com/nimiplatform/data-formulator",
   "safety_summary": {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "declared": true
   },
-  "displayed_version": "0.1.2",
+  "displayed_version": "0.1.3",
   "web": {
     "url": "https://data-formulator.nimi.xyz/",
     "version": "0.1.2",
@@ -374,11 +374,11 @@
   "technical": {
     "schema_version": 1,
     "app_id": "io.github.nimiplatform.data-formulator",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "display_name": "Data Formulator",
     "summary": "Import data, explore it with an AI analyst, and follow the charts and calculations in a branching Data Thread.",
     "readme_markdown": "# Data Formulator\n\nExplore a table by asking a question, comparing charts and following up in a Data Thread. Start with the built-in movies dataset, choose the fields you want to compare, then ask how their values differ across groups. Open a previous chart to branch your analysis or assemble a report.\n\nOn the web, sign in with Nimi and connect to the PC running Data Formulator. Use the Nimi button at the edge of the window to choose an analysis model. You can import and explore data before choosing one. The web and desktop apps share your Data Formulator model settings. Your PC runs the analysis and saves the results in the workspace.\n\n## Models and data\n\nSelect a text model that supports tools in Nimi. To work from a screenshot, select a model that also accepts images. The model receives the question and relevant data samples, chart context or images. A cloud model sends that input to its configured service. Check generated calculations and labels against the source before exporting.\n\nThe desktop workspace stores imported tables and saved sessions under `~/Library/Application Support/Data Formulator/workspaces/` on macOS or `%APPDATA%/Data Formulator/workspaces/` on Windows. Each workspace has its own directory. Browser drafts use the current browser profile. Development and installed Desktop profiles are separate. Export a session when moving between profiles. Database and cloud storage connectors can require an account with the source service. Configure these connections on the PC. The Web app connects to your running PC workspace over Nimi's private peer tunnel.\n\nData Formulator was created by Chenglong Wang, Dan Marshall and contributors at Microsoft Research and is distributed under the MIT license. Report problems at [Data Formulator support](https://github.com/nimiplatform/data-formulator/issues).\n",
-    "release_notes_markdown": "# Data Formulator 0.1.2 for Nimi\n\n- Keep the bundled Python environment together when the macOS app moves between folders.\n- Explore a table and compare charts before choosing an AI model. Choose an analysis model in Nimi Center when you want help with a calculation.\n- Branch a Data Thread to try another analysis. Export a session to move your work between desktop profiles.\n- Connect the Web app to the PC running your workspace. Model changes preserve your current question.\n\nA cloud model receives the samples, questions and chart context you submit. Check generated calculations against your source data before exporting.\n",
+    "release_notes_markdown": "# Data Formulator 0.1.3 for Nimi\n\n- Workspace tables now load their first page when opened, including tables in imported examples such as Movies.\n- The Web workspace checks your current connection before using a PC session for table analysis.\n\n# Data Formulator 0.1.2 for Nimi\n\n- Keep the bundled Python environment together when the macOS app moves between folders.\n- Explore a table and compare charts before choosing an AI model. Choose an analysis model in Nimi Center when you want help with a calculation.\n- Branch a Data Thread to try another analysis. Export a session to move your work between desktop profiles.\n- Connect the Web app to the PC running your workspace. Model changes preserve your current question.\n\nA cloud model receives the samples, questions and chart context you submit. Check generated calculations against your source data before exporting.\n",
     "license": {
       "identifier": "MIT",
       "text": "    MIT License\n\n    Copyright (c) Microsoft Corporation.\n\n    Permission is hereby granted, free of charge, to any person obtaining a copy\n    of this software and associated documentation files (the \"Software\"), to deal\n    in the Software without restriction, including without limitation the rights\n    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n    copies of the Software, and to permit persons to whom the Software is\n    furnished to do so, subject to the following conditions:\n\n    The above copyright notice and this permission notice shall be included in all\n    copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n    SOFTWARE\n"
@@ -470,15 +470,15 @@
     },
     "pc_target_releases": {
       "macos-aarch64": {
-        "version": "0.1.2",
-        "size": 339327398,
+        "version": "0.1.3",
+        "size": 338031537,
         "os": "macos",
         "arch": "arm64",
         "runtime_kind": "native"
       },
       "windows-x86_64": {
-        "version": "0.1.2",
-        "size": 390801634,
+        "version": "0.1.3",
+        "size": 392329437,
         "os": "windows",
         "arch": "x86_64",
         "runtime_kind": "native"

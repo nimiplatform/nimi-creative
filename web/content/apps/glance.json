@@ -1,0 +1,428 @@
+{
+  "schema_version": 2,
+  "app_id": "io.github.nimiplatform.glance",
+  "slug": "glance",
+  "publisher_id": "nimi-official",
+  "display_name": "Glance",
+  "names": {
+    "en": "Glance",
+    "zh": "Glance 个人仪表盘"
+  },
+  "taglines": {
+    "en": "Check today’s tasks and headlines in one place",
+    "zh": "看今天的安排，也看订阅的新消息"
+  },
+  "summaries": {
+    "en": "Put your calendar, tasks, feeds and bookmarks on one dashboard. Ask for a briefing from what you see or rearrange widgets with a YAML editor.",
+    "zh": "把日历、待办、订阅和书签放在同一个仪表盘。可以根据当前页面生成简报，也可以编辑 YAML 调整小组件。"
+  },
+  "default_locale": "en",
+  "origin": "open-source-adapted",
+  "upstream": {
+    "name": "Glance",
+    "url": "https://github.com/glanceapp/glance"
+  },
+  "distribution_modes": [
+    "desktop"
+  ],
+  "bundled_target": null,
+  "pc_targets": [
+    "macos-aarch64",
+    "windows-x86_64"
+  ],
+  "pc_target_releases": {
+    "macos-aarch64": {
+      "version": "0.8.9",
+      "size": 135888294,
+      "os": "macos",
+      "arch": "arm64",
+      "runtime_kind": "native"
+    },
+    "windows-x86_64": {
+      "version": "0.8.9",
+      "size": 176245528,
+      "os": "windows",
+      "arch": "x86_64",
+      "runtime_kind": "native"
+    }
+  },
+  "capabilities": [
+    "text.generate"
+  ],
+  "primary_genre": "lifestyle",
+  "secondary_genres": [],
+  "tag_ids": [
+    "local-first",
+    "text"
+  ],
+  "accent_color": "#D8C38A",
+  "surface_tone": "dark",
+  "has_storefront": true,
+  "active_revision": 1,
+  "updated_at": "2026-12-26T06:08:54.592Z",
+  "published_at": "2026-12-26T06:08:54.592Z",
+  "blocked": false,
+  "media": {
+    "icon": {
+      "default": {
+        "width": 512,
+        "height": 512,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.glance/d3ec4fac5910ff78f31885ad12ad709ee43dcde916c741aa529b3f2eb8a7ca45.png"
+      },
+      "alt": {
+        "en": "Glance",
+        "zh": "Glance 个人仪表盘"
+      }
+    },
+    "capsule_wide": {
+      "default": {
+        "width": 1600,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.glance/b43bd88169b65f872240a74b7503bd0b49f7732f5238bd3927d08db04b9e734a.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.glance/b43bd88169b65f872240a74b7503bd0b49f7732f5238bd3927d08db04b9e734a.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.glance/b43bd88169b65f872240a74b7503bd0b49f7732f5238bd3927d08db04b9e734a.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "Glance wordmark and an arrow pointing out of a gold tile",
+        "zh": "Glance 名称与金色方块中的斜向箭头"
+      }
+    },
+    "hero_banner": {
+      "default": {
+        "width": 2100,
+        "height": 900,
+        "media_type": "image/png",
+        "url": "https://media.nimi.ai/io.github.nimiplatform.glance/7034cc15de3a054649a25c13419c46a088c55cefdc186232936bdcef01365bc5.png",
+        "variants": {
+          "w480": "https://media.nimi.ai/io.github.nimiplatform.glance/7034cc15de3a054649a25c13419c46a088c55cefdc186232936bdcef01365bc5.w480.webp",
+          "w960": "https://media.nimi.ai/io.github.nimiplatform.glance/7034cc15de3a054649a25c13419c46a088c55cefdc186232936bdcef01365bc5.w960.webp"
+        }
+      },
+      "alt": {
+        "en": "The Glance arrow surrounded by gold and slate tiles on a dark background",
+        "zh": "深色背景上，金色与灰紫色方块围绕 Glance 箭头排列"
+      },
+      "focal_point": {
+        "x": 0.74,
+        "y": 0.5
+      }
+    }
+  },
+  "license": "AGPL-3.0-only",
+  "repository": "https://github.com/nimiplatform/glance",
+  "safety_summary": {
+    "version": "0.8.9",
+    "declared": true
+  },
+  "displayed_version": "0.8.9",
+  "web": null,
+  "detail_status": "published",
+  "publisher": {
+    "schema_version": 2,
+    "publisher_id": "nimi-official",
+    "github_namespaces": [
+      "nimiplatform"
+    ],
+    "display_name": {
+      "en": "Nimi",
+      "zh": "Nimi 官方"
+    },
+    "bio": {
+      "en": "Apps and open-source adaptations maintained by Nimi.",
+      "zh": "由 Nimi 维护和发布的应用与开源适配版本。"
+    },
+    "website_url": "https://nimi.ai",
+    "support_url": "https://github.com/nimiplatform",
+    "verification_tier": "first-party",
+    "avatar": null
+  },
+  "storefront": {
+    "app_id": "io.github.nimiplatform.glance",
+    "default_locale": "en",
+    "primary_genre": "lifestyle",
+    "secondary_genres": [],
+    "tag_ids": [
+      "local-first",
+      "text"
+    ],
+    "locales": {
+      "en": {
+        "display_name": "Glance",
+        "summary": "Put your calendar, tasks, feeds and bookmarks on one dashboard. Ask for a briefing from what you see or rearrange widgets with a YAML editor.",
+        "introduction_markdown": "# Glance\n\nOpen **Home** and add a task to **Today's Focus**. Check the calendar and compare the time in San Francisco, London and Tokyo before planning a call. Switch to **Startpage** for search, bookmarks and a separate **Quick Tasks** list.\n\n## Make the dashboard your own\n\nGlance creates a starter dashboard on this computer. You can use it without a separate Glance account. Online widgets fetch feeds, weather and market quotes directly from their sources. A slow or unavailable source can leave a widget without current results. Links open in your default browser.\n\nOpen **Briefing** and select **YAML Widget Builder** to edit `glance.yml`. You can change the cities, feeds and bookmarks or add a page. Review your changes and choose **Apply to glance.yml**. Glance validates the file and backs up the previous version as `glance.yml.bak`.\n\n## Optional AI features and your data\n\nChoose a text model in Nimi Center when prompted. **Generate Briefing** sends a snapshot of the current dashboard, including visible tasks, to that model. **Generate YAML** sends your request and the current configuration. Check for private links and credentials before using a cloud model.\n\nYour settings, backup and tasks stay in Glance's local data on this computer. Widgets that check local servers or Docker need access to the relevant services.\n\nSee the [widget guide](https://github.com/glanceapp/glance/blob/main/docs/configuration.md) or [report a problem](https://github.com/nimiplatform/glance/issues).\n",
+        "tagline": "Check today’s tasks and headlines in one place",
+        "highlights": [
+          {
+            "id": "focus",
+            "title": "Plan around your day",
+            "description": "Check the date and time in other cities, then tick off tasks as you finish them. Your list stays on this computer.",
+            "showcase_id": "widgets"
+          },
+          {
+            "id": "links",
+            "title": "Build a personal start page",
+            "description": "Group bookmarks by topic. Choose which online feeds to load and open links in your regular browser.",
+            "showcase_id": "startpage"
+          },
+          {
+            "id": "briefing",
+            "title": "Summarize the page",
+            "description": "Choose Generate Briefing to summarize the dashboard with your selected model. Review any proposed widget changes before saving."
+          }
+        ]
+      },
+      "zh": {
+        "display_name": "Glance 个人仪表盘",
+        "summary": "把日历、待办、订阅和书签放在同一个仪表盘。可以根据当前页面生成简报，也可以编辑 YAML 调整小组件。",
+        "introduction_markdown": "# Glance\n\n在 **Home** 页的 **Today's Focus** 里记一件今天要做的事。约电话前，可以对照日历查看旧金山、伦敦和东京的时间。切换到 **Startpage** 即可搜索、打开书签，或在独立的 **Quick Tasks** 清单里记下临时事项。\n\n## 调整仪表盘\n\n首次打开时，Glance 会在本机创建一个仪表盘，无需另注册 Glance 账号。在线小组件会直接向各自的数据源请求订阅内容、天气和行情。如果数据源响应过慢或无法访问，相应小组件可能暂时没有最新内容。点击链接会打开系统默认浏览器。\n\n打开 **Briefing**，选择 **YAML Widget Builder** 编辑 `glance.yml`，可以更换城市、订阅源和书签，也可以添加页面。检查修改后选择 **Apply to glance.yml**。Glance 会校验配置，并把上一版备份为 `glance.yml.bak`。\n\n## 可选的 AI 功能与数据\n\n使用 AI 时，按提示在 Nimi 中心选择文字模型。**Generate Briefing** 会将当前仪表盘的内容发给该模型，其中可能包括可见的待办。**Generate YAML** 会发送你的要求和当前配置。使用云端模型前，请先检查配置里是否有私人链接或密钥。\n\n配置、备份和待办保存在这台电脑的 Glance 数据目录。监测本地服务器或 Docker 的小组件需要能访问对应服务。\n\n可以查阅[小组件指南](https://github.com/glanceapp/glance/blob/main/docs/configuration.md)，或在[项目反馈页](https://github.com/nimiplatform/glance/issues)报告问题。\n",
+        "tagline": "看今天的安排，也看订阅的新消息",
+        "highlights": [
+          {
+            "id": "focus",
+            "title": "安排今天的待办",
+            "description": "对照日历和世界时钟安排事项，完成一件勾选一件。清单保存在这台电脑上。",
+            "showcase_id": "widgets"
+          },
+          {
+            "id": "links",
+            "title": "整理常用入口",
+            "description": "按主题归类书签，选择要加载的在线订阅源。点开链接时会使用系统浏览器。",
+            "showcase_id": "startpage"
+          },
+          {
+            "id": "briefing",
+            "title": "按需生成简报",
+            "description": "选择 Generate Briefing，由所选模型汇总当前仪表盘的内容。也可以先预览小组件配置，再决定是否保存。"
+          }
+        ]
+      }
+    },
+    "media": {
+      "icon": {
+        "default": {
+          "width": 512,
+          "height": 512,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.glance/d3ec4fac5910ff78f31885ad12ad709ee43dcde916c741aa529b3f2eb8a7ca45.png"
+        },
+        "alt": {
+          "en": "Glance",
+          "zh": "Glance 个人仪表盘"
+        }
+      },
+      "capsule_wide": {
+        "default": {
+          "width": 1600,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.glance/b43bd88169b65f872240a74b7503bd0b49f7732f5238bd3927d08db04b9e734a.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.glance/b43bd88169b65f872240a74b7503bd0b49f7732f5238bd3927d08db04b9e734a.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.glance/b43bd88169b65f872240a74b7503bd0b49f7732f5238bd3927d08db04b9e734a.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "Glance wordmark and an arrow pointing out of a gold tile",
+          "zh": "Glance 名称与金色方块中的斜向箭头"
+        }
+      },
+      "hero_banner": {
+        "default": {
+          "width": 2100,
+          "height": 900,
+          "media_type": "image/png",
+          "url": "https://media.nimi.ai/io.github.nimiplatform.glance/7034cc15de3a054649a25c13419c46a088c55cefdc186232936bdcef01365bc5.png",
+          "variants": {
+            "w480": "https://media.nimi.ai/io.github.nimiplatform.glance/7034cc15de3a054649a25c13419c46a088c55cefdc186232936bdcef01365bc5.w480.webp",
+            "w960": "https://media.nimi.ai/io.github.nimiplatform.glance/7034cc15de3a054649a25c13419c46a088c55cefdc186232936bdcef01365bc5.w960.webp"
+          }
+        },
+        "alt": {
+          "en": "The Glance arrow surrounded by gold and slate tiles on a dark background",
+          "zh": "深色背景上，金色与灰紫色方块围绕 Glance 箭头排列"
+        },
+        "focal_point": {
+          "x": 0.74,
+          "y": 0.5
+        }
+      },
+      "showcase": [
+        {
+          "id": "widgets",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": true,
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.glance/f7f4d54cf188bf1da17dc4bba89ec19beffff55495d47788b1f17b308cfada9a.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.glance/f7f4d54cf188bf1da17dc4bba89ec19beffff55495d47788b1f17b308cfada9a.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.glance/f7f4d54cf188bf1da17dc4bba89ec19beffff55495d47788b1f17b308cfada9a.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Clocks, tasks and dates",
+            "zh": "世界时钟、待办和日历"
+          },
+          "caption": {
+            "en": "Three examples from the Glance widget guide show how to compare times, track tasks and check a date.",
+            "zh": "Glance 指南中的三个小组件示例，分别展示时差、待办进度和日历。"
+          },
+          "alt": {
+            "en": "Separate examples of a world clock, a task list with two completed items and a February calendar",
+            "zh": "分别展示世界时钟、已勾选两项的待办清单和二月月历的示例图"
+          }
+        },
+        {
+          "id": "startpage",
+          "kind": "poster",
+          "target_carrier": "desktop",
+          "is_fictional_sample": false,
+          "default": {
+            "width": 1600,
+            "height": 900,
+            "media_type": "image/png",
+            "url": "https://media.nimi.ai/io.github.nimiplatform.glance/903077e984a1df25a38aa9e4741bfeb4940832dc5ebe95e3f61bdaec382856d2.png",
+            "variants": {
+              "w480": "https://media.nimi.ai/io.github.nimiplatform.glance/903077e984a1df25a38aa9e4741bfeb4940832dc5ebe95e3f61bdaec382856d2.w480.webp",
+              "w960": "https://media.nimi.ai/io.github.nimiplatform.glance/903077e984a1df25a38aa9e4741bfeb4940832dc5ebe95e3f61bdaec382856d2.w960.webp"
+            }
+          },
+          "title": {
+            "en": "Keep links within reach",
+            "zh": "常用链接随手可查"
+          },
+          "caption": {
+            "en": "On the desktop Startpage, search the web, open daily links and reference guides, or jot down a quick task.",
+            "zh": "在桌面版 Startpage 里搜索网页，打开常用链接或参考指南，也可以随手记下临时待办。"
+          },
+          "alt": {
+            "en": "Glance desktop showing Quick search, Daily and Reference bookmarks and an empty Quick Tasks list",
+            "zh": "Glance 桌面起始页显示搜索框、Daily 和 Reference 两组书签，以及空的 Quick Tasks 清单"
+          }
+        }
+      ]
+    },
+    "rev": 1,
+    "accent_color": "#D8C38A",
+    "surface_tone": "dark"
+  },
+  "technical": {
+    "schema_version": 1,
+    "app_id": "io.github.nimiplatform.glance",
+    "version": "0.8.9",
+    "display_name": "Glance",
+    "summary": "Fast, distraction-free personal life dashboard powered by an embedded single-binary Go server, with on-demand Nimi AI Daily Briefings and a YAML Widget Architect.",
+    "readme_markdown": "# Glance\n\nGlance is a fast, distraction-free personal life dashboard powered by an embedded single-binary Go server. It brings your clocks, calendar, to-do list, RSS feeds, Hacker News, Lobsters, weather, markets, and bookmarks together into a calm, customizable startpage.\n\n## What You Can Do\n\n- **Start your day in one place**: View live world clocks, calendar, local to-dos, curated feeds, weather forecasts, market tickers, and bookmarks across multiple tabs.\n- **Customize layouts with `glance.yml`**: Add pages, reorder columns, switch built-in color themes, or configure any standard Glance widget directly in YAML.\n- **Generate an AI Daily Briefing (on demand)**: Open the **Briefing** drawer to synthesize a concise, grounded executive summary from the feeds, weather, markets, and tasks currently visible on your dashboard.\n- **Build widgets from natural language**: Switch to **YAML Widget Builder** inside the Briefing drawer to describe new widgets or layout changes (for example, adding an AI research RSS feed or world clocks), preview the validated YAML, and apply it directly to `glance.yml` with instant hot reload.\n\n## First Steps\n\n1. Launch Glance — it provisions a ready-to-use `glance.yml` inside your Nimi host profile automatically with no login wall.\n2. Browse the **Home** and **Startpage** tabs, check off tasks in the To-do widget, or switch color palettes with the theme picker in the top-right header.\n3. Click the subtle **Briefing** button in the bottom-right corner whenever you want to summarize your dashboard or edit `glance.yml`.\n4. To use AI Daily Briefing or AI YAML generation, select a text model in the **Briefing** model pill or connect your Nimi Runtime when prompted.\n\n## Configuration & Model Slot\n\n- **AI Daily Briefing & Config Architect (`briefing`)**: Uses your configured Nimi `text.generate` model only when you click **Generate Briefing** or **Generate YAML**. Glance never triggers AI requests automatically on startup.\n- **Manual YAML editing**: You can edit `glance.yml` directly in the **YAML Widget Builder** tab or open the file in your system file manager. Every save is validated against Glance's Go configuration engine before updating the file, and the previous version is backed up to `glance.yml.bak`.\n\n## Data & Privacy\n\n- **App-owned local storage**: Your `glance.yml`, backup `glance.yml.bak`, To-do widget items, and theme selection stay inside your Nimi-assigned Electron profile directory on this computer.\n- **External feed requests**: Online widgets (such as RSS feeds, Hacker News, Lobsters, Open-Meteo weather, and market quotes) fetch public data directly from their configured sources when internet access is available. Offline-capable widgets (Clock, Calendar, To-do, Bookmarks, Search) continue working without network access.\n- **No telemetry**: Glance collects no analytics or usage telemetry.\n\n## Limitations\n\n- Server-monitoring widgets that depend on Linux-specific `/proc` or local Docker sockets require the corresponding host services to be running and accessible.\n- External links from feeds, bookmarks, and search open in your system default web browser.\n\n## Help & Upstream Project\n\n- Upstream Glance documentation and widget reference: https://github.com/glanceapp/glance/blob/main/docs/configuration.md\n- Nimi adaptation repository and issue tracker: https://github.com/nimiplatform/glance/issues\n",
+    "release_notes_markdown": "# Glance 0.8.9 for Nimi\n\nDaily briefings and widget configuration use the active Nimi session. If access ends, reconnect before making another request.\n",
+    "license": {
+      "identifier": "AGPL-3.0-only",
+      "text": "                    GNU AFFERO GENERAL PUBLIC LICENSE\n                       Version 3, 19 November 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but changing it is not allowed.\n\n                            Preamble\n\n  The GNU Affero General Public License is a free, copyleft license for\nsoftware and other kinds of works, specifically designed to ensure\ncooperation with the community in the case of network server software.\n\n  The licenses for most software and other practical works are designed\nto take away your freedom to share and change the works.  By contrast,\nour General Public Licenses are intended to guarantee your freedom to\nshare and change all versions of a program--to make sure it remains free\nsoftware for all its users.\n\n  When we speak of free software, we are referring to freedom, not\nprice.  Our General Public Licenses are designed to make sure that you\nhave the freedom to distribute copies of free software (and charge for\nthem if you wish), that you receive source code or can get it if you\nwant it, that you can change the software or use pieces of it in new\nfree programs, and that you know you can do these things.\n\n  Developers that use our General Public Licenses protect your rights\nwith two steps: (1) assert copyright on the software, and (2) offer\nyou this License which gives you legal permission to copy, distribute\nand/or modify the software.\n\n  A secondary benefit of defending all users' freedom is that\nimprovements made in alternate versions of the program, if they\nreceive widespread use, become available for other developers to\nincorporate.  Many developers of free software are heartened and\nencouraged by the resulting cooperation.  However, in the case of\nsoftware used on network servers, this result may fail to come about.\nThe GNU General Public License permits making a modified version and\nletting the public access it on a server without ever releasing its\nsource code to the public.\n\n  The GNU Affero General Public License is designed specifically to\nensure that, in such cases, the modified source code becomes available\nto the community.  It requires the operator of a network server to\nprovide the source code of the modified version running there to the\nusers of that server.  Therefore, public use of a modified version, on\na publicly accessible server, gives the public access to the source\ncode of the modified version.\n\n  An older license, called the Affero General Public License and\npublished by Affero, was designed to accomplish similar goals.  This is\na different license, not a version of the Affero GPL, but Affero has\nreleased a new version of the Affero GPL which permits relicensing under\nthis license.\n\n  The precise terms and conditions for copying, distribution and\nmodification follow.\n\n                       TERMS AND CONDITIONS\n\n  0. Definitions.\n\n  \"This License\" refers to version 3 of the GNU Affero General Public License.\n\n  \"Copyright\" also means copyright-like laws that apply to other kinds of\nworks, such as semiconductor masks.\n\n  \"The Program\" refers to any copyrightable work licensed under this\nLicense.  Each licensee is addressed as \"you\".  \"Licensees\" and\n\"recipients\" may be individuals or organizations.\n\n  To \"modify\" a work means to copy from or adapt all or part of the work\nin a fashion requiring copyright permission, other than the making of an\nexact copy.  The resulting work is called a \"modified version\" of the\nearlier work or a work \"based on\" the earlier work.\n\n  A \"covered work\" means either the unmodified Program or a work based\non the Program.\n\n  To \"propagate\" a work means to do anything with it that, without\npermission, would make you directly or secondarily liable for\ninfringement under applicable copyright law, except executing it on a\ncomputer or modifying a private copy.  Propagation includes copying,\ndistribution (with or without modification), making available to the\npublic, and in some countries other activities as well.\n\n  To \"convey\" a work means any kind of propagation that enables other\nparties to make or receive copies.  Mere interaction with a user through\na computer network, with no transfer of a copy, is not conveying.\n\n  An interactive user interface displays \"Appropriate Legal Notices\"\nto the extent that it includes a convenient and prominently visible\nfeature that (1) displays an appropriate copyright notice, and (2)\ntells the user that there is no warranty for the work (except to the\nextent that warranties are provided), that licensees may convey the\nwork under this License, and how to view a copy of this License.  If\nthe interface presents a list of user commands or options, such as a\nmenu, a prominent item in the list meets this criterion.\n\n  1. Source Code.\n\n  The \"source code\" for a work means the preferred form of the work\nfor making modifications to it.  \"Object code\" means any non-source\nform of a work.\n\n  A \"Standard Interface\" means an interface that either is an official\nstandard defined by a recognized standards body, or, in the case of\ninterfaces specified for a particular programming language, one that\nis widely used among developers working in that language.\n\n  The \"System Libraries\" of an executable work include anything, other\nthan the work as a whole, that (a) is included in the normal form of\npackaging a Major Component, but which is not part of that Major\nComponent, and (b) serves only to enable use of the work with that\nMajor Component, or to implement a Standard Interface for which an\nimplementation is available to the public in source code form.  A\n\"Major Component\", in this context, means a major essential component\n(kernel, window system, and so on) of the specific operating system\n(if any) on which the executable work runs, or a compiler used to\nproduce the work, or an object code interpreter used to run it.\n\n  The \"Corresponding Source\" for a work in object code form means all\nthe source code needed to generate, install, and (for an executable\nwork) run the object code and to modify the work, including scripts to\ncontrol those activities.  However, it does not include the work's\nSystem Libraries, or general-purpose tools or generally available free\nprograms which are used unmodified in performing those activities but\nwhich are not part of the work.  For example, Corresponding Source\nincludes interface definition files associated with source files for\nthe work, and the source code for shared libraries and dynamically\nlinked subprograms that the work is specifically designed to require,\nsuch as by intimate data communication or control flow between those\nsubprograms and other parts of the work.\n\n  The Corresponding Source need not include anything that users\ncan regenerate automatically from other parts of the Corresponding\nSource.\n\n  The Corresponding Source for a work in source code form is that\nsame work.\n\n  2. Basic Permissions.\n\n  All rights granted under this License are granted for the term of\ncopyright on the Program, and are irrevocable provided the stated\nconditions are met.  This License explicitly affirms your unlimited\npermission to run the unmodified Program.  The output from running a\ncovered work is covered by this License only if the output, given its\ncontent, constitutes a covered work.  This License acknowledges your\nrights of fair use or other equivalent, as provided by copyright law.\n\n  You may make, run and propagate covered works that you do not\nconvey, without conditions so long as your license otherwise remains\nin force.  You may convey covered works to others for the sole purpose\nof having them make modifications exclusively for you, or provide you\nwith facilities for running those works, provided that you comply with\nthe terms of this License in conveying all material for which you do\nnot control copyright.  Those thus making or running the covered works\nfor you must do so exclusively on your behalf, under your direction\nand control, on terms that prohibit them from making any copies of\nyour copyrighted material outside their relationship with you.\n\n  Conveying under any other circumstances is permitted solely under\nthe conditions stated below.  Sublicensing is not allowed; section 10\nmakes it unnecessary.\n\n  3. Protecting Users' Legal Rights From Anti-Circumvention Law.\n\n  No covered work shall be deemed part of an effective technological\nmeasure under any applicable law fulfilling obligations under article\n11 of the WIPO copyright treaty adopted on 20 December 1996, or\nsimilar laws prohibiting or restricting circumvention of such\nmeasures.\n\n  When you convey a covered work, you waive any legal power to forbid\ncircumvention of technological measures to the extent such circumvention\nis effected by exercising rights under this License with respect to\nthe covered work, and you disclaim any intention to limit operation or\nmodification of the work as a means of enforcing, against the work's\nusers, your or third parties' legal rights to forbid circumvention of\ntechnological measures.\n\n  4. Conveying Verbatim Copies.\n\n  You may convey verbatim copies of the Program's source code as you\nreceive it, in any medium, provided that you conspicuously and\nappropriately publish on each copy an appropriate copyright notice;\nkeep intact all notices stating that this License and any\nnon-permissive terms added in accord with section 7 apply to the code;\nkeep intact all notices of the absence of any warranty; and give all\nrecipients a copy of this License along with the Program.\n\n  You may charge any price or no price for each copy that you convey,\nand you may offer support or warranty protection for a fee.\n\n  5. Conveying Modified Source Versions.\n\n  You may convey a work based on the Program, or the modifications to\nproduce it from the Program, in the form of source code under the\nterms of section 4, provided that you also meet all of these conditions:\n\n    a) The work must carry prominent notices stating that you modified\n    it, and giving a relevant date.\n\n    b) The work must carry prominent notices stating that it is\n    released under this License and any conditions added under section\n    7.  This requirement modifies the requirement in section 4 to\n    \"keep intact all notices\".\n\n    c) You must license the entire work, as a whole, under this\n    License to anyone who comes into possession of a copy.  This\n    License will therefore apply, along with any applicable section 7\n    additional terms, to the whole of the work, and all its parts,\n    regardless of how they are packaged.  This License gives no\n    permission to license the work in any other way, but it does not\n    invalidate such permission if you have separately received it.\n\n    d) If the work has interactive user interfaces, each must display\n    Appropriate Legal Notices; however, if the Program has interactive\n    interfaces that do not display Appropriate Legal Notices, your\n    work need not make them do so.\n\n  A compilation of a covered work with other separate and independent\nworks, which are not by their nature extensions of the covered work,\nand which are not combined with it such as to form a larger program,\nin or on a volume of a storage or distribution medium, is called an\n\"aggregate\" if the compilation and its resulting copyright are not\nused to limit the access or legal rights of the compilation's users\nbeyond what the individual works permit.  Inclusion of a covered work\nin an aggregate does not cause this License to apply to the other\nparts of the aggregate.\n\n  6. Conveying Non-Source Forms.\n\n  You may convey a covered work in object code form under the terms\nof sections 4 and 5, provided that you also convey the\nmachine-readable Corresponding Source under the terms of this License,\nin one of these ways:\n\n    a) Convey the object code in, or embodied in, a physical product\n    (including a physical distribution medium), accompanied by the\n    Corresponding Source fixed on a durable physical medium\n    customarily used for software interchange.\n\n    b) Convey the object code in, or embodied in, a physical product\n    (including a physical distribution medium), accompanied by a\n    written offer, valid for at least three years and valid for as\n    long as you offer spare parts or customer support for that product\n    model, to give anyone who possesses the object code either (1) a\n    copy of the Corresponding Source for all the software in the\n    product that is covered by this License, on a durable physical\n    medium customarily used for software interchange, for a price no\n    more than your reasonable cost of physically performing this\n    conveying of source, or (2) access to copy the\n    Corresponding Source from a network server at no charge.\n\n    c) Convey individual copies of the object code with a copy of the\n    written offer to provide the Corresponding Source.  This\n    alternative is allowed only occasionally and noncommercially, and\n    only if you received the object code with such an offer, in accord\n    with subsection 6b.\n\n    d) Convey the object code by offering access from a designated\n    place (gratis or for a charge), and offer equivalent access to the\n    Corresponding Source in the same way through the same place at no\n    further charge.  You need not require recipients to copy the\n    Corresponding Source along with the object code.  If the place to\n    copy the object code is a network server, the Corresponding Source\n    may be on a different server (operated by you or a third party)\n    that supports equivalent copying facilities, provided you maintain\n    clear directions next to the object code saying where to find the\n    Corresponding Source.  Regardless of what server hosts the\n    Corresponding Source, you remain obligated to ensure that it is\n    available for as long as needed to satisfy these requirements.\n\n    e) Convey the object code using peer-to-peer transmission, provided\n    you inform other peers where the object code and Corresponding\n    Source of the work are being offered to the general public at no\n    charge under subsection 6d.\n\n  A separable portion of the object code, whose source code is excluded\nfrom the Corresponding Source as a System Library, need not be\nincluded in conveying the object code work.\n\n  A \"User Product\" is either (1) a \"consumer product\", which means any\ntangible personal property which is normally used for personal, family,\nor household purposes, or (2) anything designed or sold for incorporation\ninto a dwelling.  In determining whether a product is a consumer product,\ndoubtful cases shall be resolved in favor of coverage.  For a particular\nproduct received by a particular user, \"normally used\" refers to a\ntypical or common use of that class of product, regardless of the status\nof the particular user or of the way in which the particular user\nactually uses, or expects or is expected to use, the product.  A product\nis a consumer product regardless of whether the product has substantial\ncommercial, industrial or non-consumer uses, unless such uses represent\nthe only significant mode of use of the product.\n\n  \"Installation Information\" for a User Product means any methods,\nprocedures, authorization keys, or other information required to install\nand execute modified versions of a covered work in that User Product from\na modified version of its Corresponding Source.  The information must\nsuffice to ensure that the continued functioning of the modified object\ncode is in no case prevented or interfered with solely because\nmodification has been made.\n\n  If you convey an object code work under this section in, or with, or\nspecifically for use in, a User Product, and the conveying occurs as\npart of a transaction in which the right of possession and use of the\nUser Product is transferred to the recipient in perpetuity or for a\nfixed term (regardless of how the transaction is characterized), the\nCorresponding Source conveyed under this section must be accompanied\nby the Installation Information.  But this requirement does not apply\nif neither you nor any third party retains the ability to install\nmodified object code on the User Product (for example, the work has\nbeen installed in ROM).\n\n  The requirement to provide Installation Information does not include a\nrequirement to continue to provide support service, warranty, or updates\nfor a work that has been modified or installed by the recipient, or for\nthe User Product in which it has been modified or installed.  Access to a\nnetwork may be denied when the modification itself materially and\nadversely affects the operation of the network or violates the rules and\nprotocols for communication across the network.\n\n  Corresponding Source conveyed, and Installation Information provided,\nin accord with this section must be in a format that is publicly\ndocumented (and with an implementation available to the public in\nsource code form), and must require no special password or key for\nunpacking, reading or copying.\n\n  7. Additional Terms.\n\n  \"Additional permissions\" are terms that supplement the terms of this\nLicense by making exceptions from one or more of its conditions.\nAdditional permissions that are applicable to the entire Program shall\nbe treated as though they were included in this License, to the extent\nthat they are valid under applicable law.  If additional permissions\napply only to part of the Program, that part may be used separately\nunder those permissions, but the entire Program remains governed by\nthis License without regard to the additional permissions.\n\n  When you convey a copy of a covered work, you may at your option\nremove any additional permissions from that copy, or from any part of\nit.  (Additional permissions may be written to require their own\nremoval in certain cases when you modify the work.)  You may place\nadditional permissions on material, added by you to a covered work,\nfor which you have or can give appropriate copyright permission.\n\n  Notwithstanding any other provision of this License, for material you\nadd to a covered work, you may (if authorized by the copyright holders of\nthat material) supplement the terms of this License with terms:\n\n    a) Disclaiming warranty or limiting liability differently from the\n    terms of sections 15 and 16 of this License; or\n\n    b) Requiring preservation of specified reasonable legal notices or\n    author attributions in that material or in the Appropriate Legal\n    Notices displayed by works containing it; or\n\n    c) Prohibiting misrepresentation of the origin of that material, or\n    requiring that modified versions of such material be marked in\n    reasonable ways as different from the original version; or\n\n    d) Limiting the use for publicity purposes of names of licensors or\n    authors of the material; or\n\n    e) Declining to grant rights under trademark law for use of some\n    trade names, trademarks, or service marks; or\n\n    f) Requiring indemnification of licensors and authors of that\n    material by anyone who conveys the material (or modified versions of\n    it) with contractual assumptions of liability to the recipient, for\n    any liability that these contractual assumptions directly impose on\n    those licensors and authors.\n\n  All other non-permissive additional terms are considered \"further\nrestrictions\" within the meaning of section 10.  If the Program as you\nreceived it, or any part of it, contains a notice stating that it is\ngoverned by this License along with a term that is a further\nrestriction, you may remove that term.  If a license document contains\na further restriction but permits relicensing or conveying under this\nLicense, you may add to a covered work material governed by the terms\nof that license document, provided that the further restriction does\nnot survive such relicensing or conveying.\n\n  If you add terms to a covered work in accord with this section, you\nmust place, in the relevant source files, a statement of the\nadditional terms that apply to those files, or a notice indicating\nwhere to find the applicable terms.\n\n  Additional terms, permissive or non-permissive, may be stated in the\nform of a separately written license, or stated as exceptions;\nthe above requirements apply either way.\n\n  8. Termination.\n\n  You may not propagate or modify a covered work except as expressly\nprovided under this License.  Any attempt otherwise to propagate or\nmodify it is void, and will automatically terminate your rights under\nthis License (including any patent licenses granted under the third\nparagraph of section 11).\n\n  However, if you cease all violation of this License, then your\nlicense from a particular copyright holder is reinstated (a)\nprovisionally, unless and until the copyright holder explicitly and\nfinally terminates your license, and (b) permanently, if the copyright\nholder fails to notify you of the violation by some reasonable means\nprior to 60 days after the cessation.\n\n  Moreover, your license from a particular copyright holder is\nreinstated permanently if the copyright holder notifies you of the\nviolation by some reasonable means, this is the first time you have\nreceived notice of violation of this License (for any work) from that\ncopyright holder, and you cure the violation prior to 30 days after\nyour receipt of the notice.\n\n  Termination of your rights under this section does not terminate the\nlicenses of parties who have received copies or rights from you under\nthis License.  If your rights have been terminated and not permanently\nreinstated, you do not qualify to receive new licenses for the same\nmaterial under section 10.\n\n  9. Acceptance Not Required for Having Copies.\n\n  You are not required to accept this License in order to receive or\nrun a copy of the Program.  Ancillary propagation of a covered work\noccurring solely as a consequence of using peer-to-peer transmission\nto receive a copy likewise does not require acceptance.  However,\nnothing other than this License grants you permission to propagate or\nmodify any covered work.  These actions infringe copyright if you do\nnot accept this License.  Therefore, by modifying or propagating a\ncovered work, you indicate your acceptance of this License to do so.\n\n  10. Automatic Licensing of Downstream Recipients.\n\n  Each time you convey a covered work, the recipient automatically\nreceives a license from the original licensors, to run, modify and\npropagate that work, subject to this License.  You are not responsible\nfor enforcing compliance by third parties with this License.\n\n  An \"entity transaction\" is a transaction transferring control of an\norganization, or substantially all assets of one, or subdividing an\norganization, or merging organizations.  If propagation of a covered\nwork results from an entity transaction, each party to that\ntransaction who receives a copy of the work also receives whatever\nlicenses to the work the party's predecessor in interest had or could\ngive under the previous paragraph, plus a right to possession of the\nCorresponding Source of the work from the predecessor in interest, if\nthe predecessor has it or can get it with reasonable efforts.\n\n  You may not impose any further restrictions on the exercise of the\nrights granted or affirmed under this License.  For example, you may\nnot impose a license fee, royalty, or other charge for exercise of\nrights granted under this License, and you may not initiate litigation\n(including a cross-claim or counterclaim in a lawsuit) alleging that\nany patent claim is infringed by making, using, selling, offering for\nsale, or importing the Program or any portion of it.\n\n  11. Patents.\n\n  A \"contributor\" is a copyright holder who authorizes use under this\nLicense of the Program or a work on which the Program is based.  The\nwork thus licensed is called the contributor's \"contributor version\".\n\n  A contributor's \"essential patent claims\" are all patent claims\nowned or controlled by the contributor, whether already acquired or\nhereafter acquired, that would be infringed by some manner, permitted\nby this License, of making, using, or selling its contributor version,\nbut do not include claims that would be infringed only as a\nconsequence of further modification of the contributor version.  For\npurposes of this definition, \"control\" includes the right to grant\npatent sublicenses in a manner consistent with the requirements of\nthis License.\n\n  Each contributor grants you a non-exclusive, worldwide, royalty-free\npatent license under the contributor's essential patent claims, to\nmake, use, sell, offer for sale, import and otherwise run, modify and\npropagate the contents of its contributor version.\n\n  In the following three paragraphs, a \"patent license\" is any express\nagreement or commitment, however denominated, not to enforce a patent\n(such as an express permission to practice a patent or covenant not to\nsue for patent infringement).  To \"grant\" such a patent license to a\nparty means to make such an agreement or commitment not to enforce a\npatent against the party.\n\n  If you convey a covered work, knowingly relying on a patent license,\nand the Corresponding Source of the work is not available for anyone\nto copy, free of charge and under the terms of this License, through a\npublicly available network server or other readily accessible means,\nthen you must either (1) cause the Corresponding Source to be so\navailable, or (2) arrange to deprive yourself of the benefit of the\npatent license for this particular work, or (3) arrange, in a manner\nconsistent with the requirements of this License, to extend the patent\nlicense to downstream recipients.  \"Knowingly relying\" means you have\nactual knowledge that, but for the patent license, your conveying the\ncovered work in a country, or your recipient's use of the covered work\nin a country, would infringe one or more identifiable patents in that\ncountry that you have reason to believe are valid.\n\n  If, pursuant to or in connection with a single transaction or\narrangement, you convey, or propagate by procuring conveyance of, a\ncovered work, and grant a patent license to some of the parties\nreceiving the covered work authorizing them to use, propagate, modify\nor convey a specific copy of the covered work, then the patent license\nyou grant is automatically extended to all recipients of the covered\nwork and works based on it.\n\n  A patent license is \"discriminatory\" if it does not include within\nthe scope of its coverage, prohibits the exercise of, or is\nconditioned on the non-exercise of one or more of the rights that are\nspecifically granted under this License.  You may not convey a covered\nwork if you are a party to an arrangement with a third party that is\nin the business of distributing software, under which you make payment\nto the third party based on the extent of your activity of conveying\nthe work, and under which the third party grants, to any of the\nparties who would receive the covered work from you, a discriminatory\npatent license (a) in connection with copies of the covered work\nconveyed by you (or copies made from those copies), or (b) primarily\nfor and in connection with specific products or compilations that\ncontain the covered work, unless you entered into that arrangement,\nor that patent license was granted, prior to 28 March 2007.\n\n  Nothing in this License shall be construed as excluding or limiting\nany implied license or other defenses to infringement that may\notherwise be available to you under applicable patent law.\n\n  12. No Surrender of Others' Freedom.\n\n  If conditions are imposed on you (whether by court order, agreement or\notherwise) that contradict the conditions of this License, they do not\nexcuse you from the conditions of this License.  If you cannot convey a\ncovered work so as to satisfy simultaneously your obligations under this\nLicense and any other pertinent obligations, then as a consequence you may\nnot convey it at all.  For example, if you agree to terms that obligate you\nto collect a royalty for further conveying from those to whom you convey\nthe Program, the only way you could satisfy both those terms and this\nLicense would be to refrain entirely from conveying the Program.\n\n  13. Remote Network Interaction; Use with the GNU General Public License.\n\n  Notwithstanding any other provision of this License, if you modify the\nProgram, your modified version must prominently offer all users\ninteracting with it remotely through a computer network (if your version\nsupports such interaction) an opportunity to receive the Corresponding\nSource of your version by providing access to the Corresponding Source\nfrom a network server at no charge, through some standard or customary\nmeans of facilitating copying of software.  This Corresponding Source\nshall include the Corresponding Source for any work covered by version 3\nof the GNU General Public License that is incorporated pursuant to the\nfollowing paragraph.\n\n  Notwithstanding any other provision of this License, you have\npermission to link or combine any covered work with a work licensed\nunder version 3 of the GNU General Public License into a single\ncombined work, and to convey the resulting work.  The terms of this\nLicense will continue to apply to the part which is the covered work,\nbut the work with which it is combined will remain governed by version\n3 of the GNU General Public License.\n\n  14. Revised Versions of this License.\n\n  The Free Software Foundation may publish revised and/or new versions of\nthe GNU Affero General Public License from time to time.  Such new versions\nwill be similar in spirit to the present version, but may differ in detail to\naddress new problems or concerns.\n\n  Each version is given a distinguishing version number.  If the\nProgram specifies that a certain numbered version of the GNU Affero General\nPublic License \"or any later version\" applies to it, you have the\noption of following the terms and conditions either of that numbered\nversion or of any later version published by the Free Software\nFoundation.  If the Program does not specify a version number of the\nGNU Affero General Public License, you may choose any version ever published\nby the Free Software Foundation.\n\n  If the Program specifies that a proxy can decide which future\nversions of the GNU Affero General Public License can be used, that proxy's\npublic statement of acceptance of a version permanently authorizes you\nto choose that version for the Program.\n\n  Later license versions may give you additional or different\npermissions.  However, no additional obligations are imposed on any\nauthor or copyright holder as a result of your choosing to follow a\nlater version.\n\n  15. Disclaimer of Warranty.\n\n  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY\nAPPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT\nHOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM \"AS IS\" WITHOUT WARRANTY\nOF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,\nTHE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR\nPURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM\nIS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF\nALL NECESSARY SERVICING, REPAIR OR CORRECTION.\n\n  16. Limitation of Liability.\n\n  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING\nWILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS\nTHE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY\nGENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE\nUSE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF\nDATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD\nPARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),\nEVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF\nSUCH DAMAGES.\n\n  17. Interpretation of Sections 15 and 16.\n\n  If the disclaimer of warranty and limitation of liability provided\nabove cannot be given local legal effect according to their terms,\nreviewing courts shall apply local law that most closely approximates\nan absolute waiver of all civil liability in connection with the\nProgram, unless a warranty or assumption of liability accompanies a\ncopy of the Program in return for a fee.\n\n                     END OF TERMS AND CONDITIONS\n\n            How to Apply These Terms to Your New Programs\n\n  If you develop a new program, and you want it to be of the greatest\npossible use to the public, the best way to achieve this is to make it\nfree software which everyone can redistribute and change under these terms.\n\n  To do so, attach the following notices to the program.  It is safest\nto attach them to the start of each source file to most effectively\nstate the exclusion of warranty; and each file should have at least\nthe \"copyright\" line and a pointer to where the full notice is found.\n\n    <one line to give the program's name and a brief idea of what it does.>\n    Copyright (C) <year>  <name of author>\n\n    This program is free software: you can redistribute it and/or modify\n    it under the terms of the GNU Affero General Public License as published\n    by the Free Software Foundation, either version 3 of the License, or\n    (at your option) any later version.\n\n    This program is distributed in the hope that it will be useful,\n    but WITHOUT ANY WARRANTY; without even the implied warranty of\n    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n    GNU Affero General Public License for more details.\n\n    You should have received a copy of the GNU Affero General Public License\n    along with this program.  If not, see <https://www.gnu.org/licenses/>.\n\nAlso add information on how to contact you by electronic and paper mail.\n\n  If your software can interact with users remotely through a computer\nnetwork, you should also make sure that it provides a way for users to\nget its source.  For example, if your program is a web application, its\ninterface could display a \"Source\" link that leads users to an archive\nof the code.  There are many ways you could offer source, and different\nsolutions will be better for different programs; see section 13 for the\nspecific requirements.\n\n  You should also get your employer (if you work as a programmer) or school,\nif any, to sign a \"copyright disclaimer\" for the program, if necessary.\nFor more information on this, and how to apply and follow the GNU AGPL, see\n<https://www.gnu.org/licenses/>.\n"
+    },
+    "author": "svilenmarkov and Glance contributors; Nimi adaptation contributors",
+    "homepage_url": "https://github.com/nimiplatform/glance",
+    "support_url": "https://github.com/nimiplatform/glance/issues",
+    "carriers": [
+      "native"
+    ],
+    "surface_tone": "auto",
+    "access_mode": "guest-preview",
+    "app_access": [
+      "runtime.consume"
+    ],
+    "ai_slots": [
+      {
+        "capability_contract": "text.generate",
+        "description": "Synthesizes a concise daily executive briefing from visible Glance dashboard widgets and generates validated glance.yml widget configurations from natural language.",
+        "label": "AI Daily Briefing & Config Architect",
+        "required": true,
+        "slot_id": "briefing"
+      }
+    ],
+    "capability_contract_refs": [
+      "text.generate"
+    ],
+    "storage_policy": {
+      "kind": "app-owned-os-storage",
+      "os_storage_disclosure": [
+        {
+          "expected_size_band": "A few KB to a few MB depending on configuration and optional custom assets",
+          "path_pattern": "Electron userData within the Nimi host profile (glance/glance.yml)",
+          "purpose": "Local Glance dashboard configuration, backup snapshot (glance.yml.bak), and optional custom widget assets"
+        },
+        {
+          "expected_size_band": "Under 1 MB",
+          "path_pattern": "Electron userData within the Nimi host profile (Local Storage & session cookies)",
+          "purpose": "Local To-do widget tasks and selected Glance color theme preference"
+        }
+      ]
+    },
+    "safety_profile": {
+      "ai": {
+        "direct_interaction": true,
+        "interaction_notice": "present",
+        "outputs": [
+          {
+            "export_visible_marking": "absent",
+            "exposure": "exportable",
+            "in_product_notice": "present",
+            "machine_readable_marking": "absent",
+            "modality": "text",
+            "publication_control": "not-applicable"
+          }
+        ],
+        "risk_features": [],
+        "subject_notice": "not-applicable"
+      },
+      "content_descriptors": [],
+      "data_practices": {
+        "commercial_features": [],
+        "publisher_direct_external_network": true,
+        "sensitive_data_categories": [],
+        "telemetry": [],
+        "third_party_account": "none",
+        "user_content_sharing": "none"
+      },
+      "high_impact_decision_uses": [],
+      "intended_audience": "general"
+    },
+    "admission_trust_tier": "first-party",
+    "localization": {
+      "default_locale": "en",
+      "locales": {
+        "en": {
+          "display_name": "Glance",
+          "introduction_markdown": "# Glance\n\nGlance is a fast, distraction-free personal life dashboard powered by an embedded single-binary Go server. It brings your clocks, calendar, to-do list, RSS feeds, Hacker News, Lobsters, weather, markets, and bookmarks together into a calm, customizable startpage.\n\n## What You Can Do\n\n- **Start your day in one place**: View live world clocks, calendar, local to-dos, curated feeds, weather forecasts, market tickers, and bookmarks across multiple tabs.\n- **Customize layouts with `glance.yml`**: Add pages, reorder columns, switch built-in color themes, or configure any standard Glance widget directly in YAML.\n- **Generate an AI Daily Briefing (on demand)**: Open the **Briefing** drawer to synthesize a concise, grounded executive summary from the feeds, weather, markets, and tasks currently visible on your dashboard.\n- **Build widgets from natural language**: Switch to **YAML Widget Builder** inside the Briefing drawer to describe new widgets or layout changes (for example, adding an AI research RSS feed or world clocks), preview the validated YAML, and apply it directly to `glance.yml` with instant hot reload.\n\n## First Steps\n\n1. Launch Glance — it provisions a ready-to-use `glance.yml` inside your Nimi host profile automatically with no login wall.\n2. Browse the **Home** and **Startpage** tabs, check off tasks in the To-do widget, or switch color palettes with the theme picker in the top-right header.\n3. Click the subtle **Briefing** button in the bottom-right corner whenever you want to summarize your dashboard or edit `glance.yml`.\n4. To use AI Daily Briefing or AI YAML generation, select a text model in the **Briefing** model pill or connect your Nimi Runtime when prompted.\n\n## Configuration & Model Slot\n\n- **AI Daily Briefing & Config Architect (`briefing`)**: Uses your configured Nimi `text.generate` model only when you click **Generate Briefing** or **Generate YAML**. Glance never triggers AI requests automatically on startup.\n- **Manual YAML editing**: You can edit `glance.yml` directly in the **YAML Widget Builder** tab or open the file in your system file manager. Every save is validated against Glance's Go configuration engine before updating the file, and the previous version is backed up to `glance.yml.bak`.\n\n## Data & Privacy\n\n- **App-owned local storage**: Your `glance.yml`, backup `glance.yml.bak`, To-do widget items, and theme selection stay inside your Nimi-assigned Electron profile directory on this computer.\n- **External feed requests**: Online widgets (such as RSS feeds, Hacker News, Lobsters, Open-Meteo weather, and market quotes) fetch public data directly from their configured sources when internet access is available. Offline-capable widgets (Clock, Calendar, To-do, Bookmarks, Search) continue working without network access.\n- **No telemetry**: Glance collects no analytics or usage telemetry.\n\n## Limitations\n\n- Server-monitoring widgets that depend on Linux-specific `/proc` or local Docker sockets require the corresponding host services to be running and accessible.\n- External links from feeds, bookmarks, and search open in your system default web browser.\n\n## Help & Upstream Project\n\n- Upstream Glance documentation and widget reference: https://github.com/glanceapp/glance/blob/main/docs/configuration.md\n- Nimi adaptation repository and issue tracker: https://github.com/nimiplatform/glance/issues\n",
+          "summary": "Fast, distraction-free personal life dashboard powered by an embedded single-binary Go server, with on-demand Nimi AI Daily Briefings and a YAML Widget Architect."
+        },
+        "zh": {
+          "display_name": "Glance 个人仪表盘",
+          "introduction_markdown": "# Glance 个人仪表盘\n\nGlance 是一款轻量、克制、免打扰的个人聚合仪表盘，内置纯 Go 单文件服务引擎。它可将世界时钟、日历、本地待办、RSS 订阅、Hacker News、Lobsters、天气、市场行情与常用书签汇聚在同一界面中。\n\n## 核心功能\n\n- **一页掌握每日信息**：在多页面标签之间切换，集中查看时钟、日历、待办清单、精选订阅源、天气预报、市场报价与常用书签。\n- **使用 `glance.yml` 自由定制**：随时新增页面、调整分栏、切换主题预设或编排任意原生 Glance 小组件。\n- **按需生成 AI 每日简报**：点击右下角 **Briefing** 按钮打开侧栏，基于当前仪表盘上可见的新闻、订阅、天气、行情与待办事项，按需提炼一份精炼的每日执行简报。\n- **自然语言构建 YAML 小组件**：在侧栏切换至 **YAML Widget Builder**，用自然语言描述你想要的小组件（例如添加 AI 研究 RSS 源或东京/旧金山世界时钟），预览并通过 Glance 原生校验后一键写入 `glance.yml` 并即时热重载。\n\n## 快速开始\n\n1. 打开 Glance 后即可直接使用，无需登录墙；首次启动会在 Nimi 分配的宿主配置目录中自动生成开箱即用的 `glance.yml`。\n2. 浏览 **Home** 与 **Startpage** 页面，使用待办清单记录今日事项，或点击右上角主题选择器切换明暗配色。\n3. 需要每日简报或修改配置时，点击右下角 **Briefing** 按钮打开侧栏。\n4. 使用 AI 简报或 AI 配置生成功能时，按需在模型胶囊中选择 `text.generate` 模型或在提示时连接 Nimi Runtime 即可。\n\n## 配置与模型槽位\n\n- **AI Daily Briefing & Config Architect（`briefing`）**：仅在你主动点击 **Generate Briefing** 或 **Generate YAML** 时调用已配置的 Nimi `text.generate` 模型，启动阶段不会自动发起任何 AI 请求。\n- **直接编辑配置**：你既可以直接在 **YAML Widget Builder** 中手工编辑并保存 `glance.yml`，也可以在系统文件管理器中打开配置文件。每次应用前都会通过 Glance Go 引擎校验合法性，并将上一版本备份为 `glance.yml.bak`。\n\n## 数据与隐私\n\n- **应用自有本地存储**：`glance.yml`、备份文件 `glance.yml.bak`、待办清单与主题偏好均保存在本机由 Nimi 宿主分配的 Electron 配置目录中。\n- **外部信息源请求**：在线小组件（如 RSS、Hacker News、Lobsters、天气与市场报价）会在联网时直接向对应公开数据源拉取信息；离线小组件（时钟、日历、待办、书签、搜索）在断网环境下依然可用。\n- **零遥测**：不收集任何使用统计或遥测数据。\n\n## 使用说明与限制\n\n- 依赖本地 Docker 守护进程或特定系统传感器的监控小组件需要对应本机服务已启动。\n- 点击文章、书签或搜索结果时，外部链接将在系统默认浏览器中打开。\n\n## 帮助与上游项目\n\n- Glance 官方配置与小组件文档：https://github.com/glanceapp/glance/blob/main/docs/configuration.md\n- Nimi 适配仓库与问题反馈：https://github.com/nimiplatform/glance/issues\n",
+          "summary": "轻量高效的个人聚合仪表盘，内置纯 Go 单文件服务引擎，支持按需生成 Nimi AI 每日简报与自然语言 YAML 小组件配置。"
+        }
+      }
+    },
+    "pc_target_releases": {
+      "macos-aarch64": {
+        "version": "0.8.9",
+        "size": 135888294,
+        "os": "macos",
+        "arch": "arm64",
+        "runtime_kind": "native"
+      },
+      "windows-x86_64": {
+        "version": "0.8.9",
+        "size": 176245528,
+        "os": "windows",
+        "arch": "x86_64",
+        "runtime_kind": "native"
+      }
+    }
+  }
+}

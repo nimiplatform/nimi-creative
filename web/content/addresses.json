@@ -50,7 +50,10 @@
     "nimi.stage": "stage",
     "storyforge.novel": "storyforge",
     "io.github.nimiplatform.trek": "trek",
-    "nimi.community.youth-fantasy-engine": "youth-fantasy-engine"
+    "nimi.community.youth-fantasy-engine": "youth-fantasy-engine",
+    "io.github.nimiplatform.donetick": "donetick",
+    "io.github.nimiplatform.glance": "glance",
+    "io.github.nimiplatform.homebox": "homebox"
   },
   "examples": {
     "nimi.zhiyu": "zhiyu",

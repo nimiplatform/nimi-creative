@@ -541,7 +541,7 @@
   },
   "nextchat": {
     "id": "io.github.nimiplatform.nextchat",
-    "version": "2.16.5",
+    "version": "2.16.7",
     "verified": true,
     "access": "guest-preview",
     "mode": "direct",
@@ -573,7 +573,7 @@
     ],
     "shell": "0.28.0",
     "observation": "sample-chat",
-    "checked": "2026-12-23T06:16:04.887Z"
+    "checked": "2026-12-26T06:18:44.697Z"
   },
   "note-gen": {
     "id": "io.github.nimiplatform.note-gen",

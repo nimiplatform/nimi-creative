@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, normalizePath } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 const local = (file: string) => fileURLToPath(new URL(file, import.meta.url))
-const foundation = local('./apps/web/src/foundation.css')
+const foundation = normalizePath(local('./apps/web/src/foundation.css'))
 
 export default defineConfig({
   build: {

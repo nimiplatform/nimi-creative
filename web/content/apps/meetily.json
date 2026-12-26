@@ -32,15 +32,15 @@
   ],
   "pc_target_releases": {
     "macos-aarch64": {
-      "version": "0.5.0",
-      "size": 132492894,
+      "version": "0.5.1",
+      "size": 131303204,
       "os": "macos",
       "arch": "arm64",
       "runtime_kind": "native"
     },
     "windows-x86_64": {
-      "version": "0.5.0",
-      "size": 170778794,
+      "version": "0.5.1",
+      "size": 170968992,
       "os": "windows",
       "arch": "x86_64",
       "runtime_kind": "native"
@@ -117,10 +117,10 @@
   "license": "MIT",
   "repository": "https://github.com/nimiplatform/meetily",
   "safety_summary": {
-    "version": "0.5.0",
+    "version": "0.5.1",
     "declared": true
   },
-  "displayed_version": "0.5.0",
+  "displayed_version": "0.5.1",
   "web": null,
   "detail_status": "published",
   "publisher": {
@@ -309,11 +309,11 @@
   "technical": {
     "schema_version": 1,
     "app_id": "io.github.nimiplatform.meetily",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "display_name": "Meetily",
     "summary": "Record meetings on your PC, revisit the timestamped transcript, and turn discussions into editable meeting notes.",
     "readme_markdown": "# Meetily\n\nRecord a meeting on your PC, read what was said alongside the recording, and turn the transcript into editable notes.\n\n## First meeting\n\n1. Use the Nimi button at the edge of the window to choose a local transcription model with timestamps. For summaries, select a text model there too.\n2. Choose **New meeting**, enter a name, and select a microphone. Enable **Include system audio** to record sound playing on the computer. The system asks you to confirm. Meetily uses the audio and immediately releases the screen video. Participants should know that the meeting is being recorded.\n3. Choose **Record**. You can pause and resume. **Stop** finishes saving the recording and waits for the last transcription results. **Save recording for playback** controls whether the mixed audio is kept.\n4. To use an existing file, install FFmpeg on your PC and choose **Import audio**. Open the meeting from **Meeting history**. Choose **Play recording** and then a timestamp to listen from that point. **Re-transcribe** replaces the transcript after the new result is ready.\n5. Open **Summary**, choose a meeting template, and generate notes. You can edit the result and export Markdown. Use **Notes** for your own writing and choose **Save notes** before leaving.\n\n## Your data\n\nRecording and speech recognition take place on the PC. A transcription request requires a local execution route. If a cloud route is selected, the request fails before audio reaches a provider. A summary uses the text model you choose. Choosing a cloud model sends transcript text and summary instructions to that provider.\n\nMeetings and notes are saved in a SQLite library under the app’s Electron profile. Saved recordings and imported audio are stored alongside it. A small Nimi-managed record identifies the library for your current account and app registration. Reopen the same development registration to recover its meetings. A new registration or installed copy uses a separate profile. A recording interrupted before **Stop** may need **Re-transcribe** to rebuild its transcript from the saved audio.\n\nChoose **Import existing Meetily library** to copy meetings, transcripts, notes and summaries from a previous Meetily SQLite database. Existing records keep their edits. To reconnect an older meeting to its original recording, choose **Attach existing recording** and select the audio file yourself. Check the transcript and summary before sharing.\n\nMeetily Community Edition is by Zackriya Solutions and the Meetily contributors and is distributed under the MIT License. [Help and issues](https://github.com/nimiplatform/meetily/issues)\n",
-    "release_notes_markdown": "# Meetily 0.5.0 for Nimi\n\n- Record a meeting on your PC or import an audio file with FFmpeg installed.\n- Select a local transcription model in Nimi Center. Use timestamps to jump from a line in the transcript to the recording.\n- Choose a separate model for summaries. Edit the notes and export them as Markdown.\n\nTell participants before recording. If you choose a cloud summary model, the transcript is sent to that service. Review important details before sharing the notes.\n",
+    "release_notes_markdown": "# Meetily 0.5.1 for Nimi\n\n- Open the meeting library and check audio devices once your session connects.\n- End capture and close the previous transcript when access ends or you switch accounts.\n\n# Meetily 0.5.0 for Nimi\n\n- Record a meeting on your PC or import an audio file with FFmpeg installed.\n- Select a local transcription model in Nimi Center. Use timestamps to jump from a line in the transcript to the recording.\n- Choose a separate model for summaries. Edit the notes and export them as Markdown.\n\nTell participants before recording. If you choose a cloud summary model, the transcript is sent to that service. Review important details before sharing the notes.\n",
     "license": {
       "identifier": "MIT",
       "text": "MIT License\n\nCopyright (c) 2024 Zackriya Solutions\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
@@ -414,15 +414,15 @@
     },
     "pc_target_releases": {
       "macos-aarch64": {
-        "version": "0.5.0",
-        "size": 132492894,
+        "version": "0.5.1",
+        "size": 131303204,
         "os": "macos",
         "arch": "arm64",
         "runtime_kind": "native"
       },
       "windows-x86_64": {
-        "version": "0.5.0",
-        "size": 170778794,
+        "version": "0.5.1",
+        "size": 170968992,
         "os": "windows",
         "arch": "x86_64",
         "runtime_kind": "native"

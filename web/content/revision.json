@@ -1,5 +1,5 @@
 {
-  "revision": "6ba2473bbe8e6f9ed8546f111356059fc0667e1e30cf45061cdc83e4bd4a811c",
+  "revision": "f8288d5249df05febf1411f4c0d13b32a58da71721482e18bf1c0f05daf37a47",
   "slugs": [
     "actual",
     "asbplayer",
@@ -11,8 +11,11 @@
     "data-formulator",
     "deeptutor",
     "deer-flow",
+    "donetick",
     "drawnix",
     "gdevelop",
+    "glance",
+    "homebox",
     "hydra",
     "inscape",
     "io-github-nimiplatform-ai-pose-gallery-zh",
@@ -53,6 +56,6 @@
     "voicestudio",
     "youth-fantasy-engine"
   ],
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "source": "https://nimi.ai/.well-known/nimi-apps"
 }

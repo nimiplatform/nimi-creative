@@ -1327,6 +1327,78 @@
           "en": "/media/youth-fantasy-engine-screen1-zh.png"
         }
       ]
+    },
+    "glance": {
+      "icon": {
+        "zh": "/media/glance-icon-zh.png",
+        "en": "/media/glance-icon-zh.png"
+      },
+      "cover": {
+        "zh": "/media/glance-cover-zh.png",
+        "en": "/media/glance-cover-zh.png"
+      },
+      "hero": {
+        "zh": "/media/glance-hero-zh.png",
+        "en": "/media/glance-hero-zh.png"
+      },
+      "screens": [
+        {
+          "zh": "/media/glance-screen0-zh.png",
+          "en": "/media/glance-screen0-zh.png"
+        },
+        {
+          "zh": "/media/glance-screen1-zh.png",
+          "en": "/media/glance-screen1-zh.png"
+        }
+      ]
+    },
+    "donetick": {
+      "icon": {
+        "zh": "/media/donetick-icon-zh.png",
+        "en": "/media/donetick-icon-zh.png"
+      },
+      "cover": {
+        "zh": "/media/donetick-cover-zh.png",
+        "en": "/media/donetick-cover-zh.png"
+      },
+      "hero": {
+        "zh": "/media/donetick-hero-zh.png",
+        "en": "/media/donetick-hero-zh.png"
+      },
+      "screens": [
+        {
+          "zh": "/media/donetick-screen0-zh.png",
+          "en": "/media/donetick-screen0-zh.png"
+        },
+        {
+          "zh": "/media/donetick-screen1-zh.png",
+          "en": "/media/donetick-screen1-zh.png"
+        }
+      ]
+    },
+    "homebox": {
+      "icon": {
+        "zh": "/media/homebox-icon-zh.png",
+        "en": "/media/homebox-icon-zh.png"
+      },
+      "cover": {
+        "zh": "/media/homebox-cover-zh.png",
+        "en": "/media/homebox-cover-zh.png"
+      },
+      "hero": {
+        "zh": "/media/homebox-hero-zh.png",
+        "en": "/media/homebox-hero-zh.png"
+      },
+      "screens": [
+        {
+          "zh": "/media/homebox-screen0-zh.png",
+          "en": "/media/homebox-screen0-zh.png"
+        },
+        {
+          "zh": "/media/homebox-screen1-zh.png",
+          "en": "/media/homebox-screen1-zh.png"
+        }
+      ]
     }
   },
   "src": {
@@ -1818,6 +1890,21 @@
     "https://media.nimi.ai/nimi.community.youth-fantasy-engine/3f030fe36031983efa136927741ddcb462355f1c66db4934f0aaf02e938d2dee.png": "/media/youth-fantasy-engine-icon-zh.png",
     "https://media.nimi.ai/nimi.community.youth-fantasy-engine/dec7d6a4677114d5bb98d7c290c79b0f4282e0d2a11bd4c8f20703be5bb604e3.png": "/media/youth-fantasy-engine-cover-zh.png",
     "https://media.nimi.ai/nimi.community.youth-fantasy-engine/d61efe83db78b30b80c2566f6a49dc1f5ff1b9ff5f42d4f7bd5ed0bf5405c4ab.png": "/media/youth-fantasy-engine-screen0-zh.png",
-    "https://media.nimi.ai/nimi.community.youth-fantasy-engine/29259712be438575f1f809d3ab16910eefc8d19cc9d1504280c379d06afecf9c.png": "/media/youth-fantasy-engine-screen1-zh.png"
+    "https://media.nimi.ai/nimi.community.youth-fantasy-engine/29259712be438575f1f809d3ab16910eefc8d19cc9d1504280c379d06afecf9c.png": "/media/youth-fantasy-engine-screen1-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.glance/d3ec4fac5910ff78f31885ad12ad709ee43dcde916c741aa529b3f2eb8a7ca45.png": "/media/glance-icon-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.glance/b43bd88169b65f872240a74b7503bd0b49f7732f5238bd3927d08db04b9e734a.png": "/media/glance-cover-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.glance/7034cc15de3a054649a25c13419c46a088c55cefdc186232936bdcef01365bc5.png": "/media/glance-hero-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.glance/f7f4d54cf188bf1da17dc4bba89ec19beffff55495d47788b1f17b308cfada9a.png": "/media/glance-screen0-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.glance/903077e984a1df25a38aa9e4741bfeb4940832dc5ebe95e3f61bdaec382856d2.png": "/media/glance-screen1-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.donetick/08fb79f90ec0bc7bb7836244e7ee798fb8512a9b79140d6d0f09ba8f44d92bc5.png": "/media/donetick-icon-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.donetick/d9862820ccb5bcabe267ac06f58632c86b925d5c515978fcfd7bd5dd0a2306d7.png": "/media/donetick-cover-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.donetick/4a6b068d4d8ad815a26d3cda9f20bc41111a00e637db547cd58b9a9e9169552f.png": "/media/donetick-hero-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.donetick/8cc65d97b95b1d044a0aec4b5e8dd97bad549e256e285f575cdaba20f9d16df5.png": "/media/donetick-screen0-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.donetick/d07a1fb922cff21f171580a1e1f3acaf7f90e73efb3eaef3d3f832ccb6d6545a.png": "/media/donetick-screen1-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.homebox/9223300c953fe4382b5dd2b0d353b802f049626391cd8bbaa39df9c21a1daca0.png": "/media/homebox-icon-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.homebox/92f56be71979ec55c515411242f259d285886d4b3ecb2b37788fc7b74026f73d.png": "/media/homebox-cover-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.homebox/51eeba6258c1b52d0713cce52d624fead8ea5e48287523f1b85fd9f8846cad04.png": "/media/homebox-hero-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.homebox/c20b49892791a916a0c9b9b22cc0088299c40bdde3f55248c6cdd55dd830076c.png": "/media/homebox-screen0-zh.png",
+    "https://media.nimi.ai/io.github.nimiplatform.homebox/3646dca0001caf9b3471f7d2d43b411e63ed98c8db640d8c09704b0e8701cd96.png": "/media/homebox-screen1-zh.png"
   }
 }
