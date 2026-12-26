@@ -69,6 +69,16 @@ const companion = [
   ['/zh/examples/stage/', 'zh/apps/stage/'],
   ['/en/examples/open-pencil/', 'en/apps/open-pencil/'],
 ]
+async function checkCards(p, expected) {
+  const cards = p.locator('.app-card:visible')
+  await cards.nth(Math.min(18, expected) - 1).waitFor()
+  for (let offset = 18; offset < expected; offset += 18) {
+    await p.locator('[data-load-page]').click()
+    await cards.nth(offset).waitFor()
+  }
+  assert.equal(await cards.count(), expected)
+  assert.equal(await p.locator('[data-load-page]').isVisible(), false)
+}
 async function oldLinks(p) {
   const cases = legacy.map(({ original }, i) => [original, expected[i]]).concat(companion)
   for (const [from, to] of cases) {
@@ -106,7 +116,7 @@ async function oldLinks(p) {
             : from.includes('q=')
               ? 1
               : 0
-      if (count) assert.equal(await p.locator('.app-card:visible').count(), count)
+      if (count) await checkCards(p, count)
       log.push({ from, to: p.url().slice(host.length), count: count || undefined })
     } catch (e) {
       failed.push([from, p.url(), e.message.slice(0, 270)])
@@ -127,7 +137,7 @@ for (const path of [
 }
 for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
   const b = await engines[name].launch(
-    name === 'firefox' && process.env.EXE ? { executablePath: process.env.EXE } : {},
+    process.env.EXE ? { executablePath: process.env.EXE } : {},
   )
   try {
     for (const mobile of name === 'firefox' ? [false] : [false, true]) {
@@ -223,8 +233,9 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
       await test('catalog context and return', async () => {
         await go('apps?lang=zh&carrier=hosted-web&os=macos&sort=updated')
         const cards = p.locator('.app-card:visible')
-        assert.equal(await cards.count(), listedMacWeb)
+        await checkCards(p, listedMacWeb)
         const dates = await cards.evaluateAll((a) => a.map((i) => Date.parse(i.dataset.updated)))
+        assert.ok(dates.every(Number.isFinite))
         assert.deepEqual(
           dates,
           [...dates].sort((a, b) => b - a),
@@ -240,23 +251,17 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         )
         await click('.product-header .back')
         await p.waitForURL(/#app-open-notebook$/, { waitUntil: 'load' })
-        assert.equal(await cards.count(), listedMacWeb)
+        await checkCards(p, listedMacWeb)
         const defaultCap = Math.min(18, published.length)
         await click('.catalog-find .reset')
         await p.waitForFunction(
           (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
           defaultCap,
         )
-        if (published.length > defaultCap) {
-          await click('[data-show-all-apps]')
-          await p.waitForFunction(
-            (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
-            published.length,
-          )
-        }
+        if (published.length > defaultCap) await checkCards(p, published.length)
         await go('en/apps/?after=old&limit=4&tag=notes')
         await at('[data-page-change]').waitFor()
-        assert.equal(await cards.count(), published.filter((a) => a.tag_ids.includes('notes')).length)
+        await checkCards(p, published.filter((a) => a.tag_ids.includes('notes')).length)
       })
       await test('explicit return and private intent', async () => {
         for (const q of ['from=another', 'from=open-notebook&from=other', 'from=https://example.com']) {
@@ -266,7 +271,7 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         await go('en/apps/open-notebook/?from=open-notebook')
         await at('[data-home-return]').waitFor()
         assert.equal(
-          new URL(await attr('[data-home-return]', 'href')).pathname,
+          new URL(await attr('[data-home-return]', 'href'), p.url()).pathname,
           '/account/apps/open-notebook',
         )
         await click('.product-header [data-copy]')
@@ -405,6 +410,7 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         await p.mouse.down()
         await p.mouse.move(box.x + box.width * 0.28, box.y + 124, { steps: 7 })
         await p.mouse.up()
+        await p.waitForURL(url => url.searchParams.get('world') === 'cloudvein-oceans')
         assert.equal(current().searchParams.get('world'), 'cloudvein-oceans')
         await click('.world-reel .feature a')
         await p.waitForURL(/worlds\/cloudvein-oceans\//)

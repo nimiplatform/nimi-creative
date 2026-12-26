@@ -1,9 +1,7 @@
 import { reuse } from './reuse.mjs'
-import { taskData } from './first-task.mjs'
 import { everyday } from './exhibits.mjs'
-import { activities } from './activities.mjs'
 import { homeDesk } from './experiences.mjs'
-import { lang, t, url, docs, labels, apps, account, homeRepo } from './data.mjs'
+import { lang, t, url, docs, labels, account, homeRepo } from './data.mjs'
 import {
   lead,
   esc,
@@ -132,19 +130,8 @@ export function download() {
     available: release.available,
     expiry: release.expiry,
     requirements: requirements(),
-    apps: apps.map(taskData),
     home: release.version,
     docs,
-    guides: activities().map((task) => ({
-      id: task.id,
-      title: task.name,
-      items: task.options.map(({ app, reason }) => ({
-        id: app.id,
-        name: app.name,
-        reason,
-        systems: app.platforms,
-      })),
-    })),
   }
   return {
     path: 'download',

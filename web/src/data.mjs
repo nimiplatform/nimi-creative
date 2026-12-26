@@ -18,14 +18,11 @@ for (const tier of ['S', 'A', 'C']) {
     rankLookup.set(slug, tierOrder[tier] * 1000 + rankCounter++)
   }
 }
-export const isSensitiveAdult = (a) => {
-  const sp = a.technical?.safety_profile || a.web?.safety_profile
-  return !!(
+export const isSensitiveAdult = (a) =>
+  [a.technical?.safety_profile, a.web?.safety_profile].some((sp) =>
     sp?.intended_audience === 'adult' &&
-    Array.isArray(sp?.content_descriptors) &&
-    sp.content_descriptors.some((d) => ['sexual-content', 'violence'].includes(d))
+    sp.content_descriptors.some((d) => ['sexual-content', 'violence'].includes(d)),
   )
-}
 export const isDesktopLessTunnel = (a) =>
   a.pc_targets.length === 0 && a.webInfo?.mode === 'pc-app-tunnel'
 export function curatedApps(
@@ -41,11 +38,13 @@ export function curatedApps(
     .slice()
     .sort((a, b) => a.curatedRank - b.curatedRank || a.name.localeCompare(b.name, lang))
 }
-export function featuredAppsForCapability(cap, limit = 0) {
-  const matching = apps.filter((a) => a.capabilities.includes(cap))
-  const preferred = curatedApps(matching, { excludeSensitive: true, excludeTunnelOnly: true })
-  const list = preferred.length ? preferred : curatedApps(matching, { excludeSensitive: true })
-  return limit > 0 ? list.slice(0, limit) : list
+export function sampleVersions(a) {
+  return {
+    desktop: Object.entries(a.pc_target_releases).map(([key, item]) => key + ' v' + item.version),
+    sensitiveAdult: a.sensitiveAdult,
+    web: a.canOpenWeb ? a.web.version : null,
+    guest: a.guest,
+  }
 }
 const raw = revision.slugs.map((s) => get('apps/' + s))
 const ids = get('addresses')

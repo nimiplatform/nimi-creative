@@ -6,7 +6,6 @@ import {
   read,
   all,
   apps,
-  featuredAppsForCapability,
   examples,
   caps,
   people,
@@ -395,7 +394,6 @@ export function lab({ home = false } = {}) {
        {
          name: caps[k].name,
          body: caps[k].body,
-         uses: featuredAppsForCapability(k, 2).map((a) => ({ name: a.name, path: a.path })),
          tip:
            tips()[k] ||
            t(

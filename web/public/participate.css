@@ -2199,9 +2199,6 @@ body[data-page='apps'] .list-meta > a {
 .rows-mode .cover {
   display: none;
 }
-.rows-mode .app-card:has(.age) .ap-name small:before {
-  content: '18+ · ';
-}
 .rows-mode .guest-mark,
 .rows-mode .card-cond {
   grid-column: 2;

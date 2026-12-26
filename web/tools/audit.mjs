@@ -3,6 +3,9 @@ import fs from 'node:fs'
 import { strict as assert } from 'node:assert'
 const base = process.env.BASE_URL || 'http://localhost:4414'
 const paths = JSON.parse(fs.readFileSync('dist/routes.json'))
+for (const slug of JSON.parse(fs.readFileSync('content/revision.json')).slugs) {
+  for (const lang of ['zh', 'en']) paths.push('/' + lang + '/apps/' + slug + '/')
+}
 const records = {},
   errors = [],
   links = new Set(),

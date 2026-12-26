@@ -1,5 +1,5 @@
 import { folioPath } from './folio.mjs'
-import { homeShowcase, webLaunch } from './first-task.mjs'
+import { homeShowcase } from './first-task.mjs'
 import { homeFacade, lab } from './experiences.mjs'
 import { routesPanel } from './access.mjs'
 import { fieldnotes } from './fieldnotes.mjs'
@@ -146,7 +146,7 @@ export function collection(c) {
  <div class="stops">${join(c.picks, ([key, para], i) => {
    const a = all[key]
    if (c.path === 'collections/fieldnotes' && i === 0) return fieldnotes()
-   return `<article class="${a.app_id ? 'app-stop' : ''}"><a href="${url(key)}">${img(a.art, a.name)}</a><div><span class="eyebrow">0${i + 1} / ${a.kind}</span><h2>${a.name}</h2><p>${para}</p>${line(key, t('去看看', 'Take a look'))}</div></article>`
+   return `<article ${a.app_id ? `class="app-stop" data-recommend="${a.slug}" hidden` : ''}><a href="${url(key)}">${img(a.art, a.name)}</a><div><span class="eyebrow">0${i + 1} / ${a.kind}</span><h2>${a.name}</h2><p>${para}</p>${line(key, t('去看看', 'Take a look'))}</div></article>`
  })}</div><div class="note">${t('这是一组题材相近的选读。具体的软件连接与授权请查对应的应用页。', 'These connections are editorial. Check each app’s page for supported integrations and permissions.')}</div></div></div>
  ${callout(t('留下自己的观察', 'Make your own field note'), t('从一个细节开始写。', 'Start with a single detail.'), pill('create'))}`,
   }
@@ -309,7 +309,6 @@ export function fiction() {
       ),
     ],
   ]
-  const sb = all['apps/storybook']
   return {
     path: 'works/bookshop',
     title,
@@ -324,7 +323,7 @@ export function fiction() {
  <blockquote>${t('雨停以后，请把名字留在这里。', 'When the rain stops, leave your name here.')}</blockquote>
  <div class="story-branches">${join(variants, ([a, b, c], i) => `<details name="branch" id="part-${i + 1}"><summary>${a}${I('plus')}</summary><p>${b}</p><p>${c}</p><p>${t('你们把砖挪回桌上，给明天来借伞的人腾出一点地方。门外，雨还在下。', 'Together you shift the tile back onto the table, leaving a little room for tomorrow’s borrowers. Outside it’s still raining.')}</p></details>`)}</div>
  <small>${t('取材于《Nimi 的愿景》中的书店设想。分支由本站编写，仅在本页展开。', 'Inspired by the bookshop in Nimi’s Vision. Both paths are written for this page.')}</small>
- <div class="actions">${pill('create?tab=story&from=works/bookshop#draft', t('写下第三种可能', 'Write a third path'))}${sb?.canOpenWeb ? webLaunch(sb, false) : ''}</div>
- <div class="actions">${line('vision#chapter-3', labels.vision)}${line('apps/storybook', t('在 Storybook 写分支故事', 'Write branching stories in Storybook'))}</div></article>`,
+ <div class="actions">${pill('create?tab=story&from=works/bookshop#draft', t('写下第三种可能', 'Write a third path'))}</div>
+ <div class="actions">${line('vision#chapter-3', labels.vision)}<a class="line" data-recommend="storybook" hidden href="${url('apps/storybook')}">${t('查看 Storybook', 'View Storybook')}${I('right')}</a></div></article>`,
   }
 }

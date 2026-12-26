@@ -1057,14 +1057,10 @@ if (lab) {
       model.providers.length +
       I('right')
     const use = $('.use-examples', lab)
-    use.replaceChildren()
-    if (obj.uses.length) use.append(t('有此声明　', 'Declared by '))
-    for (const app of obj.uses) {
-      const a = document.createElement('a')
-      a.href = uri(app.path)
-      a.textContent = app.name
-      use.append(a)
-    }
+    const catalog = document.createElement('a')
+    catalog.href = '/' + lang + '/apps/?cap=' + id + '#browse'
+    catalog.textContent = t('查看声明这项能力的应用', 'Find apps that declare this capability')
+    use.replaceChildren(catalog)
     $('[data-lab-link]').href = uri('capabilities#' + id)
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sampleKey === id)))
     const activeGroup = buttons.find((b) => b.dataset.sampleKey === id)?.closest('[data-cap-group]')

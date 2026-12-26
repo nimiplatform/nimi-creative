@@ -1,3 +1,4 @@
+import { previewDirectory, previewProduct, productRoute } from './preview-storefront.mjs'
 import { publicRoute, pageHeaders } from './public-routing.mjs'
 import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
@@ -31,7 +32,15 @@ createServer((req, res) => {
     }
     const u = new URL(req.url, 'http://localhost')
     const path = decodeURIComponent(u.pathname)
-    const route = publicRoute(u, (p) => exists(root + p + 'index.html'))
+    const route = publicRoute(u, (p) => productRoute(p) || exists(root + p + 'index.html'))
+    if (route.type === 'service') {
+      const data = previewDirectory(u)
+      if (data) {
+        res.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'application/json' })
+        res.end(req.method === 'HEAD' ? undefined : JSON.stringify(data))
+        return
+      }
+    }
     if (route.type === 'service' || route.type === 'gone') {
       res
         .writeHead(route.type === 'gone' ? 410 : 404, {
@@ -43,6 +52,16 @@ createServer((req, res) => {
     }
     if (route.type === 'redirect') {
       res.writeHead(route.status, { location: route.location, 'Cache-Control': 'no-cache' }).end()
+      return
+    }
+    const product = productRoute(path)
+    if (product) {
+      const body = previewProduct(product[1], product[2])
+      res.writeHead(200, {
+        ...pageHeaders(path), 'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex',
+      })
+      res.end(req.method === 'HEAD' ? undefined : body)
       return
     }
     let file = resolve(root, '.' + path)

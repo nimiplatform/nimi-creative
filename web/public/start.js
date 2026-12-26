@@ -1,4 +1,4 @@
-import { desktopPlan } from './desktop.js'
+import { desktopPlan, readApp } from './desktop.js'
 // The app choice is a public slug. Device checks are purely advisory and never hide valid installers.
 const $ = (q) => document.querySelector(q),
   zh = document.body.dataset.lang === 'zh',
@@ -10,49 +10,45 @@ const device = $('[name=device]'),
   offline = $('[name=offline]'),
   out = $('[data-check] .outcome')
 const picked = new URL(location.href).searchParams.get('app')
-const requested = meta.apps.find((a) => a.id === picked)
 const nextId = new URL(location.href).searchParams.get('next')
-const candidate = meta.apps.find((a) => a.id === nextId)
-const plan = desktopPlan(requested, candidate)
-const next = plan.selected[1]
-const pc = plan.common.map((k) => (k === 'mac' ? 'macOS' : 'Windows'))
-const platforms = pc.join(t('、', ' and '))
-const fitText = next
-  ? !pc.length
-    ? t('这两款应用没有共同的桌面平台。', 'These apps do not share a desktop platform.')
-    : pc.length === 1
-      ? t(
-          '要同时安装这两款桌面应用，需要 ' + platforms + '。',
-          'To install both desktop apps, use ' + platforms + '.',
-        )
-      : t('两款桌面版均支持 ' + platforms + '。', 'Both desktop apps support ' + platforms + '.')
-  : pc.length
-    ? t('桌面版支持 ' + platforms + '。', 'Desktop edition supports ' + platforms + '.')
-    : ''
-const unavailable =
-  nextId && !next && nextId !== requested?.id
-    ? t(
-        '这组选择未匹配到两款桌面应用，以下只列第一款。',
-        'This selection does not match two desktop apps. Only the first app is listed.',
-      )
-    : ''
+const lookup = Promise.allSettled([readApp(picked), readApp(picked && nextId !== picked ? nextId : null)])
+let requested, plan = desktopPlan()
 const top = $('#return-app')
 const first = out.textContent
-function link(box, href, text) {
-  const a = document.createElement('a')
-  a.className = 'line'
-  a.href = href
-  a.textContent = text
-  box.append(a)
-}
-function describe() {
+async function describe() {
   if (!picked) return
+  const [primary, secondary] = await lookup
+  requested = primary.value
+  plan = desktopPlan(requested, secondary.value)
+  lastSig = ''
+  refresh()
+  const next = plan.selected[1]
+  const pc = plan.common.map((k) => (k === 'mac' ? 'macOS' : 'Windows'))
+  const platforms = pc.join(t('、', ' and '))
+  const fitText = next
+    ? !pc.length
+      ? t('这两款应用没有共同的桌面平台。', 'These apps do not share a desktop platform.')
+      : pc.length === 1
+        ? t(
+            '要同时安装这两款桌面应用，需要 ' + platforms + '。',
+            'To install both desktop apps, use ' + platforms + '.',
+          )
+        : t('两款桌面版均支持 ' + platforms + '。', 'Both desktop apps support ' + platforms + '.')
+    : pc.length
+      ? t('桌面版支持 ' + platforms + '。', 'Desktop edition supports ' + platforms + '.')
+      : ''
+  const unavailable =
+    nextId && !next && nextId !== requested?.id
+      ? t(
+          '这组选择未匹配到两款桌面应用，以下只列第一款。',
+          'This selection does not match two desktop apps. Only the first app is listed.',
+        )
+      : ''
   top.hidden = false
   if (!requested) {
-    top.textContent = t(
-      '没有找到这款应用的发行资料，请先确认名称。',
-      'There is no matching release here. Check the app name.',
-    )
+    top.textContent = primary.status === 'rejected'
+      ? t('暂时无法读取应用资料，请稍后重试。', 'App details are unavailable. Try again shortly.')
+      : t('这款应用目前未上架。', 'This app is currently unlisted.')
     link(top, meta.root + 'apps/', t('查目录', 'Find an app'))
     return
   }
@@ -88,13 +84,19 @@ function describe() {
           '装好 Nimi Home 后，在「应用」里搜索「' + requested.name + '」即可一键安装。',
           'After installing Nimi Home, search for “' + requested.name + '” in Apps for one-click install.',
         ) + (fitText ? ' ' + fitText : '')
-  body.textContent = [unavailable, setup].filter(Boolean).join(' ')
+  const bundles = plan.selected.flatMap(app => app.installers.map(item => {
+    const os = item.target === 'macos-arm64' ? 'macOS arm64' : 'Windows x64'
+    const version = os + ' · Nimi Home v' + item.version
+    return t(version + ' 已内置「' + app.name + '」。', version + ' includes ' + app.name + '.')
+  }))
+  body.textContent = [unavailable, ...(bundles.length ? [...bundles, fitText] : [setup])].filter(Boolean).join(' ')
   const image = new Image(46, 46)
   image.alt = ''
-  image.src = requested.icon
+  if (requested.icon) image.src = requested.icon
   const group = document.createElement('div')
   group.append(title, body)
-  top.append(image, group)
+  if (requested.icon) top.append(image)
+  top.append(group)
   if (next)
     link(
       top,
@@ -130,6 +132,13 @@ function describe() {
     })
     .catch(() => {})
 }
+function link(box, href, text) {
+  const a = document.createElement('a')
+  a.className = 'line'
+  a.href = href
+  a.textContent = text
+  box.append(a)
+}
 const verBox = $('[data-ver]'),
   verText = $('[data-ver] p'),
   clearBtn = $('[data-reset-check]')
@@ -143,6 +152,14 @@ clearBtn.onclick = () => {
   offline.checked = false
   refresh()
   device.focus()
+}
+function differentInstaller(system) {
+  const mac = system === 'mac'
+  const link = $('#' + system + ' [data-installer]')
+  return plan.selected.some(app => app.platforms.includes(system) &&
+    !app.releases['desktop-universal'] && !app.releases[mac ? 'macos-aarch64' : 'windows-x86_64'] &&
+    !app.installers.some(item => item.target === (mac ? 'macos-arm64' : 'windows-amd64') &&
+      item.version === meta.home && item.url === link?.href))
 }
 function refresh() {
   const d = device.value,
@@ -159,10 +176,13 @@ function refresh() {
     if (!verBox.hidden) verBox.hidden = true
     if (verText.textContent) verText.textContent = ''
   }
+  const next = plan.selected[1]
   const { available, missing } = plan.bySystem[d] || { available: [], missing: [] }
   const mismatch = missing.length > 0
   const names = (apps) => apps.map((app) => app.name).join(t('、', ' and '))
+  const otherVersion = system && differentInstaller(d)
   const blocked =
+    otherVersion ||
     offline.checked ||
     (!!d && !system) ||
     mismatch ||
@@ -187,7 +207,10 @@ function refresh() {
               ' no desktop edition for this OS (you can still install Nimi Home for other apps).',
           )
         : ''
-      if (reqNode.textContent !== nextReq) reqNode.textContent = nextReq
+      const warning = differentInstaller(key)
+        ? t('此安装包与应用所列的内置版本不符。请前往应用介绍核对版本。', 'This installer does not match the listed bundle. Check the version on the app page.')
+        : nextReq
+      if (reqNode.textContent !== warning) reqNode.textContent = warning
     }
   }
   out.classList.toggle('mismatch', blocked)
@@ -219,7 +242,9 @@ function refresh() {
       '当前系统暂未提供官方安装包，仍可为其他电脑下载上方安装包，或查看原项目支持的平台。',
       'No official installer is available for this OS yet. You can still download for another computer above.',
     )
-  else if (mismatch) {
+  else if (otherVersion) {
+    say('当前安装包与所选应用的内置版本不符。', 'This installer does not match the selected app bundle.')
+  } else if (mismatch) {
     frag.append(
       names(missing) +
         t(
@@ -263,24 +288,6 @@ function refresh() {
   if (valid && blocked) {
     if (requested) {
       if (mismatch && !offline.checked && version.value !== 'no') {
-        for (const guide of meta.guides.filter((g) =>
-          g.items.some((a) => missing.some((m) => m.id === a.id)),
-        )) {
-          const match = guide.items.find(
-            (a) => a.systems.includes(d) && !available.some((item) => item.id === a.id),
-          )
-          if (!match) continue
-          const node = document.createElement('div')
-          node.className = 'other-choice'
-          const subject = document.createElement('small')
-          subject.textContent = guide.title
-          node.append(subject)
-          link(node, meta.root + 'apps/' + match.id + '/', match.name + ' →')
-          const reason = document.createElement('p')
-          reason.textContent = match.reason
-          node.append(reason)
-          frag.append(node)
-        }
         link(
           frag,
           meta.root + 'apps/?os=' + (d === 'mac' ? 'macos' : 'windows') + '#browse',
@@ -311,7 +318,10 @@ device.onchange = () => {
 version.onchange = offline.onchange = refresh
 describe()
 refresh()
-window.addEventListener('pageshow', refresh)
+window.addEventListener('pageshow', event => {
+  if (event.persisted && picked) location.reload()
+  else refresh()
+})
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) refresh()
 })

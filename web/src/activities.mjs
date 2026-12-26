@@ -14,7 +14,6 @@ import {
   lead,
   copy,
 } from './view.mjs'
-import { webLaunch } from './first-task.mjs'
 
 // Ordered by the fit of one actual operation, independent of source or release order.
 // Extra contracts describe a particular task, not blanket model requirements.
@@ -312,17 +311,17 @@ export function taskPage(task) {
    (
      { app: a, reason, requires },
      i,
-   ) => `<article><a href="${url(a.path)}">${img(thumb(a.art, 680), a.name)}</a>
+   ) => `<article data-recommend="${a.id}" ${a.guest ? 'data-require-guest' : ''} hidden><a href="${url(a.path)}">${img(thumb(a.art, 680), a.name)}</a>
  <div><span class="eyebrow">${i === 0 ? t('优先推荐', 'Recommended first') : t('另一种方式', 'Another approach')}</span><h2>${a.name}</h2><p>${reason}</p>
  <small>${t('主要用到', 'Uses')} · ${requires.map((k) => caps[k].name).join(' · ')}</small>
- <div class="actions">${a.guest ? webLaunch(a) + line(a.path, t('查看应用', 'View app')) : pill(a.path, t('查看应用与安装', 'View app & install'))}</div></div></article>`,
+ <div class="actions">${pill(a.path, t('查看应用', 'View app'))}</div></div></article>`,
  )}</div>
- <div class="actions">${pill('compare?task=' + id + '&ids=' + options.map((o) => o.app.id).join(','), t('检查我的设备和模型', 'Check device & models'))}${line(subject, t('看一个相关实例', 'See an example'))}</div>
+ <div class="actions"><a class="pill" hidden data-task-compare="${id}">${t('检查我的设备和模型', 'Check device & models')}${I('right')}</a>${line(subject, t('看一个相关实例', 'See an example'))}</div>
  <p class="note">${t('按这件事的具体步骤选出。正式使用前请核对每款应用与模型的条件。', 'Selected for specific steps in this task. Check app and model requirements before working with your files.')}</p></div>`,
   }
 }
 export const taskList = () =>
-  `<div class="task-list">${join(activities(), (task) => `<a href="${url(task.path)}"><span>${task.name}</span><small>${task.options[0].app.name}</small><div>${join(task.options, ({ app }) => img(thumb(app.icon)))}</div>${I('right')}</a>`)}</div>`
+  `<div class="task-list">${join(activities(), (task) => `<a href="${url(task.path)}"><span>${task.name}</span><small>${t('查看指南', 'Read guide')}</small>${I('right')}</a>`)}</div>`
 const paired = () => [
   [
     'apps/open-notebook',
@@ -396,7 +395,7 @@ export function connections(a) {
      target = path
      image = path
    }
-   return `<a class="cross" href="${url(target)}">${img(all[image] ? thumb(all[image].art, all[image].worldId ? 400 : 680) : image)}<div><small>${reason}</small><h3>${name}</h3><p>${text}</p></div>${I('right')}</a>`
+   return `<a class="cross" ${target.startsWith('apps/') ? `data-recommend="${target.slice(5)}" hidden` : ''} href="${url(target)}">${img(all[image] ? thumb(all[image].art, all[image].worldId ? 400 : 680) : image)}<div><small>${reason}</small><h3>${name}</h3><p>${text}</p></div>${I('right')}</a>`
  })}
  ${join(tasks, (task) => `<a class="cross task" href="${url(task.path)}"><div><small>${t('按任务选择', 'Task guide')}</small><h3>${task.name}</h3></div>${I('right')}</a>`)}
  </div></section>`

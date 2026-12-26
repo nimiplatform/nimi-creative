@@ -1,4 +1,4 @@
-import { desktopFit } from './desktop.js'
+import { currentSamples, desktopFit } from './desktop.js'
 const box = document.querySelector('#reuse')
 if (box) {
   const { list, names } = JSON.parse(box.querySelector('#pair-info').textContent)
@@ -36,7 +36,29 @@ if (box) {
   }
   if (current[0] === current[1]) current[1] = lookup(current[0].id === start[1] ? start[0] : start[1])
   if (auto) auto.checked = path.searchParams.get('defaults') === '1'
-  function show(changed = false) {
+  let check = 0
+  async function show(changed = false) {
+    const run = ++check
+    const download = $('.duet-intro .pill')
+    download.hidden = true
+    download.removeAttribute('href')
+    const active = await currentSamples(current)
+    if (run !== check) return
+    $('.duet-pad').hidden = false
+    const ready = active.length === 2
+    for (const block of box.querySelectorAll('.duet-result, .duet-links, .duet-toggle, [data-rule]'))
+      block.hidden = !ready
+    if (!ready) {
+      $('[data-caveat]').hidden = true
+      $('[data-unlisted]').textContent = t('暂时无法核实所选版本。请换一款应用，或到应用商店查看当前版本。', 'These releases could not be verified. Choose another app or check the current catalog.')
+      $('[data-unlisted]').hidden = false
+      current.forEach((app, i) => {
+        slots[i].querySelector('a').hidden = true
+        slots[i].querySelector('small').hidden = true
+        select[i].value = app.id
+      })
+      return
+    }
     const [a, b] = current
     const shared = b.need.filter((x) => a.need.includes(x))
     const extra = b.need.filter((x) => !a.need.includes(x))
@@ -47,6 +69,8 @@ if (box) {
     current.forEach((app, i) => {
       const slot = slots[i]
       const link = slot.querySelector('a')
+      link.hidden = false
+      slot.querySelector('small').hidden = false
       link.href = root + 'apps/' + app.id + '/'
       link.querySelector('img').src = app.icon
       link.querySelector('span').textContent = app.name
@@ -110,8 +134,8 @@ if (box) {
           '在第二款应用内的模型设置逐项选择即可；模型不会自动读取第一款应用的文稿。',
           'Choose each model in the second app’s model settings. Your first app’s files stay separate.',
         )
-    $('.duet-intro .pill').href = root + 'download/?app=' + a.id + '&next=' + b.id
-    $('.duet-intro .pill').hidden = !commonOS
+    download.href = root + 'download/?app=' + a.id + '&next=' + b.id
+    download.hidden = !commonOS
     box.dataset.ready = 'true'
     $('.duet-links a').href = root + 'compare/?ids=' + a.id + ',' + b.id
     if (changed) {

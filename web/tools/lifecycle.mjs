@@ -22,22 +22,29 @@ const build = (reason) => {
 const digest = () =>
   createHash('sha256')
     .update(
-      ['zh/apps/', 'en/apps/', 'zh/apps/open-notebook/', 'en/apps/open-notebook/']
-        .map((p) => get('dist/' + p + 'index.html'))
+      ['zh/apps/index.html', 'en/apps/index.html', '_storefront/zh.tpl', '_storefront/en.tpl']
+        .map((p) => get('dist/' + p))
         .join(''),
     )
     .digest('hex')
+// Reopen the same local preview adapter after each editorial change.
+const detailFor = (language, slug) => {
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e',
+    "import { previewProduct } from './tools/preview-storefront.mjs'; process.stdout.write(previewProduct(...process.argv.slice(1)))",
+    language, slug], { cwd: root, encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
+  return result.stdout
+}
 const ok = []
 try {
   for (const name of ['src', 'content', 'tools', 'engine/preview-map.json'])
-    fs.cpSync(name, root + '/' + name, { recursive: true })
+    fs.cpSync(name, root + '/' + name, { recursive: true, dereference: true })
   for (const name of ['engine/apps', 'engine/dist', 'public'])
-    fs.symlinkSync(path.resolve(name), root + '/' + name, 'dir')
+    fs.symlinkSync(path.resolve(name), root + '/' + name, process.platform === 'win32' ? 'junction' : 'dir')
   const app = 'content/apps/open-notebook.json'
-  const zh = 'dist/zh/apps/open-notebook/index.html'
   const target = 'https://open-notebook.nimi.xyz/'
   build()
-  assert.ok(get(zh).includes(target))
+  assert.ok(detailFor('zh', 'open-notebook').includes('href="' + target + '"'))
   const remove = 'io.github.nimiplatform.chatbox'
   change('engine/preview-map.json', (m) => delete m.previews[remove])
   for (const lang of ['zh', 'en']) {
@@ -47,7 +54,7 @@ try {
   build()
   for (const lang of ['zh', 'en']) {
     const pub = 'dist/' + lang + '/'
-    const detail = get(pub + 'apps/chatbox/index.html')
+    const detail = detailFor(lang, 'chatbox')
     assert.ok(detail.includes('https://chatbox.nimi.xyz/'))
     assert.ok(!detail.includes('data-try='))
     const registry = JSON.parse(get(pub + 'previews.json'))
@@ -64,16 +71,17 @@ try {
   })
   build()
   for (const lang of ['zh', 'en']) {
-    const html = get('dist/' + lang + '/apps/open-notebook/index.html')
-    assert.ok(html.includes('href="#install"') && !html.includes('data-try='))
-    assert.ok(!html.includes(target) && !html.includes('data-home-return'))
+    const html = detailFor(lang, 'open-notebook')
+    assert.ok(html.includes('/download/?app=') && !html.includes('data-try='))
+    assert.ok(!html.includes('href="' + target + '"') && !html.includes('data-home-return'))
+    assert.equal(JSON.parse(html.match(/id="store-product">([^<]+)<\/script>/)[1]).web, null)
   }
   ok.push('withdraw web version only')
   change('content/editions.json', (e) => (e['note-gen'].verified = false))
   build()
   for (const lang of ['zh', 'en']) {
-    const html = get('dist/' + lang + '/apps/note-gen/index.html')
-    assert.ok(html.includes('href="#install"') && !html.includes('https://note-gen.nimi.xyz/'))
+    const html = detailFor(lang, 'note-gen')
+    assert.ok(html.includes('/download/?app=') && !html.includes('href="https://note-gen.nimi.xyz/'))
     assert.ok(!get('dist/' + lang + '/index.html').includes('https://note-gen.nimi.xyz/'))
   }
   ok.push('pause a guest action and retain desktop')

@@ -3,7 +3,7 @@ import { chromium } from 'playwright'
 import fs from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const origin = process.env.BASE_URL || 'http://localhost:4414'
-const b = await chromium.launch(),
+const b = await chromium.launch(process.env.EXE ? { executablePath: process.env.EXE } : {}),
   checks = []
 const test = async (name, fn) => {
   const p = await b.newPage({
@@ -72,6 +72,70 @@ try {
       if (path.includes('#')) assert.ok(await p.locator('details:target').evaluate((d) => d.open))
     }
   })
+  await test('current-editorial-recommendations', async (p, go) => {
+    await p.route('**/.well-known/nimi-apps/open-notebook', route => route.fulfill({ status: 410 }))
+    await p.route('**/.well-known/nimi-apps/meetily', route => route.fulfill({ status: 404 }))
+    await p.route('**/.well-known/nimi-apps/presenton', route => route.fulfill({ status: 503 }))
+    await p.route('**/.well-known/nimi-apps/note-gen', async route => {
+      const response = await route.fetch()
+      const live = await response.json()
+      delete live.web.access_mode
+      await route.fulfill({ response, json: live })
+    })
+    await go('zh/')
+    await p.locator('[data-recommend="overtone"]').waitFor()
+    for (const id of ['open-notebook', 'meetily', 'presenton', 'note-gen'])
+      assert.equal(await p.locator('[data-recommend="' + id + '"]:visible').count(), 0)
+    assert.equal(await p.locator('#apps-showcase a[href*=".nimi.xyz"]').count(), 0)
+    await go('en/tasks/paper/')
+    const compare = p.locator('[data-task-compare]')
+    await compare.waitFor()
+    assert.equal(await compare.getAttribute('href'), '/en/compare/?task=paper&ids=paperless-ai')
+    assert.equal(await p.locator('.route-choices article:visible').count(), 1)
+    assert.equal(await p.locator('.route-choices a[href*=".nimi.xyz"]').count(), 0)
+    await p.locator('.route-choices .pill:visible').tap()
+    await p.waitForURL(origin + '/en/apps/paperless-ai/')
+    await p.locator('#permissions summary').tap()
+    assert.match(await p.locator('#permissions [data-store="profiles"]').innerText(), /intended_audience/)
+  })
+  await test('withdrawn-sample-and-verified-bundle', async (p, go) => {
+    await p.route('**/.well-known/nimi-apps/note-gen', route => route.fulfill({ status: 410 }))
+    await go('en/home/#reuse')
+    await p.locator('#reuse [data-unlisted]').waitFor()
+    assert.equal(await p.locator('#reuse .duet-intro a[href*="download"]').count(), 0)
+    await p.locator('#reuse select').nth(1).selectOption('meetily')
+    await p.locator('#reuse .duet-intro a[href*="next=meetily"]').waitFor()
+    await go('en/compare/?ids=note-gen,open-notebook')
+    await p.locator('[data-compare=open-notebook]').waitFor()
+    assert.equal(await p.locator('[data-compare=note-gen]:visible').count(), 0)
+    await p.route('**/.well-known/nimi-apps/voicestudio', async route => {
+      const response = await route.fetch()
+      await route.fulfill({ response, json: {
+        ...await response.json(), web: null, pc_target_releases: {}, detail_status: 'storefront_only',
+        bundled_target: { min_host_version: '0.4.0', installers: [
+          { target: 'macos-arm64', version: '0.4.1', url: 'https://install.nimi.ai/new.pkg' },
+        ] },
+      } })
+    })
+    await go('en/download/?app=voicestudio')
+    await p.locator('#return-app').waitFor()
+    assert.match(await p.locator('#return-app').innerText(), /macOS arm64 · Nimi Home v0\.4\.1 includes/)
+    assert.doesNotMatch(await p.locator('#return-app').innerText(), /one-click install/)
+    assert.match(await p.locator('#windows [data-requirement]').innerText(), /no desktop edition/)
+    assert.match(await p.locator('#mac [data-requirement]').innerText(), /does not match/)
+    await p.selectOption('[name=device]', 'mac')
+    await p.selectOption('[name=version]', 'yes')
+    assert.equal(await p.locator('.outcome a[href="#mac"]').count(), 0)
+  })
+  await test('current-catalog-badges', async (p, go) => {
+    await go('en/apps/?q=sillytavern')
+    await p.locator('#app-sillytavern .age').waitFor()
+    await go('zh/search/?q=sillytavern')
+    await p.locator('.results a[href*="sillytavern"] .age').waitFor()
+    await go('zh/apps/sillytavern/')
+    await p.locator('.product-intro .age').waitFor()
+    assert.match(await p.locator('.product-intro [data-store="declaration"]').innerText(), /发行方已声明/)
+  })
   await test('installer-for-one-app-non-blocking', async (p, go) => {
     await go('en/download/?app=voicestudio')
     await p.locator('#return-app a').first().waitFor()
@@ -91,10 +155,34 @@ try {
     await p.locator('[name=offline]').check()
     assert.match(await p.locator('.outcome').innerText(), /internet/)
     assert.equal(await p.locator('[data-installer]:visible').count(), 2)
+    // Exercise loss of the desktop edition while the hosted edition is still available.
+    await p.route('**/.well-known/nimi-apps/deeptutor', async route => {
+      const response = await route.fetch()
+      const live = await response.json()
+      assert.ok(live.web)
+      await route.fulfill({ response, json: { ...live, pc_targets: [], pc_target_releases: {}, detail_status: 'storefront_only' } })
+    })
     await go('en/download/?app=deeptutor')
+    await p.locator('#return-app').waitFor()
     assert.match(await p.locator('#return-app').innerText(), /No desktop package/)
     await go('zh/download/?app=unknown')
-    assert.match(await p.locator('#return-app').innerText(), /没有找到/)
+    await p.locator('#return-app').waitFor()
+    assert.match(await p.locator('#return-app').innerText(), /未上架/)
+    await go('en/download/?app=note-gen')
+    await p.locator('#return-app a[href="https://note-gen.nimi.xyz/"]').waitFor()
+    await p.route('**/.well-known/nimi-apps/note-gen', async route => {
+      const response = await route.fetch()
+      await route.fulfill({ response, json: { ...await response.json(), detail_status: 'pending' } })
+    }, { times: 1 })
+    await p.reload()
+    await p.locator('#return-app').waitFor()
+    assert.match(await p.locator('#return-app').innerText(), /unavailable/)
+    assert.equal(await p.locator('#return-app a[href*=".nimi.xyz"]').count(), 0)
+    await p.route('**/.well-known/nimi-apps/note-gen', route => route.fulfill({ status: 410 }))
+    await p.reload()
+    await p.locator('#return-app').waitFor()
+    assert.match(await p.locator('#return-app').innerText(), /unlisted/)
+    assert.equal(await p.locator('#return-app a[href="https://note-gen.nimi.xyz/"]').count(), 0)
   })
   await test('expired-update-manifest', async (p, go) => {
     await p.addInitScript(() => (Date.now = () => Date.parse('2099-01-01T00:00:00Z')))

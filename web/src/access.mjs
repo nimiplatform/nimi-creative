@@ -1,5 +1,5 @@
 import { playable } from './experiences.mjs'
-import { lang, read, t, featuredAppsForCapability, caps, all } from './data.mjs'
+import { lang, read, t, caps, all } from './data.mjs'
 import { esc, join, line, link, copy, I, img, thumb } from './view.mjs'
 const reference = JSON.parse(read('content/model-options.json'))
 const choices = (id) => reference.routes[id] || { models: [], providers: [] }
@@ -18,7 +18,6 @@ export function routesPanel() {
         ...choices(id),
         sample: playable(id),
         title: caps[id].name,
-        uses: featuredAppsForCapability(id).map((a) => ({ path: a.path, name: a.name })),
       },
     ]),
   )
@@ -31,7 +30,6 @@ export function routesPanel() {
  <label class="query">${I('search')}<input type="search" aria-label="${t('搜索名称', 'Search by name')}" placeholder="${t('搜索名称', 'Search by name')}"></label></div>
  <p class="model-hint"></p>
  <div class="model-lines" tabindex="0" role="list" aria-labelledby="model-title"></div><div class="model-count" role="status"></div>
- <div class="model-usage"><h3>${t('声明这项能力的应用', 'Apps declaring this capability')}</h3><div class="tags"></div></div>
  <div class="actions"><a class="line" data-model-apps>${t('在目录里筛选', 'Filter catalog')} ${I('right')}</a><a class="line" data-model-home>${t('查看 Home 配置示例', 'Preview setup in Home')} ${I('right')}</a>${line('help#model-cost', t('模型费用', 'Model costs'))}</div></div></dialog>`
 }
 export function permissions() {

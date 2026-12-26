@@ -66,7 +66,14 @@ for (const path of [
 }
 const searches = {}
 for (const lang of ['zh', 'en']) {
+  const template = read('_storefront/' + lang + '.tpl')
+  for (const slot of ['name', 'summary', 'cover', 'icon', 'desktop', 'web', 'versions', 'introduction', 'included', 'bundle', 'age', 'declaration', 'profiles']) {
+    assert.ok(template.includes('data-store="' + slot + '"'), lang + ' missing storefront slot ' + slot)
+  }
+  assert.ok(template.includes('<script type="application/json" id="store-product"></script>'))
+  assert.ok(![...routes].some(path => path.startsWith('/' + lang + '/apps/') && path !== '/' + lang + '/apps/'))
   const entries = JSON.parse(read(lang + '/search.json'))
+  assert.ok(!entries.some(item => item.path.startsWith('apps/')), 'Product search must use the live directory')
   for (const { path, group } of entries) {
     if (group === 'docs') {
       assert.match(path, /^@docs\/[a-z0-9/#-]*$/)

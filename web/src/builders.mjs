@@ -12,7 +12,6 @@ import {
   url,
   apps,
   curatedApps,
-  featuredAppsForCapability,
   all,
   docs,
   caps,
@@ -109,7 +108,7 @@ export function create() {
        ([key, type, name, a, b, target], i) => `<div data-pane="${key}" ${i ? 'hidden' : ''}>
      <form class="paper" autocomplete="off"><label>${name}<input maxlength="100" placeholder="${t('未命名', 'Untitled')}"></label><label>${a}<textarea maxlength="1800" rows="3"></textarea></label><label>${b}<textarea maxlength="1800" rows="3"></textarea></label>
      <div class="toolrow"><button type="submit" class="pill">${t('下载草稿', 'Save draft')} ${I('download')}</button><button class="line" type="button" data-print-text>${t('复制文字', 'Copy text')} ${I('copy')}</button><button type="button" class="line" data-erase>${t('清空', 'Clear')}</button></div></form>
-     <div class="next-tool">${t('后续工具', 'Next tool')}　${line(target, all[target]?.name || labels[target])}</div>
+     <div class="next-tool" ${target.startsWith('apps/') ? `data-recommend="${target.slice(5)}" hidden` : ''}>${t('后续工具', 'Next tool')}　${line(target, all[target]?.name || labels[target])}</div>
      <small>${t('文字不会自动交给其他应用。可以复制到自己的工作区，或在这里重新打开 .md 草稿。', 'Other apps receive nothing automatically. Copy your text into your workspace, or reopen the .md draft here.')}</small>
      </div>`,
      )}
@@ -248,7 +247,6 @@ export function capabilities() {
   const activeCaps = allEntries.filter(([, , use]) => use.length > 0)
   const reservedCaps = allEntries.filter(([, , use]) => use.length === 0)
   const renderCap = ([k, v, use]) => {
-    const featured = featuredAppsForCapability(k, 4)
     return `<article id="${k}" data-item data-family="${k.split('.')[0]}" data-available="${use.length ? 'yes' : 'no'}" data-text="${esc(k + ' ' + (v.sampleName || '') + ' ' + v.name + ' ' + v.body + ' ' + optionsLabel(k) + ' ' + use.map((a) => a.name + ' ' + a.alias).join(' '))}">
  <div><code>${k}</code><h2>${esc(v.name)}</h2>${playable(k) ? launch(k, t('看样例', 'Inspect sample'), 'quick') : ''}${copy(t('引用', 'Link'), '#' + k)}</div>
  <div><p>${esc(v.body)}</p>${chooseModels(k)}${
@@ -259,18 +257,18 @@ export function capabilities() {
        )
      : ''
  }</div>
- <div>${use.length ? `<strong>${t('有此声明的应用', 'Declared by')} · ${use.length}</strong><div class="tags">${join(featured, (a) => link(a.path, a.name, 'tag'))}</div>${line('apps?cap=' + k, t('筛选目录', 'See in catalog'))}` : `<small>${t('当前目录还没有发行版声明此能力。', 'No current release declares this capability.')}</small>`}</div></article>`
+ <div>${line('apps?cap=' + k + '#browse', t('查看声明这项能力的应用', 'Find apps that declare this capability'))}</div></article>`
   }
   return {
     path: 'capabilities',
     title,
     desc,
     body: `<section class="wrap cap-head">${lead(back('platform', labels.platform), title, desc, line('platform#lab', t('体验 20 项 AI 能力', 'Explore 20 AI capabilities')) + line(docs + 'reference/capabilities', t(capCount + ' 项能力参考', capCount + ' capability contracts'), 'out'))}</section><section class="wrap block browse" data-browser id="list">
- ${filters(control('family', family, t('全部任务', 'All tasks')) + control('available', { yes: t('有应用声明', 'With listed apps'), no: t('暂无应用声明', 'No listed apps') }, t('全部范围', 'All entries')), line('platform#architecture', t('工作原理', 'Architecture')), t('搜能力、模型、服务商或应用', 'Search models, providers, tasks or apps'))}
+ ${filters(control('family', family, t('全部任务', 'All tasks')) + control('available', { yes: t('有应用示例', 'With app examples'), no: t('暂无应用示例', 'No app examples') }, t('全部范围', 'All entries')), line('platform#architecture', t('工作原理', 'Architecture')), t('搜能力、模型、服务商或应用', 'Search models, providers, tasks or apps'))}
  <div class="capabilities">${join(activeCaps, renderCap)}</div>
  ${
    reservedCaps.length
-     ? `<details class="reserved-caps" id="reserved-capabilities"><summary><span>${t('开发者预留能力', 'Reserved developer capabilities')}<small>${t('以下 ' + reservedCaps.length + ' 项能力已在协议中预留，当前目录尚无公开发行应用声明', reservedCaps.length + ' capabilities reserved in the protocol with no listed catalog apps yet')}</small></span>${I('plus')}</summary><div class="capabilities">${join(reservedCaps, renderCap)}</div></details>`
+     ? `<details class="reserved-caps" id="reserved-capabilities"><summary><span>${t('开发者预留能力', 'Reserved developer capabilities')}<small>${t('以下 ' + reservedCaps.length + ' 项能力暂无应用示例', reservedCaps.length + ' capabilities without app examples')}</small></span>${I('plus')}</summary><div class="capabilities">${join(reservedCaps, renderCap)}</div></details>`
      : ''
  }</section>${routesPanel()}`,
   }

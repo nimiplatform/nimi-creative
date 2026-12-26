@@ -1,5 +1,6 @@
 import './arrivals.js'
-import { desktopFit } from './desktop.js'
+import { browseApps, searchApps, showRecommendations } from './storefront.js'
+import { currentSamples, desktopFit } from './desktop.js'
 import { I } from './icons.js'
 const $ = (q, p = document) => p.querySelector(q),
   list = (q, p = document) => [...p.querySelectorAll(q)]
@@ -17,6 +18,12 @@ const url = (path) => {
   return '/' + l + '/' + (route ? route + '/' : '') + rest.join('')
 }
 const params = new URLSearchParams(location.search)
+if ($('[data-recommend]')) {
+  showRecommendations()
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) showRecommendations()
+  })
+}
 window.addEventListener('popstate', () => {
   const u = new URL(location.href)
   for (const k of ['try', 'surface', 'focus', 'app', 'sample', 'layout']) {
@@ -456,6 +463,7 @@ const groups = {
   reading: t('阅读', 'Reading'),
 }
 let entries
+const comparisonData = page === 'apps' ? data('compare') : null
 async function data(file) {
   const r = await fetch('/' + l + '/' + file + '.json')
   if (!r.ok) throw Error(r.status)
@@ -530,7 +538,10 @@ async function setupIndex(root, mini = false) {
   }
   const searchRank = (r) =>
     typeof r.curatedRank === 'number' ? r.curatedRank : r.sensitiveAdult ? 9000 : 1500
-  function update(keepScroll = false) {
+  let activeSearch
+  async function update(keepScroll = false) {
+    activeSearch?.abort()
+    const request = activeSearch = new AbortController()
     const original = normalize(input.value)
     const q =
       original.replace(/^(?:我想|我要|我该|请问|怎样|怎么|如何|哪里可以|能不能)+/u, '') || original
@@ -642,7 +653,16 @@ async function setupIndex(root, mini = false) {
     const allowAdult =
       /(?:silly|tavern|pose|18|成人|合成)/i.test(input.value) ||
       /(?:silly|tavern|pose|18|成人|合成)/i.test(q)
-    const rows = entries
+    let apps, unavailable = false
+    if ((!group || group === 'apps') && (q || group === 'apps')) {
+      try {
+        apps = await searchApps(input.value.trim(), request.signal)
+      } catch {
+        unavailable = true
+      }
+      if (request.signal.aborted) return
+    }
+    const rows = [...(apps?.items || []), ...entries]
       .filter((r) => !group || group === r.group)
       .map((r) => {
         const title = normalize(r.title),
@@ -761,6 +781,11 @@ async function setupIndex(root, mini = false) {
         moreBox.replaceChildren()
       }
     }
+    if (apps?.next || unavailable) {
+      const link = el('a', unavailable ? t('应用搜索暂不可用，前往商店重试', 'App search unavailable. Retry in Apps') : t('在应用商店查看更多', 'More results in Apps'), 'line')
+      link.href = url('apps') + '?q=' + encodeURIComponent(input.value.trim()) + '#browse'
+      box.append(link)
+    }
     if (mini)
       $('[data-more]', root).href = url('search') + '?q=' + encodeURIComponent(input.value.trim())
     if (keepScroll !== true) box.scrollTop = 0
@@ -777,7 +802,7 @@ async function setupIndex(root, mini = false) {
       $('a', box)?.focus()
     }
   }
-  update()
+  await update()
   if (pending && input.isConnected) $('a', box)?.click()
 }
 if ($('[data-index]')) setupIndex($('[data-index]'))
@@ -822,101 +847,27 @@ document.addEventListener('keydown', (e) => {
   }
 })
 for (const browser of list('[data-browser]')) {
+  if (page === 'apps') {
+    comparisonData.catch(() => ({ apps: [] })).then(({ apps }) =>
+      browseApps(browser, params, remember, new Set(apps.map(a => a.id))))
+    continue
+  }
   const form = $('form', browser)
   const items = list('[data-item]', browser)
-  const catalog = page === 'apps'
-  const pageLimit = page === 'apps' ? 18 : page === 'worlds' || page === 'characters' ? 12 : 0
+  const pageLimit = page === 'worlds' || page === 'characters' ? 12 : 0
   let showAllBtn = pageLimit
-    ? $('[data-show-all-apps], [data-show-all-worlds], [data-show-all-people]', browser)
+    ? $('[data-show-all-worlds], [data-show-all-people]', browser)
     : null
   const moreWrap = pageLimit
     ? showAllBtn?.closest('[data-catalog-more]') || $('[data-catalog-more]', browser) || null
     : null
   if (!showAllBtn && moreWrap) showAllBtn = $('button', moreWrap)
   let expanded = false
-  if (catalog && /^#app-[a-z0-9-]+$/i.test(location.hash)) {
-    const targetCard = $(location.hash, browser)
-    if (targetCard && items.indexOf(targetCard) >= pageLimit) expanded = true
-  }
-  const more = $('.more-filters', form),
-    advanced = $('#conditions', form)
-  const sceneButtons = catalog ? list('[data-scene-filter]', browser) : []
-  if (more)
-    more.onclick = () =>
-      more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'))
-  let previousOrder = null
   const update = () => {
     const fields = Array.from(new FormData(form))
-    const query = normalize(form.elements.namedItem('q')?.value || '')
-    const topic =
-      catalog &&
-      query &&
-      Array.from(form.elements.namedItem('tag').options).find(
-        (o) => o.value && normalize(o.textContent) === query,
-      )?.value
-    if (catalog) {
-      const sort = form.elements.namedItem('sort').value
-      const guest = form.elements.namedItem('platform').value === 'guest'
-      const curPlatform = form.elements.namedItem('platform').value
-      const curGenre = form.elements.namedItem('genre').value
-      browser.classList.toggle('show-guest', guest)
-      browser.classList.toggle('custom-order', !!sort || !!query)
-      for (const btn of sceneButtons) {
-        const f = btn.dataset.sceneFilter
-        const activeScene = !f
-          ? !curPlatform && !curGenre && !query
-          : f === 'platform=' + curPlatform || f === 'genre=' + curGenre
-        btn.setAttribute('aria-pressed', String(activeScene))
-      }
-      const signature = JSON.stringify([guest, sort, query])
-      if (previousOrder !== signature) {
-        const order = items.slice()
-        const rankOf = (x) => {
-          const v = x.dataset.curatedRank
-          return v !== undefined && v !== '' ? Number(v) : 2000
-        }
-        const curated = (a, b) =>
-          rankOf(a) - rankOf(b) || $('h3', a).textContent.localeCompare($('h3', b).textContent, l)
-        if (sort === 'name')
-          order.sort((a, b) => $('h3', a).textContent.localeCompare($('h3', b).textContent, l))
-        else if (sort === 'updated')
-          order.sort(
-            (a, b) =>
-              Date.parse(b.dataset.updated) - Date.parse(a.dataset.updated) || curated(a, b),
-          )
-        else if (guest && !query) {
-          const rank = (a) => Number(a.dataset.guestOrder) || Infinity
-          order.sort((a, b) => rank(a) - rank(b) || curated(a, b))
-        } else if (query) {
-          const priority = (a) => {
-            if (/^(记|写)?(笔记|notes)$/.test(query) && a.dataset.id === 'note-gen') return 4
-            if (/会议|meeting/.test(query) && a.dataset.id === 'meetily') return 4
-            if (/画图|流程图|架构图|flowchart|diagram/.test(query) && a.dataset.id === 'next-ai-draw-io')
-              return 4
-            if (/ppt|幻灯片|演示文稿|slides/.test(query) && a.dataset.id === 'presenton') return 4
-            if (/音乐|编曲|写歌|配乐|music/.test(query) && a.dataset.id === 'overtone') return 4
-            if (/^(聊天|对话|ai聊天|ai对话|chat)$/.test(query) && a.dataset.id === 'nextchat') return 4
-            if (normalize(a.dataset.name).includes(query)) return 3
-            if (/读书|读懂一篇论文|论文|readapaper|readabook/.test(query) && a.dataset.id === 'open-notebook')
-              return 2
-            return 0
-          }
-          order.sort((a, b) => priority(b) - priority(a) || curated(a, b))
-        } else {
-          order.sort(curated)
-        }
-        $('.app-grid').append(...order)
-        previousOrder = signature
-      }
-      const active = list('select', advanced).filter((e) => e.value).length
-      $('span', more).textContent = active ? ' · ' + active : ''
-      if (active) more.setAttribute('aria-expanded', 'true')
-      for (const entry of list('select', form))
-        entry.parentElement.classList.toggle('chosen', !!entry.value)
-    }
     for (const [name, v] of fields) if (name !== 'sensitive') remember(name, v)
     const hasFilter = fields.some(([k, v]) => Boolean(v && k !== 'sensitive'))
-    const currentItems = catalog ? list('[data-item]', browser) : items
+    const currentItems = items
     const matched = []
     for (const it of currentItems) {
       const matchesFilters = fields.every(
@@ -925,9 +876,7 @@ for (const browser of list('[data-browser]')) {
           k === 'sort' ||
           k === 'sensitive' ||
           (k === 'q'
-            ? topic
-              ? it.dataset.tag.split(' ').includes(topic)
-              : normalize(it.dataset.text).includes(normalize(v))
+            ? normalize(it.dataset.text).includes(normalize(v))
             : (it.dataset[k] || '').split(' ').includes(v)),
       )
       if (matchesFilters) matched.push(it)
@@ -951,22 +900,9 @@ for (const browser of list('[data-browser]')) {
       if (showAllBtn) {
         showAllBtn.hidden = !capped
         showAllBtn.textContent =
-          page === 'apps'
-            ? t('展开全部 ' + n + ' 款应用', 'Show all ' + n + ' apps')
-            : page === 'worlds'
+          page === 'worlds'
               ? t('展开全部 ' + n + ' 个世界', 'Show all ' + n + ' worlds')
               : t('展开全部 ' + n + ' 位角色', 'Show all ' + n + ' characters')
-      }
-    }
-    if (catalog) {
-      const context = new URLSearchParams(fields.filter(([k, v]) => v && k !== 'sensitive'))
-      for (const key of ['ids', 'layout']) if (params.has(key)) context.set(key, params.get(key))
-      for (const it of items) {
-        const a = $('a', it),
-          to = new URL(a.href)
-        if (context.size) to.searchParams.set('catalog', context.toString())
-        else to.searchParams.delete('catalog')
-        a.href = to.href
       }
     }
     $('[data-total]', browser).textContent = capped
@@ -1012,21 +948,6 @@ for (const browser of list('[data-browser]')) {
         }
       }
     }
-  for (const btn of sceneButtons) {
-    btn.onclick = () => {
-      form.elements.namedItem('platform').value = ''
-      form.elements.namedItem('genre').value = ''
-      form.elements.namedItem('q').value = ''
-      const f = btn.dataset.sceneFilter
-      if (f) {
-        const [k, v] = f.split('=')
-        if (form.elements.namedItem(k)) form.elements.namedItem(k).value = v
-      } else {
-        expanded = false
-      }
-      update()
-    }
-  }
   form.onsubmit = (e) => {
     e.preventDefault()
     update()
@@ -1038,12 +959,7 @@ for (const browser of list('[data-browser]')) {
     expanded = false
     const reserved = $('details.reserved-caps', browser)
     if (reserved) reserved.open = false
-    if (more) more.setAttribute('aria-expanded', 'false')
     setTimeout(update)
-  }
-  if (catalog) {
-    document.addEventListener('previewState', () => update())
-    document.addEventListener('picked', () => update())
   }
   $('[data-reset]', browser).onclick = () => form.reset()
   update()
@@ -1051,7 +967,7 @@ for (const browser of list('[data-browser]')) {
 async function compare() {
   const comp = page === 'compare',
     tray = $('.tray')
-  const { apps, caps, tasks } = await data('compare')
+  const { apps, caps, tasks } = await (comparisonData ?? data('compare'))
   const taskSelect = $('[name=task]'),
     deviceSelect = $('.task-picker [name=device]')
   if (comp) {
@@ -1085,6 +1001,7 @@ async function compare() {
     .map((id) => apps.find((a) => a.id === id))
     .filter(Boolean)
     .slice(0, 3)
+  if (current.length) current = await currentSamples(current)
   if (comp && picks.some((id) => id && !current.some((a) => a.id === id))) {
     const warning = el(
       'div',
@@ -1102,12 +1019,17 @@ async function compare() {
     current = current.filter((a) => a.id !== id)
     update()
   }
-  const add = (id) => {
+  const add = async (id) => {
+    const sample = apps.find(a => a.id === id)
+    if (!sample || !(await currentSamples([sample])).length) {
+      report(t('无法核实此版本，请查看应用详情。', 'Could not verify this release. Check the app details.'))
+      return
+    }
     if (current.length === 3) {
       report(t('最多选三款', 'Compare up to three'))
       return
     }
-    if (!has(id) && apps.some((a) => a.id === id)) current.push(apps.find((o) => o.id === id))
+    if (!has(id)) current.push(sample)
     update()
   }
   function update() {
@@ -1128,8 +1050,7 @@ async function compare() {
       const contracts = (a) => [...new Set([...(a.required || []), ...(additional(a)?.requires || [])])]
       const d = deviceSelect.value
       const supported = (a) => !d || a.platforms.includes(d)
-      const isGuestWeb = (a) =>
-        a.guest || /(网页直开|免登录网页版|browser-ready|no-login web)/i.test(a.checks?.[0]?.[1] || '')
+      const isGuestWeb = (a) => a.guest
       const deviceCopy = (a) =>
         d === 'phone'
           ? isGuestWeb(a)
@@ -1173,7 +1094,8 @@ async function compare() {
         for (const a of current) {
           const path = new URL(url('apps/' + a.id), location.origin).href
           const details = additional(a)
-          parts.push('## ' + a.name, path, a.versions.join(' · '), deviceCopy(a))
+          const versions = [...a.desktop, ...(a.web ? ['web v' + a.web] : [])]
+          parts.push('## ' + a.name, path, versions.join(' · '), deviceCopy(a))
           if (task)
             parts.push(details?.reason || t('与这项任务的适用性待核实。', 'Task fit unverified.'))
           parts.push(a.checks.map(([k, v]) => '- ' + k + ' — ' + v).join('\n'))
@@ -1203,8 +1125,13 @@ async function compare() {
         const suggested = task.options.map((o) => apps.find((a) => a.id === o.id))
         if (suggested.some((a) => !has(a.id))) {
           const apply = el('button', t('换成这项任务的推荐组合', 'Compare suggested tools'), 'line')
-          apply.onclick = () => {
-            current = suggested
+          apply.onclick = async () => {
+            const active = await currentSamples(suggested)
+            if (!active.length) {
+              report(t('暂时没有可核实的推荐组合。', 'No suggested releases could be verified.'))
+              return
+            }
+            current = active
             update()
           }
           suggestions.append(apply)
@@ -1411,29 +1338,32 @@ async function compare() {
     const presetBox = $('.compare-presets')
     if (presetBox) {
       for (const btn of list('[data-compare-preset]', presetBox)) {
-        btn.onclick = () => {
+        btn.onclick = async () => {
           const nextIds = (btn.dataset.comparePreset || '')
             .split(',')
             .map((s) => s.trim())
             .filter(Boolean)
-          const nextApps = [...new Set(nextIds)]
+          const samples = [...new Set(nextIds)]
             .map((id) => apps.find((a) => a.id === id))
             .filter(Boolean)
             .slice(0, 3)
-          if (nextApps.length) {
-            const apply = () => {
-              current = nextApps
-              update()
-            }
-            if (typeof document.startViewTransition === 'function' && !reducedMotion()) {
-              try {
-                document.startViewTransition(apply)
-              } catch {
-                apply()
-              }
-            } else {
+          const nextApps = await currentSamples(samples)
+          if (!nextApps.length) {
+            report(t('暂时没有可核实的推荐组合。', 'No suggested releases could be verified.'))
+            return
+          }
+          const apply = () => {
+            current = nextApps
+            update()
+          }
+          if (typeof document.startViewTransition === 'function' && !reducedMotion()) {
+            try {
+              document.startViewTransition(apply)
+            } catch {
               apply()
             }
+          } else {
+            apply()
           }
         }
       }
@@ -1448,9 +1378,13 @@ async function compare() {
       current = []
       update()
     }
-    list('[data-add]').forEach(
-      (b) => (b.onclick = () => (has(b.dataset.add) ? remove(b.dataset.add) : add(b.dataset.add))),
-    )
+    document.addEventListener('click', event => {
+      const button = event.target.closest('[data-add]')
+      if (!button) return
+      const id = button.dataset.add
+      if (has(id)) remove(id)
+      else add(id)
+    })
   }
   update()
 }

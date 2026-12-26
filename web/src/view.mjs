@@ -43,7 +43,7 @@ export const row = (id, title, body, kicker = '') =>
 export const tile = (obj, options = '') => {
   const a = typeof obj === 'string' ? all[obj] : obj
   if (!a) throw Error('Missing ' + obj)
-  return `<a class="tile ${a.worldId ? 'person-tile' : ''}" href="${url(a.path)}" ${options}><div class="pic">${img(thumb(a.art, a.worldId ? 400 : 680))}</div><div><small>${esc(a.worldName || a.kind)}</small><h3>${esc(a.name)}${I('right')}</h3><p>${esc(a.line)}</p></div></a>`
+  return `<a ${a.app_id ? `data-recommend="${a.slug}" hidden` : ''} class="tile ${a.worldId ? 'person-tile' : ''}" href="${url(a.path)}" ${options}><div class="pic">${img(thumb(a.art, a.worldId ? 400 : 680))}</div><div><small>${esc(a.worldName || a.kind)}</small><h3>${esc(a.name)}${I('right')}</h3><p>${esc(a.line)}</p></div></a>`
 }
 export const tiles = (items, cls = '') => `<div class="grid ${cls}">${join(items, (o) => tile(o))}</div>`
 export const panel = (id, heading, desc, body) =>

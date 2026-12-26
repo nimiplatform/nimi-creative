@@ -1,10 +1,6 @@
-import { lang, docs, t, caps, read, curation, url } from './data.mjs'
+import { t, read, curation, url } from './data.mjs'
 import { esc, line, I, img, thumb } from './view.mjs'
 const guestTasks = JSON.parse(read('content/guest-tasks.json'))
-const ideas = JSON.parse(read('content/first-use.json'))
-const unique = (arr) => [...new Set(arr)]
-const named = (key) => caps[key]?.name || key
-export const firstIdea = (a) => ideas[a.slug]?.[lang === 'zh' ? 0 : 1] || ''
 export function webScope(a) {
   if (!a.web) return ''
   if (!a.canOpenWeb)
@@ -27,70 +23,6 @@ export function webScope(a) {
     'Web edition requires signing in and connecting to your computer running Nimi Home.',
   )
 }
-export function webLaunch(a, asButton = true, outline = false, customLabel = '') {
-  if (!a.canOpenWeb) return ''
-  const label = customLabel || (asButton ? t('打开网页版', 'Open web app') : new URL(a.web.url).host)
-  return `<a class="${asButton ? 'pill' + (outline ? ' outline' : '') : 'line'}" href="${esc(a.web.url)}" rel="noopener noreferrer" target="_blank">${esc(label)} ${I('out')}</a>`
-}
-export function taskData(a) {
-  const required = unique(
-    (a.pc_targets.length
-      ? a.technical?.ai_slots?.filter((s) => s.required).map((s) => s.capability_contract)
-      : a.webInfo?.slots.filter((s) => s.required).map((s) => s.capabilityContract)) || [],
-  )
-  const model = required.length
-    ? required.map(named).join(' · ')
-    : t('按具体功能选择模型。', 'Choose models per feature.')
-  const authorization = a.technical?.app_access || []
-  const conditions = [
-    authorization.includes('runtime.consume') &&
-      t('允许应用使用所选 AI 能力', 'Allow access to selected AI capabilities'),
-    authorization.includes('remote.tunnel') &&
-      t('浏览器访问需在电脑端确认授权', 'Approve browser access on your computer'),
-    a.technical?.safety_profile?.data_practices?.third_party_account === 'required' &&
-      t('另需第三方账号', 'Separate account required'),
-  ].filter(Boolean)
-  return {
-    name: a.name,
-    id: a.id,
-    platforms: a.platforms,
-    icon: a.icon,
-    model,
-    access: conditions.join(t('，', ', ')),
-    goal: firstIdea(a),
-    version: a.technical?.version || a.web?.version || '',
-    guide:
-      docs +
-      'guide/' +
-      (a.slug === 'open-notebook'
-        ? 'notebook'
-        : a.slug === 'open-pencil'
-          ? 'continue#design'
-          : 'first-app?app=' + a.id),
-    scope: webScope(a),
-    guest: a.guest && a.web.url,
-  }
-}
-export function editionInfo(a) {
-  if (!a.web) return ''
-  const config = a.webInfo
-  return `<aside class="web-spec"><h3>${t('网页版', 'Web edition')} · v${esc(a.web.version)}</h3><p>${webScope(a)}</p>${config.slots.length ? '<ul>' + config.slots.map((slot) => `<li>${esc(named(slot.capabilityContract))} · ${slot.required ? t('必需', 'Required') : t('可选', 'Optional')} <code>${esc(slot.slotId)}</code></li>`).join('') + '</ul>' : ''}
- <p>${a.web.safety_profile ? t('网页数据声明见下方原文。', 'See the web data declaration below.') : t('此版未单独提供网页数据声明。桌面声明仅适用于桌面版。', 'A web data declaration is unavailable for this version. Desktop declarations apply to desktop only.')}</p></aside>`
-}
-
-const guestChoices = () => {
-  const copy = {
-    'note-gen': t('浏览器直接写 Markdown 并导出', 'Write and export Markdown in browser'),
-    'next-ai-draw-io': t('起草流程图描述、查看结构示例', 'Draft flowcharts and inspect examples'),
-    'open-pencil': t('编辑界面设计，保存 .fig 文件', 'Edit UI designs and save .fig files'),
-    drawnix: t('打开白板，直接画思维导图与流程图', 'Draw mind maps and flowcharts directly'),
-  }
-  return (curation.guestTop || ['note-gen', 'next-ai-draw-io', 'open-pencil', 'drawnix']).map(
-    (id) => [id, copy[id] || t('浏览器直接打开', 'Open directly in browser')],
-  )
-}
-export const guestOrder = (a) => (a.guest ? guestChoices().findIndex(([id]) => a.id === id) + 1 : 0)
-
 const showcaseCopy = () => ({
   'open-notebook': t(
     '导入论文与资料，带引用溯源问答，还能生成播客。',
@@ -135,17 +67,15 @@ export function homeShowcase(apps) {
   const featured = (curation.homeShowcase || [])
     .map((id) => apps.find((a) => a.id === id))
     .filter(Boolean)
-  const guestCount = apps.filter((a) => a.guest && a.canOpenWeb).length
   if (!featured.length) return ''
-  const card = (a) => `<article class="showcase-card">
+  const card = (a) => `<article class="showcase-card" data-recommend="${a.id}" ${a.guest ? 'data-require-guest' : ''} hidden>
   <a class="showcase-main" href="${url(a.path)}">
     <div class="showcase-cover">${img(thumb(a.art, 680), a.name)}</div>
     <div class="showcase-head">${img(thumb(a.icon), '')}<div><h3>${esc(a.name)}</h3><small>${esc(a.kind)}${a.origin === 'nimi-official' ? ' · ' + t('Nimi 原生', 'Nimi original') : ''}</small></div></div>
     <p>${esc(notes[a.id] || a.line)}</p>
   </a>
   <div class="showcase-foot">
-    <span>${a.guest && a.canOpenWeb ? t('桌面版 · 网页直开', 'Desktop · Browser-ready') : t('通过 Nimi Home 安装', 'Install via Nimi Home')}</span>
-    ${a.guest && a.canOpenWeb ? `<a class="line quick-web" href="${esc(a.web.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('打开网页版 ', 'Open web app ') + a.name)}">${t('打开网页版', 'Open web app')}${I('out')}</a>` : `<a class="line" href="${url(a.path)}">${t('查看详情', 'Details')}${I('right')}</a>`}
+    <a class="line" href="${url(a.path)}">${t('查看详情', 'Details')}${I('right')}</a>
   </div>
 </article>`
   return `<section class="wrap block home-showcase" id="apps-showcase">
@@ -155,12 +85,12 @@ export function homeShowcase(apps) {
       <h2>${t('装上之后，能拿来做什么？', 'What can you run inside Nimi Home?')}</h2>
       <p class="deck">${t('从研究笔记、会议转写、流程图、演示文稿到音乐创作，所有桌面版都可在 Nimi Home 里一键安装；部分应用也支持先在浏览器直接打开。', 'Research notebooks, meeting transcripts, diagrams, slides and music studios—install any desktop edition in Nimi Home, or open browser-ready editions right away.')}</p>
     </div>
-    ${line('apps', t('浏览全部 ' + apps.length + ' 款应用', 'Browse all ' + apps.length + ' apps'))}
+    ${line('apps', t('浏览全部应用', 'Browse all apps'))}
   </div>
   <div class="grid showcase-grid">${featured.map(card).join('')}</div>
   <div class="showcase-strip" id="in-browser">
-    <p>${t('不想先装软件？目录中有 ' + guestCount + ' 款应用可先在浏览器免登录体验基础功能。', 'Want to try without installing first? ' + guestCount + ' catalog apps open directly in your browser without signing in.')}</p>
-    <div class="actions">${line('apps?platform=guest#browse', t(guestCount + ' 款应用支持浏览器免登录直开', guestCount + ' browser-ready apps (no sign-in)'))}${line('apps', t('浏览全部 ' + apps.length + ' 款应用', 'Browse all ' + apps.length + ' apps'))}</div>
+    <p>${t('想先在浏览器里试用？在应用商店筛选支持免登录体验的应用。', 'Want to try an app first? Filter the catalog for apps you can use without signing in.')}</p>
+    <div class="actions">${line('apps?platform=guest#browse', t('查看网页直开应用', 'Browse browser-ready apps'))}</div>
   </div>
 </section>`
 }

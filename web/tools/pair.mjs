@@ -11,7 +11,7 @@ const failures = [],
 for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
   if (process.env.ENGINES && !process.env.ENGINES.split(',').includes(name)) continue
   const browser = await engine.launch(
-    name === 'firefox' && process.env.EXE ? { executablePath: process.env.EXE } : {},
+    process.env.EXE ? { executablePath: process.env.EXE } : {},
   )
   try {
     for (const mobile of name === 'firefox' ? [false] : [false, true]) {
@@ -64,8 +64,9 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
       }
       await test('app → installer → book → translated product', async () => {
         await go(web + '/zh/apps/open-notebook/')
-        await press('#install a[href*="download/?app"]')
+        await press('.product-header a[data-store="desktop"]')
         await p.waitForURL(web + '/zh/download/?app=open-notebook')
+        await first('#return-app').waitFor()
         assert.match(await first('#return-app').innerText(), /Open Notebook/)
         await press('#setup a[href*="guide/install"]')
         await p.waitForURL(docs + '/zh/guide/install')
@@ -74,13 +75,17 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
       })
       await test('guest access and named workspace', async () => {
         await go(web + '/en/apps/?platform=guest#browse')
-        const visible = await p.locator('.app-card:visible').count()
-        assert.equal(
-          visible,
-          Object.values(JSON.parse(fs.readFileSync('content/editions.json'))).filter(
-            (x) => x.access === 'guest-preview' && x.verified,
-          ).length,
-        )
+        const expected = Object.entries(JSON.parse(fs.readFileSync('content/editions.json')))
+          .filter(([, item]) => item.access === 'guest-preview' && item.verified)
+          .map(([slug]) => slug).sort()
+        const cards = p.locator('.app-card:visible')
+        await cards.first().waitFor()
+        for (let offset = 18; offset < expected.length; offset += 18) {
+          await press('[data-load-page]')
+          await cards.nth(offset).waitFor()
+        }
+        assert.deepEqual((await cards.evaluateAll(all => all.map(card => card.dataset.id))).sort(), expected)
+        assert.equal(await p.locator('[data-load-page]').isVisible(), false)
         await press('#app-note-gen a')
         await first('.product-header').waitFor()
         const guest = first('.product-header a[href="https://note-gen.nimi.xyz/"]')

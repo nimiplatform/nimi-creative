@@ -17,7 +17,7 @@ const memo = 'Private note at desk 17.'
 for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
   if (process.env.ENGINES && !process.env.ENGINES.split(',').includes(name)) continue
   const browser = await engine.launch(
-    name === 'firefox' && process.env.EXE ? { executablePath: process.env.EXE } : {},
+    process.env.EXE ? { executablePath: process.env.EXE } : {},
   )
   try {
     for (const mobile of name === 'firefox' ? [false] : [false, true]) {

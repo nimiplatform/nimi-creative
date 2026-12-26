@@ -52,7 +52,7 @@ npm start
 
 从仓库安装时，工作目录为 `web/`，安装命令为 `npm run bootstrap`，构建命令为 `npm run build`，静态资源目录为 `dist/`。两份 npm 锁文件分别管理站点和试玩引擎。页面生成依赖引擎产物，完整构建会按顺序生成两者。
 
-生产候选命令为 `npm run release`。会联网核对两份带签名的网关记录和整批目录，无发布动作。正式交付使用主线附注标签 **`web/v*`**（`> 1.0.0`，例如 `web/v1.1.0`，由 `npm run candidate -- web/vX.Y.Z` 与 `.github/workflows/web-release.yml` 生成不可变候选构件），再由主仓通过 `portal/v*` 锁定并与受信任 Account Web 合成发布（`web/v1.0.0`、`docs/v1.0.0`、`portal/v1.0.0` 属于已完成的首次生产切换回填基线，不再作为新发布目标）。默认正式来源为 https://nimi.ai。需要不同域名时设置 `SITE_ORIGIN` 与 `ACCOUNT_ORIGIN`，让规范链接、分享图与账号入口指向核准的域名。只将 `web/dist/` 用作静态内容源。保留原有业务服务的优先路由，按[托管说明](docs/migration.md)审查旧地址、试玩窗口响应头与用户返回路径。预览服务仅在本地运行。
+生产候选命令为 `npm run release`。会联网核对两份带签名的网关记录，无发布动作。普通商品页由主仓使用 `_storefront/zh.tpl` 和 `_storefront/en.tpl` 实时生成。本地 `npm start` 和双站回归使用现有审定样本预览分页与商品模板。与实际目录联调时使用主仓合成预览，正式站点不包含本地预览程序。正式交付使用主线附注标签 **`web/v*`**（`> 1.0.0`，例如 `web/v1.1.0`，由 `npm run candidate -- web/vX.Y.Z` 与 `.github/workflows/web-release.yml` 生成不可变候选构件），再由主仓通过 `portal/v*` 锁定并与受信任 Account Web 合成发布（`web/v1.0.0`、`docs/v1.0.0`、`portal/v1.0.0` 属于已完成的首次生产切换回填基线，不再作为新发布目标）。默认正式来源为 https://nimi.ai。需要不同域名时设置 `SITE_ORIGIN` 与 `ACCOUNT_ORIGIN`，让规范链接、分享图与账号入口指向核准的域名。只将 `web/dist/` 用作静态内容源。保留原有业务服务的优先路由，按[托管说明](docs/migration.md)审查旧地址、试玩窗口响应头与用户返回路径。预览服务仅在本地运行。
 
 ## 从哪里接手
 

@@ -1,7 +1,7 @@
 // Exercise every ordered pair against raw release targets, independently of UI copy.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import { desktopFit, desktopPlan } from '../dist/desktop.js'
+import { desktopFit, desktopPlan, installerApp } from '../dist/desktop.js'
 const read = (path) => JSON.parse(fs.readFileSync(path + '.json', 'utf8'))
 const data = (lang, route, key) => {
   const html = fs.readFileSync('dist/' + lang + '/' + route + '/index.html', 'utf8')
@@ -19,7 +19,19 @@ const released = (a, k) => a.pc_targets.some((t) => [targets[k], 'desktop-univer
 const checked = {}
 for (const lang of ['zh', 'en']) {
   const cards = read('dist/' + lang + '/compare').apps
-  const installer = data(lang, 'download', 'installer-data').apps
+  assert.equal(data(lang, 'download', 'installer-data').apps, undefined)
+  const installer = editions.map(a => installerApp(a, a.slug, lang))
+  const fresh = { ...editions[0], slug: 'new-product', web: { access_mode: 'guest-preview', url: 'https://new-product.nimi.xyz/', client_id: 'new-client', version: '1.0.0' } }
+  assert.equal(installerApp(fresh, fresh.slug, lang).guest, fresh.web.url)
+  assert.equal(installerApp({ ...fresh, blocked: true }, fresh.slug, lang), null)
+  assert.equal(installerApp({ ...fresh, web: null }, fresh.slug, lang).guest, null)
+  assert.equal(installerApp({ ...fresh, detail_status: 'pending' }, fresh.slug, lang), null)
+  assert.equal(installerApp({ ...fresh, sensitive_adult: true }, fresh.slug, lang).guest, null)
+  const bundled = installerApp({ ...fresh, web: null, pc_target_releases: {},
+    bundled_target: { min_host_version: '0.4.0', installers: [{ target: 'windows-amd64', version: '0.4.1' }] }
+  }, fresh.slug, lang)
+  assert.deepEqual(bundled.platforms, ['windows'])
+  assert.equal(bundled.installers[0].version, '0.4.1')
   const picks = data(lang, 'home', 'pair-info').list
   assert.equal(picks.length, eligible.length)
   const app = (list, x) => list.find((a) => a.id === paths[x.app_id])

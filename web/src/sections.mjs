@@ -1,4 +1,4 @@
-import { t, apps } from './data.mjs'
+import { t } from './data.mjs'
 // Each result must answer a question independently. Check all fragment targets at build time.
 export function interactiveSections() {
   const topics = [
@@ -14,19 +14,12 @@ export function interactiveSections() {
       t('换工具、断网或账号失效时先做什么。', 'What to do when access changes.'),
       '继续工作 服务中断 恢复 退出 数据主权 continuity recover keep work',
     ],
-    ...(apps.some((a) => a.guest && ['note-gen', 'next-ai-draw-io', 'open-pencil', 'drawnix'].includes(a.id))
-      ? [
-          [
-            '#in-browser',
-            t('浏览器直接打开网页应用', 'Open browser-ready web apps'),
-            t(
-              '写笔记、画流程图、改设计或画白板，浏览器直接打开即可开始。',
-              'Write notes, draw diagrams, edit designs or sketch right in your browser.',
-            ),
-            '访客 网页应用 网页直开 guest preview 无需安装',
-          ],
-        ]
-      : []),
+    [
+      '#in-browser',
+      t('浏览器直接打开网页应用', 'Open browser-ready web apps'),
+      t('筛选可免登录体验的应用。', 'Find apps you can try without signing in.'),
+      '访客 网页应用 网页直开 guest preview 无需安装',
+    ],
 
     [
       'platform#switch',

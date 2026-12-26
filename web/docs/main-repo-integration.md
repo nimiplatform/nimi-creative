@@ -12,19 +12,20 @@
    - 工作目录：`web/`
    - 安装命令：`npm run bootstrap`（分别按 `web/package-lock.json` 与 `web/engine/package-lock.json` 执行 `npm ci --ignore-scripts`）
    - 构建命令：`SITE_ORIGIN=https://nimi.ai ACCOUNT_ORIGIN=https://nimi.ai npm run build`
-   - 正式候选复核命令：`npm run release`（构建前后联网校验签名更新网关与线上公开目录批次一致性，无上传动作）
+   - 正式候选复核命令：`npm run release`（构建前后联网校验签名更新网关，无上传动作。线上目录与编辑样本的差异可另用 `npm run check:live -- --report-drift` 查看）
    - 独立交付包命令：`npm run candidate -- <tag>`（输出仅含 `dist/`、`adapter/`、完整性清单与零依赖 `verify.mjs` 的候选交付包）
 
 2. **`dist/` 关键路径清单**
-   - `/routes.json`：全部规范双语公共页面路径数组（形如 `"/zh/"`、`"/en/apps/open-notebook/"`，以 `/` 开头并以 `/` 结尾；当前基线 436 个规范路径，随正式应用目录与专题滚动生成），作为 `publicRoute()` 与 `portal()` 的唯一已知页面表。
+   - `/routes.json` 仅列出双语静态页面的规范路径，例如 `/zh/` 与 `/en/apps/`。普通商品的上架和撤回由实时商店决定。
+   - `/_storefront/zh.tpl` 和 `/_storefront/en.tpl` 是供主仓 Worker 渲染详情的内部模板，不能作为公共资产直接读取。
    - `/index.html`：默认中文首页副本（供无动态重定向环境兜底；正式门户应由 `portal.mjs` 按语言规则返回 `302` 至 `/zh/` 或 `/en/`）。
-   - `/{zh,en}/*/index.html`：双语规范静态页面（含首页、`home`、`apps`、`apps/:slug`、`worlds`、`characters/:slug`、`tasks/:id`、`compare`、`create`、`developers`、`platform`、`capabilities`、`download`、`help`、`trust`、`about`、`philosophy`、`vision`、`privacy`、`terms`、`code-signing`、`sources`、`search`、`collections/*`、`works/*`；已退出的 `/play/` 与 `/examples/*` 由 `public-routing.mjs` 返回 308 指向正式应用页或 Home 试玩）。
-   - `/{zh,en}/search.json`、`/{zh,en}/compare.json`、`/{zh,en}/previews.json`、`/{zh,en}/inspiration.json`：浏览器端按需读取的本地检索、选型对比、164 个试玩入口与创作灵感映射。
+   - `/{zh,en}/*/index.html`：双语规范静态页面（含首页、`home`、`apps`、`worlds`、`characters/:slug`、`tasks/:id`、`compare`、`create`、`developers`、`platform`、`capabilities`、`download`、`help`、`trust`、`about`、`philosophy`、`vision`、`privacy`、`terms`、`code-signing`、`sources`、`search`、`collections/*`、`works/*`）。
+   - `/{zh,en}/search.json`、`/{zh,en}/compare.json`、`/{zh,en}/previews.json`、`/{zh,en}/inspiration.json`：按需读取站内非商品检索、编辑选型对比、演示入口与创作灵感。应用搜索直接请求实时目录。
    - `/texts/{zh,en}/{philosophy,vision}.md`：与授权母本逐字节一致的原稿下载文件（`text/markdown; charset=utf-8`）。
    - `/window.html`、`/experience-assets/*`、`/exhibits/*`：同源按需加载的试玩窗口与双窗口/岛上生活交互分块（含 `readers-<hash>.js`、`everyday-<hash>.js` 在内的全部 `/exhibits/*` 文件均带内容哈希，与主仓 `Cache-Control: public, max-age=31536000, immutable` 及 `_routes.json` 静态直出策略严格匹配）。
    - `/demo/*`、`/art/*`、`/media/*`、`/extras/*`、`/thumb/*`、`/tour/*`、`/fonts/*`、`/*.css`、`/*.js`：公共媒体、样音（MP3）、无声示意视频（MP4）、3D 渲染 WebP、子集化字体及原生交互脚本。
    - `/demo/nimi-web-license.txt`：试玩演示代码 MIT 许可声明。
-   - `/sitemap.xml`、`/robots.txt`、`/404.html`：站点地图（排除 `/search/`）、爬虫入口与双语 404 恢复页。
+   - `/sitemap.xml`、`/robots.txt`、`/404.html`：静态页面地图（排除 `/search/`）、爬虫入口与双语 404 恢复页。主仓 Worker 将当前公开商品的双语地址合入正式站点地图。
 
 3. **必要 HTTP 响应行为**
    - **方法限制**：公共门户仅接受 `GET` 与 `HEAD`，其他 HTTP 方法在公共路径返回 `405`（受信任业务路径在分流后按原服务契约处理）。
@@ -40,7 +41,7 @@
    - **缓存分层（`portal.mjs` 内置）**：
      - `/experience-assets/*-<hash>.*` 与 `/exhibits/*-<hash>.*`：`public, max-age=31536000, immutable`
      - `/demo/*`、`/story/*`、`/art/*`、`/media/*`、`/thumb/*`：`public, max-age=300, must-revalidate`
-     - HTML 页面、JSON 索引、原稿 `.md`、未带哈希的根脚本/样式与 `sitemap.xml`：`public, max-age=0, must-revalidate`
+     - 静态 HTML、JSON 索引、原稿 `.md`、未带哈希的根脚本/样式与静态 `sitemap.xml` 使用 `public, max-age=0, must-revalidate`。主仓动态商品页使用 `no-store`。
      - `>=400` 错误响应：`no-store`；语言协商重定向：`private, no-store`。
    - **缺失路径**：未知公共路径必须返回 `dist/404.html` 且保持 **HTTP 404**，不得回退为 `200 index.html`。
 
@@ -59,7 +60,7 @@
 
 3. **旧地址、下架地址与页面内片段承接**
    - 历史 `.html` 与 `/index.html`（如 `/index.html`、`/home.html`、`/apps.html`、`/platform.html`、`/developers.html`、`/download.html`、`/code-signing.html`、`/terms.html`、`/privacy.html`）自动跳转至对应双语规范目录。
-   - 旧站点地图中的 4 个未作为正式产品上架的历史条目（`/apps/zhiyu`、`/apps/polyagent`、`/apps/vane`、`/apps/videolingo`）以及已退出的 `/play/`、`/examples/*`，在同名正式应用尚未上架前自动以 308 跳转至 `/{locale}/home/?try=home`（附带对应 `&app=...` 或 `&surface=apps`）；已正式上架的条目（如 `/examples/open-pencil/`、`/examples/stage/`）以及未来新上架的同名条目，自动优先进入 `/{locale}/apps/{slug}/`。
+   - Creative 本地预览使用已审样本解析 `/examples/*` 与 `/play/` 的演示跳转。正式门户的 `/apps/<slug>` 经语言协商后统一请求最新商品详情，旧地址与新增商品遵守相同的可见性和撤回策略。
    - 已退役的 `/blueyard`、`/blueyard.html`、`/zh/blueyard`、`/en/blueyard` 返回 **`410 Gone`**；宿主还可通过 `portal({ withdrawn: [...] })` 动态追加紧急下架路径（立即返回 `410`，同时拦截指向该路径的重定向）。
    - 客户端片段（URL `#hash`，不发往服务端）由 `public/arrivals.js` 在浏览器内承接（如旧首页 `#hero-demo` 打开导览演示，旧 `?sample=...#lab` 迁移至平台能力实验室）。
 
@@ -67,7 +68,7 @@
 
 ## 三、必须由主仓保留或接管的受信任业务路由
 
-以下路由前缀在 `publicRoute()` 中标记为 `type: 'service'`，在 `portal.mjs` 中**先于任何静态页面匹配与重定向**直接分流给主仓处理器，原样保留 HTTP 方法、请求头、Cookie 与全部查询参数：
+以下路由前缀在 `publicRoute()` 中标记为 `type: 'service'`，在 `portal.mjs` 中**先于任何静态页面匹配与重定向**交给主仓按业务契约分流。公开目录请求只保留路径、查询参数与条件请求头，禁止转发账号 Cookie。
 
 | 路由前缀 | 主仓职责与注入接口 | 关键兼容要求 |
 | --- | --- | --- |
@@ -89,8 +90,10 @@
    - 若清单已过 `expiresAt` 或 `content/releases/index.json` 中 `withdrawn: true`，静态构建与前端运行时（`public/start.js`）均会自动收起直接下载按钮，降级为官方说明与 GitHub Releases 入口。
 
 2. **公开应用目录与 Hosted Web 访客入口**
-   - 目录快照来自 `https://nimi.ai/.well-known/nimi-apps`（Storefront v2），保存在 `content/revision.json`、`content/taxonomy.json` 与 `content/apps/*.json`，媒体按 `media.nimi.ai` 内容寻址核对后收于 `public/media/` 与 `public/thumb/`。
-   - 各应用的网页版可用性、访问模式（`direct` / `pc-app-tunnel`、`guest-preview` / `auth-required`）与实测时间记录在 `content/editions.json`，免登录产品能力简介维护在 `content/guest-tasks.json`（不与补丁版本号绑定）。前台页面不再设 30 天定时自动失效；发行复核周期保留在发布流程中，已知 `blocked`、故障或撤回项由真实服务停发并通过 `verified: false` / 下架后重新构建即时撤下。
+   - 普通商品页由主仓的门户 Worker 生成。Creative 提交 `dist/_storefront/zh.tpl` 与 `dist/_storefront/en.tpl`，商品字段插槽使用 `data-store`，首屏数据使用 `script#store-product[type="application/json"]`。两份模板随候选包校验，不直接作为公开页面。
+   - 应用目录和站内应用搜索使用匿名 `/.well-known/nimi-apps` 的分页结果，分类来自 `/home`。新商品无需加入静态路由。详情、页面标题、分享卡及站点地图由主仓从当前可用的目录读取。未收录、已停用、暂不可达分别返回 404、410、503。
+   - `content/apps/` 与 `content/editions.json` 只为专题、演示和对比提供编辑资料。变更这些内容时独立核对素材、访问模式和署名。普通商品发布不依赖全站快照更新。
+   - 主页精选和任务推荐只向访客显示已核实仍可用的条目，点击后进入本语言的商品详情。推荐不使用离线清单中的数量、直达网址或安装资格。18+ 标识取自实时目录，桌面和网页安全声明分别对应在售版本。仅有内置版时按已核实的 Nimi Home 安装包列出系统和版本。
    - 公共详情页识别 `?from=<slug>` 时，仅在 `slug` 精确匹配当前已发行网页应用时生成指向 `ACCOUNT_ORIGIN/account/apps/<slug>` 的返回入口；该链接仅表达导航意图，不携带任何令牌或授权状态。
 
 ---
@@ -121,7 +124,7 @@
 候选交付包（`web-<tag>/`）内的 `adapter/portal.mjs` 与 `adapter/public-routing.mjs` 为零依赖标准 Web Fetch API 模块（`Request` → `Promise<Response>`），可直接运行于 Cloudflare Workers / Pages Functions 或 Node 24：
 
 - **Creative 交付模块负责**：门户别名域 `308` 归一、非门户域拒绝、HTTP 方法限制（`GET`/`HEAD`）、`/api` `404` 阻断、业务前缀原样转交、紧急 `withdrawn` `410` 阻断、双语及历史 URL 重定向、静态资产请求头净化（剥离 Cookie）、`pageHeaders` 安全头及 `/window.html` 同源框架例外、按指纹分层的 `Cache-Control`。
-- **主仓宿主负责**：注入真实的 `account(request)`、`directory(request)`、`assets(key, init)`、可选的 `language(request)` 与 `withdrawn` 列表；管理 Cloudflare 生产域名绑定、Realm 环境变量、凭据密钥、边缘缓存清理与分阶段切流。
+- **主仓宿主负责**维护生产 Worker，处理实时商品路由、模板渲染、目录代理和动态站点地图。使用适配器做预览时可注入 `account(request)`、`directory(request)`、`assets(key, init)`、可选的 `language(request)` 与 `withdrawn` 列表；管理 Cloudflare 生产域名绑定、Realm 环境变量、凭据密钥、边缘缓存清理与分阶段切流。
 
 ---
 

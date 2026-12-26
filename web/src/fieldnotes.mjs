@@ -11,7 +11,7 @@ export function fieldnotes() {
     <div class="reed-photo">${img(a.hero, a.media.hero_banner.alt?.[lang] || a.name, '', true)}</div>
     <div><h2>${t('哪一岸更常见到白鹭？', 'Where do you spot more egrets?')}</h2>
     <p>${t('西岸记下 18 只，东岸记下 11 只。笔记里少了一个问题。两边各看了多久？', 'The west hide logged 18 birds. The east logged 11. One question is missing. How long did each observer stay?')}</p>
-    ${line(a.path + '#tour', t('在发行画面里核对数字', 'Check the app gallery'))}</div>
+    </div>
  </div>
  <div class="sighting">
  <b>${t('假设东岸看了 10 分钟', 'Suppose the east observer stayed 10 minutes')}</b>
@@ -23,6 +23,6 @@ export function fieldnotes() {
  <div>${t('东岸', 'East')}<span><i></i></span><strong>11</strong></div></div>
  <p aria-live="polite" data-observation></p>
  <small>${t('观察时长是本站的假设。记录频率还受视野、天气和重复计数影响。', 'The time periods are hypothetical. Visibility, weather and repeat sightings can affect the rates.')}</small>
- <div class="actions">${line(a.path, t('查看 Open Notebook', 'View Open Notebook'))}${copy(t('分享这次试算', 'Share scenario'), 'field')}</div>
+ <div class="actions"><span hidden data-recommend="${a.id}">${line(a.path, t('查看 Open Notebook', 'View Open Notebook'))}</span>${copy(t('分享这次试算', 'Share scenario'), 'field')}</div>
  </div></article>`
 }

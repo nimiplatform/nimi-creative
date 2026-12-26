@@ -185,20 +185,7 @@ if (dlg) {
     $('code', dlg).textContent = id
     buttons[0].textContent = t('本地模型 ', 'Local ') + current.models.length
     buttons[1].textContent = t('云服务商 ', 'Cloud ') + current.providers.length
-    const uses = $('.model-usage', dlg)
-    uses.hidden = !current.uses.length
-    $('.tags', uses).replaceChildren(
-      ...current.uses.map((a) => {
-        const link = document.createElement('a')
-        link.href = '/' + lang + '/' + a.path + '/'
-        link.textContent = a.name
-        link.className = 'tag'
-        return link
-      }),
-    )
-    const dest = $('[data-model-apps]')
-    dest.hidden = uses.hidden
-    dest.href = '/' + lang + '/apps/?cap=' + id
+    $('[data-model-apps]').href = '/' + lang + '/apps/?cap=' + id + '#browse'
     const preview = $('[data-model-home]')
     preview.hidden = !current.sample
     preview.href =

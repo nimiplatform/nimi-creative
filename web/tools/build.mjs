@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import { sep } from 'node:path'
 import {
   select,
+  sampleVersions,
   apps,
   lang,
   langs,
@@ -27,7 +28,7 @@ import { html, thumb } from '../src/view.mjs'
 import { book, legal } from '../src/reader.mjs'
 import { home, collections, collection, discover, fiction } from '../src/journal.mjs'
 import { atlas, characters, world, character } from '../src/worlds.mjs'
-import { appDetail, catalog, comparison } from '../src/catalog.mjs'
+import { appTemplate, catalog, comparison } from '../src/catalog.mjs'
 import { create, developers, platform, capabilities } from '../src/builders.mjs'
 import { homeTour, download, help } from '../src/use.mjs'
 import { search, about, trust, sources } from '../src/nimi.mjs'
@@ -74,6 +75,7 @@ const paths = []
 const both = {}
 for (const code of langs) {
   select(code)
+  write('/_storefront/' + code + '.tpl', html(appTemplate(), origin))
   const pages = [
     home(),
     ...activities().map(taskPage),
@@ -101,7 +103,6 @@ for (const code of langs) {
     fiction(),
     folio(),
     ...collections().map(collection),
-    ...apps.map(appDetail),
     ...worlds.map(world),
     ...people.map(character),
   ]
@@ -122,19 +123,11 @@ for (const code of langs) {
     const path = translate(p.path)
     if (paths.includes(path)) throw Error(path)
     paths.push(path)
-    const markup = html(p, origin).replace(
-      /<a\b([^>]*?)href="(https:\/\/[\w.-]+\.nimi\.xyz\/[^"]*)"([^>]*)>/g,
-      (tag, start, address, end) => {
-        if (tag.includes('target=')) return tag
-        return `<a${start}href="${address}"${end} target="_blank" rel="noopener noreferrer">`
-      },
-    )
+    const markup = html(p, origin)
     if (/(href|src)="(undefined|http:\/\/localhost:3000)/.test(markup))
       throw Error(path + ' invalid link')
-    for (const [, address] of markup.matchAll(/href="(https:\/\/[a-z0-9.-]+\.nimi\.xyz)\b/gi)) {
-      if (!apps.some((a) => a.canOpenWeb && a.web?.url === address + '/'))
-        throw Error('Unlisted Web edition in ' + path + ' ' + address)
-    }
+    if (/href="https:\/\/[a-z0-9.-]+\.nimi\.xyz\b/i.test(markup))
+      throw Error('Static web launch in ' + path + '. Link to the app detail instead.')
     write(path + 'index.html', markup)
     if (!p.path && lang === 'zh') write('/index.html', markup)
     if (p.path === 'search') continue
@@ -241,10 +234,7 @@ for (const code of langs) {
         name: a.name,
         icon: thumb(a.icon),
         demo: hasPreview(a.path) ? a.app_id : null,
-        versions: [
-          ...Object.entries(a.pc_target_releases || {}).map(([p, r]) => p + ' v' + r.version),
-          ...(a.web ? ['web v' + a.web.version] : []),
-        ],
+        ...sampleVersions(a),
         caps: a.capabilities,
         platforms: a.platforms,
         checks: comparisonRows(a),

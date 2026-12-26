@@ -1,4 +1,4 @@
-// No cookies, account clients or installation. A production build requires a live, matching cohort.
+// No cookies, account clients or installation. Only signed installer metadata is pinned by a Creative release.
 import fs from 'node:fs'
 import { isDeepStrictEqual as same } from 'node:util'
 import assert from 'node:assert/strict'
@@ -6,8 +6,7 @@ import { release } from '../src/release.mjs'
 import { PRODUCT_UPDATE_POLICY as policy } from '../src/release/product-update-policy.mjs'
 import { verifyProductEnvelope, readBoundedResponse } from '../src/release/product-update-contract.mjs'
 const json = (f) => JSON.parse(fs.readFileSync('content/' + f + '.json'))
-const revision = json('revision'),
-  editions = json('editions')
+const revision = json('revision')
 const base = 'https://nimi.ai/.well-known/nimi-apps'
 const reportDriftOnly = process.argv.includes('--report-drift')
 const issues = [],
@@ -71,10 +70,6 @@ async function directory() {
   const checkHome = async () => {
     const latest = await get(base + '/home')
     report.liveCatalog = latest.revision
-    if (!reportDriftOnly) {
-      assert.equal(latest.revision, revision.revision, 'New catalog revision')
-      assert.deepEqual(latest.taxonomy.tags, json('taxonomy').tags, 'Taxonomy changed')
-    }
     return latest.revision
   }
   const activeRev = await checkHome()
@@ -122,65 +117,8 @@ async function directory() {
     }
     return
   }
-  assert.deepEqual([...listing.keys()].sort(), revision.slugs.slice().sort(), 'Published set changed')
-  const queue = revision.slugs.slice()
-  await Promise.all(
-    Array.from({ length: 4 }, async () => {
-      while (queue.length) {
-        const slug = queue.shift()
-        try {
-          const a = await get(base + '/' + slug)
-          const stored = json('apps/' + slug)
-          assert.ok(!a.blocked && a.app_id === stored.app_id && a.slug === slug, slug + ' unavailable')
-          const card = listing.get(slug)
-          for (const k of [
-            'app_id',
-            'active_revision',
-            'pc_targets',
-            'pc_target_releases',
-            'distribution_modes',
-            'origin',
-            'license',
-            'repository',
-          ])
-            assert.ok(same(card[k], stored[k]), slug + ' card ' + k)
-          const projectShape = (liveVal, storedVal) => {
-            if (Array.isArray(liveVal) && Array.isArray(storedVal)) {
-              if (liveVal.length !== storedVal.length) return liveVal
-              return liveVal.map((item, i) => projectShape(item, storedVal[i]))
-            }
-            if (
-              liveVal &&
-              storedVal &&
-              typeof liveVal === 'object' &&
-              typeof storedVal === 'object' &&
-              !Array.isArray(liveVal) &&
-              !Array.isArray(storedVal)
-            ) {
-              return Object.fromEntries(
-                Object.keys(storedVal).map((sk) => [sk, projectShape(liveVal[sk], storedVal[sk])]),
-              )
-            }
-            return liveVal
-          }
-          for (const k of Object.keys(stored)) {
-            const liveField = ['publisher', 'technical'].includes(k)
-              ? projectShape(a[k], stored[k])
-              : a[k]
-            assert.ok(same(liveField, stored[k]), slug + ' detail ' + k)
-          }
-          assert.equal(a.web?.version, editions[slug]?.version)
-          assert.equal(card.web?.url, a.web?.url)
-          report.details++
-        } catch (e) {
-          issues.push(slug + ' ' + e.message.slice(0, 96))
-        }
-      }
-    }),
-  )
-  await checkHome()
 }
-const all = await Promise.allSettled([installers(), directory()])
+const all = await Promise.allSettled(reportDriftOnly ? [installers(), directory()] : [installers()])
 for (const r of all) if (r.status === 'rejected') issues.push(r.reason.message.slice(0, 220))
 fs.mkdirSync('output', { recursive: true })
 report.feeds.sort()

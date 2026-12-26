@@ -6,7 +6,7 @@ const dist = process.env.DOCS_DIST || '../docs/docs/.vitepress/dist/'
 const paths = [...fs.readFileSync(dist + 'sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)/g)].map(
   (m) => new URL(m[1]).pathname,
 )
-const b = await chromium.launch(),
+const b = await chromium.launch(process.env.EXE ? { executablePath: process.env.EXE } : {}),
   errors = [],
   links = new Set(),
   anc = new Map(),
@@ -152,7 +152,12 @@ for (const dest of new Set([...links, ...locales])) {
 }
 for (const dest of cross) {
   const [page, id] = dest.split('#')
-  if (!publicPaths.has(page)) errors.push(['web missing', dest])
+  if (/^\/(zh|en)\/apps\/[a-z0-9-]+\/$/.test(page)) {
+    const response = await fetch(new URL(page, process.env.BASE_URL || 'http://localhost:4414'), { redirect: 'error' })
+    const html = await response.text()
+    if (!response.ok || !html.includes('data-store="name">')) errors.push(['web product missing', dest])
+    else if (id && !html.includes('id="' + decodeURIComponent(id) + '"')) errors.push(['web fragment', dest])
+  } else if (!publicPaths.has(page)) errors.push(['web missing', dest])
   else if (
     id &&
     !fs

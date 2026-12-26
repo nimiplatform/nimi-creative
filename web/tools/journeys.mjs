@@ -132,10 +132,11 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
       await test('catalog', async () => {
         await go('zh/apps/')
         const defaultCap = Math.min(18, appCount)
+        await p.locator('.app-card:visible').nth(defaultCap - 1).waitFor()
         assert.equal(await p.locator('.app-card:visible').count(), defaultCap)
         assert.equal(await p.locator('.app-card:visible').first().getAttribute('id'), 'app-open-notebook')
         assert.equal(await p.locator('[name=sensitive]').count(), 0)
-        assert.equal(await p.locator('[data-show-all-apps]').isVisible(), appCount > defaultCap)
+        assert.equal(await p.locator('[data-load-page]').isVisible(), appCount > defaultCap)
         // Search still matches across all 51 apps even before expanding pagination.
         await p.fill('[name=q]', 'SillyTavern')
         await p.waitForFunction(() => document.querySelectorAll('.app-card:not([hidden])').length === 1)
@@ -147,12 +148,15 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
           defaultCap,
         )
         if (appCount > defaultCap) {
-          await click('[data-show-all-apps]')
+          for (let offset = 18; offset < appCount; offset += 18) {
+            await click('[data-load-page]')
+            await p.locator('.app-card:visible').nth(offset).waitFor()
+          }
           await p.waitForFunction(
             (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
             appCount,
           )
-          assert.equal(await p.locator('[data-show-all-apps]').isVisible(), false)
+          assert.equal(await p.locator('[data-load-page]').isVisible(), false)
         }
         assert.equal(await p.locator('#app-sillytavern').isVisible(), true)
         assert.equal(await p.locator('#app-sillytavern .age').count(), 1)
@@ -210,9 +214,9 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         await click('.change-lang')
         await awaitURL(/zh\/apps\/open-notebook\/\?frame=2/)
         await wait('[data-frame="1"][aria-pressed=true]')
-        await click('.product-intro a[href="#install"]')
-        await click('.install a[href*="/download/"]')
+        await click('.product-intro a[data-store="desktop"]')
         await awaitURL(/download\/\?app=open-notebook/)
+        await wait('#return-app')
         await check('#return-app', /Open Notebook/)
       })
       await test('read', async () => {
@@ -289,6 +293,7 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         await p.fill('[name=q]', 'text.embed')
         await click('[data-item]:visible a[href*="apps/?cap="]')
         await awaitURL(/apps\/\?cap=text.embed/)
+        await wait('.app-card:visible')
         assert.ok((await p.locator('.app-card:visible').count()) > 0)
       })
       await test('explore', async () => {
