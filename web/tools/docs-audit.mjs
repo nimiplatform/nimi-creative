@@ -39,6 +39,16 @@ const cases = [
 const locales = new Set()
 const cross = new Set()
 try {
+  const numeric = await b.newPage()
+  // An unknown numeric fragment must not interrupt language link setup on mount.
+  for (const [path, translated] of [
+    ['/zh/reference/capabilities#123', '/reference/capabilities#123'],
+    ['/reference/capabilities#-1', '/zh/reference/capabilities#-1'],
+  ]) {
+    await numeric.goto(origin + path)
+    await numeric.locator(`.inline-language[href="${translated}"]`).waitFor({ timeout: 5000 })
+  }
+  await numeric.close()
   await Promise.all(
     Array.from({ length: 3 }, async () => {
       const p = await b.newPage({ reducedMotion: 'reduce' })

@@ -89,8 +89,8 @@ let outlineObserver: MutationObserver | undefined;
 function settleReference() {
   const hash = location.hash;
   if (!/^#[a-z0-9-]+$/.test(hash)) return;
-  const target = document.querySelector<HTMLElement>('.philosophy-reader .vp-doc ' + hash + ', .vp-doc:has(.capability-table) ' + hash);
-  if (!target) return;
+  const target = document.getElementById(hash.slice(1));
+  if (!target?.closest('.philosophy-reader .vp-doc, .vp-doc:has(.capability-table)')) return;
   const controller = new AbortController();
   const stop = () => controller.abort();
   for (const type of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'hashchange', 'pagehide'])

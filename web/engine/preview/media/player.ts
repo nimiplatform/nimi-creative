@@ -54,12 +54,11 @@ export function usePlayer(clips: Clip[], levels: number[]) {
     release()
     setState('paused')
   }
-  async function play(offset: number) {
+  async function play(from: number) {
     release()
     const turn = run.current
     setState('loading')
     try {
-      const from = offset >= duration - 0.01 ? 0 : offset
       // WebKit on Windows can play MP3 but does not expose Web Audio.
       if (typeof AudioContext === 'undefined') {
         if (!media.current.length)
@@ -132,6 +131,9 @@ export function usePlayer(clips: Clip[], levels: number[]) {
   }
   function seek(next: number) {
     update(next)
+    if (next === duration) return pause()
+    // While paused, play() will apply the position. Seeking a paused MP3 can mark it ended early.
+    if (state !== 'playing') return
     for (const a of media.current) a.currentTime = next
     if (tracks.current.length) void play(next)
   }
@@ -140,6 +142,9 @@ export function usePlayer(clips: Clip[], levels: number[]) {
     duration,
     state,
     seek,
-    toggle: () => (state === 'playing' || state === 'loading' ? pause() : void play(position.current)),
+    toggle: () => {
+      if (state === 'playing' || state === 'loading') return pause()
+      void play(position.current === duration ? 0 : position.current)
+    },
   }
 }

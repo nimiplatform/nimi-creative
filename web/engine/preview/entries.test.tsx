@@ -404,5 +404,12 @@ it('isolates vocals, toggles stems and switches back to the original mix', async
     act(() => actions[0]!.click());
     expect(stems()).toEqual([]);
     expect(actions[0]!.getAttribute('aria-pressed')).toBe('true');
+    const tracks = host.querySelectorAll<HTMLButtonElement>('.nm-mixer button');
+    act(() => tracks[0]!.click());
+    expect(stems()).toEqual(['Voice']);
+    expect(actions[0]!.getAttribute('aria-pressed')).toBe('false');
+    act(() => actions[0]!.click());
+    act(() => tracks[3]!.click());
+    expect(stems()).toEqual(['Drums']);
   });
 });

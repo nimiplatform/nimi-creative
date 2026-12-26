@@ -55,7 +55,7 @@ function Controls({ player: p, t }: { player: ReturnType<typeof usePlayer>; t: T
           type="range"
           aria-label={t('音频进度', 'Audio position')}
           min="0"
-          step=".02"
+          step=".01"
           max={p.duration}
           value={p.time}
           disabled={p.state === 'loading'}
@@ -195,7 +195,7 @@ function Mix({ t, voices }: { t: T; voices: boolean }) {
   const p = usePlayer(ids, levels)
   const switchTrack = (i: number) => {
     setOriginal(false)
-    setMask(voices ? 1 << i : mask ^ (1 << i))
+    setMask(voices || original ? 1 << i : mask ^ (1 << i))
   }
   return (
     <>

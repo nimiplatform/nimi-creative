@@ -25,12 +25,25 @@ export async function exerciseSample(lab, id) {
     const time = at('.nm-seek')
     await button.click()
     await at('.nm-play .lucide-pause').waitFor()
+    if (id === 'audio.separate' || id === 'audio.voice.convert') {
+      await time.press('End')
+      await at('.nm-play .lucide-rotate-ccw').waitFor()
+      assert.equal(await time.inputValue(), await time.getAttribute('max'), id)
+      if (id === 'audio.voice.convert') {
+        await time.press('ArrowLeft')
+        await at('.nm-play .lucide-play').waitFor()
+        await button.click()
+        await at('.nm-play .lucide-rotate-ccw').waitFor()
+      }
+      await button.click()
+      await at('.nm-play .lucide-pause').waitFor()
+    }
     await time.evaluate(
       (el) =>
         new Promise((resolve, reject) => {
           const start = performance.now()
           function check() {
-            if (el.valueAsNumber > 0.06) resolve()
+            if (el.valueAsNumber > 0.06 && el.valueAsNumber < Number(el.max)) resolve()
             else if (performance.now() - start > 2500) reject(Error('Playback did not advance'))
             else requestAnimationFrame(check)
           }
@@ -155,6 +168,10 @@ export async function exerciseSample(lab, id) {
       await play()
       break
     case 'audio.separate':
+      await toggle('.nm-tabs button', 0)
+      await toggle('.nm-mixer button', 0)
+      assert.equal(await at('.nm-mixer [aria-pressed=true]').count(), 1)
+      await toggle('.nm-tabs button', 1)
       await toggle('.nm-tabs button', 2)
       assert.equal(await at('.nm-mixer [aria-pressed=true]').count(), 1)
       await toggle('.nm-mixer button', 2)
