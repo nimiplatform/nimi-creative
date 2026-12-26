@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-23",
+  "snapshot": "2026-12-26",
   "routes": {
     "text.generate": {
       "providers": [
@@ -1514,6 +1514,80 @@
           "kind": "verified-release-archive"
         }
       ]
+    },
+    "audio.speaker.embed": {
+      "models": [],
+      "providers": []
+    },
+    "text.annotate": {
+      "models": [],
+      "providers": []
+    },
+    "document.layout": {
+      "models": [],
+      "providers": []
+    },
+    "document.ocr": {
+      "models": [],
+      "providers": []
+    },
+    "image.face_swap": {
+      "models": [],
+      "providers": []
+    },
+    "video.face_swap": {
+      "models": [],
+      "providers": []
+    },
+    "vision.head_reconstruct": {
+      "models": [
+        {
+          "name": "gnm-glr-v4-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "gnm-gmr-v4-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "gnm-head-v4-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "gnm-openxr-head-v4-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ],
+      "providers": []
+    },
+    "vision.face_track": {
+      "models": [
+        {
+          "name": "gnm-glr-v4-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "gnm-gmr-v4-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "gnm-head-v4-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        },
+        {
+          "name": "gnm-expression-mapper-v4-local",
+          "byo": false,
+          "kind": "verified-hf-multi-file"
+        }
+      ],
+      "providers": []
     }
   }
 }

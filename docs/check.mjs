@@ -71,6 +71,20 @@ if(process.argv.includes('--dist')){
   await import('./tools/check-search.mjs');
   const dist='docs/.vitepress/dist/';
   const html = fs.readdirSync(dist,{recursive:true}).filter(file=>file.endsWith('.html'));
+  // Check the published rows, including the labels required before a mobile deep link scrolls.
+  for (const [page, count] of [['reference/capabilities', 31], ['runtime/multimodal', 26]]) {
+    const rows = prefix => {
+      const html = read(dist + prefix + page + '.html');
+      const ids = Array.from(
+        html.matchAll(/<tr><td data-heading="[^"]+"><code>([\w.-]+)<\/code><\/td>/gu),
+        match => match[1],
+      );
+      assert.equal(ids.length, count, prefix + page + ' row count');
+      assert.equal(new Set(ids).size, count, prefix + page + ' duplicate ID');
+      return ids.sort();
+    };
+    assert.deepEqual(rows('zh/'), rows(''), page + ' translated IDs');
+  }
   const links = new Set();
   for(const file of html){
     const body=read(dist+file);

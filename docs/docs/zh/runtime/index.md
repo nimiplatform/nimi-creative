@@ -7,7 +7,7 @@
 | 问题 | 指南 |
 | --- | --- |
 | 谁能连接这台电脑？ | [账号、会话与远程接入](/zh/runtime/account-and-session) |
-| 使用哪个模型，内容会发到哪里？ | [29 项 AI 能力](/zh/reference/capabilities) · [本机模型](/zh/runtime/local-models) · [云服务与外部执行器](/zh/runtime/connectors-and-providers) · [出站检查](/zh/runtime/ai-risk-control) |
+| 使用哪个模型，内容会发到哪里？ | [31 项 AI 能力](/zh/reference/capabilities) · [本机模型](/zh/runtime/local-models) · [云服务与外部执行器](/zh/runtime/connectors-and-providers) · [出站检查](/zh/runtime/ai-risk-control) |
 | 怎样中止回复，断线后如何找回任务？ | [流式输出、异步任务与实时会话](/zh/runtime/streaming) |
 | 怎样保留图像、音频和自定义音色？ | [媒体输入与结果](/zh/runtime/multimodal) · [音色资产](/zh/runtime/voice-asset-lifecycle) |
 | 能请已有伙伴参与工作，或调用另一个应用吗？ | [伙伴工作与记忆](/zh/runtime/agents-and-memory) · [集成与应用活动](/zh/runtime/integrations) |

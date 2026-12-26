@@ -204,7 +204,7 @@ Nimi 工具链与运行库
   ├── @nimiplatform/app-tools   脚手架、同步技能与工作流、静态检查、联调与打包
   ├── @nimiplatform/nimi-coding 由 App Tools 在 init/sync/check 内部调用的工程同步工具
   ├── @nimiplatform/app-shell   Nimi Center 壳层（登录态、连接状态、模型槽位、远程隧道）
-  ├── @nimiplatform/sdk         29 项 AI 能力、存储、应用互调与伙伴协作的类型化客户端
+  ├── @nimiplatform/sdk         调用 AI、存储、应用互调与伙伴协作的类型化客户端
   └── @nimiplatform/kit         可选 React 19 基础组件、Electron 宿主辅助与本机 OpenAI 桥接
 ```
 
@@ -222,7 +222,7 @@ Nimi 工具链与运行库
 - **`AGENTS.md` 与 `.agents/skills/nimi-app-lifecycle/`**：包含 15 个文件的生命周期技能包（`SKILL.md` 加 14 份专项任务指南，覆盖只读评估、新建、适配、平台缺口排查、升级、同步上游、验收、安全声明、商店素材与发布）随 `@nimiplatform/app-tools` 一同打包发布。执行 `init` 与 `sync` 时，App Tools 会将项目当前安装的 `@nimiplatform/app-tools` 版本内置的技能副本与 `AGENTS.md` 托管段落写入仓库。日常功能开发与运行 `dev` 前无需重复执行 `nimi-app sync`；平时使用 `nimi-app check` 检测托管文件漂移，仅在升级工具链或需要刷新托管模板与工作流时再运行 `sync`。
 - **`@nimiplatform/app-tools`（`nimi-app` CLI 与 Vite 插件）**：提供 `create`、`init`、`sync`、`check`、`dev`、`test`、`build`、`pack`。其中 `check` 会做清单结构、源码 AST 与依赖锁文件的确定性检查，把常见接入错误拦在启动之前。详见 [CLI 与 Vite 插件参考](/zh/reference/cli)。
 - **`@nimiplatform/app-shell`（Nimi Center）**：在应用中挂载一次，即可提供账号登录、主电脑连接状态、按槽位选模型和远程隧道状态——应用无需再自己开发模型设置页或密钥保管逻辑。详见 [App Shell 与 Nimi Center](/zh/build/app-shell)。
-- **`@nimiplatform/sdk`**：通过 `shell.scope.client` 提供 29 项多模态 AI 能力、异步长任务、私有存储、应用互调（`integration.provide` / `integration.consume`）、持续伙伴与 Realm 代理。现有 Vercel AI SDK 项目也可直接接入 [`@nimiplatform/sdk-adapter-vercel-ai`](/zh/sdk/adapters)。详见 [SDK 总览](/zh/sdk/)。
+- **`@nimiplatform/sdk`**：通过 `shell.scope.client` 调用 AI、提交异步任务、访问私有存储、与其他应用互调（`integration.provide` / `integration.consume`）、使用伙伴和 Realm。先查[源码目录的 31 项能力](/zh/reference/capabilities)，再核对项目锁定的 SDK 和目标 Runtime 支持哪些任务。现有 Vercel AI SDK 项目也可直接接入 [`@nimiplatform/sdk-adapter-vercel-ai`](/zh/sdk/adapters)。详见 [SDK 总览](/zh/sdk/)。
 - **`@nimiplatform/kit` *（可选）***：你可以继续使用自己熟悉的前端框架（React、Vue、Svelte 或原生 TypeScript）。只有在需要现成的 React 19 基础组件、`native` Electron 宿主辅助工具，或需要为现有 Node/Python 后端提供本机 OpenAI 兼容环回桥接时，才需要引入 Kit。详见 [Kit UI](/zh/build/kit-ui)。
 
 ---

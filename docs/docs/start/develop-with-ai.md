@@ -204,7 +204,7 @@ Nimi Toolchain & Runtime Libraries
   ├── @nimiplatform/app-tools   Scaffolds, syncs skill & workflows, static checks, dev & pack
   ├── @nimiplatform/nimi-coding Internal engineering helper invoked by App Tools (init/sync/check)
   ├── @nimiplatform/app-shell   Nimi Center UI (sign-in, host status, model slots, remote tunnel)
-  ├── @nimiplatform/sdk         Typed client for 29 AI capabilities, storage, integrations, companions
+  ├── @nimiplatform/sdk         Typed client for AI, storage, integrations and companions
   └── @nimiplatform/kit         Optional React 19 UI primitives, Electron host helpers & local OpenAI bridge
 ```
 
@@ -222,7 +222,7 @@ Nimi Toolchain & Runtime Libraries
 - **`AGENTS.md` + `.agents/skills/nimi-app-lifecycle/`**: The 15-file lifecycle Skill (`SKILL.md` plus 14 task guides covering audit, create, adapt, platform gaps, upgrades, upstream sync, acceptance, safety declarations, storefront, and release) ships inside `@nimiplatform/app-tools`. During `init` and `sync`, App Tools materializes the Skill copy packaged in your project's installed `@nimiplatform/app-tools` version and updates the marked guidance block in `AGENTS.md`. Routine feature edits do not require running `nimi-app sync` before `dev`; run `nimi-app check` to detect drift when packages change, and run `sync` only when refreshing managed templates or upgrading App Tools.
 - **`@nimiplatform/app-tools` (`nimi-app` CLI + Vite plugin)**: Provides `create`, `init`, `sync`, `check`, `dev`, `test`, `build`, and `pack`. Its `check` command runs deterministic manifest, AST, and lockfile checks so common integration mistakes fail fast before you launch the app. See the [CLI & Vite Plugin Reference](/reference/cli).
 - **`@nimiplatform/app-shell` (Nimi Center)**: Mounts once in your app to provide account sign-in, primary PC connection status, per-slot model selection, and remote tunnel status—so you never build provider settings or key storage yourself. See [App Shell & Nimi Center](/build/app-shell).
-- **`@nimiplatform/sdk`**: Exposes `shell.scope.client` for all 29 multimodal AI capabilities, durable async jobs, private app storage, cross-app Integrations (`integration.provide` / `integration.consume`), persistent companions, and Realm access. Existing Vercel AI SDK projects can also plug in [`@nimiplatform/sdk-adapter-vercel-ai`](/sdk/adapters). See the [SDK Overview](/sdk/).
+- **`@nimiplatform/sdk`**: Use `shell.scope.client` for AI calls, durable jobs, private storage, cross-app integrations (`integration.provide` / `integration.consume`), companions and Realm access. Choose from [31 capabilities in the source catalog](/reference/capabilities), then check the SDK pinned in your project and the target Runtime for support. Existing Vercel AI SDK projects can also plug in [`@nimiplatform/sdk-adapter-vercel-ai`](/sdk/adapters). See the [SDK Overview](/sdk/).
 - **`@nimiplatform/kit` *(optional)***: Keep your own UI framework (React, Vue, Svelte, vanilla TypeScript). Add Kit only when you want shared React 19 UI components, `native` Electron host helpers, or Kit's built-in local OpenAI-compatible loopback bridge for existing Node/Python backends that expect an OpenAI-style local endpoint. See [Kit UI](/build/kit-ui).
 
 ---

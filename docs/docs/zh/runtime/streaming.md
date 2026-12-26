@@ -72,10 +72,17 @@
 
 <<< ../../../examples/sdk/12-storage-and-agents.ts#ai-realtime
 
-## 视觉与视频帧会话
+## 视觉与视频帧会话 {#visual}
 
-- **`RuntimeAiVisualSessionService`（`client.ai.visualSessions`）：** 提供 `open`、`append`、`interrupt`、`waitForEnd` 与 `close`，用于连续视觉输入与事件回传。
-- **`RuntimeAiVideoSessionService`（`client.ai.videoSessions`）：** 提供 `OpenVideoSession`、`SubmitVideoSessionFrame`、`ReadVideoSessionResult` 与 `CloseVideoSession`，面向本地桌面载体处理逐帧视频分析或变换。
+`client.ai.visualSessions` 提供 `open`、`append`、`interrupt`、`waitForEnd`、`close`。根据谁提供语音和画面选择 `mode`。
+
+| 用途 | `mode` | 能力与输入 |
+| --- | --- | --- |
+| 与能出现在画面中的角色对话 | `hosted-conversation` | 支持视觉输出的 `realtime.interact`。提供人像与角色设定，服务负责对话，打开时协商视觉呈现。 |
+| 让人像说出应用提供的语音 | `portrait` | `video.portrait.animate`。应用提交人像并追加语音，自行决定说什么。 |
+| 实时修改摄像头画面 | `camera-transform` | `video.transform`。支持风格迁移、虚拟试穿、主体替换和背景替换。口型同步请用[视频任务](/zh/runtime/multimodal#video-edit)。 |
+
+逐帧换脸用桌面原生 `client.ai.videoSessions` 和 `video.face_swap`。`submitFrame` 成功仅表示已收帧，请再用 `read` 获取处理结果。要从已有视频离线提取表情和头部动作，提交[面部跟踪任务](/zh/runtime/multimodal#face-motion)。
 
 ## 背压控制、顺序保证与远程通道限制
 

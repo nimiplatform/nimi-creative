@@ -25,7 +25,9 @@ import { HeroDemoSessionProvider } from '../apps/web/src/landing/components/hero
 import { PLATFORM_CAPABILITIES } from '../apps/web/src/pages/platform-capability-samples';
 import { PlatformCapabilityPreview } from '../apps/web/src/pages/platform-capability-preview';
 import { PlatformCapabilityRouteCounts } from '../apps/web/src/pages/platform-capability-routes';
-import { SignalStudy } from './signal-study';
+import Sound from './media/sound';
+import Lab from './lab';
+
 
 beforeAll(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -69,6 +71,14 @@ for (const locale of ['zh', 'en'] as const) {
       await inspect(<PlatformCapabilityPreview capability={id} locale={locale}
         routeCounts={<PlatformCapabilityRouteCounts capability={id} locale={locale} />} />,
       host => expect(host.querySelector('[data-sample]')?.getAttribute('data-sample')).toBe(id));
+    });
+  }
+  for (const id of ['text.rerank', 'document.layout', 'document.ocr', 'vision.hand_landmarks', 'audio.sound_effect.generate', 'video.transform', 'video.portrait.animate']) {
+    it(locale + ' · lab ' + id, async () => {
+      await inspect(<Lab sample={id} locale={locale} />, host => {
+        expect(host.querySelector('[data-sample]')?.getAttribute('data-sample')).toBe(id);
+        expect(host.querySelectorAll('button').length).toBeGreaterThan(1);
+      });
     });
   }
 }
@@ -382,16 +392,17 @@ it('matches desktop rail order, 6-pill mobile nav + More popover, neutral 0-cont
   );
 });
 
-it('labels all 4 silent music workflow diagrams clearly and preserves audio.separate stem toggles', async () => {
-  for (const cap of ['music.generate', 'music.transcribe', 'audio.separate', 'audio.voice.convert'] as const) {
-    await inspect(<SignalStudy locale="zh" capability={cap} />, host => {
-      expect(host.textContent).toContain('无声交互流程图');
-      if (cap === 'audio.separate') {
-        const firstBtn = host.querySelector<HTMLButtonElement>('.signal button')!;
-        expect(firstBtn.getAttribute('aria-pressed')).toBe('true');
-        act(() => firstBtn.click());
-        expect(firstBtn.getAttribute('aria-pressed')).toBe('false');
-      }
-    });
-  }
+it('isolates vocals, toggles stems and switches back to the original mix', async () => {
+  await inspect(<Sound locale="en" sample="audio.separate" />, host => {
+    const actions = host.querySelectorAll<HTMLButtonElement>('.nm-tabs button');
+    const stems = () => Array.from(host.querySelectorAll('.nm-mixer [aria-pressed=true] b'), n => n.textContent);
+    expect(stems()).toHaveLength(4);
+    act(() => actions[2]!.click());
+    expect(stems()).toEqual(['Voice']);
+    act(() => host.querySelectorAll<HTMLButtonElement>('.nm-mixer button')[2]!.click());
+    expect(stems()).toEqual(['Voice','Bass']);
+    act(() => actions[0]!.click());
+    expect(stems()).toEqual([]);
+    expect(actions[0]!.getAttribute('aria-pressed')).toBe('true');
+  });
 });

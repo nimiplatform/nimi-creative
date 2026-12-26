@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "queries": [
+      {
+        "label": "退票",
+        "text": "最晚什么时候退船票能全额退款？",
+        "scores": [
+          0.085832,
+          0.674484,
+          0.003328,
+          0.026843,
+          0.984088,
+          0.997163
+        ]
+      },
+      {
+        "label": "带单车",
+        "text": "带自行车上船要另外买票吗？",
+        "scores": [
+          0.166344,
+          0.321086,
+          0.976644,
+          0.007473,
+          0.107878,
+          0.296202
+        ]
+      },
+      {
+        "label": "末班船",
+        "text": "从灯塔岛回西港的末班船几点开？",
+        "scores": [
+          0.996719,
+          0.003027,
+          0.000224,
+          0.999469,
+          0.003161,
+          0.096686
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "title": "登船须知",
+        "text": "西港开往灯塔岛的首班船在 08:40 出发。请在开船前 10 分钟到 3 号码头，出示电子船票。"
+      },
+      {
+        "title": "改签规则",
+        "text": "同一天的船票可以免费改签一次，须在原航班开船前办理。改签后不能再退票。"
+      },
+      {
+        "title": "单车上船",
+        "text": "普通自行车要另买一张 12 元的单车票。折叠自行车装袋后可免费随身携带。"
+      },
+      {
+        "title": "返程时刻",
+        "text": "从灯塔岛返回西港，末班船每天 18:30 离岛。周末另有一班 17:00 的加班船。"
+      },
+      {
+        "title": "停航通知",
+        "text": "遇大雾停航，所有船票自动退款。款项会在三个工作日内退回原支付账户。"
+      },
+      {
+        "title": "退票期限",
+        "text": "开船前至少两小时退票可全额退款。距开船不足两小时退票，收取票价的 20% 作为手续费。"
+      }
+    ]
+  },
+  "en": {
+    "queries": [
+      {
+        "label": "Refunds",
+        "text": "How late can I cancel my ferry ticket for a full refund?",
+        "scores": [
+          0.158816,
+          0.451398,
+          0.001336,
+          0.029329,
+          0.143562,
+          0.984224
+        ]
+      },
+      {
+        "label": "Bikes",
+        "text": "Do I need a separate ferry ticket for my bike?",
+        "scores": [
+          0.025587,
+          0.016888,
+          0.905065,
+          0.005668,
+          0.001205,
+          0.001554
+        ]
+      },
+      {
+        "label": "Last ferry",
+        "text": "When is the last ferry from Beacon Isle to West Pier?",
+        "scores": [
+          0.989867,
+          0.000191,
+          1.5e-05,
+          0.998747,
+          0.000165,
+          0.000296
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "title": "Boarding",
+        "text": "The first ferry from West Pier to Beacon Isle leaves at 08:40. Show your ticket at Gate 3 at least ten minutes before departure."
+      },
+      {
+        "title": "Changes",
+        "text": "You can switch to another sailing on the same day once for free before departure. Changed tickets are nonrefundable."
+      },
+      {
+        "title": "Bicycles",
+        "text": "A standard bicycle needs a separate ¥12 ticket. Folding bikes travel free if packed in a bag."
+      },
+      {
+        "title": "Return trip",
+        "text": "The last ferry from Beacon Isle to West Pier leaves the island at 18:30 every day. An extra service runs at 17:00 on weekends."
+      },
+      {
+        "title": "Fog delays",
+        "text": "If fog cancels your sailing, the fare goes back to your original payment method automatically within three working days."
+      },
+      {
+        "title": "Refunds",
+        "text": "Cancel at least two hours before departure for a full refund. A cancellation fee of 20% of the fare applies after that."
+      }
+    ]
+  }
+}

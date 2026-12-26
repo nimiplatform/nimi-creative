@@ -393,16 +393,16 @@ if (selectedDomains.has('developer')) {
     changes.skippedDomains.developer = 'offline-npm-unverified'
   } else {
     incomingTools = candidateTools
-    const routes = {}
-    const entry = (id) => (routes[id] ??= { providers: [], models: [] })
+    const routes = Object.fromEntries(models.contracts.map(({ capabilityId }) => [capabilityId, { providers: [], models: [] }]))
+    assert.deepEqual(Object.keys(routes).sort(), Object.keys(read('content/zh/capabilities.json')).sort(), 'Review capability changes before importing models')
     for (const vendor of models.providers.filter((v) => v.runtime_plane === 'remote'))
       for (const id of vendor.capabilities) {
-        const list = entry(id).providers
+        const list = routes[id].providers
         if (!list.includes(vendor.provider)) list.push(vendor.provider)
       }
     for (const model of models.local.models)
       for (const id of model.capabilities ?? []) {
-        const list = entry(id).models
+        const list = routes[id].models
         if (!list.some((x) => x.name === model.model_id))
           list.push({ name: model.model_id, byo: !model.install, kind: model.install?.install_kind })
       }

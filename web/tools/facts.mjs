@@ -39,7 +39,7 @@ const summary = `# 发布事实对照 · Nimi Home ${release.version} ${release.
 - 工程交付目录为 ${baseline.engineeringCatalog || baseline.catalog}。当前[公开目录](${revision.source})为 ${revision.revision}。两批分开记录。后续网页更新按公开目录和实际托管页的声明复核。
 - 网页复核批次 ${baseline.webChecked || baseline.asOf}。已知撤回优先，访客可操作范围按产品能力描述维护。
 - ${apps.length} 项发行，${total((a) => a.origin === 'open-source-adapted')} 项开源适配，${total((a) => a.origin === 'nimi-official')} 项原生，${total((a) => a.pc_targets.length)} 项有 PC 发行，${total((a) => a.web)} 个 Web 地址，${total((a) => a.webInfo?.mode === 'pc-app-tunnel')} 个通过 PC 应用隧道，${total((a) => a.guest)} 个已核实访客入口。可操作范围按下表逐项说明，打开入口不代表完成任务。
-- ${Object.keys(caps).length} 项能力契约。独立的公开创作包括 ${worlds.length} 个世界和 ${people.length} 份角色档案，其中 ${people.filter((p) => p.voice).length} 份有样音。目录版本不决定样例或角色的身份。
+- [能力目录](../content/model-options.json)对应 ${JSON.parse(fs.readFileSync("content/model-options.json")).snapshot} 的 ${Object.keys(caps).length} 项源码契约。已发布版本的可用性按 Docs 版本说明核对。独立的公开创作包括 ${worlds.length} 个世界和 ${people.length} 份角色档案，其中 ${people.filter((p) => p.voice).length} 份有样音。目录版本不决定样例或角色的身份。
 
 ## 安装包
 
@@ -92,7 +92,10 @@ if (process.argv.includes('--pair')) {
   })
   if (process.argv.includes('--sync')) fs.writeFileSync(target, JSON.stringify(records, null, 2) + '\n')
   else assert.deepEqual(read(target), records, 'Reconcile the permitted first tasks with Docs')
-  const reference = fs.readFileSync(folder + '/docs/zh/reference/capabilities.md', 'utf8')
-  for (const key of Object.keys(caps)) assert.ok(reference.includes(key), key)
+  for (const lang of ['zh/', '']) {
+    const reference = fs.readFileSync(folder + '/docs/' + lang + 'reference/capabilities.md', 'utf8')
+    const ids = [...reference.matchAll(/^\| `([a-z._]+)` \|/gm)].map((match) => match[1])
+    assert.deepEqual(ids.sort(), Object.keys(caps).sort(), 'Reconcile website and Docs capabilities for ' + (lang || 'en'))
+  }
 }
 console.log('Release and app references checked')

@@ -61,13 +61,22 @@
   "capabilities": {
     "text.generate": "capabilities/#text.generate",
     "text.embed": "capabilities/#text.embed",
+    "text.rerank": "capabilities/#text.rerank",
     "text.decide": "capabilities/#text.decide",
     "text.annotate": "capabilities/#text.annotate",
+    "document.ocr": "capabilities/#document.ocr",
+    "document.layout": "capabilities/#document.layout",
     "image.generate": "capabilities/#image.generate",
+    "image.normal_map": "capabilities/#image.normal_map",
     "image.upscale": "capabilities/#image.upscale",
     "image.face_swap": "capabilities/#image.face_swap",
     "vision.locate": "capabilities/#vision.locate",
+    "vision.hand_landmarks": "capabilities/#vision.hand_landmarks",
+    "vision.head_reconstruct": "capabilities/#vision.head_reconstruct",
+    "vision.face_track": "capabilities/#vision.face_track",
     "video.generate": "capabilities/#video.generate",
+    "video.portrait.animate": "capabilities/#video.portrait.animate",
+    "video.transform": "capabilities/#video.transform",
     "video.upscale": "capabilities/#video.upscale",
     "video.face_swap": "capabilities/#video.face_swap",
     "audio.synthesize": "capabilities/#audio.synthesize",
@@ -76,8 +85,10 @@
     "audio.speaker.embed": "capabilities/#audio.speaker.embed",
     "audio.separate": "capabilities/#audio.separate",
     "audio.voice.convert": "capabilities/#audio.voice.convert",
+    "audio.sound_effect.generate": "capabilities/#audio.sound_effect.generate",
     "music.generate": "capabilities/#music.generate",
     "music.transcribe": "capabilities/#music.transcribe",
-    "realtime.interact": "capabilities/#realtime.interact"
+    "realtime.interact": "capabilities/#realtime.interact",
+    "world.generate": "capabilities/#world.generate"
   }
 }

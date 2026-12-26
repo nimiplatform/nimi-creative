@@ -57,11 +57,11 @@ const surfaces: Surface[] = [
     slug: 'runtime-client',
     zh: {
       title: 'Runtime 与远程客户端',
-      desc: '覆盖 29 项平台能力与 24 类持久异步任务（Scenario Jobs），支持浏览器与移动端的直连远程接入。',
+      desc: '按任务选择同步调用、异步任务或实时会话，核对 SDK 版本，再从网页或移动端直连 Runtime。',
     },
     en: {
       title: 'Runtime & Remote Client',
-      desc: 'Dispatch all 29 capabilities and 24 durable Scenario Jobs, with direct remote WebRTC access from web or mobile.',
+      desc: 'Choose a call, job or live session, check SDK support and connect to Runtime over WebRTC from a browser or mobile app.',
     },
   },
   {

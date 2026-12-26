@@ -54,7 +54,7 @@ These are published versions. New projects use the ranges and lockfile from thei
 - [Tools & Structured Output](https://docs.nimi.ai/sdk/tools-and-structured): Tool calling and strict JSON output.
 - [Vercel AI Adapter](https://docs.nimi.ai/sdk/adapters): Plug Nimi into Vercel AI SDK 7 workflows.
 - [Transport, Types & Errors](https://docs.nimi.ai/sdk/transport-and-error): Typed errors, `extractNimiErrorFields`, and abort semantics.
-- [Multimodal Media](https://docs.nimi.ai/runtime/multimodal): 29 canonical AI capabilities across text, image, document, vision, video, speech, music, and realtime audio.
+- [Multimodal Media](https://docs.nimi.ai/runtime/multimodal): 26 Scenario Job types in source, including portrait-to-GLB head reconstruction and offline video-to-JSON face tracking. The SDK 0.27.1 used in these examples lacks both new vision jobs.
 - [Streaming & Async Jobs](https://docs.nimi.ai/runtime/streaming): Durable jobs, `clientSubmissionId`, and `lookupSubmission`.
 - [Integrations & Activity](https://docs.nimi.ai/runtime/integrations): Bidirectional app-to-app calls (`integration.provide` / `integration.consume`), MCP tools, and messaging channels.
 - [LocalAgents & Memory](https://docs.nimi.ai/runtime/agents-and-memory): Persistent companions, Cognition isolated memory, and handoff boundaries.
@@ -67,7 +67,7 @@ These are published versions. New projects use the ranges and lockfile from thei
 - [Hosted Web & Mobile](https://docs.nimi.ai/ship/web-and-mobile): Hosted Web (`web-v*`), self-hosted sites, and Android releases.
 - [App Manifest (v2)](https://docs.nimi.ai/reference/manifest): Complete `nimi.app.yaml` v2 schema, `metadata.storefront`, and v1 migration.
 - [nimi-app CLI & Vite Plugin](https://docs.nimi.ai/reference/cli): CLI flags, Skill discovery, `nimiAppVitePlugin()`, and `.tgz` override rules.
-- [AI Capabilities Catalog](https://docs.nimi.ai/reference/capabilities): Full list of 29 canonical capability contracts.
+- [AI Capabilities Catalog](https://docs.nimi.ai/reference/capabilities): 31 canonical capability IDs in source, with inputs, outputs, execution modes and route requirements. Check SDK, Runtime and selected model support.
 - [App Access Scopes](https://docs.nimi.ai/reference/app-access): Permission domains and Tier-1 / Tier-2 remote approval rules.
 - [Error Ownership & Codes](https://docs.nimi.ai/reference/error-ownership): Structured runtime and shell error taxonomy.
 - [Philosophy of Nimi](https://docs.nimi.ai/philosophy): Foundational principles behind Nimi.

@@ -64,7 +64,7 @@ export function catalog() {
         t('Nimi 应用', 'Nimi apps'),
         title,
         desc,
-        line('platform#lab', t('体验 20 项 AI 能力', 'Explore 20 AI capabilities')) +
+        line('platform#lab', t('探索 AI 能力样例', 'Explore AI samples')) +
           line('compare', t('对比应用', 'Compare apps')),
       ) +
       `<section class="wrap catalog-tasks catalog-tasks-top" id="tasks-guide">${section(t('按任务挑应用', 'Pick by task'), line('discover#tasks', t('全部任务指南', 'All task guides')))}${taskList()}</section>` +

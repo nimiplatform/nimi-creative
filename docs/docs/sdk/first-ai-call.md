@@ -6,6 +6,8 @@ Connect a text box to the user’s selected model. For a **single reply**, call 
 
 If you want a running project first, [launch the starter](/start/create-an-app). The snippets below belong inside that App. Its `nimi.app.yaml` needs `runtime.consume` and a `text.generate` slot named `main`. App Shell connects to Runtime, which selects the configured local, external or cloud model.
 
+To ask about an image, audio, video or an original PDF, use `text.generate` with a model that accepts the file type. [Upload the file](/runtime/multimodal). With `createNimiLocalAppTextModel`, include `{ type: 'artifact-ref', artifactId, mediaType }` alongside the question in the user message. For word positions or page regions, use [document recognition jobs](/reference/capabilities#vision).
+
 ## 1. Get the current client
 
 Wait for `<nimi-shell>` and check the active session and slot. If setup is incomplete, open Nimi Center and return control to the user.

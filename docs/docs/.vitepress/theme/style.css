@@ -544,6 +544,22 @@ html:root.dark {
 .vp-doc table[tabindex] :is(td, th) {
   min-width: 10.75em;
 }
+@media (min-width: 641px) {
+  .vp-doc .capability-table {
+    display: table;
+    width: 100%;
+  }
+  .vp-doc .capability-table :is(td, th) {
+    padding: 10px;
+  }
+  .vp-doc .capability-table :is(td, th):nth-child(4) {
+    min-width: 7rem;
+  }
+  .vp-doc .capability-table td:first-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+}
 @media (max-width: 640px) {
   .vp-doc table.stack-small {
     display: block;
@@ -671,6 +687,7 @@ html:root.dark {
   overflow-wrap: anywhere;
 }
 /* A native fragment jump may run after the client router in WebKit. */
-.philosophy-reader .vp-doc :is(h2, h3)[id] {
+.philosophy-reader .vp-doc :is(h2, h3)[id],
+.vp-doc:has(.capability-table) :is(h2, h3, h4)[id] {
   scroll-margin-top: calc(var(--vp-nav-height) + 60px);
 }

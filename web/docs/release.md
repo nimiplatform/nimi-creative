@@ -20,7 +20,7 @@
 | Home 发行版本、通道、目标、最低系统、文件大小、摘要、有效期 | [双目标信封](../content/releases/) 与 [验证器](../src/release/) | 本地核验签名与字段，正式候选构建前后 GET 两份网关元数据，逐目标比较。工程交接承担了安装包内容和平台签名复核。未在本次运行安装器 |
 | 双语应用与上游 | [发行顺序](../content/revision.json)、[详情](../content/apps/)、[媒体](../content/media.json) | 同批首页和分页索引、全部详情、分类、PC 目标、Web 版本及图像来源。媒体只选择实际显示的规格 |
 | 网页访问 | [独立版本声明](../content/editions.json)、[访客说明](../src/first-task.mjs) | 按 app_id、版本、Shell、模式、匿名动作和槽位复核。缺少网页数据声明时不套用桌面版 |
-| 模型和能力 | [公开候选资料](../content/model-options.json)与 Docs 的 reference/capabilities | 29 项契约、20 个互动样例和各应用实际声明有各自范围。候选型号不是可用状态，个人配置交给 Home |
+| 模型和能力 | [公开候选资料](../content/model-options.json)与 Docs 的 reference/capabilities | 31 项契约、31 个互动样例和各应用实际声明有各自范围。候选型号不是可用状态，个人配置交给 Home |
 | 工具与文稿 | [工程版本](../content/baseline.json)、Docs 的 versions.json 与 source-basis.json | 锁文件、实际脚手架、编译例子、七项操作锚点和中英原稿分别核对。独立工程不读取交接目录 |
 | 政策 | 两种语言的 terms、privacy、code-signing 数据 | 展开正式页面，按同语言去空白比较。代码签名政策此次已更新，隐私和条款沿用一致的正文。法律适用范围由政策维护者确认 |
 

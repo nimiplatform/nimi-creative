@@ -47,7 +47,7 @@
 
 | 术语 | 说明 |
 | --- | --- |
-| **AI 槽位（`ai_slots`）** | 在 `nimi.app.yaml` 中声明的语义化槽位（`^[a-z][a-z0-9_-]{0,31}$`，如 `main`），绑定到 29 项规范能力 ID 之一，并可配置 `local_only` 与 `allowed_routes` 约束。 |
+| **AI 槽位（`ai_slots`）** | 在 `nimi.app.yaml` 中声明的语义化槽位（`^[a-z][a-z0-9_-]{0,31}$`，如 `main`），绑定到 31 项规范能力 ID 之一，并可配置 `local_only` 与 `allowed_routes` 约束。 |
 | **Loadout** | 本机执行方案，将经完整性校验的本地模型权重与推理参数组合并绑定到某项规范能力，由桌面端 Home 管理。 |
 | **Connector** | 由 Runtime 托管在操作系统受保护存储中的云端服务商凭据与端点绑定（API Key、OAuth/订阅型连接器或 OpenAI 兼容端点）。 |
 | **外部执行器（External Executor）** | 登记到 Runtime 的外部本地、局域网或远程推理服务（如 Ollama、ComfyUI），以 `external` 路由供 App 通过标准能力契约消费。 |

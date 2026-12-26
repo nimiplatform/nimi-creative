@@ -61,6 +61,29 @@ export default defineConfig({
 
   markdown: {
     config(md) {
+      // Render the narrow layout before the browser jumps to a section below a long matrix.
+      const openTable = md.renderer.rules.table_open!;
+      md.renderer.rules.table_open = (tokens, index, options, env, renderer) =>
+        tokens[index].attrGet('class')?.includes('capability-table')
+          ? renderer.renderToken(tokens, index, options)
+          : openTable(tokens, index, options, env, renderer);
+      md.core.ruler.after('inline', 'capability-tables', (state) => {
+        if (!/^(?:zh\/)?(?:reference\/capabilities|runtime\/multimodal)\.md$/.test(state.env.relativePath)) return;
+        let labels: string[] = [];
+        let column = 0;
+        state.tokens.forEach((token, i) => {
+          if (token.type === 'table_open') {
+            token.attrJoin('class', 'capability-table stack-small');
+            labels = [];
+          } else if (token.type === 'th_open') {
+            labels.push(state.tokens[i + 1].content.replaceAll('`', ''));
+          } else if (token.type === 'tr_open') {
+            column = 0;
+          } else if (token.type === 'td_open') {
+            token.attrSet('data-heading', labels[column++]);
+          }
+        });
+      });
       // Only published reading links change. Keep the source Markdown exactly as received.
       md.core.ruler.after('inline', 'local-vision', (state) => {
         const rel = state.env?.relativePath || '';

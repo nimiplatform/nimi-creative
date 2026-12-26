@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="746" viewBox="0 0 960 746" role="img" aria-label="29 项统一 AI 能力 · 本地 / 外部 / 云端 · 开放连接网关">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="746" viewBox="0 0 960 746" role="img" aria-label="31 项统一 AI 能力 · 本地 / 外部 / 云端 · 开放连接网关">
   <rect x="1" y="1" width="958" height="744" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
   <text x="22" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="0.06em" fill="#1476D4">NIMI RUNTIME · 统一多模态 AI 能力与开放连接</text>
-  <text x="22" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20.5" font-weight="800" fill="#0F172A">29 项统一 AI 能力 · 本地 / 外部 / 云端 · 开放连接网关</text>
+  <text x="22" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20.5" font-weight="800" fill="#0F172A">31 项统一 AI 能力 · 本地 / 外部 / 云端 · 开放连接网关</text>
 
     <rect x="698" y="40" width="116" height="30" rx="15" fill="#EFF6FF" stroke="#1476D433" stroke-width="1" />
-    <text x="756" y="59.269999999999996" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#1476D4">29 项规范能力</text>
+    <text x="756" y="59.269999999999996" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#1476D4">31 项规范能力</text>
 
     <rect x="824" y="40" width="116" height="30" rx="15" fill="#ECFDF5" stroke="#05966933" stroke-width="1" />
     <text x="882" y="59.269999999999996" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" font-weight="700" fill="#059669">三路自由路由</text>
@@ -21,14 +21,14 @@
 
         <circle cx="38" cy="156" r="3.2" fill="#1476D4" />
         <text x="48" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">多模态理解与写作</text>
-        <text x="48" y="177" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">text.generate（图文音视频/JSON/工具）</text>
+        <text x="48" y="177" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">text.generate（图文音视频/PDF/工具）</text>
 
         <circle cx="38" cy="200" r="3.2" fill="#1476D4" />
-        <text x="48" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">语义向量检索 &amp; 重排</text>
+        <text x="48" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">图文向量与相关性重排</text>
         <text x="48" y="221" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">text.embed · text.rerank</text>
 
         <circle cx="38" cy="244" r="3.2" fill="#1476D4" />
-        <text x="48" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">多选权衡决策</text>
+        <text x="48" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">结构化判定</text>
         <text x="48" y="265" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">text.decide</text>
 
         <circle cx="38" cy="288" r="3.2" fill="#1476D4" />
@@ -41,25 +41,29 @@
       <text x="346" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">图像、文档与视觉</text>
 
     <rect x="570" y="105" width="46" height="24" rx="12" fill="#EFF6FF" />
-    <text x="593" y="121.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#2563EB">8 项</text>
+    <text x="593" y="121.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#2563EB">9 项</text>
 
       <line x1="346" y1="136" x2="614" y2="136" stroke="#F1F5F9" stroke-width="1" />
 
-        <circle cx="350" cy="156" r="3.2" fill="#2563EB" />
-        <text x="360" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">文生图 &amp; 4× 图像超清</text>
-        <text x="360" y="177" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">image.generate · image.upscale</text>
+        <circle cx="350" cy="153" r="3.2" fill="#2563EB" />
+        <text x="360" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">图像生成与放大</text>
+        <text x="360" y="174" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">image.generate · image.upscale</text>
 
-        <circle cx="350" cy="200" r="3.2" fill="#2563EB" />
-        <text x="360" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">人像融合 &amp; 法线贴图</text>
-        <text x="360" y="221" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">image.face_swap · image.normal_map</text>
+        <circle cx="350" cy="188" r="3.2" fill="#2563EB" />
+        <text x="360" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">图像换脸与法线贴图</text>
+        <text x="360" y="209" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">image.face_swap · image.normal_map</text>
 
-        <circle cx="350" cy="244" r="3.2" fill="#2563EB" />
-        <text x="360" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">版面解析 &amp; 本地 OCR</text>
-        <text x="360" y="265" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">document.layout · document.ocr</text>
+        <circle cx="350" cy="223" r="3.2" fill="#2563EB" />
+        <text x="360" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">版面解析 &amp; 本地 OCR</text>
+        <text x="360" y="244" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">document.layout · document.ocr</text>
 
-        <circle cx="350" cy="288" r="3.2" fill="#2563EB" />
-        <text x="360" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">目标定位 &amp; 手部关键点</text>
-        <text x="360" y="309" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="10.2" fill="#64748B">vision.locate · vision.hand_landmarks</text>
+        <circle cx="350" cy="258" r="3.2" fill="#2563EB" />
+        <text x="360" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">目标定位 &amp; 手部关键点</text>
+        <text x="360" y="279" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="10.2" fill="#64748B">vision.locate · vision.hand_landmarks</text>
+
+        <circle cx="350" cy="293" r="3.2" fill="#2563EB" />
+        <text x="360" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">单图重建可驱动头模</text>
+        <text x="360" y="314" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">vision.head_reconstruct</text>
 
 
       <rect x="644" y="92" width="296" height="232" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
@@ -67,25 +71,29 @@
       <text x="658" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">视频生成与处理</text>
 
     <rect x="882" y="105" width="46" height="24" rx="12" fill="#F5F3FF" />
-    <text x="905" y="121.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#7C3AED">5 项</text>
+    <text x="905" y="121.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#7C3AED">6 项</text>
 
       <line x1="658" y1="136" x2="926" y2="136" stroke="#F1F5F9" stroke-width="1" />
 
-        <circle cx="662" cy="156" r="3.2" fill="#7C3AED" />
-        <text x="672" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">视频生成</text>
-        <text x="672" y="177" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">video.generate</text>
+        <circle cx="662" cy="153" r="3.2" fill="#7C3AED" />
+        <text x="672" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">视频生成</text>
+        <text x="672" y="174" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">video.generate</text>
 
-        <circle cx="662" cy="200" r="3.2" fill="#7C3AED" />
-        <text x="672" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">视频超清</text>
-        <text x="672" y="221" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">video.upscale</text>
+        <circle cx="662" cy="188" r="3.2" fill="#7C3AED" />
+        <text x="672" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">视频超清</text>
+        <text x="672" y="209" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">video.upscale</text>
 
-        <circle cx="662" cy="244" r="3.2" fill="#7C3AED" />
-        <text x="672" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">实时视频换脸</text>
-        <text x="672" y="265" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">video.face_swap</text>
+        <circle cx="662" cy="223" r="3.2" fill="#7C3AED" />
+        <text x="672" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">实时视频换脸</text>
+        <text x="672" y="244" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">video.face_swap</text>
 
-        <circle cx="662" cy="288" r="3.2" fill="#7C3AED" />
-        <text x="672" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">视频变换 &amp; 人像驱动</text>
-        <text x="672" y="309" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="10.2" fill="#64748B">video.transform · video.portrait.animate</text>
+        <circle cx="662" cy="258" r="3.2" fill="#7C3AED" />
+        <text x="672" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">视频变换 &amp; 人像驱动</text>
+        <text x="672" y="279" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="10.2" fill="#64748B">video.transform · video.portrait.animate</text>
+
+        <circle cx="662" cy="293" r="3.2" fill="#7C3AED" />
+        <text x="672" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">从视频提取面部动作</text>
+        <text x="672" y="314" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">vision.face_track</text>
 
 
       <rect x="20" y="340" width="608" height="192" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
@@ -103,15 +111,15 @@
         <text x="48" y="427" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">audio.synthesize · audio.transcribe</text>
 
         <circle cx="38" cy="450" r="3.2" fill="#059669" />
-        <text x="48" y="454" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">音色克隆 &amp; 声纹向量</text>
+        <text x="48" y="454" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">创建音色与说话人向量</text>
         <text x="48" y="471" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">voice.create · audio.speaker.embed</text>
 
         <circle cx="38" cy="494" r="3.2" fill="#059669" />
-        <text x="48" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">人声与伴奏分离</text>
+        <text x="48" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">人声、伴奏与可选乐器分轨</text>
         <text x="48" y="515" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">audio.separate</text>
 
         <circle cx="312" cy="406" r="3.2" fill="#059669" />
-        <text x="322" y="410" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">歌声 / 音色转换</text>
+        <text x="322" y="410" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">歌声音色转换</text>
         <text x="322" y="427" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">audio.voice.convert</text>
 
         <circle cx="312" cy="450" r="3.2" fill="#059669" />
@@ -119,7 +127,7 @@
         <text x="322" y="471" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="10.4" fill="#64748B">audio.sound_effect.generate · music.generate</text>
 
         <circle cx="312" cy="494" r="3.2" fill="#059669" />
-        <text x="322" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">音频自动扒谱转 MIDI</text>
+        <text x="322" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">扒谱与音符时间估算</text>
         <text x="322" y="515" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">music.transcribe</text>
 
 
@@ -133,11 +141,11 @@
       <line x1="658" y1="384" x2="926" y2="384" stroke="#F1F5F9" stroke-width="1" />
 
         <circle cx="664" cy="406" r="3.2" fill="#0D9488" />
-        <text x="675" y="410" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">低延迟双工实时语音</text>
+        <text x="675" y="410" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">实时文字、语音与可选视觉输出</text>
         <text x="675" y="427" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">realtime.interact</text>
 
         <circle cx="664" cy="450" r="3.2" fill="#0D9488" />
-        <text x="675" y="454" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">世界生成</text>
+        <text x="675" y="454" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">三维场景生成</text>
         <text x="675" y="471" font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace" font-size="11.2" fill="#64748B">world.generate</text>
 
       <rect x="658" y="492" width="268" height="28" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />

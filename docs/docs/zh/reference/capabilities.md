@@ -8,40 +8,82 @@
 
 ## 能力 ID 与执行方式
 
-| 能力 ID | 分类 | 常见输入 | 预期输出 | 执行模式 | 默认数据流向 | 相关指南 |
-| --- | --- | --- | --- | --- | --- | --- |
-| `text.generate` | 文本（`chat`） | 对话消息、系统提示、可选工具定义、图片与推理参数 | 流式或完整文本 / 工具调用 | 对话轮次（`streamTurn` / `scenario.execute`） | 本地或云端 | [第一次 AI 调用](/zh/sdk/first-ai-call)、[工具与结构化输出](/zh/sdk/tools-and-structured) |
-| `text.annotate` | 文本（`chat`） | 原始文本与标注结构/任务说明 | 结构化文本标注或标签 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [Runtime 客户端](/zh/sdk/runtime-client) |
-| `text.decide` | 文本（`chat`） | 上下文与有限决策选项/判定准则 | 结构化分类或路由决策 | 同步 Scenario（仅 `ai.scenario.execute`，`scenarioJobs` 会拒绝） | 本地或云端 | [工具与结构化输出](/zh/sdk/tools-and-structured) |
-| `text.embed` | 向量（`embed`） | 一条或多条文本输入（受支持模型亦接受 `imageArtifactIds`） | 稠密浮点向量数组 | 同步 Scenario（仅 `ai.scenario.execute`，`scenarioJobs` 会拒绝） | 本地或云端 | [工具与结构化输出](/zh/sdk/tools-and-structured) |
-| `text.rerank` | 向量（`embed`） | 查询语句与候选文本片段 | 按相关性重排的候选与打分 | 同步 Scenario（仅 `ai.scenario.execute`，`scenarioJobs` 会拒绝） | 本地或云端 | [工具与结构化输出](/zh/sdk/tools-and-structured) |
-| `audio.synthesize` | 语音（`tts`） | 文本、预设或自定义音色资产 ID、语速/格式 | 合成后的音频资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [语音资产生命周期](/zh/runtime/voice-asset-lifecycle) |
-| `voice.create` | 语音（`tts`） | 参考音频资产或目标音色文字描述 | 可复用的持久化自定义音色资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [语音资产生命周期](/zh/runtime/voice-asset-lifecycle) |
-| `audio.transcribe` | 语音（`stt`） | 音频资产（`ref`）及可选语言提示 | 转写文本与分段时间戳 | 异步任务（`scenarioJobs`） | 本地或云端 | [多模态](/zh/runtime/multimodal) |
-| `audio.speaker.embed` | 语音（`stt`） | 人声音频资产 | 说话人声纹向量 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `audio.separate` | 音乐与音频（`music`） | 混合音轨音频资产 | 分离出的人声与伴奏分轨资产（`job.audioSeparation.{vocalsArtifactId, backgroundArtifactId}`） | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `music.generate` | 音乐与音频（`music`） | 提示词、可选歌词/风格/时长参数 | 生成的音乐音频资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [多模态](/zh/runtime/multimodal) |
-| `music.transcribe` | 音乐与音频（`music`） | 音乐音频资产 | 结构化乐谱 / MIDI 转谱结果 | 异步任务（`scenarioJobs`） | 仅本地 | [多模态](/zh/runtime/multimodal) |
-| `audio.voice.convert` | 音乐与音频（`music`） | 源人声音频与目标音色参考 | 音色转换后的音频资产 | 异步任务（`scenarioJobs`） | 仅本地 | [多模态](/zh/runtime/multimodal) |
-| `audio.sound_effect.generate` | 音乐与音频（`music`） | 文本提示词与时长参数 | 生成的音效音频资产 | 异步任务（`scenarioJobs`） | 按所选路由云端执行 | [多模态](/zh/runtime/multimodal) |
-| `image.generate` | 图像（`image`） | 提示词、可选 `inputs[]`（`reference` / `control` 资产）、尺寸与种子 | 生成或编辑后的图像资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [多模态](/zh/runtime/multimodal) |
-| `image.upscale` | 图像（`image`） | 源图像资产与倍率（`2x` / `4x`） | 超分放大后的图像资产 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [本地模型](/zh/runtime/local-models) |
-| `image.face_swap` | 图像（`image`） | 源人脸图像与目标图像资产 | 换脸后的图像资产 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `image.normal_map` | 图像（`image`） | 输入图像资产 | 表面法线贴图资产 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `document.layout` | 文档与视觉（`image`） | 文档页面图像资产 | 版面区域边框与结构分类 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `document.ocr` | 文档与视觉（`image`） | 文档或场景图像资产 | 识别出的文本块与坐标 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `vision.locate` | 文档与视觉（`image`） | 图像资产与目标对象提示 | 目标检测边框与空间坐标 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `vision.hand_landmarks` | 文档与视觉（`image`） | 图像资产 | 手部关键点坐标 | 异步任务（`scenarioJobs`） | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `video.generate` | 视频（`video`） | 提示词、可选首尾帧/参考输入、时长与画幅 | 生成的视频资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [多模态](/zh/runtime/multimodal) |
-| `video.transform` | 视频（`video`） | 源视频/帧与风格或变换提示 | 变换后的视频资产或会话帧流 | 任务与视频会话 | 按所选路由云端执行 | [多模态](/zh/runtime/multimodal) |
-| `video.portrait.animate` | 视频（`video`） | 人像图片与驱动动作/音频输入 | 驱动后的人像视频或会话帧流 | 任务与视频会话 | 按所选路由云端执行 | [多模态](/zh/runtime/multimodal) |
-| `video.face_swap` | 视频（`video`） | 源人脸图像与目标视频/帧 | 换脸后的视频资产或会话帧流 | 任务与视频会话 | 按所选路由本地执行 | [多模态](/zh/runtime/multimodal) |
-| `video.upscale` | 视频（`video`） | 源视频资产与 `scale`（本地 `2x` / `4x`），或 HTTPS 视频 URL 与 `targetResolution`（云端） | 超分放大后的视频资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [多模态](/zh/runtime/multimodal)、[本地模型](/zh/runtime/local-models) |
-| `world.generate` | 世界（`world`） | 场景提示词或空间参考输入 | 生成的 3D / 世界资产 | 异步任务（`scenarioJobs`） | 本地或云端 | [多模态](/zh/runtime/multimodal) |
-| `realtime.interact` | 实时交互（`realtime`） | 双向实时音频/文本/控制会话事件 | 低延迟流式音频或文本回复（`ai.realtime`） | 实时会话 | 本地或云端 | [流式与会话](/zh/runtime/streaming) |
+当前源码目录有 **31 项能力**。其中 4 项可同步调用，26 项可提交为异步任务，另有 1 项实时交互。流式文本和部分视频会话复用相同的能力 ID。
+
+**接入前核对版本。** 本站示例锁定的 `@nimiplatform/sdk` 0.27.1 尚未声明 `vision.head_reconstruct` 和 `vision.face_track` 两种任务。使用前请检查项目的 App 工具、SDK、目标 Runtime 和本机模型是否都支持。见[两项任务的硬件与输入要求](/zh/runtime/multimodal#face-motion)。
+
+下表列出内置路由。同步调用使用 `client.ai.scenario.execute`，异步任务使用 `client.ai.scenarioJobs.submit`。每种模型支持的输入与可选结果可能不同。
+
+### 文本、决策与检索 {#text}
+
+[对话与工具调用](/zh/sdk/first-ai-call)可流式返回。向量、重排与决策用[同步调用](/zh/sdk/tools-and-structured)，语言学标注用[异步任务](/zh/sdk/runtime-client)。
+
+| 能力 ID | 输入 | 结果 | 调用与路由 |
+| --- | --- | --- | --- |
+| `text.generate` | 对话消息与可选工具。模型支持时可附图片、音频、视频或 PDF 原件 | 文本、结构化结果或工具调用 | 同步或流式 · 本地或云端 |
+| `text.annotate` | 同一种语言的一批文本 | 分词、原文位置、分句、词性和依存关系 | 任务 · 本地 |
+| `text.decide` | 共用的文本、JSON 或受支持的媒体，以及一组问题 | 选项概率、为真的概率或分级评分（依实现而定）。本地 Laya 支持单选和布尔判定 | 同步 · 本地或云端 |
+| `text.embed` | 一批文本，或在支持图像的模型上提交一批图片 | 每项一个向量，另附向量空间 `spaceId` | 同步 · 本地或云端 |
+| `text.rerank` | 文字查询与一批候选文本，或在支持图像的模型上提交一批候选图片 | 按相关性降序排列的分数及原始下标 | 同步 · 本地或云端 |
+
+### 语音、音色与音乐 {#audio}
+
+以下各项均为[异步媒体任务](/zh/runtime/multimodal)。想用同一自定义音色朗读下一段，请保留[音色资产 ID](/zh/runtime/voice-asset-lifecycle)。
+
+| 能力 ID | 输入 | 结果 | 调用与路由 |
+| --- | --- | --- | --- |
+| `audio.synthesize` | 文本、预置或自定义音色及音频参数 | 朗读音频，可选词级或字级时间对齐 | 任务 · 本地或云端 |
+| `voice.create` | 参考音频，或音色描述与试听文案 | 可供兼容语音合成模型复用的音色资产 | 任务 · 本地或云端 |
+| `audio.transcribe` | 录音，可选语言提示、时间戳或说话人分段 | 转写文本或无语音状态。支持时可返回词级时间和各说话人的发言区间 | 任务 · 本地或云端 |
+| `audio.speaker.embed` | 一段简短语音 | 说话人向量，可在相同表示空间内比较 | 任务 · 本地 |
+| `audio.separate` | 一段混音 | 默认分离人声和伴奏两轨，可按模型支持情况另取鼓、贝斯等乐器分轨 | 任务 · 本地 |
+| `music.generate` | 提示词，可附歌词和模型支持的音频、视频或乐谱参考 | 音乐混音，支持时可另取乐谱 | 任务 · 本地或云端 |
+| `music.transcribe` | 录音或指定片段、所需声部与格式 | 估算的 ABC 乐谱、MIDI 或音符时间轴，附完整性状态 | 任务 · 仅本地 |
+| `audio.voice.convert` | 歌唱人声、目标音色和可选移调量 | 更换音色后的歌声轨 | 任务 · 仅本地 |
+| `audio.sound_effect.generate` | 音效描述，可指定时长、循环意图或时间提示 | 可播放的音效 | 任务 · 云端 |
+
+### 图像、文档与视觉 {#vision}
+
+[媒体任务](/zh/runtime/multimodal)可以返回文件或结构化数据。要区分页面区域用版面分析，要读取文字用 OCR。
+
+| 能力 ID | 输入 | 结果 | 调用与路由 |
+| --- | --- | --- | --- |
+| `image.generate` | 提示词，支持时可加参考图、控制图或蒙版 | 生成或编辑后的图片 | 任务 · 本地或云端 |
+| `image.upscale` | PNG 或 JPEG，指定 2 倍或 4 倍 | 放大后的 PNG | 任务 · 本地 |
+| `image.face_swap` | 单人参考脸与目标图片 | 替换目标人脸后的图片 | 任务 · 本地 |
+| `image.normal_map` | 纹理照片，可选 OpenGL 或 DirectX 约定与强度 | 与原图像素对齐的切线空间法线贴图 | 任务 · 本地 |
+| `document.layout` | 单页文档图像 | 区域类别、归一化边框与置信度 | 任务 · 本地 |
+| `document.ocr` | 单页文档图像与识别语言 | 按阅读顺序排列的词、位置及所属文本块与行 | 任务 · 本地 |
+| `vision.locate` | 图像、目标描述与定位方式 | 符合描述的目标框或点位 | 任务 · 本地 |
+| `vision.hand_landmarks` | 单张静态图片 | 按手分组的手腕和手指关节坐标 | 任务 · 本地 |
+| `vision.head_reconstruct` | 一张 JPEG 或 PNG 人像，Windows x64 CPU | 可驱动的 GLB 三维头模，含 68 个表情目标 | 任务 · 本地 |
+
+### 视频与面部动作 {#video}
+
+需要完整文件时提交[异步任务](/zh/runtime/multimodal)。摄像头画面、实时语音驱动或逐帧处理，可按能力选择[实时会话](/zh/runtime/streaming)。
+
+| 能力 ID | 输入 | 结果 | 调用与路由 |
+| --- | --- | --- | --- |
+| `video.generate` | 提示词，按模式选填首帧、首尾帧或参考素材 | 生成的视频 | 任务 · 本地或云端 |
+| `video.transform` | 源视频与变换方式，可选风格迁移、虚拟试穿、主体替换、背景替换或口型同步 | 保留原动作和时间轴的视频。摄像头会话支持前四种变换 | 任务或会话 · 云端 |
+| `video.portrait.animate` | 单张人像和驱动语音，可附文字、参考图或定时动作 | 口播人像视频或实时画面 | 任务或会话 · 云端 |
+| `video.face_swap` | 参考脸与目标视频，指定无人脸帧处理方式。也可实时逐帧提交 | 换脸视频及帧统计，或会话中的逐帧结果 | 任务或会话 · 本地 |
+| `video.upscale` | 本地 MP4 与 2 倍或 4 倍倍率，或云端可访问的 HTTPS 视频地址与目标分辨率 | 放大后的视频 | 任务 · 本地或云端 |
+| `vision.face_track` | 单人短视频 MP4，Windows x64 与 NVIDIA 显卡 | 按原时间戳记录 68 个表情权重、头部和双眼旋转的 JSON 轨迹，另附跟踪统计 | 任务 · 本地 |
+
+### 实时交互与三维世界 {#live}
+
+要对话就开[实时会话](/zh/runtime/streaming)，要保留生成的场景就提交[异步任务](/zh/runtime/multimodal)。
+
+| 能力 ID | 输入 | 结果 | 调用与路由 |
+| --- | --- | --- | --- |
+| `realtime.interact` | 实时文字、音频和轮次控制 | 文字和音频事件。支持的托管对话还可协商视觉输出 | 会话 · 本地或云端 |
+| `world.generate` | 场景描述，或支持的参考图、360° 全景图 | 可保存的三维场景资产，实际比例和地面位置可能尚未标定 | 任务 · 云端¹ |
+
+¹ 能力目录允许本地或云端。当前列出的世界生成服务是云端的 `spaitial` 和 `worldlabs`，上传参考图前请确认服务商。
 
 > [!NOTE] 外部执行器路由（`external`）
-> 上表“默认数据流向”列描述的是内置本地 Loadout 与云端 Connector 路径。若槽位的 `allowed_routes` 允许 `external`，且用户选择了已登记的[外部执行器](/zh/runtime/connectors-and-providers)（如本机或局域网中的 Ollama、ComfyUI），请求数据会直接发往该外部执行器端点。
+> 若所选能力支持外部执行器，槽位的 `allowed_routes` 允许 `external`，且用户选择了已登记的[外部执行器](/zh/runtime/connectors-and-providers)（如本机或局域网中的 Ollama、ComfyUI），请求数据会直接发往该外部执行器端点。
 
 ## 在 `nimi.app.yaml` 中声明槽位
 

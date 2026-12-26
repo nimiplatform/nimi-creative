@@ -71,7 +71,7 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
         : previewFrame.getByRole('button', { name: surface === 'apps' ? '应用' : '首页', exact: true })
     await press(previewNav('apps'))
     await previewFrame.locator('.demo-apps-workspace').waitFor()
-    // Homepage embeds the interactive 20-capability #lab below #apps-showcase; scrolling into view
+    // Homepage embeds the interactive #lab below #apps-showcase; scrolling into view
     // auto-mounts iframe.live + [data-option="vision.locate"] with zero clicks required.
     const homeLab = p.locator('#lab [data-lab]')
     await homeLab.scrollIntoViewIfNeeded()
@@ -337,12 +337,16 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
   await test('lab', async () => {
     await go('zh/platform/#lab')
     const lab = p.frameLocator('.lab-frame iframe')
+    await lab.locator('[data-sample="vision.head_reconstruct"]').waitFor()
+    await click('[data-sample-key="vision.locate"]')
     await press(lab.getByText('玳瑁眼镜', { exact: true }))
     assert.match(await lab.locator('.platform-locate-readout').innerText(), /0.729/)
     await click('[data-zoom-lab]')
     assert.equal(await p.evaluate(() => document.body.classList.contains('lab-expanded')), true)
     assert.match(await lab.locator('.platform-locate-readout').innerText(), /0.729/)
-    await click('[data-lab] [data-option]')
+    // Use a capability that actually has both model and provider options.
+    await click('[data-cap-tab="text"]')
+    await click('[data-lab] [data-option="text.generate"]')
     await wait('#model-drawer[open]')
     assert.deepEqual(
       await p.locator('#model-drawer').evaluate((d) => ({ open: d.open, inert: d.inert })),
@@ -358,24 +362,25 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     assert.equal(await p.evaluate(() => document.body.classList.contains('lab-expanded')), true)
     await click('[data-zoom-lab]')
     assert.equal(await p.evaluate(() => document.body.classList.contains('lab-expanded')), false)
+    await click('[data-cap-tab="image"]')
     await click('[data-sample-key="image.upscale"]')
     await lab.locator('input[type=range]').press('End')
     assert.equal(await lab.locator('input[type=range]').inputValue(), '94')
-    if (mobile) await click('[data-cap-tab="video"]')
+    await click('[data-cap-tab="video"]')
     await click('[data-sample-key="video.face_swap"]')
-    await press(lab.locator('.frame-change'))
-    await lab.locator('input[type=range]').press('Home')
-    assert.equal(await lab.locator('input[type=range]').inputValue(), '6')
-    if (mobile) await click('[data-cap-tab="music"]')
+    await press(lab.locator('[data-film=paired] .nm-tabs button'))
+    await lab.locator('.nm-wipe').press('Home')
+    assert.equal(await lab.locator('.nm-wipe').inputValue(), '0')
+    await click('[data-cap-tab="music"]')
     await click('[data-sample-key="audio.separate"]')
-    await press(lab.locator('.signal button'))
-    assert.equal(await lab.locator('.signal button').first().getAttribute('aria-pressed'), 'false')
+    await press(lab.locator('.nm-mixer button'))
+    assert.equal(await lab.locator('.nm-mixer button').first().getAttribute('aria-pressed'), 'false')
     await click('.change-lang')
     await awaitURL(/en\/platform\/\?sample=audio\.separate/)
-    await lab.locator('.signal button').first().waitFor()
+    await lab.locator('.nm-mixer button').first().waitFor()
     if (!mobile) {
       // Desktop /zh/platform/ (no #lab hash) places [data-lab] above the fold and auto-mounts
-      // vision.locate without manual scrolling.
+      // the 3D head without manual scrolling.
       await go('zh/platform/')
       assert.equal(await p.evaluate(() => window.scrollY), 0)
       assert.equal(
@@ -387,8 +392,8 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
         box && box.y < 360,
         'Expected [data-lab] above the fold on /zh/platform/, got ' + JSON.stringify(box),
       )
-      await p.locator('[data-lab] [data-option="vision.locate"]').waitFor()
-      await lab.locator('[data-sample="vision.locate"]').waitFor()
+      await p.locator('[data-lab] [data-option="vision.head_reconstruct"]').waitFor()
+      await lab.locator('[data-sample="vision.head_reconstruct"]').waitFor()
       assert.equal(await p.evaluate(() => window.scrollY), 0)
     }
   })
@@ -408,7 +413,7 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     await click('.slot-clear')
     assert.equal(await known.isChecked(), false)
     await click('.slot-options input[value="text.generate"]')
-    await check('.matches', /自然朗读/)
+    await check('.matches', /语音合成/)
     const fit = (await file(() => click('[data-save-fit]'))).toString()
     assert.match(fit, /\[x\].*text.generate/)
     assert.match(fit, /\[ \].*audio.synthesize/)

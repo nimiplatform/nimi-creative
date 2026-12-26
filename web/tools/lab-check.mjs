@@ -1,11 +1,13 @@
+import { exerciseSample } from './lab-actions.mjs'
 import { chromium } from 'playwright'
 import fs from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const base = process.env.BASE_URL || 'http://localhost:4414'
 const { capabilities } = JSON.parse(await fs.readFile('engine/preview-map.json'))
+const groups = JSON.parse(await fs.readFile('content/capability-groups.json'))
 const folder = 'output/lab'
 await fs.mkdir(folder, { recursive: true })
-const b = await chromium.launch()
+const b = await chromium.launch({ executablePath: process.env.EXE })
 const records = []
 try {
   await Promise.all(
@@ -58,6 +60,47 @@ try {
       await p.close()
     }),
   )
+  for (const [lang, width] of [
+    ['zh', 1360],
+    ['en', 390],
+  ]) {
+    const p = await b.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
+    const errors = []
+    p.on('pageerror', (error) => errors.push(error.message))
+    p.setDefaultTimeout(6000)
+    try {
+      await p.goto(base + '/' + lang + '/platform/#lab')
+      const lab = p.locator('[data-lab]')
+      const frame = lab.frameLocator('iframe')
+      for (const group of groups) {
+        await lab.locator('[data-cap-tab="' + group.id + '"]').click()
+        for (const id of group.keys) {
+          await lab.locator('[data-sample-key="' + id + '"]').click()
+          await frame.locator('[data-sample="' + id + '"]').waitFor()
+          assert.equal(new URL(p.url()).searchParams.get('sample'), id)
+          await exerciseSample(lab, id)
+          await lab.locator('[data-option="' + id + '"]').click()
+          const drawer = p.locator('#model-drawer[open]')
+          assert.equal(await drawer.locator('code').innerText(), id)
+          assert.doesNotMatch(await drawer.innerText(), /(?:本地模型|Local models) 0\b/)
+          if (id === 'text.rerank' || id === 'text.decide') {
+            assert.match(await drawer.locator('.model-hint').innerText(), /Laya|llama\.cpp/)
+            await drawer.locator('[data-list="providers"]').click()
+            assert.ok(await drawer.locator('[role="listitem"]').count())
+          }
+          await drawer.locator('[data-model-close]').click()
+          assert.equal(
+            await p.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+            false,
+            id,
+          )
+        }
+      }
+      assert.deepEqual(errors, [])
+    } finally {
+      await p.close()
+    }
+  }
   for (const lang of ['zh', 'en']) {
     const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
     try {
@@ -101,4 +144,9 @@ const bad = records.filter(
   (r) => r.issues.length || r.overflow > 2 || (r.width >= 600 && r.verticalOverflow > 2),
 )
 assert.equal(bad.length, 0, JSON.stringify(bad, null, 2))
-console.log(records.length, 'passed')
+console.log(
+  records.length,
+  'layout checks passed, plus',
+  Object.keys(capabilities).length,
+  'sample and setup journeys per language',
+)

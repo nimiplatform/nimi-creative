@@ -288,7 +288,7 @@
   background: #fbf8f1;
 }
 .cap-tabs {
-  display: none;
+  display: flex;
   flex-wrap: wrap;
   gap: 6px;
   padding: 10px 14px;
@@ -321,105 +321,34 @@
 .cap-tabs button[aria-pressed='true'] b {
   opacity: 0.85;
 }
-.cap-board {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
 .cap-group {
-  padding: 8px 11px 9px;
-  border-right: 1px solid #14141d18;
-  min-width: 0;
-  transition: background-color var(--dur-fast) var(--ease-detent);
-}
-.cap-group:last-child {
-  border-right: 0;
+  display: none;
+  padding: 12px 14px;
+  background: var(--paper);
 }
 .cap-group.is-active {
-  background: #f3eeff;
-}
-.cap-group-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 4px;
-  padding-inline: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #5d564c;
-  letter-spacing: 0.02em;
-}
-.cap-group.is-active .cap-group-head {
-  color: #2f246d;
-}
-.cap-group-head b {
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 99px;
-  background: #14141d12;
-  font-weight: 700;
-}
-.cap-group.is-active .cap-group-head b {
-  background: #2f246d1c;
-  color: #2f246d;
+  display: block;
 }
 .cap-group-list {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.cap-group-list button {
-  width: 100%;
-  text-align: left;
-  font-size: 13px;
-  line-height: 1.28;
-  padding: 4.5px 8px;
-  border-radius: 8px;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition:
-    background-color var(--dur-fast) var(--ease-detent),
-    color var(--dur-fast) var(--ease-detent);
-}
-.cap-group-list button:hover {
-  background: #e6e0ff;
-}
-.cap-group-list button[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 650;
-}
-.lab-expanded .cap-tabs {
-  display: flex;
-  padding: 8px 16px;
-}
-.lab-expanded .cap-board {
-  display: block;
-}
-.lab-expanded .cap-group {
-  display: none;
-  border-right: 0;
-  padding: 8px 16px;
-  background: transparent;
-}
-.lab-expanded .cap-group.is-active {
-  display: block;
-  background: transparent;
-}
-.lab-expanded .cap-group-head {
-  display: none;
-}
-.lab-expanded .cap-group-list {
-  flex-direction: row;
   flex-wrap: wrap;
   gap: 6px;
 }
-.lab-expanded .cap-group-list button {
-  width: auto;
-  border-radius: 99px;
-  padding: 5px 12px;
+.cap-group-list button {
+  padding: 7px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  background: #efeaff;
+  border-radius: 9px;
+}
+.cap-group-list button:hover {
+  background: #e0d6ff;
+}
+.cap-group-list button[aria-pressed='true'] {
+  background: #413080;
+  color: #fff;
 }
 .instrument-body {
   display: grid;
@@ -1148,50 +1077,8 @@ body.lab-expanded {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 38px 23px;
   }
-  .cap-group {
-    padding: 10px 9px 11px;
-  }
-  .cap-group-list button {
-    font-size: 12.5px;
-    padding: 5px 7px;
-  }
 }
 @media (max-width: 950px) {
-  .cap-tabs {
-    display: flex;
-  }
-  .cap-board {
-    display: block;
-  }
-  .cap-group {
-    display: none;
-    border-right: 0;
-    padding: 10px 14px 12px;
-    background: transparent;
-  }
-  .cap-group.is-active {
-    display: block;
-    background: transparent;
-  }
-  .cap-group-head {
-    display: none;
-  }
-  .cap-group-list {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .cap-group-list button {
-    width: auto;
-    border-radius: 99px;
-    padding: 6px 12px;
-    font-size: 13.5px;
-    background: #f0ebe1;
-  }
-  .cap-group-list button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--paper);
-  }
   .instrument-body {
     grid-template-columns: 1fr;
   }
@@ -2361,4 +2248,34 @@ body:has(.tray:not([hidden])) .jump-filter {
   .lab-expanded .lab-words button {
     white-space: nowrap;
   }
+}
+
+/* Keep playback controls in view when the expanded lab has little vertical space. */
+@media (max-width: 950px) {
+  .lab-expanded .instrument-picks {flex: none}
+  .lab-expanded :is(.cap-tabs, .cap-group-list) {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+    overscroll-behavior-inline: contain;
+  }
+  .lab-expanded .cap-group {padding: 5px 9px}
+  .lab-expanded .cap-tabs {padding: 6px 9px}
+  .lab-expanded .instrument-picks button {flex: none; white-space: nowrap; min-height: 34px}
+  .lab-expanded .instrument-body {min-height: 0; min-width: 0}
+}
+@media (max-width: 540px) and (max-height: 640px) {
+  .lab-expanded .lab-words .options-link {display:none}
+  .lab-expanded .lab-words {padding:6px 10px}
+  .lab-expanded .lab-words h3 {font-size:14px}
+  .lab-expanded .lab-words .actions {gap:8px}
+}
+@media (min-width: 541px) and (max-width: 950px) and (max-height: 500px) {
+  .lab-expanded .instrument {display:grid; grid-template-columns:160px 1fr; grid-template-rows:1fr}
+  .lab-expanded .instrument-picks {height:100dvh; overflow:auto; border-right:1px solid}
+  .lab-expanded :is(.cap-tabs,.cap-group-list) {flex-flow:column; gap:4px}
+  .lab-expanded .instrument-picks button {white-space:normal;text-align:left;font-size:12px;min-height:28px}
+  .lab-expanded .lab-words {padding:6px 10px;}
+  .lab-expanded .lab-words :is(h3,.options-link,[data-copy]) {display:none}
+  .lab-expanded .lab-words .actions {width:100%; justify-content:space-between}
 }

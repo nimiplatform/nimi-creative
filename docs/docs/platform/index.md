@@ -10,7 +10,7 @@ Nimi is a user-controlled, cross-terminal AI foundation delivered today from you
 
 | What you want | What to use | What stays separate |
 | --- | --- | --- |
-| Use multimodal models the person already configured | Declare required capabilities in [an AI slot](/sdk/ai-config-surface) across [29 canonical capabilities](/reference/capabilities) (text, image upscale, OCR, video, speech, music, and realtime audio). | Your app keeps its settings. Runtime handles credentials and enforces allowed routes, including `local_only`. |
+| Use the models a person has configured | Choose from [31 capabilities in the source catalog](/reference/capabilities), such as reading documents, generating media or tracking facial motion. Declare the ID in [an AI slot](/sdk/ai-config-surface). | Your app keeps its settings. Runtime handles credentials and enforces allowed routes, including `local_only`. |
 | Use external services or offer an operation | [Integrations](/runtime/integrations) bring peer app operations, external MCP tools, and messaging channels (WeChat, Feishu, Telegram, etc.) into one unified discovery and grant model. | Providers control their own business objects, enforce caller isolation via `consumerRef`, and must be online to handle calls. |
 | Invite a familiar companion into a task | [Agent Work](/platform/agents) lets an app supply instructions, sources and tools to a selected LocalAgent. | The app owns the workflow. Work access alone never grants the chat transcript. |
 | Return to an item in another app | Publish an [activity](/runtime/integrations) with an object reference. The source app confirms whether it can open the item. | A notification gives no access to the source app’s private storage. Opening the item does not restart a task. |

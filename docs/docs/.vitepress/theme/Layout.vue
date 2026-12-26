@@ -66,7 +66,7 @@ async function share() {
   }, 2000);
 }
 function tables() {
-  document.querySelectorAll<HTMLTableElement>('.vp-doc table').forEach((table) => {
+  document.querySelectorAll<HTMLTableElement>('.vp-doc table:not(.capability-table)').forEach((table) => {
     const labels = Array.from(
       table.tHead?.rows[0]?.cells || [],
       (cell) => cell.textContent?.trim() || '',
@@ -89,7 +89,7 @@ let outlineObserver: MutationObserver | undefined;
 function settleReference() {
   const hash = location.hash;
   if (!/^#[a-z0-9-]+$/.test(hash)) return;
-  const target = document.querySelector<HTMLElement>('.philosophy-reader .vp-doc ' + hash);
+  const target = document.querySelector<HTMLElement>('.philosophy-reader .vp-doc ' + hash + ', .vp-doc:has(.capability-table) ' + hash);
   if (!target) return;
   const controller = new AbortController();
   const stop = () => controller.abort();
@@ -112,7 +112,6 @@ function followPrinciple() {
   const outline = document.querySelector('.philosophy-reader .VPDocAsideOutline');
   const pane = outline?.closest<HTMLElement>('.aside-container');
   if (!outline || !pane) return;
-  settleReference();
   const reveal = () => {
     const link = outline.querySelector('a.active');
     if (!link || !pane.clientHeight) return;
@@ -133,6 +132,7 @@ function followPrinciple() {
 onMounted(() => {
   followPrinciple();
   tables();
+  settleReference();
   sync();
   window.addEventListener('hashchange', sync);
   document.addEventListener('click', localeLink, true);
@@ -151,6 +151,7 @@ watch(
       sync();
       followPrinciple();
       tables();
+      settleReference();
     });
   },
 );

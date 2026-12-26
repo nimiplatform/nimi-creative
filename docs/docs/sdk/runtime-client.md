@@ -12,23 +12,20 @@ Ordinary Apps receive `shell.scope.client` (`NimiAppRuntimeClient`) from `@nimip
 
 ### Capability dispatch map and Scenario Jobs
 
-`client.ai` dispatches all 29 platform capability contracts across five surfaces (see [Capabilities Reference](/reference/capabilities) for the full contract table):
+Start with the [31 capabilities in the source catalog](/reference/capabilities), then choose a `client.ai` method below. The `@nimiplatform/sdk` 0.27.1 types used in these examples omit `vision-head-reconstruct` and `vision-face-track`. Check the SDK and target Runtime versions before using either job.
 
 | Surface | Covers | Method |
 | --- | --- | --- |
 | **Streaming text** | Multi-turn chat, reasoning summaries, tool calls, JSON Schema | `createNimiLocalAppTextModel(client.ai, { slotId })` / `client.ai.text.streamTurn` |
 | **Synchronous scenarios (4)** | `text-generate`, `text-embed`, `text-rerank`, `text-decide` | `client.ai.scenario.execute(...)` |
-| **Durable Scenario Jobs (24)** | Image/video/audio/music generation, upscaling, face swap, OCR/layout, vision locate/landmarks/normal map, `world-generate`, `voice-create`, `text-annotate` | `client.ai.scenarioJobs.{submit,lookupSubmission,subscribe,get,cancel}` |
-| **Bidirectional realtime** | `realtime.interact` low-latency audio/text sessions | `client.ai.realtime.*` |
-| **Visual & video sessions** | Stateful visual streams and native Desktop frame pipelines | `client.ai.visualSessions.*` (portable) · `client.ai.videoSessions.*` (native Desktop only) |
+| **Durable Scenario Jobs (26 in source)** | Text annotation, document recognition, media generation and editing, head reconstruction, facial motion tracking and 3D worlds | `client.ai.scenarioJobs.{submit,lookupSubmission,subscribe,get,cancel}` |
+| **Bidirectional realtime** | `realtime.interact` for text and audio. Hosted conversation can also negotiate visual output. | `client.ai.realtime.*` |
+| **Visual & video sessions** | Portrait animation, camera transforms and hosted conversation. Frame-by-frame face swap requires native Desktop. | `client.ai.visualSessions.*` (portable) · `client.ai.videoSessions.*` (native Desktop only) |
 
 When submitting async media Scenario Jobs:
 
 1. **Upload source bytes as Artifacts**: call `client.ai.artifacts.uploadStream({ body, mimeType })` and pass the returned `artifactId` rather than a local filesystem path.
-2. **Match the job's declared input shape**:
-   - **Unified `inputs[]` (`NimiMediaInputItem`)** — used by `image-generate` (optional `control` / `reference` / `mask`), `image-upscale`, `video-generate`, `video-upscale`, `video-transform`, `video-portrait-animate`, `speech-synthesize`, `speech-transcribe`, `audio-speaker-embed`, `audio-separate`, and reference-audio `voice-create`.
-   - **Dedicated top-level artifact fields** — used by `image-face-swap`, `video-face-swap`, `document-layout`, `document-ocr`, `vision-hand-landmarks`, `image-normal-map`, `vision-locate`, `world-generate`, `music-generate`, `music-transcribe`, and `audio-voice-convert` (see the [all-24 Scenario Job matrix](/runtime/multimodal)).
-   - **Text/prompt-only specs** — `sound-effect-generate` and `text-annotate`.
+2. **Match the input to the job.** Check the [26 job types and their inputs](/runtime/multimodal#jobs). For example, `vision-head-reconstruct` and `vision-face-track` each take one `source` in `inputs[]`. `document-ocr` takes a top-level `imageArtifactId`, while `text-annotate` takes a language and texts.
 3. **Persist IDs and adopt outputs**: save `clientSubmissionId` before `submit` and save `jobId` afterward so you can reconcile across disconnects with `lookupSubmission` / `get`, cancel explicitly via `cancel(jobId, reason)`, and save large outputs via `client.storage.assets.adoptArtifact`:
 
 <<< ../../examples/sdk/09-media-jobs.ts#upscale

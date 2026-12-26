@@ -12,23 +12,20 @@
 
 ### 能力分发总表与异步 Scenario Job
 
-`client.ai` 通过五组接口覆盖全部 29 项平台能力契约（完整契约清单见[能力目录参考](/zh/reference/capabilities)）：
+先从[源码目录的 31 项能力](/zh/reference/capabilities)中选择任务，再按下表确定 `client.ai` 入口。本站示例使用的 `@nimiplatform/sdk` 0.27.1 尚无 `vision-head-reconstruct` 和 `vision-face-track` 任务类型。接入这两项能力前，请核对 SDK 和目标 Runtime 的版本。
 
 | 接口面 | 覆盖能力 | 入口方法 |
 | --- | --- | --- |
 | **流式文本生成** | 多轮对话、推理摘要、工具调用、JSON Schema | `createNimiLocalAppTextModel(client.ai, { slotId })` / `client.ai.text.streamTurn` |
 | **同步 Scenario（4 类）** | `text-generate`、`text-embed`、`text-rerank`、`text-decide` | `client.ai.scenario.execute(...)` |
-| **持久化 Scenario Job（24 类）** | 图像/视频/音频/音乐生成、超分、换脸、OCR/版面、视觉定位/关键点/法线图、`world-generate`、`voice-create`、`text-annotate` | `client.ai.scenarioJobs.{submit,lookupSubmission,subscribe,get,cancel}` |
-| **双向实时会话** | `realtime.interact` 低延迟文本与音频交互 | `client.ai.realtime.*` |
-| **视觉与视频会话** | 连续视觉流与桌面原生逐帧管线 | `client.ai.visualSessions.*`（跨端）· `client.ai.videoSessions.*`（仅桌面原生） |
+| **持久化 Scenario Job（源码 26 类）** | 文本标注、文档识别、媒体生成与处理、三维头模重建、面部动作跟踪及世界生成等 | `client.ai.scenarioJobs.{submit,lookupSubmission,subscribe,get,cancel}` |
+| **双向实时会话** | `realtime.interact` 支持文字和音频交互，托管对话可协商视觉输出 | `client.ai.realtime.*` |
+| **视觉与视频会话** | 人像驱动、摄像头变换和托管对话。逐帧换脸需要桌面原生客户端 | `client.ai.visualSessions.*`（跨端）· `client.ai.videoSessions.*`（仅桌面原生） |
 
 提交异步媒体 Scenario Job 时遵循三条规则：
 
 1. **先上传源字节为 Artifact**：通过 `client.ai.artifacts.uploadStream({ body, mimeType })` 上传媒体字节并传入返回的 `artifactId`，不要传递宿主机文件路径。
-2. **按任务类型匹配输入结构**：
-   - **统一 `inputs[]` 数组（`NimiMediaInputItem`）**：用于 `image-generate`（可选 `control` / `reference` / `mask`）、`image-upscale`、`video-generate`、`video-upscale`、`video-transform`、`video-portrait-animate`、`speech-synthesize`、`speech-transcribe`、`audio-speaker-embed`、`audio-separate` 及参考音频 `voice-create`。
-   - **专用顶层产物字段**：用于 `image-face-swap`、`video-face-swap`、`document-layout`、`document-ocr`、`vision-hand-landmarks`、`image-normal-map`、`vision-locate`、`world-generate`、`music-generate`、`music-transcribe` 与 `audio-voice-convert`（详见[全部 24 类 Scenario Job 对照表](/zh/runtime/multimodal)）。
-   - **纯文本/提示词任务**：`sound-effect-generate` 与 `text-annotate`。
+2. **按任务类型填写输入。** 查[26 类任务的输入与输出](/zh/runtime/multimodal#jobs)。例如，`vision-head-reconstruct` 和 `vision-face-track` 均在 `inputs[]` 中传一个 `source`，`document-ocr` 使用顶层 `imageArtifactId`，`text-annotate` 只需语言与文本。
 3. **持久化任务标识并保存产物**：调用 `submit` 前保存 `clientSubmissionId`，提交后保存 `jobId`，以便断线后通过 `lookupSubmission` / `get` 恢复、按需调用 `cancel(jobId, reason)` 取消，并通过 `client.storage.assets.adoptArtifact` 将大文件产物保存到 App 存储：
 
 <<< ../../../examples/sdk/09-media-jobs.ts#upscale

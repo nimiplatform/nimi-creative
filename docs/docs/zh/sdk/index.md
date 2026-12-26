@@ -32,7 +32,7 @@ aside: false
 | 流式输出、取消请求与推理摘要 | `@nimiplatform/sdk/ai` 中的 `createNimiLocalAppTextModel(client.ai, { slotId })` | [首次 AI 调用与流式输出](/zh/sdk/first-ai-call) |
 | JSON Schema 结构化输出与多步工具调用循环 | `createNimiLocalAppTextModel(client.ai)`（`responseFormat`、`tools`、`turnItems`） | [结构化结果与工具调用](/zh/sdk/tools-and-structured) |
 | 向量嵌入、相关性重排与结构化判定 | `client.ai.scenario.execute({ type: 'text-embed' \| 'text-rerank' \| 'text-decide', ... })` | [结构化结果与工具调用](/zh/sdk/tools-and-structured) |
-| 持久化 Scenario Job（全部 24 类媒体、视觉、文档、音乐与文本标注任务） | `client.ai.scenarioJobs.{submit,lookupSubmission,subscribe,get,cancel}` + `client.ai.artifacts.{uploadStream,read}` | [多模态媒体](/zh/runtime/multimodal) · [能力目录参考](/zh/reference/capabilities) |
+| 持久化 Scenario Job（源码定义 26 类，接入前核对 SDK 版本） | `client.ai.scenarioJobs.{submit,lookupSubmission,subscribe,get,cancel}` + `client.ai.artifacts.{uploadStream,read}` | [多模态媒体](/zh/runtime/multimodal) · [能力目录参考](/zh/reference/capabilities) |
 | 双向实时与视觉会话 | `client.ai.realtime.*`、`client.ai.visualSessions.*`（桌面原生含 `client.ai.videoSessions.*`） | [流式与实时会话](/zh/runtime/streaming) |
 | 自定义音色资产 | `client.ai.voiceAssets.{list,get,delete}` + `voice-create` 任务 | [音色资产全生命周期](/zh/runtime/voice-asset-lifecycle) |
 | AI 槽位配置与可用选项查询 | `shell.openCenter(...)` + `client.aiConfig.{get,overwrite,listOptions,seedFromAccountDefault,deleteSlot}` | [AI 配置与槽位](/zh/sdk/ai-config-surface) |

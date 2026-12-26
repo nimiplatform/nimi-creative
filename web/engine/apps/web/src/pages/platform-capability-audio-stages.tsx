@@ -1,4 +1,6 @@
-import {SignalStudy} from '../../../../preview/signal-study';
+import Sound from '../../../../preview/media/sound';
+import levels from '../../../../preview/media/voice-peaks.json';
+import Speaker from '../../../../preview/speaker';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   ArrowRight,
@@ -20,7 +22,7 @@ import {
 import type { LandingLocale } from '../landing/i18n/locale.js';
 import type { CapabilityId } from './platform-capability-samples.js';
 
-const SPECTRUM_HEIGHTS = [
+const INPUT_INDICATOR = [
   22, 36, 58, 44, 76, 62, 34, 68, 92, 74, 46, 84,
   64, 32, 72, 94, 56, 42, 82, 66, 38, 78, 88, 52,
   36, 68, 84, 48, 62, 34, 74, 90, 58, 44, 80, 64,
@@ -85,7 +87,7 @@ function useAudioTrack() {
     rafRef.current = requestAnimationFrame(tick);
   }, [cancelRaf]);
 
-  const playUrl = useCallback((url: string, startAtSec = 0) => {
+  const playUrl = useCallback((url: string, startAtSec = 0, fraction = 0) => {
     if (typeof Audio === 'undefined') return;
     stop();
     const node = new Audio(url);
@@ -94,6 +96,7 @@ function useAudioTrack() {
       if (audioRef.current !== node) return;
       if (Number.isFinite(node.duration) && node.duration > 0) {
         setDuration(node.duration);
+        if (fraction > 0) startAtSec = fraction * node.duration;
         if (startAtSec > 0 && startAtSec < node.duration) {
           node.currentTime = startAtSec;
           setCurrentTime(startAtSec);
@@ -115,9 +118,6 @@ function useAudioTrack() {
     void node.play()
       .then(() => {
         if (audioRef.current === node) {
-          if (startAtSec > 0 && Number.isFinite(node.duration) && startAtSec < node.duration) {
-            node.currentTime = startAtSec;
-          }
           startLoop(node);
         }
       })
@@ -134,17 +134,17 @@ function useAudioTrack() {
     }
   }, [playingUrl, playUrl, stop]);
 
-  const seek = useCallback((fraction: number, fallbackUrl?: string) => {
+  const seek = useCallback((fraction: number, url: string) => {
     const clamped = Math.max(0, Math.min(0.99, fraction));
     const node = audioRef.current;
-    if (node && Number.isFinite(node.duration) && node.duration > 0) {
+    if (node && playingUrl === url && Number.isFinite(node.duration) && node.duration > 0) {
       node.currentTime = clamped * node.duration;
       setCurrentTime(node.currentTime);
       setProgress(clamped);
-    } else if (fallbackUrl) {
-      playUrl(fallbackUrl, 0);
+    } else {
+      playUrl(url, 0, clamped);
     }
-  }, [playUrl]);
+  }, [playUrl, playingUrl]);
 
   return { playingUrl, progress, currentTime, duration, toggle, playUrl, stop, seek };
 }
@@ -247,7 +247,7 @@ const SYNTH_VOICES = [
     tone: { zh: '自然呼吸 · 舒缓叙事', en: 'Natural breath · Calm narration' },
     line: {
       zh: '昨夜雨疏风骤，浓睡不消残酒。你听，「骤」字后头要停一停，酒意才上得来。',
-      en: '“Last night the rain was sparse and the wind abrupt…” Hear that brief pause—that is where the mood settles in.',
+      en: '“Last night, light rain and gusts of wind. Deep sleep could not dispel the wine.” Hear the pause after “gusts”? That’s when the wine takes hold.',
     },
   },
   {
@@ -257,8 +257,8 @@ const SYNTH_VOICES = [
     name: { zh: '从容沉稳', en: 'Steady Artisan' },
     tone: { zh: '低缓笃定 · 伴侣独白', en: 'Grounded cadence · Companion monologue' },
     line: {
-      zh: '急不得。等这道斜阳移到第三格窗棂，阴影最深的时候，我才好拿矿彩点出檐下的烟痕。',
-      en: 'Can’t rush it. I’m waiting for the slanting sunlight to reach the third pane of the lattice window.',
+      zh: '借光，劳驾往旁边侧半步，别挡了照在方凳上的天光。今天晨光正好，我正起着佩榆阿姨在檐下拣菜的轮廓呢。等我收稳这几笔刀线，再同你说话。',
+      en: 'Could you step aside? I need the light on the stool. I’m sketching Auntie Peiyu sorting greens under the eaves. Let me finish these strokes, then we can talk.',
     },
   },
   {
@@ -268,8 +268,8 @@ const SYNTH_VOICES = [
     name: { zh: '明快利落', en: 'Crisp & Energetic' },
     tone: { zh: '节奏干脆 · 场景对白', en: 'Crisp pacing · Story dialogue' },
     line: {
-      zh: '拿上铜锥和引信，咱们现在就下涵洞摸排，两个时辰内准给它重新续上！',
-      en: 'Grab the copper awl and the fuse—we’ll have the line working again within four hours!',
+      zh: '稍等，容我把手上的泥浆擦了。你要查东街那段堵掉的暗脉？图纸我脑子里全有。走，路上说。',
+      en: 'Let me wipe this mud off my hands. Looking for the blocked channel under East Street? I know the plans by heart. Come on, we’ll talk on the way.',
     },
   },
 ] as const;
@@ -307,14 +307,14 @@ function AudioSynthesizeStage({ locale }: { locale: LandingLocale }) {
             </button>
           ))}
         </div>
-        <span className="platform-stage-chip is-emerald">24 kHz MP3 · {active.tone[locale]}</span>
+        <span className="platform-stage-chip is-emerald">{isZh ? '中文样音' : 'Mandarin'} · {active.tone[locale]}</span>
       </div>
 
       <div className="platform-audio-deck">
         <button
           type="button"
           className={`platform-audio-playbtn${isPlaying ? ' is-playing' : ''}`}
-          aria-label={isPlaying ? (isZh ? '暂停试听' : 'Pause sample') : (isZh ? '试听真实人声' : 'Play voice sample')}
+          aria-label={isPlaying ? (isZh ? '暂停试听' : 'Pause sample') : (isZh ? '试听合成声线' : 'Play voice sample')}
           onClick={() => player.toggle(active.url)}
         >
           {isPlaying ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
@@ -328,8 +328,8 @@ function AudioSynthesizeStage({ locale }: { locale: LandingLocale }) {
           onSeek={(frac) => player.seek(frac, active.url)}
           onTogglePlay={() => player.toggle(active.url)}
         >
-          {SPECTRUM_HEIGHTS.map((h, idx) => {
-            const barPos = (idx + 0.5) / SPECTRUM_HEIGHTS.length;
+          {levels[active.id].map((h, idx) => {
+            const barPos = (idx + 0.5) / levels[active.id].length;
             const isPast = isPlaying && barPos <= player.progress;
             return (
               <span
@@ -365,22 +365,22 @@ const TRANSCRIBE_DURATION_SEC = 10.06;
 const TRANSCRIBE_SEGMENTS = [
   {
     start: 0.0,
-    end: 4.1,
+    end: 3.74,
     tc: '00:00.0',
     zh: '新厦门，今晚九点后东北风转强，',
     en: 'New Xiamen: northeasterly wind strengthens after 9 p.m.,',
   },
   {
-    start: 4.1,
-    end: 7.5,
-    tc: '00:04.1',
-    zh: '四十七层的阳台会有六级阵风。',
+    start: 3.74,
+    end: 6.92,
+    tc: '00:03.7',
+    zh: '47 层的阳台会有六级阵风。',
     en: 'your 47th-floor balcony may have force-six gusts.',
   },
   {
-    start: 7.5,
-    end: 10.2,
-    tc: '00:07.5',
+    start: 6.92,
+    end: TRANSCRIBE_DURATION_SEC,
+    tc: '00:06.9',
     zh: '番茄，记得收进来。',
     en: 'Bring the tomato plant inside.',
   },
@@ -398,7 +398,7 @@ function AudioTranscribeStage({ locale }: { locale: LandingLocale }) {
       <div className="platform-audio-top-row">
         <span className="platform-stage-chip">
           <Mic size={12} aria-hidden="true" />
-          {isZh ? '自动识别语种 · 无需手动指定' : 'Auto Language Detection · Time-Aligned'}
+          {isZh ? 'Whisper · 分段回听' : 'Whisper · English subtitles'}
         </span>
         <code className="platform-audio-meta-code">MP3 · {formatSeconds(totalDur)}</code>
       </div>
@@ -421,8 +421,8 @@ function AudioTranscribeStage({ locale }: { locale: LandingLocale }) {
           onSeek={(frac) => player.seek(frac, TRANSCRIBE_URL)}
           onTogglePlay={() => player.toggle(TRANSCRIBE_URL)}
         >
-          {SPECTRUM_HEIGHTS.map((h, idx) => {
-            const barPos = (idx + 0.5) / SPECTRUM_HEIGHTS.length;
+          {levels.chao.map((h, idx) => {
+            const barPos = (idx + 0.5) / levels.chao.length;
             const isPast = isPlaying && barPos <= player.progress;
             return (
               <span
@@ -468,8 +468,8 @@ const VOICE_CREATE_REF = '/platform/capabilities/voice-create-ref.mp3';
 const VOICE_CREATE_OUT = '/platform/capabilities/voice-create-cloned.mp3';
 const VOICE_CREATE_REF_DUR = 3.6;
 const VOICE_CREATE_OUT_DUR = 3.9;
-const VOICE_CREATE_REF_BARS = SPECTRUM_HEIGHTS.slice(0, 28);
-const VOICE_CREATE_OUT_BARS = SPECTRUM_HEIGHTS.slice(12, 40);
+const VOICE_CREATE_REF_BARS = levels.reference;
+const VOICE_CREATE_OUT_BARS = levels.comparison;
 
 function VoiceCreateStage({ locale }: { locale: LandingLocale }) {
   const player = useAudioTrack();
@@ -610,65 +610,6 @@ function VoiceCreateStage({ locale }: { locale: LandingLocale }) {
   );
 }
 
-/* ==========================================================================
-   15. audio.speaker.embed — Local speaker embedding samples
-   ========================================================================== */
-const SPEAKERS = [
-  {
-    id: 'spkA',
-    url: '/demo/explore/peiyu-voice.mp3',
-    avatar: '/demo/explore/emberware-court-character-1.png',
-    name: { zh: '佩榆的语音片段', en: 'Peiyu’s voice clip' },
-    accent: 'emerald',
-  },
-  {
-    id: 'spkB',
-    url: '/demo/explore/heguan-voice.mp3',
-    avatar: '/demo/explore/emberware-court-character-0.png',
-    name: { zh: '禾罐的语音片段', en: 'Heguan’s voice clip' },
-    accent: 'sky',
-  },
-] as const;
-
-function AudioSpeakerEmbedStage({ locale }: { locale: LandingLocale }) {
-  const player = useAudioTrack();
-  const isZh = locale === 'zh';
-
-  return (
-    <div className="platform-rich-stage platform-stage-audio-card">
-      <div className="platform-audio-top-row">
-        <span className="platform-stage-chip is-emerald">
-          <Lock size={11} aria-hidden="true" />
-          {isZh ? '区分说话人 · 听觉比较' : 'Compare speakers by ear'}
-        </span>
-        <span className="platform-audio-meta-code">{isZh ? '示例录音' : 'Sample recordings'}</span>
-      </div>
-
-      <div className="platform-speaker-grid">
-        {SPEAKERS.map((spk) => {
-          const isPlaying = player.playingUrl === spk.url;
-          return (
-            <div key={spk.id} className={`platform-speaker-card is-${spk.accent}${isPlaying ? ' is-playing' : ''}`}>
-              <img src={spk.avatar} alt="" className="platform-speaker-avatar" />
-              <div className="platform-speaker-info">
-                <strong>{spk.name[locale]}</strong>
-              </div>
-              <button
-                type="button"
-                className={`platform-audio-playbtn is-sm${isPlaying ? ' is-playing' : ''}`}
-                aria-label={isPlaying ? (isZh ? `停止 ${spk.name.zh}` : `Stop ${spk.name.en}`) : (isZh ? `试听 ${spk.name.zh}` : `Play ${spk.name.en}`)}
-                onClick={() => player.toggle(spk.url)}
-              >
-                {isPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-              </button>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 const REALTIME_REPLY_URL = '/demo/explore/heguan-voice.mp3';
 
 // Exact time-aligned captions matching /demo/explore/heguan-voice.mp3 (14.08 s)
@@ -746,6 +687,7 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
   const [companionProgress, setCompanionProgress] = useState(0);
   const [bargeInRecord, setBargeInRecord] = useState<BargeInRecord | null>(null);
 
+  const replyAudio = useRef<HTMLAudioElement | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const bufferRef = useRef<AudioBuffer | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
@@ -797,6 +739,7 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
 
   const stopAll = useCallback((fadeSec = 0.02) => {
     runIdRef.current += 1;
+    replyAudio.current?.pause();
     clearScheduled();
     fadeOutActiveSource(fadeSec);
     currentSecRef.current = 0;
@@ -911,11 +854,43 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
     }, REALTIME_BARGEIN_GAP_MS);
   }, [clearScheduled, fadeOutActiveSource, playWindow, updatePhase]);
 
+  // Some WebKit builds expose media elements without AudioContext.
+  function playRecording(cut: boolean) {
+    const audio = replyAudio.current ??= new Audio(REALTIME_REPLY_URL);
+    const current = ++runIdRef.current;
+    const speaking = phaseRef.current === 'speaking' || phaseRef.current === 'pivoted';
+    const playFrom = (start: number, end: number, next: 'speaking' | 'pivoted') => {
+      audio.currentTime = start;
+      audio.ontimeupdate = () => {
+        if (audio.currentTime >= end) { stopAll(); return; }
+        setActiveSegmentIdx(findRealtimeSegmentIndex(audio.currentTime));
+        setCompanionProgress((audio.currentTime - start) / (end - start));
+      };
+      audio.onended = () => stopAll();
+      updatePhase(next);
+      void audio.play().catch(() => { if (runIdRef.current === current) stopAll(); });
+    };
+    const pivot = () => {
+      const idx = findRealtimeSegmentIndex(audio.currentTime);
+      const target = idx === 2 ? REALTIME_PIVOT_ALT : REALTIME_PIVOT_CLOSING;
+      audio.pause();
+      updatePhase('interrupting');
+      setBargeInRecord({cutSegmentIdx:idx, pivotSegmentIdx:target.segmentIdx});
+      timerRef.current = window.setTimeout(() => playFrom(target.start,target.start + target.duration,'pivoted'), REALTIME_BARGEIN_GAP_MS);
+    };
+    clearScheduled();
+    if (cut && speaking) { pivot(); return; }
+    setBargeInRecord(null);
+    playFrom(0,14.08,'speaking');
+    if (cut) timerRef.current = window.setTimeout(pivot, REALTIME_AUTO_BARGEIN_MS);
+  }
+
   const handleToggleCall = async () => {
     if (phaseRef.current !== 'idle') {
       stopAll(0.025);
       return;
     }
+    if (typeof AudioContext === 'undefined') return playRecording(false);
     const runId = ++runIdRef.current;
     try {
       const loaded = await ensureBuffer();
@@ -929,6 +904,7 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
 
   const handleBargeIn = async () => {
     if (phaseRef.current === 'interrupting') return;
+    if (typeof AudioContext === 'undefined') return playRecording(true);
     const wasActive = phaseRef.current === 'speaking' || phaseRef.current === 'pivoted';
     const runId = ++runIdRef.current;
     try {
@@ -969,10 +945,10 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
         : (isZh ? '双向语音' : 'FULL DUPLEX');
 
   const bargeInButtonLabel = isInterrupting || phase === 'pivoted'
-    ? (isZh ? '已触发插话打断 · 立刻让出话筒' : 'Barge-in active · Replied instantly')
+    ? (isZh ? '已打断，切换回复' : 'Interrupted · Switching reply')
     : hasBargeIn
-      ? (isZh ? '再次模拟中途插话打断' : 'Replay mid-sentence barge-in')
-      : (isZh ? '模拟中途插话打断' : 'Simulate mid-sentence barge-in');
+      ? (isZh ? '再次模拟插话' : 'Replay mid-sentence barge-in')
+      : (isZh ? '模拟中途插话打断' : 'Interrupt reply');
 
   return (
     <div className="platform-rich-stage platform-stage-realtime">
@@ -998,7 +974,7 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
             onClick={() => void handleToggleCall()}
           >
             {isCallLive ? <Pause size={14} aria-hidden="true" /> : <PhoneCall size={14} aria-hidden="true" />}
-            <span>{isCallLive ? (isZh ? '结束语音回放' : 'Stop voice reply') : (isZh ? '试听即时语音回应' : 'Hear instant voice reply')}</span>
+            <span>{isCallLive ? (isZh ? '结束语音回放' : 'Stop voice reply') : (isZh ? '播放语音回复' : 'Play voice reply')}</span>
           </button>
           <button
             type="button"
@@ -1018,7 +994,7 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
             <code>{hasBargeIn || isInterrupting ? (isZh ? '已模拟插话' : 'Simulated interruption') : (isZh ? '未开麦克风' : 'MIC OFF')}</code>
           </div>
           <div className={`platform-audio-waveform is-mini${isInterrupting ? ' is-playing' : ''}`} aria-hidden="true">
-            {SPECTRUM_HEIGHTS.slice(0, 34).map((h, idx) => (
+            {INPUT_INDICATOR.slice(0, 34).map((h, idx) => (
               <span
                 key={idx}
                 className={(isInterrupting || (hasBargeIn && idx > 14 && idx < 28)) ? 'is-past' : undefined}
@@ -1030,11 +1006,11 @@ function RealtimeInteractStage({ locale }: { locale: LandingLocale }) {
 
         <div className={`platform-realtime-lane is-reply${isInterrupting ? ' is-cut' : ''}`}>
           <div className="platform-realtime-lane-head">
-            <small>{isZh ? '伙伴 · 样音与字幕' : 'Companion · Sample + captions'}</small>
+            <small>{isZh ? '伙伴 · 预录样音与字幕' : 'Companion · Prerecorded'}</small>
             <code>{companionStatus}</code>
           </div>
           <div className={`platform-audio-waveform is-mini is-emerald${isCompanionSpeaking ? ' is-playing' : ''}`} aria-hidden="true">
-            {SPECTRUM_HEIGHTS.slice(10, 44).map((h, idx) => {
+            {levels.response.map((h, idx) => {
               const barPos = (idx + 0.5) / 34;
               const isPast = isCompanionSpeaking && barPos <= companionProgress;
               return (
@@ -1086,12 +1062,12 @@ export function PlatformCapabilityAudioStage({
     case 'voice.create':
       return <VoiceCreateStage locale={locale} />;
     case 'audio.speaker.embed':
-      return <AudioSpeakerEmbedStage locale={locale} />;
+      return <Speaker locale={locale} />;
     case 'audio.separate':
     case 'audio.voice.convert':
     case 'music.generate':
     case 'music.transcribe':
-      return <SignalStudy locale={locale} capability={capability}/>;
+      return <Sound key={capability} locale={locale} sample={capability} />;
     case 'realtime.interact':
       return <RealtimeInteractStage locale={locale} />;
     default:

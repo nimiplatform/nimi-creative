@@ -210,7 +210,7 @@ for (const code of langs) {
       path: 'capabilities#' + id,
       title: c.name,
       desc: c.body,
-      tags: [id, c.sampleName, optionsLabel(id)].filter(Boolean).join(' '),
+      tags: [id, c.localSetup, optionsLabel(id)].filter(Boolean).join(' '),
       group: 'caps',
       kind: labels.capabilities,
     })

@@ -6,6 +6,8 @@
 
 想先看到运行效果，可以[启动默认模板](/zh/start/create-an-app)。下面的代码片段放在应用内，`nimi.app.yaml` 需要声明 `runtime.consume` 和名为 `main` 的 `text.generate` 槽位。App Shell 负责连接 Runtime，Runtime 按用户配置调用本地、外部或云端模型。
 
+要对图片、音频、视频或 PDF 原件提问，同样用 `text.generate`。先确认所选模型支持该输入，再[上传文件](/zh/runtime/multimodal)。使用 `createNimiLocalAppTextModel` 时，在用户消息中把问题与 `{ type: 'artifact-ref', artifactId, mediaType }` 一起传入。若要逐词坐标或版面区域，请改用[文档识别任务](/zh/reference/capabilities#vision)。
+
 ## 1. 获取当前会话的客户端
 
 等 `<nimi-shell>` 初始化完成后，检查当前会话与槽位。若还需要登录、连接或选模型，打开 Nimi Center，先让用户完成设置。

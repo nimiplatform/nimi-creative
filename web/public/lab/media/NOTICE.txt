@@ -1,0 +1,32 @@
+Nimi interactive media samples
+
+voice-convert-orig.mp3, voice-convert-0st.mp3, voice-convert-dn2.mp3,
+voice-convert-up2.mp3
+Attribution: LAION, Singing Voice 1K, generated with LeVo2.
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+The original example is a trimmed and loudness-matched C15 vocal excerpt.
+The converted examples use Seed-VC with the C08 target at unshifted pitch
+and two semitones down. The upward shift uses Rubber Band on the unshifted
+conversion. The clips are restored from the Nimi sample library without
+further changes. Source descriptions and SHA-256 hashes are recorded at
+/platform/capabilities/SOURCES.json.
+
+bell, rain, surf, theme and piano were created for this demo with OpenAI
+Sound. The stem mixer uses the theme with Nimi's prerecorded Mandarin
+forecast. Four stems were extracted with HTDemucs. The piano note display
+uses Basic Pitch estimates, not a hand-authored score.
+
+The portrait and coastline are original AI-generated images. The videos
+use the following offline model outputs. No user's camera or microphone
+is required.
+- boat: Wan 2.2 TI2V 5B, from the Nimi origami boat reference.
+- enlarge: the same clip, downsampled and upscaled frame by frame by ESPCN.
+- narrator: Ditto talking head, driven by the prerecorded forecast.
+- paired: two separately prepared portraits driven by the same recording
+  with Ditto. This is a visual comparison, not a live camera face swap.
+- transform: the narrator clip with background replacement by MediaPipe
+  Selfie Segmentation and stylization by Fast Neural Style (Mosaic).
+
+For 3D model and motion credits, see /lab/face/NOTICE.txt.
+For texture credits, see /lab/spatial/NOTICE.txt.

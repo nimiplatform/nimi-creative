@@ -1,4 +1,4 @@
-// Exercise Home preview, all 55 app samples inside Home, and all 20 capability samples.
+// Exercise Home preview, all 55 app samples inside Home, and all capability samples.
 import { chromium } from 'playwright'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'

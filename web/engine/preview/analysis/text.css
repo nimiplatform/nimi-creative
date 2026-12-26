@@ -1,0 +1,369 @@
+.nt-generate {
+  grid-template-columns: 42% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: #fcf9f5;
+}
+.nt-generate > img,
+.nt-frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% center;
+}
+.nt-response {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  padding: var(--pad);
+}
+.nt-response .na-tabs {
+  background: #eee7dd;
+}
+.nt-response button {
+  flex: 1 1 auto;
+  padding-inline: 6px;
+}
+.nt-response button[aria-selected='true'] {
+  background: #603d2a;
+  color: white;
+}
+.nt-answer {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+}
+.nt-answer strong {
+  font-size: clamp(14px, 2.3vw, 18px);
+  color: #6a442d;
+}
+.nt-answer p {
+  margin: 0;
+  font:
+    500 clamp(17px, 2.5vw, 24px) / 1.5 Georgia,
+    serif;
+  color: #332b26;
+}
+.nt-answer pre {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #233839;
+  color: #f3e6c7;
+  font: 500 clamp(12px, 1.85vw, 16px) / 1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nt-search,
+.nt-choice {
+  padding: clamp(10px, 2.5vh, 20px) var(--pad);
+  gap: clamp(8px, 2vh, 14px);
+}
+.nt-search {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.nt-search h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(16px, 2.8vw, 21px);
+}
+.nt-search h2 svg {
+  flex-shrink: 0;
+}
+.nt-results,
+.nt-options {
+  display: grid;
+  gap: 6px;
+}
+.nt-results button,
+.nt-options button,
+.nt-tokens button {
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 13px;
+  font-size: clamp(13px, 1.8vw, 16px);
+  gap: 10px;
+  justify-content: space-between;
+}
+.nt-results button[aria-pressed='true'],
+.nt-options button[aria-pressed='true'],
+.nt-tokens button[aria-pressed='true'] {
+  background: #dff4ec;
+  border-color: var(--teal);
+}
+.nt-results button:hover,
+.nt-options button:hover,
+.nt-tokens button:hover {
+  border-color: var(--teal);
+}
+.nt-results button > span {
+  display: grid;
+  gap: 3px;
+}
+.nt-results button > span > span {
+  font-size: clamp(12px, 1.8vw, 14px);
+  font-weight: 450;
+  color: #405b61;
+}
+.nt-results code,
+.nt-options code,
+.nt-tokens code {
+  font: 550 clamp(12px, 1.9vw, 15px) var(--mono);
+  color: var(--teal);
+  flex: none;
+}
+.nt-comparison {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 10px;
+  font-size: 12px;
+}
+.nt-comparison output {
+  text-align: right;
+  color: var(--teal);
+}
+.nt-stripe {
+  display: flex;
+  gap: 2px;
+  height: 15px;
+}
+.nt-stripe i {
+  flex: 1;
+  border-radius: 2px;
+}
+.nt-choice {
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+}
+.nt-choice h2 {
+  font-size: clamp(15px, 2.7vw, 21px);
+  line-height: 1.4;
+}
+.nt-options button {
+  justify-content: start;
+}
+.nt-options b {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  font: 600 16px var(--mono);
+  border-radius: 50%;
+  background: #e9efed;
+}
+.nt-options button[data-best='true'] b {
+  background: var(--teal);
+  color: white;
+}
+.nt-options code {
+  margin-left: auto;
+}
+.nt-choice output,
+.nt-annotate output {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #365651;
+  font-size: 14px;
+}
+.nt-choice output strong {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+  background: var(--teal);
+  color: white;
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+.nt-annotate {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  padding: 0 var(--pad) 15px;
+}
+.nt-frame {
+  position: relative;
+  min-height: 0;
+  margin-inline: calc(-1 * var(--pad));
+}
+.nt-frame img {
+  display: block;
+  object-position: center 38%;
+}
+.nt-frame .na-top {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 14px var(--pad);
+}
+.nt-frame small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #122428d9;
+  color: white;
+}
+.nt-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 25px 8px 14px;
+  background: linear-gradient(transparent, #0712169e);
+}
+.nt-caption span {
+  background: #0d181fda;
+  color: #fff;
+  font-size: clamp(14px, 2.6vw, 20px);
+  padding: 2px 9px;
+  border-radius: 4px;
+  text-align: center;
+}
+.nt-tokens {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.nt-tokens button {
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 3px;
+}
+.nt-tokens code,
+.nt-annotate output span {
+  font: 500 12px var(--mono);
+}
+.nt-annotate output span {
+  flex: none;
+}
+@media (max-width: 620px), (max-aspect-ratio: 4/3) {
+  .nt-generate {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(38%, 46vw, 46%) minmax(0, 1fr);
+  }
+  .nt-generate > img {
+    object-position: 65% 57%;
+  }
+  .nt-response {
+    padding: 10px var(--pad);
+    gap: 6px;
+  }
+  .nt-answer {
+    gap: 9px;
+  }
+  .nt-answer strong {
+    font-size: 13px;
+  }
+  .nt-answer p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .nt-answer pre {
+    font-size: 12px;
+    line-height: 1.3;
+    padding: 9px 12px;
+  }
+  .nt-response .na-tabs button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .nt-search,
+  .nt-choice {
+    --pad: 10px;
+    gap: 7px;
+  }
+  .nt-results button,
+  .nt-options button {
+    padding: 5px 8px;
+    gap: 6px;
+  }
+  .nt-results button > span {
+    gap: 2px;
+  }
+  .nt-results button > span > span {
+    line-height: 1.2;
+  }
+  .nt-results code {
+    font-size: 11px;
+  }
+  .nt-results,
+  .nt-options {
+    gap: 4px;
+  }
+  .nt-comparison {
+    font-size: 11px;
+    gap: 3px 8px;
+  }
+  .nt-comparison small {
+    font-size: 11px;
+  }
+  .nt-stripe {
+    height: 10px;
+    gap: 1px;
+  }
+  .nt-tokens {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .nt-tokens button {
+    padding: 5px 2px;
+  }
+  .nt-options b {
+    width: 25px;
+    height: 25px;
+    font-size: 13px;
+  }
+  .nt-choice output,
+  .nt-annotate output {
+    font-size: 12px;
+  }
+  .nt-choice output strong {
+    padding: 7px 8px;
+  }
+  .nt-annotate output {
+    min-height: 34px;
+  }
+}
+@media (max-width: 380px) {
+  .nt-response .na-tabs svg {
+    display: none;
+  }
+  .nt-search h2 {
+    font-size: 15px;
+  }
+  .nt-results button > span > span {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 620px) {
+  .nt-frame .na-top {
+    flex-direction: column-reverse;
+    gap: 5px;
+    align-items: flex-start;
+    padding-top: 10px;
+  }
+  .nt-frame small {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .nt-search .na-top,
+  .nt-choice .na-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .nt-search .na-top small,
+  .nt-choice .na-top small {
+    display: block;
+  }
+}

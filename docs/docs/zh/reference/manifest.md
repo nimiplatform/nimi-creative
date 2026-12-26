@@ -95,7 +95,7 @@ local_development:
 | 字段 | 必填 | 约束说明 |
 | --- | :---: | --- |
 | `slot_id` | 是 | 唯一标识，匹配 `^[a-z][a-z0-9_-]{0,31}$`（模板默认为 `main`）。 |
-| `capability_contract` | 是 | [29 项规范能力目录](/zh/reference/capabilities) 中的精确 ID。 |
+| `capability_contract` | 是 | [31 项规范能力目录](/zh/reference/capabilities) 中的精确 ID。 |
 | `label` | 否 | 展示在 Nimi Center 中的单行标签（最多 80 字）。 |
 | `description` | 否 | 单行用途说明（最多 200 字）。 |
 | `required` | 否 | `boolean` — 标记该槽位是否为核心流程必需。 |

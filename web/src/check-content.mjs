@@ -221,7 +221,11 @@ export function checkLanguage({ apps, people, worlds, examples, caps, previews }
       )
     }
   }
-  for (const key of Object.keys(mapping.capabilities)) assert.ok(caps[key]?.name && previews[key], key)
+  const contractIds = Object.keys(json('content/model-options.json').routes).sort()
+  assert.deepEqual(Object.keys(caps).sort(), contractIds, 'Review translated capability descriptions')
+  assert.deepEqual(Object.keys(mapping.capabilities).sort(), contractIds, 'Review capability previews')
+  assert.deepEqual(json('content/capability-groups.json').flatMap((g) => g.keys).sort(), contractIds, 'Group each capability once')
+  for (const id of contractIds) assert.ok(caps[id].name && caps[id].body && caps[id].examples.length && previews[id], id)
   for (const a of apps)
     for (const key of a.capabilities) assert.ok(caps[key]?.name, a.slug + ' / ' + key)
   const scripts = people.filter((p) => p.demo)

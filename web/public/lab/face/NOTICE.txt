@@ -1,0 +1,27 @@
+Nimi Lab · Portrait and facial performance
+
+performance.mp4
+Synthetic video, Google LLC (GNM Team), generated with Google Veo.
+Unmodified source, Apache License 2.0 (see LICENSE.txt).
+https://github.com/google/GNM/tree/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/fitter/sample_data/video/set_01
+SHA-256 d956a3e23cd7ead4bb032182ff119a0dbf415ed803c93e6246f96b3c85bcc9e3
+
+performance.json
+Precomputed with Nimi Runtime's GNM facial motion worker on performance.mp4.
+100 tracked frames with their presentation timestamps, 68 OpenXR expression
+weights per frame, and rotations of the head and each eye. The player
+applies this performance to a different character.
+
+portrait.webp and portrait.glb
+Nimi Lab's original synthetic portrait. The GLB was reconstructed offline
+from the portrait with Nimi Runtime's GNM v4 head worker and GLR Large.
+The web preview uses a porcelain material, baked ambient occlusion,
+expression normals and gzip compression. It retains the fitted
+shape, four joints, and all 68 expression targets.
+
+Google GNM, Copyright 2026 Google LLC
+https://github.com/google/GNM
+Apache License 2.0 (see LICENSE.txt).
+
+head-views.webp and motion-views.webp contain renders of the same GLB in the
+Nimi Lab viewer. Motion tiles match the original 100 frame timestamps.

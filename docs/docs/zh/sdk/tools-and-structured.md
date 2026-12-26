@@ -8,7 +8,7 @@
 | --- | --- |
 | 填充表单或提取一条记录 | 提供 JSON Schema，在应用内校验返回值 |
 | 让模型请求执行操作 | 声明函数工具，由应用核验权限、执行并返回实际结果 |
-| 找到文章段落并排序 | 用 `text-embed` 建索引，用 `text-rerank` 重排候选段落 |
+| 查找段落或图片并排序 | 用 `text-embed` 建索引，用 `text-rerank` 重排候选内容 |
 | 从给定选项中选择 | 用 `text-decide` 做限定范围的判定 |
 
 示例使用[应用客户端](/zh/sdk/first-ai-call)。若需要在用户授权后调用外部服务或另一个应用，请看[集成](/zh/runtime/integrations)。
@@ -40,7 +40,7 @@ Runtime 不会代为执行 App 自身的业务工具。当请求通过 `tools` �
 
 ## 检索、重排与判定
 
-对于检索索引、候选重排或离散分类等不涉及多轮聊天的任务，直接调用 `client.ai.scenario.execute` 更为轻便。每项操作都对应独立的能力契约（`text.embed`、`text.rerank`、`text.generate` / `text.decide`），可通过 `selection: { slotId }` 路由到各自专属的 AI 槽位。
+对于检索索引、候选重排或离散分类等不涉及多轮聊天的任务，直接调用 `client.ai.scenario.execute` 更为轻便。每项操作都对应独立的能力契约（`text.embed`、`text.rerank`、`text.decide`），可通过 `selection: { slotId }` 路由到各自专属的 AI 槽位。
 
 ### 向量嵌入（`text-embed`）
 
@@ -50,13 +50,15 @@ Runtime 不会代为执行 App 自身的业务工具。当请求通过 `tools` �
 
 ### 相关性重排（`text-rerank`）
 
-针对用户查询为候选文本打分并按相关性排序：
+提交文本查询 `query`，在 `documents` 中传一批候选文本。若模型支持图像重排，改用 `imageArtifactIds` 提交一批已上传的图片。一次只用一种候选类型。按返回的 `index` 找回原文或图片，即使内容重复也保留各自的位置。结果按 `relevanceScore` 降序排列。
 
 <<< ../../../examples/sdk/11-embeddings-rerank-decide.ts#rerank
 
 ### 结构化判定（`text-decide`）
 
-在一个请求中对输入状态评估多项结构化问题（单选 `choice`、布尔 `boolean` 或校准评分 `score`），无需依赖易碎的自由文本正则解析：
+每个问题共享同一份输入。`choice` 返回选中项和各选项概率，`boolean` 返回判断为真的概率。支持 `score` 的实现还可按给定等级评分。置信阈值和后续动作由应用决定。
+
+**使用本地 Laya 时**，给 `state` 传文本或 JSON，只提交 `choice` 或 `boolean` 问题。该实现不接收媒体或 `score`，也不会自动截短过长的输入。要对图片、音频、视频或 PDF 判定，先确认所选实现支持对应的 `inputs[]` 类型。
 
 <<< ../../../examples/sdk/11-embeddings-rerank-decide.ts#decide
 

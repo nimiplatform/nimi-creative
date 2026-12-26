@@ -197,7 +197,7 @@ export function home() {
   const intro = t('让 <b>AI</b> 真正<br>属于<span>你', 'Make AI<br>truly <span>yours')
   const pillars = [
     [
-      t('一次配好，多款复用', 'Configure once, reuse everywhere'),
+      t('一次配好，多款复用', 'Share one setup across compatible apps'),
       t('文本、图像、语音到音乐，跨应用共用模型', 'One model setup across text, image, speech and music'),
       t(
         '在电脑上装一个免费本地模型，或填一次自己的云端接口。之后装笔记、画图、会议转写或做音乐的软件，直接复用同一套能力，不用到处重复下载和填密钥。',

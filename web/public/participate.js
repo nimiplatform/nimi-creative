@@ -1017,6 +1017,12 @@ if (page === 'capabilities' && location.hash === '#lab' && !selected('try')) {
   location.replace(url)
 }
 const lab = $('[data-lab]')
+function revealSelection() {
+  for (const item of all('.instrument-picks [aria-pressed=true]', lab)) {
+    if (item.parentElement.scrollWidth > item.parentElement.clientWidth)
+      item.scrollIntoView({inline:'center',block:'nearest'})
+  }
+}
 function zoomLab(wide) {
   if (!lab) return
   document.body.classList.toggle('lab-expanded', wide)
@@ -1029,7 +1035,8 @@ function zoomLab(wide) {
   ))
     e.inert = wide
   zoom.focus({ preventScroll: true })
-  if (!wide) lab.scrollIntoView({ block: 'center' })
+  if (wide) revealSelection()
+  else lab.scrollIntoView({ block: 'center' })
 }
 if (lab) {
   const samples = JSON.parse($('#lab-info').textContent)
@@ -1047,26 +1054,20 @@ if (lab) {
     $('.try-tip', lab).textContent = obj.tip
     const model = modelRoutes[id]
     chooser.dataset.option = id
-    chooser.hidden = !model.models.length && !model.providers.length
-    chooser.innerHTML =
-      I('monitor') +
-      t('本地模型 ', 'Local ') +
-      model.models.length +
-      '　' +
-      t('云服务 ', 'Cloud ') +
-      model.providers.length +
-      I('right')
+    chooser.hidden = false
+    chooser.innerHTML = I('monitor') + model.summary + I('right')
     const use = $('.use-examples', lab)
     const catalog = document.createElement('a')
     catalog.href = '/' + lang + '/apps/?cap=' + id + '#browse'
     catalog.textContent = t('查看声明这项能力的应用', 'Find apps that declare this capability')
-    use.replaceChildren(catalog)
+    use.replaceChildren(model.hasApps ? catalog : t("暂无关联应用", "No linked apps yet"))
     $('[data-lab-link]').href = uri('capabilities#' + id)
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sampleKey === id)))
     const activeGroup = buttons.find((b) => b.dataset.sampleKey === id)?.closest('[data-cap-group]')
     const gid = activeGroup?.dataset.capGroup || ''
     groups.forEach((g) => g.classList.toggle('is-active', g === activeGroup))
     tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.capTab === gid)))
+    if (document.body.classList.contains('lab-expanded')) revealSelection()
     makeFrame($('.lab-frame'), id, 'cap', obj.name)
     if (save && !reducedMotion()) {
       const words = $('.lab-words', lab)
@@ -1096,7 +1097,7 @@ if (lab) {
     ([entry]) => {
       if (entry.isIntersecting && !$('.live', lab)) {
         observer.disconnect()
-        paint(Object.hasOwn(samples, selected('sample')) ? selected('sample') : 'vision.locate')
+        paint(Object.hasOwn(samples, selected('sample')) ? selected('sample') : lab.dataset.defaultSample)
       }
     },
     { rootMargin: '350px' },

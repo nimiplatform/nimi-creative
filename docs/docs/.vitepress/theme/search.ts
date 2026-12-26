@@ -226,6 +226,8 @@ const terms: Record<string, string[]> = {
     'develop with ai',
   ],
   'sdk/': ['sdk', '软件开发包'],
+  'runtime/multimodal#head-reconstruction': ['头模重建', '人像重建', '三维头模', 'head reconstruction', 'vision.head_reconstruct', 'vision-head-reconstruct'],
+  'runtime/multimodal#face-tracking': ['面部跟踪', '面部动作跟踪', '面部追踪', 'face tracking', 'facial motion tracking', 'vision.face_track', 'vision-face-track'],
   'runtime/account-and-session': [
     'offline authentication',
     'token refresh',

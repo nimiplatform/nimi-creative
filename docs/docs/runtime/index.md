@@ -7,7 +7,7 @@ A reader on a phone can ask for a summary using a model configured on the user鈥
 | Question | Guide |
 | --- | --- |
 | Who can connect to the PC? | [Account, session and remote access](/runtime/account-and-session) |
-| Which model runs, and where does the input go? | [29 AI capabilities](/reference/capabilities) 路 [Local models](/runtime/local-models) 路 [Cloud and external services](/runtime/connectors-and-providers) 路 [Outbound checks](/runtime/ai-risk-control) |
+| Which model runs, and where does the input go? | [31 AI capabilities](/reference/capabilities) 路 [Local models](/runtime/local-models) 路 [Cloud and external services](/runtime/connectors-and-providers) 路 [Outbound checks](/runtime/ai-risk-control) |
 | How do I stop a reply or recover an interrupted job? | [Streams, jobs and live sessions](/runtime/streaming) |
 | How do I keep images, audio or a custom voice? | [Media inputs and results](/runtime/multimodal) 路 [Voice assets](/runtime/voice-asset-lifecycle) |
 | Can I invite an existing Agent or call another App? | [Agent work and memory](/runtime/agents-and-memory) 路 [Integrations and App Activity](/runtime/integrations) |

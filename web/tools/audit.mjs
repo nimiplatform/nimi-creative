@@ -35,7 +35,7 @@ try {
           // Check its actual accessible controls on both / and /platform/, then restore y=0 for screenshots.
           if (/^\/(zh|en)\/(platform\/)?$/.test(path)) {
             await p.locator('[data-lab]').scrollIntoViewIfNeeded()
-            await p.locator('[data-lab] [data-option="vision.locate"]').waitFor({ state: 'attached' })
+            await p.locator('[data-lab] [data-option]:not([data-option=""])').waitFor({ state: 'attached' })
             await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
           }
           if (/^\/(zh|en)\/home\/$/.test(path)) {

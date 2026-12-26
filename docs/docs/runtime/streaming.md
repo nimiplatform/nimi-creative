@@ -72,10 +72,17 @@ Aborting an `AbortSignal` or canceling a subscription stops **observation** only
 
 <<< ../../examples/sdk/12-storage-and-agents.ts#ai-realtime
 
-## Visual and video sessions
+## Visual and video sessions {#visual}
 
-- **`RuntimeAiVisualSessionService` (`client.ai.visualSessions`):** Manages stateful visual sessions via `open`, `append`, `interrupt`, `waitForEnd`, and `close`, streaming structured visual events back to the App.
-- **`RuntimeAiVideoSessionService` (`client.ai.videoSessions`):** Provides `OpenVideoSession`, `SubmitVideoSessionFrame`, `ReadVideoSessionResult`, and `CloseVideoSession` for frame-by-frame local video processing on native Desktop carriers.
+`client.ai.visualSessions` provides `open`, `append`, `interrupt`, `waitForEnd` and `close`. Choose a `mode` based on who supplies the speech and visuals.
+
+| Goal | `mode` | Capability and input |
+| --- | --- | --- |
+| Talk to a character on screen | `hosted-conversation` | Use `realtime.interact` with a provider that supports visual output. Supply a portrait and persona. The service handles dialogue and negotiates visual presentation at open. |
+| Animate a portrait with speech from your App | `portrait` | Use `video.portrait.animate`. Supply the portrait and append speech. Your App decides what to say. |
+| Edit live camera footage | `camera-transform` | `video.transform` supports style transfer, virtual try-on, subject replacement and background replacement. Use a [video job](/runtime/multimodal#video-edit) for lip sync. |
+
+For frame-by-frame face replacement use native Desktop `client.ai.videoSessions` with `video.face_swap`. `submitFrame` acknowledges receipt. Call `read` for the result. To extract expressions and head motion from a recorded video, submit an [offline face tracking job](/runtime/multimodal#face-motion).
 
 ## Backpressure, ordering, and transport rules
 

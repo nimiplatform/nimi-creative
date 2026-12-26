@@ -1,0 +1,74 @@
+{
+  "zh": {
+    "options": [
+      "现在用本机整理",
+      "隐去姓名后交给云服务",
+      "本机空闲时再整理"
+    ],
+    "cases": [
+      {
+        "label": "立即处理",
+        "text": "现在就要整理好家庭票据，电脑空闲，但无法联网。",
+        "scores": [
+          0.9999999999661466,
+          3.373594346052916e-11,
+          1.173471594162413e-13
+        ]
+      },
+      {
+        "label": "稍后处理",
+        "text": "家庭票据明天才用。现在电脑正在剪片，不能占用算力，文件也不能上传。",
+        "scores": [
+          2.3763009753008566e-06,
+          2.227496378586644e-08,
+          0.9999976014240609
+        ]
+      },
+      {
+        "label": "外出途中",
+        "text": "半小时内要交整理好的票据。电脑不在身边，手机只能遮住姓名。允许上传去名副本。",
+        "scores": [
+          8.736505193500731e-07,
+          0.9999991261289913,
+          2.204892199980374e-10
+        ]
+      }
+    ]
+  },
+  "en": {
+    "options": [
+      "Sort offline on my computer now",
+      "Remove names and use a cloud service",
+      "Wait for the computer to be free"
+    ],
+    "cases": [
+      {
+        "label": "Urgent",
+        "text": "I need my receipts sorted right now. My computer is available, but I cannot connect to the internet.",
+        "scores": [
+          0.9999999999982632,
+          5.11292732626557e-13,
+          1.2255453431987248e-12
+        ]
+      },
+      {
+        "label": "Later",
+        "text": "Receipts are due tomorrow. I cannot interrupt a video render on my computer or upload files.",
+        "scores": [
+          0.0821850456528153,
+          0.004792255830997582,
+          0.9130226985161871
+        ]
+      },
+      {
+        "label": "Away",
+        "text": "The receipts are due in 30 minutes. My computer is at home. My phone can only hide names. Uploading anonymized copies is allowed.",
+        "scores": [
+          7.49988345139969e-10,
+          0.9999999906090954,
+          8.640916256567397e-09
+        ]
+      }
+    ]
+  }
+}

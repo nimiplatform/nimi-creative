@@ -8,7 +8,7 @@ A reading App might need a list of keywords, the most relevant paragraph or a re
 | --- | --- |
 | Populate a form or extract a record | A JSON Schema and App-side validation |
 | Let a model request an action | A function tool. Your App checks permission, runs the action and returns the result. |
-| Find and rank passages | `text-embed` for indexing and `text-rerank` for candidate ordering |
+| Find and rank passages or images | `text-embed` for indexing and `text-rerank` for candidate ordering |
 | Choose among known options | `text-decide` for a bounded choice |
 
 These examples use the [App client](/sdk/first-ai-call). To call a service or another App with the user’s permission, see [Integrations](/runtime/integrations).
@@ -40,7 +40,7 @@ Your App owns:
 
 ## Synchronous Non-Chat Text Primitives
 
-For retrieval, ranking, and structured classification that do not need conversational streaming, call `client.ai.scenario.execute` directly. Each primitive maps to its own capability contract (`text.embed`, `text.rerank`, `text.generate` / `text.decide`) and can be addressed to a dedicated AI slot via `selection: { slotId }`.
+For retrieval, ranking, and structured classification that do not need conversational streaming, call `client.ai.scenario.execute` directly. Each primitive maps to its own capability contract (`text.embed`, `text.rerank`, `text.decide`) and can be addressed to a dedicated AI slot via `selection: { slotId }`.
 
 ### Embeddings (`text-embed`)
 
@@ -50,13 +50,15 @@ Generate dense vectors for document indexing or query lookup (models that suppor
 
 ### Relevance Reranking (`text-rerank`)
 
-Score and reorder candidate passages against a query:
+Send a text `query` with candidate passages in `documents`. For models that rank images, supply uploaded `imageArtifactIds` instead. Keep each batch to one kind of candidate. Results arrive in descending `relevanceScore` order. Use `index` to recover each original passage or image, even when candidates repeat.
 
 <<< ../../examples/sdk/11-embeddings-rerank-decide.ts#rerank
 
 ### Calibrated Decisions (`text-decide`)
 
-Evaluate one or more structured questions (`choice`, `boolean`, or calibrated scoring) over an input state without brittle free-text prompt parsing:
+Each question uses the same input. `choice` returns the selected candidate and option probabilities. `boolean` returns the probability of a true answer. Implementations that support `score` can evaluate ordered rubric levels. Your App sets thresholds and decides what to do next.
+
+**For local Laya**, pass text or JSON in `state` and use `choice` or `boolean`. Laya rejects media, `score` and inputs that exceed its context. For decisions about images, audio, video or PDFs, check that the selected implementation accepts the corresponding `inputs[]` type.
 
 <<< ../../examples/sdk/11-embeddings-rerank-decide.ts#decide
 

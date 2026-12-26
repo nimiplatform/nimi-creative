@@ -1,0 +1,8 @@
+Brick Wall 02 and Seaside Rock — Dimitrios Savva / Poly Haven
+https://polyhaven.com/a/brick_wall_02
+https://polyhaven.com/a/seaside_rock
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+The JPEG textures are resized and re-encoded diffuse and OpenGL normal maps.
+The island is an original procedural Three.js scene. The fallback images are
+renders from the interactive scene.

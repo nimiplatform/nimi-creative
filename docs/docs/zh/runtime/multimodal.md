@@ -8,40 +8,44 @@
 2. 调用 `client.ai.scenarioJobs.submit` 前，先保存唯一的 `clientSubmissionId`。收到 `jobId` 后一并保存，用来[跟踪或找回任务](/zh/runtime/streaming)。
 3. 任务完成后，使用 `client.storage.assets.adoptArtifact` 将用户想保留的二进制结果存入[应用私有存储](/zh/build/storage-and-access)。
 
-## 全部 24 类异步 Scenario Job（`client.ai.scenarioJobs.submit`）
+## 26 类异步任务（`client.ai.scenarioJobs.submit`） {#jobs}
 
-所有异步 Scenario Job 按输入形态分为三类：**统一 `inputs[]` 数组（`NimiMediaInputItem`）**、**专用顶层产物字段**，以及**纯文本/提示词输入**。包含 4 类同步 `scenario.execute` 和实时会话在内的完整 29 项能力清单见[能力目录参考](/zh/reference/capabilities)。
+[源码目录的 31 项能力](/zh/reference/capabilities)中，以下 26 项可以提交为异步任务。其余 4 项支持同步调用，1 项用于实时交互。下表列出 App SDK 任务的关键字段，完整参数以项目安装的 SDK 类型为准。
 
-| 模态 | `spec.type` | 输入结构 | 主要输出 |
-| --- | --- | --- | --- |
-| **图像与视觉** | `image-generate` | `prompt` + 可选 `inputs[]`（`control`、`reference`、`mask`） | 图像 `artifacts[]` |
-| | `image-upscale` | `inputs[]`（`role: 'source'`、`mediaKind: 'image'`），`scale: 2 \| 4` | 超分 PNG `artifacts[]` |
-| | `image-face-swap` | 专用字段：`referenceImageArtifactId`、`targetImageArtifactId` | 换脸图像 `artifacts[]` |
-| | `image-normal-map` | 专用字段：`imageArtifactId`、`convention?`、`strength?` | 法线贴图 `artifacts[]` |
-| | `vision-hand-landmarks` | 专用字段：`imageArtifactId` | 结构化手部关键点 |
-| | `vision-locate` | 专用字段：`imageArtifactId`、`query`、`geometry: 'box' \| 'point'` | 结构化目标框 / 点位 |
-| **视频** | `video-generate` | `prompt`、`mode`（`t2v` / `i2v-*`）、`inputs[]`、`options` | 视频 `artifacts[]` |
-| | `video-upscale` | `inputs[]`（`role: 'source'`、`mediaKind: 'video'`），本地用 `scale`，云端用 `targetResolution` | 超分 MP4 `artifacts[]` |
-| | `video-transform` | `transformKind`、`inputs[]`，可选 `instruction` / `text` / `voiceRef` | 变换后视频 `artifacts[]` |
-| | `video-portrait-animate` | `inputs[]`，可选 `text` / `resolution` / `timeline` | 人像驱动视频 `artifacts[]` |
-| | `video-face-swap` | 专用字段：`referenceImageArtifactId`、`targetVideoArtifactId`、`noFacePolicy` | 换脸视频 `artifacts[]` + 帧统计摘要 |
-| **语音与音频** | `speech-synthesize` | `text`、`language`、`audioFormat`、`voiceRef`、`timingMode`，可选 `inputs[]` | 音频 `artifacts[]` + 可选 `speechAlignment` |
-| | `speech-transcribe` | `mimeType`、`language`、`inputs[]`（`role: 'source'`、`mediaKind: 'audio'`） | 结构化转写文本与时间戳 |
-| | `voice-create` | `creationSource: 'reference-audio'`（`inputs[]`）或 `'text-description'`（`instructionText`、`previewText`） | 托管自定义音色 ID |
-| | `audio-speaker-embed` | `mimeType`、`inputs[]` | 说话人声纹向量 |
-| | `audio-separate` | `mimeType`、`inputs[]`、`includeInstrumentParts?` | `audioSeparation.{vocalsArtifactId, backgroundArtifactId}` |
-| | `audio-voice-convert` | 专用字段：`sourceVocal: { artifactId, range? }`、`sourceKind`、`targetVoice`、`semitoneShift?` | `voiceConversion.vocalArtifactId` |
-| | `sound-effect-generate` | 纯文本：`prompt`，可选 `durationSeconds`、`loop`、`timingCues` | 音效音频 `artifacts[]` |
-| **音乐** | `music-generate` | 专用字段：`prompt`、`lyrics`，可选 `audioReference`、`videoReference`、`score` | `musicGeneration.mixArtifactId`（+ 可选乐谱） |
-| | `music-transcribe` | 专用字段：`sourceAudio: { artifactId, range? }`、`requestedFormats`、`requestedParts` | `musicTranscription.scores` / `timelineArtifactId` |
-| **文档** | `document-layout` | 专用字段：`imageArtifactId` | 结构化版面区块 |
-| | `document-ocr` | 专用字段：`imageArtifactId`、`languages` | 结构化 OCR 文本与区域 |
-| **世界与文本** | `world-generate` | 专用字段：`displayName`，可选 `prompt`、`image?: { artifactId, projection }` | 3D 世界产物 |
-| | `text-annotate` | 纯文本：`language`、`texts` | `textAnnotation.documents` |
+**版本提示。** 本站示例锁定的 `@nimiplatform/sdk` 0.27.1 尚无 `vision-head-reconstruct` 和 `vision-face-track`。下文记录这两种任务的[源码接口与硬件要求](#face-motion)。
+
+| `spec.type` | 输入结构 | 主要输出 |
+| --- | --- | --- |
+| `image-generate` | `prompt` + 可选 `inputs[]`（`control`、`reference`、`mask`） | 图像 `artifacts[]` |
+| `image-upscale` | `inputs[]`（`role: 'source'`、`mediaKind: 'image'`），`scale: 2 \| 4` | 超分 PNG `artifacts[]` |
+| `image-face-swap` | 专用字段：`referenceImageArtifactId`、`targetImageArtifactId` | 换脸图像 `artifacts[]` |
+| `image-normal-map` | 专用字段：`imageArtifactId`、`convention?`、`strength?` | 法线贴图 `artifacts[]` |
+| `vision-hand-landmarks` | 专用字段：`imageArtifactId` | 结构化手部关键点 |
+| `vision-locate` | 专用字段：`imageArtifactId`、`query`、`geometry: 'box' \| 'point'` | 结构化目标框 / 点位 |
+| `vision-head-reconstruct` | `inputs[]` 中传一个 `source` 图像 | 含 68 个表情目标的 GLB 头模 |
+| `video-generate` | `prompt`、`mode`（`t2v` / `i2v-*`）、`inputs[]`、`options` | 视频 `artifacts[]` |
+| `video-upscale` | `inputs[]`（`role: 'source'`、`mediaKind: 'video'`），本地用 `scale`，云端用 `targetResolution` | 超分 MP4 `artifacts[]` |
+| `video-transform` | `transformKind`、`inputs[]`，可选 `instruction` / `text` / `voiceRef` | 变换后视频 `artifacts[]` |
+| `video-portrait-animate` | `inputs[]` 中传人像与语音，可选 `text`、`resolution`、`timeline` | 语音驱动的人像视频 |
+| `video-face-swap` | 专用字段：`referenceImageArtifactId`、`targetVideoArtifactId`、`noFacePolicy` | 换脸视频 `artifacts[]` + 帧统计摘要 |
+| `vision-face-track` | `inputs[]` 中传一个 `source` 视频 | JSON 面部动作轨迹和 `faceTrackSummary` |
+| `speech-synthesize` | `text`、`language`、`audioFormat`、`voiceRef`、`timingMode`，可选 `inputs[]` | 音频 `artifacts[]` + 可选 `speechAlignment` |
+| `speech-transcribe` | `mimeType`、`language`、`inputs[]` 中的源音频，可选 `timestamps`、`diarization` | 转写文本，可含时间戳与说话人区间 |
+| `voice-create` | `creationSource: 'reference-audio'`（`inputs[]`）或 `'text-description'`（`instructionText`、`previewText`） | 托管自定义音色 ID |
+| `audio-speaker-embed` | `mimeType`、`inputs[]` | 说话人声纹向量 |
+| `audio-separate` | `mimeType`、`inputs[]`、`includeInstrumentParts?` | `audioSeparation` 含人声与伴奏，可选 `instrumentParts` |
+| `audio-voice-convert` | 专用字段：`sourceVocal: { artifactId, range? }`、`sourceKind: 'singing'`、`targetVoice`、`semitoneShift?` | `voiceConversion.vocalArtifactId` |
+| `sound-effect-generate` | 纯文本：`prompt`，可选 `durationSeconds`、`loop`、`timingCues` | 音效音频 `artifacts[]` |
+| `music-generate` | 专用字段：`prompt`、`lyrics`，可选 `audioReference`、`videoReference`、`score` | `musicGeneration.mixArtifactId`（+ 可选乐谱） |
+| `music-transcribe` | 专用字段：`sourceAudio: { artifactId, range? }`、`requestedFormats`、`requestedParts` | 估算的 `musicTranscription.scores` 或 `timelineArtifactId` |
+| `document-layout` | 专用字段：`imageArtifactId` | 区域类别、边框与置信度 |
+| `document-ocr` | 专用字段：`imageArtifactId`、`languages` | 按阅读顺序排列的词、词框、文本块和行 ID |
+| `world-generate` | 专用字段：`displayName`，可选 `prompt`、`image?: { artifactId, projection }` | 三维场景资产 |
+| `text-annotate` | 纯文本：`language`、`texts` | `textAnnotation.documents` |
 
 ## 统一 `inputs[]` 媒体输入契约
 
-上表中标注使用 `inputs[]` 的 11 类媒体 Scenario Job 统一采用 `NimiMediaInputItem` 有序数组（定义见 `sdks/typescript/core/ai/capability-profile.ts`）：
+上表中标注使用 `inputs[]` 的 13 类媒体 Scenario Job 统一采用 `NimiMediaInputItem` 有序数组（定义见 `sdks/typescript/core/ai/capability-profile.ts`）：
 
 ```ts
 type NimiMediaInputItem = {
@@ -117,15 +121,61 @@ ControlNet 引导与单参考图编辑都复用了 `image-generate` 与统一 `i
 
 ## 语音合成与转写（`speech-synthesize`、`speech-transcribe`）
 
-语音合成接收预置音色或自定义音色引用（`voiceRef`），返回音频产物以及可选的词级/字级时间对齐信息；语音转写通过 `uploadStream` 上传音频并以 `inputs: [{ role: 'source', mediaKind: 'audio', ref: { artifactId } }]` 提交，返回结构化文本及时间戳。
+合成时用 `voiceRef` 选择预置或自定义音色。要让字幕跟随朗读，按模型支持情况把 `timingMode` 设为 `word` 或 `char`，从音频产物的 `speechAlignment` 读取时间。只要声音就选 `none`。
+
+转写时先上传录音，再提交 `inputs: [{ role: 'source', mediaKind: 'audio', ref: { artifactId } }]`。若要显示“谁在什么时候说话”，选择支持区分说话人的模型并请求 `diarization`。需要词级对齐时再请求 `timestamps`。两项信息都以原录音起点计时，返回的 `speakerId` 仅在本次任务内有效。录音没有语音时，检查 `no-speech` 状态。
+
+若要比较不同录音中的声音，另用 `audio.speaker.embed` 生成说话人向量。只比较相同表示空间内的向量，不能据此认证身份。
 
 <<< ../../../examples/sdk/09-media-jobs.ts#speech
 
 如需通过文本描述或参考音频创建自定义音色，请参阅[音色资产全生命周期](/zh/runtime/voice-asset-lifecycle)。
 
+## 音源分离与扒谱 {#stems}
+
+从一段混音中取出人声，提交 `audio-separate`。默认的两个结果 `audioSeparation.vocalsArtifactId` 和 `backgroundArtifactId` 分别指向人声、伴奏，两轨与源录音等长并保持时间对齐。要编辑鼓或贝斯，可设置 `includeInstrumentParts: true`，再查看 `instrumentParts` 中实际返回的 `DRUMS`、`BASS`、`OTHER` 分轨。
+
+要从录音估算乐谱，提交 `music-transcribe`。在 `requestedParts` 中选择人声旋律、旋律与和弦谱、完整编配或音符事件，在 `requestedFormats` 中选择 `abc`、`midi` 或 `timeline`。不同模型支持的组合不同。依据 `completeness` 区分完整、截断和未知，保留原录音供校对。
+
+## 三维头模重建与面部动作跟踪 {#face-motion}
+
+想把一张人像做成可驱动的头模，请选重建。已有角色，只想复用一段表演的动作，可以单独用跟踪任务。两者均在本地运行，以下要求适用于当前源码中的 GNM 实现。
+
+### 用一张人像重建头模 {#head-reconstruction}
+
+在 **Windows x64 CPU** 上使用 `vision.head_reconstruct`。准备一张人脸清晰的 JPEG 或 PNG，大小不超过 32 MiB，最多 1600 万像素，宽高比在 1∶4 到 4∶1 之间。
+
+上传图片后，提交 `vision-head-reconstruct`。在 `inputs[]` 中传入唯一一项 `{ role: 'source', mediaKind: 'image', ref: { artifactId } }`。
+
+完成后保存 GLB 文件（`model/gltf-binary`）。文件包含中性头模、颈部、头部和双眼关节，以及 68 个具名表情目标，可在应用中直接驱动。
+
+### 从短视频提取面部动作 {#face-tracking}
+
+在 **Windows x64 与 NVIDIA 显卡** 上使用 `vision.face_track`。准备一段单人 MP4 短视频，采用单路 H.264、8 位 4:2:0 编码，大小不超过 256 MiB，最多 300 帧。宽高比在 1∶4 到 4∶1 之间，单边最多 1920 像素，每帧不超过 2,073,600 像素，所有帧合计不超过 1.6 亿像素。
+
+上传视频后，提交 `vision-face-track`。在 `inputs[]` 中传入唯一一项 `{ role: 'source', mediaKind: 'video', ref: { artifactId } }`。
+
+完成后保存 JSON 轨迹。每个跟踪到的帧按原时间戳记录 68 个表情权重和头部、双眼旋转。`faceTrackSummary` 给出总帧数、跟踪到的帧数和时长。
+
+看不清脸的帧保留时间戳并标为未跟踪，不能把这些帧当成中性表情。整段都跟踪不到或出现无法区分的多张脸时任务失败。应用负责渲染，左右以表演者自身为准。
+
+## 视频变换与人像驱动 {#video-edit}
+
+要保留原视频的动作和时间轴，使用 `video-transform`。用 `transformKind` 选择风格迁移 `style_transfer`、虚拟试穿 `virtual_tryon`、主体替换 `subject_replacement`、背景替换 `background_replacement` 或口型同步 `lip_sync`。按所选操作补充指令、参考图或语音。
+
+让静态人像开口说话，用 `video-portrait-animate` 提交单张人像和语音，可选参考图及 `timeline` 定时动作。需要边说边呈现、实时变换摄像头画面或与角色对话时，请选择对应的[视觉会话](/zh/runtime/streaming#visual)。
+
+## 从文字或图像生成三维场景 {#world}
+
+App SDK 的 `world-generate` 需要 `displayName`。只用文字时，填写 `prompt`。使用图片时，传入一份 `image`，其中包含已上传的 `artifactId` 和 `projection`。普通图片选 `ordinary`，等距柱状投影的 360° 全景图选 `equirectangular-360`，宽高比须为 2∶1。
+
+部分云端实现允许 Runtime 接收多张参考图。上述 App SDK 字段一次只接收一张。发送前核对云服务与素材权限，生成后保存场景资产并检查比例和地面标定信息。创建 Realm 世界记录请另用 [Realm 客户端](/zh/sdk/realm-world-client)。
+
 ## 专用字段类视觉与文档任务（`document-ocr`、`vision-locate`、`image-face-swap` 等）
 
-面向固定具名输入的任务直接传入顶层产物 ID 字段，而不使用 `inputs[]`。流程同样是先通过 `uploadStream` 上传字节、持久化 `clientSubmissionId`、提交任务，最后通过 `get(jobId)` 读取结构化结果：
+这类任务使用具名的顶层图像字段。扫描件应先由应用按页转成图片。用 `document-layout` 找区域类别、边框和置信度，用 `document-ocr` 传入识别语言并读取按阅读顺序排列的词、文本块和行号。词框使用校正方向后的图片坐标，识别器还可能返回四角位置和置信度。结果为空表示没有检出区域或文字。
+
+下面的示例提交一页并返回 `jobId`。随后用 `get(jobId)` 确认完成并读取结果。
 
 ```ts
 import type { NimiAppRuntimeClient } from '@nimiplatform/sdk/app';

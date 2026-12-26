@@ -42,9 +42,11 @@ Runtime 在 `<dataRoot>/environments` 与 `<dataRoot>/dependencies` 下统一监
 | --- | --- | --- |
 | **`llama.cpp` 执行宿主** | `text.generate`、`text.embed`、视觉理解对话 | 托管二进制（`engines.llama`，默认端口 `1234`），按需冷启动并按内存策略回收。 |
 | **`stable-diffusion.cpp`（`sd.cpp`）** | `image.generate`、`video.generate`、`image.upscale`、`video.upscale` | 托管归档（`config/runtime-managed-image-backend-packages.yaml`），支持 Windows amd64 NVIDIA（CUDA 12）与 macOS 26.0+ Apple Silicon（Metal）。Linux amd64 目前暂无托管图像后端包（`unsupported`）。 |
-| **语音与音频驱动（`audio.cpp` / `sherpa-worker` / 语音引擎）** | `audio.transcribe`、`audio.synthesize`、`audio.voice_clone`、音轨分离、声纹提取、音色转换 | 托管语音引擎（`engines.speech`，默认端口 `8330`）、Windows CUDA 下的 GGUF `audio.cpp` 语音驱动（如 Qwen3-TTS、VoxMel、Chatterbox）、Apple Silicon MLX 变体及独立 Sherpa/ONNX 声学工作进程。 |
+| **语音与音频驱动（`audio.cpp` / `sherpa-worker` / 语音引擎）** | `audio.transcribe`、`audio.synthesize`、`voice.create`、音轨分离、声纹提取、音色转换 | 托管语音引擎（`engines.speech`，默认端口 `8330`）、Windows CUDA 下的 GGUF `audio.cpp` 语音驱动（如 Qwen3-TTS、VoxMel、Chatterbox）、Apple Silicon MLX 变体及独立 Sherpa/ONNX 声学工作进程。 |
 | **视觉、文档与 ONNX 工作进程（`ort-worker` / Sidecar 工作进程）** | `document.layout`、`document.ocr`、`vision.hand_landmarks`、`image.normal_map`、`image.face_swap`、`video.face_swap`、VAD | 在 Runtime 受管环境中隔离运行的 ONNX 与 Python/Sidecar 工作进程（如 MediaPipe 手部关键点与 Silero VAD）。 |
 | **常驻 NLP 工作进程（spaCy 3.8.x）** | `text.annotate` | 托管 CPU Python 环境，通过结构校验加载 `en`、`de`、`es`、`fr`、`it`、`ru`、`zh`、`ja` 的 `md` 流水线以及 `en`、`de`、`zh` 的 curated-transformer 流水线，绝不执行模型目录中的任意 Python 入口。 |
+| **本地 Laya 决策** | `text.decide` | 在已配置的 CPU 或 CUDA 环境中，对文本或 JSON 做单选或布尔判定。 |
+| **本地 GNM 头模与面部跟踪** | `vision.head_reconstruct`、`vision.face_track` | 当前源码的头模重建使用 Windows x64 CPU，离线视频跟踪需要 Windows x64 和 NVIDIA 显卡。两者分别配置，详见[输入限制与结果格式](/zh/runtime/multimodal#face-motion)。 |
 
 ## 本地扩散与视频模型家族（`sd.cpp`）
 

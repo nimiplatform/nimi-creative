@@ -1,22 +1,27 @@
-import { playable } from './experiences.mjs'
-import { lang, read, t, caps, all } from './data.mjs'
+import { lang, read, t, caps, all, apps } from './data.mjs'
 import { esc, join, line, link, copy, I, img, thumb } from './view.mjs'
 const reference = JSON.parse(read('content/model-options.json'))
-const choices = (id) => reference.routes[id] || { models: [], providers: [] }
+const choices = (id) => reference.routes[id]
 export const optionsLabel = (id) =>
   [...choices(id).models.map((x) => x.name), ...choices(id).providers].join(' ')
-export const chooseModels = (id) => {
+function routeLabels(id) {
   const { models, providers } = choices(id)
-  if (!models.length && !providers.length) return ''
-  return `<button class="line options-link" data-option="${id}" aria-haspopup="dialog">${I('monitor')}${t('本地模型', 'Local')} ${models.length}　${t('云服务', 'Cloud')} ${providers.length} ${I('right')}</button>`
+  const setup = caps[id].localSetup
+  const localLabel = setup ? t('本地运行条件', 'Local setup') : models.length ? t('本地模型 ', 'Local models ') + models.length : ''
+  const cloudLabel = providers.length ? t('云服务商 ', 'Providers ') + providers.length : ''
+  return { localLabel, cloudLabel, summary: [localLabel, cloudLabel].filter(Boolean).join(' · ') }
 }
+export const chooseModels = (id) =>
+  `<button class="line options-link" data-option="${id}" aria-haspopup="dialog">${I('monitor')}${routeLabels(id).summary}${I('right')}</button>`
 export function routesPanel() {
   const body = Object.fromEntries(
     Object.keys(caps).map((id) => [
       id,
       {
         ...choices(id),
-        sample: playable(id),
+        ...routeLabels(id),
+        setup: caps[id].localSetup,
+        hasApps: apps.some((app) => app.capabilities.includes(id)),
         title: caps[id].name,
       },
     ]),
@@ -25,7 +30,7 @@ export function routesPanel() {
  <dialog id="model-drawer" aria-labelledby="model-title">
  <div class="model-stripe"><span>${t('能力目录', 'Capabilities')}　/　<code></code></span><button class="circle" aria-label="${t('关闭', 'Close')}" data-model-close>${I('close')}</button></div>
  <div class="model-inside"><h2 id="model-title"></h2>
- <p>${t('模型目录资料更新于', 'Model catalog dated')} ${reference.snapshot}${t('。请在 Home 核对设备、版本与用量要求。', '. Confirm hardware, versions and usage limits in Home.')}</p>
+ <p>${t('模型资料更新于', 'Model catalog dated')} ${reference.snapshot}${t('。目录条目不代表已安装，请在 Home 核对版本、硬件和用量要求。', '. Listings do not indicate installation. Check versions, hardware and usage limits in Home.')}</p>
  <div class="model-search"><div class="model-toggle"><button data-list="models">${t('本地模型', 'Local models')}</button><button data-list="providers">${t('云服务商', 'Providers')}</button></div>
  <label class="query">${I('search')}<input type="search" aria-label="${t('搜索名称', 'Search by name')}" placeholder="${t('搜索名称', 'Search by name')}"></label></div>
  <p class="model-hint"></p>

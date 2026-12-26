@@ -141,8 +141,11 @@ if (dlg) {
       values = current[kind],
       box = $('.model-lines', dlg)
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.list === kind)))
+    const setupOnly = local && !values.length
+    query.closest('.query').hidden = setupOnly
+    box.hidden = setupOnly
     $('.model-hint', dlg).textContent = local
-      ? t(
+      ? current.setup || t(
           '按本机硬件和能力检查。未列安装方式的条目请到 Home 核对。',
           'Check hardware and model files in Home. Some entries list no installer.',
         )
@@ -169,7 +172,7 @@ if (dlg) {
       }),
     )
     $('.model-count', dlg).textContent = !values.length
-      ? t('参考资料中没有对应条目。', 'No entries in this reference.')
+      ? ''
       : !match.length
         ? t('换个名称试试。', 'Try another search.')
         : t('共 ' + match.length + ' 项', match.length + ' results')
@@ -180,14 +183,17 @@ if (dlg) {
     const id = b.dataset.option
     trigger = b
     current = data[id]
-    kind = current.models.length ? 'models' : 'providers'
+    kind = current.localLabel ? 'models' : 'providers'
     $('#model-title').textContent = current.title
     $('code', dlg).textContent = id
-    buttons[0].textContent = t('本地模型 ', 'Local ') + current.models.length
-    buttons[1].textContent = t('云服务商 ', 'Cloud ') + current.providers.length
-    $('[data-model-apps]').href = '/' + lang + '/apps/?cap=' + id + '#browse'
+    buttons[0].textContent = current.localLabel
+    buttons[1].textContent = current.cloudLabel
+    buttons[0].hidden = !current.localLabel
+    buttons[1].hidden = !current.cloudLabel
+    const apps = $('[data-model-apps]')
+    apps.hidden = !current.hasApps
+    apps.href = '/' + lang + '/apps/?cap=' + id + '#browse'
     const preview = $('[data-model-home]')
-    preview.hidden = !current.sample
     preview.href =
       '/' + lang + '/home/?try=home&surface=runtime&focus=' + encodeURIComponent(id) + '#desktop'
     ++drawerTurn

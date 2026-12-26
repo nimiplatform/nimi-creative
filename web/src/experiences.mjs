@@ -11,11 +11,11 @@ import {
   people,
 } from './data.mjs'
 import { I, thumb, join, img, line, link, pill, esc, section, control, filters } from './view.mjs'
+const groups = JSON.parse(read('content/capability-groups.json'))
 const source = JSON.parse(read('engine/preview-map.json'))
 const appsByRoute = Object.fromEntries(
   Object.entries(source.previews).map(([id, p]) => [p.slice(0, -1), id]),
 )
-export const playable = (key) => Object.hasOwn(source.capabilities, key)
 export const hasPreview = (path) => Object.hasOwn(appsByRoute, path)
 export const demoID = (path) => appsByRoute[path] || path
 export const launch = (path, label = t('查看界面演示', 'Explore the UI tour'), cls = 'pill', joiner = '') => {
@@ -228,49 +228,37 @@ export const hints = () => ({
   ),
 })
 const tips = () => ({
-  'text.generate': t(
-    '同一张照片，试着换成 JSON 或工具调用。',
-    'Compare text, JSON and tool calls for one photo.',
-  ),
-  'text.embed': t(
-    '切换问题，观察资料按意思重新排序。',
-    'Change the query to reorder passages by meaning.',
-  ),
-  'text.decide': t('换一道选择题，观察各方案的分数。', 'Switch decisions and compare the scores.'),
-  'text.annotate': t(
-    '比较按字数切分和按语义断句。',
-    'Compare a character limit with language-aware splits.',
-  ),
-  'image.generate': t('对照两次成图，哪些细节没有改变？', 'Which details survive an edit?'),
-  'image.upscale': t(
-    '拖动分界线比较模糊图和清晰参考图。',
-    'Compare a blurred frame with a sharp reference.',
-  ),
-  'image.face_swap': t('对照素材和示例结果。', 'Compare the supplied references and the sample result.'),
+  'text.rerank': t('换个问题，沿着连线看哪段原文排到了第一。', 'Change the question and follow the lines to the top passage.'),
+  'document.ocr': t('搜索 tide，定位扫描页中的词，再复制识别结果。', 'Search for “tide” to locate a word in the scan and copy the recognized text.'),
+  'document.layout': t('选中图表、段落或表格，放大检查模型划出的区域。', 'Pick a chart, passage or table and inspect the detected region.'),
+  'image.normal_map': t('在砖墙上拖动光源，调节凹凸强度。这里使用配套的实拍材质与法线贴图。', 'Move the light and adjust relief. This demo uses a photograph and its matching normal map.'),
+  'vision.hand_landmarks': t('点选指尖查看坐标，再旋转骨架，看看手指的相对深度。', 'Select a fingertip to inspect its coordinates, then rotate the skeleton to see relative depth.'),
+  'vision.head_reconstruct': t('拖动旋转头模，试试微笑和转动视线。这个头模由 GNM 在本机重建。', 'Rotate the head, make it smile and adjust its gaze. GNM reconstructed this mesh from the portrait.'),
+  'vision.face_track': t('播放一段合成表演，拖动进度条，看同一组动作如何带动另一张脸。', 'Play the synthetic performance and scrub to see the tracked motion drive a different face.'),
+  'audio.sound_effect.generate': t('试听钟声、阵雨与海浪。拖动进度条，听声音怎样消退。', 'Play a bell, rain or surf. Seek through the recording to hear the sound decay.'),
+  'video.portrait.animate': t('打开声音，比较原图和语音驱动后的眨眼、口型。', 'Turn up the sound. Compare the portrait with the blinks and lip movement in the clip.'),
+  'video.transform': t('切换海岸背景和彩绘风格，拖动分界线比较同一帧。', 'Switch between the coastal backdrop and mosaic style. Drag the divider to compare the same frame.'),
+  'world.generate': t('拖动环绕小岛，拉近灯塔，看看入夜后的灯光。这里展示的是程序建模的三维场景。', 'Orbit the island, zoom in and try dusk. This interactive 3D scene was built in code.'),
+  'text.generate': t('切换描述、JSON 和工具请求。示例中的工具没有执行。', 'Switch between a description, JSON and a tool request. The tool did not run.'),
+  'text.embed': t('换个问题，再选一条笔记，对照向量与余弦相似度。', 'Switch questions, then pick a note to compare vectors and cosine similarity.'),
+  'text.decide': t('换个场景，选出你的答案，与模型的选择比较。', 'Change the scenario and compare your choice with the model’s.'),
+  'text.annotate': t('对比按句和按词换行，点一个词查看它在句子里的作用。', 'Compare sentence breaks with word counts. Select a word to inspect its role.'),
+  'image.generate': t('拖动分界线，比较两次成图中的杯身和窗外光线。', 'Drag the divider to compare the glaze and window light.'),
+  'image.upscale': t('对比同一张图片的低清版和清晰参考图，观察杯沿的纹理。', 'Inspect the rim of the cup in a low-resolution copy and its sharp reference.'),
+  'image.face_swap': t('切换人物融合前后的场景，观察面部光影的变化。', 'Switch between the original scene and the blend to compare facial lighting.'),
   'vision.locate': t('点选物件，观察定位坐标怎样变化。', 'Pick an object to move the crosshairs.'),
-  'video.generate': t(
-    '播放预制动画，看看纸船怎样随水波起伏。',
-    'Watch a prepared animation of a paper boat on rippling water.',
-  ),
-  'video.upscale': t(
-    '拖动分界线比较单帧。连续画面是否稳定，要用视频实测。',
-    'Compare a single frame. Check flicker separately on real footage.',
-  ),
-  'video.face_swap': t(
-    '把两张静帧叠起来，比较视线与表情。',
-    'Overlay two stills to compare expressions.',
-  ),
-  'audio.synthesize': t('切换声线再试听。', 'Switch voices and listen.'),
+  'video.generate': t('对比参考图和 Wan 生成的镜头，逐帧看纸船转向。', 'Compare the reference with the Wan clip and step through the turn.'),
+  'video.upscale': t('拖动分界线，放大查看真实逐帧超分后的折痕与波纹。', 'Drag the divider and zoom in on the paper folds and ripples after upscaling.'),
+  'video.face_swap': t('同一段语音驱动两张预先制作的人像，拖动分界线比较表情。', 'Compare two prepared portrait versions animated with the same speech.'),
+  'audio.synthesize': t('切换声线试听。', 'Switch voices and listen.'),
   'audio.transcribe': t('点时间标记，听听原话。', 'Select a timestamp to hear that line.'),
-  'voice.create': t(
-    '两句取自同一段录音，示意声线的一致性。',
-    'Two lines from one recording illustrate a consistent voice.',
-  ),
-  'audio.speaker.embed': t(
-    '听听两位角色的声音。这里没有提取声纹。',
-    'Compare two voices by ear. No voiceprints are extracted.',
-  ),
-  'realtime.interact': t('播放后试着插话，观察回复如何中断。', 'Try interrupting a reply in progress.'),
+  'voice.create': t('两句取自同一段录音，示意声线的一致性。', 'Two lines from one recording illustrate voice consistency.'),
+  'audio.speaker.embed': t('换一段录音，对比同一声线与不同声线的相似度。分数不能用于确认身份。', 'Compare different excerpts. Voice similarity cannot establish identity.'),
+  'realtime.interact': t('播放后试着插话，观察预录回复如何中断。', 'Try interrupting a prerecorded reply in progress.'),
+  'audio.separate': t('播放后切换原混音和人声，也可以逐个开关 Demucs 分出的音轨。', 'Play the mix, isolate the voice or toggle individual Demucs stems.'),
+  'audio.voice.convert': t('边听边切换原唱和转换后的歌声，对比音色与音高。', 'Switch between the original vocal and converted takes as they play.'),
+  'music.generate': t('试听两段原创音乐，比较独奏和加入节奏组后的变化。', 'Listen to two original pieces, one with a rhythm section and one for solo piano.'),
+  'music.transcribe': t('点音符跳到对应时刻，调高阈值以隐藏把握较低的起音。', 'Select a note to seek. Raise the cutoff to hide weaker onset estimates.'),
 })
 export function experiences() {
   const registry = {}
@@ -288,9 +276,7 @@ export function experiences() {
       path: 'capabilities#' + id,
       type: 'cap',
       name: caps[id].name,
-      tip:
-        tips()[id] ||
-        t('本项提供无声原理示意，可操作控件查看区别。', 'A silent, interactive diagram of the process.'),
+      tip: tips()[id],
     }
   }
   for (const c of people) {
@@ -336,7 +322,7 @@ export function homeDesk() {
  <div class="home-frame">${homePoster('eager')}</div>
  <div class="home-stage-info"><p class="stage-hint">${t('浏览器内互动演示，使用内置示例数据，不连接你的电脑或模型。', 'Interactive UI tour with sample data—no sign-in, no PC connection and no model calls.')}</p><a class="line stage-detail" data-detail href="${url('download')}">${t('下载 Nimi Home', 'Download Nimi Home')}${I('right')}</a><span class="stage-status" role="status"></span></div>
  </div>
- <div class="home-stage-next">${line('platform#lab', t('体验 20 项 AI 能力', 'Explore 20 AI capabilities'))}${line('platform#permission', t('权限逐项控制', 'Permissions control'))}</div></div></section>`
+ <div class="home-stage-next">${line('platform#lab', t('探索 AI 能力样例', 'Explore AI samples'))}${line('platform#permission', t('权限逐项控制', 'Permissions control'))}</div></div></section>`
 }
 export function homeFacade() {
   const src = `/window.html?lang=${lang}&view=home`
@@ -348,45 +334,16 @@ export function homeFacade() {
  <div class="home-stage-info"><p class="stage-hint">${t('直接点击画面体验完整桌面，使用内置示例数据，不连接你的电脑或模型。', 'Click anywhere inside to explore live with built-in sample data—no sign-in or PC connection.')}</p><div class="home-stage-links"><a class="line stage-detail" data-detail href="${url('home#desktop')}">${t('深入了解 Nimi Home', 'Explore Nimi Home')}${I('right')}</a>${line('download', t('下载 Nimi Home', 'Download Nimi Home'))}</div><span class="stage-status" role="status"></span></div>
  </div></section>`
 }
-const labGroups = () => [
-  [
-    'vision',
-    t('视觉与图像', 'Vision & image'),
-    ['vision.locate', 'image.generate', 'image.upscale', 'image.face_swap'],
-  ],
-  ['video', t('视频', 'Video'), ['video.generate', 'video.upscale', 'video.face_swap']],
-  [
-    'speech',
-    t('语音与实时', 'Speech & live'),
-    ['audio.transcribe', 'audio.synthesize', 'voice.create', 'audio.speaker.embed', 'realtime.interact'],
-  ],
-  [
-    'music',
-    t('音乐与音频', 'Music & audio'),
-    ['music.generate', 'music.transcribe', 'audio.separate', 'audio.voice.convert'],
-  ],
-  [
-    'text',
-    t('文本与推理', 'Text & reasoning'),
-    ['text.generate', 'text.embed', 'text.decide', 'text.annotate'],
-  ],
-]
 export function lab({ home = false } = {}) {
-  const groups = labGroups()
   const choices = Object.keys(source.capabilities)
   const capCount = Object.keys(caps).length
-  const grouped = groups.flatMap(([, , keys]) => keys)
-  if (grouped.length !== choices.length || choices.some((k) => !grouped.includes(k)))
-    throw Error('Review capability lab groups')
-  const head = home
-    ? `<div class="section-head"><div><span class="eyebrow">${t('多模态 AI 能力 · 一次配好，多款应用复用', 'Multimodal AI · Configure once, reuse across apps')}</span><h2>${t('文本、图像、视频、语音、音乐——20 项能力直接试', 'Explore 20 AI capabilities across text, image, video, speech & music')}</h2></div><div class="lab-head-actions">${line('platform', t('模型切换与权限控制', 'Model routing & permissions'))}${line('capabilities#list', t('全部 ' + capCount + ' 项能力', 'All ' + capCount + ' capabilities'))}</div></div>`
-    : `<div class="section-head"><h2>${t('20 项常用 AI 能力现场看效果', 'Try 20 everyday AI capabilities live')}</h2>${line('capabilities#list', t('查看全部 ' + capCount + ' 项能力目录', 'See all ' + capCount + ' capabilities'), 'right')}</div>`
+  const head = `<div class="section-head"><div><span class="eyebrow">${t('交互样例 · 可回放模型结果，不发起推理', 'Interactive samples · Recorded outputs, no live inference')}</span><h2>${t('探索 ' + capCount + ' 项 AI 能力', 'Explore ' + capCount + ' AI capabilities')}</h2></div><div class="lab-head-actions">${home ? line('platform', t('模型选择与权限', 'Models & permissions')) : ''}${line('capabilities#list', t('查看完整能力目录', 'Browse the full catalog'), 'right')}</div></div>`
   return `<section class="lab-band${home ? ' lab-home' : ''}" id="lab"><div class="wrap block">
  ${head}
- <div class="instrument" data-lab><div class="instrument-picks">
- <div class="cap-tabs" role="group" aria-label="${t('能力分类', 'Capability categories')}">${join(groups, ([gid, label, keys]) => `<button type="button" data-cap-tab="${gid}" aria-pressed="${gid === 'vision'}">${label} <b>${keys.length}</b></button>`)}</div>
- <div class="cap-board">${join(groups, ([gid, label, keys]) => `<div class="cap-group${gid === 'vision' ? ' is-active' : ''}" data-cap-group="${gid}"><div class="cap-group-head"><span>${label}</span><b>${keys.length}</b></div><div class="cap-group-list">${join(keys, (key) => `<button type="button" data-sample-key="${key}" aria-pressed="${key === 'vision.locate'}">${esc(caps[key].name)}</button>`)}</div></div>`)}</div></div>
- <div class="instrument-body"><div class="lab-frame"></div><div class="lab-words"><span class="eyebrow">${t('预设样例', 'Sample material')}</span><h3></h3><p></p><div class="try-tip"></div><div class="use-examples"></div><button type="button" class="line options-link" data-option="" aria-haspopup="dialog" aria-label="${esc(t('查看本地模型与云服务', 'Inspect local models and cloud providers'))}" hidden></button><div class="actions"><button type="button" class="line" data-zoom-lab>${I('expand')}${t('放大', 'Expand')}</button><button type="button" class="line" data-copy="lab">${I('link')}${t('复制链接', 'Copy link')}</button><a class="line" data-lab-link>${t('查能力声明', 'See declarations')}${I('right')}</a></div></div></div></div>
+ <div class="instrument" data-lab data-default-sample="${home ? 'vision.locate' : 'vision.head_reconstruct'}"><div class="instrument-picks">
+ <div class="cap-tabs" role="group" aria-label="${t('能力分类', 'Capability categories')}">${join(groups, ({id: gid, [lang]: label, keys}) => `<button type="button" data-cap-tab="${gid}" aria-pressed="${gid === 'vision'}">${label} <b>${keys.length}</b></button>`)}</div>
+ <div class="cap-board">${join(groups, ({id: gid, [lang]: label, keys}) => `<div class="cap-group${gid === 'vision' ? ' is-active' : ''}" data-cap-group="${gid}" role="group" aria-label="${label}"><div class="cap-group-list">${join(keys, (key) => `<button type="button" data-sample-key="${key}" aria-pressed="${key === (home ? 'vision.locate' : 'vision.head_reconstruct')}">${esc(caps[key].name)}</button>`)}</div></div>`)}</div></div>
+ <div class="instrument-body"><div class="lab-frame"></div><div class="lab-words"><span class="eyebrow">${t('用途与运行条件', 'Uses & requirements')}</span><h3></h3><p></p><div class="try-tip"></div><div class="use-examples"></div><button type="button" class="line options-link" data-option="" aria-haspopup="dialog" aria-label="${esc(t('查看本地模型与云服务', 'Inspect local models and cloud providers'))}" hidden></button><div class="actions"><button type="button" class="line" data-zoom-lab>${I('expand')}${t('放大', 'Expand')}</button><button type="button" class="line" data-copy="lab">${I('link')}${t('复制链接', 'Copy link')}</button><a class="line" data-lab-link>${t('查看详情', 'View details')}${I('right')}</a></div></div></div></div>
  <script type="application/json" id="lab-info">${JSON.stringify(
    Object.fromEntries(
      choices.map((k) => [
@@ -394,12 +351,7 @@ export function lab({ home = false } = {}) {
        {
          name: caps[k].name,
          body: caps[k].body,
-         tip:
-           tips()[k] ||
-           t(
-             '无声交互图解：可操作控件了解步骤与原理，不输出音频。',
-             'Silent interactive workflow diagram—use the controls to inspect each step (no audio output).',
-           ),
+         tip: tips()[k],
        },
      ]),
    ),

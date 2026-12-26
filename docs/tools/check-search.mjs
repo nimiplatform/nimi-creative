@@ -69,6 +69,10 @@ for (const lang of ['zh', 'en']) {
       ])
     assert.equal(rank(data, q, 0)[0]?.path, want, lang + ' ' + q);
   for (const [q, target] of [
+    ['vision.head_reconstruct', 'runtime/multimodal#head-reconstruction'],
+    ['vision.face_track', 'runtime/multimodal#face-tracking'],
+    [lang === 'zh' ? '三维头模' : 'head reconstruction', 'runtime/multimodal#head-reconstruction'],
+    [lang === 'zh' ? '面部跟踪' : 'face tracking', 'runtime/multimodal#face-tracking'],
     ['P8', 'philosophy#p8'],
     [
       lang === 'zh' ? '公共协调权的中立行使' : 'Neutrality in coordinating shared infrastructure',

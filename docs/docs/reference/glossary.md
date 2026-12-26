@@ -47,7 +47,7 @@
 
 | Term | Definition |
 | --- | --- |
-| **AI Slot (`ai_slots`)** | Semantic, slug-addressed capability slot (`^[a-z][a-z0-9_-]{0,31}$`, e.g. `main`) declared in `nimi.app.yaml`, mapped to one of the 29 canonical capability IDs and optional `local_only` / `allowed_routes` bounds. |
+| **AI Slot (`ai_slots`)** | Semantic, slug-addressed capability slot (`^[a-z][a-z0-9_-]{0,31}$`, e.g. `main`) declared in `nimi.app.yaml`, mapped to one of the 31 canonical capability IDs and optional `local_only` / `allowed_routes` bounds. |
 | **Loadout** | Machine-local execution recipe pairing verified local model weights with engine parameters for a canonical capability, managed in Desktop Home. |
 | **Connector** | Runtime-managed cloud provider credential and endpoint binding (API key, OAuth/plan connector, or OpenAI-compatible endpoint) stored in OS-protected custody. |
 | **External Executor** | Local or network external inference service (such as Ollama or ComfyUI) registered with Runtime (`external` route) so Apps consume it through standard capability contracts. |

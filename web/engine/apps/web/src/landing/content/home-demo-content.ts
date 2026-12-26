@@ -1,6 +1,32 @@
+import catalog from '../../../../../../content/model-options.json';
+import groups from '../../../../../../content/capability-groups.json';
+import zhCaps from '../../../../../../content/zh/capabilities.json';
+import enCaps from '../../../../../../content/en/capabilities.json';
+
 /** Web-owned sample data. These are presentation examples, never machine inventory. */
 export function createHomeDemoContent(locale: 'zh' | 'en') {
   const t = (zh: string, en: string) => (locale === 'zh' ? zh : en);
+  const routes: Record<string, { models: unknown[], providers: string[] }> = catalog.routes;
+  const copy: Record<string, { name: string, body: string, localSetup?: string }> = locale === 'zh' ? zhCaps : enCaps;
+  const inventory: Record<string, {model: string, size?: string}> = {
+    'text.generate': { model: 'Gemma 4', size: '2.36 GB' },
+    'text.embed': { model: 'Nomic Embed Text', size: '0.54 GB' },
+    'text.decide': { model: 'Laya Decision Engine' },
+    'text.annotate': { model: 'Local Syntax Annotator' },
+    'image.generate': { model: 'Z-Image Turbo', size: '3.60 GB' },
+    'image.upscale': { model: 'SeedVR2 SuperRes' },
+    'image.face_swap': { model: 'HyperSwap Studio' },
+    'vision.locate': { model: 'LocateAnything' },
+    'video.upscale': { model: 'RelayVSR Temporal' },
+    'video.face_swap': { model: 'LiveSwap Session' },
+    'audio.synthesize': { model: 'Qwen3 TTS CustomVoice', size: '2.33 GB' },
+    'audio.transcribe': { model: 'Whisper', size: '1.51 GB' },
+    'voice.create': { model: 'Qwen3 VoiceDesign' },
+    'audio.speaker.embed': { model: '3D-Speaker ONNX' },
+    'audio.separate': { model: 'Demucs' },
+    'audio.voice.convert': { model: 'Seed-VC Singing' },
+    'music.transcribe': { model: 'Basic Pitch Studio' },
+  };
   return {
     badge: t('界面演示 · 示例数据', 'UI tour · Sample data'),
     note: t(
@@ -46,239 +72,14 @@ export function createHomeDemoContent(locale: 'zh' | 'en') {
     runtimeOK: t('本机服务正常', 'Local service ready'),
     engineReady: t('本机引擎就绪', 'Engine ready'),
     activity: t('今日 12 次 · 纯本地免费', '12 local calls today · free'),
-    capabilities: [
-      {
-        id: 'text.generate',
-        group: 0,
-        label: t('文本生成', 'Text generation'),
-        model: 'Gemma 4',
-        ready: true,
-        size: '2.36 GB',
-        description: t(
-          '语言模型可以续写、总结，或按约定格式回答。图片输入与工具调用还取决于模型和应用。',
-          'Write, summarize, or return structured answers. Image input and tool use depend on the app and model.',
-        ),
-      },
-      {
-        id: 'text.embed',
-        group: 0,
-        label: t('文本向量', 'Text embeddings'),
-        model: 'Nomic Embed Text',
-        ready: true,
-        size: '0.54 GB',
-        description: t(
-          '把文本转成向量，便于按语义查找相近内容。更换模型时，已有索引可能需要重建。',
-          'Represent passages as vectors to find related material by meaning. A model change may require rebuilding the index.',
-        ),
-      },
-      {
-        id: 'text.decide',
-        group: 0,
-        label: t('多选权衡决策', 'Smart decisions'),
-        model: 'Laya Decision Engine',
-        ready: false,
-        description: t(
-          '在给定选项中评估各方案的把握度评分，帮助应用做出稳定一致的选择。',
-          'Score confidence across defined options so apps can make consistent choices.',
-        ),
-      },
-      {
-        id: 'text.annotate',
-        group: 0,
-        label: t('多语种断句', 'Syntax & clauses'),
-        model: 'Local Syntax Annotator',
-        ready: false,
-        description: t(
-          '在本地离线分析多语种词性与自然断句位置，适合双语字幕校对和文本切分。',
-          'Analyze word roles and natural clause breaks offline across 8 languages, well suited for subtitles.',
-        ),
-      },
-      {
-        id: 'image.generate',
-        group: 1,
-        label: t('图像生成', 'Image generation'),
-        model: 'Z-Image Turbo',
-        ready: true,
-        size: '3.60 GB',
-        description: t(
-          '根据文字描述生成配图，或基于参考底图调整颜色与局部细节。',
-          'Generate images from text prompts, or adjust colors and details from a reference image.',
-        ),
-      },
-      {
-        id: 'image.upscale',
-        group: 1,
-        label: t('图像超清', 'Image upscaling'),
-        model: 'SeedVR2 SuperRes',
-        ready: false,
-        description: t(
-          '提高图像分辨率并补全边缘与材质细节。可用倍率与硬件要求因模型而异。',
-          'Increase image resolution and restore fine details. Scale and hardware needs vary by model.',
-        ),
-      },
-      {
-        id: 'image.face_swap',
-        group: 1,
-        label: t('人像融合', 'Portrait blending'),
-        model: 'HyperSwap Studio',
-        ready: false,
-        description: t(
-          '在本机设备上完成人像特征融合，图片处理在你的电脑上运行。',
-          'Blend portrait features on your own computer using a local model.',
-        ),
-      },
-      {
-        id: 'vision.locate',
-        group: 1,
-        label: t('画面目标定位', 'Visual pointing'),
-        model: 'LocateAnything',
-        ready: false,
-        description: t(
-          '用自然语言描述目标物体，在画面中返回对应的坐标位置。',
-          'Describe an object in plain words and return its coordinates in the image.',
-        ),
-      },
-      {
-        id: 'video.generate',
-        group: 1,
-        label: t('视频生成', 'Video generation'),
-        model: '',
-        ready: false,
-        description: t(
-          '根据文字提示或参考关键帧生成连贯的短视频片段。',
-          'Generate short motion video clips from a text prompt or a reference keyframe.',
-        ),
-      },
-      {
-        id: 'video.upscale',
-        group: 1,
-        label: t('视频超清', 'Video upscaling'),
-        model: 'RelayVSR Temporal',
-        ready: false,
-        description: t(
-          '在本地提升低分辨率视频清晰度，保持画面稳定与原片音画同步。',
-          'Upscale low-resolution clips locally with stable frames and original audio sync.',
-        ),
-      },
-      {
-        id: 'video.face_swap',
-        group: 1,
-        label: t('视频人像融合', 'Video face blending'),
-        model: 'LiveSwap Session',
-        ready: false,
-        description: t(
-          '把参考人物的特征融入视频画面。使用前需确认素材与肖像授权。',
-          'Apply a reference appearance to a video. Check permissions for both images and likenesses.',
-        ),
-      },
-      {
-        id: 'audio.synthesize',
-        group: 2,
-        label: t('自然朗读', 'Speech synthesis'),
-        model: 'Qwen3 TTS CustomVoice',
-        ready: true,
-        size: '2.33 GB',
-        description: t(
-          '将文字合成为带停顿和语气变化的自然朗读，适用于对话回复、有声书与旁白配音。',
-          'Turn text into natural-sounding speech for conversations, narration, and audiobooks.',
-        ),
-      },
-      {
-        id: 'audio.transcribe',
-        group: 2,
-        label: t('语音转写', 'Speech transcription'),
-        model: 'Whisper',
-        ready: true,
-        size: '1.51 GB',
-        description: t(
-          '将口语笔记、会议录音或视频人声转写为带时间轴的文字稿。',
-          'Turn voice notes, meetings, and videos into time-aligned transcripts.',
-        ),
-      },
-      {
-        id: 'voice.create',
-        group: 2,
-        label: t('音色创建', 'Voice creation'),
-        model: 'Qwen3 VoiceDesign',
-        ready: false,
-        description: t(
-          '使用获准的声音素材或描述定义声线。保存与跨应用复用取决于具体工具和授权。',
-          'Define a voice with approved material or a description. Saving and reuse depend on the tool and permissions.',
-        ),
-      },
-      {
-        id: 'audio.speaker.embed',
-        group: 2,
-        label: t('声纹提取', 'Speaker embeddings'),
-        model: '3D-Speaker ONNX',
-        ready: false,
-        description: t(
-          '在本机从一段语音提取声纹特征，方便应用区分不同说话人，录音无需上传。',
-          'Extract speaker features from a short voice clip locally to tell speakers apart without uploading audio.',
-        ),
-      },
-      {
-        id: 'audio.separate',
-        group: 2,
-        label: t('人声伴奏分离', 'Stem separation'),
-        model: 'Demucs',
-        ready: false,
-        description: t(
-          '将混音歌曲或视频音轨分离为独立的人声、鼓点、贝斯与伴奏。',
-          'Separate mixed songs or video audio into isolated vocal, drum, bass, and backing tracks.',
-        ),
-      },
-      {
-        id: 'audio.voice.convert',
-        group: 2,
-        label: t('歌声转换', 'Voice conversion'),
-        model: 'Seed-VC Singing',
-        ready: false,
-        description: t(
-          '保留原唱的咬字、气息与节奏，将嗓音转换为目标声线并支持升降调。',
-          'Preserve the phrasing, breath, and timing of a vocal take while converting it to a target voice.',
-        ),
-      },
-      {
-        id: 'music.generate',
-        group: 2,
-        label: t('配乐创作', 'Music generation'),
-        model: '',
-        ready: false,
-        description: t(
-          '描述情绪和乐器，生成适合视频或其他创作的原创配乐。',
-          'Describe the mood and instruments to generate an original soundtrack for video or other projects.',
-        ),
-      },
-      {
-        id: 'music.transcribe',
-        group: 2,
-        label: t('录音自动扒谱', 'Music transcription'),
-        model: 'Basic Pitch Studio',
-        ready: false,
-        description: t(
-          '将哼唱或乐器演奏录音转为可编辑的 MIDI 音符与和弦谱。',
-          'Convert hummed melodies or instrument recordings into editable MIDI notes and chord charts.',
-        ),
-      },
-      {
-        id: 'realtime.interact',
-        group: 3,
-        label: t('实时语音对话', 'Real-time conversation'),
-        model: '',
-        ready: false,
-        description: t(
-          '在双向语音对话中接收语音、回应与处理中断。延迟取决于模型、设备和网络。',
-          'Receive speech, reply, and handle interruptions in a two-way conversation. Timing depends on the model, device, and connection.',
-        ),
-      },
-    ],
-    capabilityGroups: [
-      t('对话、检索与决策', 'Text, search & decisions'),
-      t('图像与视频', 'Images & video'),
-      t('语音与音乐', 'Speech & music'),
-      t('实时语音对话', 'Real-time conversation'),
-    ],
+    capabilities: groups.flatMap(({keys}, group) => keys.map((id) => {
+      const { name, body, localSetup } = copy[id]!;
+      const { models, providers } = routes[id]!;
+      const cloud = !localSetup && models.length === 0 && providers.length > 0;
+      const {model = '', size} = inventory[id] ?? {};
+      return { id, group, label: name, description: body, model, ready: Boolean(size), size, cloud, localSetup };
+    })),
+    capabilityGroups: groups.map((group) => group[locale]),
     integrations: [
       { id: 'feishu', name: t('飞书', 'Feishu'), connections: 0 },
       {

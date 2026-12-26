@@ -174,16 +174,18 @@ export function DemoRuntimeSurface({ demo, onNavigate, initialCapability }: { de
             <i className={capability.ready ? 'demo-status-dot' : 'demo-unset-dot'} />
             {capability.ready ? t('已就绪', 'Ready') : c.unset}
           </div>
-          <h2 className="mt-6 mb-3">{t('模型', 'Models')}</h2>
+          <h2 className="mt-6 mb-3">{capability.cloud ? t('云服务', 'Cloud service') : t('模型', 'Models')}</h2>
           <div className="demo-management-card" data-tour-anchor="model">
             <div className="demo-section-title">
               <span className="demo-model-icon">
-                <Cpu size={23} />
+                {capability.cloud ? <Server size={23} /> : <Cpu size={23} />}
               </span>
               <div className="min-w-0 flex-1">
-                <h2>{capability.model || t('暂无本机模型', 'No local model')}</h2>
+                <h2>{capability.cloud ? t('连接支持此任务的服务', 'Connect a compatible provider') : capability.model || t('本机尚未配置', 'Not configured on this PC')}</h2>
                 <p className="demo-muted">
-                  {capability.ready
+                  {capability.cloud
+                    ? t('在云服务中选择账号和模型', 'Choose an account and model in Cloud services')
+                    : capability.ready
                     ? t('本机当前模型', 'Current local model')
                     : t('尚未准备', 'Not prepared')}
                 </p>
@@ -199,22 +201,21 @@ export function DemoRuntimeSurface({ demo, onNavigate, initialCapability }: { de
                 {capability.size} · {t('模型文件已在本机', 'Model files on this device')}
               </p>
             )}
-            <div className="demo-disclosure" data-open={config} inert={!config || undefined}>
-              <div className="demo-disclosure-inner">
-                <div className="mt-4 border-t border-slate-200 pt-4">
-                  <h3>{t('模型配置', 'Model configuration')}</h3>
-                  <p className="demo-muted mt-2">
-                    {capability.model} · {t('本机', 'Local')}
-                  </p>
-                </div>
+            {config && capability.model && (
+              <div className="mt-4 border-t border-slate-200 pt-4">
+                <h3>{t('模型配置', 'Model configuration')}</h3>
+                <p className="demo-muted mt-2">{capability.model} · {t('本机', 'Local')}</p>
               </div>
-            </div>
+            )}
           </div>
           <p className="demo-muted my-4">
-            {t(
-              '切换后，使用本机模型的应用会改用新模型，应用自己的专属设置会保留。需要下载或安装时，会先请你确认。',
-              'Changing the local model updates apps using it while preserving app-specific settings. Downloads or installations require confirmation.',
-            )}
+            {capability.cloud
+              ? t('请求会把任务所需的内容发送给所选服务。请先核对数据处理方式、费用与额度。',
+                  'Requests send task inputs to the selected provider. Check data handling, pricing and quota before use.')
+              : capability.localSetup || t(
+                  '本机默认配置可用于兼容的空白选项。应用已保存的选择会保留。',
+                  'Local defaults can fill compatible empty settings. Apps keep their saved choices.',
+                )}
           </p>
           <Button
             tone="ghost"

@@ -107,10 +107,12 @@ createServer((req, res) => {
     res.setHeader('Accept-Ranges', 'bytes')
     res.setHeader('Content-Length', end - start + 1)
     if (req.method === 'HEAD') res.end()
-    else
-      fs.createReadStream(file, { start, end })
-        .on('error', () => res.destroy())
-        .pipe(res)
+    else {
+      // A scrub or sample switch can cancel a media range before EOF.
+      const stream = fs.createReadStream(file, { start, end })
+      res.once('close', () => stream.destroy())
+      stream.on('error', () => res.destroy()).pipe(res)
+    }
   } catch {
     res.writeHead(400).end()
   }

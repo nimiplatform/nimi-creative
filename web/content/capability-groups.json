@@ -1,0 +1,89 @@
+[
+  {
+    "id": "vision",
+    "zh": "视觉与重建",
+    "en": "Vision & 3D",
+    "keys": [
+      "vision.locate",
+      "vision.hand_landmarks",
+      "vision.head_reconstruct",
+      "vision.face_track"
+    ]
+  },
+  {
+    "id": "image",
+    "zh": "图像创作",
+    "en": "Images",
+    "keys": [
+      "image.generate",
+      "image.upscale",
+      "image.face_swap",
+      "image.normal_map"
+    ]
+  },
+  {
+    "id": "video",
+    "zh": "视频与数字人",
+    "en": "Video & avatars",
+    "keys": [
+      "video.generate",
+      "video.upscale",
+      "video.face_swap",
+      "video.portrait.animate",
+      "video.transform"
+    ]
+  },
+  {
+    "id": "text",
+    "zh": "文本与决策",
+    "en": "Text & decisions",
+    "keys": [
+      "text.generate",
+      "text.embed",
+      "text.rerank",
+      "text.decide",
+      "text.annotate"
+    ]
+  },
+  {
+    "id": "document",
+    "zh": "文档智能",
+    "en": "Documents",
+    "keys": [
+      "document.ocr",
+      "document.layout"
+    ]
+  },
+  {
+    "id": "speech",
+    "zh": "语音与实时",
+    "en": "Speech & live",
+    "keys": [
+      "audio.transcribe",
+      "audio.synthesize",
+      "voice.create",
+      "audio.speaker.embed",
+      "realtime.interact"
+    ]
+  },
+  {
+    "id": "music",
+    "zh": "音乐与音效",
+    "en": "Music & sound",
+    "keys": [
+      "music.generate",
+      "music.transcribe",
+      "audio.separate",
+      "audio.voice.convert",
+      "audio.sound_effect.generate"
+    ]
+  },
+  {
+    "id": "world",
+    "zh": "三维世界",
+    "en": "Worlds",
+    "keys": [
+      "world.generate"
+    ]
+  }
+]

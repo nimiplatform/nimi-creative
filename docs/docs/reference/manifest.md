@@ -95,7 +95,7 @@ Each slot declares a stable slug that your code passes when invoking AI capabili
 | Field | Required | Contract |
 | --- | :---: | --- |
 | `slot_id` | Yes | Unique slug matching `^[a-z][a-z0-9_-]{0,31}$` (starter default: `main`). |
-| `capability_contract` | Yes | Exact canonical ID from the [29 Canonical Capabilities](/reference/capabilities). |
+| `capability_contract` | Yes | Exact canonical ID from the [31 Canonical Capabilities](/reference/capabilities). |
 | `label` | No | Single-line label (max 80 chars) displayed in Nimi Center. |
 | `description` | No | Single-line description (max 200 chars). |
 | `required` | No | `boolean` — indicates whether the App needs this slot configured to run its core flow. |
