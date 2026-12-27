@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import fs from 'node:fs'
 import { strict as assert } from 'node:assert'
+import { publicRoute } from './public-routing.mjs'
 const base = process.env.BASE_URL || 'http://localhost:4414'
 const paths = JSON.parse(fs.readFileSync('dist/routes.json'))
 for (const slug of JSON.parse(fs.readFileSync('content/revision.json')).slugs) {
@@ -82,6 +83,15 @@ try {
             errors.push([path, 'duplicate ids', result.ids.filter((v, n, a) => a.indexOf(v) !== n)])
           for (const target of result.links) {
             const u = new URL(target)
+            // Product returns belong to the account service. Verify the exact
+            // destination here instead of looking for a static account page.
+            if (u.origin === base && u.pathname.startsWith('/account/apps/')) {
+              const [, lang, , slug] = path.split('/')
+              assert.equal(path, '/' + lang + '/apps/' + slug + '/')
+              assert.equal(u.href, base + '/account/apps/' + slug + '?lang=' + lang)
+              assert.equal(publicRoute(u).type, 'service')
+              continue
+            }
             if (u.origin === base) links.add(u.pathname + u.hash)
             else external.add(target)
           }

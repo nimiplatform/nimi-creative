@@ -20,6 +20,8 @@ if (box) {
   const path = new URL(location.href)
   const select = [...box.querySelectorAll('select')]
   const slots = [...box.querySelectorAll('.duet-slot')]
+  const share = $('[data-copy="reuse"]')
+  const compare = $('.duet-links a')
   const lookup = (id) => list.find((a) => a.id === id)
   const start = ['open-notebook', 'note-gen']
   const current = start.map((s, i) => lookup(path.searchParams.get(['first', 'next'][i])) || lookup(s))
@@ -40,8 +42,15 @@ if (box) {
   async function show(changed = false) {
     const run = ++check
     const download = $('.duet-intro .pill')
-    download.hidden = true
+    // Keep the controls in place without acting on the previous pair while checking.
+    delete box.dataset.ready
+    share.disabled = true
     download.removeAttribute('href')
+    compare.removeAttribute('href')
+    for (const [i, field] of select.entries()) {
+      field.value = current[i].id
+      for (const opt of field.options) opt.disabled = opt.value === current[1 - i].id
+    }
     const active = await currentSamples(current)
     if (run !== check) return
     $('.duet-pad').hidden = false
@@ -49,14 +58,14 @@ if (box) {
     for (const block of box.querySelectorAll('.duet-result, .duet-links, .duet-toggle, [data-rule]'))
       block.hidden = !ready
     if (!ready) {
+      download.hidden = true
       $('[data-caveat]').hidden = true
       $('[data-unlisted]').textContent = t('暂时无法核实所选版本。请换一款应用，或到应用商店查看当前版本。', 'These releases could not be verified. Choose another app or check the current catalog.')
       $('[data-unlisted]').hidden = false
-      current.forEach((app, i) => {
-        slots[i].querySelector('a').hidden = true
-        slots[i].querySelector('small').hidden = true
-        select[i].value = app.id
-      })
+      for (const slot of slots) {
+        slot.querySelector('a').hidden = true
+        slot.querySelector('small').hidden = true
+      }
       return
     }
     const [a, b] = current
@@ -79,10 +88,6 @@ if (box) {
         'v' +
         app.version +
         (systems.length === 1 ? ' · ' + (systems[0] === 'mac' ? 'Mac' : 'Windows') : '')
-      if (select[i]) {
-        select[i].value = app.id
-        for (const opt of select[i].options) opt.disabled = opt.value === current[1 - i].id
-      }
     })
     $('[data-shared]').textContent = !commonOS
       ? t('没有共同的桌面平台', 'No common desktop platform')
@@ -136,8 +141,7 @@ if (box) {
         )
     download.href = root + 'download/?app=' + a.id + '&next=' + b.id
     download.hidden = !commonOS
-    box.dataset.ready = 'true'
-    $('.duet-links a').href = root + 'compare/?ids=' + a.id + ',' + b.id
+    compare.href = root + 'compare/?ids=' + a.id + ',' + b.id
     if (changed) {
       $('[data-unlisted]').hidden = true
       const dest = new URL(location.href)
@@ -147,6 +151,8 @@ if (box) {
       history.replaceState(history.state, '', dest)
       document.dispatchEvent(new Event('previewState'))
     }
+    share.disabled = false
+    box.dataset.ready = 'true'
   }
   select.forEach(
     (el, i) =>

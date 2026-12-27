@@ -67,6 +67,7 @@ const status = computed(() => [
 const blank = () => Array.from({ length: 5 }, () => [0, 0, 0, 0, 0]);
 const sheet = ref(blank()),
   selected = ref(0),
+  ready = ref(false),
   privateTab = ref(true),
   error = ref(false),
   confirm = ref(false),
@@ -97,6 +98,9 @@ onMounted(() => {
     }
   } catch {
     privateTab.value = false;
+  } finally {
+    // The server-rendered controls must not accept changes before Vue restores the sheet.
+    ready.value = true;
   }
 });
 function save() {
@@ -146,7 +150,7 @@ function download() {
   <section class="keeper" :aria-label="t('核对单', 'Working copy check')">
     <label class="purpose"
       ><b>{{ t('我要带走', 'My work') }}</b
-      ><select id="check-kind" v-model.number="selected" @change="save">
+      ><select id="check-kind" v-model.number="selected" :disabled="!ready" @change="save">
         <option v-for="(c, j) in cards" :key="j" :value="j">{{ c }}</option>
       </select></label
     >
@@ -161,7 +165,7 @@ function download() {
         ><b>{{ title }}</b
         ><small>{{ question }}</small></span
       >
-      <select v-model.number="rows[i]" :aria-label="title" @change="save">
+      <select v-model.number="rows[i]" :disabled="!ready" :aria-label="title" @change="save">
         <option v-for="(s, j) in status" :key="j" :value="j">{{ s }}</option>
       </select>
     </label>
@@ -182,10 +186,10 @@ function download() {
       }}</small>
     </div>
     <div class="check-actions">
-      <button @click="download" type="button" class="save-check">
+      <button @click="download" :disabled="!ready" type="button" class="save-check">
         {{ t('下载这一份记录', 'Download record') }}
       </button>
-      <button @click="confirm = !confirm" type="button">
+      <button @click="confirm = !confirm" :disabled="!ready" type="button">
         {{ t('清空这一组', 'Reset group') }}
       </button>
     </div>
@@ -231,6 +235,88 @@ function download() {
   max-width: 100%;
   min-height: 43px;
   cursor: pointer;
+}
+@supports (appearance: base-select) {
+  .keeper select,
+  .keeper select::picker(select) {
+    appearance: base-select;
+  }
+  .keeper select {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .keeper select::picker-icon {
+    content: '';
+    flex: none;
+    width: 0.48em;
+    height: 0.48em;
+    margin-inline: 0.2em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-0.12em) rotate(45deg);
+  }
+  .keeper select:open::picker-icon {
+    transform: translateY(0.12em) rotate(225deg);
+  }
+  .keeper select::picker(select) {
+    margin-block: 8px;
+    padding: 6px;
+    min-width: max(anchor-size(width), 190px);
+    max-height: min(350px, 45dvh);
+    overscroll-behavior: contain;
+    border: 1px solid var(--vp-c-text-1);
+    border-radius: 18px;
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    box-shadow:
+      0 10px 28px #241a0b24,
+      0 2px 5px #241a0b0d;
+  }
+  @media (forced-colors: none) {
+    .keeper select::picker(select)::-webkit-scrollbar {
+      width: 14px;
+      background: transparent;
+    }
+    .keeper select::picker(select)::-webkit-scrollbar-track {
+      margin-block: 12px;
+    }
+    .keeper select::picker(select)::-webkit-scrollbar-thumb {
+      border: 4px solid transparent;
+      border-radius: 99px;
+      background: color-mix(in srgb, currentColor 50%, transparent) padding-box;
+    }
+    .keeper select::picker(select)::-webkit-scrollbar-thumb:hover {
+      background-color: color-mix(in srgb, currentColor 68%, transparent);
+    }
+    @supports not selector(select::picker(select)::-webkit-scrollbar) {
+      .keeper select::picker(select) {
+        scrollbar-color: color-mix(in srgb, currentColor 50%, transparent) transparent;
+      }
+    }
+  }
+  .keeper option {
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .keeper option:hover:not(:checked) {
+    background: var(--vp-c-bg-soft);
+  }
+  .keeper option:focus-visible {
+    outline: 2px solid var(--vp-c-text-1);
+    outline-offset: -2px;
+  }
+  .keeper option:checked {
+    background: light-dark(#ffeaab, #574723);
+    font-weight: 700;
+  }
+  .keeper option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+  }
 }
 .verify-row {
   border-top: 1px solid var(--vp-c-divider);
@@ -289,6 +375,7 @@ function download() {
 @media (max-width: 590px) {
   .verify-row {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 9px;
   }
   .verify-row select {

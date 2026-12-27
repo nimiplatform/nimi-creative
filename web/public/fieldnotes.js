@@ -12,6 +12,7 @@ if (minutes >= 10 && minutes <= 40 && minutes % 5 === 0) slider.value = String(m
 let record
 function measure(save = false) {
   const n = Number(slider.value)
+  slider.style.setProperty('--progress', ((n - slider.min) / (slider.max - slider.min)) * 100 + '%')
   const west = 180 / n
   const rate = Number(west.toFixed(1))
   output.textContent = n + t(' 分钟', ' min')

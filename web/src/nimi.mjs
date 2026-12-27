@@ -87,7 +87,7 @@ export function trust() {
       'directory',
       t('为什么我会看到这款应用？', 'Why am I seeing this app?'),
       t(
-        '目录默认按「精选推荐」排序，综合考量产品完整度、适配深度与常见使用场景，不含广告、付费排名或商业抽成；你随时可以切换为「最近更新」或「名称 A–Z」查看完整公开发行清单。含敏感成人内容（18+）的应用会在目录中以 18+ 标记明确标示，不进入首页精选或任务指南推荐。',
+        '目录默认使用「推荐排序」，综合考量产品完整度、适配深度与常见使用场景，不含广告、付费排名或商业抽成。你随时可以切换为「最近更新」或「名称 A–Z」查看完整公开发行清单。含敏感成人内容（18+）的应用会在目录中以 18+ 标记明确标示，不进入首页精选或任务指南推荐。',
         'The catalog defaults to curated quality order based on product maturity, adaptation depth and everyday usefulness—with no ads, paid placement or dwell-time boosts. Switch anytime to Recently updated or By name for the full public list. Explicit 18+ adult apps carry a clear 18+ badge in the catalog and are never promoted into Homepage showcases or task guides.',
       ),
       'apps',
@@ -137,7 +137,7 @@ export function trust() {
     body: `<div class="wrap block">${lead(t('公共规则与个人选择', 'Shared rules & personal choices'), title, desc, line('#continuity', t('换工具、断网或离开', 'Changing tools, losing access or leaving'), 'down') + line('philosophy#principles', t('建设原则原文', 'Read the principles')))}
  <div class="policy-grid">${join(items, ([key, h, p, target], i) => `<section id="${key}"><span class="eyebrow">0${i + 1}</span><h2>${h}</h2><div><p>${p}</p>${line(target, key === 'data' ? t('试一次授权与撤回', 'Try granting and revoking access') : key === 'leave' ? t('如果有一天，你决定离开 Nimi', 'If you decide to leave Nimi') : labels[target.split('#')[0]])}</div></section>`)}</div></div>
  ${continuity()}
- <div class="wash">${panel('policy', t('正式政策与核验', 'Policies & verification'), '', row('terms', labels.terms, 'Nimi Network Limited') + row('privacy', labels.privacy, 'Nimi Network Limited') + row('code-signing', labels['code-signing'], t('校验、发布范围、卸载和事件响应', 'Verification, scope, removal and incident response')) + row(homeRepo + '/security/advisories/new', t('私下报告漏洞', 'Report a vulnerability privately'), 'security@nimi.ai'))}</div>`,
+ <div class="wash">${panel('policy', t('正式政策与核验', 'Policies & verification'), '', row('terms', labels.terms, 'Nimi Network Limited') + row('privacy', labels.privacy, 'Nimi Network Limited') + row('code-signing', labels['code-signing'], t('校验、发布范围、卸载和事件响应', 'Verification, scope, removal and incident response')) + row(homeRepo + '/security/advisories/new', t('安全漏洞反馈', 'Report a vulnerability privately'), 'security@nimi.ai'))}</div>`,
   }
 }
 export function sources() {

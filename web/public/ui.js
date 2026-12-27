@@ -1,5 +1,5 @@
 import './arrivals.js'
-import { browseApps, searchApps, showRecommendations } from './storefront.js'
+import { browseApps, enableComparison, searchApps, showRecommendations } from './storefront.js'
 import { currentSamples, desktopFit } from './desktop.js'
 import { I } from './icons.js'
 const $ = (q, p = document) => p.querySelector(q),
@@ -64,7 +64,8 @@ function remember(key, value) {
   if (value) params.set(key, value)
   else params.delete(key)
   const q = params.toString()
-  history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash)
+  const hash = page === 'apps' && key !== 'ids' && location.hash.startsWith('#app-') ? '#browse' : location.hash
+  history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + hash)
   translate()
 }
 function el(tag, txt, cls = '') {
@@ -106,7 +107,7 @@ function translate() {
   for (const a of list('[data-language]')) {
     const dest = new URL(a.href)
     dest.search = location.search
-    if (page.startsWith('apps/') && history.state?.catalog)
+    if (page.startsWith('apps/') && history.state?.catalog != null)
       dest.searchParams.set('catalog', history.state.catalog)
     dest.hash = cited || chapter || location.hash
     a.href = dest.href
@@ -463,7 +464,6 @@ const groups = {
   reading: t('阅读', 'Reading'),
 }
 let entries
-const comparisonData = page === 'apps' ? data('compare') : null
 async function data(file) {
   const r = await fetch('/' + l + '/' + file + '.json')
   if (!r.ok) throw Error(r.status)
@@ -483,11 +483,22 @@ async function setupIndex(root, mini = false) {
     window.addEventListener('resize', syncPlaceholder)
   }
   const feedback = $('.search-summary', root)
-  let pending = false
+  // An immediate Enter belongs to the latest query, even while its results load.
+  let pending = false, state = 'loading'
+  input.oninput = () => {
+    pending = false
+    if (state !== 'loading') update()
+  }
   input.onkeydown = (e) => {
-    if (e.key === 'Enter' && !e.isComposing) {
+    if (e.isComposing) return
+    if (e.key === 'Enter') {
       e.preventDefault()
-      pending = true
+      if (state === 'ready') $('a', box)?.click()
+      else pending = true
+    }
+    if (e.key === 'ArrowDown' && state === 'ready') {
+      e.preventDefault()
+      $('a', box)?.focus()
     }
   }
   try {
@@ -541,6 +552,7 @@ async function setupIndex(root, mini = false) {
   let activeSearch
   async function update(keepScroll = false) {
     activeSearch?.abort()
+    state = 'searching'
     const request = activeSearch = new AbortController()
     const original = normalize(input.value)
     const q =
@@ -789,21 +801,11 @@ async function setupIndex(root, mini = false) {
     if (mini)
       $('[data-more]', root).href = url('search') + '?q=' + encodeURIComponent(input.value.trim())
     if (keepScroll !== true) box.scrollTop = 0
-  }
-  input.oninput = () => update()
-  input.onkeydown = (e) => {
-    if (e.isComposing) return
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      $('a', box)?.click()
-    }
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      $('a', box)?.focus()
-    }
+    state = 'ready'
+    if (pending && document.activeElement === input) $('a', box)?.click()
+    pending = false
   }
   await update()
-  if (pending && input.isConnected) $('a', box)?.click()
 }
 if ($('[data-index]')) setupIndex($('[data-index]'))
 function search() {
@@ -840,7 +842,7 @@ document.addEventListener('keydown', (e) => {
     !document.querySelector('dialog[open]:not([data-closing])') &&
     !document.body.classList.contains('lab-expanded') &&
     !document.body.classList.contains('home-expanded') &&
-    !e.target.matches('input,textarea,select')
+    !e.target.closest('input,textarea,select')
   ) {
     e.preventDefault()
     search()
@@ -848,8 +850,7 @@ document.addEventListener('keydown', (e) => {
 })
 for (const browser of list('[data-browser]')) {
   if (page === 'apps') {
-    comparisonData.catch(() => ({ apps: [] })).then(({ apps }) =>
-      browseApps(browser, params, remember, new Set(apps.map(a => a.id))))
+    browseApps(browser, params, remember)
     continue
   }
   const form = $('form', browser)
@@ -967,7 +968,7 @@ for (const browser of list('[data-browser]')) {
 async function compare() {
   const comp = page === 'compare',
     tray = $('.tray')
-  const { apps, caps, tasks } = await (comparisonData ?? data('compare'))
+  const { apps, caps, tasks } = await data('compare')
   const taskSelect = $('[name=task]'),
     deviceSelect = $('.task-picker [name=device]')
   if (comp) {
@@ -1374,6 +1375,7 @@ async function compare() {
     for (const btn of list('[data-remove]'))
       btn.onclick = () => remove(btn.closest('article').dataset.compare)
   } else {
+    enableComparison(apps)
     $('.clear-picks').onclick = () => {
       current = []
       update()
@@ -1404,7 +1406,7 @@ async function beginCompare() {
       beginCompare()
     }
     node.append(retry)
-    ;($('.compare-bar') || $('.list-meta')).after(node)
+    ;($('.compare-bar') || $('.catalog-find')).after(node)
   }
 }
 

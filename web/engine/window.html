@@ -3,5 +3,9 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; form-action 'none'">
 <link rel="stylesheet" href="/demo/site-type.css">
+<link rel="stylesheet" href="/scrollbars.css" vite-ignore>
+<link rel="stylesheet" href="/controls.css" vite-ignore>
+<!-- The host serves this shared stylesheet directly. Lightning CSS rejects chained picker pseudos. -->
+<link rel="stylesheet" href="/select.css" vite-ignore>
 <title>Nimi · Interactive preview</title></head>
 <body><div id="root"></div><script type="module" src="/preview/main.tsx"></script></body></html>

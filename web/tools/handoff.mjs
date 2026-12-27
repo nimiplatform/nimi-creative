@@ -98,6 +98,26 @@ try {
     await p.locator('#permissions summary').tap()
     assert.match(await p.locator('#permissions [data-store="profiles"]').innerText(), /intended_audience/)
   })
+  await test('reuse-download-during-app-change', async (p, go) => {
+    await go('zh/home/#reuse')
+    const download = p.locator('#reuse .duet-intro .pill')
+    await download.waitFor()
+    let pending
+    await p.route('**/.well-known/nimi-apps/meetily', async route => {
+      pending = {
+        visible: await download.isVisible(),
+        href: await download.getAttribute('href'),
+        canShare: await p.locator('#reuse [data-copy]').isEnabled(),
+        compare: await p.locator('#reuse .duet-links a').getAttribute('href'),
+      }
+      await route.continue()
+    })
+    await p.locator('#reuse select').nth(1).selectOption('meetily')
+    await p.locator('#reuse .duet-intro a[href*="next=meetily"]').waitFor()
+    assert.deepEqual(pending, { visible: true, href: null, canShare: false, compare: null })
+    assert.ok(await p.locator('#reuse [data-copy]').isEnabled())
+    assert.match(await p.locator('#reuse .duet-links a').getAttribute('href'), /ids=open-notebook,meetily$/)
+  })
   await test('withdrawn-sample-and-verified-bundle', async (p, go) => {
     await p.route('**/.well-known/nimi-apps/note-gen', route => route.fulfill({ status: 410 }))
     await go('en/home/#reuse')
@@ -202,6 +222,21 @@ try {
     await p.getByText('Retry', { exact: true }).tap()
     await p.locator('[data-compare=note-gen]').waitFor()
     await p.getByText(/Some selections are missing/).waitFor()
+  })
+  await test('catalog-return-without-comparison-and-retry', async (p, go) => {
+    await go('en/apps/')
+    await p.locator('[data-load-page]').tap()
+    const target = p.locator('.app-card').nth(18)
+    const id = await target.getAttribute('id')
+    await target.locator('> a').tap()
+    await p.route('**/compare.json', (r) => r.abort(), { times: 1 })
+    await p.locator('.product-header .back').tap()
+    await p.locator('#' + id + ' > a:focus').waitFor()
+    assert.equal(await p.locator('[data-add]').count(), 0)
+    await p.locator('.compare-retry button').tap()
+    await p.locator('#' + id + ' [data-add]').tap()
+    await p.locator('.tray a').waitFor()
+    assert.equal(new URL(p.url()).searchParams.get('ids'), id.slice(4))
   })
   await test('editions-and-section-links', async (p, go) => {
     const mpt = JSON.parse(await fs.readFile('content/apps/moneyprinterturbo.json', 'utf8'))

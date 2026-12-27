@@ -3936,18 +3936,6 @@ body[data-page='code-signing'] .manuscript aside strong {
   overflow: auto;
   border-radius: 18px;
 }
-@media (min-width: 951px) {
-  body[data-page='apps'] .filters .query {
-    flex-basis: 100%;
-    max-width: 100%;
-    min-height: 56px;
-  }
-  body[data-page='apps'] .filters .choice {
-    flex: 1;
-    max-width: none;
-    min-width: 0;
-  }
-}
 @media (max-width: 950px) {
   .matrix table {
     font-size: 14px;

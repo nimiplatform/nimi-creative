@@ -298,11 +298,7 @@
   transition: color 180ms ease;
 }
 .pw input[type='checkbox'] {
-  accent-color: #25695c;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  appearance: auto;
+  --control-color: #25695c;
 }
 .pw-page.is-read .pw-foot label {
   font-weight: 740;

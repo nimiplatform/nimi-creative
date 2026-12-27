@@ -85,7 +85,7 @@ export function folio() {
     title: name,
     lang,
     markup: markup.replace('src="' + plate + '"', 'src="' + image + '"'),
-    css: read('public/paper.css'),
+    css: read('public/controls.css') + '\n' + read('public/paper.css'),
     js: read('public/paper.js'),
   }
   return {

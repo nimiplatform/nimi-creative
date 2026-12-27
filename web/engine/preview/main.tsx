@@ -9,6 +9,10 @@ import { query, lang, exit } from './frame'
 const WindowBody = lazy(() => (query.has('cap') ? import('./lab') : import('./workspace')))
 function Experience() {
   useEffect(() => {
+    // Let the browser dismiss the open picker before the app or the preview handles Escape.
+    function pickerKey(e: KeyboardEvent) {
+      if (e.key === 'Escape' && e.target instanceof HTMLOptionElement) e.stopPropagation()
+    }
     function cancel(e: KeyboardEvent) {
       if (e.key !== 'Escape' || e.defaultPrevented) return
       const blockers = document.querySelectorAll(
@@ -21,8 +25,12 @@ function Experience() {
       }
       exit()
     }
+    document.addEventListener('keydown', pickerKey, true)
     window.addEventListener('keydown', cancel)
-    return () => window.removeEventListener('keydown', cancel)
+    return () => {
+      document.removeEventListener('keydown', pickerKey, true)
+      window.removeEventListener('keydown', cancel)
+    }
   }, [])
   return <WindowBody />
 }

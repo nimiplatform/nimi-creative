@@ -1,5 +1,5 @@
 import { t, read, curation, url } from './data.mjs'
-import { esc, line, I, img, thumb } from './view.mjs'
+import { esc, line, img, thumb } from './view.mjs'
 const guestTasks = JSON.parse(read('content/guest-tasks.json'))
 export function webScope(a) {
   if (!a.web) return ''
@@ -68,16 +68,11 @@ export function homeShowcase(apps) {
     .map((id) => apps.find((a) => a.id === id))
     .filter(Boolean)
   if (!featured.length) return ''
-  const card = (a) => `<article class="showcase-card" data-recommend="${a.id}" ${a.guest ? 'data-require-guest' : ''} hidden>
-  <a class="showcase-main" href="${url(a.path)}">
-    <div class="showcase-cover">${img(thumb(a.art, 680), a.name)}</div>
+  const card = (a) => `<a class="showcase-card" href="${url(a.path)}" data-recommend="${a.id}" ${a.guest ? 'data-require-guest' : ''} hidden>
+    <div class="showcase-cover">${img(thumb(a.art, 680))}</div>
     <div class="showcase-head">${img(thumb(a.icon), '')}<div><h3>${esc(a.name)}</h3><small>${esc(a.kind)}${a.origin === 'nimi-official' ? ' · ' + t('Nimi 原生', 'Nimi original') : ''}</small></div></div>
     <p>${esc(notes[a.id] || a.line)}</p>
-  </a>
-  <div class="showcase-foot">
-    <a class="line" href="${url(a.path)}">${t('查看详情', 'Details')}${I('right')}</a>
-  </div>
-</article>`
+  </a>`
   return `<section class="wrap block home-showcase" id="apps-showcase">
   <div class="section-head">
     <div>

@@ -2010,16 +2010,14 @@ body.lab-expanded {
 
 .layout-switch {
   display: flex;
-  gap: 4px;
-  background: #17151f0a;
-  border: 1px solid var(--edge);
+  background: #f2ecde;
   border-radius: 32px;
   padding: 3px;
-  order: 0;
 }
 .layout-switch button {
   font-size: 14px;
-  padding: 8px 14px;
+  padding: 8px 15px;
+  min-height: 34px;
   line-height: 1.2;
   border-radius: 25px;
   transition:
@@ -2040,13 +2038,6 @@ body.lab-expanded {
 }
 .app-grid.is-switching {
   animation: gridSwitch 160ms var(--ease-settle) both;
-}
-body[data-page='apps'] .list-meta {
-  justify-content: flex-start;
-  gap: 22px;
-}
-body[data-page='apps'] .list-meta > a {
-  margin-left: auto;
 }
 .app-grid.rows-mode {
   display: block;
@@ -2159,30 +2150,12 @@ body:has(.tray:not([hidden])) .jump-filter {
     width: 46px;
     height: 46px;
   }
-  body[data-page='apps'] .list-meta {
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 13px;
-    padding: 16px 0;
-  }
-  body[data-page='apps'] .list-meta a {
-    font-size: 13px;
-  }
   .layout-switch button {
     font-size: 13px;
     padding: 8px 10px;
   }
   .rows-mode .ap-name {
     margin-top: 0;
-  }
-}
-@media (max-width: 389px) {
-  body[data-page='apps'] .list-meta > a {
-    order: 2;
-    margin-left: 0;
-  }
-  .layout-switch {
-    margin-left: auto;
   }
 }
 

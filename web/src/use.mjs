@@ -395,6 +395,6 @@ export function help() {
  ${row(docs + 'guide/leave', t('如果有一天，你决定离开 Nimi', 'If you decide to leave Nimi'), t('按材料试着带走、重开和再编辑。', 'Check what you can keep, reopen and edit.'))}
  ${row('code-signing#uninstallation', t('卸载、验证与历史版本', 'Uninstalling & older versions'), labels['code-signing'])}
  ${row(homeRepo + '/issues', t('报告软件问题', 'Report an issue'), t('公开提问前请去掉个人路径、凭据和私密资料。', 'Remove personal paths, credentials and private material before posting.'))}
- ${row(homeRepo + '/security/advisories/new', t('私下报告漏洞', 'Report a vulnerability privately'), 'security@nimi.ai')}</div>`,
+ ${row(homeRepo + '/security/advisories/new', t('安全漏洞反馈', 'Report a vulnerability privately'), 'security@nimi.ai')}</div>`,
   }
 }

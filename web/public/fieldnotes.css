@@ -78,7 +78,7 @@
 .sighting input[type='range'] {
   width: 100%;
   height: 36px;
-  accent-color: #174f43;
+  --control-color: #174f43;
   padding: 0;
   cursor: pointer;
 }

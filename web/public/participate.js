@@ -1124,8 +1124,7 @@ if (lab) {
 
 // Keep controls close on long shelves. A link to the list includes the chosen layout.
 if (page === 'apps') {
-  const shelf = $('.app-grid'),
-    picker = $('.layout-switch')
+  const shelf = $('.app-grid')
   const media = matchMedia('(max-width:640px)')
   let switchTimer = 0
   function choose(mode, animate = false) {
@@ -1156,7 +1155,6 @@ if (page === 'apps') {
         choose(b.dataset.layout, true)
       }),
   )
-  $('.list-meta').append(picker)
 }
 if ($('[data-browser]')) {
   const top = $('[data-browser] .filters')
@@ -1188,6 +1186,6 @@ if ($('[data-browser]')) {
   addEventListener('scroll', refresh, { passive: true })
   filter.onclick = () => {
     top.scrollIntoView({ block: 'start' })
-    $('input', top).focus({ preventScroll: true })
+    $('input[type=search]', top).focus({ preventScroll: true })
   }
 }

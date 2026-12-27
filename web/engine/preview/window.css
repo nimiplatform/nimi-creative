@@ -1,3 +1,187 @@
+/* Use the shared shapes while keeping each preview's accent, including user-selected colours. */
+.demo-workspace input {
+  --control-color: var(--accent);
+}
+.tp-preview input {
+  --control-color: var(--tp-accent);
+}
+.cr-preview input[type='range'] {
+  --control-color: var(--cr-accent);
+}
+.cr-checklist {
+  --control-color: var(--checklist-color);
+}
+/* Keep pale user-selected colours distinguishable from the white checklist. */
+@supports (color: oklch(from white l c h)) {
+  .cr-checklist {
+    --control-color: oklch(from var(--checklist-color) min(l, 0.6) c h);
+  }
+}
+.nm-media input {
+  --control-color: var(--nm-color);
+}
+.nm-score label input {
+  --control-color: var(--nm-hot);
+}
+.spatial-strength input {
+  --control-color: #94e0c5;
+}
+.na-rotate input {
+  --control-color: #75f6d4;
+}
+/* React keeps the value attribute in sync, including during playback. */
+@supports (opacity: attr(value type(<number>))) {
+  #root input[type='range'] {
+    --min: attr(min type(<number>), 0);
+    --max: attr(max type(<number>), 100);
+    --progress: calc(100% * (attr(value type(<number>), 0) - var(--min)) / (var(--max) - var(--min)));
+  }
+}
+@media (forced-colors: none) {
+  #root input[type='color'] {
+    appearance: none;
+    height: 32px;
+    padding: 3px;
+    border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  #root input[type='color']:disabled {
+    cursor: default;
+    opacity: 0.65;
+  }
+  input[type='color']::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  input[type='color']::-webkit-color-swatch {
+    border: 0;
+    border-radius: 5px;
+  }
+  input[type='color']::-moz-color-swatch {
+    border: 0;
+    border-radius: 5px;
+  }
+  input::-webkit-calendar-picker-indicator {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='2.5' y='4' width='15' height='13.5' rx='3'/%3E%3Cpath d='M6.5 2v4m7-4v4M3 9h14M7 13h2'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    appearance: none;
+    cursor: pointer;
+    opacity: 1;
+    width: 18px;
+    height: 22px;
+    margin-inline-start: 4px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22'%3E%3Cpath d='M5.5 8 9 4.5 12.5 8M5.5 14 9 17.5 12.5 14' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  #root :is(progress, meter) {
+    --track-color: color-mix(in srgb, currentColor 14%, transparent);
+    appearance: none;
+    overflow: hidden;
+    border: 0;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--track-color);
+  }
+  @supports selector(meter::-webkit-meter-bar) {
+    #root meter {
+      background: transparent;
+    }
+    meter::-webkit-meter-bar {
+      border: 0;
+      border-radius: 99px;
+      background: var(--track-color);
+    }
+  }
+  progress::-webkit-progress-bar {
+    border: 0;
+    background: transparent;
+  }
+  progress::-webkit-progress-value {
+    background: var(--control-color);
+    border-radius: 99px;
+  }
+  progress::-moz-progress-bar {
+    background: var(--control-color);
+    border-radius: 99px;
+  }
+  meter::-webkit-meter-optimum-value {
+    background: #4a6244;
+    border-radius: 99px;
+  }
+  meter::-moz-meter-bar {
+    background: #4a6244;
+    border-radius: 99px;
+  }
+  /* Keep native playback, volume and speed controls, including their keyboard behaviour. */
+  audio[controls] {
+    --audio-accent: var(--tp-accent, var(--accent));
+    border: 1px solid var(--tp-line, var(--edge));
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  audio[controls]::-webkit-media-controls-panel {
+    background: var(--tp-soft, var(--panel));
+  }
+  audio[controls]::-webkit-media-controls-play-button {
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--audio-accent) 22%, transparent);
+  }
+  audio[controls]::-webkit-media-controls-play-button:hover {
+    background-color: color-mix(in srgb, var(--audio-accent) 36%, transparent);
+  }
+}
+
+/* Text-only disclosures use the same chevron as the handbook. */
+#root summary {
+  list-style: none;
+  cursor: pointer;
+}
+#root summary::-webkit-details-marker {
+  display: none;
+}
+#root details:not(:where(.shijing-liunian__details, .sj-relationship details)) > summary:not(:has(> *))::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  margin-inline: 0.14em 0.7em;
+  vertical-align: 0.1em;
+  transform: rotate(-45deg);
+}
+#root details[open] > summary::before {
+  transform: translateY(-0.1em) rotate(45deg);
+}
+
+/* Let the shared scrollbar style through where the embedded UI requests thin native bars. */
+@supports selector(::-webkit-scrollbar) {
+  #root :is(
+    .demo-quick-jump-list, .demo-home, .demo-sidebar-scroll, .demo-module-content,
+    .demo-world-atlas-filters, .demo-explore-scroll, .sf-genres, .sf-carriers,
+    .demo-odd-bureau-root, .odd-bureau .conversation, .odd-bureau .activity-panel,
+    .parentos-dashboard, .parentos-reminders > aside, .advisor-transcript,
+    .shijing-dayun__timeline, .sb-main, .tp-preview :not(.hide-scrollbar),
+    .zhiyu-agent-center [role="tabpanel"], .na-text
+  ) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  #root .demo-odd-bureau-root::-webkit-scrollbar-thumb {
+    color: #f0edff;
+  }
+  #root .odd-bureau ::-webkit-scrollbar {
+    width: 14px;
+  }
+  #root .odd-bureau ::-webkit-scrollbar-thumb {
+    background-clip: padding-box;
+  }
+}
 html,
 body,
 #root {

@@ -326,13 +326,13 @@ export function homeDesk() {
 }
 export function homeFacade() {
   const src = `/window.html?lang=${lang}&view=home`
-  return `<section id="home-preview" class="wrap block home-facade-section">
+  return `<section id="home-preview" class="home-facade-section"><div class="wrap block">
  <div class="section-head"><div><span class="eyebrow">${t('Nimi Home 桌面端 · 免费开源', 'Nimi Home Desktop · Free & open source')}</span><h2>${t('先看看装在你电脑上的 Nimi Home', 'See Nimi Home on your computer')}</h2></div>${line('home#desktop', t('深入了解 Nimi Home', 'Explore Nimi Home'))}</div>
  <div class="home-stage home-facade" data-home-stage data-home-facade="1" data-home-auto="viewport" data-home-src="${esc(src)}">
  ${homeStageTop()}
  <div class="home-frame">${homePoster('lazy')}</div>
  <div class="home-stage-info"><p class="stage-hint">${t('直接点击画面体验完整桌面，使用内置示例数据，不连接你的电脑或模型。', 'Click anywhere inside to explore live with built-in sample data—no sign-in or PC connection.')}</p><div class="home-stage-links"><a class="line stage-detail" data-detail href="${url('home#desktop')}">${t('深入了解 Nimi Home', 'Explore Nimi Home')}${I('right')}</a>${line('download', t('下载 Nimi Home', 'Download Nimi Home'))}</div><span class="stage-status" role="status"></span></div>
- </div></section>`
+ </div></div></section>`
 }
 export function lab({ home = false } = {}) {
   const choices = Object.keys(source.capabilities)

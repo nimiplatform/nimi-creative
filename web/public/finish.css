@@ -175,11 +175,6 @@ main .actions {
   cursor: pointer;
   align-items: center;
 }
-.check-pick input {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--ink);
-}
 .install-desk [data-check] .outcome {
   background: #ecf1db;
   padding: 15px 18px;

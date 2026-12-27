@@ -254,7 +254,6 @@
   margin: 0;
   height: 25px;
   cursor: ew-resize;
-  accent-color: var(--ink);
 }
 .reel-cast {
   gap: 18px;

@@ -270,7 +270,7 @@ write(
 write('/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n')
 write(
   '/404.html',
-  `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>404 · Nimi</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/public-site.css"></head><body>
+  `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>404 · Nimi</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/public-site.css"><link rel="stylesheet" href="/scrollbars.css"></head><body>
   <main class="lost wrap"><div><b class="eyebrow">Nimi　 /　404</b>
   <h1>没找到这一页。</h1><p>链接可能已经失效。你可以用作品名、作者或关键词再找一次。</p>
   <div class="actions"><a class="pill" href="/zh/search/">站内搜索</a><a class="line" href="/zh/">返回首页</a></div>

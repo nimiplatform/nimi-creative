@@ -146,6 +146,9 @@ onBeforeUnmount(() => {
             aria-controls="doc-hits"
             :aria-expanded="!!results.length"
           />
+          <button v-if="term" class="clear-query" @click="term = ''; field?.focus()">
+            {{ t('清空', 'Clear') }}
+          </button>
           <button @click="close" :aria-label="t('关闭', 'Close')">×</button>
         </div>
         <nav :aria-label="t('搜索范围', 'Search scope')">
@@ -278,10 +281,26 @@ input {
   padding: 0 5px;
   outline: none;
 }
+input::-webkit-search-cancel-button {
+  display: none;
+}
 .find-bar button {
   font-size: 25px;
   width: 38px;
   height: 38px;
+}
+.find-bar .clear-query {
+  width: auto;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 20px;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  font-size: 14px;
+}
+.find-bar .clear-query:hover {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
 }
 nav {
   flex-wrap: wrap;

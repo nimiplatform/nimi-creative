@@ -17,9 +17,6 @@ const isSensitive = (a) => {
   )
 }
 const sensitiveSlugs = new Set(appFiles.filter(isSensitive).map((a) => a.slug))
-const optionalDesktop = appFiles.filter(
-  (a) => a.technical?.ai_slots && !a.technical.ai_slots.some((s) => s.required),
-).length
 const publicEditions = JSON.parse(await fs.readFile('content/editions.json', 'utf8'))
 const accessibleWeb = Object.values(publicEditions).filter((e) => e.verified).length
 const engines = { chromium, webkit, firefox }
@@ -69,6 +66,7 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
       const check = async (sel, expected) => assert.match(await text(sel), expected)
       const wait = (sel) => p.locator(sel).first().waitFor()
       const test = async (label, fn) => {
+        if (process.env.JOURNEY && label !== process.env.JOURNEY) return
         try {
           await fn()
           records.push([name, b.version(), mobile, label])
@@ -137,12 +135,15 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         assert.equal(await p.locator('.app-card:visible').first().getAttribute('id'), 'app-open-notebook')
         assert.equal(await p.locator('[name=sensitive]').count(), 0)
         assert.equal(await p.locator('[data-load-page]').isVisible(), appCount > defaultCap)
-        // Search still matches across all 51 apps even before expanding pagination.
+        assert.equal(await p.locator('#conditions').isVisible(), false)
+        assert.equal(await p.locator('[name=genre]').count(), 1)
+        await wait('[data-layout=' + (mobile ? 'list' : 'grid') + '][aria-pressed=true]')
+        // Search the full catalog before expanding pagination.
         await p.fill('[name=q]', 'SillyTavern')
         await p.waitForFunction(() => document.querySelectorAll('.app-card:not([hidden])').length === 1)
         assert.equal(await p.locator('#app-sillytavern').isVisible(), true)
         assert.equal(await p.locator('#app-sillytavern .age').count(), 1)
-        await click('button.reset')
+        await p.fill('[name=q]', '')
         await p.waitForFunction(
           (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
           defaultCap,
@@ -173,29 +174,90 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         assert.equal(await p.locator('#app-parentos .age').count(), 0)
         assert.equal(await p.locator('#app-inscape').isVisible(), true)
         assert.equal(await p.locator('#app-inscape .age').count(), 0)
+        await click('#app-open-notebook > a')
+        await click('.product-header .back')
+        await p.waitForURL(/#app-open-notebook$/)
+        await wait('#app-open-notebook')
+        await click('.scene-pill[data-value=research-learning]')
         await click('.more-filters')
-        await p.selectOption('[name=setup]', 'optional')
-        assert.ok(optionalDesktop > 0)
-        assert.equal(await p.locator('.app-card:visible').count(), optionalDesktop)
-        await p.selectOption('[name=setup]', '')
-        await p.selectOption('[name=platform]', 'web')
-        assert.equal(await p.locator('.app-card:visible').count(), accessibleWeb)
+        if (await p.evaluate(() => CSS.supports('appearance', 'base-select'))) {
+          await click('[name=tag]')
+          await wait('[name=tag]:open')
+          await p.keyboard.press('Escape')
+          assert.equal(await p.locator('[name=tag]:open').count(), 0)
+          assert.ok(await p.locator('#conditions').isVisible())
+        }
+        await click('[data-filter=os] [data-value=windows]')
+        await click('.more-filters')
+        await p.fill('[name=q]', '笔记')
+        await wait('.catalog-suggest')
+        await wait('#app-open-notebook')
+        assert.equal(await p.locator('[name=tag]').inputValue(), '')
+        await click('.catalog-suggest')
+        await wait('#app-note-gen')
+        assert.equal(await p.locator('[name=q]').inputValue(), '')
+        assert.equal(await p.locator('[name=tag]').inputValue(), 'notes')
+        assert.equal(await p.locator('.catalog-chip').count(), 2)
+        await p.selectOption('[name=sort]', 'updated')
+        await click('[data-layout=list]')
+        await click('.catalog-clear')
+        await wait('#app-open-notebook')
+        assert.equal(await p.locator('#conditions').isVisible(), false)
+        const params = new URL(p.url()).searchParams
+        assert.equal(params.get('genre'), 'research-learning')
+        assert.equal(params.get('sort'), 'updated')
+        assert.equal(params.get('layout'), 'list')
+        assert.ok(!params.has('os') && !params.has('tag'))
+        await click('.scene-pill[data-value=""]')
+        await p.selectOption('[name=sort]', '')
+        await click('.more-filters')
+        await click('[data-filter=platform] [data-value=web]')
+        await click('.more-filters')
+        const cards = p.locator('.app-card:visible')
+        await cards.nth(Math.min(18, accessibleWeb) - 1).waitFor()
+        for (let offset = 18; offset < accessibleWeb; offset += 18) {
+          await click('[data-load-page]')
+          await cards.nth(offset).waitFor()
+        }
+        assert.equal(await cards.count(), accessibleWeb)
         for (const [slug, entry] of Object.entries(publicEditions))
           assert.equal(await p.locator('#app-' + slug).isVisible(), entry.verified, slug)
+        // A detail link can originate beyond the first page of results.
+        const target = await cards.last().getAttribute('id')
+        await click('#' + target + ' > a')
+        await click('#install a[href="#permissions"]')
+        await wait('#permissions[open]')
+        await click('.change-lang')
+        await awaitURL(/en\/apps\/[^/]+\/#permissions$/)
+        await click('.product-header .back')
+        await p.waitForURL((u) => u.hash === '#' + target)
+        assert.equal(new URL(p.url()).searchParams.get('platform'), 'web')
+        await p.waitForFunction((id) => {
+          const rect = document.getElementById(id)?.getBoundingClientRect()
+          return rect && rect.top >= 0 && rect.top < innerHeight
+        }, target)
         await p.fill('[name=q]', 'abcxyz123')
         await wait('.empty')
+        assert.equal(new URL(p.url()).hash, '#browse')
         await click('[data-reset]')
-        await p.waitForFunction(
-          (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
-          defaultCap,
-        )
+        await wait('#app-note-gen')
+        assert.equal(new URL(p.url()).searchParams.get('platform'), 'web')
+        assert.equal(await p.locator('[name=q]').inputValue(), '')
+        await click('.catalog-chip')
+        await cards.nth(defaultCap - 1).waitFor()
+        assert.ok(!new URL(p.url()).searchParams.has('platform'))
+      })
+      await test('compare', async () => {
+        await go('zh/apps/')
         await click('[data-add="note-gen"]')
         await click('[data-add="open-notebook"]')
+        await p.waitForFunction(() => document.querySelectorAll('[data-add][aria-pressed=true]').length === 2)
         await click('.tray a')
         await awaitURL(/compare\/\?ids=/)
         await wait('.comparison article:visible')
         assert.equal(await p.locator('.comparison article:visible').count(), 2)
         await p.selectOption('[name=add]', 'deeptutor')
+        await wait('[data-compare=deeptutor]:visible')
         await click('.change-lang')
         await awaitURL(/en\/compare\/\?ids=/)
         await wait('.comparison article:visible')
@@ -207,13 +269,12 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         assert.equal(await p.locator('.comparison article:visible').count(), 2)
         await click('[data-compare=open-notebook] .line')
         await awaitURL(/apps\/open-notebook/)
-        await click('[data-dir="1"]')
-        await click('figure:visible [data-zoom]')
-        await click('.magnify button')
-        await p.keyboard.press('Escape')
+        await check('.product-intro h1', /Open Notebook/)
+        await click('#install a[href="#permissions"]')
+        await wait('#permissions[open] [data-store=profiles]')
         await click('.change-lang')
-        await awaitURL(/zh\/apps\/open-notebook\/\?frame=2/)
-        await wait('[data-frame="1"][aria-pressed=true]')
+        await awaitURL(/zh\/apps\/open-notebook\/#permissions/)
+        await wait('#permissions[open] [data-store=profiles]')
         await click('.product-intro a[data-store="desktop"]')
         await awaitURL(/download\/\?app=open-notebook/)
         await wait('#return-app')
@@ -330,7 +391,7 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
   }
 }
 await fs.writeFile(
-  'output/journeys-' +
+  'output/journeys-' + (process.env.JOURNEY ? 'focused-' : '') +
     Object.keys(engines)
       .filter((k) => (process.env.ENGINES || 'chromium,webkit').includes(k))
       .join('-') +
@@ -338,3 +399,4 @@ await fs.writeFile(
   JSON.stringify({ records, fail }, null, 2),
 )
 assert.equal(fail.length, 0)
+assert.ok(records.length, 'No journeys matched')

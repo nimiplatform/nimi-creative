@@ -112,6 +112,11 @@ for (const [name, engine] of Object.entries({ chromium, webkit, firefox })) {
       await test('find help in Chinese', async () => {
         await go(docs + '/zh/')
         await press('.book-search')
+        await first('input:visible').fill('安装')
+        await first('.VPLocalSearchBox a').waitFor()
+        await press('.VPLocalSearchBox .clear-query')
+        assert.equal(await first('#localsearch-input').inputValue(), '')
+        assert.ok(await first('#localsearch-input').evaluate(input => document.activeElement === input))
         await first('input:visible').fill('独立显卡')
         await first('.VPLocalSearchBox a').waitFor()
         await p.keyboard.press('Enter')

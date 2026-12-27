@@ -72,7 +72,8 @@ const companion = [
 async function checkCards(p, expected) {
   const cards = p.locator('.app-card:visible')
   await cards.nth(Math.min(18, expected) - 1).waitFor()
-  for (let offset = 18; offset < expected; offset += 18) {
+  // Returning to a card may already have loaded several pages.
+  for (let offset = await cards.count(); offset < expected; offset += 18) {
     await p.locator('[data-load-page]').click()
     await cards.nth(offset).waitFor()
   }
@@ -251,9 +252,13 @@ for (const name of (process.env.ENGINES || 'chromium,webkit').split(',')) {
         )
         await click('.product-header .back')
         await p.waitForURL(/#app-open-notebook$/, { waitUntil: 'load' })
+        await at('#app-open-notebook').waitFor()
         await checkCards(p, listedMacWeb)
         const defaultCap = Math.min(18, published.length)
-        await click('.catalog-find .reset')
+        await click('.catalog-find .catalog-clear')
+        const filters = new URL(p.url()).searchParams
+        assert.equal(filters.get('sort'), 'updated')
+        assert.ok(!filters.has('platform') && !filters.has('os'))
         await p.waitForFunction(
           (n) => document.querySelectorAll('.app-card:not([hidden])').length === n,
           defaultCap,

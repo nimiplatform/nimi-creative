@@ -18,6 +18,11 @@
 .duet-intro .actions {
   margin-block: 1.5em 1em;
 }
+.duet-intro .pill:not([href]) {
+  cursor: progress;
+  transform: none;
+  box-shadow: none;
+}
 .duet-pad {
   position: relative;
   isolation: isolate;
@@ -231,11 +236,6 @@
   margin-top: 14px;
   cursor: pointer;
   min-height: 35px;
-}
-.duet-toggle input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--ink);
 }
 .change-app {
   position: relative;

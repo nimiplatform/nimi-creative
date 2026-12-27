@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Check, Code2, FileCode2, GitCompare, Monitor, Smartphone, Zap } from 'lucide-react';
 import { Workspace, type PreviewProps } from './workspace.js';
 
@@ -96,12 +96,12 @@ export function Dyad({ zh }: PreviewProps) {
             <button type="button" aria-pressed={code} disabled={!approved} onClick={() => setCode(true)}>{zh ? '代码' : 'Code'}</button>
           </div>
           {code ? <pre>{`// App.tsx\nconst title = ${JSON.stringify(name)};\nconst accent = "${primary}";\nconst tasks = ${JSON.stringify(tasks, null, 2)};`}</pre> : (
-            <div className="cr-checklist" style={{borderTopColor: primary}}>
+            <div className="cr-checklist" style={{borderTopColor: primary, '--checklist-color': primary} as CSSProperties}>
               <h2>{name}</h2>
-              <progress value={done.length} max={tasks.length} style={{accentColor: primary}} />
+              <progress value={done.length} max={tasks.length} />
               <p>{done.length} / {tasks.length} {zh ? '已完成' : 'complete'}</p>
               {tasks.map((task, i) => <label key={task}>
-                <input type="checkbox" style={{accentColor: primary}} checked={done.includes(i)} disabled={!approved}
+                <input type="checkbox" checked={done.includes(i)} disabled={!approved}
                   onChange={e => setDone(e.target.checked ? [...done, i] : done.filter(v => v !== i))} />
                 {done.includes(i) ? <s>{task}</s> : task}
               </label>)}

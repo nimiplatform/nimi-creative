@@ -1,3 +1,44 @@
+/* Match the public site's scrollbars in the guide, sidebars, search and code samples. */
+@media (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+      background: transparent;
+    }
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-track {
+      margin: 6px;
+    }
+    dialog::-webkit-scrollbar-track,
+    pre::-webkit-scrollbar-track,
+    textarea::-webkit-scrollbar-track {
+      margin: 12px;
+    }
+    ::-webkit-scrollbar-thumb {
+      min-width: 28px;
+      min-height: 28px;
+      border: 4px solid transparent;
+      border-radius: 99px;
+      background: color-mix(in srgb, currentColor 50%, transparent) padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: color-mix(in srgb, currentColor 68%, transparent);
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background-color: color-mix(in srgb, currentColor 80%, transparent);
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, currentColor 50%, transparent) transparent;
+    }
+  }
+}
+
 @font-face {
   font-family: DM;
   src: url('/brand/dm.woff2') format('woff2');
@@ -52,6 +93,31 @@ html:root.dark {
   --accent: #ff9065;
   --lime: #233e34;
   --pale: #312e44;
+}
+.vp-doc details > summary {
+  position: relative;
+  padding-inline-start: 1.4em;
+  list-style: none;
+}
+.vp-doc summary::-webkit-details-marker {
+  display: none;
+}
+.vp-doc details > summary::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.18em;
+  top: calc(0.5lh - 0.25em);
+  width: 0.5em;
+  height: 0.5em;
+  border: solid var(--vp-c-brand-1);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.vp-doc details[open] > summary::before {
+  transform: translateY(-0.1em) rotate(45deg);
+}
+.vp-doc details > summary:is(:hover, :focus-visible) {
+  color: var(--vp-c-brand-1);
 }
 .VPNavBarTitle .title {
   font-size: 21px;
@@ -277,11 +343,24 @@ html:root.dark {
   background: var(--vp-c-bg-soft);
   border-radius: 10px;
 }
-.copy-field {
-  border: 1px solid;
+.copy-field,
+.keeper textarea {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 10px 12px;
   width: 100%;
+  font: inherit;
+}
+.keeper textarea {
+  resize: vertical;
+}
+.keeper textarea::-webkit-resizer {
+  background: linear-gradient(135deg, transparent 42%, currentColor 42% 50%, transparent 50% 64%, currentColor 64% 72%, transparent 72%) center / 10px 10px no-repeat;
+}
+.copy-field {
   margin-bottom: 18px;
-  padding: 8px;
 }
 .vp-doc h1 {
   font-size: clamp(32px, 3.2vw, 51px);

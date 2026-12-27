@@ -288,47 +288,20 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
   })
   await test('app-boundaries', async () => {
     await go('zh/apps/')
+    await wait('#app-note-gen .quick')
     assert.equal(await p.locator('.app-card [data-try]').count(), 0)
-    await go('zh/apps/note-gen/')
-    assert.equal(await p.locator('[data-try]').count(), 0)
-    assert.equal(
-      await p.locator('.product-intro .actions a.pill').first().getAttribute('href'),
-      'https://note-gen.nimi.xyz/',
-    )
-    await go('zh/apps/open-notebook/')
-    assert.equal(await p.locator('[data-try]').count(), 0)
-    assert.equal(await p.locator('.product-intro .actions a.pill').first().getAttribute('href'), '#install')
-    assert.equal(
-      await p
-        .locator('.product-intro .actions a.pill.outline[href="https://open-notebook.nimi.xyz/"]')
-        .count(),
-      1,
-    )
-    await go('zh/apps/odd-bureau/')
-    assert.equal(await p.locator('.product-intro .actions a.pill').first().getAttribute('href'), '#install')
-    assert.equal(
-      await p
-        .locator('.product-intro .actions a.pill.outline[href="https://odd-bureau.nimi.xyz/"]')
-        .count(),
-      1,
-    )
-    await check('.start-spec', /主电脑/)
-    await go('zh/apps/deeptutor/')
-    assert.equal(await p.locator('.product-intro .actions a.pill:not(.outline)').count(), 0)
-    await check('.product-intro .actions .status-pill', /桌面包准备中/)
-    assert.equal(
-      await p
-        .locator('.product-intro .actions a.pill.outline[href="https://deeptutor.nimi.xyz/"]')
-        .count(),
-      1,
-    )
-    assert.equal(
-      await p
-        .locator('.product-intro .actions a.line[href="https://github.com/nimiplatform/DeepTutor"]')
-        .count(),
-      1,
-    )
-    await check('.start-spec', /暂未上架桌面安装包/)
+    assert.equal(await p.locator('#app-note-gen .quick').getAttribute('href'), 'https://note-gen.nimi.xyz/')
+    assert.equal(await p.locator('#app-open-notebook .quick').count(), 0)
+    for (const slug of ['note-gen', 'open-notebook', 'odd-bureau', 'deeptutor']) {
+      await go('zh/apps/' + slug + '/')
+      assert.equal(await p.locator('[data-try]').count(), 0)
+      const actions = p.locator('.product-intro .actions')
+      assert.equal(await actions.locator('[data-store=web]').getAttribute('href'), 'https://' + slug + '.nimi.xyz/')
+      assert.equal(await actions.locator('[data-store=desktop]').getAttribute('href'), '/zh/download/?app=' + slug)
+      await check('#install [data-store=web-note]', /登录同账号.*主电脑/)
+    }
+    await click('#source summary')
+    assert.equal(await p.locator('#source [data-store=source]').getAttribute('href'), 'https://github.com/nimiplatform/DeepTutor')
     await go('zh/play/')
     await p.waitForURL(/\/zh\/home\/\?try=home/)
     await homeFrame.locator('.demo-home-frame').waitFor()
@@ -403,12 +376,13 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     await awaitURL(/tasks\/character/)
     await check('.route-choices h2', /角色工坊/)
     assert.equal(await p.locator('.route-choices [data-try]').count(), 0)
-    await click('a[href*="/compare/"]')
-    await p.waitForURL(/compare/)
+    await click('[data-task-compare="character"]')
+    await p.waitForURL(/compare\/\?task=character&ids=/)
     await wait('[data-verdict] div')
     await p.selectOption('.task-picker [name=device]', 'mac')
     await check('[data-verdict]', /没有对应发行版/)
     const known = p.locator('.slot-options input[value="text.generate"]')
+    await known.check()
     assert.ok(await known.isChecked())
     await click('.slot-clear')
     assert.equal(await known.isChecked(), false)

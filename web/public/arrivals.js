@@ -79,6 +79,13 @@ if (old) {
   }
 }
 const params = current.searchParams
+export function catalogQuery(values) {
+  const clean = new URLSearchParams()
+  for (const key of ['q', 'genre', 'platform', 'os', 'cap', 'origin', 'tag', 'setup', 'sort', 'layout', 'ids']) {
+    if (values.has(key)) clean.set(key, values.get(key))
+  }
+  return clean.toString()
+}
 if (page === 'apps') {
   const set = (key, value) => {
     if (!params.has(key)) params.set(key, value)
@@ -107,30 +114,18 @@ if (bridge && params.getAll('from').length === 1 && params.get('from') === bridg
 if (page.startsWith('apps/')) {
   const back = document.querySelector('.product-header .back')
   // Restrict return context to the same-origin catalog; it never carries drafts or credentials.
-  const entry = params.get('catalog') || history.state?.catalog
-  if (entry && back) {
-    const dest = new URL('/' + lang + '/apps/', location.origin),
-      values = new URLSearchParams(entry)
-    for (const k of [
-      'q',
-      'genre',
-      'platform',
-      'os',
-      'cap',
-      'origin',
-      'tag',
-      'setup',
-      'sort',
-      'layout',
-      'ids',
-    ])
-      if (values.has(k)) dest.searchParams.set(k, values.get(k))
+  const entry = params.get('catalog') ?? history.state?.catalog
+  if (entry != null && back) {
+    const dest = new URL('/' + lang + '/apps/', location.origin)
+    const catalog = catalogQuery(new URLSearchParams(entry))
+    dest.search = catalog
     dest.hash = 'app-' + page.slice(5)
     back.href = dest.href
-    if (params.has('catalog')) {
-      const cleaned = new URLSearchParams(dest.search)
-      params.delete('catalog')
-      history.replaceState({ ...history.state, catalog: cleaned.toString() }, '', current)
-    }
+    params.delete('catalog')
+    history.replaceState({ ...history.state, catalog }, '', current)
+    // Following a section link creates a new history entry without the return state.
+    window.addEventListener('hashchange', () => {
+      if (history.state?.catalog == null) history.replaceState({ ...history.state, catalog }, '')
+    })
   }
 }

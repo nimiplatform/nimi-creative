@@ -1,32 +1,50 @@
 import { activities, taskList } from './activities.mjs'
 import { t, apps, curatedApps, caps, formatSize } from './data.mjs'
-import { I, thumb, esc, img, link, pill, line, copy, join, back, banner, callout, details, section, control, field, empty } from './view.mjs'
+import { I, thumb, esc, img, link, pill, line, copy, join, back, banner, callout, details, section, control, field } from './view.mjs'
 
 export const srcLink = (a) => a.upstream?.url || a.repository
 
+function filterGroup(key, label, choices) {
+  return `<div class="catalog-options" role="group" aria-label="${label}" data-filter="${key}">
+    <span>${label}</span><input type="hidden" name="${key}">
+    <div>${join(Object.entries(choices), ([value, name]) => `<button type="button" data-value="${value}" aria-pressed="false">${name}</button>`)}</div>
+  </div>`
+}
+
 function appFilters() {
   const families = {
-    guest: t('网页直开', 'Browser-ready'),
-    web: t('支持网页版', 'Web edition'),
-    desktop: t('电脑桌面版', 'Desktop edition'),
+    web: t('有网页版', 'Web edition'),
+    guest: t('网页直开', 'Guest preview'),
+    desktop: t('有桌面版', 'Desktop edition'),
     bundled: t('随 Nimi Home 提供', 'Included with Nimi Home'),
   }
-  return `<div class="scene-pills" role="group" aria-label="${t('按分类筛选', 'Filter by category')}"></div>
- <form class="filters catalog-find" role="search">
- ${field(t('按名称、用途或场景搜索', 'Search by app, task or topic'), 'maxlength="160"')}
- ${control('platform', families, t('全部方式', 'All editions'))}
- ${control('genre', {}, t('全部分类', 'All categories'))}
- <button type="button" class="line more-filters" aria-expanded="false" aria-controls="conditions">${I('filter')}${t('更多筛选', 'More filters')} <span></span></button>
- ${control('sort', { updated: t('最近更新', 'Recently updated'), name: t('名称 A–Z', 'By name') }, t('精选推荐', 'Featured'))}
- <button type="reset" class="reset" aria-label="${t('清空所有筛选', 'Clear all filters')}">${I('refresh')}</button>
- <div id="conditions">
- ${control('os', { macos: 'macOS', windows: 'Windows' }, t('电脑系统', 'Desktop OS'))}
- ${control('tag', {}, t('使用场景', 'Topics'))}
- ${control('cap', Object.fromEntries(Object.entries(caps).map(([key, value]) => [key, value.name])), t('全部能力', 'All capabilities'))}
- ${control('origin', { native: t('Nimi 原生', 'Nimi originals'), adapted: t('开源适配', 'Adaptations'), community: t('社区作品', 'Community') }, t('所有来源', 'All origins'))}
- </div></form>
+  return `<form class="filters catalog-find" role="search" aria-label="${t('查找应用', 'Find apps')}">
+ <div class="scene-pills" role="group" aria-label="${t('应用分类', 'App categories')}" data-filter="genre"></div>
+ <div class="catalog-toolbar">
+   ${field(t('搜索应用或用途', 'Search apps'), 'maxlength="160"')}
+   <input type="hidden" name="genre">
+   <button type="button" class="more-filters" aria-expanded="false" aria-controls="conditions">${I('filter')}${t('筛选', 'Filters')}<span hidden></span></button>
+   <div class="list-meta">
+     <span role="status" data-total></span>
+     ${control('sort', { updated: t('最近更新', 'Recently updated'), name: t('名称 A–Z', 'By name') }, t('推荐排序', 'Recommended'))}
+     <div class="layout-switch" role="group" aria-label="${t('显示方式', 'Layout')}"><button type="button" data-layout="grid">${t('封面', 'Covers')}</button><button type="button" data-layout="list">${t('列表', 'List')}</button></div>
+   </div>
+ </div>
+ <div id="conditions" hidden>
+   ${filterGroup('platform', t('使用方式', 'Edition'), families)}
+   ${filterGroup('os', t('桌面系统', 'Desktop OS'), { macos: 'macOS', windows: 'Windows' })}
+   <button type="button" class="catalog-collapse">${t('收起筛选', 'Hide filters')}${I('chevron')}</button>
+   <div class="catalog-facets">
+     ${control('tag', {}, t('使用场景', 'Topic'))}
+     ${control('cap', Object.fromEntries(Object.entries(caps).map(([key, value]) => [key, value.name])), t('AI 能力', 'AI capability'))}
+     ${control('origin', { native: t('Nimi 原生', 'Nimi originals'), adapted: t('开源适配', 'Adaptations'), community: t('社区作品', 'Community') }, t('应用来源', 'Origin'))}
+     <small>${t('网页直开支持访客预览，部分功能仍需登录。', 'Guest previews open without signing in. Some features require an account.')}</small>
+   </div>
+ </div>
+ <div class="catalog-active" hidden></div>
+ </form>
  <p class="note" data-page-change hidden>${t('目录已更新。保留了有效筛选，从匹配结果的第一项开始显示。', 'The catalog has changed. Showing all matching results from the start.')}</p>
- <div class="list-meta"><span aria-live="polite" data-total></span>${line('trust#directory', t('精选与收录原则', 'Curation & listing policy'))}</div>${empty()}`
+ <div class="empty" hidden><h3>${t('没有符合条件的应用', 'No matching apps')}</h3><button type="button" data-reset class="line">${t('撤销上一步', 'Undo last change')}</button></div>`
 }
 
 const badge = (a) => (a.sensitiveAdult ? '<b class="age">18+</b>' : '')
@@ -49,8 +67,8 @@ export const tray = () =>
 export function catalog() {
   const title = t('应用商店', 'Apps'),
     desc = t(
-      '挑一款适合手头工作的应用。默认按精选推荐排序，所有桌面版均可通过 Nimi Home 一键安装并共用你配好的 AI 模型。',
-      'Pick a tool for what you are working on. Sorted by curated quality—install any desktop edition through Nimi Home and reuse the AI models you already set up.',
+      '挑一款适合手头工作的应用。所有桌面版都可通过 Nimi Home 一键安装，共用你配好的 AI 模型。',
+      'Pick a tool for what you are working on. Install any desktop edition through Nimi Home and reuse the AI models you already set up.',
     )
   return {
     path: 'apps',
@@ -67,12 +85,11 @@ export function catalog() {
         line('platform#lab', t('探索 AI 能力样例', 'Explore AI samples')) +
           line('compare', t('对比应用', 'Compare apps')),
       ) +
-      `<section class="wrap catalog-tasks catalog-tasks-top" id="tasks-guide">${section(t('按任务挑应用', 'Pick by task'), line('discover#tasks', t('全部任务指南', 'All task guides')))}${taskList()}</section>` +
+      `<section class="wrap catalog-tasks catalog-tasks-top" id="tasks-guide">${section(t('任务指南', 'Task guides'), line('discover#tasks', t('全部任务指南', 'All task guides')))}${taskList()}</section>` +
       `<section id="browse" class="wrap block browse" data-browser>${appFilters()}
- <div class="layout-switch" role="group" aria-label="${t('显示方式', 'Layout')}"><button data-layout="list">${t('紧凑列表', 'List')}</button><button data-layout="grid">${t('封面', 'Covers')}</button></div>
  <div class="grid app-grid"></div>
  <div class="catalog-more" data-catalog-more hidden><button type="button" class="pill outline" data-load-page>${t('显示更多', 'Show more')}</button></div>
- ${tray()}<div class="note">${pcReq()} ${webReq()}</div></section>` +
+ ${tray()}<div class="note catalog-note">${pcReq()} ${webReq()} ${line('trust#directory', t('精选与收录原则', 'Curation & listing policy'))}</div></section>` +
       callout(
         t('正在做自己的应用？', 'Building an app?'),
         t(

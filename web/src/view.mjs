@@ -49,7 +49,7 @@ export const tiles = (items, cls = '') => `<div class="grid ${cls}">${join(items
 export const panel = (id, heading, desc, body) =>
   `<section id="${id}" class="block wrap">${section(heading)}${desc ? `<p class="deck">${desc}</p>` : ''}${body}</section>`
 export const control = (key, values, label) =>
-  `<label class="choice"><span class="sr">${label}</span><select aria-label="${label}" name="${key}"><option value="">${label}</option>${join(Object.entries(values), ([v, s]) => `<option value="${esc(v)}">${esc(s)}</option>`)}</select>${I('chevron')}</label>`
+  `<label class="choice"><span class="sr">${label}</span><select aria-label="${label}" name="${key}"><button type="button"><selectedcontent></selectedcontent></button><option value="">${label}</option>${join(Object.entries(values), ([v, s]) => `<option value="${esc(v)}">${esc(s)}</option>`)}</select>${I('chevron')}</label>`
 export const field = (placeholder, extra = '') =>
   `<label class="query">${I('search')}<input type="search" name="q" aria-label="${placeholder}" placeholder="${placeholder}" autocomplete="off" ${extra}></label>`
 export const empty = () =>
@@ -182,7 +182,7 @@ function footer() {
       ['about', 'philosophy', 'vision', 'trust', 'sources', 'code-signing', 'terms', 'privacy'],
     ],
   ]
-  return `<footer><div class="wrap"><div class="foot-grid">${brand()}${join(groups, ([k, list]) => `<div><h3>${k}</h3>${join(list, (i) => (Array.isArray(i) ? link(...i) : link(i)))}</div>`)}</div><div class="colophon"><span>© Nimi Network Limited</span>${link(homeRepo + '/security/advisories/new', t('私下报告安全问题', 'Report a vulnerability'), '', 'out')}${link('#main', t('回到顶部', 'Top'), '', 'up')}</div></div></footer>`
+  return `<footer><div class="wrap"><div class="foot-grid">${brand()}${join(groups, ([k, list]) => `<div><h3>${k}</h3>${join(list, (i) => (Array.isArray(i) ? link(...i) : link(i)))}</div>`)}</div><div class="colophon"><span>© Nimi Network Limited</span>${link(homeRepo + '/security/advisories/new', t('安全漏洞反馈', 'Report a vulnerability'), '', 'out')}${link('#main', t('回到顶部', 'Top'), '', 'up')}</div></div></footer>`
 }
 export function html(page, origin) {
   const { path, title, desc, cover, cls = '', body } = page
@@ -195,6 +195,9 @@ ${join(['zh', 'en'], (l) => `<link rel="alternate" hreflang="${l === 'zh' ? 'zh-
 <link rel="preload" as="font" href="/fonts/dm.woff2" type="font/woff2" crossorigin>
 ${lang === 'zh' ? '<link rel="preload" as="font" href="/fonts/900.woff2" type="font/woff2" crossorigin>' : ''}
 <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/edition.css">${path === 'collections/fieldnotes' ? '<link rel="stylesheet" href="/fieldnotes.css"><script type="module" src="/fieldnotes.js"></script>' : ''}<link rel="stylesheet" href="/participate.css"><link rel="stylesheet" href="/finish.css"><link rel="stylesheet" href="/public-site.css">${!path ? '<link rel="stylesheet" href="/coast.css">' : ''}
+<link rel="stylesheet" href="/scrollbars.css">
+<link rel="stylesheet" href="/controls.css">
+${body.includes('<select') ? '<link rel="stylesheet" href="/select.css">' : ''}
 ${path === 'home' ? '<link rel="stylesheet" href="/reuse.css"><script type="module" src="/reuse.js"></script>' : ''}
 ${['developers', 'home'].includes(path) ? '<link rel="stylesheet" href="/exhibits.css"><script type="module" src="/exhibits.js"></script>' : ''}
 ${['', 'platform', 'capabilities'].includes(path) ? '<link rel="stylesheet" href="/access.css"><script type="module" src="/access.js"></script>' : ''}

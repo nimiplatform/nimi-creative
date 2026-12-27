@@ -90,6 +90,7 @@ function paint(i, save = true) {
     )
   }
   seek.value = String(n + 1)
+  seek.style.setProperty('--progress', (n / Math.max(1, worlds.length - 1)) * 100 + '%')
   seek.setAttribute('aria-valuetext', w.name)
   $('.scrub output').textContent = num(n + 1) + ' / ' + num(worlds.length)
   if (save) {
