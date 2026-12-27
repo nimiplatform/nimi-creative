@@ -1,0 +1,5 @@
+# The approved manuscripts are verified byte-for-byte on every platform.
+/docs/docs/philosophy.md text eol=lf
+/docs/docs/zh/philosophy.md text eol=lf
+/web/content/*/philosophy.md text eol=lf
+/web/content/*/vision.md text eol=lf
