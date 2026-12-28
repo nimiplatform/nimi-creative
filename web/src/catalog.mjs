@@ -18,7 +18,6 @@ function appFilters() {
     web: t('有网页版', 'Web edition'),
     guest: t('网页直开', 'Guest preview'),
     desktop: t('有桌面版', 'Desktop edition'),
-    bundled: t('随 Nimi Home 提供', 'Included with Nimi Home'),
   }
   return `<form class="filters catalog-find" role="search" aria-label="${t('查找应用', 'Find apps')}">
  <div class="scene-pills" role="group" aria-label="${t('应用分类', 'App categories')}" data-filter="genre"></div>

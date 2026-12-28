@@ -270,7 +270,13 @@ export async function browseApps(root, params, remember) {
 
   // Only the directory knows the current categories and topics. Keep the form
   // values as the single source for deep links, pagination and the active chips.
-  function populate(data) {
+  function populate({ taxonomy: data, has_bundled_apps }) {
+    if (has_bundled_apps === true) {
+      const bundled = element('button', t('随 Nimi Home 提供', 'Included with Nimi Home'))
+      bundled.type = 'button'
+      bundled.dataset.value = 'bundled'
+      form.querySelector('[data-filter="platform"] > div').append(bundled)
+    }
     for (const entry of data.genres) categories.set(entry.id, text(entry.label))
     for (const [id, label] of [['', t('全部', 'All')], ...categories]) {
       const scene = element('button', label, 'scene-pill')
@@ -441,7 +447,7 @@ export async function browseApps(root, params, remember) {
       if (!taxonomy) {
         const home = await read('/home', request.signal)
         if (request.signal.aborted) return
-        populate(home.taxonomy)
+        populate(home)
       }
       if (!after) showFilters()
       const values = Object.fromEntries(new FormData(form))

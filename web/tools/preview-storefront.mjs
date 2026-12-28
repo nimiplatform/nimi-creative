@@ -13,7 +13,8 @@ const taxonomy = {
   genres: Object.entries(labels).map(([id, label]) => ({ id, label })),
   tags: JSON.parse(read('content/taxonomy.json')).tags,
 }
-const reviewed = curatedApps().filter(p => !p.blocked && p.has_storefront && (p.canOpenWeb || p.pc_targets.length))
+const bundled = p => p.distribution_modes.includes('bundled') && !!p.bundled_target?.installers?.length
+const reviewed = curatedApps().filter(p => !p.blocked && p.has_storefront && (p.canOpenWeb || p.pc_targets.length || bundled(p)))
 const visible = new Set(reviewed.map(p => p.slug))
 const localImage = (slug, key) => ({
   locales: Object.fromEntries(['zh', 'en'].map(l => [l, { url: byLanguage[l].get(slug)[key] }])),
@@ -22,16 +23,25 @@ function card(p) {
   return {
     app_id: p.app_id, slug: p.slug, names: p.names, summaries: p.summaries, taglines: p.taglines,
     default_locale: p.default_locale, primary_genre: p.primary_genre, updated_at: p.updated_at,
-    has_storefront: p.has_storefront, blocked: p.blocked, pc_targets: p.pc_targets,
+    has_storefront: p.has_storefront, blocked: p.blocked, pc_targets: p.pc_targets, bundled_target: p.bundled_target,
     sensitive_adult: p.sensitiveAdult, pc_target_releases: p.pc_target_releases,
     media: { icon: localImage(p.slug, 'icon'), capsule_wide: localImage(p.slug, 'art') },
     web: p.canOpenWeb ? { ...p.web, access_mode: p.webInfo.access, mode: p.webInfo.mode } : null,
   }
 }
+function matchesEdition(p, { carrier, os }) {
+  if (carrier === 'hosted-web' && !p.canOpenWeb) return false
+  if (carrier === 'bundled' && !bundled(p)) return false
+  if (carrier && carrier !== 'hosted-web' && !p.distribution_modes.includes(carrier)) return false
+  if (!os) return true
+  if (carrier !== 'bundled' && p.platforms.includes(os === 'macos' ? 'mac' : os)) return true
+  const target = os === 'macos' ? 'macos-arm64' : 'windows-amd64'
+  return carrier !== 'desktop' && bundled(p) && p.bundled_target.installers.some(i => i.target === target)
+}
 export function previewDirectory(url) {
   const root = '/.well-known/nimi-apps'
   const base = { schema_version: 2, revision: revision.revision }
-  if (url.pathname === root + '/home') return { ...base, taxonomy }
+  if (url.pathname === root + '/home') return { ...base, taxonomy, has_bundled_apps: reviewed.some(bundled) }
   if (url.pathname !== root) {
     const slug = url.pathname.slice(root.length + 1)
     if (!url.pathname.startsWith(root + '/') || !visible.has(slug)) return null
@@ -43,8 +53,7 @@ export function previewDirectory(url) {
     (!f.origin || f.origin === p.origin) &&
     (!f.genre || [p.primary_genre, ...p.secondary_genres].includes(f.genre)) &&
     (!f.tag || p.tag_ids.includes(f.tag)) && (!f.cap || p.capabilities.includes(f.cap)) &&
-    (!f.os || p.platforms.includes(f.os === 'macos' ? 'mac' : f.os)) &&
-    (!f.carrier || (f.carrier === 'hosted-web' ? p.canOpenWeb : p.distribution_modes.includes(f.carrier))) &&
+    matchesEdition(p, f) &&
     (!f.access || (p.canOpenWeb && p.webInfo.access === f.access)) &&
     (!f.q || [p.app_id, p.slug, ...Object.values(p.names), ...Object.values(p.taglines), ...Object.values(p.summaries)]
       .some(value => value.toLowerCase().includes(f.q.toLowerCase()))))

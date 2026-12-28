@@ -209,6 +209,38 @@ try {
     await p.selectOption('[name=version]', 'yes')
     assert.equal(await p.locator('.outcome a[href="#mac"]').count(), 0)
   })
+  await test('bundled-filter-uses-directory-availability', async (p, go) => {
+    const queries = []
+    p.on('request', request => {
+      const url = new URL(request.url())
+      if (url.pathname === '/.well-known/nimi-apps') queries.push(url.searchParams)
+    })
+    let available = false
+    await p.route('**/.well-known/nimi-apps/home', async route => {
+      const response = await route.fetch()
+      await route.fulfill({ response, json: { ...await response.json(), has_bundled_apps: available } })
+    })
+    const bundled = p.locator('[data-filter=platform] [data-value=bundled]')
+    await go('zh/apps/?carrier=bundled&os=windows')
+    await p.locator('.app-card').first().waitFor()
+    await p.locator('.more-filters').tap()
+    assert.equal(await bundled.count(), 0)
+    assert.equal(queries[0].get('os'), 'windows')
+    assert.equal(queries[0].has('carrier'), false)
+    assert.equal(new URL(p.url()).searchParams.has('platform'), false)
+
+    available = true
+    await go('en/apps/?q=no-matching-app-here')
+    await p.locator('.empty').waitFor()
+    await p.locator('.more-filters').tap()
+    assert.equal(await bundled.innerText(), 'Included with Nimi Home')
+    await bundled.tap()
+    await p.locator('.empty').waitFor()
+    assert.equal(queries.length, 3)
+    assert.equal(queries[2].get('carrier'), 'bundled')
+    assert.equal(queries[2].get('q'), 'no-matching-app-here')
+    assert.equal(await bundled.getAttribute('aria-pressed'), 'true')
+  })
   await test('current-catalog-badges', async (p, go) => {
     await go('en/apps/?q=sillytavern')
     await p.locator('#app-sillytavern .age').waitFor()
