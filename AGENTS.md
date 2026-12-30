@@ -20,4 +20,4 @@
 
 按委托范围在本仓库工作。尊重已有成果与素材使用权限。私人材料、历史归档与临时导出留在 `.nimi/local/`，不提交到 Git。未经授权不发布、不上传私人材料、不调用付费服务。
 
-在本仓库创作或续作世界（world）、人物（character、persona、AI 角色），为这些作品换画风、换声音或审阅时，先用 [nimi-forge](.agents/skills/nimi-forge/SKILL.md)。官网、工具开发和无关项目不走此流程。
+创作、重制、续写或审阅 Nimi 世界与人物（world、character、persona、AI 角色），包括为这些作品选画风、制图或试音时，按 [Forge 创作指引](forge/AGENTS.md) 使用同一份 [`$nimi-forge`](forge/.agents/skills/nimi-forge/SKILL.md)。官网、工具开发和无关项目不走此流程。

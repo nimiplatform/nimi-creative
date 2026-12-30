@@ -11,7 +11,7 @@
 | 开发、构建或接手 nimi.ai 公开网站 | [web/](web/README.md) 是唯一正式工程。部署产物位于 `web/dist/` |
 | 理解网站的设计和内容维护 | [产品规划](web/docs/plan.md) · [设计](web/docs/design.md) · [内容与来源](web/docs/content.md) · [集成交接](web/docs/handoff.md) |
 | 建设 Nimi 产品文档 | [docs/](docs/README.md) |
-| 查看样式参考、开发通用创作工具 | [forge/](forge/README.md) 独立安装和运行。本机样式库位于 `.nimi/forge/` |
+| 创作、重制或审阅 Nimi 世界和角色 | 在仓库根目录或 [forge/](forge/README.md) 打开 Codex，用 `$nimi-forge` 开始 |
 | 尝试一个新想法 | [projects/](projects/README.md) |
 
 ### 本地运行网站
@@ -56,6 +56,6 @@ npm run dev
 ## 本地工作
 
 - [协作指引](AGENTS.md) 适用于整个创作空间。各作品在自己的目录内维护依赖、源文件和运行方法。
-- `.nimi/forge/` 由 Git 忽略，保存样式参考原件、预览、来源、标签和审阅记录。工具源码与测试在 `forge/`。网站构建不读取样式库。
+- [Forge](forge/README.md) 的作品与素材保存在 `.nimi/local/forge-v2/`，原样式库保留在 `.nimi/forge/`。两处均由 Git 忽略。新作和网站构建无需本机已有素材。
 - `.nimi/local/` 由 Git 忽略。私人和未清权材料放在 `materials/`，导出文件放在 `exports/`，旧作品及参考工程放在 `archive/`，里程碑交付包放在 `snapshots/`。不要把这些路径作为正式工程的必需输入。
 - 网站生成的 `web/dist/`、`web/engine/dist/` 和 `web/output/` 由开发工具在本机创建。进入版本库的源文件和素材应有相应使用权限。仅将审核通过的公开产物交给托管侧。
