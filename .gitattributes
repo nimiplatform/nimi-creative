@@ -3,3 +3,6 @@
 /docs/docs/zh/philosophy.md text eol=lf
 /web/content/*/philosophy.md text eol=lf
 /web/content/*/vision.md text eol=lf
+
+# The release check compares the generated fact sheet byte-for-byte.
+/web/docs/release-facts.md text eol=lf
