@@ -149,6 +149,7 @@ for (const [engine, api] of Object.entries({ chromium, webkit, firefox })) {
       })
       await test('scroll a selected tray past the floating control', async () => {
         await go('/en/apps/#browse')
+        if (!mobile) await click('[data-pick-mode]')
         await click('[data-add=note-gen]')
         const tray = at('.tray a')
         await tray.waitFor()

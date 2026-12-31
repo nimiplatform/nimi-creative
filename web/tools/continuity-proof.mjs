@@ -27,10 +27,10 @@ try {
     }
     await p.goto(web + '/zh/#tomorrow')
     await shot('invitation')
-    await p.goto(web + '/zh/works/paper-plane/')
+    await p.goto(web + '/zh/works/paper-plane/#yearbook')
     await p.fill('#paper-text', '散学那天，最后一架纸飞机落在了明年的教室里。')
     await p.fill('#paper-note', '明天问问同桌，飞机背面那句话还记得吗？')
-    await p.check('#paper-check')
+    await p.locator('#keep > summary').click()
     await p.locator('[data-toggle]').click()
     await p.evaluate(() => window.scrollTo(0, 0))
     await shot('page-17')
@@ -51,12 +51,13 @@ try {
       await q.pdf({ path: proof + '/print.pdf', format: 'A4', printBackground: true })
       await q.close()
     }
-    await p.goto(web + '/en/works/paper-plane/')
+    await p.goto(web + '/en/works/paper-plane/#yearbook')
     await p.fill(
       '#paper-text',
       'On the last day of school, our paper plane landed in next year’s classroom.',
     )
     await p.fill('#paper-note', 'Ask my deskmate what the note on the back said.')
+    await p.locator('#keep > summary').click()
     await p.locator('[data-toggle]').click()
     await p.evaluate(() => window.scrollTo(0, 0))
     await shot('page-en')

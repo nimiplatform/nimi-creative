@@ -78,7 +78,7 @@ done
 
 ## 公开站迁移的来源与重建
 
-- 原公开工程相对路径为 `apps/web/src/pages`。双窗口与双语资料的原始 SHA-256 留在 [sources.json](../engine/editorial/sources.json)。组件主体、文案和入口可分别编辑 [dual-window.tsx](../engine/editorial/dual-window.tsx)、[developers-copy.ts](../engine/editorial/developers-copy.ts)、[readers.tsx](../engine/editorial/readers.tsx)。新增的拒绝、窄屏切换、短文与样式由本站维护。示例域名只作展示。原公开接入片段在 [vercel.txt](../content/vercel.txt)，配套的 [SDK 片段](../content/snippet.txt) 可以独立检查。
+- 原公开工程相对路径为 `apps/web/src/pages`。双窗口与双语资料的原始 SHA-256 留在 [sources.json](../engine/editorial/sources.json)。组件主体、文案和入口可分别编辑 [dual-window.tsx](../engine/editorial/dual-window.tsx)、[developers-copy.ts](../engine/editorial/developers-copy.ts)、[readers.tsx](../engine/editorial/readers.tsx)。桌面书封复用[海岸照片](../public/lab/media/coast.webp)，阅读器和代码示例共用[第 47 页的选段](../content/reader-passage.json)。修改选段后需重新构建引擎。[Vercel AI SDK](../content/vercel.txt) 和 [Nimi SDK](../content/snippet.txt) 两个示例可用 `npm run check:snippets` 检查类型。
 - [岛上场景](../engine/editorial/everyday.tsx)使用已交接的 `landing-content.utopia.ts`、`demo-utopia-walkers.tsx` 和 `engine/apps/web/public/demo/utopia`。场地、天气叠层与角色动作仍然可以独立编辑。原来未交接的 11 份录音没有补入。双语展卷继续使用已有世界与人物资料。翻阅方式、裁图、说明和分享地址见 [atlas](../src/atlas.mjs) 和 [交互](../public/atlas.js)。
 - 模型候选资料来自工程公开模型表，由 [receive.mjs](../tools/receive.mjs) 选择展示字段。旧引擎里的模型演示保持独立。手册复用官方标识、DM Sans 和书本、文件夹、代码键、插头四件立体物件，以 [Handbook.vue](../../docs/docs/.vitepress/theme/Handbook.vue) 编排。已交付的产品原图未被新插画覆盖。
 - [两份延迟加载的章节](../engine/editions.config.ts)在主试玩构建之后编译。执行 `npm run build` 时二者都会重建。改过中文后执行 `npm run fonts` 再构建。动态章节文字纳入字形来源。样张可用 `npm run proofs` 更新。页面级样式在 `public/exhibits.css`、`access.css`、`atlas.css` 与 `public-site.css`。样例引擎中的直接定位和 Markdown 导出由本站版本维护，不能整体覆盖成参考工程。

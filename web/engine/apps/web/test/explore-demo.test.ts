@@ -115,6 +115,9 @@ test('world gallery, character discovery and companion directory remain distinct
     assert.ok(gallery.includes(locale === 'zh' ? '山海 749' : 'Shanhai 749'));
     assert.ok(!gallery.includes(locale === 'zh' ? '薄墨平原' : 'Thinink Plains'));
     assert.ok(gallery.includes(locale === 'zh' ? '发现伙伴' : 'Discover companions'));
+    assert.ok(gallery.includes(locale === 'zh' ? '探索世界' : 'Explore world'));
+    assert.ok(gallery.includes(locale === 'zh' ? '2 位角色' : '2 characters'));
+    assert.ok(gallery.includes('world-card-topic-pill'));
     assert.ok(!gallery.includes('/demo/storybook/'));
     const discovery = renderToStaticMarkup(createElement(DemoExploreSurface, { ...props, target: 'characters' }));
     const [first, second, other] = locale === 'zh' ? ['柯芬', '雅图', '唐龙'] : ['Ke Fen', 'Yatu', 'Tang Long'];
@@ -122,6 +125,11 @@ test('world gallery, character discovery and companion directory remain distinct
     assert.ok(!discovery.includes(other));
     assert.ok(discovery.includes(locale === 'zh' ? '搜索角色' : 'Search characters'));
     assert.ok(discovery.includes(locale === 'zh' ? '全部专题' : 'All topics'));
+    for (const view of [gallery, discovery]) {
+      assert.ok(view.includes('world-topics-track'));
+      assert.ok(view.includes(locale === 'zh' ? '热血竞技' : 'Arena'));
+    }
+    assert.ok(!discovery.includes(locale === 'zh' ? '我的收藏' : 'Saved worlds'));
     for (const person of getDiscoveryWorlds(locale).flatMap(world => world.people)) {
       assert.ok(discovery.includes(person.cardRole));
       assert.ok(discovery.includes(person.image));

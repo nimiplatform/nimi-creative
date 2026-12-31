@@ -17,10 +17,7 @@
 }
 .perm-heading p {
   font-size: clamp(18px, 1.38vw, 24px);
-  margin-bottom: 14px;
-}
-.perm-heading .copy {
-  font-size: 15px;
+  margin: 0;
 }
 .permit-board {
   display: grid;
@@ -211,6 +208,9 @@
   background: var(--ink);
   color: white;
 }
+.route-toggle [aria-pressed='true'] > i {
+  display: none;
+}
 .scope-map {
   display: flex;
   gap: 14px;
@@ -298,9 +298,6 @@
 [hidden].options-link {
   display: none;
 }
-.lab-words .actions {
-  margin-top: 15px;
-}
 #model-drawer {
   padding: 0;
   max-width: 94vw;
@@ -382,6 +379,10 @@
   font-size: 15px;
   line-height: 1.57;
 }
+.model-inside .model-description {
+  font-weight: 670;
+  margin-bottom: 10px;
+}
 .model-search {
   margin: 23px 0 13px;
   display: flex;
@@ -409,16 +410,8 @@
   padding: 13px;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
   font-size: 15px;
   overflow-wrap: anywhere;
-}
-.model-lines span {
-  border-radius: 6px;
-  background: #ffe595;
-  padding: 1px 7px;
-  font-size: 13px;
 }
 .model-count {
   font-size: 14px;
@@ -443,11 +436,6 @@
   }
   .model-lines {
     grid-template-columns: 1fr;
-  }
-  .lab-expanded .options-link {
-    margin: 0;
-    font-size: 13px;
-    white-space: nowrap;
   }
 }
 @media (max-width: 760px) {

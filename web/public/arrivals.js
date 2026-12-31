@@ -81,7 +81,7 @@ if (old) {
 const params = current.searchParams
 export function catalogQuery(values) {
   const clean = new URLSearchParams()
-  for (const key of ['q', 'genre', 'platform', 'os', 'cap', 'origin', 'tag', 'setup', 'sort', 'layout', 'ids']) {
+  for (const key of ['q', 'genre', 'platform', 'os', 'cap', 'origin', 'tag', 'setup', 'sort', 'layout', 'pick', 'ids']) {
     if (values.has(key)) clean.set(key, values.get(key))
   }
   return clean.toString()
@@ -108,12 +108,16 @@ if (page === 'apps') {
   }
   history.replaceState(history.state, '', current)
 }
-const bridge = document.querySelector('[data-home-return]')
-if (bridge && params.getAll('from').length === 1 && params.get('from') === bridge.dataset.homeReturn)
-  bridge.hidden = false
 if (page.startsWith('apps/')) {
+  // Keep return navigation in this tab, out of the URL copied from the address bar.
+  const context = {}
+  const bridge = document.querySelector('[data-home-return]')
+  const from = params.has('from') ? params.getAll('from') : [history.state?.homeReturn]
+  if (bridge && from.length === 1 && from[0] === bridge.dataset.homeReturn) {
+    bridge.hidden = false
+    context.homeReturn = from[0]
+  }
   const back = document.querySelector('.product-header .back')
-  // Restrict return context to the same-origin catalog; it never carries drafts or credentials.
   const entry = params.get('catalog') ?? history.state?.catalog
   if (entry != null && back) {
     const dest = new URL('/' + lang + '/apps/', location.origin)
@@ -121,11 +125,20 @@ if (page.startsWith('apps/')) {
     dest.search = catalog
     dest.hash = 'app-' + page.slice(5)
     back.href = dest.href
+    context.catalog = catalog
+  }
+  if (params.has('catalog') || params.has('from')) {
     params.delete('catalog')
-    history.replaceState({ ...history.state, catalog }, '', current)
+    params.delete('from')
+    history.replaceState({ ...history.state, ...context }, '', current)
+  }
+  if (context.catalog != null || context.homeReturn) {
     // Following a section link creates a new history entry without the return state.
-    window.addEventListener('hashchange', () => {
-      if (history.state?.catalog == null) history.replaceState({ ...history.state, catalog }, '')
-    })
+    const keepContext = () => {
+      if (history.state?.catalog !== context.catalog || history.state?.homeReturn !== context.homeReturn)
+        history.replaceState({ ...history.state, ...context }, '')
+    }
+    window.addEventListener('popstate', keepContext)
+    window.addEventListener('hashchange', keepContext)
   }
 }

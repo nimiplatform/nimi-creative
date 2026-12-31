@@ -63,6 +63,11 @@ it('loads chat and Agent Center separately while preserving focus and Home histo
 
     click(`.hero-demo-titlebar button[aria-label="${demo.home.back}"]`);
     expect(host.querySelector('.demo-home-composer textarea')).toBeTruthy();
+    // Wait for the outgoing chat to unmount before testing a fresh visit.
+    await vi.waitFor(async () => {
+      await act(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+      expect(host.querySelector('.demo-chat-root')).toBeNull();
+    });
     click('.hero-demo-titlebar button[aria-label="Forward"]');
     expect(host.querySelector('[data-demo-chat-mode="agent"]')).toBeTruthy();
     expect(host.textContent).toContain('Hello from Home');
@@ -99,7 +104,7 @@ it('keeps discovery controls accessible when an already loaded Home moves into i
     expect(next.closest('[aria-hidden="true"]')).toBeNull();
     expect(panel.querySelector('input[type="search"]')!.closest('[aria-hidden="true"]')).toBeNull();
     act(() => next.click());
-    expect(panel.querySelector('.sf-discovery-feature h2')?.textContent).toBe('Storybook');
+    expect(panel.querySelector('.sf-discovery-feature h2')?.textContent).toBe('NoteGen');
   } finally {
     act(() => root.unmount());
     host.remove();
@@ -117,8 +122,9 @@ it('offers a Zhiyu handoff only for the active companion in expanded Home', asyn
   const demo = createCoreHeroDemo('en');
   const home = '[data-testid="story-home-dialog"]';
   const handoff = () => document.querySelector(`${home} .story-modal-handoff-btn`);
-  const click = async (selector: string) => {
-    const button = document.querySelector<HTMLButtonElement>(selector);
+  const click = async (selector: string, name?: string) => {
+    const button = [...document.querySelectorAll<HTMLButtonElement>(selector)]
+      .find(item => !name || item.querySelector('strong')?.textContent === name);
     expect(button, selector).toBeTruthy();
     act(() => button!.click());
     await act(() => vi.dynamicImportSettled());
@@ -134,26 +140,24 @@ it('offers a Zhiyu handoff only for the active companion in expanded Home', asyn
     await act(() => vi.dynamicImportSettled());
     await click('#home-demo .story-runtime-pills button');
     await click(`${home} .demo-rail-button[data-section="chat"]`);
-    expect(document.querySelector(`${home} [data-demo-chat-mode="ai"]`)).toBeTruthy();
+    expect(document.querySelector(`${home} [data-demo-chat-mode="agent"]`)).toBeTruthy();
     expect(handoff()).toBeNull();
-    await click(`${home} button[aria-label="Conversation history"]`);
-    await click(`${home} .demo-chat-history-row:last-child`);
-    expect(document.querySelector(`${home} .demo-chat-history-row:last-child[aria-pressed="true"]`)).toBeTruthy();
-    expect(handoff()).toBeNull();
-    await click(`${home} button[aria-label="Switch to friends"]`);
-    await click(`${home} .demo-chat-peer`);
+    const tabs = `${home} .demo-contacts-segmented [role="tab"]`;
+    const rows = `${home} .demo-contact-thread-row`;
+    await click(tabs + ':last-child');
+    await click(rows, demo.chat.people[1]!.name);
     expect(document.querySelector(`${home} [data-demo-chat-mode="human"] textarea`)).toBeTruthy();
     expect(handoff()).toBeNull();
 
-    await click(`${home} button[aria-label="Switch to AI companions"]`);
+    await click(tabs + ':first-child');
     const partner = demo.chat.agents[1]!;
-    await click(`${home} .demo-chat-peer[aria-label="${partner.name}"]`);
+    await click(rows, partner.name);
     await click(`${home} .story-modal-handoff-btn`);
     const preview = '[data-testid="demo-app-preview"]';
     expect(document.querySelector(`${preview} [data-zhiyu-local-agent-candidate-active="true"]`)
       ?.getAttribute('data-zhiyu-agent-handle')).toBe(partner.id);
     await click(`${preview} .story-modal-handoff-btn`);
-    expect(document.querySelector(`${home} .demo-chat-peer[aria-pressed="true"]`)?.getAttribute('aria-label')).toBe(partner.name);
+    expect(document.querySelector(`${rows}[aria-pressed="true"] strong`)?.textContent).toBe(partner.name);
   } finally {
     act(() => root.unmount());
     host.remove();
@@ -183,14 +187,15 @@ it('includes saved companion worlds outside the public gallery without enlarging
     await click('.demo-explore-world-link', '瓷炭院');
     await click('.demo-explore-bookmark');
     await click('.demo-explore-detail-scroll > button');
-    expect(host.querySelector('.demo-world-atlas-count')?.textContent).toBe('36 个世界');
+    expect(host.querySelector('.world-atlas-count')?.textContent).toBe('36 个世界');
     expect(host.querySelector('.demo-world-atlas')?.textContent).not.toContain('瓷炭院');
-    await click('.demo-world-atlas-filters button', '我的收藏');
-    await click('.demo-world-album-link', '瓷炭院');
+    await click('.world-topics-track button', '我的收藏');
+    await click('.world-album-link', '瓷炭院');
     expect(host.querySelector('.demo-explore-bookmark')?.getAttribute('aria-pressed')).toBe('true');
     await click('.demo-explore-bookmark');
     await click('.demo-explore-detail-scroll > button');
-    expect(host.querySelector('.demo-empty')?.textContent).toBe('没有符合条件的世界');
+    expect(host.querySelector('.world-atlas-count')?.textContent).toBe('0 个世界');
+    expect(host.querySelector('.world-atlas-section')?.textContent).toContain('还没有收藏的世界');
   } finally {
     act(() => root.unmount());
     host.remove();

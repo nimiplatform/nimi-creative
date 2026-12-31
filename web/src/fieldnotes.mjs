@@ -1,5 +1,5 @@
 import { all, t, lang } from './data.mjs'
-import { copy, img, line, I } from './view.mjs'
+import { img, line } from './view.mjs'
 
 // The two counts are printed in Open Notebook’s first gallery image.
 // Every observation period is a visitor-controlled hypothesis, not a release claim.
@@ -23,6 +23,6 @@ export function fieldnotes() {
  <div>${t('东岸', 'East')}<span><i></i></span><strong>11</strong></div></div>
  <p aria-live="polite" data-observation></p>
  <small>${t('观察时长是本站的假设。记录频率还受视野、天气和重复计数影响。', 'The time periods are hypothetical. Visibility, weather and repeat sightings can affect the rates.')}</small>
- <div class="actions"><span hidden data-recommend="${a.id}">${line(a.path, t('查看 Open Notebook', 'View Open Notebook'))}</span>${copy(t('分享这次试算', 'Share scenario'), 'field')}</div>
+ <div class="actions" hidden data-recommend="${a.id}">${line(a.path, t('查看 Open Notebook', 'View Open Notebook'))}</div>
  </div></article>`
 }

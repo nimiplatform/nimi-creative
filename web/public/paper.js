@@ -5,9 +5,13 @@
   const q = (sel) => root.querySelector(sel)
   const lang = root.dataset.lang
   const t = (zh, en) => (lang === 'zh' ? zh : en)
-  const box = q('#paper-text'),
-    memo = q('#paper-note'),
-    mark = q('#paper-check')
+  const box = q('#paper-text')
+  const memo = q('#paper-note')
+  const keep = q('[data-keep]')
+  const privacy = q('#pw-privacy')
+  const count = q('#paper-count')
+  const saved = q('[data-saved]')
+  const formatHint = keep.getAttribute('aria-describedby')
   const storeKey = 'nimi:paper-plane:1'
   const kitElement = document.getElementById('paper-kit')
   const standalone = !kitElement
@@ -20,20 +24,24 @@
         js: document.getElementById('paper-logic').textContent,
       }
     : JSON.parse(kitElement.textContent)
+  const starters = [
+    '散学那天，最后一架纸飞机落在了',
+    'On the last day of school, our paper plane landed',
+  ]
   const original = {
-    text: t('散学那天，最后一架纸飞机落在了', 'On the last day of school, our paper plane landed'),
-    note: t('定稿前，把这一页念给同桌听。', 'Read this to my deskmate before we go to print.'),
+    text: t(...starters),
+    note: '',
     checked: false,
     route: 'cloud',
     v: 1,
   }
   const offlineLabel = t(
-    '独立工作副本 · 请下载新副本保留改动，原文件不变。',
-    'Offline copy · Download again to keep your changes. The original file stays as it was.',
+    '修改后请下载新副本，原文件不变。',
+    'Download a new copy after editing. The original file stays unchanged.',
   )
   const liveLabel = t(
-    '暂存在当前标签页。关闭前请下载，分享链接只含原始校样。',
-    'Kept in this tab. Download before closing. Sharing links to the original only.',
+    '仅在当前标签页暂存，关闭前请下载。',
+    'Edits stay in this tab. Download before closing.',
   )
   let pending = null,
     undo = null,
@@ -69,7 +77,8 @@
       v: 1,
       text: box.value,
       note: memo.value,
-      checked: mark.checked,
+      // Old v1 readers require a boolean even though the editor no longer marks proofs.
+      checked: false,
       route: root.dataset.service,
     })
   }
@@ -79,33 +88,99 @@
   const fileFeedback = (msg) => {
     q('[data-file-feedback]').textContent = msg
   }
+  const opening = q('[data-opening]')
+  const proceed = q('[data-continue]')
+  const handoff = q('#pw-handoff')
+  const copy = q('[data-copy]')
+  const launch = q('[data-open-note]')
+  const copyStatus = q('[data-copy-status]')
+  const inspire = q('[data-inspire]')
+  // Use only the live guest URL for the reviewed version. The offline file never queries the catalog.
+  if (!standalone && launch) {
+    const version = q('[data-note-version]').dataset.noteVersion
+    const refreshNoteGen = async () => {
+      const offers = document.querySelectorAll('[data-note-guest]')
+      for (const el of offers) {
+        el.hidden = true
+        if (el.tagName === 'A') el.removeAttribute('href')
+      }
+      const app = await import('./desktop.js')
+        .then(({ readApp }) => readApp('note-gen'))
+        .catch(() => null)
+      if (!app?.guest || app.web !== version) return
+      for (const el of offers) {
+        if (el.tagName === 'A') el.href = app.guest
+        el.hidden = false
+      }
+    }
+    refreshNoteGen()
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        setCopied(false)
+        refreshNoteGen()
+      }
+    })
+  }
+  function expand(control, panel, open) {
+    control.setAttribute('aria-expanded', String(open))
+    panel.hidden = !open
+  }
+  function setCopied(done, message = '') {
+    copy.textContent = done ? t('重新复制', 'Copy again') : t('复制这段文字', 'Copy caption')
+    const canLaunch = done && launch && !launch.hidden
+    copy.classList.toggle('pw-primary', !canLaunch)
+    launch?.classList.toggle('pw-primary', !!canLaunch)
+    copyStatus.textContent = message
+  }
+  const usePlane = q('[data-use-plane]')
+  if (usePlane) usePlane.onclick = () => {
+    try {
+      sessionStorage.setItem('nimi:draft:1:from-plane', box.value)
+      location.assign(usePlane.dataset.usePlane)
+    } catch {
+      q('[data-plane-status]').textContent = t('无法暂存，请先复制这句话。', 'Storage unavailable. Copy your line first.')
+    }
+  }
+  function showLetter() {
+    const caption = box.value.trim()
+    const ready = caption !== '' && !starters.includes(caption)
+    q('[data-write]').hidden = ready
+    proceed.hidden = !ready
+    if (usePlane) usePlane.hidden = !ready
+    if (!ready) expand(proceed, handoff, false)
+    const line = ready ? box.value : ''
+    if (opening.textContent !== line) {
+      opening.textContent = line
+      setCopied(false)
+    }
+  }
   function view() {
     const phase = root.dataset.service
     const state = {
       cloud: [
         t('云端 · 图文模型', 'Cloud · Image and text'),
-        t('如果云端服务停了？', 'What if the cloud goes away?'),
+        t('试试暂停云端 AI。', 'Try pausing cloud AI.'),
         t(
-          '改几个字，勾选校对，再停用这一路服务。',
-          'Make an edit, check the caption and turn off this service.',
+          '看看刚写的图注、便签和之前的建议会怎样。',
+          'See what happens to your caption, private note and earlier suggestion.',
         ),
-        t('模拟停用云端', 'Simulate an outage'),
+        t('暂停云端 AI', 'Pause cloud AI'),
       ],
       off: [
         t('云端已停用', 'Cloud unavailable'),
         t('这页还在你手里。', 'You still have the page.'),
         t(
-          '不能再请云端看图。图注和批注还能改，已写好的建议仍可读。试试只会处理文字的本机模型。',
+          '不能再请云端看图。图注和便签还能改，已写好的建议仍可读。试试只会处理文字的本机模型。',
           'Image requests have stopped. You can still edit the page and read the earlier suggestion. Try the text-only model.',
         ),
-        t('换到已就绪的本机模型', 'Use a ready local model'),
+        t('试试本机文字模型', 'Try a local text model'),
       ],
       local: [
         t('本机 · 文字模型', 'Local · Text only'),
-        t('可以续写，不能看图。', 'Words work. Images don’t.'),
+        t('换一个模型，接着写。', 'Keep writing with another model.'),
         t(
-          '这次只用题名作提示。换个模型，能做的事情也可能跟着变。',
-          'This example uses only the title as a prompt. A different model may support different tasks.',
+          '这个本机模型只能读文字，看不到插画。试试把它根据题名写的这句加到图注里。',
+          'This local model can read text but can’t see the illustration. Try adding its line based on the title.',
         ),
         t('恢复云端示例', 'Restore cloud example'),
       ],
@@ -114,15 +189,21 @@
       q('[data-' + key + ']').textContent = state[i]
     q('[data-revisit]').hidden = phase === 'cloud'
     q('.pw-new').hidden = phase !== 'local'
-    q('[data-undo]').hidden = !undo
-    q('[data-append]').disabled = !!undo
   }
   function render() {
+    q('[data-undo]').hidden = undo?.kind !== 'append'
+    q('[data-undo-ending]').hidden = undo?.kind !== 'ending'
+    q('[data-append]').disabled = undo?.kind === 'append'
+    showLetter()
     q('.pw-print').textContent = box.value
     q('[data-glimpse]').textContent = box.value || t('图注空白', 'Empty caption')
-    q('#paper-count').textContent = box.value.length + ' / ' + box.maxLength
-    q('.pw-page').classList.toggle('is-read', mark.checked)
-    q('[data-saved]').textContent = standalone
+    const remaining = box.maxLength - box.value.length
+    count.hidden = remaining > 40
+    count.textContent = count.hidden ? '' : box.value.length + ' / ' + box.maxLength
+    const hasNote = !!memo.value.trim()
+    privacy.hidden = !hasNote
+    keep.setAttribute('aria-describedby', hasNote ? formatHint + ' pw-privacy' : formatHint)
+    const label = standalone
       ? offlineLabel
       : storage
         ? liveLabel
@@ -130,6 +211,7 @@
             '浏览器没有暂存这页。关闭前请下载副本。',
             'Tab storage unavailable. Download a copy before leaving.',
           )
+    if (saved.textContent !== label) saved.textContent = label
   }
   function save() {
     if (!standalone) {
@@ -147,9 +229,11 @@
     clearAppendHighlight()
     box.value = proof.text
     memo.value = proof.note
-    mark.checked = proof.checked
     root.dataset.service = proof.route
     undo = null
+    expand(inspire, q('#pw-ideas'), false)
+    expand(proceed, handoff, false)
+    setCopied(false)
     view()
     render()
   }
@@ -183,22 +267,55 @@
     clearAppendHighlight()
     changed()
     undo = null
-    mark.checked = false
-    q('[data-undo]').hidden = true
-    q('[data-append]').disabled = false
     save()
   })
   memo.addEventListener('input', () => {
     changed()
     save()
   })
-  mark.onchange = () => {
-    changed()
-    save()
-  }
-  q('[data-revisit]').onclick = () => {
-    box.focus()
+  function focusCaption() {
+    box.focus({ preventScroll: true })
+    box.setSelectionRange(box.value.length, box.value.length)
     box.scrollIntoView({ block: 'center' })
+  }
+  q('[data-write]').onclick = q('[data-revisit]').onclick = focusCaption
+  inspire.onclick = () => expand(inspire, q('#pw-ideas'), q('#pw-ideas').hidden)
+  for (const ending of root.querySelectorAll('[data-ending]')) {
+    ending.onclick = () => {
+      changed()
+      clearAppendHighlight()
+      if (undo?.kind !== 'ending') undo = { text: box.value, kind: 'ending' }
+      box.value = original.text + (lang === 'zh' ? '' : ' ') + ending.textContent
+      expand(inspire, q('#pw-ideas'), false)
+      save()
+      focusCaption()
+    }
+  }
+  proceed.onclick = () => {
+    expand(proceed, handoff, handoff.hidden)
+    if (!handoff.hidden) handoff.scrollIntoView({ block: 'nearest' })
+  }
+  copy.onclick = async () => {
+    const text = box.value
+    try {
+      await navigator.clipboard.writeText(text)
+      if (text !== box.value) return
+      setCopied(true, t('已复制图注，不含便签。', 'Caption copied without the private note.'))
+    } catch {
+      if (text !== box.value) return
+      const range = document.createRange()
+      range.selectNodeContents(opening)
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      setCopied(
+        false,
+        t(
+          '请手动复制选中的图注，或选择「只保存文字 .md」。',
+          'Copy the selected caption by hand or choose “Save text only .md”.',
+        ),
+      )
+    }
   }
   q('[data-toggle]').onclick = () => {
     changed()
@@ -215,10 +332,8 @@
       feedback(t('图注空间不足，原文未改动。', 'Not enough room. Your caption is unchanged.'))
       return
     }
-    undo = snapshot()
+    undo = { text: box.value, kind: 'append' }
     box.value = next
-    mark.checked = false
-    view()
     save()
     if (!reducedMotion()) {
       clearAppendHighlight()
@@ -228,17 +343,15 @@
     }
     q('[data-undo]').focus({ preventScroll: true })
   }
-  q('[data-undo]').onclick = () => {
+  q('[data-undo]').onclick = q('[data-undo-ending]').onclick = () => {
     if (!undo) return
-    const { text, checked } = undo
+    const { text } = undo
     clearAppendHighlight()
     changed()
     undo = null
     box.value = text
-    mark.checked = checked
-    view()
     save()
-    box.focus()
+    focusCaption()
   }
   function exportFile(type, ext, body) {
     const link = document.createElement('a')
@@ -272,18 +385,23 @@
       `ipt></body></html>`
     )
   }
-  q('[data-keep]').onclick = () => {
+  keep.onclick = () => {
     try {
       exportFile('text/html', 'html', asDocument())
       fileFeedback(
-        t(
-          '已请求下载 HTML。请在下载目录确认文件，再试着打开。',
-          'HTML requested. Find the file in Downloads and try opening it.',
-        ),
+        standalone
+          ? t(
+              '已请求下载新副本。原文件没有改动。',
+              'New copy requested. Your original file is unchanged.',
+            )
+          : t(
+              '已请求下载。试试断开网络，用电脑浏览器打开下载的 HTML，改一个字，再下载一份新副本。',
+              'Download requested. Try going offline, opening the HTML in a desktop browser, changing a word and downloading a new copy.',
+            ),
       )
     } catch {
       fileFeedback(
-        t('无法下载。请先复制图注和批注。', 'Download unavailable. Copy the caption and note first.'),
+        t('无法下载。请先复制图注和便签。', 'Download unavailable. Copy the caption and note first.'),
       )
     }
   }
@@ -291,7 +409,10 @@
     try {
       exportFile('text/markdown', 'md', '# ' + kit.title + '\n\n' + box.value + '\n')
       fileFeedback(
-        t('已请求下载正文，不含批注和插画。', 'Text requested without the note or illustration.'),
+        t(
+          '已请求下载 .md 文件，内含标题和图注。可在笔记应用中导入。',
+          'Download requested. Import the .md file with the title and caption into your notes app.',
+        ),
       )
     } catch {
       fileFeedback(t('请在图注里手动复制文字。', 'Copy your words from the caption field.'))

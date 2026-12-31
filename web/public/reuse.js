@@ -20,7 +20,6 @@ if (box) {
   const path = new URL(location.href)
   const select = [...box.querySelectorAll('select')]
   const slots = [...box.querySelectorAll('.duet-slot')]
-  const share = $('[data-copy="reuse"]')
   const compare = $('.duet-links a')
   const lookup = (id) => list.find((a) => a.id === id)
   const start = ['open-notebook', 'note-gen']
@@ -44,7 +43,6 @@ if (box) {
     const download = $('.duet-intro .pill')
     // Keep the controls in place without acting on the previous pair while checking.
     delete box.dataset.ready
-    share.disabled = true
     download.removeAttribute('href')
     compare.removeAttribute('href')
     for (const [i, field] of select.entries()) {
@@ -151,7 +149,6 @@ if (box) {
       history.replaceState(history.state, '', dest)
       document.dispatchEvent(new Event('previewState'))
     }
-    share.disabled = false
     box.dataset.ready = 'true'
   }
   select.forEach(

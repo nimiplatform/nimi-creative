@@ -241,7 +241,7 @@ const tips = () => ({
   'world.generate': t('拖动环绕小岛，拉近灯塔，看看入夜后的灯光。这里展示的是程序建模的三维场景。', 'Orbit the island, zoom in and try dusk. This interactive 3D scene was built in code.'),
   'text.generate': t('切换描述、JSON 和工具请求。示例中的工具没有执行。', 'Switch between a description, JSON and a tool request. The tool did not run.'),
   'text.embed': t('换个问题，再选一条笔记，对照向量与余弦相似度。', 'Switch questions, then pick a note to compare vectors and cosine similarity.'),
-  'text.decide': t('换个场景，选出你的答案，与模型的选择比较。', 'Change the scenario and compare your choice with the model’s.'),
+  'text.decide': t('选一条搜索结果，查看 Jev Search 的示例评分和摘要。', 'Pick a search result to see its sample rating and summary in Jev Search.'),
   'text.annotate': t('对比按句和按词换行，点一个词查看它在句子里的作用。', 'Compare sentence breaks with word counts. Select a word to inspect its role.'),
   'image.generate': t('拖动分界线，比较两次成图中的杯身和窗外光线。', 'Drag the divider to compare the glaze and window light.'),
   'image.upscale': t('对比同一张图片的低清版和清晰参考图，观察杯沿的纹理。', 'Inspect the rim of the cup in a low-resolution copy and its sharp reference.'),
@@ -250,9 +250,9 @@ const tips = () => ({
   'video.generate': t('对比参考图和 Wan 生成的镜头，逐帧看纸船转向。', 'Compare the reference with the Wan clip and step through the turn.'),
   'video.upscale': t('拖动分界线，放大查看真实逐帧超分后的折痕与波纹。', 'Drag the divider and zoom in on the paper folds and ripples after upscaling.'),
   'video.face_swap': t('同一段语音驱动两张预先制作的人像，拖动分界线比较表情。', 'Compare two prepared portrait versions animated with the same speech.'),
-  'audio.synthesize': t('切换声线试听。', 'Switch voices and listen.'),
+  'audio.synthesize': t('切换声线，听听哪种语气适合故事旁白。', 'Compare voices and choose a narrator for a story.'),
   'audio.transcribe': t('点时间标记，听听原话。', 'Select a timestamp to hear that line.'),
-  'voice.create': t('两句取自同一段录音，示意声线的一致性。', 'Two lines from one recording illustrate voice consistency.'),
+  'voice.create': t('听山路旁白的两句录音。它们出自同一段样音，未进行声音克隆。', 'Both lines of the trail narration come from one recording. No voice was cloned.'),
   'audio.speaker.embed': t('换一段录音，对比同一声线与不同声线的相似度。分数不能用于确认身份。', 'Compare different excerpts. Voice similarity cannot establish identity.'),
   'realtime.interact': t('播放后试着插话，观察预录回复如何中断。', 'Try interrupting a prerecorded reply in progress.'),
   'audio.separate': t('播放后切换原混音和人声，也可以逐个开关 Demucs 分出的音轨。', 'Play the mix, isolate the voice or toggle individual Demucs stems.'),
@@ -313,10 +313,13 @@ const homeStageTop = () => `<div class="home-stage-top">
 </div>`
 const homePoster = (loading = 'lazy') =>
   `<picture class="home-poster-pic"><source media="(max-width: 640px)" srcset="/tour/${lang}-mobile.webp"><img class="home-poster" src="/tour/${lang}-0.webp" alt="${esc(t('Nimi Home 桌面首页界面预览', 'Nimi Home desktop workspace preview'))}" width="1432" height="816" loading="${loading}" decoding="async"></picture>`
+const demoHeading = (title, note, action = '') =>
+  `<div class="section-head demo-heading"><h2>${esc(title)}</h2>${note ? `<span class="demo-note">${esc(note)}</span>` : ''}${action}</div>`
+
 export function homeDesk() {
   const src = `/window.html?lang=${lang}&view=home`
   return `<section id="desktop" class="home-band"><div class="wrap block">
- <div class="section-head"><div><span class="eyebrow">${t('Nimi Home 界面演示 · 无需安装', 'Nimi Home UI tour · No install')}</span><h2>${t('直接体验 Nimi Home 桌面', 'Try the Nimi Home desktop live')}</h2></div></div>
+ ${demoHeading(t('桌面演示', 'Desktop demo'), t('无需安装，使用示例数据。', 'Sample data. No installation required.'))}
  <div class="home-stage" data-home-stage data-home-auto="1" data-home-src="${esc(src)}">
  ${homeStageTop()}
  <div class="home-frame">${homePoster('eager')}</div>
@@ -336,14 +339,31 @@ export function homeFacade() {
 }
 export function lab({ home = false } = {}) {
   const choices = Object.keys(source.capabilities)
-  const capCount = Object.keys(caps).length
-  const head = `<div class="section-head"><div><span class="eyebrow">${t('交互样例 · 可回放模型结果，不发起推理', 'Interactive samples · Recorded outputs, no live inference')}</span><h2>${t('探索 ' + capCount + ' 项 AI 能力', 'Explore ' + capCount + ' AI capabilities')}</h2></div><div class="lab-head-actions">${home ? line('platform', t('模型选择与权限', 'Models & permissions')) : ''}${line('capabilities#list', t('查看完整能力目录', 'Browse the full catalog'), 'right')}</div></div>`
+  const expandSample = t('放大样例', 'Expand sample')
+  const zoomButton = `<button type="button" class="stage-btn" data-zoom-lab aria-expanded="false" title="${expandSample}" aria-label="${expandSample}">${I('expand')}</button>`
+  const head = home
+    ? `<div class="section-head"><div><span class="eyebrow">${t('交互样例 · 可回放模型结果，不发起推理', 'Interactive samples · Recorded outputs, no live inference')}</span><h2>${t('探索 ' + choices.length + ' 项 AI 能力', 'Explore ' + choices.length + ' AI capabilities')}</h2></div><div class="lab-head-actions">${line('platform', t('模型选择与权限', 'Models & permissions'))}${line('capabilities#list', t('查看完整能力目录', 'Browse the full catalog'))}</div></div>`
+    : demoHeading(
+        t(choices.length + ' 个交互样例', choices.length + ' interactive samples'),
+        '',
+        line('capabilities#list', t('完整能力目录', 'Full catalog')),
+      )
   return `<section class="lab-band${home ? ' lab-home' : ''}" id="lab"><div class="wrap block">
  ${head}
- <div class="instrument" data-lab data-default-sample="${home ? 'vision.locate' : 'vision.head_reconstruct'}"><div class="instrument-picks">
+ <div class="instrument" data-lab data-default-sample="${home ? 'vision.locate' : 'vision.head_reconstruct'}">
+ ${home ? '' : zoomButton}
+ <div class="instrument-picks">
  <div class="cap-tabs" role="group" aria-label="${t('能力分类', 'Capability categories')}">${join(groups, ({id: gid, [lang]: label, keys}) => `<button type="button" data-cap-tab="${gid}" aria-pressed="${gid === 'vision'}">${label} <b>${keys.length}</b></button>`)}</div>
  <div class="cap-board">${join(groups, ({id: gid, [lang]: label, keys}) => `<div class="cap-group${gid === 'vision' ? ' is-active' : ''}" data-cap-group="${gid}" role="group" aria-label="${label}"><div class="cap-group-list">${join(keys, (key) => `<button type="button" data-sample-key="${key}" aria-pressed="${key === (home ? 'vision.locate' : 'vision.head_reconstruct')}">${esc(caps[key].name)}</button>`)}</div></div>`)}</div></div>
- <div class="instrument-body"><div class="lab-frame"></div><div class="lab-words"><span class="eyebrow">${t('用途与运行条件', 'Uses & requirements')}</span><h3></h3><p></p><div class="try-tip"></div><div class="use-examples"></div><button type="button" class="line options-link" data-option="" aria-haspopup="dialog" aria-label="${esc(t('查看本地模型与云服务', 'Inspect local models and cloud providers'))}" hidden></button><div class="actions"><button type="button" class="line" data-zoom-lab>${I('expand')}${t('放大', 'Expand')}</button><button type="button" class="line" data-copy="lab">${I('link')}${t('复制链接', 'Copy link')}</button><a class="line" data-lab-link>${t('查看详情', 'View details')}${I('right')}</a></div></div></div></div>
+ <div class="instrument-body"><div class="lab-frame"></div><div class="lab-words">
+  <div class="lab-heading"><h3></h3>${home ? zoomButton : ''}</div>
+  <p></p><div class="try-tip"></div>
+  <button type="button" class="options-link" data-option="" aria-haspopup="dialog" hidden></button>
+  <div class="lab-links">
+   <a data-lab-link>${t('能力详情', 'View details')}${I('right')}</a>
+   <a data-lab-apps hidden>${t('关联应用', 'Linked apps')}${I('right')}</a>
+  </div>
+ </div></div></div>
  <script type="application/json" id="lab-info">${JSON.stringify(
    Object.fromEntries(
      choices.map((k) => [

@@ -1,0 +1,656 @@
+/* The writing desk shares its paper, tape, airmail border and ink with the yearbook. */
+.writing {
+  padding-block: clamp(32px, 3.3vw, 62px) clamp(42px, 4vw, 76px);
+}
+.writing .press-heading {
+  margin-bottom: clamp(30px, 3vw, 50px);
+}
+.writing .press-heading .line {
+  margin-top: 7px;
+}
+.write-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(340px, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: 'page letter' 'page note' 'page yearbook' 'records further';
+  gap: 24px clamp(30px, 5vw, 82px);
+  align-items: start;
+}
+.write-grid > * {
+  min-width: 0;
+}
+.write-page {
+  padding-top: clamp(16px, 1.5vw, 24px);
+}
+.write-page .pw-head {
+  margin-bottom: 13px;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.write-page time {
+  margin-right: auto;
+}
+.write-page .pw-head button,
+.write-records button {
+  font-size: 14px;
+  color: #315e60;
+  text-decoration: none;
+  gap: 5px;
+}
+.write-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 19px;
+}
+.write-title input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 3px;
+  height: 1.5em;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font:
+    700 clamp(25px, 2.25vw, 40px) / 1.3 Georgia,
+    'Songti SC',
+    'STSong',
+    serif;
+  letter-spacing: -0.03em;
+}
+.write-title input:focus-visible {
+  outline: 2px solid #428476;
+}
+.write-title input::placeholder {
+  color: #536b74;
+  opacity: 1;
+}
+.write-page label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+#write-body {
+  resize: none;
+  margin: 11px 0 25px;
+  min-height: 12.6em;
+  max-height: max(55dvh, 18em);
+  scroll-margin-block: calc(var(--mast-height) + 18px) 90px;
+  overflow-y: auto;
+}
+#write-body::placeholder {
+  color: #586f79;
+  opacity: 1;
+}
+.write-grid :is(.sheet-actions, .sheet-pages, .letter-actions, .write-records),
+.write-card > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 21px;
+}
+.write-grid .sheet-pages {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  margin-top: 14px;
+  padding-top: 5px;
+}
+.write-grid .sheet-pages button {
+  text-decoration: none;
+}
+#write-save {
+  margin-top: 13px;
+  color: #465f6d;
+}
+.write-page [data-write-status]:not(:empty) {
+  margin-top: 5px;
+  color: #205d52;
+}
+.write-grid .write-records {
+  grid-area: records;
+  align-self: start;
+}
+.write-grid .write-records:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.write-letter {
+  grid-area: letter;
+  min-height: 296px;
+  display: flex;
+  flex-direction: column;
+}
+.write-letter .pw-address {
+  margin-bottom: 10px;
+}
+.write-letter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 680;
+}
+.write-letter select {
+  min-height: 36px;
+  border-radius: 0;
+  padding-inline: 10px 2px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 1px 14px;
+  background-repeat: no-repeat;
+  background-position: left center;
+}
+.write-letter .line {
+  font-size: 15px;
+}
+.write-letter h2 {
+  margin: 0;
+  font-size: clamp(23px, 1.93vw, 33px);
+  line-height: 1.33;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+.write-letter p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 9px 0 10px;
+  max-width: 72%;
+}
+.write-letter img {
+  position: absolute;
+  right: 3%;
+  bottom: 10px;
+  width: min(30%, 155px);
+  height: 42%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+[data-prompt-id='plane'] img {
+  width: 26%;
+  right: 5%;
+  height: auto;
+  transform: rotate(5deg);
+  border: 4px solid white;
+  box-shadow: 1px 3px 6px #203e5026;
+  bottom: 17%;
+}
+.write-letter .letter-actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.write-letter button.pw-invite {
+  margin: 0;
+}
+.write-letter:has(#write-letter[hidden]) {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 11px;
+}
+.write-letter:has(#write-letter[hidden]) :is(.pw-address, .letter-actions) {
+  margin: 0;
+  padding: 0;
+}
+.write-letter:has(#write-letter[hidden]) .pw-postmark {
+  width: 70px;
+}
+.write-grid .pw-annotation {
+  grid-area: note;
+  margin: 0;
+  gap: 6px 10px;
+}
+.write-grid .pw-annotation small {
+  font-size: 13px;
+}
+.write-yearbook {
+  grid-area: yearbook;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 26px);
+  padding-block: 14px;
+  border-block: 1px solid var(--rule);
+}
+.write-yearbook img {
+  width: 28%;
+  height: auto;
+  aspect-ratio: 1.68;
+  object-fit: cover;
+  border: 4px solid #fffdf2;
+  box-shadow: 0 3px 5px #2a46352b;
+  transform: rotate(-3deg);
+}
+.write-yearbook strong {
+  font:
+    bold clamp(19px, 1.65vw, 30px) / 1.4 Georgia,
+    'Songti SC',
+    STSong,
+    serif;
+}
+.write-yearbook i {
+  margin-left: auto;
+}
+.write-yearbook:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.write-further {
+  grid-area: further;
+  border: 0;
+  padding: 0;
+}
+.write-further summary,
+.write-further a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 680;
+  cursor: pointer;
+}
+.write-further summary::-webkit-details-marker {
+  display: none;
+}
+.write-further[open] summary i {
+  transform: rotate(45deg);
+}
+.write-further a {
+  justify-content: flex-start;
+  gap: 9px;
+  text-decoration: underline;
+}
+.write-further:not(:has(a:not([hidden]))) {
+  display: none;
+}
+.write-card {
+  width: min(95vw, 460px);
+  border-radius: 7px;
+  color: var(--print);
+  background: #fffdf2;
+  padding: 16px 22px 22px;
+}
+.write-card > div {
+  justify-content: space-between;
+  gap: 6px 13px;
+}
+.write-card h2 {
+  font-size: 23px;
+}
+.write-card canvas {
+  display: block;
+  width: 100%;
+  max-width: 44dvh;
+  margin: 8px auto 12px;
+}
+.write-card small {
+  margin: 0 0 9px;
+}
+.write-card [aria-pressed='true'] {
+  color: var(--verm);
+}
+.note-launch .pw-steps {
+  margin: 0;
+}
+.note-launch .pw-steps .pw-primary {
+  min-height: 52px;
+  padding: 8px 20px 8px 11px;
+  gap: 11px;
+}
+.note-launch img {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: white;
+}
+.pw .note-launch small {
+  color: #395365;
+  margin-top: 10px;
+}
+.note-launch textarea {
+  margin-block: 14px;
+}
+.write-page .note-launch {
+  margin-bottom: 14px;
+}
+.write-page:has(.note-launch:not([hidden])) [data-save-text] {
+  color: var(--print);
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  font-size: 15px;
+}
+/* These are two views of the same page. Keep the old #keep exercise addressable. */
+#yearbook:not(:target):not(:has(#keep:target)),
+.folio main:has(#yearbook:target, #keep:target) .paper-invite {
+  display: none !important;
+}
+#yearbook,
+#write {
+  scroll-margin-top: calc(var(--mast-height) - var(--anchor-padding));
+}
+.paper-invite.paper-studio {
+  padding-block: 0;
+}
+.paper-invite > .wrap {
+  grid-template-areas: 'back back' 'intro paper' 'actions paper';
+  row-gap: 26px;
+  padding-block: clamp(36px, 4vw, 75px) clamp(53px, 4.7vw, 88px);
+}
+.paper-invite .back {
+  grid-area: back;
+  justify-self: start;
+  margin: 0;
+}
+.opening-intro {
+  grid-area: intro;
+  align-self: end;
+}
+.opening-intro h1 {
+  word-break: keep-all;
+  line-height: 1.17;
+  margin-block: 15px;
+}
+.opening-value {
+  margin: 0;
+  max-width: 27em;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+.paper-invite:not(:has(.note-launch:not([hidden]))) .opening-value {
+  display: none;
+}
+.opening-actions {
+  grid-area: actions;
+  align-self: start;
+}
+.opening-actions .line {
+  font-size: 15px;
+}
+.opening-actions .note-launch:not([hidden]) + .line {
+  margin-top: 23px;
+}
+.opening-paper {
+  grid-area: paper;
+  min-width: 0;
+}
+.opening-paper .write-letter {
+  padding: clamp(22px, 2.6vw, 44px);
+  box-shadow:
+    0 4px #fff9dc,
+    0 5px #cabda2,
+    0 10px #fff9e9,
+    0 18px 27px #16413530;
+}
+.opening-paper #write-letter {
+  position: relative;
+  min-height: clamp(128px, 10vw, 168px);
+  padding-right: 28%;
+}
+.opening-paper #write-letter p {
+  max-width: none;
+}
+.opening-paper #write-letter img {
+  right: -2%;
+  top: 0;
+  width: 28%;
+  height: 100%;
+  object-position: center;
+}
+.opening-paper [data-prompt-id='plane'] img {
+  object-fit: cover;
+  max-height: 100px;
+}
+#opening-line {
+  margin-block: 15px;
+  scroll-margin-block: calc(var(--mast-height) + 16px) 100px;
+}
+#opening-line::placeholder {
+  color: #576e78;
+}
+.opening-paper .letter-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.opening-paper #opening-state:not(:empty) {
+  margin-top: 8px;
+  color: #465f6d;
+}
+@media (max-width: 880px) {
+  .write-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: 'letter' 'page' 'records' 'note' 'yearbook' 'further';
+    row-gap: 20px;
+  }
+  .write-letter {
+    min-height: 0;
+    padding: 14px 18px;
+    margin-bottom: 9px;
+  }
+  .write-letter .pw-address {
+    margin: -6px 0 4px;
+  }
+  .write-letter .pw-address b {
+    font-size: 13px;
+  }
+  .write-letter .pw-postmark {
+    position: absolute;
+    right: 10px;
+    top: 9px;
+    width: 62px;
+  }
+  .write-letter h2 {
+    font-size: 20px;
+  }
+  .write-letter p {
+    display: none;
+  }
+  .write-letter img {
+    width: 22%;
+    max-width: 73px;
+    height: 54px;
+    bottom: 5px;
+  }
+  .write-letter [data-prompt-id='plane'] img {
+    height: auto;
+    bottom: 23px;
+  }
+  .write-letter .line {
+    margin-top: 7px;
+    font-size: 14px;
+  }
+  .write-letter:has(#write-letter[hidden]) .pw-postmark {
+    display: none;
+  }
+  .write-grid .letter-actions button {
+    font-size: 14px;
+    min-height: 38px;
+    padding-block: 6px;
+  }
+  .write-grid .write-records {
+    margin-bottom: -14px;
+  }
+  #write-body {
+    min-height: 9em;
+    height: 9em;
+    margin-bottom: 18px;
+  }
+  .writing .press-heading {
+    display: block;
+    margin-bottom: 20px;
+  }
+  .writing .press-heading h1 {
+    margin-top: 6px;
+  }
+  .writing .press-heading > div + div {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 1px 12px;
+    flex-wrap: wrap;
+  }
+  .writing .press-heading .line {
+    font-size: 14px;
+    margin-top: 0;
+  }
+  .paper-invite > .wrap {
+    max-width: 580px;
+    grid-template-areas: 'back' 'intro' 'paper' 'actions';
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+    padding-block: 20px 32px;
+  }
+  .opening-intro h1 {
+    font-size: clamp(29px, 9vw, 43px);
+    margin-block: 9px;
+  }
+  .opening-value {
+    font-size: 16px;
+  }
+  .opening-paper .write-letter {
+    padding: 17px 19px;
+    margin: 0;
+  }
+  .opening-paper #write-letter {
+    display: grid;
+    align-items: center;
+    min-height: 70px;
+    padding-right: 25%;
+  }
+  .opening-paper #write-letter img {
+    width: 24%;
+    max-height: 72px;
+  }
+  #opening-line {
+    margin-block: 10px;
+    font-size: 17px;
+    height: 3.6em;
+  }
+  .opening-paper button.pw-invite {
+    min-height: 40px;
+    padding: 8px 13px;
+  }
+  .opening-actions .note-launch:not([hidden]) + .line {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 580px) {
+  .writing {
+    padding-top: 22px;
+  }
+  .writing .press-heading .eyebrow {
+    display: none;
+  }
+  .writing .press-heading h1 {
+    font-size: 34px;
+  }
+  .writing .press-heading p {
+    font-size: 14px;
+  }
+  .write-page .pw-head {
+    gap: 0 10px;
+    margin: -6px 0 3px;
+  }
+  .write-page .pw-head button {
+    font-size: 13px;
+  }
+  .write-title {
+    margin: 0 0 9px;
+  }
+  .write-title input {
+    font-size: 23px;
+  }
+  .write-page .sheet-actions {
+    gap: 0 15px;
+  }
+  .write-page .sheet-actions button {
+    font-size: 14px;
+  }
+  .write-page .sheet-actions .pw-primary {
+    padding: 8px 13px;
+    min-height: 42px;
+  }
+  .write-card {
+    padding: 12px;
+  }
+  .write-card .pw-primary {
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 375px) {
+  .paper-invite > .wrap {
+    row-gap: 17px;
+    padding-block: 15px 26px;
+  }
+  .opening-paper .write-letter {
+    padding: 14px;
+  }
+  .opening-paper .letter-actions {
+    gap: 4px;
+  }
+  .opening-paper .letter-actions :is(button, .line) {
+    font-size: 13px;
+  }
+  .opening-paper button.pw-invite {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .note-launch .pw-steps .pw-primary {
+    font-size: 14px;
+    padding-inline: 9px 12px;
+    gap: 8px;
+  }
+  .write-page time,
+  .write-letter .pw-postmark {
+    display: none;
+  }
+  .write-page .pw-head {
+    gap: 0 6px;
+  }
+  .write-page .sheet-actions {
+    gap: 0 12px;
+    justify-content: center;
+  }
+  .write-page .sheet-actions .pw-primary {
+    width: 100%;
+  }
+  .write-letter img {
+    height: 48px;
+    width: 48px;
+    bottom: 10px;
+  }
+}
+@media (scripting: none) {
+  .opening-paper {
+    display: none;
+  }
+  .paper-invite > .wrap {
+    display: block;
+  }
+  .write-grid {
+    display: block;
+  }
+  .write-grid > :not(.write-yearbook) {
+    display: none;
+  }
+}
+@media print {
+  .write-grid .pw-annotation,
+  .write-grid .write-letter,
+  .write-grid .write-card {
+    display: none !important;
+  }
+}

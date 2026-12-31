@@ -15,7 +15,11 @@ try {
     checks[name] = createHash('sha256').update(fs.readFileSync(source)).digest('hex')
   }
   const options = { cwd: dir, stdio: 'inherit' }
-  execFileSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], options)
+  // npm run provides the CLI entry point, including on Windows where npm is a .cmd shim.
+  const install = ['ci', '--ignore-scripts', '--no-audit', '--no-fund']
+  if (process.env.npm_execpath)
+    execFileSync(process.execPath, [process.env.npm_execpath, ...install], options)
+  else execFileSync('npm', install, options)
   execFileSync(
     process.execPath,
     [

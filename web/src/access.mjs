@@ -1,5 +1,5 @@
 import { lang, read, t, caps, all, apps } from './data.mjs'
-import { esc, join, line, link, copy, I, img, thumb } from './view.mjs'
+import { esc, join, line, link, I, img, thumb } from './view.mjs'
 const reference = JSON.parse(read('content/model-options.json'))
 const choices = (id) => reference.routes[id]
 export const optionsLabel = (id) =>
@@ -11,8 +11,12 @@ function routeLabels(id) {
   const cloudLabel = providers.length ? t('云服务商 ', 'Providers ') + providers.length : ''
   return { localLabel, cloudLabel, summary: [localLabel, cloudLabel].filter(Boolean).join(' · ') }
 }
-export const chooseModels = (id) =>
-  `<button class="line options-link" data-option="${id}" aria-haspopup="dialog">${I('monitor')}${routeLabels(id).summary}${I('right')}</button>`
+export function chooseModels(id, hint) {
+  const { localLabel, cloudLabel } = routeLabels(id)
+  const summary = [hint || localLabel, cloudLabel].filter(Boolean).join(' · ')
+  const label = t('运行条件', 'Requirements') + ' · ' + caps[id].name + ' · ' + summary
+  return `<button class="line options-link" data-option="${id}" aria-label="${esc(label)}" aria-haspopup="dialog">${I(localLabel ? 'monitor' : 'cloud')}${esc(summary)}${I('right')}</button>`
+}
 export function routesPanel() {
   const body = Object.fromEntries(
     Object.keys(caps).map((id) => [
@@ -21,6 +25,7 @@ export function routesPanel() {
         ...choices(id),
         ...routeLabels(id),
         setup: caps[id].localSetup,
+        description: caps[id].body,
         hasApps: apps.some((app) => app.capabilities.includes(id)),
         title: caps[id].name,
       },
@@ -30,19 +35,19 @@ export function routesPanel() {
  <dialog id="model-drawer" aria-labelledby="model-title">
  <div class="model-stripe"><span>${t('能力目录', 'Capabilities')}　/　<code></code></span><button class="circle" aria-label="${t('关闭', 'Close')}" data-model-close>${I('close')}</button></div>
  <div class="model-inside"><h2 id="model-title"></h2>
+ <p class="model-description"></p>
  <p>${t('模型资料更新于', 'Model catalog dated')} ${reference.snapshot}${t('。目录条目不代表已安装，请在 Home 核对版本、硬件和用量要求。', '. Listings do not indicate installation. Check versions, hardware and usage limits in Home.')}</p>
  <div class="model-search"><div class="model-toggle"><button data-list="models">${t('本地模型', 'Local models')}</button><button data-list="providers">${t('云服务商', 'Providers')}</button></div>
  <label class="query">${I('search')}<input type="search" aria-label="${t('搜索名称', 'Search by name')}" placeholder="${t('搜索名称', 'Search by name')}"></label></div>
  <p class="model-hint"></p>
  <div class="model-lines" tabindex="0" role="list" aria-labelledby="model-title"></div><div class="model-count" role="status"></div>
- <div class="actions"><a class="line" data-model-apps>${t('在目录里筛选', 'Filter catalog')} ${I('right')}</a><a class="line" data-model-home>${t('查看 Home 配置示例', 'Preview setup in Home')} ${I('right')}</a>${line('help#model-cost', t('模型费用', 'Model costs'))}</div></div></dialog>`
+ <div class="actions"><a class="line" data-model-apps>${t('查看关联应用', 'View linked apps')} ${I('right')}</a><a class="line" data-model-home>${t('查看 Home 配置示例', 'Preview setup in Home')} ${I('right')}</a>${line('help#model-cost', t('模型费用', 'Model costs'))}</div></div></dialog>`
 }
 export function permissions() {
   return `<section class="perm" id="permission"><div class="wrap">
  <header class="perm-heading"><div><span class="eyebrow">${t('权限示意 · 没有真实文件传输', 'Permissions walkthrough · No files sent')}</span>
  <h2>${t('谁能读到<br>这份论文？', 'Who can read <br>this paper?')}</h2></div>
- <div><p>${t('让翻译器读一份 PDF，给术语工具一个词。撤回其中一项，看看哪份结果还在，谁还能继续工作。', 'Give a translator one PDF and a glossary one word. Revoke either permission. See what remains and who can still work.')}</p>
- ${copy(t('分享示例', 'Share example'), 'permission')}</div></header>
+ <p>${t('让翻译器读一份 PDF，给术语工具一个词。撤回其中一项，看看哪份结果还在，谁还能继续工作。', 'Give a translator one PDF and a glossary one word. Revoke either permission. See what remains and who can still work.')}</p></header>
  <div id="routing" class="permit-board">
  <div class="paper-dock"><div class="slip">
  <div class="slip-cap"><span>${t('个人书库', 'Private library')}</span><span>PDF　/　17</span></div>

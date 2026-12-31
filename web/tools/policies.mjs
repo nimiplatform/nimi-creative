@@ -14,14 +14,11 @@ try {
           waitUntil: 'domcontentloaded',
         })
         if (response.status() !== 200) throw Error(route + ' ' + response.status())
-        await page.locator('main h1').waitFor()
-        await page.locator('main h2').first().waitFor()
-        const body = page.locator('main')
+        const title = await page.locator('main h1').innerText()
+        const body = page.locator('main [data-doc]')
+        await body.locator('h2').first().waitFor()
         await body.evaluate((el) => el.querySelectorAll('details').forEach((d) => (d.open = true)))
-        const doc = await body.evaluate((root) => {
-          const h = root.querySelector('h1')
-          const title = h.innerText
-          h.remove()
+        const tree = await body.evaluate((root) => {
           function flatten(el) {
             if (el.nodeType === 3) return el.textContent
             if (!el.getClientRects().length && getComputedStyle(el).display === 'none') return null
@@ -48,17 +45,29 @@ try {
                 'ol',
                 'br',
                 'em',
+                'table',
+                'thead',
+                'tbody',
+                'tr',
+                'th',
+                'td',
               ].includes(tag)
             )
               throw Error('Unsupported tag ' + tag)
             const attrs = {}
             if (el.id && el.tagName === 'SECTION') attrs.id = el.id
             if (el.tagName === 'A') attrs.href = el.getAttribute('href')
+            if (tag === 'th' && el.hasAttribute('scope')) attrs.scope = el.scope
+            if (tag === 'div' && el.classList.contains('table-wrap')) {
+              attrs.class = 'table-wrap'
+              for (const name of ['tabindex', 'role', 'aria-label'])
+                if (el.hasAttribute(name)) attrs[name] = el.getAttribute(name)
+            }
             return [tag, attrs, [...el.childNodes].map(flatten).filter((x) => x != null)]
           }
-          return { title, tree: flatten(root)[2] }
+          return flatten(root)[2]
         })
-
+        const doc = { title, tree }
         if (!doc.title || !doc.tree.length) throw Error(route)
         await fs.writeFile(out + '/' + l + '/' + route + '.json', JSON.stringify(doc, null, 1))
         console.log(route, l, doc.title)

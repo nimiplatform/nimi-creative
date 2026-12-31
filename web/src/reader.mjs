@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import MarkdownIt from 'markdown-it'
 import { t, url, lang, alt, read, policy, homeRepo, docs, translate, labels } from './data.mjs'
-import { I, esc, link, line, copy, back, join, callout, pill } from './view.mjs'
+import { I, esc, link, line, back, join, callout, pill } from './view.mjs'
 function rewrite(href) {
   href = href.replace(/^docs-site\//, '')
   if (href.includes('docs.chatboxai.app/')) return 'https://docs.chatboxai.app/en/'
@@ -16,6 +16,7 @@ function rewrite(href) {
     return url('developers#adapt')
   if (href.startsWith('https://nimi.ai/apps/'))
     return url(href.replace('https://nimi.ai/', '').replace(/\/$/, ''))
+  if (/^\/(?:zh|en)\//.test(href)) return href
   if (href.startsWith('/')) return url(href.slice(1).split('?')[0])
   return href
 }
@@ -130,7 +131,7 @@ function formatted(text, { offset = 0, id = '', toc = [], lookup = [] } = {}) {
         token.attrSet('id', anchor)
         toc.push([anchor, name, level])
         const button = new token.constructor('html_inline', '', 0)
-        button.content = `<a href="#${anchor}" class="fragment" data-copy="#${anchor}" aria-label="${esc(t('复制章节链接 ', 'Copy link to ') + name)}">${I('link')}</a>`
+        button.content = `<a href="#${anchor}" class="fragment" aria-label="${esc(t('复制章节链接 ', 'Copy link to ') + name)}">${I('link')}</a>`
         tokens[i + 1].children.push(button)
       }
       token.tag = tokens[i + 2].tag = 'h' + Math.min(6, level + offset)
@@ -165,7 +166,7 @@ function chapterList(toc) {
 const articleBar = (
   toc,
   download,
-) => `<div class="read-actions"><button data-size aria-label="${t('切换字号', 'Change text size')}">Aa +</button>${download ? `<a class="line" href="${esc(download)}" download>${t('原稿', 'Markdown')}${I('download')}</a>` : ''}${copy()}</div>
+) => `<div class="read-actions"><button data-size aria-label="${t('切换字号', 'Change text size')}">Aa +</button>${download ? `<a class="line" href="${esc(download)}" download>${t('原稿', 'Markdown')}${I('download')}</a>` : ''}</div>
 <details class="mobile-toc"><summary>${t('目录', 'Contents')}${I('chevron')}</summary>${chapterList(toc)}</details>`
 function reading(path, title, desc, content, toc, original = false, comment = '') {
   return {
@@ -173,14 +174,14 @@ function reading(path, title, desc, content, toc, original = false, comment = ''
     title,
     desc,
     cls: 'reading',
-    body: `<div class="progress" aria-hidden="true"></div><button class="jump-contents" hidden>${I('book')}${t('目录', 'Contents')}</button>
+    body: `<div class="progress" aria-hidden="true"></div><button class="jump-contents" hidden>${t('目录', 'Contents')}</button>
  <div class="wrap reading-layout">
  <aside class="margin"><b>${t('本文目录', 'Contents')}</b>${chapterList(toc)}</aside>
  <article class="longread"><div class="read-cover">${back(original ? 'about' : 'trust')}<h1>${esc(title)}</h1>
  ${articleBar(toc, original ? '/texts/' + lang + '/' + path + '.md' : '')}
  ${comment}</div>
  <div class="prose manuscript" data-doc>${content}</div>
- <div class="read-next">${line(original ? (path === 'vision' ? 'philosophy' : 'vision') : 'trust')}${line('#main', t('回到开头', 'Back to top'), 'up')}</div>
+ <div class="read-next action-links">${line(original ? (path === 'vision' ? 'philosophy' : 'vision') : 'trust')}${line('#main', t('回到开头', 'Back to top'), 'up')}</div>
  </article></div>`,
   }
 }

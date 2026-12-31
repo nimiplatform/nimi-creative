@@ -306,6 +306,25 @@ const setDetail = (key) => {
   const dest = $('[data-detail]', stage)
   if (item.type === 'cap') {
     hint.textContent = item.tip
+    if (page === 'capabilities') {
+      const row = document.getElementById(key)
+      const link = row?.querySelector('[data-cap-apps]')
+      const featured = row?.querySelector('.cap-app')
+      const action = $('[data-task-app]', stage)
+      action.hidden = !featured
+      if (featured) {
+        action.href = featured.href
+        action.textContent = t('查看 ', 'View ') + featured.querySelector('strong').textContent
+      } else if (!link) {
+        hint.textContent += ' ' + t('本站暂无应用声明支持这项能力。', 'No listed app declares this capability.')
+      }
+      dest.hidden = !link
+      if (link) {
+        dest.href = link.href
+        dest.replaceChildren(...Array.from(link.childNodes, (node) => node.cloneNode(true)))
+      }
+      return
+    }
     dest.hidden = false
     dest.href = uri(item.path)
     dest.innerHTML = plain(t('能力与应用', 'Use cases')) + I('right')
@@ -393,18 +412,20 @@ async function show(rawId, view = 'home', explicitApp = '') {
   stage.dataset.mode = isCap ? 'cap' : 'home'
   const startKey = appId || id
   stage.innerHTML = `<div class="stage-top">
- <span class="stage-sample">${I('monitor')} ${isCap ? t('能力样例', 'Sample') : t('界面演示', 'UI tour')}</span>
+ <span class="stage-sample">${I('monitor')} ${isCap ? t('预设演示', 'Preset demo') : t('界面演示', 'UI tour')}</span>
  <h2 id="play-title">${plain(startKey === 'home' ? 'Nimi Home' : data[startKey].name)}</h2>
  <div class="stage-controls">
- ${!isCap ? `<a class="stage-download" href="${uri('download')}">${t('下载 Nimi Home', 'Download Nimi Home')}${I('download')}</a>` : ''}
+ ${!isCap ? `<a class="stage-download" href="${uri('download')}">${t('下载 Nimi Home', 'Download Nimi Home')}</a>` : ''}
  ${cast('link', 'data-share', t('复制演示链接', 'Copy tour link'))}
  ${cast('refresh', 'data-reload', t('重置演示', 'Reset tour'))}
  ${!isCap ? cast('monitor', 'data-pan aria-pressed="false"', t('切换宽屏视图', 'Toggle wide view')) : ''}
  ${cast('close', 'data-end', t('关闭界面演示', 'Close UI tour'))}
  </div></div>
  <div class="stage-bed"></div>
- <div class="stage-info"><p class="stage-hint"></p><a class="line" data-detail></a></div>
+ <div class="stage-info"><p class="stage-hint"></p>${isCap && page === 'capabilities' ? `<button class="line" data-back-to-list>${t('返回目录', 'Back to list')}</button><a class="line" data-task-app hidden></a>` : ''}<a class="line" data-detail></a></div>
  <div role="status" class="stage-status"></div>`
+  const backToList = $('[data-back-to-list]', stage)
+  if (backToList) backToList.onclick = leave
   const bed = $('.stage-bed')
   setDetail(startKey)
   makeFrame(
@@ -694,7 +715,7 @@ function zoomHome(wide) {
   const zoom = $('[data-zoom-home]', homeStage)
   if (zoom) {
     const label = wide ? t('收起', 'Done') : t('放大', 'Expand')
-    zoom.innerHTML = I(wide ? 'close' : 'expand') + '<span>' + label + '</span>'
+    zoom.innerHTML = (wide ? '' : I('expand')) + '<span>' + label + '</span>'
     zoom.setAttribute('aria-expanded', String(wide))
     zoom.setAttribute(
       'aria-label',
@@ -1017,17 +1038,13 @@ if (page === 'capabilities' && location.hash === '#lab' && !selected('try')) {
   location.replace(url)
 }
 const lab = $('[data-lab]')
-function revealSelection() {
-  for (const item of all('.instrument-picks [aria-pressed=true]', lab)) {
-    if (item.parentElement.scrollWidth > item.parentElement.clientWidth)
-      item.scrollIntoView({inline:'center',block:'nearest'})
-  }
-}
 function zoomLab(wide) {
   if (!lab) return
   document.body.classList.toggle('lab-expanded', wide)
   const zoom = $('[data-zoom-lab]', lab)
-  zoom.innerHTML = I(wide ? 'close' : 'expand') + (wide ? t('收起', 'Restore') : t('放大', 'Expand'))
+  zoom.title = wide ? t('收起样例', 'Restore sample') : t('放大样例', 'Expand sample')
+  zoom.setAttribute('aria-label', zoom.title)
+  zoom.innerHTML = I(wide ? 'close' : 'expand')
   zoom.setAttribute('aria-expanded', wide)
   // Keep the iframe mounted; reparenting a live document resets all the controls.
   for (const e of all(
@@ -1035,16 +1052,33 @@ function zoomLab(wide) {
   ))
     e.inert = wide
   zoom.focus({ preventScroll: true })
-  if (wide) revealSelection()
-  else lab.scrollIntoView({ block: 'center' })
+  if (!wide) lab.scrollIntoView({ block: 'center' })
 }
 if (lab) {
   const samples = JSON.parse($('#lab-info').textContent)
   const modelRoutes = JSON.parse($('#routes-data').textContent)
   const chooser = $('[data-option]', lab)
+  const catalog = $('[data-lab-apps]', lab)
   const buttons = all('[data-sample-key]', lab)
   const groups = all('[data-cap-group]', lab)
   const tabs = all('[data-cap-tab]', lab)
+  const picks = $('.instrument-picks', lab)
+  function revealSelection() {
+    // In landscape the expanded picker becomes a single vertical sidebar.
+    if (picks.scrollHeight > picks.clientHeight) {
+      $('[data-sample-key][aria-pressed=true]', picks)?.scrollIntoView({ block: 'nearest' })
+      return
+    }
+    // Only move the row, so loading a shared sample never scrolls the page.
+    for (const item of all('[aria-pressed=true]', picks)) {
+      const row = item.parentElement
+      if (row.scrollWidth <= row.clientWidth) continue
+      const inset = row.firstElementChild.offsetLeft
+      const left = item.offsetLeft - row.scrollLeft
+      if (left < inset || left + item.offsetWidth > row.clientWidth - inset)
+        row.scrollLeft = item.offsetLeft - (row.clientWidth - item.offsetWidth) / 2
+    }
+  }
   let settleTimer = 0
   function paint(id, save = false) {
     const obj = samples[id]
@@ -1055,19 +1089,16 @@ if (lab) {
     const model = modelRoutes[id]
     chooser.dataset.option = id
     chooser.hidden = false
-    chooser.innerHTML = I('monitor') + model.summary + I('right')
-    const use = $('.use-examples', lab)
-    const catalog = document.createElement('a')
+    chooser.innerHTML = I(model.localLabel ? 'monitor' : 'cloud') + plain(model.summary) + I('chevron')
+    catalog.hidden = !model.hasApps
     catalog.href = '/' + lang + '/apps/?cap=' + id + '#browse'
-    catalog.textContent = t('查看声明这项能力的应用', 'Find apps that declare this capability')
-    use.replaceChildren(model.hasApps ? catalog : t("暂无关联应用", "No linked apps yet"))
-    $('[data-lab-link]').href = uri('capabilities#' + id)
+    $('[data-lab-link]', lab).href = uri('capabilities#' + id)
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sampleKey === id)))
     const activeGroup = buttons.find((b) => b.dataset.sampleKey === id)?.closest('[data-cap-group]')
     const gid = activeGroup?.dataset.capGroup || ''
     groups.forEach((g) => g.classList.toggle('is-active', g === activeGroup))
     tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.capTab === gid)))
-    if (document.body.classList.contains('lab-expanded')) revealSelection()
+    revealSelection()
     makeFrame($('.lab-frame'), id, 'cap', obj.name)
     if (save && !reducedMotion()) {
       const words = $('.lab-words', lab)
@@ -1103,6 +1134,7 @@ if (lab) {
     { rootMargin: '350px' },
   )
   observer.observe(lab)
+  new ResizeObserver(revealSelection).observe(picks)
   buttons.forEach((btn) => (btn.onclick = () => paint(btn.dataset.sampleKey, true)))
   tabs.forEach(
     (tab) =>
@@ -1122,40 +1154,7 @@ if (lab) {
   })
 }
 
-// Keep controls close on long shelves. A link to the list includes the chosen layout.
-if (page === 'apps') {
-  const shelf = $('.app-grid')
-  const media = matchMedia('(max-width:640px)')
-  let switchTimer = 0
-  function choose(mode, animate = false) {
-    const nextList = mode === 'list'
-    const changed = shelf.classList.contains('rows-mode') !== nextList
-    shelf.classList.toggle('rows-mode', nextList)
-    all('[data-layout]').forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.layout === mode)),
-    )
-    if (animate && changed && !reducedMotion()) {
-      clearTimeout(switchTimer)
-      shelf.classList.remove('is-switching')
-      void shelf.offsetWidth
-      shelf.classList.add('is-switching')
-      switchTimer = setTimeout(() => shelf.classList.remove('is-switching'), 180)
-    }
-  }
-  const layout = () => choose(selected('layout') || (media.matches ? 'list' : 'grid'))
-  layout()
-  media.addEventListener('change', layout)
-  all('[data-layout]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        const loc = new URL(location.href)
-        loc.searchParams.set('layout', b.dataset.layout)
-        history.replaceState(history.state, '', loc)
-        document.dispatchEvent(new Event('previewState'))
-        choose(b.dataset.layout, true)
-      }),
-  )
-}
+// Keep controls close on long shelves.
 if ($('[data-browser]')) {
   const top = $('[data-browser] .filters')
   const filter = document.createElement('button')

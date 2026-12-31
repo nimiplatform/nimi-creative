@@ -1,5 +1,5 @@
-import { type RefObject, useEffect, useRef, useState } from 'react';
-import type { UtopiaHabitatId, UtopiaPoint2D, UtopiaPreviewResident } from '../content/landing-content.utopia.js';
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { UtopiaHabitatId, UtopiaPreviewResident } from '../content/landing-content.utopia.js';
 
 export type HeadwearKind = UtopiaPreviewResident['defaultHeadwear'];
 
@@ -90,7 +90,7 @@ export function useUtopiaWalkers(
     walkersRef.current.clear();
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const resetDomActors = () => {
       const actors = actorRefs?.current;
       if (!actors) return;
@@ -105,6 +105,27 @@ export function useUtopiaWalkers(
         }
       }
     };
+
+    const modeKey = solitude ? 'solo' : isTuned ? 'tuned' : 'normal';
+    const fades: Animation[] = [];
+    // The local trails are separated by buildings, water or cliffs.
+    // Change position only while the figure is invisible, then start the local trail.
+    for (const resident of residents) {
+      const previous = walkersRef.current.get(resident.id);
+      if (!previous || previous.modeKey === modeKey) continue;
+      walkersRef.current.delete(resident.id);
+      const el = actorRefs?.current.get(resident.id);
+      if (!el || paused || reducedMotion) continue;
+      const next = resolvePlacement(resident, isTuned, solitude);
+      const from = { left: `${previous.x}%`, top: `${previous.y}%` };
+      const to = { left: `${next.x}%`, top: `${next.y}%` };
+      fades.push(el.animate([
+        { ...from, opacity: 1 },
+        { ...from, opacity: 0, offset: 0.5 },
+        { ...to, opacity: 0, offset: 0.5 },
+        { ...to, opacity: 1 },
+      ], 280));
+    }
 
     if (paused || reducedMotion || typeof window === 'undefined') {
       resetDomActors();
@@ -121,17 +142,13 @@ export function useUtopiaWalkers(
       lastTs = now;
       uiAccum += dt;
 
-      const modeKey = `${isTuned ? 'tuned' : 'normal'}:${solitude ? 'solo' : 'social'}`;
       const map = walkersRef.current;
       const actors = actorRefs?.current;
       const { width: stageW, height: stageH } = stageSizeRef.current;
 
       residents.forEach((resident, idx) => {
         const placement = resolvePlacement(resident, isTuned, solitude);
-        const trail: readonly UtopiaPoint2D[] =
-          placement.trail && placement.trail.length >= 2
-            ? placement.trail
-            : [{ x: placement.x, y: placement.y }];
+        const trail = placement.trail;
 
         let st = map.get(resident.id);
         if (!st) {
@@ -139,33 +156,16 @@ export function useUtopiaWalkers(
             modeKey,
             x: placement.x,
             y: placement.y,
-            wpIndex: trail.length > 1 ? 1 : 0,
+            wpIndex: 1,
             pauseSec: 0.28 + idx * 0.55,
             walking: false,
             facing: idx % 2 === 0 ? 'right' : 'left',
           };
           map.set(resident.id, st);
-        } else if (st.modeKey !== modeKey) {
-          st.modeKey = modeKey;
-          st.wpIndex = 0;
-          st.pauseSec = 0;
         }
 
-        if (trail.length <= 1) {
-          const dx = placement.x - st.x;
-          const dy = placement.y - st.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 0.2) {
-            const move = Math.min(dist, 6.2 * dt);
-            st.x += (dx / dist) * move;
-            st.y += (dy / dist) * move;
-            if (Math.abs(dx) > 0.04) st.facing = dx < 0 ? 'left' : 'right';
-            st.walking = true;
-          } else {
-            st.x = placement.x;
-            st.y = placement.y;
-            st.walking = false;
-          }
+        if (!trail || trail.length < 2) {
+          st.walking = false;
         } else if (st.pauseSec > 0) {
           st.pauseSec -= dt;
           st.walking = false;
@@ -220,9 +220,11 @@ export function useUtopiaWalkers(
       rafId = window.requestAnimationFrame(step);
     };
 
-    rafId = window.requestAnimationFrame(step);
+    // Rebase the offsets against the new placement before the browser paints it.
+    step(lastTs);
     return () => {
       window.cancelAnimationFrame(rafId);
+      for (const fade of fades) fade.cancel();
       resetDomActors();
     };
   }, [habitatId, residents, isTuned, solitude, paused, reducedMotion, stageRef, actorRefs, zBase, zScale]);

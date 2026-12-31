@@ -87,7 +87,21 @@ try {
     for (const id of ['open-notebook', 'meetily', 'presenton', 'note-gen'])
       assert.equal(await p.locator('[data-recommend="' + id + '"]:visible').count(), 0)
     assert.equal(await p.locator('#apps-showcase a[href*=".nimi.xyz"]').count(), 0)
-    await go('en/tasks/paper/')
+    assert.equal(await p.locator('#in-browser a[href*=".nimi.xyz"]').count(), 0)
+    assert.equal(await p.locator('.paper-invite').count(), 0)
+    assert.ok(await p.locator('#in-browser a[href*="platform=guest"]').isVisible())
+    await go('zh/works/paper-plane/')
+    await p.locator('.pw-destinations [data-recommend]').first().waitFor()
+    assert.equal(await p.locator('.opening-value').isVisible(), false)
+    assert.equal(await p.locator('.note-launch a[href]').count(), 0)
+    await go('en/apps/')
+    const paper = p.locator('#tasks-guide a[href="/en/tasks/paper/"]')
+    const icon = paper.locator('img:visible')
+    await icon.waitFor()
+    assert.equal(await icon.getAttribute('data-recommend'), 'paperless-ai')
+    assert.equal(await paper.locator('small').innerText(), 'Paperless-AI')
+    await icon.tap()
+    await p.waitForURL(origin + '/en/tasks/paper/')
     const compare = p.locator('[data-task-compare]')
     await compare.waitFor()
     assert.equal(await compare.getAttribute('href'), '/en/compare/?task=paper&ids=paperless-ai')
@@ -98,6 +112,55 @@ try {
     await p.locator('#permissions summary').tap()
     assert.match(await p.locator('#permissions [data-store="profiles"]').innerText(), /intended_audience/)
   })
+  await test('writing-without-clipboard', async (p, go) => {
+    await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
+    await go('zh/create/#write')
+    await p.fill('#write-title', '原来的标题')
+    await p.fill('#write-body', '正文')
+    await p.fill('#write-note', '只在便签里')
+    const selection = p.locator('[data-manual-text]')
+    await p.locator('[data-copy-text]').tap()
+    await selection.waitFor()
+    assert.equal(await selection.evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd)), '原来的标题\n\n正文')
+    await p.fill('#write-note', '只在便签里改过')
+    assert.ok(await selection.isHidden())
+    assert.equal(await selection.inputValue(), '')
+    const manual = p.locator('.note-launch textarea')
+    await p.locator('.note-launch button').tap()
+    await manual.waitFor()
+    assert.equal(await manual.inputValue(), '原来的标题\n\n正文')
+    assert.ok(await p.locator('.note-launch a[href="https://note-gen.nimi.xyz/"]').isVisible())
+    await go('zh/works/paper-plane/')
+    await p.fill('#opening-line', '写在信纸上')
+    await p.locator('.note-launch button').tap()
+    await manual.waitFor()
+    assert.equal(await manual.inputValue(), '写在信纸上')
+    await p.locator('.letter-actions a').tap()
+    await p.waitForURL(origin + '/zh/create/#write')
+    assert.equal(await p.inputValue('#write-body'), '写在信纸上')
+    assert.equal(await p.inputValue('#write-note'), '')
+    await p.locator('[data-prev-page]').tap()
+    assert.equal(await p.inputValue('#write-body'), '正文')
+    assert.equal(await p.inputValue('#write-note'), '只在便签里改过')
+  })
+  await test('writing-unreviewed-edition', async (p, go) => {
+    await p.route('**/.well-known/nimi-apps/note-gen', async route => {
+      const response = await route.fetch()
+      const live = await response.json()
+      live.web.version += '-changed'
+      await route.fulfill({ response, json: live })
+    })
+    await go('zh/works/paper-plane/')
+    await p.locator('.pw-destinations [data-recommend]').first().waitFor()
+    assert.equal(await p.locator('.note-launch a[href]').count(), 0)
+    await p.fill('#opening-line', '留在本站')
+    await p.locator('.letter-actions a').tap()
+    await p.locator('#write-body').waitFor()
+    await p.locator('.write-further [data-recommend]:not([hidden])').first().waitFor({ state: 'attached' })
+    assert.equal(await p.inputValue('#write-body'), '留在本站')
+    assert.equal(await p.locator('.note-launch a[href]').count(), 0)
+    assert.ok(await p.locator('[data-save-text]').isVisible())
+  })
   await test('reuse-download-during-app-change', async (p, go) => {
     await go('zh/home/#reuse')
     const download = p.locator('#reuse .duet-intro .pill')
@@ -107,15 +170,14 @@ try {
       pending = {
         visible: await download.isVisible(),
         href: await download.getAttribute('href'),
-        canShare: await p.locator('#reuse [data-copy]').isEnabled(),
         compare: await p.locator('#reuse .duet-links a').getAttribute('href'),
       }
       await route.continue()
     })
     await p.locator('#reuse select').nth(1).selectOption('meetily')
     await p.locator('#reuse .duet-intro a[href*="next=meetily"]').waitFor()
-    assert.deepEqual(pending, { visible: true, href: null, canShare: false, compare: null })
-    assert.ok(await p.locator('#reuse [data-copy]').isEnabled())
+    assert.deepEqual(pending, { visible: true, href: null, compare: null })
+    assert.equal(await p.locator('#reuse').getByRole('button', { name: /分享|复制链接/ }).count(), 0)
     assert.match(await p.locator('#reuse .duet-links a').getAttribute('href'), /ids=open-notebook,meetily$/)
   })
   await test('withdrawn-sample-and-verified-bundle', async (p, go) => {
@@ -242,12 +304,22 @@ try {
     const mpt = JSON.parse(await fs.readFile('content/apps/moneyprinterturbo.json', 'utf8'))
     await go('en/apps/moneyprinterturbo/#source')
     await p.locator('#source[open]').waitFor()
-    const table = await p.locator('#install').innerText()
-    assert.ok(table.includes(mpt.technical.version), 'Missing desktop version ' + mpt.technical.version)
-    assert.ok(table.includes(mpt.web.version), 'Missing web version ' + mpt.web.version)
+    const rows = (name) => p.getByRole('table', { name }).locator('tr').evaluateAll(
+      rows => rows.map(row => Array.from(row.cells, cell => cell.textContent)),
+    )
+    assert.deepEqual(await rows('Versions & declarations'), [
+      ['Edition', 'Version', 'Publisher declaration'],
+      ['Desktop', 'v' + mpt.technical.version, mpt.technical.safety_profile ? 'Provided' : 'Not provided'],
+      ['Web', 'v' + mpt.web.version, mpt.web.safety_profile ? 'Provided' : 'Not provided'],
+    ])
     await p.locator('.change-lang').tap()
     await p.waitForURL(/zh.*#source/)
     assert.ok(await p.locator('#source').evaluate((d) => d.open))
+    assert.deepEqual(await rows('版本与声明'), [
+      ['使用方式', '版本号', '发行方声明'],
+      ['桌面版', 'v' + mpt.technical.version, mpt.technical.safety_profile ? '已提供' : '未提供'],
+      ['网页版', 'v' + mpt.web.version, mpt.web.safety_profile ? '已提供' : '未提供'],
+    ])
     await p.locator('a[href="#permissions"]').first().tap()
     await p.locator('details#permissions[open]').waitFor()
     assert.ok(await p.locator('#permissions').evaluate((d) => d.getBoundingClientRect().top >= 55))
@@ -267,14 +339,57 @@ try {
     assert.equal(await p.locator('#work-return').count(), 0)
   })
   await test('developer-task-references', async (p, go) => {
+    await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin })
+    const verifyCopy = async (pane, target) => {
+      const button = pane.locator('[data-clipboard="' + target + '"]')
+      await button.tap()
+      await pane.locator('[data-clipboard="' + target + '"].is-copied').waitFor()
+      const copied = await p.evaluate(() => navigator.clipboard.readText())
+      assert.equal(copied.replaceAll('\r\n', '\n'), await pane.locator('#' + target).textContent())
+    }
     for (const lang of ['zh', 'en']) {
-      await go(lang + '/developers/#adapt')
+      await go(lang + '/developers/')
+      const shortcuts = p.locator('main .banner a')
+      assert.deepEqual(
+        await shortcuts.evaluateAll((links) => links.map((a) => a.hash)),
+        ['#readers', '#code'],
+      )
+      for (const id of ['readers', 'code']) {
+        await p.locator(`.banner a[href="#${id}"]`).tap()
+        await p.waitForURL('**/#' + id)
+        const heading = await p.locator('#' + id + ' h2').boundingBox()
+        const mast = await p.locator('.mast').boundingBox()
+        assert.ok(
+          heading.y >= mast.y + mast.height && heading.y + heading.height <= p.viewportSize().height,
+          lang + ' developer shortcut #' + id,
+        )
+        if (id === 'readers') await p.goBack()
+      }
       for (const [i, id] of ['audit', 'adapt', 'create', 'acceptance-web', 'release'].entries()) {
         await p.locator('[data-tab="task' + i + '"]').tap()
         const pane = p.locator('[data-pane="task' + i + '"]')
-        assert.ok((await pane.locator('a').first().getAttribute('href')).endsWith('/' + id + '.md'))
+        assert.equal(await pane.locator('details[open]').count(), 0)
+        await verifyCopy(pane, 'instruction' + i)
+        await pane.locator('summary').first().tap()
+        assert.ok((await pane.locator('details a').first().getAttribute('href')).endsWith('/' + id + '.md'))
         assert.ok((await pane.locator('[id^=instruction]').innerText()).includes('/' + id + '.md'))
-        assert.equal(await pane.locator('pre').count(), i === 0 ? 0 : 1)
+        if (id === 'audit') {
+          assert.equal(await pane.locator('pre').count(), 0)
+          continue
+        }
+        assert.equal(await pane.locator('pre').count(), id === 'adapt' ? 2 : 1)
+        await pane.locator('summary').last().tap()
+        if (id === 'adapt') {
+          assert.ok((await pane.innerText()).includes('--adopt --input <file>'))
+          assert.equal(
+            await pane.locator('#preview' + i).innerText(),
+            'pnpm exec nimi-app init --adopt --dry-run --json',
+          )
+          await verifyCopy(pane, 'preview' + i)
+        }
+        await verifyCopy(pane, 'cmd' + i)
+        if (id === 'create') assert.match(await pane.locator('#cmd2').innerText(), /--carrier managed-web,web /)
+        await verifyCopy(pane, 'instruction' + i)
       }
     }
   })

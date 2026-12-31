@@ -144,15 +144,14 @@ if (dlg) {
     const setupOnly = local && !values.length
     query.closest('.query').hidden = setupOnly
     box.hidden = setupOnly
-    $('.model-hint', dlg).textContent = local
-      ? current.setup || t(
-          '按本机硬件和能力检查。未列安装方式的条目请到 Home 核对。',
-          'Check hardware and model files in Home. Some entries list no installer.',
-        )
+    const hint = $('.model-hint', dlg)
+    hint.textContent = local
+      ? current.setup || ''
       : t(
           '服务商条目不保证账号已开通。请核对地区、额度、费用和数据处理方式。',
           'Check regional availability, quota, pricing and data terms with your provider.',
         )
+    hint.hidden = !hint.textContent
     const match = values.filter((x) =>
       (x.name || x).toLowerCase().includes(query.value.trim().toLowerCase()),
     )
@@ -163,11 +162,6 @@ if (dlg) {
         const b = document.createElement('b')
         b.textContent = x.name || x
         row.append(b)
-        if (x.byo) {
-          const badge = document.createElement('span')
-          badge.textContent = t('待核对', 'Check setup')
-          row.append(badge)
-        }
         return row
       }),
     )
@@ -183,8 +177,9 @@ if (dlg) {
     const id = b.dataset.option
     trigger = b
     current = data[id]
-    kind = current.localLabel ? 'models' : 'providers'
+    kind = b.dataset.matchKind || (current.localLabel ? 'models' : 'providers')
     $('#model-title').textContent = current.title
+    $('.model-description', dlg).textContent = current.description
     $('code', dlg).textContent = id
     buttons[0].textContent = current.localLabel
     buttons[1].textContent = current.cloudLabel
@@ -200,7 +195,7 @@ if (dlg) {
     clearTimeout(closeTimer)
     closeTimer = 0
     delete dlg.dataset.closing
-    query.value = ''
+    query.value = b.dataset.matchName || ''
     update()
     if (!dlg.open) dlg.showModal()
     dlg.scrollTop = 0

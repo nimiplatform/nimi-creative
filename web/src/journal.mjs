@@ -1,4 +1,4 @@
-import { folioPath } from './folio.mjs'
+import { folioPath } from './writing.mjs'
 import { homeShowcase } from './first-task.mjs'
 import { homeFacade, lab } from './experiences.mjs'
 import { routesPanel } from './access.mjs'
@@ -6,7 +6,6 @@ import { fieldnotes } from './fieldnotes.mjs'
 import { taskList } from './activities.mjs'
 import {
   read,
-  baseline,
   lang,
   t,
   url,
@@ -19,8 +18,8 @@ import {
   img,
   pill,
   line,
+  actionLinks,
   link,
-  copy,
   join,
   art,
   section,
@@ -142,7 +141,7 @@ export function collection(c) {
     title: c.name,
     desc: c.line,
     cover: c.art,
-    body: `<div class="trail"><div class="wrap block">${back('discover')}${lead(t('编辑选读', 'An editorial walk'), c.name, c.line, copy())}
+    body: `<div class="trail"><div class="wrap block">${back('discover')}${lead(t('编辑选读', 'An editorial walk'), c.name, c.line)}
  <div class="stops">${join(c.picks, ([key, para], i) => {
    const a = all[key]
    if (c.path === 'collections/fieldnotes' && i === 0) return fieldnotes()
@@ -167,7 +166,8 @@ export function discover() {
  <div class="fan">${join(['characters/ye-xiaoman', 'characters/wen-xi', 'characters/leng-qi'], (k) => `<a href="${url(k)}">${img(all[k].art, all[k].name, '', true)}</a>`)}</div></section>
  <section class="wash"><div class="wrap block">${section(t('三条散步路线', 'Three walks to take'))}${tiles(collections())}</div></section>
  <div class="wrap block">${section(t('坐下来读一读', 'Settle in to read'))}
- ${row(folioPath, t('最后一架纸飞机', 'The last paper plane'), t('改一页毕业纪念册，把它带到没有网络的地方接着写。', 'Edit a yearbook page and keep working on it offline.'), t('互动作品', 'Interactive'))}
+ ${row('create?prompt=keys#write', t('失物招领处，挂着你明天才会弄丢的钥匙。', 'The keys you lose tomorrow are already at the lost and found.'), t('接着写一两句，或翻一封新的灵感来信。', 'Write the next line or open another prompt.'), t('随手写', 'Write'))}
+ ${row(folioPath + '#yearbook', t('最后一架纸飞机', 'The last paper plane'), t('改一页毕业纪念册，把它带到没有网络的地方接着写。', 'Edit a yearbook page and keep working on it offline.'), t('互动作品', 'Interactive'))}
  ${row('works/bookshop', t('读一则互动短篇', 'Read a short story'), t('《书店的最后一盏灯》 · Nimi 网站原创', 'The Bookshop’s Last Light · A Nimi Web original'), t('作品', 'Story'))}
  ${row('philosophy', t('想想为什么工具应当可换', 'Consider what should outlive a tool'), labels.philosophy, t('原文', 'Essay'))}
  </div>
@@ -178,8 +178,8 @@ export function discover() {
 export function home() {
   const name = t('Nimi · 让 AI 真正属于你', 'Nimi · Make AI truly yours')
   const desc = t(
-    '装在你电脑上的个人 AI 中心。配一次本地或云端模型，就能一键安装并使用几十款开源与原生 AI 应用，也能和你的 AI 伙伴日常聊天。',
-    'A personal AI home on your computer. Set up a local or cloud model once, install dozens of open-source AI apps, and stay with your AI companions.',
+    '装在你电脑上的个人 AI 中心。配一次本地或云端模型，就能一键安装并使用百款开源与原生 AI 应用，也能和你的 AI 伙伴日常聊天。',
+    'A personal AI home on your computer. Set up a local or cloud model once, install any of 100 open-source and native AI apps in one click, and chat with your AI companions.',
   )
   const names = {
     lang,
@@ -234,9 +234,14 @@ export function home() {
     cls: 'front',
     body: `<section id="coast">
  ${scene}<div class="intro wrap"><h1>${intro}<svg viewBox="0 0 250 32" preserveAspectRatio="none" aria-hidden="true"><path d="M5 26Q99 2 231 9L152 22Q201 15 245 22"/></svg></span>${t('。', '.')}</h1>
- <p>${t('装在你电脑上的个人 AI 中心。<br>配一次模型，就能装几十款开源与原生 AI 应用，<br>也能和属于你的 AI 伙伴日常聊天。', 'A personal AI home on your computer. Set up a local or cloud model once, run dozens of open-source AI apps, and chat with your own AI companions.')}</p>
- <div class="actions">${pill('download', t('下载 Nimi Home', 'Download Nimi Home'), 'download', 'to-desktop')}${pill('#home-preview', t('体验桌面界面', 'Explore desktop'), 'down', 'to-web')}${pill('apps', t('浏览应用', 'Browse apps'), 'right', 'outline')}</div>
- <small>${t('免费开源 · 支持 macOS 与 Windows · Home ' + baseline.home + ' Beta', 'Free & open source · macOS & Windows · Home ' + baseline.home + ' beta')} · <a href="${url('home#desktop')}">${t('查看 Nimi Home 界面演示', 'Nimi Home UI tour')}</a></small></div>
+ <p>${t('装在你电脑上的个人 AI 中心。<br>配一次模型，就能装百款开源与原生 AI 应用，<br>也能和属于你的 AI 伙伴日常聊天。', 'A personal AI home on your computer. Set up a model once, install any of 100 open-source and native AI apps, and chat with your own AI companions.')}</p>
+ <div class="actions hero-actions">
+   ${pill('download', t('下载 Nimi Home', 'Download Nimi Home'), '', 'to-desktop')}
+   ${pill('#home-preview', t('体验桌面界面', 'Explore desktop'), '', 'to-web')}
+   ${actionLinks(line('apps', t('浏览应用', 'Browse apps')))}
+ </div>
+ <small class="to-desktop">${t('免费开源 · 支持 macOS 与 Windows', 'Free & open source · macOS & Windows')}</small>
+ <small class="to-web">${t('无需安装，演示使用示例数据', 'No installation needed · Sample data only')}</small></div>
  <div class="weather wide"><button class="shift" aria-label="${t('切换到夜晚', 'Nightfall')}" aria-pressed="false">${I('sun')}${I('moon')}</button></div></section>
  <script type="application/json" id="screen-map">${read('src/screen.json')}</script>
  ${homeFacade()}
@@ -275,7 +280,10 @@ export function home() {
  <h2>${t('十年后，<br>在那间书店见。', 'Meet me at the bookshop in ten years.')}</h2>
  <p>${t('想象你在一座虚构的城市开了间书店。一位陌生作者笔下的角色来做店员。你们一起办过一次展览。十年后，电脑、模型、看展的软件都换过了，店还在。你们各自记得那一天，记得的细节却不太一样。', 'Imagine opening a bookshop in a fictional city. Someone else’s character works behind the counter. Together you put on an exhibition. Ten years later the computers, models and software have changed. The shop is still there. You both remember that day, though you remember different things.')}</p>
  <p>${t('这样的世界还在远方。我们希望人的作品、创作者的心血、AI 伙伴自己的经历，都有机会延续。', 'There’s a long way to go. We want a world where your work, a creator’s craft and an AI companion’s experiences can all endure.')}</p>
- <div class="actions">${pill('download', t('下载 Nimi Home', 'Download Nimi Home'), 'download')}${line('works/bookshop', t('读一则书店短篇', 'Read the short story'))}${line('about', t('为什么做 Nimi', 'Why Nimi'))}</div></div>${art('bookshop')}</div></section>
+ <div class="actions">${pill('download', t('下载 Nimi Home', 'Download Nimi Home'), 'download')}${actionLinks(
+   line('works/bookshop', t('读一则书店短篇', 'Read the short story')),
+   line('about', t('为什么做 Nimi', 'Why Nimi')),
+ )}</div></div>${art('bookshop')}</div></section>
  ${routesPanel()}`,
   }
 }
@@ -315,7 +323,7 @@ export function fiction() {
     desc,
     cover: '/art/bookshop.webp',
     cls: 'fiction',
-    body: `<div class="dusk"><div class="wrap split block"><div>${back('discover')}${lead(t('Nimi 网站原创 · 互动短篇 · 虚构', 'Nimi Web original · Interactive fiction'), title, desc, copy())}</div>${art('bookshop')}</div></div>
+    body: `<div class="dusk"><div class="wrap split block"><div>${back('discover')}${lead(t('Nimi 网站原创 · 互动短篇 · 虚构', 'Nimi Web original · Interactive fiction'), title, desc)}</div>${art('bookshop')}</div></div>
  <article class="wrap block story-text prose"><p>${t('你把湿伞靠在门外。门铃没响。店员从一本摊开的书后面抬起头，指了指天花板。', 'You leave your wet umbrella outside. The bell doesn’t ring. The bookseller looks up from an open book and points to the ceiling.')}</p>
  <p>${t('「它坏了。可我听见你把伞放在老地方。」', '“It’s broken. But I heard you put your umbrella in its usual place.”')}</p>
  <p>${t('柜台还是原来那张。你们曾经把它推到街上，在这里办了一场只有一件展品的展览。那块青色的砖，现在摆在橱窗里，压着一本借伞簿。', 'It’s the same counter you once pushed out into the street to hold an exhibition of a single object. The blue-green tile now weighs down a ledger of borrowed umbrellas in the window.')}</p>
@@ -323,7 +331,9 @@ export function fiction() {
  <blockquote>${t('雨停以后，请把名字留在这里。', 'When the rain stops, leave your name here.')}</blockquote>
  <div class="story-branches">${join(variants, ([a, b, c], i) => `<details name="branch" id="part-${i + 1}"><summary>${a}${I('plus')}</summary><p>${b}</p><p>${c}</p><p>${t('你们把砖挪回桌上，给明天来借伞的人腾出一点地方。门外，雨还在下。', 'Together you shift the tile back onto the table, leaving a little room for tomorrow’s borrowers. Outside it’s still raining.')}</p></details>`)}</div>
  <small>${t('取材于《Nimi 的愿景》中的书店设想。分支由本站编写，仅在本页展开。', 'Inspired by the bookshop in Nimi’s Vision. Both paths are written for this page.')}</small>
- <div class="actions">${pill('create?tab=story&from=works/bookshop#draft', t('写下第三种可能', 'Write a third path'))}</div>
- <div class="actions">${line('vision#chapter-3', labels.vision)}<a class="line" data-recommend="storybook" hidden href="${url('apps/storybook')}">${t('查看 Storybook', 'View Storybook')}${I('right')}</a></div></article>`,
+ <div class="actions">${pill('create?tab=story&from=works/bookshop#draft', t('写下第三种可能', 'Write a third path'), '')}${actionLinks(
+    line('vision#chapter-3', labels.vision),
+    `<a class="line" data-recommend="storybook" hidden href="${url('apps/storybook')}">${t('查看 Storybook', 'View Storybook')}${I('right')}</a>`,
+  )}</div></article>`,
   }
 }

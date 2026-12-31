@@ -35,7 +35,7 @@ We tested two edits and saves with the **demo file in Web 0.18.5**. The second e
 
 ### What survives a text export? {#plain-text}
 
-Write a caption and note on the [yearbook proof](https://nimi.ai/en/works/paper-plane/). Choose **Text only .md**. In [NoteGen on the web](https://nimi.ai/en/apps/note-gen/), first download any existing draft. Then use **Import .md**. Look for the title and words in the preview. The HTML copy retains the layout, picture, note and review mark.
+Write a caption and a note on the [yearbook page](https://nimi.ai/en/works/paper-plane/#yearbook). Choose **Save text only .md**. In [NoteGen on the web](https://nimi.ai/en/apps/note-gen/), first download any existing draft. Then use **Import .md**. Look for the title and caption in the preview. The editable HTML copy keeps the layout, illustration and note.
 
 We loaded NoteGen Web 0.40.4, disconnected the network and imported sample text into the preview. Guest drafts can remain in this browser. On shared computers, download and verify your work first, then use **New** to clear the draft as instructed by the app. Closing a tab or signing out may leave it behind.
 

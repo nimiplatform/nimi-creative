@@ -14,7 +14,7 @@ Take “explain this passage.” Who pays for inference, stores provider credent
 
 Budget for differences between machines, version support and interrupted connections. Use one passage in three sessions. Try a guest, a connected computer and a reader who declines access. Record time to explanation, decisions required and whether the reader can still annotate after an error. If you keep the existing service, include the cost of supporting both paths.
 
-[Compare two readers](https://nimi.ai/en/developers/#readers) · [Check how to use an existing setup](/sdk/ai-config-surface)
+[Try a web note in the desktop reader](https://nimi.ai/en/developers/#readers) · [Check how to use an existing setup](/sdk/ai-config-surface)
 
 ## Decide who should own each task {#boundary}
 

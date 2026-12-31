@@ -4,6 +4,7 @@ import {
   esc,
   img,
   line,
+  actionLinks,
   pill,
   I,
   section,
@@ -12,7 +13,6 @@ import {
   thumb,
   back,
   lead,
-  copy,
 } from './view.mjs'
 
 // Ordered by the fit of one actual operation, independent of source or release order.
@@ -305,7 +305,7 @@ export function taskPage(task) {
   const { name, id, options, subject } = task
   return {
     ...task,
-    body: `<div class="wrap block task-page">${back('apps')}${lead(t('按场景选择', 'Choose by task'), name, task.desc, copy())}
+    body: `<div class="wrap block task-page">${back('apps')}${lead(t('按场景选择', 'Choose by task'), name, task.desc)}
  <div class="route-choices">${join(
    options,
    (
@@ -316,12 +316,21 @@ export function taskPage(task) {
  <small>${t('主要用到', 'Uses')} · ${requires.map((k) => caps[k].name).join(' · ')}</small>
  <div class="actions">${pill(a.path, t('查看应用', 'View app'))}</div></div></article>`,
  )}</div>
- <div class="actions"><a class="pill" hidden data-task-compare="${id}">${t('检查我的设备和模型', 'Check device & models')}${I('right')}</a>${line(subject, t('看一个相关实例', 'See an example'))}</div>
+ <div class="actions"><a class="pill" hidden data-task-compare="${id}">${t('检查我的设备和模型', 'Check device & models')}</a>${actionLinks(line(subject, t('看一个相关实例', 'See an example')))}</div>
  <p class="note">${t('按这件事的具体步骤选出。正式使用前请核对每款应用与模型的条件。', 'Selected for specific steps in this task. Check app and model requirements before working with your files.')}</p></div>`,
   }
 }
-export const taskList = () =>
-  `<div class="task-list">${join(activities(), (task) => `<a href="${url(task.path)}"><span>${task.name}</span><small>${t('查看指南', 'Read guide')}</small>${I('right')}</a>`)}</div>`
+const taskIcons = (options) =>
+  `<div aria-hidden="true">${join(
+    options,
+    ({ app }) => `<img data-recommend="${app.id}" ${app.guest ? 'data-require-guest' : ''} hidden
+      src="${esc(thumb(app.icon))}" alt="" title="${esc(app.name)}" loading="lazy" decoding="async">`,
+  )}</div>`
+export const taskList = ({ showApps = false, limit } = {}) =>
+  `<div class="task-list">${join(
+    activities().slice(0, limit),
+    (task) => `<a href="${url(task.path)}"><span>${esc(task.name)}</span><small${showApps ? ' class="sr"' : ''}>${t('查看指南', 'Read guide')}</small>${showApps ? taskIcons(task.options) : I('right')}</a>`,
+  )}</div>`
 const paired = () => [
   [
     'apps/open-notebook',

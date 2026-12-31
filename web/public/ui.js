@@ -1,4 +1,5 @@
 import './arrivals.js'
+import { capabilityFilter, matchesCapability } from './capability-search.js'
 import { browseApps, enableComparison, searchApps, showRecommendations } from './storefront.js'
 import { currentSamples, desktopFit } from './desktop.js'
 import { I } from './icons.js'
@@ -64,7 +65,7 @@ function remember(key, value) {
   if (value) params.set(key, value)
   else params.delete(key)
   const q = params.toString()
-  const hash = page === 'apps' && key !== 'ids' && location.hash.startsWith('#app-') ? '#browse' : location.hash
+  const hash = page === 'apps' && !['ids', 'pick', 'layout'].includes(key) && location.hash.startsWith('#app-') ? '#browse' : location.hash
   history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + hash)
   translate()
 }
@@ -107,8 +108,10 @@ function translate() {
   for (const a of list('[data-language]')) {
     const dest = new URL(a.href)
     dest.search = location.search
-    if (page.startsWith('apps/') && history.state?.catalog != null)
-      dest.searchParams.set('catalog', history.state.catalog)
+    if (page.startsWith('apps/')) {
+      if (history.state?.catalog != null) dest.searchParams.set('catalog', history.state.catalog)
+      if (history.state?.homeReturn) dest.searchParams.set('from', history.state.homeReturn)
+    }
     dest.hash = cited || chapter || location.hash
     a.href = dest.href
   }
@@ -239,25 +242,21 @@ async function copy(text, trigger) {
   }
 }
 document.addEventListener('click', (e) => {
-  const copyLink = e.target.closest('[data-copy]'),
-    btn = e.target.closest('[data-clipboard]')
-  if (copyLink) {
+  const fragment = e.target.closest('.manuscript a.fragment')
+  if (fragment && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
     e.preventDefault()
-    const dest = new URL(location.href)
-    dest.searchParams.delete('from') // A private return intent must not travel with a public app link.
-    if (page === 'create') dest.search = location.search
-    if (copyLink.dataset.copy) {
-      dest.hash = copyLink.dataset.copy
-      if (copyLink.matches('.fragment')) {
-        cited = dest.hash
-        history.replaceState(null, '', dest.href)
-        translate()
-        copyLink.parentElement.scrollIntoView({ behavior: 'instant', block: 'start' })
-      }
-    }
-    copy(dest.href, copyLink)
+    const dest = new URL(fragment.href)
+    dest.searchParams.delete('from')
+    cited = dest.hash
+    history.replaceState(history.state, '', dest)
+    translate()
+    fragment.parentElement.scrollIntoView({ behavior: 'instant', block: 'start' })
+    copy(dest.href, fragment)
+    return
   }
-  if (btn) copy(document.getElementById(btn.dataset.clipboard).innerText, btn)
+  const btn = e.target.closest('[data-clipboard]')
+  // Plain-text sources can be inside closed details, where innerText may be empty.
+  if (btn) copy(document.getElementById(btn.dataset.clipboard).textContent, btn)
 })
 function anchor() {
   const target = document.getElementById(decodeURIComponentSafe(location.hash.slice(1)))
@@ -282,6 +281,45 @@ window.addEventListener('hashchange', () => {
   translate()
 })
 anchor()
+// The portal supplies one declaration per line. Keep the original text readable
+// if the format changes or the browser has scripting disabled.
+function renderEditionRows(source) {
+  const rows = []
+  for (const line of source.textContent.trim().split(/\r?\n/)) {
+    const match = line.match(/^(.+?)\s+(v\S+)\s+·\s+(.+)$/)
+    if (!match) return
+    const [, edition, version, declaration] = match
+    let status = declaration
+    if (declaration === t('发行方已声明', 'Declared by the publisher')) status = t('已提供', 'Provided')
+    if (declaration === t('发行方未提供声明', 'No publisher declaration')) status = t('未提供', 'Not provided')
+    const row = document.createElement('tr')
+    const name = el('th', edition)
+    name.scope = 'row'
+    row.append(name, el('td', version), el('td', status))
+    rows.push(row)
+  }
+  source.closest('tbody').replaceChildren(...rows)
+}
+const editionSource = $('.edition-table [data-store="declaration"]')
+if (editionSource) renderEditionRows(editionSource)
+const permissionsLink = $('.permissions-link')
+if (permissionsLink) {
+  const permissions = $('#permissions')
+  const setArrow = (direction) => {
+    $('i', permissionsLink).outerHTML = I(direction)
+  }
+  permissionsLink.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return
+    setArrow('right')
+    permissions.open = true
+  })
+  permissions.addEventListener('toggle', () => {
+    if (!permissions.open) setArrow('down')
+  })
+  window.addEventListener('hashchange', () => {
+    if (location.hash !== permissionsLink.hash) setArrow('down')
+  })
+}
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]')
   if (a?.hash && a.hash === location.hash) anchor()
@@ -442,7 +480,8 @@ function segmented(group) {
   buttons.forEach((b, i) => (b.onclick = () => go(i)))
   buttons.forEach((b) =>
     b.addEventListener('keydown', (e) => {
-      const delta = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
+      const vertical = group.classList.contains('brief-tabs') && matchMedia('(min-width: 851px)').matches
+      const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: vertical && -1, ArrowDown: vertical && 1 }[e.key]
       if (!delta) return
       e.preventDefault()
       const next = buttons[(buttons.indexOf(b) + delta + buttons.length) % buttons.length]
@@ -541,16 +580,18 @@ async function setupIndex(root, mini = false) {
   const PAGE_SIZE = 24
   let shown = PAGE_SIZE
   let lastFilterKey = ''
-  let moreBox = null
+  let moreButton
   if (!mini) {
-    moreBox = el('div', '', 'search-more')
-    moreBox.hidden = true
-    box.after(moreBox)
+    moreButton = el('button', t('显示更多', 'Show more'), 'pill outline search-more')
+    moreButton.type = 'button'
+    moreButton.insertAdjacentHTML('beforeend', I('down'))
+    moreButton.hidden = true
+    box.after(moreButton)
   }
   const searchRank = (r) =>
     typeof r.curatedRank === 'number' ? r.curatedRank : r.sensitiveAdult ? 9000 : 1500
   let activeSearch
-  async function update(keepScroll = false) {
+  async function update() {
     activeSearch?.abort()
     state = 'searching'
     const request = activeSearch = new AbortController()
@@ -615,8 +656,11 @@ async function setupIndex(root, mini = false) {
       shutdown: 'trust#change-shutdown',
       账号失效: 'trust#change-identity',
       换电脑: 'trust#change-computer',
-      纸飞机: 'works/paper-plane',
-      paperplane: 'works/paper-plane',
+      随手写: 'works/paper-plane',
+      纸飞机: 'works/paper-plane#yearbook',
+      毕业纪念册: 'works/paper-plane#yearbook',
+      yearbook: 'works/paper-plane#yearbook',
+      paperplane: 'works/paper-plane#yearbook',
       退出: 'help#exit-2',
       解绑: 'help#exit-2',
       费用: 'help#model-cost',
@@ -696,7 +740,9 @@ async function setupIndex(root, mini = false) {
                 ? 15
                 : title.includes(q) || alias.includes(q)
                   ? 10
-                  : normalize(r.tags + ' ' + r.kind + ' ' + r.path).includes(q)
+                  : (r.group === 'caps'
+                      ? matchesCapability(r.tags + ' ' + r.kind + ' ' + r.path, q, normalize)
+                      : normalize(r.tags + ' ' + r.kind + ' ' + r.path).includes(q))
                     ? r.path.startsWith('tasks/') || r.path.startsWith('help#')
                       ? 9
                       : 6
@@ -714,32 +760,25 @@ async function setupIndex(root, mini = false) {
       })
       .filter(([r, score]) => score > 0 && (!mini || q || suggestions.includes(r.path)))
       .sort((a, b) => b[1] - a[1] || searchRank(a[0]) - searchRank(b[0]))
-    const limit = mini ? (q ? 8 : suggestions.length) : shown
-    const visible = rows.slice(0, limit)
     box.replaceChildren()
-    feedback.textContent =
-      !q && mini
-        ? t('常用入口', 'Quick links')
-        : !q && !group && !mini && rows.length > visible.length
-          ? t(
-              '常用入口与精选 · 显示前 ' + visible.length + ' / 共 ' + rows.length + ' 项',
-              'Quick links & featured · Showing ' + visible.length + ' of ' + rows.length,
-            )
-          : rows.length
-            ? !mini && rows.length > visible.length
-              ? t(
-                  '找到 ' + rows.length + ' 项（显示前 ' + visible.length + ' 项）',
-                  'Showing ' + visible.length + ' of ' + rows.length + ' results',
-                )
-              : t(
-                  '找到 ' + rows.length + ' 项',
-                  rows.length + (rows.length === 1 ? ' result' : ' results'),
-                )
-            : t(
-                '没有结果。试试另一种说法，或清除筛选。',
-                'No matches. Try a different term or clear the filters.',
-              )
-    for (const [r] of visible) {
+    if (!rows.length) {
+      feedback.textContent = group
+        ? t(
+            '未找到相关内容，试试其他关键词或清除筛选。',
+            'No results. Try another keyword or clear the filter.',
+          )
+        : t('未找到相关内容，试试其他关键词。', 'No results. Try another keyword.')
+    } else if (!q) {
+      if (mini) feedback.textContent = t('常用入口', 'Quick links')
+      else feedback.textContent = group ? '' : t('常用入口与精选', 'Quick links and highlights')
+    } else {
+      const count = rows.length
+      const results = count + (count === 1 ? ' result' : ' results')
+      feedback.textContent = apps?.next || unavailable
+        ? t('至少找到 ' + count + ' 项相关结果', 'At least ' + results)
+        : t('找到 ' + count + ' 项相关结果', results)
+    }
+    function resultLink([r]) {
       const a = el('a', '')
       a.href =
         r.group === 'docs'
@@ -765,32 +804,20 @@ async function setupIndex(root, mini = false) {
         a.onclick = () => {
           if (modal.open) closeModal({ restoreFocus: false })
         }
-      box.append(a)
+      return a
     }
-    if (moreBox) {
-      const remaining = rows.length - visible.length
-      if (remaining > 0) {
-        moreBox.hidden = false
-        const nextBtn = el(
-          'button',
-          t('显示更多（剩余 ' + remaining + ' 项）', 'Show more (' + remaining + ' more)'),
-          'pill outline',
-        )
-        nextBtn.type = 'button'
-        nextBtn.onclick = () => {
-          shown += PAGE_SIZE
-          update(true)
-        }
-        const allBtn = el('button', t('显示全部', 'Show all'), 'line')
-        allBtn.type = 'button'
-        allBtn.onclick = () => {
-          shown = rows.length
-          update(true)
-        }
-        moreBox.replaceChildren(nextBtn, allBtn)
-      } else {
-        moreBox.hidden = true
-        moreBox.replaceChildren()
+    const limit = mini ? (q ? 8 : suggestions.length) : shown
+    box.append(...rows.slice(0, limit).map(resultLink))
+    if (moreButton) {
+      moreButton.hidden = shown >= rows.length
+      moreButton.onclick = () => {
+        if (request.signal.aborted || shown >= rows.length) return
+        const next = rows.slice(shown, shown + PAGE_SIZE).map(resultLink)
+        // Keep the link to the app store after the last search result.
+        box.children[shown - 1].after(...next)
+        shown += next.length
+        moreButton.hidden = shown >= rows.length
+        next[0].focus({ preventScroll: true })
       }
     }
     if (apps?.next || unavailable) {
@@ -800,7 +827,7 @@ async function setupIndex(root, mini = false) {
     }
     if (mini)
       $('[data-more]', root).href = url('search') + '?q=' + encodeURIComponent(input.value.trim())
-    if (keepScroll !== true) box.scrollTop = 0
+    box.scrollTop = 0
     state = 'ready'
     if (pending && document.activeElement === input) $('a', box)?.click()
     pending = false
@@ -855,6 +882,8 @@ for (const browser of list('[data-browser]')) {
   }
   const form = $('form', browser)
   const items = list('[data-item]', browser)
+  const filterCapabilities =
+    page === 'capabilities' ? capabilityFilter(browser, items, normalize, t, applyFilters) : null
   const pageLimit = page === 'worlds' || page === 'characters' ? 12 : 0
   let showAllBtn = pageLimit
     ? $('[data-show-all-worlds], [data-show-all-people]', browser)
@@ -868,24 +897,24 @@ for (const browser of list('[data-browser]')) {
     const fields = Array.from(new FormData(form))
     for (const [name, v] of fields) if (name !== 'sensitive') remember(name, v)
     const hasFilter = fields.some(([k, v]) => Boolean(v && k !== 'sensitive'))
-    const currentItems = items
-    const matched = []
-    for (const it of currentItems) {
-      const matchesFilters = fields.every(
-        ([k, v]) =>
-          !v ||
-          k === 'sort' ||
-          k === 'sensitive' ||
-          (k === 'q'
-            ? normalize(it.dataset.text).includes(normalize(v))
-            : (it.dataset[k] || '').split(' ').includes(v)),
-      )
-      if (matchesFilters) matched.push(it)
-      it.hidden = !matchesFilters
-    }
+    const matched = filterCapabilities
+      ? filterCapabilities()
+      : items.filter((it) => {
+          it.hidden = !fields.every(
+            ([k, v]) =>
+              !v ||
+              k === 'sort' ||
+              k === 'sensitive' ||
+              (k === 'q'
+                ? normalize(it.dataset.text).includes(normalize(v))
+                : (it.dataset[k] || '').split(' ').includes(v)),
+          )
+          return !it.hidden
+        })
     const reserved = $('details.reserved-caps', browser)
     if (reserved) {
       const reservedMatches = list('[data-item]:not([hidden])', reserved).length
+      $('[data-reserved-count]', reserved).textContent = reservedMatches
       reserved.hidden = hasFilter && reservedMatches === 0
       if (hasFilter && reservedMatches > 0) reserved.open = true
     }
@@ -954,13 +983,22 @@ for (const browser of list('[data-browser]')) {
     update()
     $('input', form)?.blur()
   }
-  form.oninput = update
-  form.onchange = update
+  function applyFilters() {
+    if (filterCapabilities && location.hash && document.getElementById(location.hash.slice(1))?.matches('[data-item]')) {
+      history.replaceState(history.state, '', location.pathname + location.search)
+      translate()
+    }
+    update()
+  }
+  form.oninput = applyFilters
+  form.onchange = (event) => {
+    if (!filterCapabilities || event.target.tagName === 'SELECT') applyFilters()
+  }
   form.onreset = () => {
     expanded = false
     const reserved = $('details.reserved-caps', browser)
     if (reserved) reserved.open = false
-    setTimeout(update)
+    setTimeout(applyFilters)
   }
   $('[data-reset]', browser).onclick = () => form.reset()
   update()
@@ -1280,7 +1318,6 @@ async function compare() {
               '. Check model support separately. This does not establish an integration.',
             )
     } else {
-      tray.hidden = !current.length
       const picked = $('[data-picked]', tray)
       picked.replaceChildren()
       for (const a of current) {
@@ -1298,6 +1335,7 @@ async function compare() {
       let summary = $('[data-tray-summary]', tray)
       if (!summary) {
         summary = el('span', '', 'tray-summary')
+        summary.setAttribute('role', 'status')
         summary.dataset.traySummary = ''
         picked.after(summary)
       }
@@ -1309,8 +1347,8 @@ async function compare() {
       compareLink.href = url('compare') + '?ids=' + ids
       compareLink.innerHTML =
         (current.length ? t('开始对比', 'Compare now') : t('查看对比', 'Compare')) + I('right')
-      document.dispatchEvent(new Event('picked'))
       list('[data-add]').forEach((b) => b.setAttribute('aria-pressed', has(b.dataset.add)))
+      document.dispatchEvent(new Event('picked'))
     }
   }
   if (comp) {

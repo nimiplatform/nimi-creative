@@ -17,7 +17,7 @@ Choose a small project you have permission to copy. Use the app’s own controls
 
 Open it in the environment you plan to use. Change one word. Save a new file, close it and reopen it. Is that word there? Are the images intact? Can you follow a citation back to the passage?
 
-If you need a practice file, [edit a yearbook page](https://nimi.ai/en/works/paper-plane/). Download the HTML working copy and the Markdown text. Close the website, then open both files. Your private note is in the working copy. The text file leaves it out. This exercise demonstrates only the properties of those two files.
+If you need a practice file, [edit a yearbook page](https://nimi.ai/en/works/paper-plane/#yearbook). Download the HTML working copy and the Markdown text. Close the website, then open both files. Your private note is in the working copy. The text file leaves it out. This exercise demonstrates only the properties of those two files.
 
 ## What else does your work need? {#inventory}
 
@@ -52,9 +52,11 @@ Signing out, switching accounts, confirmed revocation or suspension invalidates 
 
 ## What if Nimi goes away first? {#shutdown}
 
-We cannot guarantee that a new computer could sign in, restore permissions, install the same software or recover a companion if Nimi services stopped indefinitely. Some prepared local tools can handle temporary outages under specific conditions. Those conditions do not guarantee permanent access.
+Downloaded model weights, local app data and companion memories stay on your computer. If your primary PC still has a trusted local identity, valid app permissions and the required dependencies, you can run local models, use offline features of verified desktop installations and chat with local companions. Third-party cloud APIs you configure still require a network connection, a working provider and valid credentials.
 
-What you can verify today is whether an independent copy opens somewhere else, lets you change one detail, and saves again. Try it while everything still works. Repeat it after a change of computer, software or version.
+If Nimi’s online services stop indefinitely, you may lose the ability to sign in on a new device, sign back in, connect remotely, install or update apps from the catalog, or carry a companion’s identity across devices. The source code for desktop Nimi Home, Runtime, Cognition and the SDK is available for inspection and maintenance. Check each [app listing](https://nimi.ai/en/apps/) for its source and license. Keep independent backups of your work.
+
+What you can verify today is whether an independent copy opens in another tool, lets you change one detail and saves again. Keep a standard-format copy of important work, and re-test after a change of computer, software or version.
 
 ## Source Basis
 

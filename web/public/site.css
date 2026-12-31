@@ -26,6 +26,8 @@
   --blue: #a5d4ff;
   --width: min(84vw, 1370px);
   --nav: clamp(76px, 6.3vw, 100px);
+  --mast-height: var(--nav);
+  --anchor-padding: 96px;
   --radius: clamp(17px, 1.6vw, 27px);
   --gap: clamp(18px, 2vw, 35px);
   --text: clamp(16px, 1.22vw, 21px);
@@ -48,7 +50,7 @@
   color: var(--ink);
   background: var(--paper);
   scroll-behavior: auto;
-  scroll-padding-top: 96px;
+  scroll-padding-top: var(--anchor-padding);
 }
 @view-transition {
   navigation: auto;
@@ -66,11 +68,14 @@
 [id='tasks-guide'],
 [id='switch'],
 [id='lab'],
-[id='desktop'],
 [id='home-preview'],
 .block[id],
 section[id] {
   scroll-margin-top: 96px;
+}
+/* Align the demo with the bottom of the sticky header, accounting for root padding. */
+#desktop {
+  scroll-margin-top: calc(var(--mast-height) - var(--anchor-padding));
 }
 * {
   box-sizing: border-box;
@@ -334,7 +339,6 @@ footer {
 }
 .actions,
 .tags,
-.jump,
 .tabs,
 .read-actions {
   display: flex;
@@ -345,6 +349,34 @@ footer {
 .actions {
   margin-top: clamp(21px, 2vw, 38px);
   gap: clamp(14px, 1.6vw, 28px);
+}
+/* Wrap related links together before breaking them onto separate lines. */
+.actions:has(> .action-links),
+.actions.hero-actions {
+  row-gap: 6px;
+}
+.actions > .action-links {
+  align-self: stretch;
+}
+.action-links {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  column-gap: clamp(18px, 1.6vw, 28px);
+}
+.action-links .line,
+.product-intro .pill:not([hidden]) ~ .pill {
+  min-height: 44px;
+  border-bottom: 0;
+  gap: 0.35em;
+  text-underline-offset: 0.3em;
+
+  &:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+}
+.pill[hidden] + .action-links .line {
+  text-decoration: underline;
 }
 .pill,
 .line,
@@ -369,20 +401,17 @@ footer {
     border-color var(--dur-base) var(--ease-detent);
   max-width: 100%;
 }
-[data-copy].is-copied,
+.fragment.is-copied,
 [data-clipboard].is-copied {
   color: #145a38;
   border-color: #145a38;
 }
-.pill[data-copy].is-copied,
 .pill[data-clipboard].is-copied {
   background: #145a38;
   border-color: #145a38;
   color: var(--paper);
 }
-.dusk [data-copy].is-copied,
 .dusk [data-clipboard].is-copied,
-.cinema [data-copy].is-copied,
 .cinema [data-clipboard].is-copied {
   color: #a8f0c6;
   border-color: #a8f0c6;
@@ -431,10 +460,12 @@ footer {
   padding: 0.23em 0;
   text-align: left;
 }
-.line {
+.line,
+.product-intro .pill:not([hidden]) ~ .pill {
   font-size: clamp(15px, 1.13vw, 19px);
 }
 .line i,
+.product-intro .pill:not([hidden]) ~ .pill i,
 .inline i,
 .back i,
 .locality i,
@@ -442,6 +473,43 @@ footer {
   width: 1.08em;
   height: 1.08em;
   transition: transform var(--dur-fast) var(--ease-detent);
+}
+.actions.hero-actions {
+  column-gap: clamp(16px, 2vw, 32px);
+}
+.hero-actions .pill {
+  min-height: clamp(52px, 4.45vw, 72px);
+  font-size: clamp(16px, 1.28vw, 22px);
+}
+@media (max-width: 1050px) {
+  .hero-actions .pill {
+    min-height: 46px;
+    font-size: 15px;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) and (min-aspect-ratio: 5/6) {
+  .hero-actions .pill {
+    padding-inline: 1.16em;
+  }
+}
+@media (max-width: 760px), (max-width: 1050px) and (max-aspect-ratio: 5/6) {
+  .hero-actions .pill {
+    padding: 0 1.29em;
+  }
+}
+@media (max-width: 360px) {
+  .actions.hero-actions {
+    column-gap: 12px;
+  }
+  .hero-actions .pill {
+    padding-inline: 0.8em;
+    gap: 0.4em;
+  }
+  .hero-actions .pill,
+  .hero-actions .action-links .line,
+  .product-intro .pill:not([hidden]) ~ .pill {
+    font-size: 14px;
+  }
 }
 .back {
   font-size: 15px;
@@ -472,21 +540,6 @@ footer {
 .tabs,
 .tags {
   gap: 8px;
-}
-.jump {
-  gap: 2.25em;
-  padding-block: 22px;
-  border-bottom: 1px solid var(--edge);
-}
-.jump a {
-  border: 0;
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.jump a:last-child:not(.line) {
-  margin-left: auto;
 }
 .section-head {
   display: flex;
@@ -650,7 +703,7 @@ footer {
   align-items: center;
 }
 .top {
-  height: var(--nav);
+  height: var(--mast-height);
   justify-content: space-between;
 }
 .logo {
@@ -968,16 +1021,19 @@ details[open]::details-content {
   block-size: auto;
   opacity: 1;
 }
-summary {
+summary,
+.permissions-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
   padding: 1.18em 0;
-  list-style: none;
   font-size: var(--text);
   font-weight: 655;
   line-height: 1.5;
+}
+summary {
+  justify-content: space-between;
+  gap: 14px;
+  list-style: none;
 }
 summary::-webkit-details-marker {
   display: none;
@@ -1076,18 +1132,11 @@ details[open] > summary i {
 .cover {
   aspect-ratio: 16/9;
 }
-.app-card {
-  display: flex;
-  flex-direction: column;
-}
 .ap-name,
 .identity {
   display: flex;
   align-items: center;
   gap: 15px;
-}
-.ap-name {
-  margin: 20px 0 14px;
 }
 .ap-name img,
 .identity img,
@@ -1117,36 +1166,118 @@ details[open] > summary i {
   top: 12px;
   right: 12px;
 }
-.app-card p {
-  margin-bottom: 20px;
-}
 .app-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  border-top: 1px solid var(--edge);
-  padding-top: 8px;
-  margin-top: auto;
   font-size: 13px;
 }
-.app-meta button,
-[data-add] {
+.card-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 14px;
-  min-height: 36px;
+  gap: 16px;
+}
+.card-actions .quick,
+.card-actions [data-add] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  white-space: nowrap;
   transition:
     color var(--dur-fast) var(--ease-detent),
-    background-color var(--dur-fast) var(--ease-detent),
     transform var(--dur-fast) var(--ease-detent);
+}
+.card-actions .quick,
+.card-actions [aria-pressed='true'] {
+  color: #106351;
+  font-weight: 680;
+}
+.card-actions i {
+  width: 15px;
+  height: 15px;
 }
 [data-add]:active:not(:disabled) {
   transform: scale(0.98);
 }
-.app-meta button[aria-pressed='true'] i:first-child,
-.app-meta button[aria-pressed='false'] i:nth-child(2) {
+.card-actions [aria-pressed='true'] :is(i, span):first-of-type,
+.card-actions [aria-pressed='false'] :is(i, span):last-of-type,
+.rows-mode .edition-note {
+  display: none;
+}
+/* Leave room for a name alongside "Open web app", with at most three covers per row. */
+.grid.app-grid {
+  grid-template-columns: repeat(auto-fill, minmax(clamp(30%, 300px, 100%), 1fr));
+}
+/* The detail link owns the whole cover and caption. Its sibling action shares
+   the title row, so neither a long title nor the action can cover the other. */
+.app-grid:not(.rows-mode) .app-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  align-self: start;
+}
+.app-grid:not(.rows-mode) .app-card > a {
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+.app-grid:not(.rows-mode) .cover {
+  grid-column: 1 / -1;
+  margin-bottom: 17px;
+}
+.app-grid:not(.rows-mode) .ap-name {
+  display: contents;
+}
+.app-grid:not(.rows-mode) .ap-name img {
+  grid-area: 2 / 1 / 4;
+  width: 44px;
+  height: 44px;
+  margin: 3px 13px 0 0;
+}
+.app-grid:not(.rows-mode) .ap-name > div {
+  grid-area: 2 / 2;
+}
+.app-grid:not(.rows-mode) .ap-name h3 {
+  font-size: clamp(19px, 1.52vw, 25px);
+  word-break: keep-all;
+}
+.app-grid:not(.rows-mode) .app-card p {
+  grid-area: 3 / 2 / 4 / -1;
+  margin-top: 4px;
+  color: #47453d;
+  font-size: clamp(14px, 1.12vw, 17px);
+}
+.app-grid:not(.rows-mode) .app-meta {
+  grid-area: 2 / 3;
+  z-index: 1;
+  align-self: start;
+  margin-block: -8px;
+  color: #646053;
+  pointer-events: none;
+}
+.app-grid:not(.rows-mode) .card-actions {
+  flex-direction: column;
+  gap: 0;
+  align-items: end;
+}
+.app-grid:not(.rows-mode) .card-actions > * {
+  margin-left: 8px;
+}
+.app-grid:not(.rows-mode) .card-actions :is(a, button) {
+  pointer-events: auto;
+}
+.edition-note {
+  line-height: 44px;
+}
+.edition-note:has(+ .quick) {
+  line-height: 1.45;
+  margin-top: 8px;
+  margin-bottom: -8px;
+}
+.app-grid:not(.rows-mode) :is(.ap-name small, .app-meta > span),
+.app-grid:not(.rows-mode, .is-picking) [data-add],
+.app-grid.is-picking .card-actions :is(.quick, .edition-note) {
   display: none;
 }
 .tray,
@@ -1217,12 +1348,8 @@ details[open] > summary i {
   white-space: nowrap;
   flex-shrink: 0;
 }
-.compare-bar {
-  justify-content: start;
-  gap: 1.6em;
-}
 .compare-bar .choice {
-  max-width: min(350px, 56vw);
+  max-width: 350px;
 }
 .comparison {
   display: grid;
@@ -1265,6 +1392,9 @@ details[open] > summary i {
   background: color-mix(in srgb, var(--brand) 14%, var(--paper));
   padding: clamp(30px, 3vw, 56px) 0 clamp(50px, 5.5vw, 105px);
 }
+.product-header .back {
+  margin-bottom: 1.25em;
+}
 .product-intro {
   display: grid;
   grid-template-columns: 1fr 1.06fr;
@@ -1291,13 +1421,19 @@ details[open] > summary i {
   margin-top: 1.38em;
 }
 .product-intro .actions {
-  gap: 14px;
   margin-top: 15px;
 }
-.product-intro .pill {
-  min-height: 48px;
-  font-size: 16px;
-  padding-inline: 1.18em;
+/* The storefront omits unavailable editions. Keep the first available action primary. */
+.product-intro .pill:not([hidden]) ~ .pill {
+  align-self: stretch;
+  padding: 0.23em 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  transform: none;
+  box-shadow: none;
 }
 .get-note {
   font-size: 14px;
@@ -1466,6 +1602,9 @@ details[open] > summary i {
 }
 .install .line {
   margin-top: 1.1em;
+}
+.permissions-link {
+  gap: 0.55em;
 }
 .install hr {
   margin: 2em 0;
@@ -1891,9 +2030,6 @@ details[open] > summary i {
   max-width: 38em;
   margin-inline: auto;
 }
-.world-title .copy {
-  margin-top: 1.7em;
-}
 .panorama {
   width: min(91vw, 1600px);
   margin: 4vw auto 0;
@@ -2147,7 +2283,7 @@ details[open] > summary i {
 .prose li > p:last-child {
   margin-bottom: 0;
 }
-.prose a:not(.line, .fragment) {
+.prose a:not(.line, .fragment, .pill) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.24em;
@@ -2343,8 +2479,7 @@ pre {
 }
 .help-list section,
 .policy-grid section,
-.source-table article,
-.capabilities article {
+.source-table article {
   display: grid;
   align-items: start;
   gap: 3vw;
@@ -2377,39 +2512,10 @@ pre {
 .source-table .line {
   margin: 0 1.25em 0.4em 0;
 }
-.capabilities article {
-  grid-template-columns: 1fr 1.28fr 1fr;
-  gap: 4vw;
-}
-.capabilities article:target {
-  background: #fff1be;
-  box-shadow: 0 0 0 20px #fff1be;
-  border-radius: 8px;
-}
-.capabilities h2,
 .downloads h2 {
   font-size: clamp(26px, 2.2vw, 38px);
   line-height: 1.22;
   margin: 0.36em 0 0.65em;
-}
-.capabilities article > div {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.capabilities p,
-.capabilities summary,
-.capabilities .line {
-  font-size: 16px;
-}
-.capabilities .tags,
-.capabilities details {
-  margin-top: 1em;
-}
-.capabilities .tags {
-  margin-bottom: 1em;
-}
-.capabilities .tag {
-  font-size: 13px;
 }
 .downloads,
 .proof-grid,
@@ -2895,12 +3001,13 @@ dialog.finder[open] {
   .foot-grid a:hover,
   .change-lang:hover,
   .app-meta button:hover,
-  .jump a:hover {
+  .card-actions .quick:hover {
     text-decoration: underline;
     text-underline-offset: 0.34em;
   }
   .row:hover i,
   .line:hover i,
+  .product-intro .pill:not([hidden]) ~ .pill:hover i,
   .inline:hover i,
   .locality:hover i,
   .duo .portrait-link:hover h2 i {
@@ -2917,8 +3024,6 @@ dialog.finder[open] {
   .inline:hover i[data-i='out'] {
     transform: translate(2px, -2px);
   }
-  .line.copy:hover i,
-  [data-copy]:hover i,
   [data-clipboard]:hover i,
   .line.is-copied:hover i {
     transform: none;
@@ -2951,9 +3056,10 @@ dialog.finder[open] {
 }
 @media (min-width: 1080px) {
   .install {
+    --install-top: calc(var(--mast-height) + 32px);
     position: sticky;
-    top: 95px;
-    max-height: calc(100dvh - 120px);
+    top: var(--install-top);
+    max-height: calc(100dvh - var(--install-top) - 24px);
     overflow: auto;
     scrollbar-width: thin;
   }
@@ -2969,12 +3075,6 @@ dialog.finder[open] {
   .wide {
     width: 93vw;
   }
-  .app-meta {
-    font-size: 12px;
-  }
-  .app-meta button {
-    font-size: 13px;
-  }
   .filters .choice {
     max-width: 158px;
   }
@@ -2984,9 +3084,6 @@ dialog.finder[open] {
   .paper,
   .lab {
     padding: 28px;
-  }
-  .jump {
-    gap: 1.6em;
   }
   .split,
   .split-story,
@@ -3010,8 +3107,8 @@ dialog.finder[open] {
   .tools .menu {
     display: inline-flex;
   }
-  .top {
-    height: 74px;
+  :root {
+    --mast-height: 74px;
   }
   .filters {
     gap: 9px;
@@ -3064,7 +3161,6 @@ dialog.finder[open] {
   }
 }
 @media (max-width: 950px) {
-  .app-grid,
   .atlas-grid {
     grid-template-columns: 1fr 1fr;
     gap: 40px 23px;
@@ -3174,12 +3270,6 @@ dialog.finder[open] {
     max-width: 400px;
     margin: auto;
   }
-  .capabilities article {
-    grid-template-columns: 0.96fr 1.26fr;
-  }
-  .capabilities article > div:last-child {
-    grid-column: 2;
-  }
   .split-story h2 {
     margin-bottom: 0.6em;
   }
@@ -3188,12 +3278,6 @@ dialog.finder[open] {
   }
   .divisions h3 {
     margin-top: 0.5em;
-  }
-  .jump {
-    gap: 18px;
-  }
-  .jump a {
-    font-size: 14px;
   }
   .drafting,
   .help-list section {
@@ -3204,16 +3288,14 @@ dialog.finder[open] {
   :root {
     --width: 88vw;
     --nav: 70px;
+    --mast-height: 69px;
     --pad: 57px;
     --radius: 16px;
     --text: 16px;
-    scroll-padding-top: 86px;
+    --anchor-padding: 86px;
   }
   .wide {
     width: 90vw;
-  }
-  .top {
-    height: 69px;
   }
   .tools {
     gap: 3px;
@@ -3252,7 +3334,6 @@ dialog.finder[open] {
   .proof-grid,
   .help-list section,
   .policy-grid section,
-  .capabilities article,
   .source-table article,
   .comparison,
   .stops article {
@@ -3429,26 +3510,11 @@ dialog.finder[open] {
     padding-top: 36px;
   }
   .app-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px 17px;
   }
   .ap-name img {
     width: 40px;
     height: 40px;
-  }
-  .app-meta {
-    gap: 4px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .app-meta span {
-    font-size: 12px;
-  }
-  .app-meta button {
-    font-size: 13px;
-  }
-  .app-card p {
-    margin-bottom: 14px;
   }
   .comparison .spec div {
     display: grid;
@@ -3484,23 +3550,8 @@ dialog.finder[open] {
   .product-intro {
     gap: 27px;
   }
-  .product-intro .pill {
-    font-size: 14px;
-    padding-inline: 1.04em;
-    min-height: 44px;
-  }
   .get-note {
     font-size: 13px;
-  }
-  .jump {
-    gap: 8px 16px;
-    padding: 15px 0;
-  }
-  .jump a {
-    font-size: 14px;
-  }
-  .jump a:last-child:not(.line) {
-    margin-left: 0;
   }
   .highlight:first-of-type {
     margin-top: 1.52em;
@@ -3652,13 +3703,9 @@ dialog.finder[open] {
   }
   .source-table article,
   .help-list section,
-  .policy-grid section,
-  .capabilities article {
+  .policy-grid section {
     padding-block: 31px;
     gap: 21px;
-  }
-  .capabilities article > div:last-child {
-    grid-column: 1;
   }
   #code pre,
   pre {
@@ -3713,18 +3760,19 @@ dialog.finder[open] {
 }
 @media (max-width: 560px) {
   .app-grid {
-    grid-template-columns: 1fr;
     gap: 36px;
   }
-  .app-card .ap-name {
-    margin-top: 14px;
+  .app-grid:not(.rows-mode) .cover {
+    margin-bottom: 13px;
   }
-  .app-meta {
-    font-size: 14px;
+  .app-grid:not(.rows-mode) .ap-name img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
   }
-  .app-meta span,
-  .app-meta button {
-    font-size: 14px;
+  .app-grid:not(.rows-mode) .app-card p {
+    margin-top: 2px;
+    font-size: 15px;
   }
   .people-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3767,8 +3815,8 @@ dialog.finder[open] {
   .tools .icon {
     width: 31px;
   }
-  .tools .pill i {
-    display: none;
+  .mast .menu {
+    margin-right: -4px;
   }
   .logo {
     font-size: 24px;
@@ -3832,7 +3880,6 @@ dialog.finder[open] {
 @media print {
   .mast,
   footer,
-  .jump,
   .progress,
   .mobile-toc,
   .margin,
@@ -4030,7 +4077,6 @@ body[data-page='code-signing'] .manuscript aside strong {
   .jump-contents {
     display: flex;
     align-items: center;
-    gap: 7px;
     background: var(--ink);
     color: white;
     position: fixed;

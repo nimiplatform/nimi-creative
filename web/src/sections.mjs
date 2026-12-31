@@ -81,16 +81,16 @@ export function interactiveSections() {
     ],
     [
       'developers#readers',
-      t('两位读者的书房', 'Two readers, separate libraries'),
+      t('在网页上读书，用自己的 AI', 'Read on the web. Bring your own AI.'),
       t(
-        '用同一个阅读器示例比较访客书单和个人书库。',
-        'Compare a public shelf and a personal library in a sample app.',
+        '用读者自己的本地或云端模型总结选段，也可以单独体验访客批注和保存到主电脑。',
+        'Summarize a passage with your own local or cloud model, or take a guest note and save it to your PC.',
       ),
-      '双窗口 访客模式 独立后端 guest mode guest-preview two readers personal backend',
+      '双窗口 网页版 桌面版 阅读器 访客模式 个人后端 guest mode guest-preview web desktop reader personal backend',
     ],
     [
       'developers#relay',
-      t('一篇论文，四次交接', 'One paper, four steps'),
+      t('如果应用之间也能协作呢？', 'What if apps could work together too?'),
       t(
         '分步了解工具间交接所需的材料、支持和许可。',
         'Inspect the inputs, support and permissions each step would need.',
@@ -100,7 +100,7 @@ export function interactiveSections() {
     [
       'developers#code',
       t('Nimi SDK 和 Vercel AI SDK', 'Nimi SDK and Vercel AI SDK'),
-      t('比较文字请求的两种 TypeScript 写法。', 'Compare two TypeScript examples of a text request.'),
+      t('用读者选择的模型总结原文，比较两种 TypeScript 写法。', 'Compare two ways to summarize a passage in TypeScript with the reader’s chosen model.'),
       '接入代码 代码片段 TypeScript code sample',
     ],
   ]

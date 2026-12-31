@@ -14,7 +14,7 @@ description: 从一款阅读器的核心工作出发，判断接入价值、产�
 
 选择这条路径会增加设备差异、版本支持和断线处理的成本。用同一段文字，在访客、连接主电脑、拒绝授权三种情况下分别走一次。记下从选中到看见解释的时间、需要的确认、错误出现后能否接着批注。若原来的模型服务仍需维护，算上两条路径的支持成本。用自己的测试结果作决定。
 
-[看两位读者如何选择](https://nimi.ai/zh/developers/#readers) · [核对应用怎样取用已有配置](/zh/sdk/ai-config-surface)
+[体验从网页批注到桌面阅读](https://nimi.ai/zh/developers/#readers) · [核对应用怎样取用已有配置](/zh/sdk/ai-config-surface)
 
 ## 先决定值得交给谁 {#boundary}
 

@@ -9,7 +9,6 @@ import {
   line,
   link,
   esc,
-  copy,
   join,
   back,
   section,
@@ -47,7 +46,7 @@ export function atlas() {
     cover: picks[0].art,
     cls: 'atlas',
     body: `${worldReel()}
- <section class="world-path"><div class="wrap"><img src="/demo/utopia/polar-station.webp" alt="" loading="lazy"><div><small>${t('概念预览 · 伙伴日常画卷', 'Concept preview · Companion daily life')}</small><h2>${t('极光升起，禾罐去了哪里？', 'Where does Heguan go when the aurora appears?')}</h2></div>${pill('home?habitat=polar-station&sky=changed#everyday', t('去看一看', 'Visit the island'))}</div></section>
+ <section class="world-path"><div class="wrap"><img src="/demo/utopia/polar-station.webp" alt="" loading="lazy"><div><small>${t('概念预览 · 伙伴日常画卷', 'Concept preview · Companion daily life')}</small><h2>${t('极光升起，禾罐去了哪里？', 'Where does Heguan go when the aurora appears?')}</h2></div>${pill('home?habitat=polar-station&sky=changed#everyday', t('去看一看', 'Visit the island'), 'right')}</div></section>
  <section class="wrap block browse" id="atlas" data-browser>${section(t('世界画册', 'World atlas'))}
  <p class="deck">${t('浏览 Nimi 公开展示的故事世界与人物设定，读故事、听样音；安装 Nimi Home 后即可添加喜欢的伙伴。能由多人共同改写历史的世界仍在愿景之中。', 'Explore public story worlds and character profiles from Nimi—read settings and hear voice samples, then add companions in Nimi Home. Worlds with shared, persistent histories remain a vision.')}</p>
  ${filters(control('topic', { ...topics, portraits: t('人物志世界', 'Character worlds') }, t('所有主题', 'All themes')), line('vision#chapter-3', t('未来的世界', 'Shared worlds')), t('找世界、人物或故事', 'Search places, characters or stories'))}
@@ -97,7 +96,7 @@ export function character(c) {
  <div class="portrait ${w.extra ? 'square' : ''}">${img(c.art, c.name, '', true)}</div>
  <div class="bio-copy">${back('characters')}${link(w.path, w.name, 'locality', 'right')}<h1>${esc(title)}</h1>${c.tag ? `<strong>${esc(c.tag)}</strong>` : ''}
  <p>${esc(c.story)}</p>${playback(c)}
- <div class="actions">${line('home#companion', t('如何添加伙伴', 'How to add a companion'))}${copy()}</div>
+ <div class="actions">${line('home#companion', t('如何添加伙伴', 'How to add a companion'))}</div>
  <small>${source} · ${t('公开角色设定。想与伙伴交谈，请在 Nimi Home 中查看并添加。', 'Public profile. Check Nimi Home to add and chat with a companion.')}</small></div></section>
  ${c.greeting ? `<section class="wrap greeting"><span class="eyebrow">${t('角色开场白', 'Opening line')}</span><blockquote>${esc(c.greeting)}</blockquote></section>` : ''}
  <section class="wash"><div class="wrap block split context">${img(w.art, w.name)}<div><span class="eyebrow">${source}</span><h2>${esc(w.name)}</h2>
@@ -121,7 +120,7 @@ export function world(w) {
     desc,
     cover: w.art,
     cls: 'setting',
-    body: `<section class="world-title"><div class="wrap">${back('worlds?world=' + w.id + '#worlds', labels.worlds)}<div class="world-label"><span>${esc(w.tag)}</span>${copy()}</div><h1>${esc(w.name)}</h1><p>${esc(short)}</p>
+    body: `<section class="world-title"><div class="wrap">${back('worlds?world=' + w.id + '#worlds', labels.worlds)}<span class="world-label">${esc(w.tag)}</span><h1>${esc(w.name)}</h1><p>${esc(short)}</p>
  <div class="world-door">${links}${line('#setting', t('读设定', 'Read the story'), 'down')}</div></div>
  <div class="panorama">${img(w.art, w.name, '', true)}</div></section>
  <section class="wrap block story" id="setting"><div><span class="eyebrow">${credit(w)}</span><h2>${t('关于这个世界', 'The setting')}</h2></div><div>${rest ? `<p>${esc(rest)}</p>` : ''}<p>${w.story.split(/\n+/).map(esc).join('</p><p>')}</p>

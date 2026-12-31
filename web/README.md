@@ -18,15 +18,18 @@
 
 ## 先试一次
 
-- [改一页毕业纪念册](http://localhost:4414/zh/works/paper-plane/)。给纸飞机找个落点。下载自己的 HTML，在离线浏览器另存第二份。或打开[已经做好的样张](proofs/continue/page-17.html)与[不含批注的清样](proofs/continue/print.pdf)。
+- [随手写](http://localhost:4414/zh/works/paper-plane/)可以直接打开 NoteGen 网页版。也可以先选个情境写一句，点「复制并打开 NoteGen」，在编辑栏粘贴。免登录的访客草稿会保留在应用所在的浏览器里。
+- [创作页](http://localhost:4414/zh/create/#write)可接着写「随手写」的开头，也可以换一封灵感来信，或从毕业纪念册把图注带到新的一页。每页可单独下载为普通 Markdown，点「打开文字稿」可继续写。便签只在当前标签页暂存。下方的[创作卡片](http://localhost:4414/zh/create/#draft)仍用「打开本站草稿」恢复结构化内容。
+
+- [改一页毕业纪念册](http://localhost:4414/zh/works/paper-plane/#yearbook)。给纸飞机找个落点。下载自己的 HTML，在离线浏览器另存第二份。或打开[已经做好的样张](proofs/continue/page-17.html)与[不含批注的清样](proofs/continue/print.pdf)。
 - [换工具后会发生什么](http://localhost:4414/zh/trust/#continuity) · [离开 Nimi 以前](http://localhost:4417/zh/guide/leave) · [开发者退出评估](http://localhost:4417/zh/build/independence)
 - 本轮范围、真实访客体验和验收限制见[继续工作专项记录](docs/continuity.md)。
 - [从旧目录链接开始](http://localhost:4414/apps?lang=zh&carrier=hosted-web&os=macos&sort=updated)。进入 Open Notebook 查看桌面版安装与网页版连接条件，返回目录会定位原卡片。
 - [试玩 Nimi Home](http://localhost:4414/zh/home/?try=home)。在 Home 的「应用」中打开 NoteGen 改写笔记，关闭应用再重新打开，核对当前标签页的会话暂存；点击顶栏复制链接，打开分享链接仍停留在 Nimi Home 试玩环境内。
-- [两间书房](http://localhost:4414/zh/developers/#readers)可以分别操作。[一份 PDF](http://localhost:4414/zh/platform/#permission)可以单独撤回翻译或选词授权。二者都用预设材料。
+- 在[阅读器双窗口](http://localhost:4414/zh/developers/#readers)里直接用自己的 AI 总结选段，或单独写下访客批注、保存到主电脑。两项操作共用一次模拟授权。[一份 PDF](http://localhost:4414/zh/platform/#permission)可以单独撤回翻译或选词授权。二者都用预设材料。
 - [逛鲸骨邮局](http://localhost:4414/zh/worlds/?world=whalebone-post#worlds)，或在[极地等一场极光](http://localhost:4414/zh/home/?habitat=polar-station&sky=changed#everyday)。天气可以分享，个人相处设置不会出现在链接里。
 - 在[闻溪的档案](http://localhost:4414/zh/characters/wen-xi/)听一句样音。
-- 在[白鹭观察](http://localhost:4414/zh/collections/fieldnotes/#field)改变西岸观察时长，比较折算结果并复制带假设参数的链接。
+- 在[白鹭观察](http://localhost:4414/zh/collections/fieldnotes/#field)改变西岸观察时长，比较折算结果。用地址栏里的网址重新打开，核对观察时长。
 - 从[做一个角色](http://localhost:4414/zh/tasks/character/)进入比较，选择 Mac，勾选已有能力。下载一份可在另一台设备上阅读的核对清单。
 - 从[书店的一个分支](http://localhost:4414/zh/works/bookshop/#part-2)开始写作。试试[样稿](proofs/idea.md)，把它下载到本地，在创作页选择“打开本站草稿”，或查看[导出的卡片](proofs/idea.png)。下载的完整草稿可继续编辑，试玩窗口里另存的纯文本副本不会回写。
 

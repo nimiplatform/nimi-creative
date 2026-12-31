@@ -13,12 +13,8 @@ const alt = computed(() => (zh.value ? route.path.slice(3) || '/' : '/zh' + rout
 let anchors: Record<string, Record<string, string>> = {};
 const translated = ref('');
 let fetched = false;
-const suffix = ref(''),
-  manual = ref(''),
-  status = ref('');
 const root = computed(() => (zh.value ? '/zh/' : '/'));
 const web = computed(() => (zh.value ? 'https://nimi.ai/zh/' : 'https://nimi.ai/en/'));
-let timer: ReturnType<typeof setTimeout>;
 function sync() {
   if (location.hash && !fetched && !import.meta.env.DEV) {
     fetched = true;
@@ -32,14 +28,12 @@ function sync() {
   }
   const u = new URL(location.href);
   const choice = u.searchParams.get('app');
-  suffix.value =
-    (choice && /^[a-z0-9-]+$/.test(choice) && u.pathname.includes('/guide/') ? '?app=' + choice : '') +
-    u.hash;
-  translated.value = suffix.value;
+  const search =
+    choice && /^[a-z0-9-]+$/.test(choice) && u.pathname.includes('/guide/') ? '?app=' + choice : '';
+  translated.value = search + u.hash;
   try {
     const dest = anchors[u.pathname]?.[decodeURIComponent(u.hash.slice(1))];
-    if (typeof dest === 'string')
-      translated.value = suffix.value.slice(0, -u.hash.length) + '#' + encodeURIComponent(dest);
+    if (typeof dest === 'string') translated.value = search + '#' + encodeURIComponent(dest);
   } catch {}
 }
 function localeLink(e: MouseEvent) {
@@ -47,23 +41,6 @@ function localeLink(e: MouseEvent) {
   if (!a || a.origin !== location.origin || a.pathname !== alt.value) return;
   sync();
   a.href = alt.value + translated.value;
-}
-async function share() {
-  sync();
-  const addr = location.origin + location.pathname + suffix.value;
-  manual.value = '';
-  try {
-    await navigator.clipboard.writeText(addr);
-    status.value = t('已复制', 'Copied');
-  } catch {
-    manual.value = addr;
-    await nextTick();
-    document.querySelector<HTMLInputElement>('.copy-field')?.select();
-  }
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    status.value = '';
-  }, 2000);
 }
 function tables() {
   document.querySelectorAll<HTMLTableElement>('.vp-doc table:not(.capability-table)').forEach((table) => {
@@ -139,14 +116,12 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   outlineObserver?.disconnect();
-  clearTimeout(timer);
   window.removeEventListener('hashchange', sync);
   document.removeEventListener('click', localeLink, true);
 });
 watch(
   () => route.path,
   () => {
-    status.value = manual.value = '';
     nextTick(() => {
       sync();
       followPrinciple();
@@ -173,17 +148,7 @@ watch(
         <a class="inline-language" :href="alt + translated" :lang="zh ? 'en' : 'zh-CN'">{{
           zh ? 'English' : '中文'
         }}</a>
-        <button @click="share" aria-live="polite">
-          {{ status || t('复制链接', 'Copy link') }}
-        </button>
       </div>
-      <input
-        v-if="manual"
-        class="copy-field"
-        :aria-label="t('手动复制链接', 'Copy this link')"
-        readonly
-        :value="manual"
-      />
     </template>
     <template #doc-footer-before
       ><aside class="back-path">

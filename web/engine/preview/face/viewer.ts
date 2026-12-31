@@ -1,10 +1,11 @@
 import {
-  AmbientLight,
+  AdditiveBlending,
   type BufferGeometry,
   type Material,
   DirectionalLight,
   HemisphereLight,
   MeshBasicMaterial,
+  MeshStandardMaterial,
   OrthographicCamera,
   Scene,
   SkinnedMesh,
@@ -50,9 +51,9 @@ export async function openViewer(canvas: HTMLCanvasElement, tracking: boolean, s
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   const scene = new Scene()
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 3)
-  camera.position.set(tracking ? 0 : 0.32, 0.24, 1)
+  camera.position.set(tracking ? 0 : 0.7, 0.19, 1)
   const controls = new OrbitControls(camera, canvas)
-  controls.target.set(0, 0.163, 0.04)
+  controls.target.set(0, 0.152, 0.04)
   controls.minPolarAngle = Math.PI / 3
   controls.maxPolarAngle = (2 * Math.PI) / 3
   controls.rotateSpeed = 0.58
@@ -62,12 +63,29 @@ export async function openViewer(canvas: HTMLCanvasElement, tracking: boolean, s
   controls.update()
   controls.saveState()
 
-  const key = new DirectionalLight(0xfff6e9, 2.12)
-  key.position.set(-0.74, 0.75, 0.85)
-  const rim = new DirectionalLight(0xb9edff, 3.4)
-  rim.position.set(0.85, 0.68, -0.9)
-  camera.add(key, key.target, rim, rim.target)
-  scene.add(head, camera, new AmbientLight(0x91b9d8, 0.43), new HemisphereLight(0xe2f1ff, 0xc0b9bd, 1.2))
+  // Tint the loaded material only. The download keeps the original GNM asset.
+  for (const { material } of meshes) {
+    if (!(material instanceof MeshStandardMaterial)) continue
+    if (material === skin.material) {
+      material.color.set(0xfff9f0)
+      material.roughness = 0.6
+    } else if (material.name.endsWith('_cornea')) {
+      // Reflect the studio lights without washing out the iris beneath the cornea.
+      material.color.set(0x000000)
+      material.blending = AdditiveBlending
+      material.opacity = 1
+      material.roughness = 0.22
+    }
+  }
+
+  const key = new DirectionalLight(0xfff7ea, 2.36)
+  key.position.set(-1.16, 1.1, 0.8)
+  const fill = new DirectionalLight(0xfffaf2, 1.23)
+  fill.position.set(0.58, 0.29, 1.41)
+  const rim = new DirectionalLight(0xfff7e6, 3.4)
+  rim.position.set(0.82, 0.85, -1.9)
+  camera.add(key, key.target, fill, fill.target, rim, rim.target)
+  scene.add(head, camera, new HemisphereLight(0xe1ecff, 0xd1c5c0, 0.98))
 
   const wire = skin.clone()
   wire.material = new MeshBasicMaterial({
@@ -87,7 +105,9 @@ export async function openViewer(canvas: HTMLCanvasElement, tracking: boolean, s
   const resize = new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = canvas
     if (!width || !height) return
-    const h = Math.max(0.271, (0.196 * height) / width)
+    // The captured head tilts off centre. Leave room for both ears on narrow screens.
+    const minWidth = tracking ? 0.245 : 0.21
+    const h = Math.max(0.296, (minWidth * height) / width)
     camera.top = h / 2
     camera.bottom = -camera.top
     camera.right = (camera.top * width) / height

@@ -1,8 +1,8 @@
-import { isStepCount, streamText } from 'ai';
+import { streamText } from 'ai';
 import { waitForNimiShell } from '@nimiplatform/app-shell';
 import { createNimiLocalAppVercelLanguageModel } from '@nimiplatform/sdk-adapter-vercel-ai';
 
-export async function streamSummary(notes: string) {
+export async function streamSummary(selectedPassage: string) {
   const shell = await waitForNimiShell();
   if (!shell.scope) {
     shell.openCenter({ section: 'account' });
@@ -16,12 +16,8 @@ export async function streamSummary(notes: string) {
   });
   const result = streamText({
     model,
-    prompt: `Summarize these reading notes in 3 bullet points:\n\n${notes}`,
-    stopWhen: isStepCount(5),
+    prompt: `Summarize this passage in one sentence in its original language:\n${selectedPassage}`,
     abortSignal: shell.scope.signal,
   });
   return { needsSignIn: false as const, result };
 }
-
-const sampleNotes = 'Ch. 4: Raft separates leader election, log replication, and safety.';
-await streamSummary(sampleNotes);

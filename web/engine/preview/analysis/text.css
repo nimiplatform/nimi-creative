@@ -144,6 +144,19 @@
 .nt-options button {
   justify-content: start;
 }
+.nt-options button > span {
+  display: grid;
+  gap: 5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.nt-options small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.nt-options code {
+  flex: none;
+}
 .nt-options b {
   display: grid;
   place-items: center;
@@ -179,6 +192,13 @@
   color: white;
   border-radius: 10px;
   padding: 9px 12px;
+}
+.nt-choice output {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.nt-choice output span {
+  flex: 1 1 190px;
 }
 .nt-annotate {
   grid-template-rows: minmax(0, 1fr) auto auto;

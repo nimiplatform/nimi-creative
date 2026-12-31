@@ -7,23 +7,23 @@ const base = process.env.BASE_URL || 'http://localhost:4414'
 const clean = (s) => s.replace(/\s+/gu, '').trim()
 const old = 'https://nimi.ai'
 const checks = []
+async function policyBody(page, url) {
+  const response = await page.goto(url)
+  assert.ok(response.ok(), url + ' returned ' + response.status())
+  const body = page.locator('main [data-doc]')
+  await body.locator('h2').first().waitFor()
+  return body.evaluate((el) => {
+    for (const d of el.querySelectorAll('details')) d.open = true
+    return el.innerText
+  })
+}
 try {
   await Promise.all(
     ['zh', 'en'].map(async (lang) => {
       const p = await b.newPage()
       for (const id of ['terms', 'privacy', 'code-signing']) {
-        await p.goto(old + '/' + id + '?lang=' + lang)
-        await p.locator('h1').first().waitFor()
-        const raw = await p.locator('main').evaluate((el) => {
-          for (const d of el.querySelectorAll('details')) d.open = true
-          el.querySelector('h1').remove()
-          return el.innerText
-        })
-        await p.goto(base + '/' + lang + '/' + id + '/')
-        const body = await p.locator('[data-doc]').evaluate((el) => {
-          for (const d of el.querySelectorAll('details')) d.open = true
-          return el.innerText
-        })
+        const raw = await policyBody(p, old + '/' + id + '?lang=' + lang)
+        const body = await policyBody(p, base + '/' + lang + '/' + id + '/')
         const first = [...clean(raw)].findIndex((v, i) => v !== clean(body)[i])
         if (clean(raw) !== clean(body))
           console.log(

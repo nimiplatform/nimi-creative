@@ -163,7 +163,7 @@
 @supports selector(::-webkit-scrollbar) {
   #root :is(
     .demo-quick-jump-list, .demo-home, .demo-sidebar-scroll, .demo-module-content,
-    .demo-world-atlas-filters, .demo-explore-scroll, .sf-genres, .sf-carriers,
+    .demo-explore-scroll, .sf-genres, .sf-carriers,
     .demo-odd-bureau-root, .odd-bureau .conversation, .odd-bureau .activity-panel,
     .parentos-dashboard, .parentos-reminders > aside, .advisor-transcript,
     .shijing-dayun__timeline, .sb-main, .tp-preview :not(.hide-scrollbar),

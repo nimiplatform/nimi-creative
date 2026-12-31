@@ -53,8 +53,7 @@
   gap: 12px 18px;
 }
 .atlas-nav a,
-.reel-head .line,
-.link-spot .line {
+.reel-head .line {
   font-size: 15px;
   white-space: nowrap;
   flex: none;
@@ -357,10 +356,7 @@
     justify-content: start;
   }
   .scrub {
-    width: 50%;
-  }
-  .scrub label {
-    justify-content: start;
+    width: 100%;
   }
   .nearby.before span {
     right: 14px;
@@ -387,21 +383,6 @@
   .reel-intro {
     font-size: 14px;
     margin-top: 6px;
-  }
-  .atlas-nav {
-    flex-wrap: nowrap;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 14px;
-    padding-bottom: 4px;
-    mask-image: linear-gradient(90deg, black 0, black calc(100% - 22px), transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, black 0, black calc(100% - 22px), transparent 100%);
-  }
-  .atlas-nav::-webkit-scrollbar {
-    display: none;
   }
   .reel-head .line,
   .atlas-nav a {
@@ -482,9 +463,6 @@
     margin-top: 20px;
     gap: 13px;
   }
-  .link-spot .copy {
-    font-size: 14px;
-  }
   .nearby {
     overflow: visible;
     z-index: 3;
@@ -527,9 +505,13 @@
     min-height: 43px;
   }
 }
-@media (max-width: 410px) {
-  .scrub label span {
-    display: none;
+@media (max-width: 500px) {
+  .reel-head .atlas-nav.action-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    gap: 0 16px;
+    width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

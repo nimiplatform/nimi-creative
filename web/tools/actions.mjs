@@ -91,12 +91,12 @@ try {
       p.on('request', (r) => {
         if (/^https?:/.test(r.url()) && !r.url().startsWith(base + '/')) errors.push('remote request')
       })
-      const state = () =>
-        p.evaluate(() =>
+      const state = (app) =>
+        app.evaluate((root) =>
           JSON.stringify([
-            document.body.innerText,
+            root.innerText,
             [
-              ...document.querySelectorAll('button,[role=tab],input,textarea,img,select,[aria-pressed]'),
+              ...root.querySelectorAll('button,[role=tab],input,textarea,img,select,[aria-pressed]'),
             ].map((x) => [
               x.className,
               x.src,
@@ -122,19 +122,21 @@ try {
         try {
           if (!label) throw Error('Missing action')
           await p.goto(base + '/window.html?lang=zh&app=' + id)
-          await p.locator('[data-demo-app-id]').waitFor()
-          await p.locator('.tour-load-state').waitFor({ state: 'detached' })
-          const action = p
+          // The Home catalog behind the active app contains similarly named controls.
+          const app = p.locator('[data-demo-app-id="' + id + '"]:visible')
+          await app.waitFor()
+          await app.locator('.tour-load-state').waitFor({ state: 'detached' })
+          const action = app
             .locator('button:visible,[role=tab]:visible')
             .filter({ hasText: label })
-            .or(p.locator('button[aria-label*="' + label + '"]:visible'))
+            .or(app.locator('button[aria-label*="' + label + '"]:visible'))
             .first()
           await action.waitFor()
           await p.waitForTimeout(130)
-          const old = await state()
+          const old = await state(app)
           await action.click()
           await p.waitForTimeout(300)
-          row.changed = old !== (await state())
+          row.changed = old !== (await state(app))
           await p.screenshot({ path: folder + '/' + id + '.jpg', quality: 80 })
         } catch (e) {
           errors.push(e.message.slice(0, 220))

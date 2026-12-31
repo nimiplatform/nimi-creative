@@ -59,7 +59,8 @@ function addComparison(article) {
   add.dataset.add = slug
   add.setAttribute('aria-label', t('对比 ', 'Compare ') + article.querySelector('h3').textContent)
   add.setAttribute('aria-pressed', String((new URLSearchParams(location.search).get('ids') || '').split(',').includes(slug)))
-  add.innerHTML = I('plus') + I('check') + t('对比', 'Compare')
+  add.innerHTML = I('plus') + I('check')
+  add.append(element('span', t('对比', 'Compare')), element('span', t('已选', 'Selected')))
   article.querySelector('.card-actions').append(add)
 }
 export function enableComparison(apps) {
@@ -67,7 +68,23 @@ export function enableComparison(apps) {
   document.querySelectorAll('.app-grid .app-card').forEach(addComparison)
 }
 
-function card(p, categories) {
+// Only replace the reviewed slogans. A new publisher tagline takes precedence.
+const cardCopy = new Map([
+  ['open-notebook', [t('整理研究资料，带着问题查找原文。', 'Ask questions about the sources you collect.'),
+    t('整理研究资料，跟着引用回到原文。', 'Ask about your sources and follow citations back to the text.')]],
+  ['note-gen', [t('先记录，再整理。', 'Capture first. Organize later.'),
+    t('把零散想法整理成 Markdown 笔记。', 'Turn scattered ideas into Markdown notes.')]],
+  ['meetily', [t('从会议录音找回原话，整理决定与待办', 'From meeting audio to decisions you can revisit'),
+    t('从会议录音中找出决定和待办。', 'Find decisions and action items in meeting recordings.')]],
+  ['next-ai-draw-io', [t('把一段描述画成流程图', 'Draw a workflow from a description'),
+    t('把一段描述画成可编辑的流程图。', 'Turn a description into an editable flowchart.')]],
+  ['presenton', [t('从一段想法开始，做出可编辑的演示文稿。', 'Shape a brief into an editable slide deck.'),
+    t('用提纲生成演示文稿，逐页修改。', 'Turn an outline into slides you can edit.')]],
+  ['nextchat', [t('带图提问，用文字绘图，也可以开口交流。', 'Chat with a picture, sketch an idea or think aloud.'),
+    t('带图提问、用文字绘图或语音对话。', 'Ask about images, draw from prompts or chat by voice.')]],
+])
+
+function card(p, categories, webFilter) {
   const name = text(p.names, p.default_locale) || p.display_name
   const article = element('article', '', 'app-card')
   article.id = 'app-' + p.slug
@@ -89,21 +106,38 @@ function card(p, categories) {
   const label = element('div')
   label.append(element('h3', name), element('small', categories.get(p.primary_genre)))
   title.append(label)
-  link.append(cover, title, element('p', text(p.taglines, p.default_locale)))
+  const tagline = text(p.taglines, p.default_locale)
+  const copy = cardCopy.get(p.slug)
+  link.append(cover, title, element('p', copy && tagline === copy[0] ? copy[1] : tagline))
   const editions = []
   const targets = p.pc_targets.concat((p.bundled_target?.installers ?? []).map(item =>
     item.target === 'macos-arm64' ? 'macos-aarch64' : 'windows-x86_64'))
   if (p.sensitive_adult) label.querySelector('h3').append(' ', element('b', '18+', 'age'))
   if (targets.includes('desktop-universal') || targets.includes('macos-aarch64')) editions.push('macOS')
   if (targets.includes('desktop-universal') || targets.includes('windows-x86_64')) editions.push('Windows')
+  const desktopCount = editions.length
   if (p.bundled_target?.installers?.length) editions.push('Nimi Home')
   if (p.web) editions.push('Web')
   const meta = element('div', '', 'app-meta')
   meta.append(element('span', editions.join(' · ')))
   const buttons = element('div', '', 'card-actions')
+  let restriction = ''
+  if (!desktopCount && p.web) restriction = t('仅网页版', 'Web only')
+  else if (!p.web && desktopCount) {
+    restriction = desktopCount === 2 ? t('仅桌面版', 'Desktop only') : t('仅 ' + editions[0], editions[0] + ' only')
+  } else if (webFilter && p.web?.mode === 'pc-app-tunnel') {
+    restriction = t('需连接主电脑', 'Requires primary PC')
+  } else if (webFilter && p.web?.access_mode === 'auth-required') {
+    restriction = t('需登录', 'Sign-in required')
+  } else if (p.web && desktopCount === 1) {
+    restriction = editions[0] + ' · Web'
+  }
+  if (restriction) buttons.append(element('span', restriction, 'edition-note'))
   if (!p.sensitive_adult && p.detail_status !== 'pending' && p.web?.client_id && p.web.version &&
       p.web.access_mode === 'guest-preview' && p.web.url === 'https://' + p.slug + '.nimi.xyz/') {
-    const launch = element('a', t('打开网页版', 'Open web app'), 'launch quick')
+    const launch = element('a', t('打开网页版', 'Open web app'), 'quick')
+    launch.insertAdjacentHTML('beforeend', I('out'))
+    launch.setAttribute('aria-label', t('打开网页版 · ' + name + '（新标签页）', 'Open web app · ' + name + ' (new tab)'))
     launch.href = p.web.url
     launch.rel = 'noopener noreferrer'
     launch.target = '_blank'
@@ -120,14 +154,32 @@ function card(p, categories) {
 export async function showRecommendations() {
   const entries = [...document.querySelectorAll('[data-recommend]')]
   const slugs = [...new Set(entries.map(entry => entry.dataset.recommend))]
+  const launches = entries.filter(entry => entry.hasAttribute('data-guest-version'))
+  for (const entry of launches) {
+    entry.hidden = true
+    entry.querySelector('a').removeAttribute('href')
+  }
   const apps = new Map()
   await Promise.all(slugs.map(async slug => {
     const app = await readApp(slug).catch(() => null)
     if (app && !app.sensitiveAdult) apps.set(slug, app)
+    // A writing invitation can open only the reviewed guest editor. Other
+    // recommendations still link to details, and needn't delay the editor.
+    if (!app?.guest) return
+    for (const entry of launches) {
+      if (entry.dataset.recommend !== slug || entry.dataset.guestVersion !== app.web) continue
+      entry.querySelector('a').href = app.guest
+      entry.hidden = false
+    }
   }))
   for (const entry of entries) {
+    if (entry.hasAttribute('data-guest-version')) continue
     const app = apps.get(entry.dataset.recommend)
     entry.hidden = !app || (entry.hasAttribute('data-require-guest') && !app.guest)
+  }
+  for (const guide of document.querySelectorAll('.catalog-tasks .task-list > a')) {
+    const first = guide.querySelector('img:not([hidden])')
+    guide.querySelector('small').textContent = first?.title || t('查看指南', 'Read guide')
   }
   const compare = document.querySelector('[data-task-compare]')
   if (compare) {
@@ -139,6 +191,11 @@ export async function showRecommendations() {
 }
 
 export async function browseApps(root, params, remember) {
+  // A partially visible guide can receive keyboard focus without scrolling.
+  document.querySelector('#tasks-guide .task-list')?.addEventListener('focusin', ({ target, currentTarget }) => {
+    if (currentTarget.scrollWidth > currentTarget.clientWidth && target.matches(':focus-visible'))
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  })
   const form = root.querySelector('form')
   const status = root.querySelector('[data-total]')
   const grid = root.querySelector('.app-grid')
@@ -147,9 +204,18 @@ export async function browseApps(root, params, remember) {
   const filters = form.querySelector('.more-filters')
   const conditions = form.querySelector('#conditions')
   const active = form.querySelector('.catalog-active')
+  const clear = form.querySelector('.catalog-clear')
+  const suggestion = element('button', '', 'catalog-suggest')
+  suggestion.type = 'button'
+  const scope = form.querySelector('#app-scope')
   const scenes = form.querySelector('.scene-pills')
   const fields = form.elements
   const facets = ['platform', 'os', 'tag', 'cap', 'origin']
+  const placeholder = fields.q.placeholder
+  const queryBox = fields.q.closest('.query')
+  queryBox.onclick = event => {
+    if (event.target === queryBox || event.target.matches('.catalog-term')) fields.q.focus()
+  }
   const categories = new Map()
   const groups = [...form.querySelectorAll('[data-filter]')]
   let pending, next, timer, taxonomy, lastMatch
@@ -161,7 +227,45 @@ export async function browseApps(root, params, remember) {
     const query = new URLSearchParams({ catalog }).toString()
     for (const link of grid.querySelectorAll('.app-card > a')) link.search = query
   }
-  document.addEventListener('picked', syncLinks)
+  // Layout and comparison are independent. Leaving pick mode keeps the selection.
+  const compact = matchMedia('(max-width:640px)')
+  const layouts = form.querySelectorAll('[data-layout]')
+  const pickMode = form.querySelector('[data-pick-mode]')
+  const tray = root.querySelector('.tray')
+  let switchTimer
+  function showView(animate = false) {
+    const rows = params.has('layout') ? params.get('layout') === 'list' : compact.matches
+    const changed = grid.classList.contains('rows-mode') !== rows
+    const picking = comparable.size > 0 && params.get('pick') === '1'
+    const count = tray.querySelector('[data-picked]').childElementCount
+    grid.classList.toggle('rows-mode', rows)
+    grid.classList.toggle('is-picking', !rows && picking)
+    for (const button of layouts) {
+      button.setAttribute('aria-pressed', String(button.dataset.layout === (rows ? 'list' : 'grid')))
+    }
+    pickMode.hidden = rows || !comparable.size || (!picking && !count && !grid.querySelector('[data-add]'))
+    pickMode.textContent = picking ? t('退出对比', 'Done') : t('挑选对比', 'Compare') + (count ? ' (' + count + ')' : '')
+    tray.hidden = !count || !(rows || picking)
+    if (animate && changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      clearTimeout(switchTimer)
+      grid.classList.remove('is-switching')
+      void grid.offsetWidth
+      grid.classList.add('is-switching')
+      switchTimer = setTimeout(() => grid.classList.remove('is-switching'), 180)
+    }
+    syncLinks()
+  }
+  showView()
+  compact.addEventListener('change', () => showView())
+  for (const button of layouts) button.onclick = () => {
+    remember('layout', button.dataset.layout)
+    showView(true)
+  }
+  pickMode.onclick = () => {
+    remember('pick', params.get('pick') === '1' ? '' : '1')
+    showView()
+  }
+  document.addEventListener('picked', () => showView())
   document.addEventListener('previewState', syncLinks)
 
   // Only the directory knows the current categories and topics. Keep the form
@@ -208,6 +312,35 @@ export async function browseApps(root, params, remember) {
     return input.selectedOptions[0]?.textContent
   }
 
+  // Keep the same buttons while the user types. A pending search must not
+  // replace a focused chip, or remove it between pointerdown and click.
+  let chipState = ''
+  function showScope() {
+    const applied = facets.filter(key => fields[key].value)
+    const state = applied.map(key => key + '=' + fields[key].value).join('&')
+    if (chipState === state) return
+    chipState = state
+    const count = filters.querySelector('span')
+    count.hidden = !applied.length
+    count.textContent = String(applied.length)
+    active.hidden = !applied.length
+    fields.q.placeholder = applied.length ? t('在结果中搜索应用', 'Search these apps') : placeholder
+    scope.textContent = applied.length ? t('当前筛选为', 'Filtering by ') + applied.map(label).join(t('、', ', ')) : ''
+    active.replaceChildren()
+    for (const key of applied) {
+      const value = label(key)
+      const chip = element('button', value, 'catalog-chip')
+      chip.type = 'button'
+      chip.dataset.facet = key
+      chip.insertAdjacentHTML('beforeend', I('close'))
+      chip.setAttribute('aria-label', t('移除「' + value + '」', 'Remove ' + value))
+      chip.onclick = () => change({ [key]: '' })
+      active.append(chip)
+    }
+    clear.hidden = applied.length < 2
+    clear.onclick = () => change(Object.fromEntries(applied.map(key => [key, ''])))
+  }
+
   function showFilters() {
     for (const group of groups) {
       const input = fields[group.dataset.filter]
@@ -230,54 +363,44 @@ export async function browseApps(root, params, remember) {
       select.parentElement.dataset.label = select.selectedOptions[0].textContent
       select.parentElement.classList.toggle('chosen', !!select.value)
     }
-    const applied = facets.filter(key => fields[key].value)
-    const count = filters.querySelector('span')
-    count.hidden = !applied.length
-    count.textContent = String(applied.length)
-    active.replaceChildren()
-    if (conditions.hidden) {
-      for (const key of applied) {
-        const value = label(key)
-        const chip = element('button', value, 'catalog-chip')
-        chip.type = 'button'
-        chip.insertAdjacentHTML('beforeend', I('close'))
-        chip.setAttribute('aria-label', t('移除「' + value + '」', 'Remove ' + value))
-        chip.onclick = () => change({ [key]: '' })
-        active.append(chip)
-      }
-    }
-    if (applied.length > 1) {
-      const clear = element('button', t('清除筛选', 'Clear filters'), 'catalog-clear')
-      clear.type = 'button'
-      clear.onclick = () => change(Object.fromEntries(applied.map(key => [key, ''])))
-      active.append(clear)
-    }
+    showScope()
     const word = fields.q.value.trim().toLowerCase()
     const topic = word && taxonomy.tags.find(entry => text(entry.label).toLowerCase() === word)
     if (topic && topic.id !== fields.tag.value) {
       const name = text(topic.label)
       const action = fields.tag.value ? t('更换场景为', 'Change topic to ') : t('按场景查看', 'Browse topic ')
-      const suggestion = element('button', action + t('「' + name + '」', '“' + name + '”'), 'catalog-suggest')
-      suggestion.type = 'button'
+      suggestion.textContent = action + t('「' + name + '」', '“' + name + '”')
       suggestion.insertAdjacentHTML('beforeend', I('right'))
       suggestion.onclick = () => change({ q: '', tag: topic.id })
-      active.append(suggestion)
-    }
-    active.hidden = !active.childElementCount
+      conditions.before(suggestion)
+    } else suggestion.remove()
   }
 
   function expand(open) {
     conditions.hidden = !open
     filters.setAttribute('aria-expanded', String(open))
-    if (taxonomy) showFilters()
     filters.focus({ preventScroll: true })
   }
   filters.onclick = () => expand(conditions.hidden)
   form.querySelector('.catalog-collapse').onclick = () => expand(false)
-  form.onkeydown = event => {
-    // Customizable selects dispatch the picker's Escape from the focused option.
-    if (event.key === 'Escape' && !conditions.hidden && !event.target.closest('select,input')) expand(false)
+  const policy = form.querySelector('.catalog-sort .icon')
+  const tip = policy.querySelector('.catalog-tip')
+  function placeTip(event) {
+    if (event.pointerType === 'touch') return
+    const space = policy.getBoundingClientRect().top - document.querySelector('.mast').getBoundingClientRect().bottom
+    tip.dataset.side = space < tip.offsetHeight + 6 ? 'below' : 'above'
   }
+  policy.addEventListener('pointerenter', placeTip)
+  policy.addEventListener('focus', placeTip)
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return
+    if (tip.dataset.side && policy.matches(':hover, :focus-visible')) {
+      delete tip.dataset.side
+      return
+    }
+    // Customizable selects dispatch the picker's Escape from the focused option.
+    if (form.contains(event.target) && !conditions.hidden && !event.target.closest('select,input')) expand(false)
+  })
 
   function offerRecovery(values) {
     const button = empty.querySelector('[data-reset]')
@@ -305,6 +428,7 @@ export async function browseApps(root, params, remember) {
     clearTimeout(timer)
     pending?.abort()
     const request = pending = new AbortController()
+    status.classList.remove('loaded')
     status.textContent = t('正在加载应用…', 'Loading apps…')
     empty.hidden = true
     more.disabled = true
@@ -321,6 +445,7 @@ export async function browseApps(root, params, remember) {
       }
       if (!after) showFilters()
       const values = Object.fromEntries(new FormData(form))
+      values.q = values.q.trim()
       const query = new URLSearchParams({ limit: '18' })
       for (const [key, value] of Object.entries(values)) {
         remember(key, value)
@@ -335,8 +460,8 @@ export async function browseApps(root, params, remember) {
       if (after) query.set('after', after)
       const data = await list(query, request.signal)
       if (request.signal.aborted) return
-      grid.append(...data.products.map(p => card(p, categories)))
-      syncLinks()
+      grid.append(...data.products.map(p => card(p, categories, values.platform === 'web')))
+      showView()
       next = data.next
       more.textContent = t('显示更多', 'Show more')
       more.parentElement.hidden = !next
@@ -345,6 +470,7 @@ export async function browseApps(root, params, remember) {
       if (shown) lastMatch = values
       else offerRecovery(values)
       status.textContent = t((next ? '已显示 ' : '共 ') + shown + ' 款', (next ? 'Showing ' : '') + shown + (shown === 1 ? ' app' : ' apps'))
+      status.classList.add('loaded')
       // Fragment navigation can finish before the directory has supplied the card.
       if (returnId && location.hash === '#' + returnId && document.activeElement === document.body) {
         const target = document.getElementById(returnId)
@@ -372,8 +498,20 @@ export async function browseApps(root, params, remember) {
   fields.q.oninput = fields.q.oncompositionend = event => {
     pending?.abort()
     more.disabled = true
+    suggestion.remove()
     clearTimeout(timer)
-    if (!event.isComposing) timer = setTimeout(() => update(), 200)
+    if (event.isComposing) return
+    // A language link can be followed before the debounced request updates the URL.
+    // Keep it current without rewriting browser history on every keystroke.
+    const word = fields.q.value.trim()
+    for (const link of document.querySelectorAll('[data-language]')) {
+      const dest = new URL(link.href)
+      if (word) dest.searchParams.set('q', word)
+      else dest.searchParams.delete('q')
+      link.href = dest.href
+    }
+    if (!word) update()
+    else timer = setTimeout(() => update(), 200)
   }
   form.onchange = event => {
     if (event.target.matches('select')) update()

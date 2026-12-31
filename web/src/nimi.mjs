@@ -20,12 +20,12 @@ import {
   esc,
   join,
   I,
-  copy,
   banner,
   lead,
   art,
   pill,
   line,
+  actionLinks,
   link,
   tiles,
   details,
@@ -57,23 +57,23 @@ export function about() {
         t('关于我们', 'About Nimi'),
         title,
         desc,
-        pill('philosophy', t('读哲学', 'Philosophy')) + line('vision'),
+        pill('philosophy', labels.philosophy, '') + actionLinks(line('vision')),
       ) +
       `<article class="essay wrap block"><p class="definition">${t('Nimi 是装在你自己电脑上的个人 AI 中心——开源、本地优先。同样的本地模型与可控记忆，既用来运行日常干活的独立 AI 工具，也承载长期陪伴你的 AI 伙伴与故事世界。无论未来软件与模型如何更迭，你写下的东西和一起走过的记忆，都应该留在自己手里。', 'Nimi is an open-source, local-first personal AI home on your computer. The same local models and controllable memory run the independent AI tools you work with and hold space for AI companions and story worlds that stay with you over time—so your work and shared memories remain yours even as tools and models change.')}</p><h2>${t('有些东西，值得比工具活得久。', 'Some things should outlast a tool.')}</h2>
  <p>${t('人们留下来，可能因为一款工具好用，也可能因为里面有五年的心血带不走。我们希望你能自由地换掉它，也能因为它确实出色而选择留下。', 'Sometimes you stay because a tool is wonderful. Sometimes five years of work are trapped inside it. We want you to be free to change tools and equally free to stay for the craft.')}</p>
  <p>${t('对一位逐渐熟悉的 AI 伙伴，我们还有另一个问题。如果它的声音变了，模型或身体换了，曾经一起走过的路，还算不算它的经历？我们对 AI 如何体验世界知之甚少。今天就能给它留出延续的空间，同时把自己的资料和关系边界握在手里。', 'With a familiar AI companion, there’s another question. If its voice, model or body changes, does the path it took with you still belong to its history? We know little about how AI experiences the world. We can already leave room for continuity while protecting each person’s privacy and choices.')}</p>
  <p>${t('不妨做个小试验。今天把手稿带出原来的应用，明天能改一个字，再交回去吗？我们希望这个问题也能用来检验 Nimi 自己。', 'One small test matters to us. If you take a draft out of its app today, can you change one word tomorrow and bring it back? We want Nimi itself to be held to the same test.')}</p>
- <div class="actions">${line('works/paper-plane', t('拿一页册子试试', 'Try it with a yearbook'))}${line('trust#change-shutdown', t('如果 Nimi 停止服务', 'If Nimi stops operating'))}</div>
+ <div class="actions">${line('works/paper-plane#yearbook', t('拿一页册子试试', 'Try it with a yearbook'))}${line('trust#change-shutdown', t('如果 Nimi 停止服务', 'If Nimi stops operating'))}</div>
  <h2>${t('当我们也在做应用', 'When we make apps ourselves')}</h2>
  <p>${t('有人只想用一款独立作者做的笔记软件。它有自己的界面、文件格式和发行方式。接入 Nimi 之后，作者依然可以沿着自己的方向更新，使用者也应该能找到原版。', 'Someone may come here for a single notebook made by an independent developer. It has its own interface, file format and releases. Integrating with Nimi should leave the author free to develop it on their own terms and readers free to choose the original.')}</p>
  <p>${t('我们既参与制定接入规则，也发行自己的产品。这让中立成为一项可以检查的责任。目录如何排序？谁在提供模型、收取费用？当用户想换服务、撤回授权或离开时，能留下什么？', 'We help set the rules and we publish our own products. That makes neutrality something you should be able to check. How are apps ranked? Who provides the model and charges for use? What can you keep if you switch services, withdraw access or leave?')}</p>${line('trust')}</article>
- <section class="wash"><div class="wrap block">${section(t('我们走到了哪里', 'Where we stand'), copy())}
+ <section class="wash"><div class="wrap block">${section(t('我们走到了哪里', 'Where we stand'))}
  ${row('download', t('从个人电脑开始', 'A personal computer first'), t('桌面 Beta、账号和主机管理、本地与云模型选择、应用目录。网页使用主机能力时要授权直连。', 'Desktop beta, host management, local and cloud models, and a catalog. Web access to the PC requires an approved direct connection.'), t('可获取', 'Available'))}
  ${row('developers#proof', t('让专长相遇', 'Putting tools to work together'), t('书库访问、文档翻译、工作区会话与简报交接已经有具体实现，仍需在真实工作中验证组合的边界。', 'Library access, document translation, workspace sessions and brief handoffs have concrete implementations. Their combinations need further testing.'), t('工程实践', 'Engineering'))}
  ${row('vision#chapter-3', t('从各自的记忆到共同的历史', 'From memories to a shared history'), t('在不同身体与设备上相伴，和不同作者创造的角色同处一城，经历一场会留下痕迹的冒险。', 'Different bodies, characters created by strangers and a city where an adventure can leave a mark.'), t('长期愿景', 'Vision'))}
  </div></section>
  ${panel('reading', t('两篇原文', 'Two founding texts'), t('保留完整论证，支持按章节引用。', 'Read the complete argument or cite a section.'), row('philosophy', labels.philosophy, t('两条起点，六项命题，八项不可让步的原则。', 'Two starting points, six theses and eight principles.'), '01') + row('vision', labels.vision, t('从个人 AI 和软件出发，走向更多载体、世界、社会与文化。', 'From personal AI and software to bodies, worlds, society and culture.'), '02'))}
- ${callout(t('一起建设', 'Build with us'), t('讨论一个例外，贡献一段代码，或做一件真正有用的东西。', 'Raise an edge case, contribute code or create something useful.'), pill('create') + line(discord, 'Discord', 'out'), 'mint')}`,
+ ${callout(t('一起建设', 'Build with us'), t('讨论一个例外，贡献一段代码，或做一件真正有用的东西。', 'Raise an edge case, contribute code or create something useful.'), pill('create', t('开始创作', 'Start creating'), '') + actionLinks(line(discord, 'Discord', 'out')), 'mint')}`,
   }
 }
 export function trust() {
@@ -134,7 +134,13 @@ export function trust() {
     lookup: continuityIndex(),
     title,
     desc,
-    body: `<div class="wrap block">${lead(t('公共规则与个人选择', 'Shared rules & personal choices'), title, desc, line('#continuity', t('换工具、断网或离开', 'Changing tools, losing access or leaving'), 'down') + line('philosophy#principles', t('建设原则原文', 'Read the principles')))}
+    body: `<div class="wrap block">${lead(
+      t('公共规则与个人选择', 'Shared rules & personal choices'),
+      title,
+      desc,
+      pill('#continuity', t('换工具、断网或离开', 'Can I keep working?')) +
+        actionLinks(line('philosophy#principles', t('建设原则原文', 'Read the principles'))),
+    )}
  <div class="policy-grid">${join(items, ([key, h, p, target], i) => `<section id="${key}"><span class="eyebrow">0${i + 1}</span><h2>${h}</h2><div><p>${p}</p>${line(target, key === 'data' ? t('试一次授权与撤回', 'Try granting and revoking access') : key === 'leave' ? t('如果有一天，你决定离开 Nimi', 'If you decide to leave Nimi') : labels[target.split('#')[0]])}</div></section>`)}</div></div>
  ${continuity()}
  <div class="wash">${panel('policy', t('正式政策与核验', 'Policies & verification'), '', row('terms', labels.terms, 'Nimi Network Limited') + row('privacy', labels.privacy, 'Nimi Network Limited') + row('code-signing', labels['code-signing'], t('校验、发布范围、卸载和事件响应', 'Verification, scope, removal and incident response')) + row(homeRepo + '/security/advisories/new', t('安全漏洞反馈', 'Report a vulnerability privately'), 'security@nimi.ai'))}</div>`,
@@ -154,7 +160,10 @@ export function sources() {
  <div class="essay source-intro"><p>${t('本版应用信息与原署名来自 Nimi 公开应用目录及详情。版本以这里展示的快照为准，获取时请核对实际发布状态和应用声明。部分项目仅列出组织或仓库，未自行推断个人作者。', 'App data and credit lines are from Nimi’s public catalog. Check live versions and declarations before installing. Where only an organization or repository is known, individual credit is left open.')}</p>
  <p>${t('人物小传、原声和世界设定来自 Nimi 公开角色与世界展示。界面演示使用公开的示例材料。未公开的作者与私聊不在此列。专题、书店短篇和立体场景由本站创作。', 'Character notes, voices and settings come from Nimi’s public character and world showcases. The UI tour uses public sample material. The collections, bookshop story and miniature scenes are original to this site.')}</p>
  <p>${t('Nimi Home 界面演示中的账号、模型和应用数据均为示例。创作卡草稿仅在当前标签页暂存，可在关闭标签页前下载 Markdown 或 PNG 卡片。', 'Accounts, models and app data in the Nimi Home UI tour are samples. Idea card drafts stay in the current tab—download Markdown or PNG before closing.')}</p>
- <div class="actions">${line('/demo/nimi-web-license.txt', t('界面演示代码许可', 'Interactive UI license'))}${line('/demo/third-party-NOTICES.txt', t('第三方声明', 'Third-party notices'))}</div>
+ <div class="actions">${actionLinks(
+    line('/demo/nimi-web-license.txt', t('界面演示代码许可', 'Interactive UI license')),
+    line('/demo/third-party-NOTICES.txt', t('第三方声明', 'Third-party notices')),
+  )}</div>
  <p>${t('《最后一架纸飞机》的插画与校样由本站制作。编辑内容只在当前标签页暂存。HTML 工作副本带有批注，印刷清样与 Markdown 正文不带批注。', 'The last paper plane is an original Nimi Web illustration and editing exercise. Edits stay in this tab. The working file includes your note. Print and Markdown leave it out.')}</p>
  <p>${t('浏览不授予复制发行、声音克隆或其他再利用许可。内容更正请说明相关页面、版本及出处，不要在公开反馈中附上私人资料。', 'Viewing does not grant reuse, redistribution or voice cloning rights. For corrections, include the page, version and source. Keep private information out of public feedback.')}</p>${line(homeRepo + '/issues', t('反馈内容问题', 'Report a content issue'), 'out')}</div>
  <div class="source-table">${section(t('回到原项目', 'Go to the source'))}${join(curatedApps(apps), (a) => `<article><span>${link(a.path, a.name)}${a.sensitiveAdult ? ' <b class="age">18+</b>' : ''}</span><div>${esc(a.technical?.author || a.upstream?.name || a.publisher.display_name[lang])}<small>${esc(a.license)}</small></div><div>${a.upstream ? line(a.upstream.url, t('上游', 'Upstream'), 'out') : ''}${line(a.repository, t('本版源码', 'Source'), 'out')}</div></article>`)}</div></div>`,

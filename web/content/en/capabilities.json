@@ -3,21 +3,21 @@
     "name": "Multimodal writing",
     "body": "Write, summarize or answer questions. Compatible apps and models can work with images, audio, video or PDFs, use reasoning, return structured data and call tools.",
     "examples": [
-      "Ask a model to read a product manual and list dimensions and weights for each model in JSON."
+      "Describe the glaze and handle in a caption for a photo of an orange mug."
     ]
   },
   "text.embed": {
     "name": "Embeddings",
     "body": "Encode text or supported images for semantic search. Searching across formats requires a shared embedding space. Switching models may require reindexing.",
     "examples": [
-      "Search for “harbor at dusk” to find untagged sunset photos."
+      "Search four notes for a way to capture detail in backlit waves."
     ]
   },
   "text.decide": {
     "name": "Decisions & ratings",
     "body": "Ask multiple choice, yes/no or rating questions in one request. Some models can also assess images, audio, video or PDFs.",
     "examples": [
-      "Give the model an article and a rubric to rate relevance, quality of evidence and reading difficulty."
+      "Check how well an owner review and a product guide answer a laptop question."
     ],
     "localSetup": "Local decisions use a compatible Laya checkpoint and runtime. Available questions and inputs depend on the setup."
   },
@@ -25,7 +25,7 @@
     "name": "Language analysis",
     "body": "Identify tokens, parts of speech, dependencies and sentence boundaries locally. Eight languages are available with the corresponding language packs.",
     "examples": [
-      "Find sentence boundaries in a transcript so a subtitle editor can place line breaks."
+      "Split a station announcement into subtitles without breaking a sentence."
     ],
     "localSetup": "Local spaCy pipelines cover Chinese, English, Japanese, German, French, Spanish, Italian and Russian."
   },
@@ -33,7 +33,7 @@
     "name": "Search reranking",
     "body": "Rank candidate passages by relevance to a query. Compatible models can also rank a batch of images.",
     "examples": [
-      "Move the refund deadline ahead of less relevant sections of a ferry timetable."
+      "Look up the last time to get a full ferry refund and bring the deadline to the top."
     ],
     "localSetup": "Run a compatible GGUF reranker such as BGE with llama.cpp. Check image support separately."
   },
@@ -41,7 +41,7 @@
     "name": "Document OCR",
     "body": "Read a page image in order and keep the position, line and block of each word.",
     "examples": [
-      "Find a word in a scan and highlight its position on the page."
+      "Find “tide” in a scanned report and check its position on the page."
     ],
     "localSetup": "Prepare a local OCR engine and language data. The app handles multi-page documents one page at a time."
   },
@@ -49,7 +49,7 @@
     "name": "Page layout",
     "body": "Locate and label regions such as headings, paragraphs and tables on a page image.",
     "examples": [
-      "Locate a table in a two-column report before reading the text inside it."
+      "Isolate the table in a tide report and check that the box includes its last row."
     ],
     "localSetup": "Prepare a local document layout model and its runtime. Region types depend on the selected model."
   },
@@ -57,21 +57,21 @@
     "name": "Image creation",
     "body": "Generate images from text. Models with reference or mask support can change a composition or edit a selected region.",
     "examples": [
-      "Mask a ceramic mug to change its color while keeping the rest of the scene."
+      "Use a blue mug as a reference for an orange one and compare the window light."
     ]
   },
   "image.upscale": {
     "name": "Image upscaling",
     "body": "Increase the resolution of photos or illustrations. Scale and hardware requirements vary by model. New detail is estimated.",
     "examples": [
-      "Use a 4× model to enlarge a 1,024-pixel illustration to 4,096 pixels and inspect the edges."
+      "Inspect the rim and glaze at a larger size. The demo compares a low-res copy with the sharp original."
     ]
   },
   "image.face_swap": {
     "name": "Image face swap",
     "body": "Blend a reference face into a target image. Use portraits you have permission to edit.",
     "examples": [
-      "Preview a character look with an actor’s permission."
+      "Blend an authorized portrait into a coastal station scene and inspect the lighting."
     ],
     "localSetup": "Prepare face detection and swap models locally, a reference portrait and a target image."
   },
@@ -79,28 +79,28 @@
     "name": "Normal maps",
     "body": "Estimate surface directions from a texture photo and export an aligned normal map for lighting in 3D software.",
     "examples": [
-      "Generate an OpenGL or DirectX normal map for a brick wall and inspect it under side lighting."
+      "Make a normal map for a brick wall and move the light to inspect the mortar."
     ]
   },
   "vision.locate": {
     "name": "Object location",
     "body": "Describe an object and locate it in an image with points or bounding boxes.",
     "examples": [
-      "Find the mug in a desk photo and mark its position."
+      "Locate a blue mug, glasses and a notebook in a desk photo."
     ]
   },
   "vision.hand_landmarks": {
     "name": "Hand landmarks",
     "body": "Locate joints and fingertips in a still image and return landmarks in anatomical order.",
     "examples": [
-      "Overlay landmarks on a reference photo to sketch a hand pose."
+      "Check the fingertips and joints in a hand pose guide for a storyboard."
     ]
   },
   "vision.head_reconstruct": {
     "name": "3D head reconstruction",
     "body": "Build a rigged 3D head from one authorized portrait. The GLB includes joints, materials and 68 facial expression targets.",
     "examples": [
-      "Import the head into a compatible 3D app to adjust gaze and smile."
+      "Turn a head reconstructed from an authorized portrait and adjust its gaze and smile."
     ],
     "localSetup": "The current local implementation runs on Windows x64 CPU. Use a single-person JPEG or PNG. The listed GNM components work together."
   },
@@ -108,7 +108,7 @@
     "name": "Facial motion tracking",
     "body": "Extract 68 facial expression weights, head rotation and gaze from a single performer’s video with permission. The JSON track can drive a compatible character.",
     "examples": [
-      "Transfer blinks and smiles to a character. Frames without a tracked face keep their timestamps."
+      "Scrub a performance and check how blinks and head turns transfer to another face."
     ],
     "localSetup": "The current local implementation requires Windows x64 and an NVIDIA GPU. Use H.264 MP4 up to 300 frames, subject to frame and total pixel limits. The GNM components work together."
   },
@@ -116,21 +116,21 @@
     "name": "Video generation",
     "body": "Create clips from a prompt, reference images or first and last frames. Some models also accept audio or source video.",
     "examples": [
-      "Set the first and last frames of a shot showing a paper boat drifting across water."
+      "Animate a still of a paper boat and step through its turn on the water."
     ]
   },
   "video.upscale": {
     "name": "Video upscaling",
     "body": "Increase video resolution while preserving framing and timing. Available scales and target resolutions depend on the local model or cloud service.",
     "examples": [
-      "Enlarge an older clip and check texture, flicker and audio sync."
+      "Enlarge a paper boat clip and compare folds and ripples frame by frame."
     ]
   },
   "video.face_swap": {
     "name": "Video face swap",
     "body": "Apply an authorized reference face to a video file or process live frames in compatible apps.",
     "examples": [
-      "Compare expression and gaze in frames from the same performance."
+      "Compare lip movement as two prepared portraits deliver the same forecast."
     ],
     "localSetup": "Prepare local face swap models. Live processing also depends on the app’s frame input and device performance."
   },
@@ -138,42 +138,42 @@
     "name": "Portrait animation",
     "body": "Animate an authorized portrait with speech. Compatible services can also voice a script or follow timed action cues.",
     "examples": [
-      "Pair a portrait with narration and cue a nod during the greeting."
+      "Animate an authorized portrait with a recorded forecast and check the lip movement."
     ]
   },
   "video.transform": {
     "name": "Video editing",
     "body": "Keep the source motion and timing while changing style, trying on clothes, replacing a subject or background, or syncing lips. Live modes and operations vary by service.",
     "examples": [
-      "Change an interview backdrop or sync authorized footage with new dialogue."
+      "Edit a portrait clip and compare a coastal backdrop with a mosaic effect."
     ]
   },
   "audio.synthesize": {
     "name": "Text to speech",
     "body": "Turn text into speech. Voices, speed, expression and timing controls vary by model.",
     "examples": [
-      "Compare voices reading the same lines to cast an audiobook narrator."
+      "Cast a narrator by listening to different voices read short lines."
     ]
   },
   "audio.transcribe": {
     "name": "Transcription",
     "body": "Transcribe recordings. Compatible setups provide segment or word timings, distinguish speakers and may accept a speaker count.",
     "examples": [
-      "Group interview turns by speaker and jump to a timestamp. Speaker labels apply within this recording."
+      "Transcribe a forecast and replay the line about wind gusts to check the numbers."
     ]
   },
   "voice.create": {
     "name": "Voice creation",
     "body": "Design a voice from a description or create one from a recording with permission. Saving and reuse depend on the app, service and permissions.",
     "examples": [
-      "Describe a narrator’s voice and test a line in a compatible speech tool."
+      "Prepare a voice for a trail guide. The demo compares two lines from one recording without cloning it."
     ]
   },
   "audio.speaker.embed": {
     "name": "Speaker embeddings",
     "body": "Extract voice features from a short clip. Apps can compare clips in the same embedding space to organize recordings.",
     "examples": [
-      "Find similar voices in authorized interviews. Similarity cannot verify identity."
+      "Compare the opening and closing voices to review speaker labels in a recording."
     ],
     "localSetup": "Prepare a local speaker encoder. The app handles grouping and storage."
   },
@@ -181,49 +181,49 @@
     "name": "Live conversation",
     "body": "Exchange speech and text and interrupt a reply. Some services also return live avatar video. Latency depends on the model, device and network.",
     "examples": [
-      "Interrupt a spoken reply and ask for a simpler explanation."
+      "Interrupt a companion mid-sentence. The demo plays prerecorded speech."
     ]
   },
   "music.generate": {
     "name": "Music generation",
     "body": "Describe a mood, style and instruments to generate music. Some models accept lyrics, duration or reference audio.",
     "examples": [
-      "Sketch an upbeat instrumental cue and edit it to fit a scene."
+      "Choose a soundtrack by comparing light jazz with solo piano."
     ]
   },
   "music.transcribe": {
     "name": "Music transcription",
     "body": "Estimate notes, melody or chords from audio. MIDI, ABC notation and timeline support depend on the task and model. Review the result by ear.",
     "examples": [
-      "Turn a piano practice recording into MIDI notes and check their timing against the original."
+      "Transcribe a piano recording and replay individual notes to check their timing."
     ]
   },
   "audio.separate": {
     "name": "Source separation",
     "body": "Separate vocals and backing by default. Request extra instrument tracks from a compatible model to get available stems such as drums and bass.",
     "examples": [
-      "Keep the backing track and edit the vocals separately when dubbing a clip."
+      "Isolate the weather presenter’s voice and listen for any remaining music."
     ]
   },
   "audio.voice.convert": {
     "name": "Singing voice conversion",
     "body": "Apply an authorized target voice to a vocal take while retaining melody, phrasing and timing. Pitch can be adjusted.",
     "examples": [
-      "Compare an a cappella take in an authorized voice at different pitches."
+      "Compare a converted vocal at the original pitch and two semitones up or down."
     ]
   },
   "audio.sound_effect.generate": {
     "name": "Sound effects",
     "body": "Describe a sound and its duration to generate an effect with a compatible cloud model.",
     "examples": [
-      "Create a distant bell or a short rain shower for a shot of a pier."
+      "Create a pier bell sound and check that it fades before the shot ends."
     ]
   },
   "world.generate": {
     "name": "3D world generation",
     "body": "Create spatial assets from a scene description or reference image for use in compatible 3D tools. Persistent worlds also need app-managed state.",
     "examples": [
-      "Design a lighthouse island and inspect its layout from several viewpoints in a 3D viewer."
+      "Check a lighthouse island from different angles and at dusk. The demo uses a scene built in code."
     ]
   }
 }

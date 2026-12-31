@@ -332,29 +332,16 @@ footer .logo img {
   .intro {
     padding-bottom: 3.75vw;
   }
-  .intro small {
-    font-size: max(11px, 1.16vw);
-  }
-  .intro .pill {
-    min-height: 48px;
-  }
 }
 @media (min-width: 761px) and (max-width: 960px) and (min-aspect-ratio: 5/6) {
   #coast {
     min-height: max(560px, 64vw);
-  }
-  .intro .pill {
-    font-size: 14px;
-    padding-inline: 1.16em;
   }
   .intro p {
     font-size: 1.62vw;
   }
   .intro {
     padding-bottom: 5vw;
-  }
-  .intro small {
-    font-size: 11px;
   }
   .flock {
     left: 45%;
@@ -414,17 +401,7 @@ footer .logo img {
     margin: 1.68em auto 1.35em;
   }
   .intro .actions {
-    gap: 10px;
     justify-content: center;
-  }
-  .intro .pill {
-    font-size: 15px;
-    min-height: 46px;
-    padding: 0 1.29em;
-  }
-  .intro small {
-    font-size: clamp(10px, 2.8vw, 14px);
-    margin-top: 1em;
   }
   .land {
     position: relative;
@@ -473,10 +450,6 @@ footer .logo img {
   .logo {
     font-size: 24px;
   }
-  .intro .pill {
-    font-size: 14px;
-    padding: 0 1em;
-  }
   .intro p {
     font-size: 14px;
   }
@@ -492,13 +465,13 @@ footer .logo img {
 #coast .actions {
   margin-top: 0;
 }
-#coast .pill {
-  min-height: clamp(52px, 4.45vw, 72px);
-  font-size: clamp(16px, 1.28vw, 22px);
-}
 #coast .intro small {
-  margin-top: 1.25em;
-  font-size: clamp(12px, 0.96vw, 16px);
+  margin-top: 1em;
+  font-size: clamp(13px, 0.96vw, 16px);
+  font-weight: inherit;
+}
+.front:not(.night) #coast .intro small {
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
 }
 :lang(en) #coast h1 {
   font-size: min(6vw, 105px);
@@ -518,19 +491,7 @@ footer .logo img {
   max-width: 35.5vw;
   margin-block: 1.75em 1.6em;
 }
-@media (max-width: 1050px) {
-  #coast .intro small {
-    font-size: max(11px, 1.12vw);
-  }
-  #coast .pill {
-    min-height: 46px;
-    font-size: 15px;
-  }
-}
 @media (max-width: 760px), (max-width: 1050px) and (max-aspect-ratio: 5/6) {
-  #coast .intro small {
-    font-size: clamp(10px, 2.8vw, 14px);
-  }
   :lang(en) #coast h1 {
     font-size: min(12.25vw, 86px);
   }
@@ -541,18 +502,13 @@ footer .logo img {
     margin: 1.5em auto 1.3em;
   }
 }
-@media (max-width: 360px) {
-  #coast .pill {
-    font-size: 14px;
-  }
-}
 @media (max-width: 740px) {
-  .intro .actions .to-desktop {
+  .intro .to-desktop {
     display: none;
   }
 }
-@media (min-width: 741px) {
-  .intro .actions .to-web {
+@media not all and (max-width: 740px) {
+  .intro .to-web {
     display: none;
   }
 }

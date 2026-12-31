@@ -25,7 +25,7 @@ function card(p) {
     has_storefront: p.has_storefront, blocked: p.blocked, pc_targets: p.pc_targets,
     sensitive_adult: p.sensitiveAdult, pc_target_releases: p.pc_target_releases,
     media: { icon: localImage(p.slug, 'icon'), capsule_wide: localImage(p.slug, 'art') },
-    web: p.canOpenWeb ? { ...p.web, access_mode: p.webInfo.access } : null,
+    web: p.canOpenWeb ? { ...p.web, access_mode: p.webInfo.access, mode: p.webInfo.mode } : null,
   }
 }
 export function previewDirectory(url) {
@@ -92,7 +92,6 @@ export function previewProduct(lang, slug) {
   const initial = JSON.stringify({ slug, name: p.name, app_id: p.app_id, web: card(p).web }).replaceAll('<', '\\u003c')
   return read('dist/_storefront/' + lang + '.tpl')
     .replaceAll('apps/product', () => 'apps/' + slug)
-    .replace(/<p class="note" data-store="web-note">[^<]+<\/p>/, tag => p.canOpenWeb ? tag : '')
     .replace(/<title>.*?<\/title>/, () => '<title>' + esc(p.name) + ' | Nimi</title>')
     .replace(/<a ([^>]*?)data-store="(\w+)"([^>]*)>(.*?)<\/a>/gs, (_, before, key, after, body) => {
       if (!links[key]) return ''

@@ -1,5 +1,5 @@
 import { apps, caps, curatedApps, sampleVersions, t, url, docs } from './data.mjs'
-import { esc, pill, thumb, img, line, join, copy, I } from './view.mjs'
+import { esc, thumb, img, line, join, I } from './view.mjs'
 
 // Only desktop declarations. Web slots can have different roles, versions and access rules.
 export function reuse() {
@@ -33,9 +33,8 @@ export function reuse() {
     <h2>${t('装第二款软件，<br>还要重新配模型吗？', 'Will your next app need a new model?')}</h2>
     <p>${t('任选两款桌面应用，看看配好第一款的模型后，打开第二款还能省下哪些重复准备。', 'Pick two desktop apps to see which models carry over once the first app is ready.')}</p>
     <p>${t('同一台电脑上，相容的本地模型不用重复下载；已经连好的云端服务也能直接选用，不用再到处填密钥。', 'Compatible local models stay ready without a second download, and existing cloud connections can be reused without retyping keys.')}</p>
-    <div class="actions"><a class="pill" hidden>${t('下载 Nimi Home', 'Download Nimi Home')}${I('download')}</a>
-    ${copy(t('复制这组选择', 'Copy this pair'), 'reuse')}</div>
-    ${line(docs + 'guide/second-app', t('读书和写笔记的完整练习', 'Reading and writing tutorial'))}</div>
+    <div class="actions"><a class="pill" hidden>${t('下载 Nimi Home', 'Download Nimi Home')}</a></div>
+    ${line(docs + 'guide/second-app', t('查看共用模型的操作指南', 'Guide to using one model across apps'))}</div>
     <div class="duet-pad" hidden>
       <p data-unlisted hidden role="status"></p>
       <div class="duet-head"><b>${t('看看两款软件怎样共用模型', 'See how two apps share a model')}</b>${img('/art/plug.webp')}</div>

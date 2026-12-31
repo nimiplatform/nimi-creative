@@ -32,7 +32,7 @@ try {
     )
     await p.goto(root + '/zh/create/?tab=story#draft')
     await p.locator('[data-pane=story] input').fill('留在纸上的小雨')
-    await p.getByText(/无法暂存/).waitFor()
+    await p.locator('.workshop').getByText(/无法暂存/).waitFor()
     const [d] = await Promise.all([
       p.waitForEvent('download'),
       p.locator('[data-pane=story] [type=submit]').tap(),
@@ -40,6 +40,14 @@ try {
     const body = await fs.readFile(await d.path(), 'utf8')
     assert.ok(body.includes('留在纸上的小雨'))
     assert.ok(!decodeURIComponent(p.url()).includes('小雨'))
+    await p.locator('#write-body').fill('还可以带走这句。')
+    await p.locator('#write-note').fill('便签留在本页')
+    assert.match(await p.locator('#write-save').innerText(), /无法暂存/)
+    const [text] = await Promise.all([
+      p.waitForEvent('download'),
+      p.locator('[data-save-text]').tap(),
+    ])
+    assert.equal(await fs.readFile(await text.path(), 'utf8'), '还可以带走这句。')
   })
   await example('unavailable-preview', async (p) => {
     await p.goto(root + '/zh/home/?try=missing')
@@ -59,7 +67,8 @@ try {
     await p.route('**/exhibits/readers-*.js', (route) => route.abort(), { times: 1 })
     await p.goto(root + '/en/developers/#readers')
     await p.locator('[data-exhibit=readers] a').tap()
-    await p.locator('[data-dual-a-summarize]').waitFor()
+    await p.getByRole('button', { name: 'Add note', exact: true }).tap()
+    await p.getByRole('textbox', { name: 'My note' }).waitFor()
   })
   await example('clipboard-denied-and-reset', async (p) => {
     await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))

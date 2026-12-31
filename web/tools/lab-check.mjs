@@ -5,11 +5,89 @@ import assert from 'node:assert/strict'
 const base = process.env.BASE_URL || 'http://localhost:4414'
 const { capabilities } = JSON.parse(await fs.readFile('engine/preview-map.json'))
 const groups = JSON.parse(await fs.readFile('content/capability-groups.json'))
+const { slugs } = JSON.parse(await fs.readFile('content/revision.json'))
+const catalog = await Promise.all(
+  slugs.map(async (slug) => JSON.parse(await fs.readFile('content/apps/' + slug + '.json'))),
+)
+
+// A valid demo can still send a visitor to an unrelated app, or offer an empty catalog.
+// Follow both links from the catalog dialog and compare the results to the published declarations.
+async function checkDestinations(page, lang) {
+  const preview = page.locator('.preview-dialog')
+  const search = page.locator('#list [name=q]')
+  const inspect = async (link, check) => {
+    await link.click()
+    await check(page)
+    await page.goBack({ waitUntil: 'domcontentloaded' })
+    await preview.waitFor()
+  }
+  let linked = 0
+  for (const id of Object.keys(capabilities)) {
+    const row = page.locator('[data-item][id="' + id + '"]')
+    const declared = catalog.filter((app) => app.capabilities.includes(id)).map((a) => a.slug).sort()
+    await search.fill(id)
+    await page.waitForURL((url) => url.searchParams.get('q') === id && !url.searchParams.has('try'))
+    await row.locator('[data-try]').click()
+    await preview.frameLocator('iframe').locator('[data-sample="' + id + '"]').waitFor()
+    const app = preview.locator('[data-task-app]')
+    const list = preview.locator('[data-detail]')
+    assert.equal(await list.isVisible(), !!declared.length, id)
+    assert.equal(await app.isVisible(), !!(await row.locator('.cap-app').count()), id)
+    if (await app.isVisible()) {
+      const href = await row.locator('.cap-app').getAttribute('href')
+      assert.equal(new URL(await app.getAttribute('href'), base).href, new URL(href, base).href, id)
+      assert.ok(declared.some((slug) => href === '/' + lang + '/apps/' + slug + '/'), id)
+      const name = await row.locator('.cap-app strong').innerText()
+      await inspect(app, async (target) => {
+        await target.waitForURL(base + href)
+        await target.getByRole('heading', { level: 1 }).filter({ hasText: name }).waitFor()
+      })
+    }
+    if (declared.length) {
+      await inspect(list, async (target) => {
+        await target.waitForURL(base + '/' + lang + '/apps/?cap=' + id + '#browse')
+        const cards = target.locator('.app-grid .app-card')
+        await cards.first().waitFor()
+        const more = target.locator('[data-load-page]')
+        while (await more.isVisible()) {
+          const count = await cards.count()
+          await more.click()
+          await cards.nth(count).waitFor()
+        }
+        assert.deepEqual(await cards.evaluateAll((all) => all.map((e) => e.dataset.id).sort()), declared, id)
+      })
+      linked++
+    } else {
+      assert.equal(await app.isVisible(), false, id)
+      assert.match(await preview.locator('.stage-hint').innerText(), /暂无应用声明|No listed app/, id)
+    }
+    await preview.locator('[data-back-to-list]').click()
+    await page.waitForURL((url) => !url.searchParams.has('try'))
+    await preview.waitFor({ state: 'hidden' })
+    assert.equal(await search.inputValue(), id)
+  }
+  console.log(lang, linked, 'linked and', Object.keys(capabilities).length - linked, 'unlinked catalog demos')
+}
 const folder = 'output/lab'
 await fs.mkdir(folder, { recursive: true })
 const b = await chromium.launch({ executablePath: process.env.EXE })
 const records = []
 try {
+  await Promise.all(['zh', 'en'].map(async (lang) => {
+    const page = await b.newPage({
+      viewport: { width: lang === 'zh' ? 1360 : 390, height: 900 },
+      reducedMotion: 'reduce',
+    })
+    page.setDefaultTimeout(7000)
+    try {
+      await page.goto(base + '/' + lang + '/platform/')
+      await page.locator('a[href="/' + lang + '/capabilities/#list"]').click()
+      await page.waitForURL(base + '/' + lang + '/capabilities/#list')
+      await checkDestinations(page, lang)
+    } finally {
+      await page.close()
+    }
+  }))
   await Promise.all(
     [
       ['zh', 778, 470],
@@ -72,16 +150,23 @@ try {
       await p.goto(base + '/' + lang + '/platform/#lab')
       const lab = p.locator('[data-lab]')
       const frame = lab.frameLocator('iframe')
+      const details = lab.locator('[data-lab-link]')
+      const apps = lab.locator('[data-lab-apps]')
       for (const group of groups) {
         await lab.locator('[data-cap-tab="' + group.id + '"]').click()
         for (const id of group.keys) {
           await lab.locator('[data-sample-key="' + id + '"]').click()
           await frame.locator('[data-sample="' + id + '"]').waitFor()
           assert.equal(new URL(p.url()).searchParams.get('sample'), id)
+          assert.equal(await details.getAttribute('href'), '/' + lang + '/capabilities/#' + id)
+          const hasApps = await apps.isVisible()
+          if (hasApps)
+            assert.equal(await apps.getAttribute('href'), '/' + lang + '/apps/?cap=' + id + '#browse')
           await exerciseSample(lab, id)
           await lab.locator('[data-option="' + id + '"]').click()
           const drawer = p.locator('#model-drawer[open]')
           assert.equal(await drawer.locator('code').innerText(), id)
+          assert.equal(hasApps, await drawer.locator('[data-model-apps]').isVisible(), id)
           assert.doesNotMatch(await drawer.innerText(), /(?:本地模型|Local models) 0\b/)
           if (id === 'text.rerank' || id === 'text.decide') {
             assert.match(await drawer.locator('.model-hint').innerText(), /Laya|llama\.cpp/)
@@ -96,6 +181,20 @@ try {
           )
         }
       }
+      // A matching hash alone doesn't mean the browser reached a collapsed catalog entry.
+      await p.emulateMedia({ reducedMotion: 'no-preference' })
+      await lab.locator('[data-cap-tab="vision"]').click()
+      await lab.locator('[data-sample-key="vision.head_reconstruct"]').click()
+      await details.click()
+      await p.waitForURL(base + '/' + lang + '/capabilities/#vision.head_reconstruct')
+      await p.evaluate(() => document.fonts.ready)
+      const heading = p.locator('.capabilities article:target h2')
+      const box = await heading.boundingBox()
+      const mast = await p.locator('.mast').boundingBox()
+      assert.ok(
+        box && box.y >= mast.y + mast.height && box.y + box.height <= p.viewportSize().height,
+        'Expected the selected capability below the navigation, got ' + JSON.stringify(box),
+      )
       assert.deepEqual(errors, [])
     } finally {
       await p.close()

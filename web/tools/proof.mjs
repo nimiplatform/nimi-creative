@@ -117,7 +117,7 @@ try {
           ),
         )
         if (name === 'island') await page.locator('[data-weather]').waitFor()
-        if (name === 'readers') await page.locator('[data-dual-a-summarize]').waitFor()
+        if (name === 'readers') await page.locator('#readers .rw-ai button').first().waitFor()
         if (name === 'options') await page.locator('[data-option="text.embed"]').first().click()
         if (name === 'consent') {
           await page.locator('[data-grant]').click()

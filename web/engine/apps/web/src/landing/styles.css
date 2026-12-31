@@ -109,9 +109,10 @@ body {
  * and hero-demo-static.tsx are pre-compensated (rendered height / 0.85).
  * Browsers without zoom support render the mockup at natural size. */
 .hero-demo-frame {
-  zoom: 0.85;
+  --demo-frame-zoom: 0.85;
+  zoom: var(--demo-frame-zoom);
   overflow: hidden;
-  border-radius: calc(var(--radius-window) / 0.85);
+  border-radius: calc(var(--radius-window) / var(--demo-frame-zoom));
   border: 1px solid rgba(15, 23, 42, 0.08);
   background: var(--nimi-app-background, #f5f7fa);
   box-shadow: var(--shadow-window);

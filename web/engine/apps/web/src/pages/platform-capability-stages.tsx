@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import FilmStage from '../../../../preview/media/film';
 import embeddings from '../../../../preview/analysis/text-embeddings.json';
-import choices from '../../../../preview/analysis/text-choices.json';
+import { createJevSearchPreviewContent } from '../landing/content/landing-content.third-party.js';
+import { jevSearchMessagesZh } from '../landing/content/app-preview-copy/jevSearch.zh.js';
+import { jevSearchMessagesEn } from '../landing/content/app-preview-copy/jevSearch.en.js';
+import { createPreviewTranslate } from '../landing/i18n/preview-messages.js';
 import '../../../../preview/analysis/analysis.css';
 import '../../../../preview/analysis/text.css';
 import {
@@ -343,20 +346,24 @@ function TextEmbedStage({ locale }: { locale: LandingLocale }) {
   );
 }
 
-// Qwen3-4B-Instruct-2507. Normalize the first-token probabilities over A/B/C only.
+// Use the same authored result sets and independent relevance ratings as the Jev Search tour.
 function TextDecideStage({ locale }: { locale: LandingLocale }) {
   const zh = locale === 'zh';
-  const [scenario, setScenario] = useState(0);
+  const [scenario, setScenario] = useState(1);
   const [vote, setVote] = useState<number>();
-  const { cases, options } = choices[locale];
-  const current = cases[scenario]!;
-  const model = current.scores.indexOf(Math.max(...current.scores));
+  const { examples, results } = createJevSearchPreviewContent(
+    createPreviewTranslate(zh ? jevSearchMessagesZh : jevSearchMessagesEn),
+  );
+  const topics = zh ? ['Rust', '笔记本', '论文'] : ['Rust', 'Laptops', 'Papers'];
+  const options = results.filter((result) => result.example === scenario).reverse();
+  const best = Math.max(...options.map((result) => result.relevance));
+  const picked = vote === undefined ? undefined : options[vote];
   return (
     <div className="na nt-choice">
       <div className="na-top">
-        <small>Qwen3-4B · {zh ? '票据整理' : 'Receipt sorting'}</small>
-        <div className="na-tabs" role="group" aria-label={zh ? '换个场景' : 'Switch scenario'}>
-          {cases.map((c, i) => (
+        <small>Jev Search · {zh ? '相关性评分示例' : 'Sample relevance ratings'}</small>
+        <div className="na-tabs" role="group" aria-label={zh ? '切换搜索问题' : 'Search topic'}>
+          {topics.map((topic, i) => (
             <button
               key={i}
               aria-pressed={i === scenario}
@@ -365,41 +372,36 @@ function TextDecideStage({ locale }: { locale: LandingLocale }) {
                 setVote(undefined);
               }}
             >
-              {c.label}
+              {topic}
             </button>
           ))}
         </div>
       </div>
-      <h2>{current.text}</h2>
+      <h2>{examples[scenario]}</h2>
       <div className="nt-options">
         {options.map((option, i) => {
-          const score = current.scores[i]!;
           return (
-            <button key={i} aria-pressed={i === vote} data-best={i === model} onClick={() => setVote(i)}>
+            <button key={option.title} aria-pressed={i === vote}
+              data-best={!!picked && option.relevance === best} onClick={() => setVote(i)}>
               <b>{'ABC'[i]}</b>
-              <span>{option}</span>
-              <code title={score.toPrecision(5)}>
-                {score > 0.999 ? '>99.9' : score < 0.001 ? '<0.1' : (100 * score).toFixed(1)}%
-              </code>
+              <span><small>{option.source} · {option.url}</small>{option.title}</span>
+              {picked && <code>{option.relevance}%</code>}
             </button>
           );
         })}
       </div>
       <output>
-        <strong>
-          <Check size={16} />
-          {zh ? '模型选择' : 'Model choice'} {'ABC'[model]}
-        </strong>
-        {vote === undefined
-          ? zh
-            ? '选一项，比较你的判断。'
-            : 'Choose an option to compare.'
-          : (zh ? '你的选择' : 'Your choice') + ' ' + 'ABC'[vote]}
+        {picked ? (
+          <>
+            <strong><Check size={16} />{zh ? '你选了' : 'You chose'} {'ABC'[vote!]} · {picked.relevance}%</strong>
+            <span>{picked.description}</span>
+          </>
+        ) : (zh ? '你会先读哪条？选一条，查看每条结果的相关度。' : 'Which would you read first? Pick a result to see the ratings.')}
       </output>
       <small>
         {zh
-          ? '百分比是三个答案之间的相对权重，不代表正确率。'
-          : 'Percentages show relative weight across A, B and C, not accuracy.'}
+          ? '每条结果单独评分。分数来自应用演示，未发起搜索或模型调用。'
+          : 'Each result has its own preset rating. This demo runs no live search or model.'}
       </small>
     </div>
   );

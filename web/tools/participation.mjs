@@ -13,6 +13,44 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     assert.ok(item)
     return fs.readFile(await item.path())
   }
+  await test('home-entries', async () => {
+    for (const lang of ['zh', 'en']) {
+      await go(lang + '/home/')
+      const hero = p.locator('#real-home')
+      const actions = hero.locator('.actions a')
+      const destinations = await actions.evaluateAll((links) => links.map((a) => a.getAttribute('href')))
+      assert.deepEqual(destinations, ['/' + lang + '/download/', '#desktop'])
+      const login = hero.locator('a[href*="/account"]')
+      assert.ok(await login.isVisible())
+      assert.equal(await login.getAttribute('href'), await p.locator('.head-login').getAttribute('href'))
+
+      // Measure the actual click landing before any scroll into the demo frame.
+      await press(hero.locator('a[href="#desktop"]'))
+      await awaitURL(/#desktop$/)
+      await p.locator('[data-home-stage] .warming').waitFor({ state: 'detached' })
+      const landing = await p.locator('#desktop').evaluate((section) => {
+        const mast = document.querySelector('.mast').getBoundingClientRect()
+        const login = document.querySelector('#real-home a[href*="/account"]')
+        return {
+          top: section.getBoundingClientRect().top,
+          height: mast.height,
+          bottom: mast.bottom,
+          login: login.getBoundingClientRect().bottom,
+        }
+      })
+      // Anchors use the layout viewport. A mobile browser can pan its visual viewport.
+      assert.ok(Math.abs(landing.top - landing.height) <= 1, JSON.stringify(landing))
+      assert.ok(landing.top >= landing.bottom - 1 && landing.login <= landing.bottom, JSON.stringify(landing))
+      await homeFrame.locator('.demo-home-frame').waitFor()
+
+      await go(lang + '/home/')
+      await press(hero.locator('p a'))
+      await awaitURL((url) => url.pathname === '/' + lang + '/apps/' && url.hash === '#browse')
+      await wait('.catalog-chip')
+      const desktop = p.locator('[data-filter=platform] [data-value=desktop]')
+      assert.equal(await desktop.getAttribute('aria-pressed'), 'true')
+    }
+  })
   await test('home-session', async () => {
     await go('zh/')
     assert.equal(await p.locator('.intro [data-try="home"]').count(), 0)
@@ -280,8 +318,9 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     await check('.bird-data strong', /^18$/)
     await click('[data-duration="30"]')
     await check('.bird-data strong', /^6$/)
-    await click('[data-copy="field"]')
-    assert.match(await p.evaluate(() => window.testCopy), /west=30#field/)
+    await awaitURL(/\?west=30#field$/)
+    await p.reload()
+    await check('.bird-data strong', /^6$/)
     await click('.change-lang')
     await awaitURL(/en\/collections\/fieldnotes\/\?west=30/)
     assert.equal(await p.inputValue('#west'), '30')
@@ -298,10 +337,36 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
       const actions = p.locator('.product-intro .actions')
       assert.equal(await actions.locator('[data-store=web]').getAttribute('href'), 'https://' + slug + '.nimi.xyz/')
       assert.equal(await actions.locator('[data-store=desktop]').getAttribute('href'), '/zh/download/?app=' + slug)
-      await check('#install [data-store=web-note]', /登录同账号.*主电脑/)
+      assert.deepEqual(await actions.locator('a:visible').allTextContents(), ['打开网页版', '下载 Nimi Home'])
+      assert.ok(await actions.evaluate(node => {
+        const [web, desktop] = node.querySelectorAll('a[href]')
+        return web.getBoundingClientRect().bottom <= desktop.getBoundingClientRect().top &&
+          node.scrollWidth <= node.clientWidth
+      }))
+      assert.doesNotMatch(await actions.innerText(), /macos-aarch64|windows-x86_64|desktop-universal|v\d+\./)
+      if (slug === 'open-notebook') {
+        await check('.product-intro .pitch', /选好资料提问/)
+        await check('#web-instructions', /在主电脑上运行 Nimi Home 和 Open Notebook/)
+        await check('.product-intro [data-store=versions]', /Mac（Apple 芯片） · Windows x64/)
+        assert.ok(await p.locator('.product-origin').isVisible())
+      }
+      if (slug === 'note-gen') await check('[data-web-access]', /免登录/)
+      if (slug === 'odd-bureau') {
+        assert.ok(!(await p.locator('.product-origin').isVisible()))
+        await check('[data-web-access]', /^需登录$/)
+      }
+      await check('#web-instructions', /主电脑/)
+      assert.ok(await p.locator('#install .edition-table + .permissions-link').isVisible())
     }
     await click('#source summary')
     assert.equal(await p.locator('#source [data-store=source]').getAttribute('href'), 'https://github.com/nimiplatform/DeepTutor')
+    await go('zh/apps/voicestudio/')
+    assert.deepEqual(await p.locator('.product-edition:visible a').allTextContents(), ['下载 Nimi Home'])
+    await check('.product-intro [data-store=versions]', /^Windows x64$/)
+    await click('.product-intro [data-store=desktop]')
+    await awaitURL(/download\/\?app=voicestudio/)
+    await wait('#return-app')
+    await check('#return-app', /VoiceStudio/)
     await go('zh/play/')
     await p.waitForURL(/\/zh\/home\/\?try=home/)
     await homeFrame.locator('.demo-home-frame').waitFor()
@@ -402,6 +467,126 @@ export async function participate({ p, go, click, check, test, wait, awaitURL, m
     await click('.slot-clear')
     assert.equal(await p.locator('.slot-options input:checked').count(), 0)
     assert.equal(await p.locator('[data-verdict] [data-try]').count(), 0)
+  })
+  await test('writing-roundtrip', async () => {
+    await go('zh/discover/')
+    await click('a[href*="create/?prompt=keys"]')
+    await wait('[data-prompt-id="keys"] h2')
+    const prompt = p.locator('[data-prompt-picker]')
+    assert.equal(await prompt.inputValue(), 'keys')
+    const note = '留在自己的纸上'
+    const text = '走到街角时，雨停了。\n\nA & B < 4 > 1. ✈'
+    await p.fill('#write-body', text)
+    await p.fill('#write-note', note)
+    await click('[data-next-prompt]')
+    assert.equal(await prompt.inputValue(), 'memory')
+    await click('.change-lang')
+    await awaitURL(/en\/create\//)
+    assert.equal(await prompt.inputValue(), 'memory')
+    assert.equal(await p.inputValue('#write-body'), text)
+    assert.equal(await p.inputValue('#write-note'), note)
+    const md = await file(() => click('[data-save-text]'))
+    assert.equal(md.toString(), text)
+    await click('[data-new-sheet]')
+    assert.equal(await p.inputValue('#write-body'), '')
+    await p.setInputFiles('.write-page input[type=file]', {
+      name: 'rain.md', mimeType: 'text/markdown', buffer: md,
+    })
+    await p.getByText('Opened your writing.', { exact: true }).waitFor()
+    assert.equal(await p.inputValue('#write-body'), text)
+    assert.equal(await p.inputValue('#write-note'), '')
+    await p.fill('#write-title', 'Rain')
+    assert.equal((await file(() => click('[data-save-text]'))).toString(), '# Rain\n\n' + text)
+    await click('[data-make-card]')
+    await click('[data-card-plain]')
+    const png = await file(() => click('[data-save-card]'))
+    assert.equal(png.readUInt32BE(16), 960)
+    await click('[data-dismiss]')
+    await prompt.selectOption('plane')
+    await click('[data-prompt-id="plane"] a')
+    await wait('#paper-text')
+    await p.fill('#paper-text', 'Where the waves begin.')
+    await p.fill('#paper-note', 'Private')
+    await click('[data-use-plane]')
+    await wait('[data-write-status]:not(:empty)')
+    assert.equal(await p.inputValue('#write-body'), 'Where the waves begin.')
+    assert.equal(await p.inputValue('#write-note'), '')
+    await p.reload()
+    await click('[data-prev-page]')
+    assert.equal(await p.inputValue('#write-title'), 'Rain')
+    await click('[data-prev-page]')
+    assert.equal(await p.inputValue('#write-note'), note)
+    assert.equal(await p.inputValue('#write-body'), text)
+    p.once('dialog', (dialog) => dialog.accept())
+    await click('[data-drop-page]')
+    assert.equal(await p.inputValue('#write-title'), 'Rain')
+    await click('[data-restore-page]')
+    assert.equal(await p.inputValue('#write-note'), note)
+    assert.equal(await p.inputValue('#write-body'), text)
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  })
+  await test('folio-writing', async () => {
+    await go('zh/')
+    assert.equal(await p.locator('.paper-invite, #opening-line').count(), 0)
+    assert.ok(await p.locator('#apps-showcase #in-browser a[href*="platform=guest"]').isVisible())
+    const navWriting = p.locator('.mast a[href*="/works/paper-plane/"]:not([data-language])')
+    assert.equal(await navWriting.count(), 0)
+    await go('zh/trust/#continuity')
+    await click('#continuity a[href="/zh/works/paper-plane/"]')
+    await wait('#opening-line')
+    assert.match(p.url(), /\/zh\/works\/paper-plane\/$/)
+    assert.equal(await navWriting.count(), 0)
+    assert.ok(await p.locator('#yearbook').isHidden())
+    const editor = '.note-launch a[href="https://note-gen.nimi.xyz/"]'
+    const launch = p.locator(editor)
+    await launch.waitFor()
+    assert.equal(await launch.getAttribute('target'), '_blank')
+    assert.match(await launch.getAttribute('rel'), /noreferrer/)
+    const landing = async () => {
+      const box = await p.locator('#write').evaluate(section => ({
+        mast: document.querySelector('.mast').getBoundingClientRect().bottom,
+        heading: section.querySelector('.opening-intro').getBoundingClientRect().top,
+        action: section.querySelector('.note-launch').getBoundingClientRect().bottom,
+        width: section.scrollWidth,
+        viewport: [innerWidth, innerHeight],
+      }))
+      assert.ok(box.heading >= box.mast && box.action <= box.viewport[1] && box.width <= box.viewport[0], JSON.stringify(box))
+    }
+    await landing()
+    const prompt = p.locator('[data-prompt-picker]')
+    assert.equal(await prompt.inputValue(), 'today')
+    const text = 'I forgot my umbrella.\n我把伞忘在了学校。'
+    await p.fill('#opening-line', text)
+    await click('[data-next-prompt]')
+    assert.equal(await prompt.inputValue(), 'unsent')
+    await prompt.selectOption('plane')
+    await wait('[data-prompt-id="plane"] h2')
+    await click('a[href="#yearbook"]')
+    await wait('#paper-text')
+    assert.ok(await p.locator('#opening-line').isHidden())
+    await click('#yearbook .back')
+    await wait('#opening-line')
+    assert.equal(await p.inputValue('#opening-line'), text)
+    await wait('.note-launch button')
+    await click('.change-lang')
+    await awaitURL(/en\/works\/paper-plane\/#write$/)
+    await wait('.note-launch button')
+    await landing()
+    assert.equal(await prompt.inputValue(), 'plane')
+    assert.equal(await p.inputValue('#opening-line'), text)
+    await click('.letter-actions a')
+    await awaitURL(/en\/create\/#write$/)
+    await wait('.note-launch button')
+    assert.equal(await p.inputValue('#write-body'), text)
+    assert.equal(await prompt.inputValue(), 'plane')
+    assert.equal(await p.inputValue('#write-note'), '')
+    assert.equal(await launch.count(), 1)
+    await go('zh/works/paper-plane/')
+    await launch.waitFor()
+    assert.equal(await p.inputValue('#opening-line'), '')
+    await click('#write a[href*="platform=guest"]')
+    await awaitURL(/apps\/\?platform=guest#browse$/)
+    await wait('#app-note-gen')
   })
   await test('creative-roundtrip', async () => {
     await go('zh/works/bookshop/#part-2')

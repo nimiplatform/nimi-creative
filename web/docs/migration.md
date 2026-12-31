@@ -22,7 +22,7 @@ Nimi 公开站交付说明 · 2026 年 12 月 17 日 · [迁移前的审计](pub
 | Home 公开世界与伙伴日常 | [世界展卷](http://localhost:4414/zh/worlds/?world=whalebone-post#worlds)和[岛上生活](http://localhost:4414/zh/home/?habitat=polar-station&sky=changed#everyday) | 拖动、按键、邻景、试听、人物档案与画册共用对象。沿用原场景、行走动作和居民安排。公开地址只带地点和天气 |
 | 发行目录、应用详情、试玩间 | [应用](http://localhost:4414/zh/apps/)和[试玩](http://localhost:4414/zh/play/) | 保留独立产品画面、原作者与适配关系。32 项发行和 23 项额外示例有不同获取条件。正式版本不从演示界面的设备徽标推断 |
 | AI 能力、模型及授权 | [能力目录](http://localhost:4414/zh/capabilities/#text.embed)、[实验室](http://localhost:4414/zh/platform/#lab)、[授权](http://localhost:4414/zh/platform/#permission) | 公开资料只能列候选模型、服务与已声明需要的应用。配置示例以同一能力打开。两项授权分别撤销，保留已交付结果。四个音频相关样例仍是无声图解 |
-| 开发者 | [两位读者](http://localhost:4414/zh/developers/#readers)、[论文交接](http://localhost:4414/en/developers/#relay)、[代码](http://localhost:4414/en/developers/?snippet=vercel#code) | 从原双窗口源码移植状态、取消与独立资料。论文四步逐一给出材料和依据，保留五条任务路线。接入细节交给 [Web 指南](https://docs.nimi.ai/zh/start/connect-web-app) 与 [应用创建指南](https://docs.nimi.ai/zh/start/create-an-app) |
+| 开发者 | [网页与桌面联动](http://localhost:4414/zh/developers/#readers)、[论文交接](http://localhost:4414/en/developers/#relay)、[代码](http://localhost:4414/en/developers/?snippet=vercel#code) | 保留原锚点。读者可以直接用自己的 AI 总结选段，也能单独保存访客批注，两项操作共用一次模拟登录授权。论文四步逐一给出材料和依据，保留五条任务路线。接入细节交给 [Web 指南](https://docs.nimi.ai/zh/start/connect-web-app) 与 [应用创建指南](https://docs.nimi.ai/zh/start/create-an-app) |
 | 系统判断、政策和帮助 | [VoiceStudio](http://localhost:4414/zh/download/?app=voicestudio)、[连接帮助](http://localhost:4414/zh/help/#web-failure)及独立政策页 | 先判断目标应用与电脑，再判断 Nimi。手机可以复制入口。公开说明与校验信息仍可读。条款、隐私、签名政策保留原文 |
 | 人数、费用推演、滚动舞台与旋转应用墙 | 研究资料与指定原作 | 缺少可核实的吞吐和结算条件，保留为研究。没有用第二套完整叙事或重复应用墙挤占首页 |
 

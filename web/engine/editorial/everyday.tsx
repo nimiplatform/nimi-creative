@@ -7,7 +7,10 @@ import {
   UtopiaMiniChibiSvg,
   resolvePlacement,
 } from '../apps/web/src/landing/components/demo-utopia-walkers'
-import { Moon, Sun, Pause, Play, RotateCcw } from 'lucide-react'
+import { ArrowRight, Moon, Sun, Pause, Play, RotateCcw } from 'lucide-react'
+import { IslandTide } from './island-tide'
+import { PolarAurora } from './polar-aurora'
+import { TownLights } from './town-lights'
 type Lang = 'zh' | 'en'
 const scenes = [
   ['涨潮', 'High tide'],
@@ -15,6 +18,41 @@ const scenes = [
   ['极光', 'Aurora'],
   ['落雪', 'Snowfall'],
 ]
+
+function Snowfall({ paused }: { paused: boolean }) {
+  const [flakes] = useState(() =>
+    Array.from({ length: 135 }, (_, i) => {
+      const depth = Math.random() ** 1.5
+      const duration = 10 - depth * 5 + Math.random() * 2
+      // Start mid-fall. The same distribution stays visible with reduced motion.
+      const phase = Math.random()
+      return (
+        <circle
+          key={i}
+          cx={Math.random() * 960}
+          r={1.2 + depth * 1.8}
+          opacity={0.65 + depth * 0.35}
+          transform={`translate(0 ${phase * 540})`}
+          style={{
+            animationDuration: `${duration}s, ${2 + Math.random() * 2}s`,
+            animationDelay: -phase * duration + 's',
+          }}
+        />
+      )
+    }),
+  )
+  return (
+    <svg
+      className="life-snow"
+      viewBox="0 0 960 540"
+      aria-hidden="true"
+      style={{ animationPlayState: paused ? 'paused' : 'running' }}
+    >
+      {flakes}
+    </svg>
+  )
+}
+
 function Everyday({ lang }: { lang: Lang }) {
   const zh = lang === 'zh',
     t = (a: string, b: string) => (zh ? a : b)
@@ -42,7 +80,8 @@ function Everyday({ lang }: { lang: Lang }) {
     observer.observe(stageRef.current!)
     return () => observer.disconnect()
   }, [])
-  const walkers = useUtopiaWalkers(scene.id, scene.residents, tuned, solo, paused || !onScreen, {
+  const still = paused || !onScreen
+  const walkers = useUtopiaWalkers(scene.id, scene.residents, tuned, solo, still, {
     stageRef,
     actorRefs,
     zBase: 2,
@@ -85,40 +124,45 @@ function Everyday({ lang }: { lang: Lang }) {
           ))}
         </div>
         <div className="life-art" ref={stageRef}>
-          <img className="terrain" src={scene.baseImageSrc} alt={scene.title} width="960" height="540" />
-          <img
-            key={scene.id}
-            className={'life-weather ' + (tuned ? 'on' : '')}
-            src={scene.overlayImageSrc}
-            alt=""
-            width="960"
-            height="540"
-          />
-          {scene.residents.map((person, i) => {
-            const place = resolvePlacement(person, tuned, solo),
-              walk = walkers[person.id]
-            return (
-              <span
-                key={person.id}
-                ref={(el) => {
-                  if (el) actorRefs.current.set(person.id, el)
-                  else actorRefs.current.delete(person.id)
-                }}
-                className="walker"
-                style={{ left: place.x + '%', top: place.y + '%' }}
-                aria-hidden="true"
-              >
-                <UtopiaMiniChibiSvg
-                  cloakColor={person.defaultCloak}
-                  headwear={person.defaultHeadwear}
-                  size={45}
-                  walking={walk?.walking}
-                  facing={i ? 'left' : 'right'}
-                />
-                <b>{person.name}</b>
-              </span>
-            )
-          })}
+          <div className="life-landscape" data-aurora={scene.id === 'polar-station' ? tuned : undefined}>
+            <img
+              className="terrain"
+              src={scene.baseImageSrc}
+              alt={scene.title}
+              width="960"
+              height="540"
+            />
+            {scene.id === 'seaside-island' && <IslandTide high={tuned} paused={still} />}
+            {scene.id === 'starfield-town' && <TownLights lit={tuned} paused={still} />}
+            {scene.id === 'cloud-bamboo-abode' && tuned && <Snowfall paused={still} />}
+            {scene.id === 'polar-station' && <PolarAurora active={tuned} paused={still} />}
+            {scene.residents.map((person, i) => {
+              const place = resolvePlacement(person, tuned, solo),
+                walk = walkers[person.id]
+              return (
+                <span
+                  key={person.id}
+                  ref={(el) => {
+                    if (el) actorRefs.current.set(person.id, el)
+                    else actorRefs.current.delete(person.id)
+                  }}
+                  className="walker"
+                  data-quarter={solo || undefined}
+                  style={{ left: place.x + '%', top: place.y + '%' }}
+                  aria-hidden="true"
+                >
+                  <UtopiaMiniChibiSvg
+                    cloakColor={person.defaultCloak}
+                    headwear={person.defaultHeadwear}
+                    size={45}
+                    walking={walk?.walking}
+                    facing={i ? 'left' : 'right'}
+                  />
+                  <b>{person.name}</b>
+                </span>
+              )
+            })}
+          </div>
           <div className="life-overlay">
             <button
               type="button"
@@ -132,7 +176,7 @@ function Everyday({ lang }: { lang: Lang }) {
             <button
               type="button"
               className="pause-map"
-              aria-label={paused ? t('继续走动', 'Resume walking') : t('暂停走动', 'Pause walking')}
+              aria-label={paused ? t('继续动画', 'Resume animation') : t('暂停动画', 'Pause animation')}
               onClick={() => setPaused(!paused)}
             >
               {paused ? <Play size={16} /> : <Pause size={16} />}
@@ -140,9 +184,7 @@ function Everyday({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="life-report" aria-live="polite">
-          <strong>{tuned ? scene.tunedEnvLabel : scene.normalEnvLabel}</strong>
-          <p>{tuned ? scene.tunedConsequence : scene.normalConsequence}</p>
-          {scene.residents.map((person, i) => {
+          {scene.residents.map((person) => {
             const place = resolvePlacement(person, tuned, solo)
             return (
               <a
@@ -155,31 +197,35 @@ function Everyday({ lang }: { lang: Lang }) {
                   '/'
                 }
               >
-                <img src={person.avatarSrc} alt="" width={38} height={38} />
+                <img src={person.avatarSrc} alt="" width={44} height={44} />
                 <div>
-                  <b>
-                    {person.name} · {place.placeName}
-                  </b>
-                  <span>{place.activityTitle}</span>
+                  <b>{person.name}</b> <span>{place.placeName}</span>
+                  <div>{place.activityTitle}</div>
                 </div>
-                <span aria-hidden="true">↗</span>
+                <ArrowRight aria-hidden="true" size={18} strokeWidth={2.25} />
               </a>
             )
           })}
+          <p>
+            <strong>{tuned ? scene.tunedEnvLabel : scene.normalEnvLabel}</strong>
+            {!solo && <span>{tuned ? scene.tunedConsequence : scene.normalConsequence}</span>}
+          </p>
         </div>
       </div>
       <div className="life-rules">
-        <span className="eyebrow">{t('相处设置 · 本页示例', 'Companion settings · Sample')}</span>
-        <h3>{t('什么时候，可以来打个招呼？', 'When is a hello welcome?')}</h3>
-        <div className="life-clock">
-          <button aria-pressed={!night} onClick={() => setNight(false)}>
-            <Sun size={17} />
-            15:00
-          </button>
-          <button aria-pressed={night} onClick={() => setNight(true)}>
-            <Moon size={17} />
-            23:30
-          </button>
+        <h3>{t('相处设置', 'Companion settings')}</h3>
+        <div className="life-time">
+          <span id="life-time-label">{t('预览时刻', 'Preview time')}</span>
+          <div className="life-clock" role="group" aria-labelledby="life-time-label">
+            <button aria-pressed={!night} onClick={() => setNight(false)}>
+              <Sun size={17} />
+              15:00
+            </button>
+            <button aria-pressed={night} onClick={() => setNight(true)}>
+              <Moon size={17} />
+              23:30
+            </button>
+          </div>
         </div>
         {setting(t('允许主动问候', 'Allow a greeting'), greet, () => setGreet(!greet))}
         {setting(t('伙伴各自独处', 'Time apart'), solo, () => setSolo(!solo))}
@@ -217,27 +263,24 @@ function Everyday({ lang }: { lang: Lang }) {
                 )}
           </p>
         </div>
-        <small>
-          {t(
-            '问候决定是否联系你，独处决定伙伴之间能否相遇。这里的选择只影响画卷。',
-            'Greetings affect contact with you. Time apart affects encounters between companions. These choices only affect this preview.',
-          )}
-        </small>
-        <button
-          type="button"
-          className="line"
-          onClick={() => {
-            setSolo(false)
-            setNight(false)
-            setGreet(false)
-            setSkies({})
-            setPaused(false)
-            changeScene(0, false)
-          }}
-        >
-          <RotateCcw size={15} />
-          {t('重置示例', 'Reset example')}
-        </button>
+        <div className="life-actions">
+          <small>{t('仅影响本页示例', 'Only affects this preview')}</small>
+          <button
+            type="button"
+            className="line"
+            onClick={() => {
+              setSolo(false)
+              setNight(false)
+              setGreet(false)
+              setSkies({})
+              setPaused(false)
+              changeScene(0, false)
+            }}
+          >
+            <RotateCcw size={15} />
+            {t('重置示例', 'Reset preview')}
+          </button>
+        </div>
       </div>
     </div>
   )

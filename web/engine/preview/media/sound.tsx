@@ -91,7 +91,7 @@ function Take({ id, title, desc, t }: { id: Clip; title: string; desc: string; t
 }
 
 function Library({ t, sfx }: { t: T; sfx: boolean }) {
-  const [index, set] = useState(0)
+  const [index, set] = useState(sfx ? 1 : 0)
   const options = sfx
     ? ([
         {

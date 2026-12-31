@@ -31,6 +31,10 @@ Object.assign(paths, {
   play: 'M6 4l13 8L6 20z',
   pause: 'M8 5v14M16 5v14',
   filter: 'M3 7h5m4 0h9M8 4v6m8 4v6M3 17h9m4 0h5',
+  // The ring, dot and stem have independent weights at the catalog's 24px size.
+  info:
+    'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Z M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z' +
+    'M12 6.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 1 1 0-2.5Z M11 12a1 1 0 0 1 2 0v4a1 1 0 0 1-2 0Z',
   book: 'M12 6C9 4 7 4 3 4v14q5 0 9 2 4-2 9-2V4q-5 0-9 2v14',
   world: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0m-20 0h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20',
   back: 'M19 12H4m6-6-6 6 6 6',
@@ -38,7 +42,7 @@ Object.assign(paths, {
   copy: 'M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2M4 15H3V3h12v1',
 })
 export function I(name) {
-  const fill = ['github', 'star', 'play'].includes(name)
+  const fill = ['github', 'star', 'play', 'info'].includes(name)
   return (
     '<i data-i="' +
     name +

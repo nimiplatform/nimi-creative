@@ -53,7 +53,7 @@ try {
         await p.locator('.decision-sheet header [data-compute=cloud]').click()
         await p.locator('#switch').evaluate((el) => el.scrollIntoView())
       }
-      if (key === 'readers') await p.locator('[data-reader=a]').waitFor()
+      if (key === 'readers') await p.locator('#readers .rw-ai button').first().waitFor()
       await p.waitForTimeout(400)
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), key)
       await p.screenshot({ path: dir + '/' + key + (mobile ? '-phone' : '') + '.jpg', quality: 88 })

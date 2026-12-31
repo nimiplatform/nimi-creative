@@ -13,7 +13,7 @@
 | 手部 | 原创合成手部照片由 [MediaPipe Hand Landmarker](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) 提取 21 个点，浏览器旋转的是相对深度骨架。 |
 | OCR、版面 | 同一页自制英文潮汐研究样稿使用模拟数据。Tesseract 5.5 按阅读顺序保留 288 个词元及识别误差，[PP-DocLayout-S](https://huggingface.co/stefanj0/PP-DocLayout-S-ONNX) 以 0.55 为阈值检出 19 个区域。切换界面语言保留原稿。 |
 | 检索、重排 | Qwen3-Embedding-0.6B 输出 1024 维向量，图中展示前 48 维。重排由 [multilingual-reranker-small](https://huggingface.co/Horizon-Labs/multilingual-reranker-small) 分别计算两种语言各 3 个查询与 6 个片段的分数。 |
-| 文本生成、判断和标注 | Qwen3.5-4B 读取杯子照片，工具请求只展示参数。Qwen3-4B-Instruct-2507 对 A/B/C 三个候选首字符的概率归一化，不代表答案正确率。spaCy en_core_web_sm 3.8 标注了两句英文。 |
+| 文本生成、判断和标注 | Qwen3.5-4B 读取杯子照片，工具请求只展示参数。判断与评分共用 [Jev Search 试玩](../engine/apps/web/src/landing/content/landing-content.third-party.ts)的查询、网页摘要和逐项相关度，使用预写分值，未执行在线搜索或模型推理。spaCy en_core_web_sm 3.8 标注了两句英文。 |
 | 图像与定位 | 既有蓝杯编辑、人像融合和桌面照片为 ImageGen 样图，坐标用于演示定位。图像超清对照使用低清副本与原始参考图。原始文件见 [素材清单](../engine/apps/web/public/platform/capabilities/SOURCES.json)。 |
 | 视频生成与超清 | 本地 Wan 2.2 TI2V 5B 以纸船为参考生成 81 帧视频。ESPCN 逐帧将 240 × 138 放大三倍。左侧采用线性插值放大便于比较。 |
 | 人像驱动、视频融合与变换 | [Ditto](https://github.com/antgroup/ditto-talkinghead) 用站内天气语音驱动原创人像，并分别驱动两张已备好的人像融合对照图。MediaPipe Selfie Segmentation 替换背景，Fast Neural Style Mosaic 逐帧迁移风格。对照素材横向合并在同一视频内，确保拖动时各个版本始终同帧。 |

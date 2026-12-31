@@ -35,7 +35,7 @@ description: 服务中断、模型切换、应用退出、电脑损坏或账号�
 
 ### 只保留文字会怎样？ {#plain-text}
 
-在[纪念册校样](https://nimi.ai/zh/works/paper-plane/)写一句话和一条批注，选择「另存正文 .md」。在 [NoteGen 网页版](https://nimi.ai/zh/apps/note-gen/)选择「导入 .md」。若已在这里写字，先下载之前的草稿。预览区应有标题与正文，原版式、插画、批注和校对标记留在 HTML 副本里。
+在[毕业纪念册](https://nimi.ai/zh/works/paper-plane/#yearbook)写一句话和一条便签，选择「只保存文字 .md」。打开 [NoteGen 网页版](https://nimi.ai/zh/apps/note-gen/)，如果已有草稿，先下载草稿，再选择「导入 .md」。预览区应有标题与正文。原版式、插画和便签保留在可编辑的 HTML 副本里。
 
 我们在 NoteGen Web 0.40.4 载入后断网，导入了测试用的正文并看到预览。访客草稿可保存在同一浏览器内。共享电脑上先下载并核对自己的文件，再按应用提示用「新建」清空。退出账号或关闭窗口不能替代这一步。
 

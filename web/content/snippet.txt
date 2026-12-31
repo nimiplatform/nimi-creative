@@ -2,16 +2,17 @@ import { waitForNimiShell } from '@nimiplatform/app-shell';
 import { createNimiLocalAppTextModel } from '@nimiplatform/sdk/ai';
 import { textPart } from '@nimiplatform/sdk/contracts';
 
-export async function summarizeNotes(notes: string) {
+export async function summarizePassage(selectedPassage: string) {
   const shell = await waitForNimiShell();
   if (!shell.scope) {
-    shell.openCenter({ section: 'account' }); // Guest-safe when signed out
+    shell.openCenter({ section: 'account' });
     return null;
   }
 
   const model = createNimiLocalAppTextModel(shell.scope.client.ai, { slotId: 'main' });
+  const prompt = `Summarize this passage in one sentence in its original language:\n${selectedPassage}`;
   const { text } = await model.generateText({
-    messages: [{ role: 'user', content: [textPart(`Summarize in 3 bullets:\n${notes}`)] }],
+    messages: [{ role: 'user', content: [textPart(prompt)] }],
     signal: shell.scope.signal,
   });
   return text;

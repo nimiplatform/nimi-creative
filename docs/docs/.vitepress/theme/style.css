@@ -338,12 +338,6 @@ html:root.dark {
 .reading-tools .inline-language {
   margin-left: auto;
 }
-.reading-tools button {
-  padding: 5px 10px;
-  background: var(--vp-c-bg-soft);
-  border-radius: 10px;
-}
-.copy-field,
 .keeper textarea {
   color: var(--vp-c-text-1);
   background: var(--vp-c-bg);
@@ -352,15 +346,10 @@ html:root.dark {
   padding: 10px 12px;
   width: 100%;
   font: inherit;
-}
-.keeper textarea {
   resize: vertical;
 }
 .keeper textarea::-webkit-resizer {
   background: linear-gradient(135deg, transparent 42%, currentColor 42% 50%, transparent 50% 64%, currentColor 64% 72%, transparent 72%) center / 10px 10px no-repeat;
-}
-.copy-field {
-  margin-bottom: 18px;
 }
 .vp-doc h1 {
   font-size: clamp(32px, 3.2vw, 51px);

@@ -29,7 +29,9 @@ import { book, legal } from '../src/reader.mjs'
 import { home, collections, collection, discover, fiction } from '../src/journal.mjs'
 import { atlas, characters, world, character } from '../src/worlds.mjs'
 import { appTemplate, catalog, comparison } from '../src/catalog.mjs'
-import { create, developers, platform, capabilities } from '../src/builders.mjs'
+import { create, developers, platform } from '../src/builders.mjs'
+import { capabilities } from '../src/capabilities.mjs'
+import { capabilityGuide } from '../src/capability-guide.mjs'
 import { homeTour, download, help } from '../src/use.mjs'
 import { search, about, trust, sources } from '../src/nimi.mjs'
 
@@ -52,6 +54,9 @@ function write(file, text) {
 const assetPaths = (root) =>
   fs.readdirSync(root, { recursive: true }).map((file) => file.split(sep).join('/'))
 write('/icons.js', read('src/icons.mjs'))
+// Storefront copy arrives after the static build, when the portal fills the product template.
+const markdownAsset = (file) => read(new URL(import.meta.resolve('markdown-it/' + file)))
+write('/markdown-it.js', `/*!\n${markdownAsset('LICENSE')}*/\n${markdownAsset('dist/markdown-it.min.js')}`)
 for (const file of assetPaths('public')) {
   if (!fs.statSync('public/' + file).isFile()) continue
   const target = out + '/' + file
@@ -205,12 +210,13 @@ for (const code of langs) {
         .join(' '),
     })
   }
+  const guide = capabilityGuide()
   for (const [id, c] of Object.entries(caps))
     index.push({
       path: 'capabilities#' + id,
       title: c.name,
       desc: c.body,
-      tags: [id, c.localSetup, optionsLabel(id)].filter(Boolean).join(' '),
+      tags: [id, guide[id].outcome, guide[id].terms, guide[id].unconfirmed?.terms, guide[id].demo, ...c.examples, c.localSetup, optionsLabel(id)].filter(Boolean).join(' '),
       group: 'caps',
       kind: labels.capabilities,
     })

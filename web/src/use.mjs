@@ -6,9 +6,10 @@ import {
   lead,
   esc,
   join,
-  copy,
+  link,
   pill,
   line,
+  actionLinks,
   callout,
   panel,
   row,
@@ -108,7 +109,7 @@ const installer = (key) => {
  <div class="edition"><h2>${type}</h2><b>${(a.size / 1048576).toFixed(1)} MiB</b></div><p>${requirements()[key]}</p>
  <div class="notice-text">${mac ? t('已签名并公证，内置 Nimi Home 桌面端与本地运行环境。装好后可在应用内一键安装各类独立软件；首次打开需联网登录。', 'Signed and notarized PKG including Nimi Home and its local service. Install individual apps on demand inside Home; first launch requires online browser sign-in.') : t('公开 Beta 版，暂未附带 Windows 代码签名。首次打开可能出现系统安全提示，可展开下方核对 SHA-256 摘要；首次启动需联网登录。', 'Public Beta EXE without Windows Authenticode signing yet. Windows SmartScreen may prompt—expand below to verify SHA-256. First launch requires online browser sign-in.')}</div>
  <strong data-requirement></strong>
- ${release.available ? `<a class="pill" data-installer href="${esc(a.url)}">${t('下载', 'Download')} .${a.name.split('.').pop()} ${I('download')}</a>` : ''}
+ ${release.available ? `<a class="pill" data-installer href="${esc(a.url)}">${t('下载', 'Download')} .${a.name.split('.').pop()}</a>` : ''}
  <small>${a.name}</small>
  ${details(
    t('核对文件与来源', 'Check file & source'),
@@ -141,15 +142,23 @@ export function download() {
     body: `
  <section class="mint start-here"><div class="wrap">
  <div class="package-title"><span class="eyebrow">${t('免费开源 · 桌面端', 'Free & open source · Desktop')}　v${release.version} ${release.channel}</span><h1>${title}</h1><p>${desc}</p>
- <div class="actions">${line('#setup', t('安装与首次打开', 'First launch steps'), 'down')}${line('home#desktop', t('先看 Nimi Home 界面演示', 'Explore the Nimi Home UI tour'))}${copy(t('复制地址', 'Copy link'), '', 'mobile-only')}</div></div>
+ <div class="actions">${actionLinks(
+    line('#setup', t('安装与首次打开', 'First launch steps'), 'down'),
+    line('home#desktop', t('Nimi Home 界面演示', 'Nimi Home UI tour')),
+  )}</div></div>
  <div class="ornament">${img('/art/parcel.webp', '', 'art', true)}</div></div></section>
- <aside class="wrap phone-next"><b>${t('准备在电脑上安装？', 'Installing on your computer?')}</b><p>${t('把这个地址带到目标电脑，应用选择和页面语言会一起保留。', 'Keep the link for your computer. It includes the app and language you chose.')}</p>${copy(t('复制下载页链接', 'Copy download link'))}</aside>
+ <aside class="wrap phone-next"><b>${t('准备在电脑上安装？', 'Installing on your computer?')}</b><p>${t('用浏览器的分享功能把这页发到电脑上，已选的应用和语言会保留。', 'Use your browser’s Share menu to send this page to your computer. It keeps your app and language selections.')}</p></aside>
  <section class="wrap get-page" id="packages">
  <div id="return-app" hidden></div>
  <aside id="expired" class="note" ${release.available ? 'hidden' : ''}>${t('此版本的下载资料需要重新核对。', 'These download details need a fresh check.')} ${line(homeRepo + '/releases', t('查看官方发行', 'See releases'), 'out')}</aside>
  <div class="downloads">${installer('mac')}${installer('windows')}</div>
  <p class="signin-why">${t('为什么首次打开需联网登录？仅用于验证你的 Nimi 账号与远程直连身份；完成之后，本地模型、应用数据与文件始终留在你自己的电脑上。', 'Why does first launch require online sign-in? Only to verify your Nimi account and direct remote-access identity—your local models, app data and files stay on your computer.')}</p>
- <div class="actions">${line(release.page, t('发行说明与文件', 'Release notes & files'), 'out')}${line(homeRepo + '/releases', t('全部版本', 'All versions'), 'out')}${line('code-signing#verification', t('校验与签名说明', 'Verification & signing'))}${line('help#start', t('安装帮助', 'Installation help'))}</div>
+ <div class="actions">${actionLinks(
+    line(release.page, t('发行说明与文件', 'Release notes & files'), 'out'),
+    line(homeRepo + '/releases', t('全部版本', 'All versions'), 'out'),
+    line('code-signing#verification', t('校验与签名说明', 'Verification & signing')),
+    line('help#start', t('安装帮助', 'Installation help')),
+  )}</div>
  <p id="resources" class="fine">${t('版本资料更新于', 'Release checked on')} ${release.asOf} · ${t('暂不提供 Intel Mac、Windows ARM、Linux 或手机安装包。', 'No installer for Intel Macs, Windows on ARM, Linux or phones.')}</p></section>
  <section class="wrap install-desk" id="check">
  <div data-check>
@@ -161,13 +170,19 @@ export function download() {
  </section>
  <details class="wrap update-guide" id="upgrade"><summary>${t('更新、修复或卸载现有安装？先保存工作并保护本地数据。', 'Updating, repairing or uninstalling? Save your work and protect local data first.')}${I('plus')}</summary><p>${t('使用完整安装包更新或修复前，请结束运行中的任务，导出重要应用工程并退出 Home 与所有 Nimi 应用；安装后用同一系统用户重新打开，切勿降级已迁移的资料目录或跨账号复制数据库。卸载仅移除程序与系统辅助项，默认保留你选择的本地数据目录（nimi_data）、模型与已安装应用。', 'Before updating or repairing with a full installer, finish active tasks, export important app projects, and quit Home and all Nimi apps. Reopen as the same OS user—never downgrade a migrated store or copy protected databases across accounts. Uninstalling removes program files and helpers while preserving your selected nimi_data folder, models and installed apps by default.')}</p>${line(docs + 'guide/upgrade', t('更新、修复与卸载指南', 'Update, repair & uninstall guide'))}</details>
  <script id="installer-data" type="application/json">${JSON.stringify(meta).replaceAll('<', '\\u003c')}</script><script type="module" src="/start.js"></script>
- ${panel('setup', t('第一次打开', 'First launch'), '', steps(setup()) + `<div class="actions">${line(docs + 'guide/install', t('逐步安装指南', 'Installation guide'))}${line(docs + 'guide/models#reply', t('试一句', 'Get a first reply'))}${line('home#reuse', t('看看两款应用如何共用模型', 'Reuse models across apps'))}${line('apps')}</div>`)}
- ${callout(t('已经装好了？', 'Already installed?'), t('登录账号中心管理已连接的电脑和接入的网页应用。', 'Sign in to manage your connected computer and approved web apps.'), pill(new URL(account).origin + '/account/apps?lang=' + lang, t('登录账号中心', 'Sign in to Account'), 'out') + line('help#network', t('检查连接', 'Check connection')), 'sky')}`,
+ ${panel('setup', t('第一次打开', 'First launch'), '', steps(setup()) + `<div class="actions">${actionLinks(
+    line(docs + 'guide/install', t('逐步安装指南', 'Installation guide')),
+    line(docs + 'guide/models#reply', t('试一句', 'Get a first reply')),
+    line('home#reuse', t('看看两款应用如何共用模型', 'Reuse models across apps')),
+    line('apps'),
+  )}</div>`)}
+ ${callout(t('已经装好了？', 'Already installed?'), t('登录账号中心管理已连接的电脑和接入的网页应用。', 'Sign in to manage your connected computer and approved web apps.'), pill(new URL(account).origin + '/account/apps?lang=' + lang, t('登录账号中心', 'Sign in to Account'), '') + actionLinks(line('help#network', t('检查连接', 'Check connection'))), 'sky')}`,
   }
 }
 
 export function homeTour() {
   const title = 'Nimi Home',
+    desktopApps = link('apps?platform=desktop#browse', t('百款 AI 应用', '100 AI apps')),
     desc = t(
       '免费开源的电脑端个人 AI 中心：统一管理本地与云端模型、一键安装各类 AI 应用，并和你的 AI 伙伴日常聊天。',
       'Free, open-source personal AI home for your computer—manage local and cloud models, install apps in one click, and chat with your AI companions.',
@@ -177,18 +192,19 @@ export function homeTour() {
     title,
     desc,
     cover: '/art/island-1.webp',
-    body: `<section id="real-home" class="banner sky compact"><div class="wrap split">${lead(
-      t('电脑端 · 免费开源', 'Desktop · Free & open source'),
+    body: `<section id="real-home" class="banner sky compact"><div class="wrap split"><div>${lead(
+      t('免费开源 · macOS 和 Windows', 'Free & open source · macOS and Windows'),
       title,
       t(
-        '装在自己电脑上，配一次本地模型或云端接口，就能一键安装并使用几十款 AI 应用，也可以直接和 AI 伙伴聊天。出门在外时，还能在浏览器按需连回这台电脑。',
-        'Install once on your computer to manage local or cloud AI models, install dozens of open-source apps, and chat with AI companions. Connect back from a browser when you are away.',
+        `你电脑上的个人 AI 中心。<br>在这里管理模型，一键安装${desktopApps}，<span>和 AI 伙伴聊天。</span>`,
+        `Your personal AI hub on your computer. Manage models, install any of ${desktopApps} in one click, and chat with <span>AI companions.</span>`,
       ),
-      pill('download', t('下载 Nimi Home', 'Download Nimi Home'), 'download') +
-        pill('#desktop', t('查看界面演示', 'Explore UI tour'), 'down', 'outline') +
-        line('apps', t('浏览全部应用', 'Browse all apps')) +
-        line(account, t('登录账号中心', 'Sign in to Account'), 'out'),
-    )}<div class="ornament"><img class="art" src="/art/island-1.webp" alt="">${I('star')}${I('star')}</div></div></section>
+    )}
+ <div class="home-options">
+ <div class="actions">${pill('download', t('下载 Nimi Home', 'Download Nimi Home'))}${pill('#desktop', t('交互演示', 'Interactive demo'), 'down', 'outline')}</div>
+ <div class="home-signin action-links">${t('已有账号？', 'Already have an account?')} ${line(account, t('登录', 'Sign in'), 'out')}</div>
+ </div></div>
+ <div class="ornament"><img class="art" src="/art/island-1.webp" alt="">${I('star')}${I('star')}</div></div></section>
  ${homeDesk()}
  ${reuse()}
  <div class="wash"><div class="wrap split block"><div><h2>${t('在电脑上用，出门也能连回来看', 'Use on your PC, reach from a browser when away')}</h2><p>${t('模型、应用和本地文件都运行在你的电脑上。当你离开座位，在浏览器打开授权过的网页应用并登录同一账号，就能直连这台电脑继续工作；涉及主机管理或远程访问时，会由电脑上的 Nimi Home 弹窗请你确认。', 'Your models, apps and files live on your computer. Away from your desk, sign in from an approved web app with the same account to connect directly to your PC—sensitive management requests always require confirmation in Nimi Home.')}</p><div class="actions">${line('platform#permission', t('权限逐项控制', 'See how permissions work'))}${line('help#network', t('连接与排障', 'Connection help'))}</div></div>${steps(
@@ -222,7 +238,7 @@ export function homeTour() {
  <label>${t('伙伴记住的内容', 'What your companion remembers')}<input maxlength="120" value="${t('晚八点后喜欢喝茶写字。', 'Likes to write over tea after 8 pm.')}"></label>
  <div class="actions"><button class="pill" data-save>${t('保存更正', 'Save correction')}</button><button class="line" data-forget>${t('忘掉这条', 'Forget this')}</button><button class="line" data-restore>${t('重置', 'Reset')}</button></div><p aria-live="polite"></p><small>${t('仅供演示。更正或删除记忆会保留原对话。使用云端模型可能发送相关记忆。', 'Local example only. Editing a memory leaves the original conversation intact. Cloud inference can include relevant memories.')}</small></div></div>
  ${everyday()}
- ${callout(t('把个人 AI 中心装回自己电脑', 'Bring your personal AI home'), t('免费开源，支持 macOS 与 Windows。安装后配一次本地或云端模型，就能运行几十款开源应用与 AI 伙伴。', 'Free & open source for macOS and Windows. Set up a local or cloud model once for dozens of open-source apps and AI companions.'), pill('download', t('免费下载 Nimi Home', 'Download Nimi Home free'), 'download') + line(account, t('已安装？前往账号中心', 'Already installed? Open Account'), 'out'), 'sky')}`,
+ ${callout(t('把个人 AI 中心装回自己电脑', 'Bring your personal AI home'), t('免费开源，支持 macOS 与 Windows。配一次本地或云端模型，就能使用百款 AI 应用，和 AI 伙伴聊天。', 'Free & open source for macOS and Windows. Set up a local or cloud model once, choose from 100 AI apps, and chat with your AI companions.'), pill('download', t('免费下载 Nimi Home', 'Download Nimi Home free')) + actionLinks(line(account, t('已安装？前往账号中心', 'Already installed? Open Account'), 'out')), 'sky')}`,
   }
 }
 export function help() {
@@ -314,8 +330,8 @@ export function help() {
         [
           t('怎样取回本站的草稿？', 'Where are my drafts?'),
           t(
-            '在同一标签页打开创作台，选回原来的题型即可恢复。纪念册单独暂存在「最后一架纸飞机」，可下载独立副本。在 Nimi Home 界面演示里用 NoteGen 或 Open Notebook 编辑的示例笔记会暂存在当前标签页，点击「重置演示」或关闭标签页后会清空；只要还看得到内容，请先下载或复制。',
-            'Return to Create in the same tab and choose the original format. Yearbook edits stay on The last paper plane, where you can download a separate copy. Notes edited in NoteGen and Open Notebook inside the Nimi Home UI tour stay in this tab until you click Reset tour or close the tab; browser storage can be cleared, so download or copy your text first.',
+            '「随手写」的开头暂存在当前标签页。点「打开创作页」可以带入开头，翻看其他草稿。关页前请逐页下载，下次用「打开文字稿」继续写。便签不会下载，请另行复制。创作卡片请选回原题型，或点「打开本站草稿」。毕业纪念册可在《最后一架纸飞机》下载和载入独立副本。Nimi Home 界面演示的示例笔记会在重置演示或关页后清空，请先下载或复制。',
+            'Write keeps your first line in this tab. Choose Write in Create to bring it over and browse your other drafts. Download each page before closing and use Open text to resume later. Copy notes separately. For idea cards, select the original format or open a saved draft. The last paper plane has its own editable copy. Download or copy notes from the Nimi Home tour before resetting it or closing the tab.',
           ),
           'local-notes',
         ],
@@ -329,6 +345,25 @@ export function help() {
       ],
     ],
   ]
+  const answer = (key, [question, text, id], i) => {
+    const target = id || key + '-' + (i + 1)
+    let actions = ''
+    if (id === 'local-notes') {
+      actions = line('works/paper-plane', t('随手写', 'Write')) + line('create#write', t('创作页', 'Create')) +
+        line('create#draft', t('我的草稿', 'My drafts')) +
+        line('works/paper-plane#yearbook', t('最后一架纸飞机', 'The last paper plane'))
+    } else if (id === 'connection' || id === 'web-failure') {
+      actions = line(docs + 'guide/connection', t('检查连接', 'Check the connection'))
+    } else if (id === 'model-cost') {
+      actions = line('trust#provider', t('服务与费用', 'Costs & services')) +
+        line(docs + 'guide/models', t('选择模型', 'Choose a model'))
+    } else if (key === 'exit') {
+      actions = line(docs + 'guide/privacy', t('数据与退出', 'Data and exit'))
+    } else if (key === 'start') {
+      actions = line(docs + 'guide/install', t('检查安装步骤', 'Check installation steps'))
+    }
+    return details(question, `<p>${text}</p>${actions ? `<div class="actions">${actions}</div>` : ''}`, target)
+  }
   return {
     path: 'help',
     lookup: rows.flatMap(([key, h, items]) =>
@@ -388,9 +423,14 @@ export function help() {
     ),
     title,
     desc,
-    body: `<div class="wrap block">${lead('Nimi Home', title, desc, line('download') + line('home') + line(docs + 'guide/connection', t('排障文档', 'Troubleshooting'), 'out'))}
- <nav class="help-index" aria-label="${t('按问题查找', 'Browse topics')}">${join(rows, ([key, h]) => line('#' + key, h, 'down'))}</nav>
- <div class="help-list">${join(rows, ([key, h, items]) => `<section id="${key}"><h2>${h}</h2><div>${join(items, ([q, a, id], i) => details(q, `<p>${a}</p><div class="actions">${id === 'local-notes' ? line('create#draft', t('我的草稿', 'My drafts')) + line('works/paper-plane', t('最后一架纸飞机', 'The last paper plane')) : id === 'connection' || id === 'web-failure' ? line(docs + 'guide/connection', t('检查连接', 'Check the connection')) : id === 'model-cost' ? line('trust#provider', t('服务与费用', 'Costs & services')) + line(docs + 'guide/models', t('选择模型', 'Choose a model')) : key === 'exit' ? line(docs + 'guide/privacy', t('数据与退出', 'Data and exit')) : key === 'start' ? line(docs + 'guide/install', t('检查安装步骤', 'Check installation steps')) : ''}${copy(t('复制这条帮助', 'Copy link to answer'), id || key + '-' + (i + 1))}</div>`, id || key + '-' + (i + 1)))}</div></section>`)}</div>
+    body: `<div class="wrap block">${lead(
+      'Nimi Home',
+      title,
+      desc,
+      actionLinks(line('download'), line('home'), line(docs + 'guide/connection', t('排障文档', 'Troubleshooting'), 'out')),
+    )}
+ <nav class="help-index action-links" aria-label="${t('按问题查找', 'Browse topics')}">${join(rows, ([key, h]) => line('#' + key, h, 'down'))}</nav>
+ <div class="help-list">${join(rows, ([key, h, items]) => `<section id="${key}"><h2>${h}</h2><div>${join(items, (item, i) => answer(key, item, i))}</div></section>`)}</div>
  ${row(docs + 'guide/continue', t('工作突然中断了', 'When work is interrupted'), t('先保留现场，再区分模型、设备与账号出了什么问题。', 'Preserve your work, then check the provider, device and account.'))}
  ${row(docs + 'guide/leave', t('如果有一天，你决定离开 Nimi', 'If you decide to leave Nimi'), t('按材料试着带走、重开和再编辑。', 'Check what you can keep, reopen and edit.'))}
  ${row('code-signing#uninstallation', t('卸载、验证与历史版本', 'Uninstalling & older versions'), labels['code-signing'])}

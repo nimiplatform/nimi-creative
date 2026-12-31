@@ -174,8 +174,8 @@ for (const [engine, driver] of Object.entries({ chromium, webkit, firefox })) {
             const toc = (mobile ? '.VPLocalNav' : '.VPDocAsideOutline') + ' a[href="#p5"]'
             await click(toc)
             await landed('p5', l)
-            await click('.reading-tools button')
-            await p.waitForFunction((uri) => window.bookCopy === uri, base + '#p5')
+            assert.equal(p.url(), base + '#p5')
+            assert.equal(await p.locator('.reading-tools button').count(), 0)
             await click('.inline-language')
             await p.waitForURL(handbook(other) + 'philosophy#p5')
             await landed('p5', other)

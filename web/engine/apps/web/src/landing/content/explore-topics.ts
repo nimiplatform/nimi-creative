@@ -1,4 +1,4 @@
-import { Compass, Heart, House, Landmark, Leaf, Orbit, Search, Smile, Sparkles, Trophy } from 'lucide-react';
+import { Compass, Flame, Heart, House, Landmark, Leaf, Orbit, Search, Smile, Sparkles } from 'lucide-react';
 
 export const exploreTopics = [
   { id: 'history', zh: '历史长卷', en: 'History', icon: Landmark },
@@ -10,5 +10,5 @@ export const exploreTopics = [
   { id: 'mystery', zh: '悬疑推理', en: 'Mystery', icon: Search },
   { id: 'romance', zh: '心动邂逅', en: 'Romance', icon: Heart },
   { id: 'comedy', zh: '脑洞轻喜', en: 'Comedy', icon: Smile },
-  { id: 'arena', zh: '热血竞技', en: 'Arena', icon: Trophy },
+  { id: 'arena', zh: '热血竞技', en: 'Arena', icon: Flame },
 ];

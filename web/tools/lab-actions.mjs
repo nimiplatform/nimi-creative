@@ -123,7 +123,9 @@ export async function exerciseSample(lab, id) {
       break
     case 'text.decide':
       await toggle('.nt-options button', 1)
-      await changed('.nt-options', () => toggle('.na-tabs button', 1))
+      assert.match(await at('output').innerText(), /94%/)
+      await changed('.nt-options', () => toggle('.na-tabs button', 0))
+      assert.equal(await at('.nt-options code').count(), 0)
       break
     case 'text.annotate':
       await changed('output', () => toggle('.nt-tokens button', 1))
@@ -164,7 +166,7 @@ export async function exerciseSample(lab, id) {
       break
     case 'audio.sound_effect.generate':
     case 'music.generate':
-      await toggle('.nm-tabs button', 1)
+      await toggle('.nm-tabs button', id === 'audio.sound_effect.generate' ? 0 : 1)
       await play()
       break
     case 'audio.separate':

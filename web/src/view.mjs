@@ -18,11 +18,10 @@ export const img = (src, alt = '', cls = '', eager = false) =>
   `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" ${eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async">`
 export const link = (id, label = labels[id], cls = '', icon = '') =>
   `<a class="${cls}" href="${esc(url(id))}">${esc(label)}${icon ? I(icon) : ''}</a>`
-export const pill = (id, label = labels[id], icon = 'right', style = '') =>
+export const pill = (id, label = labels[id], icon = '', style = '') =>
   link(id, label, 'pill ' + style, icon)
 export const line = (id, label = labels[id], icon = 'right') => link(id, label, 'line', icon)
-export const copy = (label = t('复制链接', 'Copy link'), target = '', cls = '') =>
-  `<button class="line copy${cls ? ' ' + cls : ''}" aria-label="${esc(label)}" data-copy="${esc(target)}">${I('link')}<span>${esc(label)}</span></button>`
+export const actionLinks = (...links) => `<div class="action-links">${links.join('')}</div>`
 export const art = (name, alt = '') => img('/art/' + name + '.webp', alt, 'art', true)
 export const anchor = (id, label, icon = 'right') =>
   `<a class="circle" aria-label="${esc(label)}" href="${url(id)}">${I(icon)}</a>`
@@ -83,7 +82,6 @@ function header(page) {
             characters: 'worlds',
             collections: 'worlds',
             works: 'worlds',
-            create: 'worlds',
             discover: 'worlds',
             tasks: 'apps',
             compare: 'apps',
@@ -148,7 +146,7 @@ function header(page) {
     ],
   ]
   return `<a class="skip" href="#main">${t('跳至正文', 'Skip to content')}</a><header class="mast"><div class="wide top">${brand()}<nav aria-label="${t('主导航', 'Primary')}">${nav}</nav>
- <div class="tools"><a class="icon" href="${url('search')}" aria-label="${labels.search}" data-finder>${I('search')}</a>${locale(page.path)}${link(docs, t('文档', 'Docs'), 'head-help')}${link(account, t('登录', 'Sign in'), 'head-login')}${pill('download', labels.download, 'download', 'get')}
+ <div class="tools"><a class="icon" href="${url('search')}" aria-label="${labels.search}" data-finder>${I('search')}</a>${locale(page.path)}${link(docs, t('文档', 'Docs'), 'head-help')}${link(account, t('登录', 'Sign in'), 'head-login')}${pill('download', labels.download, '', 'get')}
  <button class="icon menu" aria-label="${t('导航菜单', 'Navigation menu')}" aria-controls="menu" aria-expanded="false">${I('menu')}${I('close')}</button></div></div>
  <div id="menu" hidden>${join(menuGroups, ([heading, items]) => `<div class="menu-group"><span class="menu-group-label">${esc(heading)}</span>${items.join('')}</div>`)}</div></header>`
 }
@@ -198,11 +196,13 @@ ${lang === 'zh' ? '<link rel="preload" as="font" href="/fonts/900.woff2" type="f
 <link rel="stylesheet" href="/scrollbars.css">
 <link rel="stylesheet" href="/controls.css">
 ${body.includes('<select') ? '<link rel="stylesheet" href="/select.css">' : ''}
+${path === 'apps/product' ? '<link rel="modulepreload" href="/markdown-it.js"><script type="module" src="/product.js"></script><script type="module" src="/product-markdown.js"></script>' : ''}
 ${path === 'home' ? '<link rel="stylesheet" href="/reuse.css"><script type="module" src="/reuse.js"></script>' : ''}
 ${['developers', 'home'].includes(path) ? '<link rel="stylesheet" href="/exhibits.css"><script type="module" src="/exhibits.js"></script>' : ''}
 ${['', 'platform', 'capabilities'].includes(path) ? '<link rel="stylesheet" href="/access.css"><script type="module" src="/access.js"></script>' : ''}
+${path === 'capabilities' ? '<link rel="stylesheet" href="/capabilities.css">' : ''}
 ${path === 'worlds' ? '<link rel="stylesheet" href="/atlas.css"><script type="module" src="/atlas.js"></script>' : ''}
-${path === 'works/paper-plane' ? '<link rel="stylesheet" href="/paper.css">' : ''}
+${['works/paper-plane', 'create'].includes(path) ? `<link rel="stylesheet" href="/paper.css"><link rel="stylesheet" href="/writing.css"><script type="module" src="/${path === 'create' ? 'writing' : 'opening'}.js"></script>` : ''}
 <noscript><link rel="stylesheet" href="/read-only.css"></noscript>
 </head><body data-lang="${lang}" data-page="${esc(path)}" class="${cls}">${header(page)}<main id="main"><noscript><div class="wrap script-note">${t('当前可阅读和访问公开链接。站内筛选、界面演示和草稿编辑需要 JavaScript。', 'Read pages and follow public links here. Filters, interactive tours and drafts require JavaScript.')} ${link('apps')} · ${link('download')} · ${link('help')}</div></noscript>${body}</main>${footer()}
 <dialog id="modal" aria-labelledby="dialog-name"></dialog><div role="status" id="notice"></div>
