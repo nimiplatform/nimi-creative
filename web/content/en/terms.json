@@ -1,431 +1,1341 @@
 {
  "title": "Terms of Service",
  "tree": [
-  "\n        ",
   [
    "article",
    {},
    [
-    "\n          ",
-    "\n          ",
     [
      "p",
      {},
      [
-      [
-       "span",
-       {},
-       [
-        "These terms govern access to the Nimi landing site, documentation, downloads, and any related public-facing materials operated by Nimi Network Limited."
-       ]
-      ]
+      "These terms govern access to and use of the public website (nimi.ai), documentation (docs.nimi.ai), Account Center and Nimi Home Web (/account), Realm online services, the public app catalog and Hosted Web delivery (*.nimi.xyz and sandbox.nimi.xyz), and official Nimi software distributions and public materials operated by Nimi Network Limited."
      ]
     ],
-    "\n          ",
     [
      "p",
      {},
      [
+      "Last updated: December 29, 2026"
+     ]
+    ],
+    [
+     "aside",
+     {},
+     [
       [
-       "span",
+       "strong",
        {},
        [
-        "Last updated: August 31, 2026"
+        "Key boundaries at a glance"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Nimi is not a closed cloud suite that holds all of your files, compute, and agents in one place. Desktop Nimi Home, Runtime, Cognition, and the developer toolchain are distributed under separate open-source licenses; Realm accounts, social features, worlds, and remote-connection signaling are operated by Nimi Network Limited as proprietary services; and third-party cloud model providers, self-hosted external executors, and independent apps operate under their own terms and responsibilities."
        ]
       ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "scope"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "1. Scope"
-         ]
-        ]
+        "1. Scope and services"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "Nimi is a user-controlled, local-first personal AI system and open application ecosystem. Before using Nimi websites, online services, or official downloads, note how responsibilities divide across each surface:"
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "table-wrap",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Nimi surfaces and governing rules"
+       },
+       [
         [
-         "span",
+         "table",
          {},
          [
-          "Nimi is an open-source, local-first personal AI product. Nimi Home is its entry, Realm owns ecosystem identity, and Runtime executes local and cloud multi-provider AI. These terms apply to the public site, software downloads when available, SDK materials, documentation, and related services linked from them."
+          [
+           "thead",
+           {},
+           [
+            [
+             "tr",
+             {},
+             [
+              [
+               "th",
+               {
+                "scope": "col"
+               },
+               [
+                "Surface"
+               ]
+              ],
+              [
+               "th",
+               {
+                "scope": "col"
+               },
+               [
+                "What it covers"
+               ]
+              ],
+              [
+               "th",
+               {
+                "scope": "col"
+               },
+               [
+                "Operator and governing rules"
+               ]
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "tbody",
+           {},
+           [
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Public site and docs"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "The public website (nimi.ai), storefront pages, interactive browser tours, release download metadata, and technical documentation at docs.nimi.ai."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Operated by Nimi Network Limited under these terms and our ",
+                [
+                 "a",
+                 {
+                  "href": "/privacy"
+                 },
+                 [
+                  "Privacy Policy"
+                 ]
+                ],
+                "."
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Local open-source software and toolchain"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Desktop Nimi Home, Runtime, Cognition, SDK, App Shell, Kit, App Tools, and Nimi Coding."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Distributed under their accompanying open-source licenses; installer verification and signing status are detailed in the ",
+                [
+                 "a",
+                 {
+                  "href": "/code-signing"
+                 },
+                 [
+                  "Code signing policy"
+                 ]
+                ],
+                "."
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Nimi centralized online services"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Realm (account authentication, friends and human direct chat, shared worlds and characters, primary PC binding, and WebRTC signaling), Account Center and Nimi Home Web (/account), the public App Registry and storefront, Hosted Web static edge delivery (*.nimi.xyz), and the cookieless preview sandbox (sandbox.nimi.xyz)."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Operated by Nimi Network Limited as proprietary services under these terms, the ",
+                [
+                 "a",
+                 {
+                  "href": "/privacy"
+                 },
+                 [
+                  "Privacy Policy"
+                 ]
+                ],
+                ", and notices presented within those interfaces."
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Independent ecosystem apps"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Nimi-original, open-source-adapted, and community apps in the public catalog, plus self-hosted HTTPS web apps and Android apps."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Governed by each app’s open-source license, manifest and user disclosures (",
+                [
+                 "code",
+                 {},
+                 [
+                  "nimi.app.yaml"
+                 ]
+                ],
+                " and ",
+                [
+                 "code",
+                 {},
+                 [
+                  "NIMI_APP.md"
+                 ]
+                ],
+                "), and any separate publisher terms."
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Third-party providers, external executors, and integrations"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Cloud AI providers you connect, user-operated external executors (such as Ollama or ComfyUI), and external integrations (such as MCP servers or messaging platforms)."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Operated and controlled by their respective providers or by you under their own terms, billing rules, and privacy policies."
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
          ]
         ]
        ]
       ],
-      "\n          "
+      [
+       "p",
+       {},
+       [
+        "By accessing the public site, downloading or verifying official Nimi artifacts, or signing in to Realm and related online services, you agree to these terms. If a separate written agreement or service-specific notice expressly applies to a particular feature, those specific terms control for that scope."
+       ]
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "open-source"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "2. Open-source materials"
-         ]
-        ]
+        "2. Open-source and proprietary scope"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "Nimi’s local software components—including Desktop Nimi Home, Runtime, Cognition, the TypeScript SDK, App Shell, Kit, App Tools, and open-source apps listed in the public catalog—are distributed under their respective OSI-approved open-source licenses (such as Apache-2.0 or MIT). Technical documentation and specifications (such as ",
         [
-         "span",
+         "code",
          {},
          [
-          "Portions of Nimi are distributed under separate open-source licenses. Those license terms continue to govern the code, docs, and assets released under them. These website terms do not replace or narrow any rights granted under the relevant open-source license."
+          ".nimi/spec"
+         ]
+        ],
+        ") are distributed under their separate content licenses (such as CC BY 4.0). ",
+        [
+         "strong",
+         {},
+         [
+          "These terms do not replace, narrow, or limit any rights granted under those open-source or content licenses."
          ]
         ]
        ]
       ],
-      "\n          "
+      [
+       "p",
+       {},
+       [
+        "The Realm backend, Account Center, and Nimi’s hosted operational infrastructure are non-open-source proprietary services outside the public repositories and are not licensed under those open-source licenses. You may access those online services only through official clients, websites, or admitted interfaces in accordance with these terms."
+       ]
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "accounts"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "3. Acceptable use"
-         ]
-        ]
+        "3. Accounts, binding, and remote access"
        ]
       ],
-      "\n            ",
-      [
-       "p",
-       {},
-       [
-        [
-         "span",
-         {},
-         [
-          "You agree not to misuse the site or related services. This includes:"
-         ]
-        ]
-       ]
-      ],
-      "\n            ",
       [
        "ul",
        {},
        [
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Interfering with site availability, security, or integrity."
+            "Account security and initial sign-in: "
            ]
-          ]
+          ],
+          "First launch of Desktop Nimi Home requires an internet connection to sign in to Realm through your system browser with any required MFA or Passkey check and loopback callback. You are responsible for safeguarding your credentials, recovery methods, and devices, and you must not forward or share login callback URLs."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Attempting unauthorized access to systems, accounts, or infrastructure."
+            "Primary computer binding and direct remote access: "
            ]
-          ]
+          ],
+          "Desktop Runtime maintains a private Ed25519 host key in your OS-protected secret store and binds your primary computer after you confirm binding in Account Center. Remote access is disabled by default. When enabled, approved web and Android clients connect directly to your online primary PC over STUN/STUNS-only WebRTC data channels (TURN relays are rejected). Tier-2 remote sources—including Account Center management (",
+          [
+           "code",
+           {},
+           [
+            "official_manager"
+           ]
+          ],
+          "), PC app tunnels (",
+          [
+           "code",
+           {},
+           [
+            "remote.tunnel"
+           ]
+          ],
+          "), and agent or integration scopes—require explicit confirmation in Desktop Home. Remote wake is disabled by default per installed app and must be enabled individually by you."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Using the site to distribute malware, deceptive content, or unlawful material."
+            "Offline continuity vs. hard invalidation: "
            ]
-          ]
+          ],
+          "Runtime separates trusted local identity from short-lived online Realm tokens. During temporary offline periods or natural online token expiration, prepared local models, verified installed desktop apps, and local companion chats may continue offline. However, signing out, switching accounts, confirmed revocation, suspension, or account deletion immediately clears online credentials and local identity and terminates active app sessions and local tasks."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Misrepresenting your relationship with Nimi or the origin of Nimi materials."
+            "Accounts are not cloud backup: "
            ]
-          ]
+          ],
+          "Signing in or changing your primary PC binding does not automatically upload or back up local model weights, app-private files, local projects, or local companion memories. You remain responsible for keeping independent backups of important work."
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "ai-execution"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "4. AI execution and safety boundaries"
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Three execution planes and no silent fallback: "
+           ]
+          ],
+          "Nimi supports local managed models (Loadouts), user-operated external executors (such as Ollama or ComfyUI), and third-party cloud connectors. When a local run fails, Runtime returns an explicit error and never silently falls back to a cloud provider or switches models. Where an app slot declares ",
+          [
+           "code",
+           {},
+           [
+            "local_only"
+           ]
+          ],
+          ", Runtime enforces that restriction at execution time."
          ]
         ],
-        "\n            "
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Compute costs and informational estimates: "
+           ]
+          ],
+          "Local inference uses your own hardware. Cloud provider and paid external service quotas, fees, and billing terms are determined solely by the provider you choose. Usage summaries and cost estimates shown in Desktop Home (",
+          [
+           "code",
+           {},
+           [
+            "DesktopAICostEstimate"
+           ]
+          ],
+          ") are local approximations only and are not official provider invoices or billing records."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "AI output and action responsibility: "
+           ]
+          ],
+          "AI-generated text, code, images, audio, video, and decisions may be inaccurate, incomplete, or unsuitable. You remain responsible for reviewing outputs, file edits, external messages, and cross-app write actions (including ",
+          [
+           "code",
+           {},
+           [
+            "Agent Work"
+           ]
+          ],
+          ", workspace tasks, and integration calls) before relying on or approving them."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Limited scope of outbound text risk checks: "
+           ]
+          ],
+          "For outbound ",
+          [
+           "code",
+           {},
+           [
+            "text.generate"
+           ]
+          ],
+          " requests sent to cloud connectors or LAN/cloud external executors, Runtime performs deterministic local checks to block specific unencrypted PEM private keys and GitHub classic PATs before dispatch or during streamed output. This guard is a narrow safeguard—it does not detect all secrets, does not inspect raw image/audio/video bytes or other capabilities, does not apply to local-only execution, and is not a comprehensive DLP or compliance guarantee. Always review what you send to external services."
+         ]
+        ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "ecosystem"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "4. Product information and forward-looking statements"
-         ]
-        ]
+        "5. App ecosystem and developers"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "Nimi maintains the public app directory and storefront through the ",
         [
-         "span",
+         "a",
+         {
+          "href": "https://github.com/nimiplatform/nimi-app-registry"
+         },
+         [
+          "Nimi App Registry"
+         ]
+        ],
+        " and may provide Hosted Web static delivery (",
+        [
+         "code",
          {},
          [
-          "The landing page may describe product capabilities, roadmap direction, or integration surfaces. Those descriptions are for general information and may change over time. Unless expressly stated in a separate written agreement, they do not create a binding product commitment or service-level promise."
+          "https://<slug>.nimi.xyz"
+         ]
+        ],
+        ") for reviewed web apps:"
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Neutral catalog and no mandatory revenue cut: "
+           ]
+          ],
+          "The public catalog defaults to curated quality order based on product maturity, adaptation depth, and everyday usefulness—with no advertising, paid placement, or dwell-time boosts. Users may switch anytime to Recently updated or By name. Nimi does not charge app authors a mandatory platform fee or revenue cut for catalog listing, and no model vendor may purchase an exclusive platform default (see ",
+          [
+           "a",
+           {
+            "href": "/philosophy#principles"
+           },
+           [
+            "Nimi’s eight core principles"
+           ]
+          ],
+          ")."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Developer and publisher obligations: "
+           ]
+          ],
+          "Apps submitted to the public catalog must provide a public GitHub repository, a clear open-source license, immutable GitHub Releases, and accurate disclosures in ",
+          [
+           "code",
+           {},
+           [
+            "nimi.app.yaml"
+           ]
+          ],
+          " (v2) and ",
+          [
+           "code",
+           {},
+           [
+            "NIMI_APP.md"
+           ]
+          ],
+          " covering ",
+          [
+           "code",
+           {},
+           [
+            "app_access"
+           ]
+          ],
+          ", AI slots, ",
+          [
+           "code",
+           {},
+           [
+            "storage_policy"
+           ]
+          ],
+          " (including ",
+          [
+           "code",
+           {},
+           [
+            "os_storage_disclosure"
+           ]
+          ],
+          " for native apps), tunnel route allowlists, and ",
+          [
+           "code",
+           {},
+           [
+            "safety_profile"
+           ]
+          ],
+          ". Publishers are solely responsible for their code, upstream license compliance, business backends, pricing terms, and user support. Android build, signing, and store distribution remain solely the author’s responsibility. See the ",
+          [
+           "a",
+           {
+            "href": "https://docs.nimi.ai/ship/"
+           },
+           [
+            "shipping guide"
+           ]
+          ],
+          "."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Content labeling and adult-only (18+) boundary: "
+           ]
+          ],
+          "Apps declaring explicit adult content (such as sexual content or violence) carry a visible ",
+          [
+           "code",
+           {},
+           [
+            "18+"
+           ]
+          ],
+          " badge in the catalog and are excluded from Homepage showcases and task guides. You must meet the legal age of majority in your jurisdiction and comply with applicable law before accessing or installing such apps."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Hosted Web and sandbox boundaries: "
+           ]
+          ],
+          "Hosted Web serves only reviewed, immutable static web bundles with edge-injected App Shell bootstrap scripts. The cookieless ",
+          [
+           "code",
+           {},
+           [
+            "sandbox.nimi.xyz"
+           ]
+          ],
+          " origin exists solely for published Hosted Web apps to isolate untrusted HTML previews and may not be used to host unreviewed bundles or bypass security boundaries."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "acceptable-use"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "5. Third-party links and providers"
-         ]
-        ]
+        "6. Acceptable use"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "You agree to use Nimi websites and online services lawfully and in good faith, and not to:"
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
         [
-         "span",
+         "li",
          {},
          [
-          "Nimi may reference third-party model providers, repositories, documentation, or external services. Those third-party services are governed by their own terms and policies. Nimi is not responsible for third-party content, uptime, or legal terms."
+          "Interfere with, disrupt, or overload the availability, security, or integrity of the websites, docs, Realm services, edge delivery, or catalog endpoints."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Attempt unauthorized access to another user’s account, primary PC Runtime, app tunnels, private storage, or infrastructure, or attempt to bypass ",
+          [
+           "code",
+           {},
+           [
+            "app_access"
+           ]
+          ],
+          " checks, Tier-2 host confirmation, sandbox isolation, or security controls."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Use the catalog, Hosted Web, Realm direct chat, shared worlds/characters, or feedback channels to distribute malware, tampered packages, deceptive or infringing content, spam, harassment, fraud, or unlawful material."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Misrepresent your affiliation with Nimi, fabricate code-signing or verification claims (including claiming or implying SignPath or official signing before formal production signing is enabled), or obscure upstream open-source authorship and provenance."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "ip-content"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "6. Warranty disclaimer"
-         ]
-        ]
+        "7. User content and intellectual property"
        ]
       ],
-      "\n            ",
       [
-       "p",
+       "ul",
        {},
        [
         [
-         "span",
+         "li",
          {},
          [
-          "The website and related materials are provided on an “as is” and “as available” basis. To the maximum extent permitted by law, Nimi disclaims warranties of merchantability, fitness for a particular purpose, non-infringement, and uninterrupted availability."
+          [
+           "strong",
+           {},
+           [
+            "You keep ownership of your work: "
+           ]
+          ],
+          "Your local files, code, drafts, projects, and companion conversations remain yours (or their respective rights holders’). Nimi does not claim ownership over work you create using Nimi software or infrastructure."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Limited license for Realm-hosted content: "
+           ]
+          ],
+          "When you submit content to Realm—such as ",
+          [
+           "code",
+           {},
+           [
+            "WorldCore"
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "WorldCharacter"
+           ]
+          ],
+          ", or ",
+          [
+           "code",
+           {},
+           [
+            "PersonaCharacter"
+           ]
+          ],
+          " records created with ",
+          [
+           "code",
+           {},
+           [
+            "private"
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "unlisted"
+           ]
+          ],
+          ", or ",
+          [
+           "code",
+           {},
+           [
+            "public"
+           ]
+          ],
+          " visibility, or human direct chat messages—you grant Nimi Network Limited only the non-exclusive license strictly necessary to host, store, transmit, and display that content according to your chosen visibility and settings. You must hold the rights required to share or publish such material without infringing copyright, publicity, voice, or privacy rights."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Public showcase and sample voice materials: "
+           ]
+          ],
+          "Public character profiles, world lore, artwork, sample voices, editorial stories, and interactive UI tours on ",
+          [
+           "code",
+           {},
+           [
+            "nimi.ai"
+           ]
+          ],
+          " are provided solely for browsing and evaluation. ",
+          [
+           "strong",
+           {},
+           [
+            "Viewing these materials does not grant rights to copy, redistribute, clone voices, train models on third-party voices or portraits, or reuse assets beyond their stated licenses."
+           ]
+          ],
+          " See ",
+          [
+           "a",
+           {
+            "href": "/sources"
+           },
+           [
+            "Credits & sources"
+           ]
+          ],
+          " for provenance details."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Platform marks and system world: "
+           ]
+          ],
+          "The Nimi name, logos, original site materials, and the platform system world (OASIS) remain the property of Nimi Network Limited and respective rights holders."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "beta-verification"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "7. Limitation of liability"
-         ]
-        ]
+        "8. Beta releases and verification"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "Desktop Nimi Home and accompanying releases are currently offered as Public Beta software (such as Home 0.4.0 Beta). Capabilities, supported platforms, and interfaces may evolve across releases."
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
         [
-         "span",
+         "li",
          {},
          [
-          "To the maximum extent permitted by law, Nimi Network Limited will not be liable for indirect, incidental, special, consequential, or punitive damages arising from use of the site or related public materials."
+          [
+           "strong",
+           {},
+           [
+            "Installer verification and signing status: "
+           ]
+          ],
+          "Current macOS arm64 PKG installers are signed and notarized with Apple Developer ID. Current Windows x64 Beta installers carry no Authenticode or SignPath signature; integrity is verified through Ed25519-signed update manifests, SHA-256 digests, and the protected Windows install inventory. Verify sources and digests under our ",
+          [
+           "a",
+           {
+            "href": "/code-signing#verification"
+           },
+           [
+            "Code signing policy"
+           ]
+          ],
+          " before installing, and never install developer root certificates or disable OS protections."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Interactive demos and forward-looking statements: "
+           ]
+          ],
+          "The Nimi Home UI tour, Capability Lab, Idea Cards, and interactive exercises on ",
+          [
+           "code",
+           {},
+           [
+            "nimi.ai"
+           ]
+          ],
+          " use built-in sample data and never connect to your account, invoke your models, or incur charges. Descriptions of future architecture or roadmap items (such as planned shared ",
+          [
+           "code",
+           {},
+           [
+            "WorldState"
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "WorldHistory"
+           ]
+          ],
+          ", cross-world transit, or future production Windows signing) are informational only and do not create binding commitments or service-level guarantees unless stated in a separate written agreement."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "enforcement-continuity"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "8. Changes"
-         ]
-        ]
+        "9. Enforcement and leaving Nimi"
        ]
       ],
-      "\n            ",
       [
-       "p",
+       "ul",
        {},
        [
         [
-         "span",
+         "li",
          {},
          [
-          "We may update these terms as the product, documentation, or public website evolves. Continued use of the site after an update means you accept the revised terms."
+          [
+           "strong",
+           {},
+           [
+            "Enforcement and kill-switches: "
+           ]
+          ],
+          "Where needed for security, abuse prevention, malware response, signing incidents, or legal compliance, Nimi Network Limited may suspend or terminate accounts, revoke sessions, pause Hosted Web deployments, hide or remove catalog listings, withdraw release artifacts, or activate an app kill-switch in the official directory. Once observed by Runtime, a confirmed kill-switch blocks that app from launching or binding even when the device is offline."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Scoped enforcement: "
+           ]
+          ],
+          "Where security, legal obligations, and technical dependencies permit, Nimi aims to scope enforcement to the affected service, app, or risk rather than interfering with unrelated local work—subject to mandatory security boundaries such as revoking local sessions upon account suspension or deletion."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Uninstalling, leaving, and service discontinuation: "
+           ]
+          ],
+          "You may export work, revoke permissions, sign out, or uninstall at any time. Uninstalling Desktop Home preserves your chosen ",
+          [
+           "code",
+           {},
+           [
+            "nimi_data"
+           ]
+          ],
+          " folder by default (see ",
+          [
+           "a",
+           {
+            "href": "/code-signing#uninstallation"
+           },
+           [
+            "uninstallation and cleanup guidance"
+           ]
+          ],
+          "). If Nimi’s online services stop, a primary PC with a trusted local identity, valid permissions and the necessary dependencies may continue to run local models, use offline features of verified desktop apps and support local companion chats. Self-configured third-party cloud APIs still require network access, provider availability and valid credentials. New sign-ins, re-authentication, remote WebRTC connections, official catalog updates and cross-device identity continuity cannot be guaranteed after a shutdown. See ",
+          [
+           "a",
+           {
+            "href": "/trust#continuity"
+           },
+           [
+            "Continuity Q&A"
+           ]
+          ],
+          " and ",
+          [
+           "a",
+           {
+            "href": "https://docs.nimi.ai/guide/leave"
+           },
+           [
+            "If you decide to leave Nimi"
+           ]
+          ],
+          "."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "third-party"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "9. Contact"
-         ]
-        ]
+        "10. Third-party services and links"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "Nimi websites, documentation, and software may reference or let you connect to third-party model providers, external executors (such as Ollama or ComfyUI), GitHub repositories, MCP tool servers, messaging platforms (such as Telegram, Weixin, Feishu, QQ Official, or OneBot), or independent app backends. Those services are governed solely by their own terms, pricing, and privacy policies. Nimi does not control and is not responsible for third-party content, availability, security, billing, or legal terms."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "disclaimer-liability"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "11. Disclaimers and liability"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Nimi websites, documentation, online services, Hosted Web delivery, and official software distributions are provided on an “as is” and “as available” basis. To the maximum extent permitted by applicable law, Nimi Network Limited disclaims all warranties, express or implied, including merchantability, fitness for a particular purpose, non-infringement, accuracy of AI outputs, data preservation, and uninterrupted availability."
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "To the maximum extent permitted by applicable law, Nimi Network Limited will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for loss of profits, business interruption, loss or corruption of local data, third-party model provider charges, or cost of substitute services arising from use of the websites, open-source software, Realm services, third-party apps, external executors, or cloud providers. Nothing in these terms excludes or limits any liability that cannot lawfully be excluded or limited under applicable law."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "changes-contact"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "12. Changes and contact"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "We may update these terms as Nimi’s architecture, distribution model, documentation, or legal requirements evolve, and will update the date at the top of this page. Continued use of the websites or online services after an update means you accept the revised terms; updates do not retroactively narrow open-source license rights for source code you previously received."
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
         [
-         "span",
+         "li",
          {},
          [
-          "If you have questions about these terms, contact Nimi Network Limited through the official channels linked from the Nimi landing page or GitHub repository."
+          [
+           "strong",
+           {},
+           [
+            "Security vulnerabilities and signing incidents (report privately): "
+           ]
+          ],
+          [
+           "a",
+           {
+            "href": "https://github.com/nimiplatform/nimi/security/advisories/new"
+           },
+           [
+            "GitHub Security Advisories"
+           ]
+          ],
+          " or ",
+          [
+           "a",
+           {
+            "href": "mailto:security@nimi.ai"
+           },
+           [
+            "security@nimi.ai"
+           ]
+          ],
+          "."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Product, content, or terms inquiries: "
+           ]
+          ],
+          "Contact Nimi Network Limited through the ",
+          [
+           "a",
+           {
+            "href": "https://github.com/nimiplatform/nimi/issues"
+           },
+           [
+            "official GitHub repository"
+           ]
+          ],
+          " or official channels listed on ",
+          [
+           "a",
+           {
+            "href": "/help"
+           },
+           [
+            "Help"
+           ]
+          ],
+          " and ",
+          [
+           "a",
+           {
+            "href": "/trust"
+           },
+           [
+            "Trust & openness"
+           ]
+          ],
+          ". Remove personal file paths, credentials, callback parameters, and private material before posting in public channels."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
-    ],
-    "\n        "
+    ]
    ]
-  ],
-  "\n      "
+  ]
  ]
 }

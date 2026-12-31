@@ -1,567 +1,1765 @@
 {
  "title": "Privacy Policy",
  "tree": [
-  "\n        ",
   [
    "article",
    {},
    [
-    "\n          ",
-    "\n          ",
     [
      "p",
      {},
      [
-      [
-       "span",
-       {},
-       [
-        "This policy explains how Nimi Network Limited handles information collected through the public landing page, documentation, downloads, and related public-facing web properties."
-       ]
-      ]
+      "This policy explains how Nimi Network Limited handles information across the public website (nimi.ai), documentation (docs.nimi.ai), Hosted Web delivery (*.nimi.xyz and sandbox.nimi.xyz), Account Center and Nimi Home Web (/account), and Realm online services, and provides transparency into local and network data flows in downloadable Nimi desktop software (Nimi Home, Runtime, and Cognition)."
      ]
     ],
-    "\n          ",
     [
      "p",
      {},
      [
+      "Last updated: December 29, 2026"
+     ]
+    ],
+    [
+     "aside",
+     {},
+     [
       [
-       "span",
+       "strong",
        {},
        [
-        "Last updated: August 31, 2026"
+        "Local-first does not mean never online"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "This policy separates three data paths: (1) local models, app-private data, and companion memories that remain on your primary computer; (2) information processed by Nimi Network Limited’s websites, Realm accounts, social features, and signaling services; and (3) data sent directly to third-party cloud model providers, external executors, or independent apps that you choose. Nimi does not sell personal information and does not train AI models on your private local computer data or companion memories."
        ]
       ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "scope-map"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "1. Information we may collect"
-         ]
-        ]
+        "1. Scope and data-flow overview"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "Different actions involve different data destinations and responsible parties. The table below summarizes where data travels across Nimi:"
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "table-wrap",
+        "tabindex": "0",
+        "role": "region",
+        "aria-label": "Overview of Nimi data flows and responsible parties"
+       },
+       [
         [
-         "span",
+         "table",
          {},
          [
-          "Depending on how you use the site, we may collect limited categories of information such as:"
+          [
+           "thead",
+           {},
+           [
+            [
+             "tr",
+             {},
+             [
+              [
+               "th",
+               {
+                "scope": "col"
+               },
+               [
+                "Activity"
+               ]
+              ],
+              [
+               "th",
+               {
+                "scope": "col"
+               },
+               [
+                "Where data goes"
+               ]
+              ],
+              [
+               "th",
+               {
+                "scope": "col"
+               },
+               [
+                "Controlling party"
+               ]
+              ]
+             ]
+            ]
+           ]
+          ],
+          [
+           "tbody",
+           {},
+           [
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Public site and docs"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Standard web and edge request logs; interactive drafts and UI settings stay in same-tab browser ",
+                [
+                 "code",
+                 {},
+                 [
+                  "sessionStorage"
+                 ]
+                ],
+                " with no third-party analytics SDK."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Nimi Network Limited (delivery logs) / Your browser (local tab storage)"
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Local models and companion memory"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Managed local Loadout inference, app-private directories, and Cognition long-term memory (",
+                [
+                 "code",
+                 {},
+                 [
+                  "cognition-*.sqlite3"
+                 ]
+                ],
+                ") stay in ",
+                [
+                 "code",
+                 {},
+                 [
+                  "nimi_data"
+                 ]
+                ],
+                " on your primary PC; never auto-uploaded to Realm."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "You (your local device)"
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Cloud models and remote executors"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Request prompts, context, file excerpts, and relevant companion memories go directly from Runtime to your selected cloud provider or registered external executor endpoint."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Your chosen cloud provider or external executor operator"
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Realm and Account Center"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Account auth and MFA, friends and human direct chat (DirectChat), shared worlds/characters, primary PC public-key binding, and WebRTC signaling."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Nimi Network Limited"
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Web/Android remote access and tunnels"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "AI prompts, outputs, and local app tunnel payloads travel peer-to-peer between your client and primary PC over STUN-only WebRTC with no cloud relay; Realm handles auth and signaling only."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Direct between your devices (signaling coordinated by Nimi Realm)"
+               ]
+              ]
+             ]
+            ],
+            [
+             "tr",
+             {},
+             [
+              [
+               "td",
+               {},
+               [
+                [
+                 "strong",
+                 {},
+                 [
+                  "Independent apps and integrations"
+                 ]
+                ]
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "Depends on each app’s declared storage policy, permissions, own backend, and any MCP or messaging integration you authorize."
+               ]
+              ],
+              [
+               "td",
+               {},
+               [
+                "The respective app publisher or external service operator"
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
          ]
         ]
        ]
       ],
-      "\n            ",
+      [
+       "p",
+       {},
+       [
+        "This policy does not replace the privacy policies of third-party cloud providers, external executors, or independent apps. For practical user checklists, see ",
+        [
+         "a",
+         {
+          "href": "https://docs.nimi.ai/guide/privacy"
+         },
+         [
+          "Know where your data goes"
+         ]
+        ],
+        "."
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "public-site"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "2. Public website and docs data"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "When you browse the public site (nimi.ai) and documentation (docs.nimi.ai), we handle only the limited information needed to operate public static web properties:"
+       ]
+      ],
       [
        "ul",
        {},
        [
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Basic technical data like browser type, device type, IP address, and request logs."
+            "Basic network and edge request logs: "
            ]
-          ]
+          ],
+          "Standard technical data such as browser type, device category, IP address, requested URL path, timestamps, and HTTP status codes used to deliver pages and downloads, troubleshoot issues, and prevent abuse or attacks."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Analytics or usage signals about which pages, docs, or downloads are accessed."
+            "Public URL parameters: "
            ]
-          ]
+          ],
+          "Site search terms, catalog filters, app comparison selections, and public demo parameters (such as ",
+          [
+           "code",
+           {},
+           [
+            "?try="
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "?sample="
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "?ids="
+           ]
+          ],
+          ", or ",
+          [
+           "code",
+           {},
+           [
+            "?west="
+           ]
+          ],
+          ") appear in the page URL and therefore in browser history and server request logs. Personal draft text, capability checkboxes, and private settings are kept out of site-generated share links."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Information you choose to send to us through public contact channels, GitHub issues, or documentation feedback flows."
+            "No third-party analytics trackers on static pages: "
            ]
-          ]
+          ],
+          "The static public landing site embeds no third-party advertising trackers or behavioral analytics SDKs and does not read your Realm sign-in state."
          ]
         ],
-        "\n            "
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Voluntary communications: "
+           ]
+          ],
+          "Information you choose to send via GitHub issues, official community channels, GitHub Security Advisories, or ",
+          [
+           "code",
+           {},
+           [
+            "security@nimi.ai"
+           ]
+          ],
+          ". Remove personal file paths, credentials, callback parameters, and private drafts before posting publicly."
+         ]
+        ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "cookies"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "2. How we use information"
-         ]
-        ]
+        "3. Cookies and browser storage"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "We use information to operate, secure, and improve the public Nimi experience, including:"
-         ]
-        ]
+        "We enforce strict cookie and storage separation across static public pages, authenticated account services, and preview sandboxes:"
        ]
       ],
-      "\n            ",
       [
        "ul",
        {},
        [
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Maintaining site performance, reliability, and abuse prevention."
+            "Same-tab sessionStorage on public static pages: "
            ]
-          ]
+          ],
+          "Static asset delivery strips cookies and sets no tracking cookies. To preserve interactive work across refreshes or language switches, certain pages store temporary state solely in your browser’s same-tab ",
+          [
+           "code",
+           {},
+           [
+            "sessionStorage"
+           ]
+          ],
+          ": Idea Card drafts (",
+          [
+           "code",
+           {},
+           [
+            "nimi:draft:1:*"
+           ]
+          ],
+          "), edits on The last paper plane (",
+          [
+           "code",
+           {},
+           [
+            "nimi:paper-plane:1"
+           ]
+          ],
+          "), sample notes inside the Nimi Home UI tour (",
+          [
+           "code",
+           {},
+           [
+            "nimi:home-preview-notes:1:*"
+           ]
+          ],
+          "), selected comparison capabilities (",
+          [
+           "code",
+           {},
+           [
+            "nimi:capabilities:1"
+           ]
+          ],
+          "), and reading text size (",
+          [
+           "code",
+           {},
+           [
+            "nimi:read-large"
+           ]
+          ],
+          "). This storage is unencrypted, never synced across devices, and cleared when you close the tab or reset; do not enter sensitive personal data into public demos, especially on shared computers."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Improving product messaging, docs quality, and download flows."
+            "Strictly necessary cookies on Account Center, Realm, and Hosted Web: "
            ]
-          ]
+          ],
+          "When you sign in to Account Center (",
+          [
+           "code",
+           {},
+           [
+            "/account"
+           ]
+          ],
+          ") or use authenticated Hosted Web apps (",
+          [
+           "code",
+           {},
+           [
+            "*.nimi.xyz"
+           ]
+          ],
+          "), strictly necessary security and coordination cookies (such as ",
+          [
+           "code",
+           {},
+           [
+            "__Host-nimi_rc"
+           ]
+          ],
+          ") are used for session authentication, OAuth integrity, CSRF protection, and remote-access coordination, paired with ",
+          [
+           "code",
+           {},
+           [
+            "no-store"
+           ]
+          ],
+          " and ",
+          [
+           "code",
+           {},
+           [
+            "strict-origin"
+           ]
+          ],
+          " protections on account routes."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Responding to support, legal, or operational inquiries."
+            "Cookieless preview sandbox: "
            ]
-          ]
+          ],
+          "The ",
+          [
+           "code",
+           {},
+           [
+            "sandbox.nimi.xyz"
+           ]
+          ],
+          " origin used to isolate untrusted HTML previews sets no cookies, cannot access production coordination cookies (",
+          [
+           "code",
+           {},
+           [
+            "__Host-nimi_rc"
+           ]
+          ],
+          "), and connects to no persistent backend storage."
          ]
-        ],
-        "\n            "
+        ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "realm-account"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "3. Cookies and similar technologies"
-         ]
-        ]
+        "4. Realm accounts, chat, and worlds"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "The landing site may use standard browser storage, cookies, or analytics-related technologies for language selection, performance measurement, and site reliability. If enabled, these tools are used in a limited way consistent with operating a public software site."
-         ]
-        ]
+        "When you create an account, sign in, or use Realm online services and Account Center operated by Nimi Network Limited, Realm processes the information needed to deliver those features:"
        ]
       ],
-      "\n          "
-     ]
-    ],
-    "\n\n          ",
-    [
-     "section",
-     {},
-     [
-      "\n            ",
-      [
-       "h2",
-       {},
-       [
-        [
-         "span",
-         {},
-         [
-          "4. Nimi product and network behavior"
-         ]
-        ]
-       ]
-      ],
-      "\n            ",
-      [
-       "p",
-       {},
-       [
-        [
-         "span",
-         {},
-         [
-          "For transparency, the downloadable Nimi software can also connect to networks. This summary does not replace the selected provider’s terms or the notices presented by the relevant Realm or product surface. Network behavior depends on the capability and service the user chooses:"
-         ]
-        ]
-       ]
-      ],
-      "\n            ",
       [
        "ul",
        {},
        [
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Eligible local features and local Runtime operations process their workload on the user’s device."
+            "Account identity and authentication security: "
            ]
-          ]
+          ],
+          "Account identifiers, profile settings, sign-in and MFA/Passkey verification records, active session lists, and token revocation state. Desktop sign-in runs via loopback OAuth in your system browser—passwords are entered only on the official browser login page, and Desktop Home renderers never handle raw Realm access or refresh tokens."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "When a user explicitly selects a cloud provider, request content and the metadata needed to complete that request are sent to the selected provider under that provider’s terms and privacy policy."
+            "Primary PC binding and remote signaling: "
            ]
-          ]
+          ],
+          "Host attestations signed by your Runtime’s private Ed25519 key (the private key never leaves Runtime), primary binding records, approved remote source lists (Tier-1/Tier-2 admission and pause states), and WebRTC signaling metadata required to set up direct connections."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Realm and account operations send the information needed for authentication, account management, ecosystem identity, and selected synchronization to Nimi Realm services."
+            "Friends and human direct chat: "
            ]
-          ]
+          ],
+          "Friend lists, block lists, presence and inbox updates, and human-to-human DirectChat messages. Human social messaging is completely segregated in protocol and storage from local AI companion chats."
          ]
         ],
-        "\n              ",
         [
          "li",
          {},
          [
           [
-           "span",
+           "strong",
            {},
            [
-            "Website analytics, cookies, browser storage, and request logs follow the website practices described in this policy."
+            "Shared worlds and characters: "
            ]
-          ]
+          ],
+          [
+           "code",
+           {},
+           [
+            "WorldCore"
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "WorldCharacter"
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "WorldEntity"
+           ]
+          ],
+          ", and ",
+          [
+           "code",
+           {},
+           [
+            "PersonaCharacter"
+           ]
+          ],
+          " records you create or update, stored according to your chosen visibility (",
+          [
+           "code",
+           {},
+           [
+            "private"
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "unlisted"
+           ]
+          ],
+          ", or ",
+          [
+           "code",
+           {},
+           [
+            "public"
+           ]
+          ],
+          ")."
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "local-software"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "5. Local storage and companion memory"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "On your primary computer, Desktop Nimi Home, Runtime, and Cognition apply local isolation and least-privilege boundaries:"
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Local data folder (nimi_data): "
+           ]
+          ],
+          "Downloaded model weights, dependencies, runtime environments, app-private data, scoped caches, and local audit exports live in your selected ",
+          [
+           "code",
+           {},
+           [
+            "nimi_data"
+           ]
+          ],
+          " folder (default ",
+          [
+           "code",
+           {},
+           [
+            "~/.nimi/data"
+           ]
+          ],
+          "), separate from protected program binaries."
          ]
         ],
-        "\n            "
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "AI companion chats and Cognition memory isolation: "
+           ]
+          ],
+          "Local companion (",
+          [
+           "code",
+           {},
+           [
+            "LocalAgent"
+           ]
+          ],
+          ") conversations are managed by your local Runtime, and long-term memories and source indexes are persisted locally by the in-process Cognition engine in SQLite databases (",
+          [
+           "code",
+           {},
+           [
+            "cognition-memory-v1.sqlite3"
+           ]
+          ],
+          " and ",
+          [
+           "code",
+           {},
+           [
+            "cognition-agent-source-v1.sqlite3"
+           ]
+          ],
+          "). Memories are strictly isolated per companion—agents cannot read each other’s memories, Nimi does not aggregate cross-agent user profiles, and companion chats or memories never auto-sync to Realm DirectChat or World History. Before writing memory, Cognition filters common credential patterns and honors explicit do-not-remember instructions. Confirmed deletions write a persistent Forget Barrier so forgotten entries do not return across restarts or index rebuilds (original chat transcripts are not automatically deleted, and facts still present in active chat context or new input may remain visible to the model). See ",
+          [
+           "a",
+           {
+            "href": "https://docs.nimi.ai/runtime/agents-and-memory"
+           },
+           [
+            "Agents and Cognition memory"
+           ]
+          ],
+          "."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Credential isolation (OS SecretStore): "
+           ]
+          ],
+          "Realm tokens, cloud connector API keys and OAuth refresh tokens, external executor Bearer tokens, and the primary PC Ed25519 private key are sealed in your OS-protected SecretStore and accessed only by Runtime. Apps receive opaque references (such as ",
+          [
+           "code",
+           {},
+           [
+            "connectorRef"
+           ]
+          ],
+          " or session-scoped ",
+          [
+           "code",
+           {},
+           [
+            "agentHandle"
+           ]
+          ],
+          ") and never receive raw keys, provider endpoints, or Realm tokens."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "App storage, cross-app integrations, and activity visibility: "
+           ]
+          ],
+          "Apps using ",
+          [
+           "code",
+           {},
+           [
+            "nimi-mediated-default"
+           ]
+          ],
+          " keep JSON and binary assets strictly isolated per account and per app. Native apps using ",
+          [
+           "code",
+           {},
+           [
+            "app-owned-os-storage"
+           ]
+          ],
+          " must declare accessed OS paths in ",
+          [
+           "code",
+           {},
+           [
+            "os_storage_disclosure"
+           ]
+          ],
+          ". Cross-app integration providers isolate callers via Runtime-issued ",
+          [
+           "code",
+           {},
+           [
+            "consumerRef"
+           ]
+          ],
+          ". Note that ",
+          [
+           "code",
+           {},
+           [
+            "app.activity"
+           ]
+          ],
+          " cards and custom fields are readable by every app granted ",
+          [
+           "code",
+           {},
+           [
+            "app.activity"
+           ]
+          ],
+          " under the same account, so private content should remain inside the source app."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Payload-free local diagnostics and audit logs: "
+           ]
+          ],
+          "Desktop Home health views, usage summaries, and cloud-attempt history (",
+          [
+           "code",
+           {},
+           [
+            "RuntimeAuditService"
+           ]
+          ],
+          ") record operational metadata (timestamps, domain, operation, reason codes, ",
+          [
+           "code",
+           {},
+           [
+            "trace_id"
+           ]
+          ],
+          ", and token counts) and exclude prompts, model outputs, endpoints, and credentials at the protocol layer."
+         ]
+        ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "ai-providers-remote"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
+        "6. Cloud models, executors, and remote access"
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
         [
-         "span",
+         "li",
          {},
          [
-          "5. Third-party services"
+          [
+           "strong",
+           {},
+           [
+            "Local execution vs. cloud connectors: "
+           ]
+          ],
+          "Managed local Loadouts run on your device and never silently fall back to the cloud on failure. When you explicitly configure and choose a cloud connector (including built-in API key providers, OpenAI-compatible endpoints, or OAuth/plan connectors such as ",
+          [
+           "code",
+           {},
+           [
+            "openai_chatgpt_plan"
+           ]
+          ],
+          "), prompts, attachments or file excerpts, tool definitions, and relevant companion memory context needed for that request are sent directly from Runtime to your selected cloud provider under that provider’s privacy and retention policies. Deleting a supported OAuth connector triggers active token revocation with that provider."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "External executors (Ollama / ComfyUI): "
+           ]
+          ],
+          "When you register an external executor, request payloads are sent to the endpoint you configured (",
+          [
+           "code",
+           {},
+           [
+            "same_host"
+           ]
+          ],
+          ", ",
+          [
+           "code",
+           {},
+           [
+            "lan"
+           ]
+          ],
+          ", or ",
+          [
+           "code",
+           {},
+           [
+            "cloud"
+           ]
+          ],
+          "). External executors are controlled by you or their operators, keep their own logs, and do not automatically inherit Runtime’s managed local-privacy guarantees."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Local outbound text risk checks (ScopeOutbound): "
+           ]
+          ],
+          "For outbound ",
+          [
+           "code",
+           {},
+           [
+            "text.generate"
+           ]
+          ],
+          " requests sent to cloud connectors or LAN/cloud external executors, Runtime inspects inputs and streamed outputs locally for specific unencrypted PEM private keys and GitHub classic PATs. Inspection runs solely on your machine—no external scanning service is called, matched secrets are never echoed in logs or errors, and stored chat history is never silently rewritten or deleted."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Peer-to-peer WebRTC remote access and PC app tunnels: "
+           ]
+          ],
+          "Approved Hosted Web apps, self-hosted web apps, Nimi Home Web (",
+          [
+           "code",
+           {},
+           [
+            "/account/runtime"
+           ]
+          ],
+          "), and Android clients connect directly to your primary PC Runtime over STUN/STUNS-only WebRTC (TURN relays are rejected) to exchange AI requests and authorized local app tunnel traffic. Realm handles authentication, primary binding verification, and connection signaling—it does not relay or store your AI prompt or app-tunnel payloads. See ",
+          [
+           "a",
+           {
+            "href": "https://docs.nimi.ai/runtime/account-and-session"
+           },
+           [
+            "Account, offline use, and remote access"
+           ]
+          ],
+          "."
+         ]
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "section",
+     {
+      "id": "how-we-use"
+     },
+     [
+      [
+       "h2",
+       {},
+       [
+        "7. How we use information"
+       ]
+      ],
+      [
+       "p",
+       {},
+       [
+        "Where Nimi Network Limited controls or processes information, we use it strictly for these purposes:"
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
+        [
+         "li",
+         {},
+         [
+          "Operating, delivering, and maintaining the public website, documentation, downloads, Hosted Web edge delivery, and Realm online services."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Authenticating accounts, enforcing permissions and remote-source admission, preventing abuse or fraud, and executing security removals or app kill-switches."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Reviewing and maintaining the public App Registry and storefront, and improving documentation, installation reliability, and performance."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Responding to support, content-correction, legal, and private security vulnerability inquiries."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          "Complying with applicable law and enforcing our ",
+          [
+           "a",
+           {
+            "href": "/terms"
+           },
+           [
+            "Terms of Service"
+           ]
+          ],
+          "."
          ]
         ]
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
         [
-         "span",
+         "strong",
          {},
          [
-          "Links from the site may take you to GitHub, documentation services, provider resources, cloud AI providers, Realm account services, or other third-party properties. Those services operate under their own terms and privacy policies, and this website policy does not redefine their practices."
+          "Explicit commitments: "
          ]
-        ]
+        ],
+        "Nimi Network Limited does not sell your personal information, does not run cross-site behavioral advertising on ",
+        [
+         "code",
+         {},
+         [
+          "nimi.ai"
+         ]
+        ],
+        ", and does not use your local PC data or companion memories to train AI models."
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "sharing-third-parties"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "6. Data retention"
-         ]
-        ]
+        "8. Sharing and third-party services"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "Information is shared or handled by third parties only in these narrow circumstances:"
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
         [
-         "span",
+         "li",
          {},
          [
-          "For information controlled by the public website operator, we retain it only for as long as reasonably necessary for security, operational, analytics, or legal purposes, unless a longer period is required by law or legitimate business need. Provider and Realm retention is governed by their applicable terms and notices."
+          [
+           "strong",
+           {},
+           [
+            "Infrastructure and hosting processors: "
+           ]
+          ],
+          "Cloud, security, DNS, and edge-delivery providers strictly required to operate the websites, docs, Hosted Web delivery (such as Cloudflare edge and storage infrastructure), and Realm services under confidentiality and data-protection obligations."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "User-selected third parties: "
+           ]
+          ],
+          "Cloud AI providers you configure, external executors you register, independent app backends, GitHub (for public source code, releases, and issues), and external integrations you authorize (such as MCP servers, Telegram, Weixin, Feishu, QQ Official, or OneBot). Those third parties operate under their own terms and privacy policies."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Legal compliance and safety: "
+           ]
+          ],
+          "Disclosures required by applicable law or valid legal process, or reasonably necessary to investigate and prevent malware, security incidents, fraud, or serious harm."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "retention"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "7. Security"
-         ]
-        ]
+        "9. Data retention and deletion"
        ]
       ],
-      "\n            ",
       [
-       "p",
+       "ul",
        {},
        [
         [
-         "span",
+         "li",
          {},
          [
-          "We take reasonable technical and organizational measures to protect information associated with the public site. No internet transmission or storage system is completely secure, so we cannot guarantee absolute security."
+          [
+           "strong",
+           {},
+           [
+            "Website and Realm operational data: "
+           ]
+          ],
+          "Information controlled by Nimi Network Limited is retained only as long as reasonably necessary for service delivery, security, abuse prevention, or legal obligations, after which it is deleted or anonymized."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Account deletion and local companion memory erasure: "
+           ]
+          ],
+          "Deleting your account (",
+          [
+           "code",
+           {},
+           [
+            "ACCOUNT_DELETED"
+           ]
+          ],
+          ") clears server-side account data per Realm account controls and instructs local Runtime to clear local identity, terminate active sessions, and erase all Cognition companion memory databases for that account."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Uninstalling Desktop Home does not wipe local files: "
+           ]
+          ],
+          "Uninstalling Desktop Nimi Home removes program binaries and system helpers while preserving your chosen ",
+          [
+           "code",
+           {},
+           [
+            "nimi_data"
+           ]
+          ],
+          " directory, models, installed apps, and local credentials by default. Before decommissioning or transferring a computer, export work you wish to keep, revoke sessions and grants, and manually delete ",
+          [
+           "code",
+           {},
+           [
+            "nimi_data"
+           ]
+          ],
+          " (along with any native app OS-storage folders) following our ",
+          [
+           "a",
+           {
+            "href": "/code-signing#uninstallation"
+           },
+           [
+            "uninstallation and cleanup guidance"
+           ]
+          ],
+          " and ",
+          [
+           "a",
+           {
+            "href": "https://docs.nimi.ai/guide/leave"
+           },
+           [
+            "If you decide to leave Nimi"
+           ]
+          ],
+          "."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Third-party retention: "
+           ]
+          ],
+          "Data already transmitted to cloud model providers, external executors, independent app backends, or messaging platforms is retained and deleted solely under their policies; revoking permissions in Nimi does not automatically delete data already delivered to third parties."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "security"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "8. Your choices"
-         ]
-        ]
+        "10. Security"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "We implement technical and organizational safeguards across web, cloud, and local software layers: HTTPS/TLS, strict Content Security Policy (CSP), clickjacking protection (",
         [
-         "span",
+         "code",
          {},
          [
-          "You can control certain browser-based privacy settings, including cookie preferences, local storage, and standard browser tracking controls. You may also avoid submitting optional information through contact or feedback channels."
+          "X-Frame-Options"
          ]
-        ]
+        ],
+        "), cookieless static assets and preview sandbox isolation, Ed25519-signed release manifests, and mandatory repository MFA online; OS-protected SecretStore credential custody, loopback OAuth, Ed25519 host attestation, fail-closed ",
+        [
+         "code",
+         {},
+         [
+          "app_access"
+         ]
+        ],
+        " enforcement, load-boundary SHA-256 model integrity checks, and local outbound PEM/PAT guards on your primary PC."
        ]
       ],
-      "\n          "
+      [
+       "p",
+       {},
+       [
+        "No internet transmission, software, or local storage system can guarantee absolute security. Keep OS protections enabled, verify installer digests under our ",
+        [
+         "a",
+         {
+          "href": "/code-signing#verification"
+         },
+         [
+          "Code signing policy"
+         ]
+        ],
+        " (especially for current unsigned Windows Beta installers), and review app and remote-access declarations carefully before granting permissions."
+       ]
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "choices-rights"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "9. Updates"
-         ]
-        ]
+        "11. Your choices and controls"
        ]
       ],
-      "\n            ",
       [
-       "p",
+       "ul",
        {},
        [
         [
-         "span",
+         "li",
          {},
          [
-          "We may revise this policy as the site, product distribution model, or legal requirements evolve. When we do, the revised date on this page will be updated."
+          [
+           "strong",
+           {},
+           [
+            "Browser controls: "
+           ]
+          ],
+          "Manage cookies and browser storage in your browser settings. Closing the tab or clicking in-page clear/reset buttons removes temporary ",
+          [
+           "code",
+           {},
+           [
+            "sessionStorage"
+           ]
+          ],
+          " drafts and demo notes on ",
+          [
+           "code",
+           {},
+           [
+            "nimi.ai"
+           ]
+          ],
+          "."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Local AI, memory, and permission controls: "
+           ]
+          ],
+          "Switch per-slot models between local, cloud, and external executors in Nimi Home or Nimi Center; inspect, disable, correct, forget (with Forget Barrier), or delete companion memories; pause or revoke web and mobile remote access under Connections & access; and grant or revoke individual operations under Integrations. Revocation blocks future requests immediately but cannot recall data already sent to third parties."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Account data rights: "
+           ]
+          ],
+          "Manage your profile, active sessions, friends, and privacy settings in ",
+          [
+           "a",
+           {
+            "href": "https://nimi.ai/account?lang=en"
+           },
+           [
+            "Account Center"
+           ]
+          ],
+          ", or contact us through official channels to request access, correction, export, or deletion of personal account data held by Nimi Network Limited, subject to applicable law and identity verification."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "Children and age boundary: "
+           ]
+          ],
+          "Nimi online services are not directed to children below the minimum consent age under applicable law, and we do not knowingly collect personal information from such children without required parental consent. Catalog apps labeled ",
+          [
+           "code",
+           {},
+           [
+            "18+"
+           ]
+          ],
+          " are intended strictly for legal adults."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
     ],
-    "\n\n          ",
     [
      "section",
-     {},
+     {
+      "id": "updates-contact"
+     },
      [
-      "\n            ",
       [
        "h2",
        {},
        [
-        [
-         "span",
-         {},
-         [
-          "10. Contact"
-         ]
-        ]
+        "12. Policy updates and contact"
        ]
       ],
-      "\n            ",
       [
        "p",
        {},
        [
+        "We may update this policy as Nimi’s architecture, distribution practices, or legal requirements evolve, and will update the date at the top of this page. Related policies and practical guides: ",
         [
-         "span",
+         "a",
+         {
+          "href": "/terms"
+         },
+         [
+          "Terms of Service"
+         ]
+        ],
+        ", ",
+        [
+         "a",
+         {
+          "href": "/code-signing"
+         },
+         [
+          "Code signing policy"
+         ]
+        ],
+        ", ",
+        [
+         "a",
+         {
+          "href": "/trust"
+         },
+         [
+          "Trust & openness"
+         ]
+        ],
+        ", and ",
+        [
+         "a",
+         {
+          "href": "https://docs.nimi.ai/guide/privacy"
+         },
+         [
+          "Know where your data goes"
+         ]
+        ],
+        "."
+       ]
+      ],
+      [
+       "ul",
+       {},
+       [
+        [
+         "li",
          {},
          [
-          "For privacy-related questions about the public Nimi site, contact Nimi Network Limited through the official channels linked on the landing page or project repository."
+          [
+           "strong",
+           {},
+           [
+            "Security and privacy vulnerabilities (report privately): "
+           ]
+          ],
+          [
+           "a",
+           {
+            "href": "https://github.com/nimiplatform/nimi/security/advisories/new"
+           },
+           [
+            "GitHub Security Advisories"
+           ]
+          ],
+          " or ",
+          [
+           "a",
+           {
+            "href": "mailto:security@nimi.ai"
+           },
+           [
+            "security@nimi.ai"
+           ]
+          ],
+          "."
+         ]
+        ],
+        [
+         "li",
+         {},
+         [
+          [
+           "strong",
+           {},
+           [
+            "General privacy and data-rights inquiries: "
+           ]
+          ],
+          "Contact Nimi Network Limited through the official channels linked on ",
+          [
+           "a",
+           {
+            "href": "/help"
+           },
+           [
+            "Help"
+           ]
+          ],
+          ", ",
+          [
+           "a",
+           {
+            "href": "/trust"
+           },
+           [
+            "Trust & openness"
+           ]
+          ],
+          ", or the ",
+          [
+           "a",
+           {
+            "href": "https://github.com/nimiplatform/nimi/issues"
+           },
+           [
+            "official GitHub repository"
+           ]
+          ],
+          " (keep private information and credentials out of public issues)."
          ]
         ]
        ]
-      ],
-      "\n          "
+      ]
      ]
-    ],
-    "\n        "
+    ]
    ]
-  ],
-  "\n      "
+  ]
  ]
 }
